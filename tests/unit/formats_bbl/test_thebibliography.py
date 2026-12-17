@@ -16,7 +16,7 @@ from citeproof.formats.bbl.thebibliography import (
     read_thebibliography_bbl,
     strip_tex_comments,
 )
-from citeproof.formats.latex.aux import read_aux
+from citeproof.formats.latex.auxfile import read_aux
 from citeproof.model.base import sha256_hex
 from citeproof.model.enums import Confidence, ProvenanceKind, RecordSourceFormat
 from tests.unit.formats_bbl.fixtures import (

@@ -10,7 +10,7 @@ Per input format:
 * ``.tex``: :func:`citeproof.formats.latex.scanner.scan_tex`: citation commands, the
   manuscript authors, ``\\bibliographystyle`` and a hand-written ``thebibliography`` (records
   of source format ``latex_thebibliography``, read with the ``.bbl`` item grammar).
-* ``.aux``: :func:`citeproof.formats.latex.aux.read_aux_tree` from every main ``.aux`` (one
+* ``.aux``: :func:`citeproof.formats.latex.auxfile.read_aux_tree` from every main ``.aux`` (one
   that no other ``.aux`` input ``\\@input``\\ s), so included files are read in context.
 * ``.bcf``: :func:`citeproof.formats.latex.bcf.read_bcf`.
 * PDF: :func:`citeproof.adapters.pdf.plumber.read_pdf` then the rule-based extraction
@@ -56,7 +56,7 @@ from citeproof.extract.pdf.selfcheck import EXTRACT_DEFAULTS, ExtractedEntry, Pd
 from citeproof.formats.bbl.macros import BblSource
 from citeproof.formats.bbl.thebibliography import bibitem_records, parse_thebibliography, read_bbl
 from citeproof.formats.bibtex.reader import read_bib
-from citeproof.formats.latex.aux import AuxFile, read_aux, read_aux_tree
+from citeproof.formats.latex.auxfile import AuxFile, read_aux, read_aux_tree
 from citeproof.formats.latex.bcf import BcfFile, read_bcf
 from citeproof.formats.latex.scanner import TexScan, scan_tex
 from citeproof.model.bibfile import BibFile

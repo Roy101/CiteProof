@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import mimetypes
 import re
 import secrets
 from collections.abc import Mapping, Sequence
@@ -1420,4 +1421,8 @@ def register(app: FastAPI) -> None:
     app.state.web_csrf_secret = secrets.token_bytes(32)
     app.state.html_error = render_error
     app.include_router(router)
+    # The static files are typed from the system's MIME table, which minimal Linux images and
+    # some macOS setups lack for web fonts; register the types the pages use.
+    for mime, ext in (("font/woff2", ".woff2"), ("font/woff", ".woff"), ("image/svg+xml", ".svg")):
+        mimetypes.add_type(mime, ext)
     app.mount("/static", StaticFiles(packages=[_STATIC_PACKAGE]), name="static")

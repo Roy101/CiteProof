@@ -121,6 +121,7 @@ def test_every_coverage_and_consistency_issue_has_a_page_or_a_reason(latex_plant
     assert all(s.page_unavailable_reason == "no_pdf_or_synctex" for s in suggestions)
 
 
+@pytest.mark.tex  # CP-CONS-003 needs the style resolved (kpsewhich)
 def test_latex_suggestions_carry_line_and_text(latex_planted: Project) -> None:
     suggestions = _suggestions(latex_planted.report)
     tex = (latex_planted.root / "paper.tex").read_text(encoding="utf-8").splitlines()
@@ -247,6 +248,7 @@ def test_csv_export_round_trips(latex_planted: Project) -> None:
         assert record["page_unavailable_reason"] == (s.page_unavailable_reason or "")
 
 
+@pytest.mark.tex  # includes the CP-CONS-003 suggestion
 def test_markdown_export(latex_planted: Project, pdf_numeric: Project) -> None:
     text = suggestions_markdown(latex_planted.report).decode()
     assert text.startswith("# Manuscript correction suggestions\n")

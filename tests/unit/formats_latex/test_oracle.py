@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from citeproof.formats.latex.aux import read_aux_tree
+from citeproof.formats.latex.auxfile import read_aux_tree
 from citeproof.formats.latex.bcf import read_bcf
 from citeproof.formats.latex.scanner import scan_project
 from tests.support.engines import engine_missing

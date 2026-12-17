@@ -78,6 +78,7 @@ def test_upload_a_zipped_latex_project(tmp_path: Path) -> None:
         assert "offline" in text
 
 
+@pytest.mark.tex  # the style is resolved with kpsewhich
 def test_style_option_reaches_the_run(tmp_path: Path) -> None:
     with web_world(tmp_path) as world:
         rid = run_id_of(start_check(world.client, [("refs.bib", BIB_BYTES)], style="plain", offline="1"))

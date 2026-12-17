@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from citeproof.formats.latex.aux import (
+from citeproof.formats.latex.auxfile import (
     BIBLATEX_CONTROL_KEY,
     NOCITE_ALL,
     build_job_aux,

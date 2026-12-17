@@ -167,7 +167,7 @@ MILESTONE_2: tuple[str, ...] = (
     # LaTeX, .aux, .bcf and .bbl
     "formats/latex/__init__.py",
     "formats/latex/scanner.py",
-    "formats/latex/aux.py",
+    "formats/latex/auxfile.py",
     "formats/latex/bcf.py",
     "formats/bbl/__init__.py",
     "formats/bbl/thebibliography.py",

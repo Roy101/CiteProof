@@ -54,14 +54,10 @@ jobs:
           enable-cache: true
       - name: Install the locked environment with the docs group and the test tools
         run: uv sync --locked --extra dev --group docs
-      - name: Install the BibTeX styles the browser edition ships
-        # Ubuntu's TeX Live packages. The browser edition uses them only to replay snapshots
-        # that do not carry their style files; snapshots recorded by this version carry them.
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-binaries texlive-base \
-            texlive-latex-recommended texlive-publishers texlive-bibtex-extra \
-            texlive-latex-extra texlive-science
+      - name: Install TeX Live 2026 (bibtex and the BibTeX styles the browser edition ships)
+        # The official distribution, the same release the committed snapshots were recorded
+        # with; Ubuntu's packages carry an older bibtex, which a strict replay refuses.
+        run: bash scripts/install_texlive_ci.sh
       - name: Build the browser edition
         id: browser
         shell: bash

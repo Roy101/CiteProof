@@ -34,7 +34,7 @@ __all__ = ["TEMPLATES", "UNREADABLE_CODES", "diagnostic", "render", "template_ar
 TEMPLATES: Final[dict[str, str]] = {
     # -- approvals (ARCHITECTURE.md sections 5.1 and 21) ------------------------------------
     "approval.orphaned": "Approval '${correction_id}' matches no current correction.",
-    # -- .aux files (formats.latex.aux) ---------------------------------------------------------
+    # -- .aux files (formats.latex.auxfile) ---------------------------------------------------------
     "aux.malformed_command": "Malformed ${command} command in the .aux file near line ${line}.",
     "aux.multiple_bibstyle": "The .aux file declares more than one bibliography style; '${style}' was used.",
     "aux.no_bibdata": "The .aux file has no \\bibdata command; no bibliography database is named.",

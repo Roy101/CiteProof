@@ -91,10 +91,9 @@ jobs:
           enable-cache: true
       - name: Install the locked environment
         run: uv sync --locked --extra dev
-      - name: Install TeX Live (bibtex) for the command-line side of the parity tests
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-binaries texlive-base
+      - name: Install TeX Live 2026 (bibtex) for the command-line side of the parity tests
+        # The release the committed snapshots were recorded with (see scripts/install_texlive_ci.sh).
+        run: bash scripts/install_texlive_ci.sh
       - name: Build the browser edition
         run: |
           uv run --no-sync python scripts/build_browser_bundle.py --out "$RUNNER_TEMP/browser" \

@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import os
 import re
+import shutil
 import stat
 import subprocess
 import tarfile
@@ -163,7 +164,7 @@ def test_zip_keeps_links_and_permissions(build: ModuleType, tmp_path: Path) -> N
         assert zf.read(link) == b"libx.so.1"
         assert zf.read(f"{folder.name}/_internal/pkg/data.txt") == b"data\r\n"
         assert zf.testzip() is None
-    if subprocess.run(["unzip", "-v"], capture_output=True, check=False).returncode == 0:  # noqa: S607
+    if shutil.which("unzip") is not None:
         out = tmp_path / "x"
         subprocess.run(["unzip", "-q", str(archive), "-d", str(out)], check=True)  # noqa: S607
         assert (out / folder.name / "_internal" / "libx.so").is_symlink()
