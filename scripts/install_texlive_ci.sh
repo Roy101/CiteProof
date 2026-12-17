@@ -15,15 +15,18 @@ TEXDIR="${1:-${RUNNER_TEMP:-/tmp}/texlive}"
 REPOSITORY="${TEXLIVE_REPOSITORY:-https://mirror.ctan.org/systems/texlive/tlnet}"
 PACKAGES="${TEXLIVE_PACKAGES:-bibtex natbib ieeetran acmart llncs elsarticle revtex apacite harvard chicago}"
 
+# Mirrors are sometimes slow or briefly unreachable: retry every download.
+CURL=(curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 --max-time 600)
+
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 cd "$work"
 
 # Resolve the mirror once, so every download comes from the same one.
-repo="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "${REPOSITORY%/}/")"
+repo="$("${CURL[@]}" -I -o /dev/null -w '%{url_effective}' "${REPOSITORY%/}/")"
 repo="${repo%/}"
-curl -fsSLO "$repo/install-tl-unx.tar.gz"
-curl -fsSLO "$repo/install-tl-unx.tar.gz.sha512"
+"${CURL[@]}" -O "$repo/install-tl-unx.tar.gz"
+"${CURL[@]}" -O "$repo/install-tl-unx.tar.gz.sha512"
 sha512sum -c install-tl-unx.tar.gz.sha512
 tar -xzf install-tl-unx.tar.gz --strip-components=1
 
