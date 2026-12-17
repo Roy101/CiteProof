@@ -393,9 +393,11 @@ function clearResults() {
   for (const url of state.urls) URL.revokeObjectURL(url);
   state.urls = [];
   $("report-frame").removeAttribute("srcdoc");
+  $("report-details").open = false;
   $("result-overview").replaceChildren();
   show($("result-overview"), false);
   $("attention").replaceChildren();
+  $("result-status").replaceChildren();
   show($("results"), false);
   show($("run-error"), false);
   show($("result-body"), false);
@@ -513,8 +515,19 @@ function renderAttention(s) {
   show(box, box.children.length > 0);
 }
 
+// The line under the results heading, as the app's run page has it: the state, then what ran.
+function renderStatus(answer) {
+  $("result-status").replaceChildren(
+    element("span", { class: "badge tone-verified" }, "Finished"),
+    " " + (answer.command === "check" ? "Full check" : "References only") + ", " + answer.mode + ", as of ",
+    element("span", { class: "mono" }, answer.as_of),
+    ", in " + (answer.elapsed_ms / 1000).toFixed(1) + " s.",
+  );
+}
+
 function renderSummary(answer) {
   const s = answer.summary;
+  renderStatus(answer);
   renderAttention(s);
   const dl = $("summary");
   dl.replaceChildren();
@@ -737,7 +750,7 @@ function renderOverview(doc, answer) {
     const action = cleanText(doc.querySelector("p.primary-action a"));
     if (action) {
       const next = element("p", { class: "next-step" }, "Start with: " + action + ", ");
-      next.append(element("a", { href: "#report-frame" }, "in the report below"), ".");
+      next.append(element("a", { href: "#report-details" }, "in the full report below"), ".");
       summary.append(next);
     }
   }
@@ -807,6 +820,7 @@ function onDone(m) {
   // srcdoc, not a blob: URL: the sandboxed frame has an opaque origin and may not load blobs.
   if (html) $("report-frame").srcdoc = frameHtml(text);
   show($("report-frame"), Boolean(html));
+  show($("report-details"), Boolean(html));
   show($("results"), true);
   show($("result-body"), true);
   setState("done");
@@ -861,7 +875,16 @@ function wire() {
   });
   $("cancel-run").addEventListener("click", cancelRun);
   $("results-title").setAttribute("tabindex", "-1");
+  wireResultNav();
   startWorker();
+}
+
+// A link to the full report opens it: the report is folded away until it is asked for.
+function wireResultNav() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href="#report-details"]');
+    if (link) $("report-details").open = true;
+  });
 }
 
 wire();

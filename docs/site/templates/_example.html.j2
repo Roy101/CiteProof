@@ -1,17 +1,26 @@
-{#- The example on the home page: the run overview of a real check, in the markup of the
-report summary (citeproof.css draws it). Every figure and sentence comes from `example`
-(ExampleRun in scripts/build_site.py), which build_site.py takes from a replay of a committed
-test scenario; nothing here is typed by hand. -#}
-<section class="section example" id="example" aria-labelledby="example-title">
-<h2 id="example-title">Example: what a check reports <span class="badge tone-neutral">Example</span></h2>
-<p class="muted example-caption">The real result of CiteProof's test bibliography ({% if repository %}<a class="mono" href="{{ repository.url }}/blob/main/{{ example.source }}">refs.bib</a>{% else %}<span class="mono">{{ example.source }}</span>{% endif %}, {{ example.records }} entries written to reach every verdict, including invented references), replayed from its committed evidence snapshot as of <span class="mono">{{ example.as_of }}</span> when this site was built. Result hash <span class="mono">{{ example.result_hash[:16] }}</span>.</p>
+{#- The example on the home page: the run overview of a real check, drawn like the desktop
+app's (breadcrumbs, title and status, then the numbers board, the sentence and
+the findings that matter most). Every figure and sentence comes from `example` (ExampleRun in
+scripts/build_site.py), which build_site.py takes from a replay of a committed test scenario;
+nothing here is typed by hand. Each affected key links to its entry in the .bib file. -#}
+{% set key_line = dict(example.key_lines) %}
+<section class="section example-run" id="example" aria-labelledby="example-title">
+<nav class="breadcrumbs" aria-label="Example run">
+<ol>
+<li>Example</li>
+<li>{% if repository %}<a href="{{ repository.url }}/blob/main/{{ example.source }}">refs.bib</a>{% else %}refs.bib{% endif %}</li>
+<li><span class="current">Run</span></li>
+</ol>
+</nav>
+<h2 id="example-title">Example run of refs.bib</h2>
+<p class="run-status"><span class="badge tone-verified">Finished</span> <span class="muted">The real result of CiteProof's test bibliography ({{ example.records }} entries written to reach every verdict, including invented references), replayed from its committed evidence snapshot as of <span class="mono">{{ example.as_of }}</span> when this site was built. Result hash <span class="mono">{{ example.result_hash[:16] }}</span>.</span></p>
 <div class="board example-board">
 <div class="section summary">
 <h3 class="headline">{% if example.headline_tone == "error" %}<span class="headline-key">{% elif example.headline_tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ example.headline_key }}</span></h3>
 {% if example.headline_rest %}<p class="headline-rest">{{ example.headline_rest }}</p>{% endif %}
 <p class="lead"><strong>{{ example.publications }} {{ "publication" if example.publications == 1 else "publications" }}</strong> from {{ example.records }} {{ "record" if example.records == 1 else "records" }}{% if example.record_sources %} ({% for label, n in example.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for n, word in example.issues %}{% if not loop.first %}, {% endif %}{{ n }} {{ word }}{% endfor %}{% if example.suppressed %}; {{ example.suppressed }} suppressed{% endif %}.</p>
 {% if example.action %}
-<p class="next-step"><span class="muted">What to do first:</span> {{ example.action }}.</p>
+<p class="next-step"><span class="muted">What to do first:</span> {{ example.action }}. <a href="faq.html#why-is-a-reference-unverified-but-not-called-fabricated">How a reference is judged likely fabricated</a></p>
 {% endif %}
 </div>
 <section class="tally-col" aria-labelledby="example-board-title" data-total="{{ example.publications }}">
@@ -30,7 +39,7 @@ test scenario; nothing here is typed by hand. -#}
 </svg>
 </section>
 <div class="board-findings">
-{% for table in example.findings %}
+{% for table in example.findings[:1] %}
 <div class="table-wrap">
 <table class="findings">
 <caption>{{ table.caption }}</caption>
@@ -44,7 +53,7 @@ test scenario; nothing here is typed by hand. -#}
 <tr data-finding="{{ f.code }}">
 <th scope="row"><span class="badge tone-{{ f.tone }}">{{ f.label }}</span><div class="muted">{{ f.explanation }}</div></th>
 <td class="num" data-label="Count">{{ f.count }}</td>
-<td class="affected" data-label="Affected">{% if f.keys %}<ul class="keys">{% for key in f.keys %}<li><code>{{ key }}</code></li>{% endfor %}</ul>{% else %}<span class="muted">none</span>{% endif %}</td>
+<td class="affected" data-label="Affected">{% if f.keys %}<ul class="keys">{% for key in f.keys %}<li>{% if repository and key in key_line %}<a href="{{ repository.url }}/blob/main/{{ example.source }}#L{{ key_line[key] }}"><code>{{ key }}</code></a>{% else %}<code>{{ key }}</code>{% endif %}</li>{% endfor %}</ul>{% else %}<span class="muted">none</span>{% endif %}</td>
 </tr>
 {% endfor %}
 {% if table.none_labels or table.held_text or table.unchecked_text %}
@@ -56,7 +65,8 @@ test scenario; nothing here is typed by hand. -#}
 </table>
 </div>
 {% endfor %}
-<p><a href="faq.html#why-is-a-reference-unverified-but-not-called-fabricated">Read how each verdict is decided</a></p>
+{% set other = example.findings[1] if example.findings | length > 1 else none %}
+<p class="help">{% if other and other.rows %}The full report also lists {{ other.rows | length }} other {{ "finding" if other.rows | length == 1 else "findings" }}: {% for f in other.rows %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}{{ f.label }} ({{ f.count }}){% endfor %}. {% endif %}<a href="rules.html">Read how each verdict is decided</a>.</p>
 </div>
 </div>
 </section>

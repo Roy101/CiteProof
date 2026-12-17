@@ -34,15 +34,15 @@ Generated from the providers' own declarations in CiteProof{% if version %} {{ v
 <tr>
 <th scope="row">{{ p.title }}<br><span class="muted small">{{ p.role }}</span></th>
 {% if p.hosts %}
-<td class="mono">{{ p.hosts | join(", ") }}</td>
-<td>{{ p.identifiers or "none" }}</td>
+<td class="mono" data-label="Host">{{ p.hosts | join(", ") }}</td>
+<td data-label="Identifier lookups">{{ p.identifiers or "none" }}</td>
 {% else %}
-<td><span class="muted">none</span></td>
-<td>none sent; {{ p.identifiers }} looked up on your computer</td>
+<td data-label="Host"><span class="muted">none</span></td>
+<td data-label="Identifier lookups">none sent; {{ p.identifiers }} looked up on your computer</td>
 {% endif %}
-<td>{{ p.search or "no search" }}</td>
-<td>{{ p.key }}</td>
-<td><a href="{{ p.terms_url }}">{{ p.licence }}</a></td>
+<td data-label="Search sends">{{ p.search or "no search" }}</td>
+<td data-label="API key">{{ p.key }}</td>
+<td data-label="Data licence"><a href="{{ p.terms_url }}">{{ p.licence }}</a></td>
 </tr>
 {% endfor %}
 </tbody>

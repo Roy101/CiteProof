@@ -5,29 +5,21 @@ correction, formats.
 -#}
 {% extends "templates/base.html.j2" %}
 {% import "templates/_macros.html.j2" as m %}
-{% block toc %}
-<nav class="toc" aria-label="Rule categories">
-<p class="toc-title">Categories</p>
-<ul>
-{% for section in sections %}
-<li><a href="#{{ section.category }}">{{ section.title }}</a><span class="count">{{ section.rows | length }}</span></li>
-{% endfor %}
-</ul>
-</nav>
-{% endblock %}
 {% block content %}
-{% call m.page_head(kicker, "Rule reference") %}
+{% call m.page_head("Rule reference", "", root, current) %}
 <p class="lead">Every finding in a CiteProof report comes from one of these {{ rule_count }} built-in rules. The list is generated from the rule files that ship with CiteProof{% if version %} {{ version }}{% endif %}, so it is exactly what the program runs.</p>
 {% endcall %}
-{% set ns = namespace(items=[]) %}
-{% for section in sections %}{% set ns.items = ns.items + [(section.category, section.title)] %}{% endfor %}
+{% set ns = namespace(items=[], counted=[]) %}
+{% for section in sections %}{% set ns.items = ns.items + [(section.category, section.title)] %}{% set ns.counted = ns.counted + [(section.category, section.title, section.rows | length)] %}{% endfor %}
 {{ m.toc_fold(ns.items, "Categories") }}
+<div class="doc-grid">
+{{ m.toc_nav(ns.counted, "Categories") }}
 <article class="doc wide">
 <p>A rule only fires on evidence. When it lists <em>required evidence</em>, the named registry must have answered with those fields; a registry that was unavailable never produces a finding. A <em>suggested fix</em> waits for your approval; an <em>automatic fix</em> may be applied by <code>citeproof fix --approve-autofix</code>, and only with values taken from registry records. Severities can be changed or rules switched off per project (<code>citeproof rules list</code>, or the Rules page of the web interface).</p>
 <p class="muted">Severity: <span class="badge tone-error">Error</span> <span class="badge tone-warning">Warning</span> <span class="badge tone-info">Info</span>. Scope says what one finding is about: an entry, a citation, a group of entries or the whole document.</p>
 {% for section in sections %}
 <section class="section" aria-labelledby="{{ section.category }}">
-<h2 id="{{ section.category }}">{{ section.title }} <span class="muted">({{ section.rows | length }})</span></h2>
+<h2 id="{{ section.category }}">{{ section.title }} <span class="count">{{ section.rows | length }}</span></h2>
 <div class="table-wrap">
 <table class="rules">
 <colgroup>
@@ -63,4 +55,5 @@ correction, formats.
 </section>
 {% endfor %}
 </article>
+</div>
 {% endblock %}

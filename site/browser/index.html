@@ -24,24 +24,25 @@
 <li><a href="../quick-start.html">Quick start</a></li>
 <li><a href="../ci.html">Use in CI</a></li>
 <li><a href="../rules.html">Rules</a></li>
-<li class="nav-more"><a href="../metrics.html">Metrics</a></li>
+<li><a href="../metrics.html">Metrics</a></li>
 <li><a href="../privacy.html">Privacy</a></li>
 <li><a href="../faq.html">FAQ</a></li>
-<li class="nav-more"><a href="../usage.html">Usage</a></li>
-<li class="nav-more"><a href="../deployment.html">Deployment</a></li>
-<li><a href="./" aria-current="page">Open in browser</a></li>
+<li><a href="../usage.html">Usage</a></li>
+<li><a href="../deployment.html">Deployment</a></li>
 </ul>
 </nav>
-<span class="header-meta muted status-chip" id="engine-status" aria-live="polite">Starting...</span>
+<span class="header-meta">
+<span class="badge tone-neutral status-chip" id="engine-status" aria-live="polite">Starting...</span>
+<a class="muted self-link" href="./" aria-current="page">Open in browser</a>
+</span>
 </header>
 <div class="layout">
 <main id="main" tabindex="-1">
 <div class="browser-grid">
 <div class="work-col">
-<div class="page-title">
-<h1>Check a bibliography in your browser</h1>
-<p class="lead">CiteProof runs inside this page. Nothing to install, no account.</p>
-</div>
+<form id="run-form" class="check-form" novalidate>
+<h1 id="page-title">Check a bibliography in your browser</h1>
+<p class="section-intro">CiteProof runs inside this page: add the paper's files, choose the options and start. Nothing to install, no account.</p>
 
 <noscript>
 <div class="notice" role="alert">
@@ -56,10 +57,10 @@
 <div class="form-error" role="alert" id="loading-error" hidden></div>
 </section>
 
-<form id="run-form" class="check-form" novalidate>
-<h2 class="step"><span class="step-n">1</span> Your files</h2>
+<div class="form-step form-step-files">
+<h2 class="visually-hidden">Your files</h2>
 <div class="dropzone" id="dropzone">
-<p class="dropzone-title">Drop files or a folder here</p>
+<p class="dropzone-title">Drop files or a folder here, or choose them</p>
 <p class="help" id="files-help">.bib, .tex, .bbl, .aux, .bcf or PDF files, or a .zip of the paper's folder.</p>
 <div class="file-buttons">
 <input id="files" name="files" type="file" class="file-input" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,application/pdf,application/zip" aria-describedby="files-help">
@@ -73,44 +74,42 @@
 <ul class="file-list" id="file-list" aria-live="polite"></ul>
 <p class="file-actions"><button type="button" id="clear-files" class="link-button" hidden>Remove all files</button></p>
 </div>
+</div>
 
-<h2 class="step"><span class="step-n">2</span> What to check</h2>
-<fieldset class="options segmented">
+<div class="form-step form-step-options">
+<h2 class="options-title">Options</h2>
+<fieldset class="choice">
 <legend>Analysis</legend>
-<div class="segments">
-<div class="field check segment">
+<div class="field check">
 <input id="command-check" name="command" type="radio" value="check" checked aria-describedby="command-check-help">
 <label for="command-check">Full check</label>
 <p class="help" id="command-check-help">References, citations in the manuscript, duplicates, consistency and corrections.</p>
 </div>
-<div class="field check segment">
+<div class="field check">
 <input id="command-verify" name="command" type="radio" value="verify" aria-describedby="command-verify-help">
 <label for="command-verify">References only</label>
 <p class="help" id="command-verify-help">Verify each reference against the registries; nothing else.</p>
 </div>
-</div>
 </fieldset>
 
-<fieldset class="options segmented">
+<fieldset class="choice">
 <legend>Registries</legend>
-<div class="segments segments-3">
-<div class="field check segment">
+<div class="field check">
 <input id="mode-online" name="mode" type="radio" value="online" checked aria-describedby="mode-online-help">
 <label for="mode-online">Online</label>
 <p class="help" id="mode-online-help">Look references up in Crossref, DataCite, OpenAlex, DBLP, PubMed, Europe PMC and Semantic Scholar.</p>
 </div>
-<div class="field check segment">
+<div class="field check">
 <input id="mode-offline" name="mode" type="radio" value="offline" aria-describedby="mode-offline-help">
 <label for="mode-offline">Offline</label>
 <p class="help" id="mode-offline-help">Contact nothing; use only the answers this browser stored from earlier online checks.</p>
 </div>
-<div class="field check segment">
+<div class="field check">
 <input id="mode-replay" name="mode" type="radio" value="replay" aria-describedby="mode-replay-help">
 <label for="mode-replay">Replay a snapshot</label>
 <p class="help" id="mode-replay-help">Answer every lookup from a <span class="mono">.cpsnap</span> evidence snapshot, exported here or by the CiteProof app. Same files and snapshot give the same result hash everywhere.</p>
 </div>
-</div>
-<div class="field snapshot-field" id="snapshot-field" hidden>
+<div class="snapshot-field" id="snapshot-field" hidden>
 <p class="snapshot-title">Snapshot file</p>
 <div class="file-buttons">
 <input id="snapshot" name="snapshot" type="file" class="file-input" accept=".cpsnap,application/zip" aria-describedby="snapshot-name">
@@ -143,6 +142,7 @@
 <p class="help" id="use-store-help">Later checks reuse them and offline checks need them. <span id="store-size"></span> <button type="button" id="clear-store" class="link-button">Clear stored answers</button></p>
 </div>
 </details>
+</div>
 
 <div class="form-error" role="alert" id="form-error" hidden></div>
 <p class="run-row"><button type="submit" class="primary" id="run-button" disabled>Check references</button> <span class="muted" id="run-hint">Loading CiteProof...</span></p>
@@ -166,16 +166,26 @@
 <h2 id="results-title">Results</h2>
 <div class="form-error" role="alert" id="run-error" hidden></div>
 <div id="result-body" hidden>
+<p class="result-status" id="result-status"></p>
+<nav class="result-nav" aria-labelledby="result-nav-title">
+<p class="result-nav-title" id="result-nav-title">On this page</p>
+<ul>
+<li><a href="#result-overview">Overview</a></li>
+<li><a href="#run-details-title">Run details</a></li>
+<li><a href="#downloads-title">Downloads</a></li>
+<li><a href="#report-details">Full report</a></li>
+</ul>
+</nav>
 <div class="result-overview" id="result-overview" hidden></div>
 <div class="attention" id="attention" aria-live="polite" hidden></div>
 <div class="result-columns">
-<div class="run-details">
-<h3>Run details</h3>
+<section class="run-details" aria-labelledby="run-details-title">
+<h3 id="run-details-title">Run details</h3>
 <dl class="facts" id="summary"></dl>
 <ul class="notes" id="notes"></ul>
-</div>
-<div class="download-box">
-<h3>Downloads</h3>
+</section>
+<section class="download-box" aria-labelledby="downloads-title">
+<h3 id="downloads-title">Downloads</h3>
 <ul class="download-list" id="downloads"></ul>
 <details class="more-options" id="downloads-more-box" hidden>
 <summary>All report files (<span id="downloads-more-count">0</span>)</summary>
@@ -183,17 +193,21 @@
 <p class="help">The JSON, SARIF and CSV files are the machine-readable report, for spreadsheets and other programs.</p>
 </details>
 <p class="help">The corrected <span class="mono">.bib</span> applies only corrections backed by registry evidence. The snapshot lets anyone replay this check and get the same result hash.</p>
+</section>
 </div>
-</div>
-<h3 class="report-title" id="report-title">Full report</h3>
+<details class="report-details" id="report-details">
+<summary><h3 class="report-title" id="report-title">Full report</h3> <span class="muted">as saved in report.html</span></summary>
 <iframe id="report-frame" title="CiteProof report" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+</details>
 </div>
 </section>
 
 <aside class="privacy-box" aria-labelledby="privacy-title">
+<div class="section">
 <h2 id="privacy-title">What leaves this computer</h2>
 <p>Your files stay on this computer: nothing from them leaves it except the lookups you start (a DOI, or a title with up to ten author surnames and a year), sent straight to the scholarly registries.</p>
-<section aria-labelledby="limits-title">
+</div>
+<section class="section" aria-labelledby="limits-title">
 <h2 id="limits-title">What the browser edition cannot do</h2>
 <ul class="limits">
 <li>Citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded.</li>
@@ -201,7 +215,7 @@
 <li>The Retraction Watch dataset is not installed here; retractions are still found through Crossref's retraction notices.</li>
 <li>API keys are not sent from the browser; Semantic Scholar is used without a key, so it is slower.</li>
 </ul>
-<p class="install-line">For all features, install CiteProof (<span class="mono">pipx install citeproof</span>), download the app, or use the Docker image.</p>
+<p class="install-line">For all features, install CiteProof (<span class="mono">pipx install citeproof</span>), download the app, or use the Docker image: see <a href="../quick-start.html">Quick start</a>.</p>
 </section>
 </aside>
 </div>
@@ -209,22 +223,14 @@
 </main>
 </div>
 <footer class="site-footer">
-<span id="versions" class="muted">CiteProof browser edition</span>
-<span class="sep" aria-hidden="true">|</span>
-<span class="muted" id="usage-statement">Deterministic, rule-based checks. No cookies, no usage counting.</span>
-<span class="sep" aria-hidden="true">|</span>
-<a href="NOTICE.txt">Third-party software</a>
-<span class="sep" aria-hidden="true">|</span>
-<a href="../">CiteProof website</a>
-<span class="sep" aria-hidden="true">|</span>
-<a href="../quick-start.html">Quick start</a>
-<span class="sep footer-more" aria-hidden="true">|</span>
-<a class="footer-more" href="../metrics.html">Metrics</a>
-<span class="sep footer-more" aria-hidden="true">|</span>
-<a class="footer-more" href="../usage.html">Usage</a>
-<span class="sep footer-more" aria-hidden="true">|</span>
-<a class="footer-more" href="../deployment.html">Deployment</a>
-<p class="tagline muted">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+<ul class="footer-list">
+<li id="versions">CiteProof browser edition</li>
+<li><span class="muted" id="usage-statement">Deterministic, rule-based checks. No cookies, no usage counting.</span></li>
+<li><a href="NOTICE.txt">Third-party software</a></li>
+<li><a href="../">CiteProof website</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
+</ul>
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
 </footer>
 </body>
 </html>

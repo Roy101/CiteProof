@@ -4,31 +4,22 @@ Variables: metrics (MetricDefinition, sorted by key).
 -#}
 {% extends "templates/base.html.j2" %}
 {% import "templates/_macros.html.j2" as m %}
-{% block toc %}
-<nav class="toc" aria-label="Metrics">
-<p class="toc-title">Metrics</p>
-<ul>
-<li><a href="#overview">Overview</a></li>
-{% for m in metrics %}
-<li><a href="#{{ m.key }}">{{ m.name }}</a></li>
-{% endfor %}
-</ul>
-</nav>
-{% endblock %}
 {% block content %}
-{% call m.page_head(kicker, "Metric catalogue") %}
+{% call m.page_head("Metric catalogue", "", root, current) %}
 <p class="lead">The statistics section of every report computes these {{ metrics | length }} metrics. Each is defined by a fixed formula over counted subjects; there are no weighted or composite scores. The catalogue is generated from the metric definitions that ship with CiteProof{% if version %} {{ version }}{% endif %}.</p>
 {% endcall %}
 {% set ns = namespace(items=[("overview", "Overview")]) %}
 {% for metric in metrics %}{% set ns.items = ns.items + [(metric.key, metric.name)] %}{% endfor %}
 {{ m.toc_fold(ns.items, "Metrics") }}
+<div class="doc-grid">
+{{ m.toc_nav(ns.items, "Metrics") }}
 <article class="doc wide">
 <p>Ratios are exact fractions, rounded half to even when printed. A metric whose denominator is zero has no value rather than a made-up one, and subjects whose value cannot be determined are counted separately as <em>excluded (unknown)</em>. Each metric names its populations: the <em>original entries</em> as written in your files, the <em>unique publications</em> after duplicates are merged, or both.</p>
 
 <section class="section" aria-labelledby="overview">
 <h2 id="overview">Overview</h2>
 <div class="table-wrap">
-<table>
+<table class="overview">
 <thead>
 <tr>
 <th scope="col">Metric</th>
@@ -41,7 +32,7 @@ Variables: metrics (MetricDefinition, sorted by key).
 <tbody>
 {% for m in metrics %}
 <tr>
-<th scope="row"><a href="#{{ m.key }}">{{ m.name }}</a></th>
+<th scope="row" class="nowrap"><a href="#{{ m.key }}">{{ m.name }}</a></th>
 <td class="mono">{{ m.key }}</td>
 <td>{{ m.kind }}</td>
 <td>{{ m.unit }}</td>
@@ -84,4 +75,5 @@ Variables: metrics (MetricDefinition, sorted by key).
 </section>
 {% endfor %}
 </article>
+</div>
 {% endblock %}

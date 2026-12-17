@@ -380,6 +380,29 @@ class Repository:
         return f"{self.url}/releases/latest/download/compose.yaml"
 
 
+#: (target, label, archive extension) of the desktop programs attached to each release; the
+#: names are those of packaging/pyinstaller/README.md
+DESKTOP_TARGETS: Final = (
+    ("windows-x64", "Windows (x64)", "zip"),
+    ("macos-arm64", "macOS (Apple silicon)", "zip"),
+    ("macos-x86_64", "macOS (Intel)", "zip"),
+    ("linux-x64", "Linux (x64)", "tar.gz"),
+)
+
+
+def desktop_downloads(repository: Repository | None, version: str | None) -> tuple[tuple[str, str], ...]:
+    """(label, address) of each desktop program of release ``version`` and of its SHA256SUMS,
+    or nothing when there is no repository or the version is not a published release."""
+    if repository is None or version is None:
+        return ()
+    base = f"{repository.url}/releases/download/v{version}"
+    files = tuple(
+        (f"{label}, .{ext}", f"{base}/citeproof-{version}-{target}.{ext}")
+        for target, label, ext in DESKTOP_TARGETS
+    )
+    return (*files, ("SHA256SUMS", f"{base}/SHA256SUMS"))
+
+
 @dataclasses.dataclass(frozen=True, slots=True)
 class CountryCount:
     """Visitors from one country (ISO 3166-1 alpha-2 code) as GoatCounter reports them."""
@@ -1072,6 +1095,33 @@ def _intro_end(tokens: Sequence[Token], start: int) -> int:
     return end
 
 
+_H2 = re.compile(r'(?=<h2 id="([^"]+)">)')
+_H3 = re.compile(r'(?=<h3 id="([^"]+)">)')
+
+
+def _split(html: str, pattern: re.Pattern[str]) -> tuple[str, list[tuple[str, str]]]:
+    """The text before the first match, then (heading id, text from that heading on) pairs."""
+    pieces = pattern.split(html)  # a lookahead with one group: lead, id, piece, id, piece, ...
+    return pieces[0], [(pieces[i], pieces[i + 1].strip()) for i in range(1, len(pieces), 2)]
+
+
+def _sections(body: str) -> str:
+    """Every second-level heading opens a section, as in the app; within a section, each
+    third-level heading and what follows it is a part, and the parts are set side by side on
+    a wide window (``div.parts`` of ``section.part``)."""
+    lead, sections = _split(body, _H2)
+    out = [lead]
+    for anchor, text in sections:
+        head, parts = _split(text, _H3)
+        if parts:
+            inner = "".join(
+                f'<section class="part" aria-labelledby="{a}">\n{h}\n</section>\n' for a, h in parts
+            )
+            text = f'{head.strip()}\n<div class="parts">\n{inner}</div>'
+        out.append(f'<section class="section" aria-labelledby="{anchor}">\n{text}\n</section>\n')
+    return "".join(out)
+
+
 def render_markdown(text: str) -> RenderedMarkdown:
     """Markdown to HTML with heading anchors; the ``#`` heading is the page title."""
     md = _markdown()
@@ -1112,6 +1162,7 @@ def render_markdown(text: str) -> RenderedMarkdown:
     # only the tables Markdown made (a bare <table>) get the scrolling wrapper: a table written
     # as HTML in the page brings its own, and must not have its closing tag wrapped twice
     body = re.sub(r"<table>.*?</table>", r'<div class="table-wrap">\g<0></div>', body, flags=re.S)
+    body = _sections(body)
     return RenderedMarkdown(title=title, body=body, toc=tuple(toc), intro=intro, anchor=anchor_h1)
 
 
@@ -1159,6 +1210,21 @@ class ExampleRun:
     result_hash: str
     as_of: str
     source: str
+    #: (citation key, line of its entry in the example's .bib file), for links to the source
+    key_lines: tuple[tuple[str, int], ...] = ()
+
+
+_BIB_ENTRY: Final = re.compile(r"^\s*@\w+\s*\{\s*([^,\s]+)\s*,")
+
+
+def _entry_lines(text: str) -> tuple[tuple[str, int], ...]:
+    """(key, 1-based line) of each entry of a .bib text, in file order."""
+    found: list[tuple[str, int]] = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        match = _BIB_ENTRY.match(line)
+        if match:
+            found.append((match.group(1), number))
+    return tuple(found)
 
 
 def _scenario_constant(text: str, name: str) -> str:
@@ -1255,6 +1321,7 @@ def example_run(root: Path) -> ExampleRun:
         result_hash=outcome.result_hash,
         as_of=str(outcome.manifest.as_of_date),
         source=f"{EXAMPLE_DIR.as_posix()}/{EXAMPLE_BIB}",
+        key_lines=_entry_lines((golden / EXAMPLE_BIB).read_text(encoding="utf-8")),
     )
 
 
@@ -1442,6 +1509,7 @@ def _context(settings: Settings) -> dict[str, Any]:
     return {
         "version": release_version(citeproof.__version__),
         "repository": settings.repository,
+        "desktop_downloads": desktop_downloads(settings.repository, release_version(citeproof.__version__)),
         "domain": settings.domain,
         "origin": settings.origin,
         "has_browser": settings.browser_dir is not None,

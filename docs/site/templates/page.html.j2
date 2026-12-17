@@ -1,26 +1,19 @@
-{#- A page written in Markdown: body is the rendered HTML without its heading, intro the
-paragraphs right after the heading (the lead), toc the (anchor, label) pairs of its
-second-level headings. -#}
+{#- A page written in Markdown: body is the rendered HTML without its heading (every
+second-level heading opens a section), intro the paragraphs right after the heading (the
+lead), toc the (anchor, label) pairs of its second-level headings. As in the app, the page
+head spans the page; under it the contents list is a column on the left of a wide window and
+a folded list above the page on a narrow one. -#}
 {% extends "templates/base.html.j2" %}
 {% import "templates/_macros.html.j2" as m %}
-{% block toc %}
-{% if toc %}
-<nav class="toc" aria-label="On this page">
-<p class="toc-title">On this page</p>
-<ul>
-{% for anchor, label in toc %}
-<li><a href="#{{ anchor }}">{{ label }}</a></li>
-{% endfor %}
-</ul>
-</nav>
-{% endif %}
-{% endblock %}
 {% block content %}
-{% call m.page_head(kicker, page_title, anchor) %}
+{% call m.page_head(page_title, anchor, root, current) %}
 {{ intro | safe }}
 {% endcall %}
 {{ m.toc_fold(toc) }}
-<article class="doc">
+<div class="doc-grid{% if not toc %} single{% endif %}">
+{{ m.toc_nav(toc) }}
+<article class="doc{% if current == 'faq.html' %} pairs{% endif %}">
 {{ body | safe }}
 </article>
+</div>
 {% endblock %}

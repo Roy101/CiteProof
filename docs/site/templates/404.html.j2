@@ -3,15 +3,28 @@ because the page may be served at any depth. -#}
 {% extends "templates/base.html.j2" %}
 {% import "templates/_macros.html.j2" as m %}
 {% block content %}
-{% call m.page_head(kicker, "Page not found") %}
+{% call m.page_head("Page not found") %}
 <p class="lead">There is no page at this address. It may have moved, or the address may be mistyped.</p>
 {% endcall %}
 <article class="doc">
-<ul class="link-cards">
-<li><a href="{{ root or 'index.html' }}"><span class="card-title">CiteProof home page</span><span class="card-text">What the reference checker does and how to start.</span></a></li>
-<li><a href="{{ root }}quick-start.html"><span class="card-title">Quick start</span><span class="card-text">The browser edition, the desktop app, Docker and the Python package.</span></a></li>
-<li><a href="{{ root }}rules.html"><span class="card-title">Rule reference</span><span class="card-text">Every check CiteProof runs.</span></a></li>
-<li><a href="{{ root }}faq.html"><span class="card-title">Frequently asked questions</span><span class="card-text">Fake or hallucinated citations, verdicts, privacy.</span></a></li>
-</ul>
+<section class="section" aria-labelledby="pages">
+<h2 id="pages">Pages that exist</h2>
+<div class="table-wrap">
+<table class="link-table">
+<thead>
+<tr>
+<th scope="col">Page</th>
+<th scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><a href="{{ root or 'index.html' }}">CiteProof home page</a></th><td>What the reference checker does and how to start.</td></tr>
+<tr><th scope="row"><a href="{{ root }}quick-start.html">Quick start</a></th><td>The browser edition, the desktop app, Docker and the Python package.</td></tr>
+<tr><th scope="row"><a href="{{ root }}rules.html">Rule reference</a></th><td>Every check CiteProof runs.</td></tr>
+<tr><th scope="row"><a href="{{ root }}faq.html">Frequently asked questions</a></th><td>Fake or hallucinated citations, verdicts, privacy.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 </article>
 {% endblock %}

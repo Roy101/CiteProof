@@ -33,18 +33,8 @@ visit_country_count, counting, repository, fmt (number formatter).
 </table>
 </div>
 {% endmacro %}
-{% block toc %}
-<nav class="toc" aria-label="On this page">
-<p class="toc-title">On this page</p>
-<ul>
-<li><a href="#online-use">Online use</a></li>
-<li><a href="#project">Open-source project</a></li>
-<li><a href="#sources">How the numbers are made</a></li>
-</ul>
-</nav>
-{% endblock %}
 {% block content %}
-{% call m.page_head(kicker, "Usage numbers") %}
+{% call m.page_head("Usage numbers", "", root, current) %}
 <p class="lead">How much CiteProof is used, as far as it can be counted honestly.
 {% if usage_day %}
 These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
@@ -53,7 +43,10 @@ No numbers were read when this copy of the website was built.
 {% endif %}
 </p>
 {% endcall %}
-{{ m.toc_fold([("online-use", "Online use"), ("project", "Open-source project"), ("sources", "How the numbers are made")]) }}
+{% set items = [("online-use", "Online use"), ("project", "Open-source project"), ("sources", "How the numbers are made")] %}
+{{ m.toc_fold(items) }}
+<div class="doc-grid">
+{{ m.toc_nav(items) }}
 <article class="doc">
 {% if counting %}
 {% set shown = [(usage.browser_checks, "Online checks finished in the browser edition"), (usage.site_visits, "Visits to this website")] %}
@@ -71,7 +64,7 @@ No numbers were read when this copy of the website was built.
 </ul>
 {% endif %}
 
-<section aria-labelledby="online-use">
+<section class="section" aria-labelledby="online-use">
 <h2 id="online-use">Online use</h2>
 {% if not counting %}
 <p class="notice">This copy of the website counts nothing, so it has no numbers on how the website and the browser edition are used.</p>
@@ -104,7 +97,7 @@ Visits to this website: <span class="muted">not available yet</span>.
 {% endif %}
 </section>
 
-<section aria-labelledby="project">
+<section class="section" aria-labelledby="project">
 <h2 id="project">Open-source project</h2>
 <div class="table-wrap">
 <table>
@@ -146,7 +139,7 @@ Visits to this website: <span class="muted">not available yet</span>.
 </div>
 </section>
 
-<section aria-labelledby="sources">
+<section class="section" aria-labelledby="sources">
 <h2 id="sources">How the numbers are made</h2>
 <ul>
 {% if counting %}
@@ -160,4 +153,5 @@ Visits to this website: <span class="muted">not available yet</span>.
 </ul>
 </section>
 </article>
+</div>
 {% endblock %}

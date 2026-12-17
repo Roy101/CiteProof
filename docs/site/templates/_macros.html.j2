@@ -1,9 +1,15 @@
-{#- The head of a documentation page: the kind of page, its one heading and the lead
-paragraphs (the caller's body). -#}
-{% macro page_head(kicker, title, anchor="") -%}
+{#- The head of a page, as in the desktop app: the breadcrumbs (Home, then this page; left out
+when current is empty), the one heading and the description (the caller's body), closed by the
+thick graphite rule. root is the prefix of every site link, current the file name of the page. -#}
+{% macro page_head(title, anchor="", root="", current="") -%}
 <header class="page-head">
-{% if kicker %}
-<p class="kicker">{{ kicker }}</p>
+{% if current %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="{{ root or './' }}">Home</a></li>
+<li><a href="{{ root }}{{ current }}" aria-current="page">{{ title }}</a></li>
+</ol>
+</nav>
 {% endif %}
 <h1{% if anchor %} id="{{ anchor }}"{% endif %}>{{ title }}</h1>
 {{ caller() }}
@@ -22,5 +28,21 @@ the page is hidden): items are (anchor, label) pairs. -#}
 {% endfor %}
 </ul>
 </details>
+{% endif %}
+{%- endmacro %}
+
+{#- The contents list beside the page, drawn like the app's side lists: a small heading over a
+graphite rule, then one row per section with a hairline under it. items are (anchor, label) or
+(anchor, label, count) tuples; the count is shown on the right like a table figure. -#}
+{% macro toc_nav(items, title="On this page") -%}
+{% if items %}
+<nav class="toc" aria-label="{{ title }}">
+<p class="toc-title">{{ title }}</p>
+<ul>
+{% for item in items %}
+<li><a href="#{{ item[0] }}">{{ item[1] }}</a>{% if item | length > 2 %}<span class="count">{{ item[2] }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
 {% endif %}
 {%- endmacro %}

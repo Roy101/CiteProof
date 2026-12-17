@@ -10,17 +10,17 @@ Not finding a reference is not proof that it does not exist. Many real works are
 
 | Verdict | What it means |
 | --- | --- |
-| `VERIFIED` | a registry record matches the reference, and nothing differs |
-| `VERIFIED_WITH_CORRECTIONS` | it matches, and the differences can be corrected from the record |
-| `METADATA_MISMATCH` | it matches, but a detail that identifies the work differs (for example the authors) |
-| `ID_POINTS_ELSEWHERE` | the DOI or other identifier belongs to a different work |
-| `IDENTIFIER_CONFLICT` | two identifiers of the entry lead to two different works |
-| `HYBRID_SUSPECTED` | details of two different works seem to be mixed in one entry |
-| `AMBIGUOUS` | two different works match about equally well |
-| `UNVERIFIED` | searched, nothing suitable found; this is common for real but unindexed works |
-| `UNRESOLVED` | not enough registries could be reached, or an identifier could not be checked |
-| `LIKELY_FABRICATED` | strong, independent evidence that the work does not exist |
-| `NOT_CHECKED` | no registry could be asked at all (offline, or all unavailable) |
+| <span class="badge tone-verified"><code>VERIFIED</code></span> | a registry record matches the reference, and nothing differs |
+| <span class="badge tone-corrected"><code>VERIFIED_WITH_CORRECTIONS</code></span> | it matches, and the differences can be corrected from the record |
+| <span class="badge tone-warning"><code>METADATA_MISMATCH</code></span> | it matches, but a detail that identifies the work differs (for example the authors) |
+| <span class="badge tone-error"><code>ID_POINTS_ELSEWHERE</code></span> | the DOI or other identifier belongs to a different work |
+| <span class="badge tone-warning"><code>IDENTIFIER_CONFLICT</code></span> | two identifiers of the entry lead to two different works |
+| <span class="badge tone-warning"><code>HYBRID_SUSPECTED</code></span> | details of two different works seem to be mixed in one entry |
+| <span class="badge tone-warning"><code>AMBIGUOUS</code></span> | two different works match about equally well |
+| <span class="badge tone-neutral"><code>UNVERIFIED</code></span> | searched, nothing suitable found; this is common for real but unindexed works |
+| <span class="badge tone-neutral"><code>UNRESOLVED</code></span> | not enough registries could be reached, or an identifier could not be checked |
+| <span class="badge tone-error"><code>LIKELY_FABRICATED</code></span> | strong, independent evidence that the work does not exist |
+| <span class="badge tone-neutral"><code>NOT_CHECKED</code></span> | no registry could be asked at all (offline, or all unavailable) |
 
 `LIKELY_FABRICATED` needs strong signals from at least two independent kinds of evidence, at least one of them other than "a search found nothing", and at least two relevant registries that actually answered. For example: the DOI is unknown to the DOI system itself, *and* two registries searched and found nothing close. "A search found nothing" alone never leads to it, however many registries were searched, and neither does any number of unavailable registries. Kinds of works that fewer than two registries cover (books, theses, reports, software and others) never get this verdict.
 

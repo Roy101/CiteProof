@@ -127,7 +127,8 @@ Or, with uv: `uv tool install citeproof`. The prebuilt packages need macOS 15 or
 ### Python on Linux
 
 ```bash
-sudo apt install pipx        # Debian, Ubuntu; Fedora: sudo dnf install pipx
+# Debian, Ubuntu (on Fedora: sudo dnf install pipx)
+sudo apt install pipx
 pipx ensurepath
 pipx install citeproof
 ```
@@ -141,10 +142,14 @@ If `pipx install citeproof` cannot find the package, download the wheel (`citepr
 From the folder of your paper:
 
 ```bash
-citeproof check refs.bib            # a bibliography
-citeproof check paper.tex           # a LaTeX paper and the bibliography it uses
-citeproof check paper.pdf           # the PDF of a paper
-citeproof serve                     # the web interface, at http://127.0.0.1:8000/
+# a bibliography
+citeproof check refs.bib
+# a LaTeX paper and the bibliography it uses
+citeproof check paper.tex
+# the PDF of a paper
+citeproof check paper.pdf
+# the web interface, at http://127.0.0.1:8000/
+citeproof serve
 ```
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof --help` lists every command.
@@ -163,9 +168,12 @@ Without them those checks say "unavailable"; nothing else changes. `citeproof en
 Registry lookups work without any account. Setting a contact email gives you the registries' faster "polite" service. It is sent only to the registries that ask for one, and only when you set it:
 
 ```bash
-citeproof config show                                   # where your configuration lives
-export CITEPROOF_CONTACT_EMAIL=you@example.org          # Linux and macOS
-$env:CITEPROOF_CONTACT_EMAIL = "you@example.org"        # Windows PowerShell
+# where your configuration lives
+citeproof config show
+# Linux and macOS
+export CITEPROOF_CONTACT_EMAIL=you@example.org
+# Windows PowerShell
+$env:CITEPROOF_CONTACT_EMAIL = "you@example.org"
 ```
 
 The web interface has the same setting on its **Settings** page.

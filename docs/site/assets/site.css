@@ -1,48 +1,77 @@
 /* CiteProof website: additions to citeproof.css (the visual system of the report, the web
- * interface and the browser edition) for the documentation pages.
+ * interface and the browser edition) for the website.
  *
- * The same tokens and the same layout: a graphite bar with the current page underlined in
- * blue, one strict left edge, a thick graphite rule above every section, large figures beside
- * their labels, dense tables with a graphite head rule. Blue (--accent) only marks links, the
- * primary action, the focus ring and the current page. Every colour is a token of
- * citeproof.css (no colour literals here), so scripts/check_contrast.py checks this file with
- * the same values. Sizes that have no token are written as literals. Radius at most 4px, flat
- * fills, no shadows, no motion. The fonts come from fonts.css (a separate file, so the page
- * for a missing address can inline these rules and fall back to the system fonts).
+ * The website is drawn like the desktop app (src/citeproof/web: citeproof.css with app.css):
+ * the same graphite bar with the current page underlined in blue, the same page frame and
+ * gutters, the same page head (breadcrumbs, heading, description, thick graphite rule), the
+ * same sections, tables, chips and buttons. Blue (--accent) only marks links, the primary
+ * action, the focus ring and the current page. Every colour is a token of citeproof.css (no
+ * colour literals here), so scripts/check_contrast.py checks this file with the same values.
+ * Sizes that have no token are written as literals. Radius at most 4px, flat fills, no
+ * shadows, no motion. The fonts come from fonts.css (a separate file, so the page for a
+ * missing address can inline these rules and fall back to the system fonts).
+ *
+ * Three parts, in this order: Shell (the bar, the page frame, the page head and the footer of
+ * every page), Docs pages (the documentation, reference and usage pages) and Home.
  */
 
-/* ---------------------------------------------------------------- header and navigation */
-.site-header {
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 0 24px;
+/* == Shell == */
+
+/* ---------------------------------------------------------------- page frame */
+/* The bar, the page and the footer share one left and one right edge: the app's gutter
+   (24px, 16px on a phone) from the window edge, up to a frame of 1920px that is centred on
+   a wider screen. */
+.site-header,
+.site-footer {
+  padding-right: calc(max(0px, (100% - 1920px) / 2) + var(--gutter));
+  padding-left: calc(max(0px, (100% - 1920px) / 2) + var(--gutter));
 }
 
-.site-header .product {
-  display: flex;
-  align-items: center;
-  font-size: 20px;
+.layout {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main {
+  padding: 24px 0 48px;
+}
+
+/* the last block of a page leaves the space before the footer to main alone */
+main > :last-child,
+.home > :last-child,
+.doc > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- app bar */
+/* the bar of app.css: the name, the pages (the current one underlined), and on the right the
+   source code and the way into the browser edition, drawn like the app's chip */
+.site-header {
+  gap: 4px 24px;
 }
 
 .topnav {
   display: flex;
+  align-self: stretch;
 }
 
 .topnav ul {
   display: flex;
-  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* the header is the graphite bar of citeproof.css: white links, the current page underlined */
 .site-header .topnav a {
   display: flex;
   align-items: center;
-  min-height: 56px;
-  padding: 0 10px;
-  font-weight: 600;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
   color: var(--bar-text);
   background-color: var(--bar);
   text-decoration: none;
@@ -61,16 +90,34 @@
   border-bottom-color: var(--bar-accent);
 }
 
+/* the rows of the bar clip nothing, but the ring is drawn inside the link like the app's */
+.site-header .topnav a:focus-visible {
+  outline-offset: -2px;
+}
+
 .header-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   margin-left: auto;
+  font-size: var(--text-sm);
 }
 
-/* the link to the browser edition in the bar: a white outline, so the landing page keeps a
-   single blue primary action */
+.site-header .repo-link {
+  color: var(--bar-muted);
+  background-color: var(--bar);
+  text-decoration: none;
+}
+
+.site-header .repo-link:hover {
+  color: var(--bar-text);
+  text-decoration: underline;
+}
+
+/* the link to the browser edition: the app's chip on the bar (a white outline on graphite),
+   so the page keeps a single blue primary action */
 .site-header .button.primary {
+  position: relative;
   color: var(--bar-text);
   background-color: var(--bar);
   border-color: var(--bar-muted);
@@ -82,8 +129,115 @@
   border-color: var(--bar-text);
 }
 
+.site-header .button.small {
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* Below a wide screen the bar has two rows, like the app on a phone: the name and the right
+   side, then the pages in a row of their own on the strict left edge. */
+@media (max-width: 1099px) {
+  .site-header {
+    gap: 0 16px;
+  }
+
+  .site-header .product {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  .topnav {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .topnav ul {
+    flex-wrap: wrap;
+  }
+
+  .site-header .topnav a {
+    min-height: 44px;
+  }
+
+  /* the first page name keeps the strict left edge; its underline starts 4px before it */
+  .site-header .topnav li:first-child a {
+    margin-left: -4px;
+    padding-left: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------- page head */
+/* as in the app: the breadcrumbs, the heading, its one-line description, then the thick
+   graphite rule that opens the page */
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--slate);
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 4px;
+  color: var(--slate);
+}
+
+.breadcrumbs a {
+  color: var(--slate);
+}
+
+.breadcrumbs a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page-head {
+  margin: 0 0 32px;
+  padding: 0 0 16px;
+  border-bottom: var(--rule-strong) solid var(--ink);
+}
+
+.page-head h1 {
+  margin: 0 0 6px;
+}
+
+.page-head p {
+  max-width: 80ch;
+  margin: 0 0 6px;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--slate);
+}
+
+.page-head p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- footer */
+/* the app's footer: one row of short items under the thick rule, then the closing line */
 .site-footer {
-  padding: 24px var(--gutter) 32px;
+  margin-top: 0;
+  padding-top: 16px;
+  padding-bottom: 32px;
+}
+
+.footer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-footer p {
@@ -95,30 +249,211 @@
   color: var(--slate);
 }
 
-/* ---------------------------------------------------------------- contents column */
+.site-footer .tagline {
+  margin-top: 8px;
+}
+
+/* every link a finger has to hit is at least 44px tall below a wide screen and on any touch
+   screen: the bar's chip and source link, the breadcrumbs, the folded contents list and the
+   footer */
+@media (max-width: 1099px), (pointer: coarse) {
+  .footer-list {
+    align-items: center;
+  }
+
+  .site-header .button.small,
+  .site-header .repo-link,
+  .breadcrumbs a,
+  .footer-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-header .button.small {
+    padding: 0 12px;
+  }
+
+  .breadcrumbs ol {
+    align-items: center;
+    margin-top: -12px;
+    margin-bottom: 0;
+  }
+
+}
+
+/* ---------------------------------------------------------------- narrow windows */
+/* The app's phone bar: the name and the chip, then every page in rows under them, the
+   current one underlined. Every link a finger has to hit is at least 44px tall. */
+@media (max-width: 720px) {
+  .topnav {
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .topnav ul {
+    flex-wrap: wrap;
+    padding: 0 var(--gutter);
+  }
+
+  .site-header .topnav a {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: var(--text-base);
+  }
+
+  .site-header .topnav li:first-child a {
+    margin-left: -4px;
+    padding-left: 4px;
+  }
+
+  .site-header .product {
+    min-height: 56px;
+  }
+
+  .header-meta .repo-link {
+    display: none;
+  }
+
+  /* the chip keeps its look and grows to a finger's size */
+  .site-header .button.small {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  main {
+    padding: 16px 0 32px;
+  }
+
+  .page-head {
+    margin-bottom: 24px;
+  }
+
+  .footer-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .footer-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* == Docs pages == */
+
+/* The documentation, reference and usage pages are app pages: the page head spans the page
+   (shell), then the page grid. On a wide window the contents list is a column on the left,
+   like the app's side lists (a small heading over a graphite rule, one row per section with a
+   hairline under it), and the page uses the rest of the width: sections open with the app's
+   thick rule, tables run across the whole column like the app's tables, the parts of a
+   section (one per operating system, say) stand side by side, and running text keeps a
+   readable measure. Below 1100px the list folds above the page. */
+
+/* ---------------------------------------------------------------- page grid */
+.doc-grid {
+  display: block;
+}
+
+.doc-grid > .toc {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .doc-grid {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 0 48px;
+    align-items: start;
+  }
+
+  .doc-grid.single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-grid > .toc {
+    display: block;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .toc-fold {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  .doc-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 0 56px;
+  }
+}
+
+/* ---------------------------------------------------------------- contents list */
+/* the head of the list is a table head of the app: small bold type on a 2px graphite rule */
 .toc-title {
-  margin: 0 0 6px;
-  font-size: var(--text-sm);
+  margin: 0;
+  padding: 0 0 5px;
+  font-size: var(--text-xs);
   font-weight: 700;
+  line-height: 1.45;
   color: var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
 }
 
-.toc .count {
-  font-weight: 400;
+.doc-grid > .toc li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.toc a {
+.doc-grid > .toc a {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 0;
   font-size: var(--text-base);
+  line-height: 1.35;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-/* the folded contents list of a phone; the column beside the page is used above that width */
+.doc-grid > .toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.doc-grid > .toc a:focus-visible {
+  outline-offset: -2px;
+}
+
+.doc-grid > .toc .count {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the folded list of a narrow window: the app's disclosure, with rows like the column's */
 .toc-fold {
   margin: -16px 0 24px;
-  padding: 8px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
 .toc-fold > summary {
+  padding: 8px 0;
   font-weight: 700;
   color: var(--ink);
   cursor: pointer;
@@ -130,148 +465,55 @@
 }
 
 .toc-fold ul {
-  margin: 8px 0 0;
+  margin: 0 0 8px;
   padding: 0;
   list-style: none;
+  columns: 2 240px;
+  column-gap: 32px;
 }
 
 .toc-fold li {
-  padding: 4px 0;
+  padding: 0;
+  break-inside: avoid;
+  border-top: 1px solid var(--hairline);
 }
 
 .toc-fold a {
+  display: block;
+  padding: 6px 0;
   color: var(--ink);
+  text-decoration: none;
 }
 
-@media (min-width: 721px) {
-  .toc-fold {
-    display: none;
-  }
-}
-
-/* the pages of the bar that a phone lists in the footer instead */
-.footer-nav {
-  display: none;
-}
-
-.footer-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 0 0 8px;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-nav a {
-  font-weight: 600;
-}
-
-/* ---------------------------------------------------------------- page head */
-/* the kind of page, its heading and its lead, closed by the thick graphite rule */
-.page-head {
-  margin: 0 0 32px;
-  padding: 8px 0 20px;
-  border-bottom: var(--rule-strong) solid var(--ink);
-}
-
-.kicker {
-  margin: 0 0 8px;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--slate);
-}
-
-.page-head h1 {
-  margin: 0 0 12px;
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
-.page-head .lead {
-  max-width: 64ch;
-  margin: 0 0 8px;
-  font-size: 18px;
-  line-height: 1.45;
-}
-
-.page-head .lead:last-child {
-  margin-bottom: 0;
+.toc-fold a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 /* ---------------------------------------------------------------- page column */
-/* The page runs from the left to the right gutter of the bar, like the app: rules, tables and
-   code use the whole column, running text keeps a readable measure. */
+/* running text: 15px on the app's 1.45 leading, at most 720px a line (about 90 characters);
+   tables, code, numbered steps, the parts of a section and the section rules use the whole
+   column, so every rule and table of a page ends on the same right edge */
 .doc {
+  min-width: 0;
   font-size: 15px;
+  line-height: 1.5;
 }
 
 .doc p,
-.doc li,
-.doc blockquote {
-  max-width: 72ch;
-}
-
-.doc table,
-.doc .table-wrap,
-.doc li {
-  font-size: var(--text-base);
+.doc ul,
+.doc blockquote,
+.doc h3 {
+  max-width: 720px;
 }
 
 .doc p {
   margin: 0 0 12px;
 }
 
-/* every second-level heading of a page starts a section: the thick graphite rule */
-.doc h2 {
-  margin-top: 48px;
-  padding-top: 12px;
-  font-size: 24px;
-  font-stretch: var(--stretch-display);
-  letter-spacing: -0.01em;
-  border-top: var(--rule-strong) solid var(--ink);
-  scroll-margin-top: 8px;
-}
-
-/* the page head already ends in the thick rule: the first section does not repeat it */
-.doc > h2:first-child {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.doc > .section:first-child {
-  margin-top: 0;
-}
-
-.doc > section:first-child > h2:first-child {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.doc .section > h2 {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.doc .section {
-  margin-top: 48px;
-}
-
-.doc h3 {
-  margin-top: 28px;
-  font-size: var(--text-md);
-  font-weight: 800;
-}
-
 .doc ul {
   margin: 0 0 12px;
-  padding-left: 24px;
+  padding-left: 20px;
 }
 
 .doc li {
@@ -282,56 +524,192 @@
   margin: 0 0 4px;
 }
 
-/* numbered steps: the number as a bold figure in its own gutter */
+.doc strong {
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- sections */
+/* every second-level heading opens a section with the app's thick graphite rule; the page
+   head already ends in one, so the first section does not repeat it */
+.doc .section {
+  margin: 40px 0 0;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.doc > .section:first-child,
+.doc > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc h2 {
+  margin: 0 0 12px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  scroll-margin-top: 16px;
+}
+
+/* a heading written straight into a page (no section around it) opens one too */
+.doc > h2 {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+/* the number of rows of a catalogue section, like the counts of the app's tabs */
+.doc h2 .count,
+.doc h2 .muted {
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.doc h3 {
+  margin: 24px 0 8px;
+  font-size: var(--text-md);
+  font-weight: 700;
+  scroll-margin-top: 16px;
+}
+
+/* the parts of a section: the app's form groups, a 2px graphite rule over a 16px heading;
+   side by side on a wide window */
+.parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 40px;
+  margin: 16px 0 0;
+}
+
+.part {
+  min-width: 0;
+  padding-top: 8px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.doc .part > h3 {
+  margin-top: 0;
+}
+
+/* steps right under the heading of a part: the part's rule is already there */
+.part > h3 + ol {
+  border-top: 1px solid var(--hairline);
+}
+
+.part > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1100px) {
+  .parts {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  }
+}
+
+/* with three parts a row (from about 1700px), a part left alone after a full row (the first
+   check after the three systems) takes the whole row instead of a third of it */
+@media (min-width: 1700px) {
+  .part:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* questions and answers: on a wide window the question stands on the left of its answer,
+   like the label column of the app's facts lists; each pair keeps the section rule */
+@media (min-width: 1400px) {
+  .doc.pairs > .section {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 0 40px;
+    align-items: start;
+  }
+
+  .doc.pairs > .section > * {
+    grid-column: 2;
+  }
+
+  .doc.pairs > .section > h2 {
+    grid-row: 1 / span 40;
+    grid-column: 1;
+    font-size: var(--text-md);
+    line-height: 1.35;
+  }
+}
+
+@media (min-width: 1600px) {
+  .doc.pairs > .section {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: 0 56px;
+  }
+}
+
+/* ---------------------------------------------------------------- steps */
+/* numbered steps are rows of the app's tables: a graphite rule over them, a hairline under
+   each, the number as a bold figure in its own column */
 .doc ol {
   margin: 0 0 16px;
-  padding-left: 0;
+  padding: 0;
   list-style: none;
   counter-reset: step;
+  border-top: var(--rule) solid var(--ink);
 }
 
 .doc ol > li {
   position: relative;
   margin: 0;
-  padding: 6px 0 6px 28px;
+  padding: 6px max(0px, 100% - 760px) 6px 28px;
   border-bottom: 1px solid var(--hairline);
   counter-increment: step;
 }
 
-.doc ol > li:first-child {
-  border-top: var(--rule) solid var(--ink);
-}
-
 .doc ol > li::before {
   position: absolute;
+  top: 6px;
   left: 0;
-  content: counter(step) ".";
-  font-size: 15px;
+  content: counter(step);
   font-weight: 800;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
+/* ---------------------------------------------------------------- code */
+/* the app's mono: JetBrains Mono at 13px; a block is a flat well, a word in a sentence a
+   light chip of the same surface */
 .doc pre {
   margin: 0 0 16px;
-  padding: 12px 16px;
+  padding: 10px 12px;
   font-size: var(--text-sm);
+  line-height: 1.55;
   white-space: pre;
   overflow-wrap: normal;
   overflow-x: auto;
   color: var(--ink);
   background-color: var(--surface);
-  border-left: var(--rule) solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
 }
 
 .doc li > pre {
-  margin-top: 4px;
+  margin: 6px 0 4px;
 }
 
 .doc code {
-  padding: 0 4px;
+  padding: 0 3px;
+  font-size: var(--text-sm);
   background-color: var(--surface);
   border-radius: var(--radius);
+}
+
+.doc pre code,
+.doc th code,
+.badge code {
+  padding: 0;
+  font-size: inherit;
+  background: none;
+  border: 0;
 }
 
 @media (min-width: 721px) {
@@ -342,400 +720,53 @@
   }
 }
 
-@media (max-width: 720px) {
-  .doc code {
-    overflow-wrap: anywhere;
-  }
+/* ---------------------------------------------------------------- tables */
+/* the app's tables: 14px rows, a 12px bold head on a 2px graphite rule, hairlines between
+   rows, across the whole column (up to 1280px for the tables of a running text) */
+.table-wrap {
+  overflow-x: auto;
 }
 
-.doc pre code,
-.doc th code,
-.badge code {
-  padding: 0;
-  background: none;
-  border: 0;
+.doc .table-wrap {
+  margin: 4px 0 16px;
+  font-size: var(--text-base);
+  line-height: 1.45;
 }
 
-/* tables of the documentation: the first column carries the weight */
-.doc tbody td:first-child,
+/* every table runs across the column, like the app's tables across the page frame */
+.doc table {
+  width: 100%;
+}
+
+/* a table that opens the page: its head row lines up with the head of the contents list */
+.doc > .table-wrap:first-child {
+  margin-top: 0;
+}
+
+.doc > .table-wrap:first-child thead th {
+  height: auto;
+  padding-top: 0;
+}
+
 .doc tbody th[scope="row"] {
   font-weight: 600;
 }
 
 .doc td code {
-  font-size: var(--text-sm);
-}
-
-/* a quotation in a page is a callout: a graphite rule over it, no fill */
-.doc blockquote,
-.callout {
-  margin: 0 0 16px;
-  padding: 10px 0 0;
-  color: var(--ink);
-  border-top: var(--rule) solid var(--ink);
-}
-
-.doc blockquote p:last-child,
-.callout p:last-child {
-  margin-bottom: 0;
-}
-
-.callout.tone-error {
-  color: var(--ink);
-  border-top-color: var(--error);
-}
-
-.center {
-  text-align: center;
-}
-
-.small {
-  font-size: var(--text-xs);
-}
-
-.lead {
-  max-width: 72ch;
-  font-size: var(--text-md);
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.meta {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--text-xs);
-  color: var(--slate);
-}
-
-/* a neutral notice: a graphite rule over it, like a callout */
-.notice {
-  max-width: 72ch;
-  margin: 16px 0 0;
-  padding: 8px 0 0;
-  color: var(--ink);
-  border-top: var(--rule) solid var(--ink);
-  border-radius: 0;
-}
-
-.checklist {
-  margin: 0 0 12px;
-  padding-left: 20px;
-}
-
-.checklist li {
-  margin: 4px 0;
-}
-
-/* ---------------------------------------------------------------- landing page: first screen */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 48px;
-  margin: 16px 0 48px;
-}
-
-.hero > * {
-  min-width: 0;
-}
-
-/* the one display heading of the site: wide Archivo */
-.display {
-  max-width: 18ch;
-  margin: 0 0 20px;
-  font-size: 52px;
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.hero .lead {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.hero-detail {
-  max-width: 62ch;
-  margin: 0 0 24px;
-  font-size: 15px;
-  color: var(--ink);
-}
-
-.hero-actions {
-  margin: 0 0 24px;
-}
-
-.hero-actions .button.primary {
-  min-height: 48px;
-  padding: 10px 28px;
-  font-size: 18px;
-}
-
-.install-links {
-  margin-top: 12px;
-}
-
-.install-label {
-  margin-right: 4px;
-  font-weight: 600;
-  color: var(--slate);
-}
-
-/* three promises in one line each, between graphite and hairline rules */
-.hero-facts {
-  max-width: 62ch;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--rule) solid var(--ink);
-}
-
-.hero-facts li {
-  padding: 7px 0;
-  font-weight: 600;
-  border-bottom: 1px solid var(--hairline);
-}
-
-/* the start of the real example, beside the heading: its sentence and its first board rows.
-   Below a wide screen it would sit right above the full example, so it is left out there. */
-.hero-example {
-  display: none;
-  padding-top: 12px;
-  border-top: var(--rule-strong) solid var(--ink);
-}
-
-.hero-example-tag {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  margin: 0 0 12px;
-  font-size: var(--text-sm);
-}
-
-.hero-example .headline {
-  margin-bottom: 16px;
-  font-size: 28px;
-}
-
-.hero-tally {
-  border-top: var(--rule) solid var(--ink);
-}
-
-.hero-example-more {
-  margin: 12px 0 0;
-  font-weight: 700;
-}
-
-/* ---------------------------------------------------------------- landing page: sections */
-/* one heading scale on the home page: every section heading is larger than its cards */
-.landing .section {
-  margin-bottom: 56px;
-}
-
-.landing .section > h2,
-.landing .split-key > h2 {
-  margin-bottom: 16px;
-  font-size: 30px;
-  font-stretch: var(--stretch-display);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
-/* ---------------------------------------------------------------- landing page: example run */
-.example > h2 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.example-caption {
-  max-width: 100ch;
-  margin: 0 0 24px;
-  font-size: var(--text-sm);
-}
-
-.example-board .tally-title {
-  margin-top: 0;
-}
-
-.example-board .tally-col {
-  margin-bottom: 24px;
-}
-
-.next-step {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.example-board > .summary {
-  margin-bottom: 24px;
-}
-
-/* affected citation keys: one per line, never broken inside a key */
-.keys {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.keys li {
-  margin: 0;
-}
-
-.keys code {
-  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
-table.outputs th[scope="row"] {
-  width: 36%;
-  font-weight: 700;
-}
-
-table.outputs code {
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------- landing page: what it catches */
-.catches {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px 32px;
-  margin: 8px 0 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.catches li {
-  padding-top: 12px;
-  border-top: var(--rule-strong) solid var(--ink);
-}
-
-.catch-title {
-  margin: 0 0 6px;
-  font-size: var(--text-lg);
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-  line-height: 1.15;
-}
-
-.catch-text {
+/* a second line in a cell (the kind of a registry, say) sits close under the first */
+.doc td .small,
+.doc th .small {
   display: block;
-  max-width: 48ch;
-}
-
-.catches .badge {
-  margin-top: 8px;
-}
-
-.section-intro {
-  color: var(--ink);
-}
-
-/* ---------------------------------------------------------------- landing page: fake citations */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px 48px;
-}
-
-.split > * {
-  min-width: 0;
-}
-
-.split .lead {
-  font-size: 18px;
-  line-height: 1.45;
-}
-
-.callout {
-  max-width: 72ch;
-  padding: 14px 20px;
-  font-size: 15px;
-}
-
-/* ---------------------------------------------------------------- landing page: promises */
-/* four columns under one graphite rule, separated by hairlines */
-.promises {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-top: var(--rule) solid var(--ink);
-}
-
-.promises > .panel {
-  margin: 0;
-  padding: 14px 0 16px;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.promises > .panel:last-child {
-  border-bottom: 0;
-}
-
-.promises > .panel > h3 {
-  margin-bottom: 8px;
-  font-size: var(--text-lg);
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-}
-
-.panel p:last-child {
-  margin-bottom: 0;
-}
-
-/* ---------------------------------------------------------------- link buttons */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.button.small {
-  min-height: 28px;
-  padding: 2px 12px;
-  font-size: var(--text-sm);
-}
-
-/* ---------------------------------------------------------------- editions, rule and metric tables */
-.table-wrap {
-  overflow-x: auto;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* six columns stay readable on a phone: the table scrolls inside its wrapper instead */
 table.providers {
   min-width: 640px;
-}
-
-table.editions th[scope="row"] {
-  font-size: var(--text-md);
-  font-weight: 800;
-}
-
-/* the edition that needs nothing installed carries a small graphite tag */
-.tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 6px;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  line-height: 18px;
-  vertical-align: 2px;
-  color: var(--paper);
-  background-color: var(--ink);
-  border-radius: var(--radius);
-}
-
-.start-link {
-  font-weight: 700;
 }
 
 table.rules {
@@ -751,49 +782,121 @@ table.rules col.c-severity {
 }
 
 table.rules col.c-evidence {
-  width: 180px;
+  width: 200px;
 }
 
 table.rules col.c-correction {
-  width: 220px;
+  width: 240px;
 }
 
-table.rules th[scope="row"] {
-  min-width: 150px;
-  vertical-align: top;
-}
-
+table.rules th[scope="row"],
 table.rules td {
   vertical-align: top;
 }
 
-table.rules tr:target > th,
-table.rules tr:target > td {
-  background-color: var(--surface-strong);
+table.rules th[scope="row"] {
+  font-weight: 400;
 }
 
-.doc h2 .muted {
-  font-size: var(--text-lg);
-  font-weight: 600;
+table.rules tr:target > th,
+table.rules tr:target > td {
+  background-color: var(--accent-tint);
+}
+
+.meta {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
   color: var(--slate);
 }
 
 .metric dl.facts {
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+
+/* ---------------------------------------------------------------- notices */
+/* the app's notice: a band on the left, the text stays graphite; a quotation in a page is one */
+.notice,
+.callout,
+.doc blockquote {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--hairline);
+  border-left: var(--rule-strong) solid var(--slate);
+  border-radius: 0;
+}
+
+.notice,
+.callout {
+  max-width: 720px;
+}
+
+.callout.tone-error {
+  background-color: var(--error-tint);
+  border-color: var(--error-tint);
+  border-left-color: var(--error);
+}
+
+.doc blockquote p:last-child,
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.checklist {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.checklist li {
+  margin: 4px 0;
+}
+
+/* ---------------------------------------------------------------- shared small parts */
+.center {
+  text-align: center;
+}
+
+.small {
+  font-size: var(--text-xs);
+}
+
+.lead {
+  max-width: 72ch;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.button.small {
+  min-height: 28px;
+  padding: 2px 12px;
+  font-size: var(--text-sm);
 }
 
 /* ---------------------------------------------------------------- usage figures */
+/* the app's numbers board laid flat: a big figure and its label per cell, hairlines between */
 .figures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px 32px;
-  margin: 0 0 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 32px;
+  margin: 0 0 32px;
   padding: 0;
   list-style: none;
+  border-top: var(--rule) solid var(--ink);
 }
 
 .doc .figures,
 .doc .link-cards {
+  max-width: none;
   padding-left: 0;
 }
 
@@ -804,8 +907,8 @@ table.rules tr:target > td {
   gap: 12px;
   max-width: none;
   margin: 0;
-  padding-top: 10px;
-  border-top: var(--rule-strong) solid var(--ink);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .figure {
@@ -821,7 +924,7 @@ table.rules tr:target > td {
   display: flex;
   align-items: flex-end;
   min-height: 40px;
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--slate);
 }
 
@@ -831,280 +934,83 @@ table.rules tr:target > td {
   font-weight: 600;
 }
 
-/* ---------------------------------------------------------------- page not found */
+/* ---------------------------------------------------------------- lists of links */
+/* a list of pages, as rows of the app's tables (also used by the page for a missing address) */
 .link-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px 32px;
-  max-width: 880px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.doc .link-cards li {
-  max-width: none;
-  margin: 0;
-}
-
-.link-cards a {
-  display: block;
-  height: 100%;
-  padding: 10px 0 12px;
-  color: var(--ink);
-  background-color: var(--paper);
-  text-decoration: none;
   border-top: var(--rule) solid var(--ink);
+}
+
+.link-cards li {
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .link-cards .card-title {
   display: block;
-  margin-bottom: 4px;
-  font-size: var(--text-md);
-  font-weight: 800;
-  color: var(--accent);
-  background-color: var(--paper);
-}
-
-.link-cards a:hover .card-title {
-  text-decoration: underline;
+  font-weight: 700;
 }
 
 .link-cards .card-text {
   display: block;
-  font-size: var(--text-base);
+  color: var(--ink);
 }
 
-/* ---------------------------------------------------------------- medium windows */
-@media (min-width: 721px) {
-  .catches,
-  .promises,
-  .link-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .promises > .panel {
-    padding: 14px 20px 16px;
-    border-bottom: 0;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .promises > .panel:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
+.link-table th[scope="row"] {
+  width: 280px;
 }
 
-/* below a wide screen the contents list goes above the page, as on a phone */
-@media (max-width: 1099px) {
-  .layout {
-    flex-direction: column;
-    align-items: stretch;
+/* ---------------------------------------------------------------- touch-sized docs links */
+/* below a wide screen and on any touch screen: the folded contents list and the links that
+   stand alone in a table cell are at least 44px tall */
+@media (max-width: 1099px), (pointer: coarse) {
+  .toc-fold > summary {
+    padding: 11px 0;
   }
 
-  .toc {
-    position: static;
-    flex: none;
-    max-height: none;
-    padding: 10px var(--gutter);
-    border-right: 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .toc ul {
+  .toc-fold a {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
   }
 
-  .toc li {
-    justify-content: flex-start;
-  }
-}
-
-/* ---------------------------------------------------------------- wide windows */
-@media (min-width: 1100px) {
-  /* the hairline between the contents list and the page runs the full height of the page */
-  .toc {
-    border-right: 0;
-  }
-
-  .toc + main {
-    border-left: 1px solid var(--hairline);
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .hero-example {
-    display: block;
-    margin-top: 8px;
-  }
-
-  .catches {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .split {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
-
-  .split .callout {
-    margin-top: 52px;
-  }
-
-  .promises {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .promises > .panel:nth-child(odd) {
-    padding-left: 20px;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .promises > .panel:first-child {
-    padding-left: 0;
-    border-left: 0;
+  table.data td.guide a,
+  table.providers td:last-child a,
+  .doc td > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
-/* ---------------------------------------------------------------- narrow windows */
+/* ---------------------------------------------------------------- narrow windows (docs) */
 @media (max-width: 720px) {
-  .site-footer {
-    padding: 12px;
+  /* a code block wraps between words instead of hiding its end behind a scroll bar */
+  .doc pre {
+    white-space: pre-wrap;
   }
 
-  main {
-    padding: 12px 12px 32px;
+  /* a command in a table cell wraps between its words rather than widen the table */
+  .doc td code {
+    white-space: normal;
+    overflow-wrap: normal;
   }
 
-  .site-header {
-    padding: 0 12px;
+  .doc {
+    font-size: var(--text-base);
   }
 
-  /* the pages wrap onto a second row under the bar, so every page name stays visible */
-  .topnav {
-    order: 3;
-    width: calc(100% + 24px);
-    margin: 0 -12px;
+  .doc .section,
+  .doc > h2 {
+    margin-top: 32px;
   }
 
-  .topnav ul {
-    flex-wrap: wrap;
-    padding: 0 4px;
-  }
-
-  .topnav li.nav-more {
-    display: none;
-  }
-
-  .footer-nav {
-    display: block;
-  }
-
-  .toc {
-    display: none;
-  }
-
-  .site-header .product {
-    min-height: 48px;
-  }
-
-  .site-header .topnav a {
-    min-height: 36px;
-    padding: 0 8px;
-    white-space: nowrap;
-  }
-
-  .header-meta {
-    margin-left: auto;
-  }
-
-  .page-head {
-    margin-bottom: 24px;
-    padding: 4px 0 16px;
-  }
-
-  .kicker {
-    font-size: var(--text-xs);
-  }
-
-  .page-head h1 {
-    font-size: var(--text-xl);
-  }
-
-  .page-head .lead {
-    font-size: var(--text-md);
-  }
-
-  .doc h2 {
-    margin-top: 36px;
-    font-size: var(--text-lg);
-  }
-
-  .display {
-    font-size: 32px;
-  }
-
-  .hero {
-    margin-top: 4px;
-  }
-
-  .hero .lead,
-  .split .lead {
-    font-size: var(--text-md);
-  }
-
-  .landing .section > h2,
-  .landing .split-key > h2 {
-    font-size: 24px;
-  }
-
-  .hero-example .headline {
-    font-size: 22px;
-  }
-
-  /* a finding of the example becomes a block: the finding, then its count and keys */
-  .example-board table.findings thead {
-    display: none;
-  }
-
-  .example-board table.findings tbody,
-  .example-board table.findings tr,
-  .example-board table.findings th[scope="row"],
-  .example-board table.findings td {
-    display: block;
-    width: auto;
-    height: auto;
-    border-bottom: 0;
-  }
-
-  .example-board table.findings tr {
-    padding: 6px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .example-board table.findings th[scope="row"],
-  .example-board table.findings td {
-    padding: 2px 0;
-    text-align: left;
-  }
-
-  .example-board table.findings td[data-label]::before {
-    content: attr(data-label) ": ";
-    color: var(--slate);
-  }
-
-  .example-board .keys {
-    display: inline;
-  }
-
-  .example-board .keys li {
-    display: inline-block;
-    margin-right: 12px;
+  .doc code {
+    overflow-wrap: anywhere;
   }
 
   .figure {
@@ -1112,11 +1018,74 @@ table.rules tr:target > td {
   }
 
   .metric dl.facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .metric dl.facts dd {
-    margin-bottom: 6px;
+  .metric dl.facts dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .link-table th[scope="row"] {
+    width: auto;
+  }
+
+  /* the registry table: each registry becomes a block, its name then its labelled lines */
+  table.providers {
+    min-width: 0;
+  }
+
+  table.providers thead {
+    display: none;
+  }
+
+  table.providers tbody,
+  table.providers tr,
+  table.providers th[scope="row"],
+  table.providers td {
+    display: block;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  table.providers tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  table.providers tbody tr:first-child {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  table.providers th[scope="row"],
+  table.providers td {
+    padding: 2px 0;
+  }
+
+  table.providers th[scope="row"] br {
+    display: none;
+  }
+
+  table.providers th[scope="row"] .small {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  table.providers td a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  table.providers td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-family: var(--font-sans);
+    color: var(--slate);
+  }
+
+  /* likewise the overview of the metrics, so a formula stays on one or two lines */
+  table.overview {
+    min-width: 960px;
   }
 
   .actions .button {
@@ -1125,53 +1094,8 @@ table.rules tr:target > td {
     text-align: center;
   }
 
-  .install-links .button {
-    min-height: 40px;
-  }
-
-  .install-label {
-    flex: 1 1 100%;
-  }
-
   .button.small {
     flex: none;
-  }
-
-  /* each edition of the landing page becomes a block with labelled lines */
-  table.editions thead {
-    display: none;
-  }
-
-  table.editions tbody,
-  table.editions tr,
-  table.editions th[scope="row"],
-  table.editions td {
-    display: block;
-    height: auto;
-    border-bottom: 0;
-  }
-
-  table.editions tr {
-    padding: 6px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  table.editions tbody tr:first-child {
-    border-top: var(--rule) solid var(--ink);
-  }
-
-  table.editions tbody tr:last-child {
-    border-bottom: 0;
-  }
-
-  table.editions th[scope="row"],
-  table.editions td {
-    padding: 2px 0;
-  }
-
-  table.editions td[data-label]::before {
-    content: attr(data-label) ": ";
-    color: var(--slate);
   }
 
   /* each rule becomes a block: id and severity, description, evidence, correction */
@@ -1203,10 +1127,6 @@ table.rules tr:target > td {
     border-top: var(--rule) solid var(--ink);
   }
 
-  table.rules tbody tr:last-child {
-    border-bottom: 0;
-  }
-
   table.rules th[scope="row"],
   table.rules td {
     padding: 2px 0;
@@ -1226,7 +1146,293 @@ table.rules tr:target > td {
   }
 }
 
-/* ---------------------------------------------------------------- footer closing line */
-.site-footer .tagline {
+/* == Home == */
+
+/* The home page is the first screen of the desktop app: the New check panel and a table
+   beside it (the app's page-grid), then the overview of a real run and a table of facts. */
+
+/* ---------------------------------------------------------------- first screen */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(400px, 5fr) minmax(0, 7fr);
+  gap: 0 48px;
+  align-items: start;
+}
+
+.page-grid > .section {
+  min-width: 0;
+}
+
+/* the one place to act on the page: a blue rule instead of the graphite one */
+.section.new-check {
+  border-top-color: var(--accent);
+}
+
+.new-check h1 {
+  margin-bottom: 4px;
+  text-wrap: balance;
+}
+
+.home .section-intro {
+  margin-bottom: 12px;
+}
+
+.home .help {
+  margin: 2px 0 0;
+  font-size: var(--text-sm);
+  color: var(--slate);
+}
+
+/* the start panel: a plain framed block with one button, not a drop target */
+.start-panel {
+  margin: 4px 0 8px;
+  padding: 16px 20px 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.start-panel .start-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.start-panel .help {
   margin-top: 4px;
+}
+
+.start-action {
+  margin: 16px 0 0;
+}
+
+/* ---------------------------------------------------------------- app tables */
+table.data th[scope="row"] {
+  font-weight: 700;
+}
+
+table.data td,
+table.data th[scope="row"] {
+  vertical-align: top;
+}
+
+table.data code:not(.command) {
+  overflow-wrap: anywhere;
+}
+
+/* a command to copy: on its own line, on the code ground; it wraps only between words */
+code.command {
+  display: block;
+  margin: 0 0 2px;
+  padding: 2px 6px;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+code.command > span {
+  white-space: nowrap;
+}
+
+/* the desktop programs of the release, one link per system */
+ul.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+code.command + .muted {
+  display: block;
+}
+
+table.editions th[scope="row"] {
+  width: 132px;
+}
+
+table.editions td[data-label="Runs on"] {
+  width: 150px;
+}
+
+table.editions td.guide {
+  width: 96px;
+}
+
+table.facts-table th[scope="row"] {
+  width: 180px;
+}
+
+table.facts-table td.guide {
+  width: 120px;
+}
+
+.facts-table td {
+  max-width: 120ch;
+}
+
+/* ---------------------------------------------------------------- example run */
+/* the app's run page under a section rule: breadcrumbs, title and status, then the board */
+.example-run > .breadcrumbs .current {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.example-run > h2 {
+  margin-bottom: 6px;
+  font-size: var(--text-xl);
+}
+
+.run-status {
+  max-width: 120ch;
+  margin: 0 0 24px;
+}
+
+.run-status .badge {
+  margin-right: 4px;
+}
+
+.example-board .tally-title {
+  margin-top: 0;
+}
+
+.example-board .tally-col {
+  margin-bottom: 24px;
+}
+
+.next-step {
+  margin: 0;
+  font-size: 15px;
+}
+
+.next-step a {
+  margin-left: 4px;
+}
+
+.keys a code {
+  color: inherit;
+}
+
+.example-board > .summary {
+  margin-bottom: 24px;
+}
+
+/* affected citation keys: in a row, separated by commas, never broken inside a key */
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keys li {
+  display: inline;
+}
+
+.keys li + li::before {
+  content: ", ";
+}
+
+.keys code {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- medium windows */
+@media (max-width: 1099px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .new-check {
+    max-width: 720px;
+  }
+}
+
+/* ---------------------------------------------------------------- narrow windows */
+@media (max-width: 720px) {
+  .start-panel {
+    padding: 12px 12px 16px;
+  }
+
+  .start-panel .button.primary {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .example-run > h2 {
+    font-size: 22px;
+  }
+
+  /* the rows of the home tables become blocks: the name, then its labelled lines */
+  table.data thead,
+  .example-board table.findings thead {
+    display: none;
+  }
+
+  table.data tbody,
+  table.data tr,
+  table.data th[scope="row"],
+  table.data td,
+  .example-board table.findings tbody,
+  .example-board table.findings tr,
+  .example-board table.findings th[scope="row"],
+  .example-board table.findings td {
+    display: block;
+    width: auto;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  table.data tr,
+  .example-board table.findings tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  table.data tbody tr:first-child {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  table.data th[scope="row"],
+  table.data td,
+  .example-board table.findings th[scope="row"],
+  .example-board table.findings td {
+    padding: 2px 0;
+    text-align: left;
+  }
+
+  table.data th[scope="row"] {
+    font-size: var(--text-md);
+  }
+
+  table.editions td[data-label],
+  table.editions td.guide,
+  table.facts-table td.guide {
+    width: auto;
+  }
+
+  table.data td[data-label]::before,
+  .example-board table.findings td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--slate);
+  }
+
+  table.data td a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  table.data td[data-label="Install"] a {
+    display: inline;
+    min-height: 0;
+  }
+
+  table.data td[data-label="Install"] ul.downloads a {
+    display: inline-flex;
+    min-height: 44px;
+  }
 }

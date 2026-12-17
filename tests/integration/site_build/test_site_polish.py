@@ -279,12 +279,18 @@ def test_browser_footer_has_no_dangling_separators() -> None:
 def test_docs_footer_lines_up_with_the_page_column() -> None:
     css = (ROOT / "docs" / "site" / "assets" / "site.css").read_text(encoding="utf-8")
     assert re.search(r"\.site-footer p \{[^}]*max-width: 880px", css)
+    # the bar, the page and the footer keep the app's gutter on every width (16px on a phone,
+    # set by citeproof.css), so their left edges line up
+    frame = re.search(r"\n\.site-header,\n\.site-footer \{([^}]*)\}", css)
+    assert frame is not None
+    assert "padding-left: calc(max(0px, (100% - 1920px) / 2) + var(--gutter))" in frame.group(1)
+    assert re.search(r"\n\.layout \{[^}]*max-width: 1920px;[^}]*padding: 0 var\(--gutter\);", css)
     narrow = css[
         css.index("/* ---------------------------------------------------------------- narrow windows") :
     ]
     block = narrow[: narrow.index("\n}\n")]
-    assert re.search(r"\.site-footer \{\s*padding: 12px;", block)
-    assert re.search(r"main \{\s*padding: 12px 12px 32px;", block)
+    # a phone changes only the gutter, never the frame's own padding
+    assert not re.search(r"\n  (?:\.site-header|\.site-footer|\.layout)(?:,\n  [^{]+)? \{[^}]*padding", block)
 
 
 # ----------------------------------------------------------------------------- 404 page
