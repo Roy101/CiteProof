@@ -61,7 +61,7 @@ RUN uv export --frozen --no-emit-project --extra api --extra pandoc \
 FROM ${PYTHON_IMAGE} AS tex
 
 ARG DEBIAN_FRONTEND=noninteractive
-# Any CTAN mirror's tlnet directory; mirror.ctan.org picks a nearby one.
+# A CTAN tlnet directory tried first; the install script falls back to other mirrors.
 ARG TEXLIVE_REPOSITORY=https://mirror.ctan.org/systems/texlive/tlnet
 # TeX Live packages to install. bibtex brings the standard styles (plain, alpha, abbrv, unsrt,
 # apalike, ...); the others carry the official styles CiteProof knows by name (IEEEtran,
@@ -72,33 +72,15 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl gnupg perl xz-utils \
  && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /tmp/install-tl
-# install-tl checks the signature of the package database with gpg and every package's
-# checksum; the installer archive itself is checked against the mirror's SHA-512 file.
+# The shared install script tries several CTAN mirrors in turn; for each it checks the
+# installer archive against the mirror's SHA-512 file, and install-tl checks the signature of
+# the package database with gpg and every package's checksum.
+COPY scripts/install_texlive_ci.sh /tmp/install_texlive.sh
 RUN set -eu; \
-    repo="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "${TEXLIVE_REPOSITORY%/}/")"; \
-    repo="${repo%/}"; \
-    curl -fsSLO "$repo/install-tl-unx.tar.gz"; \
-    curl -fsSLO "$repo/install-tl-unx.tar.gz.sha512"; \
-    sha512sum -c install-tl-unx.tar.gz.sha512; \
-    tar -xzf install-tl-unx.tar.gz --strip-components=1; \
-    printf '%s\n' \
-        'selected_scheme scheme-infraonly' \
-        'TEXDIR /usr/local/texlive/dist' \
-        'TEXMFLOCAL /usr/local/texlive/texmf-local' \
-        'TEXMFSYSCONFIG /usr/local/texlive/dist/texmf-config' \
-        'TEXMFSYSVAR /usr/local/texlive/dist/texmf-var' \
-        'TEXMFHOME ~/texmf' \
-        'instopt_adjustpath 0' \
-        'instopt_adjustrepo 0' \
-        'tlpdbopt_autobackup 0' \
-        'tlpdbopt_install_docfiles 0' \
-        'tlpdbopt_install_srcfiles 0' > texlive.profile; \
-    perl ./install-tl --no-interaction --profile=texlive.profile --repository="$repo" >/tmp/install-tl.log 2>&1 \
-        || { tail -50 /tmp/install-tl.log >&2; exit 1; }; \
+    TEXLIVE_TEXMFLOCAL=/usr/local/texlive/texmf-local \
+        bash /tmp/install_texlive.sh /usr/local/texlive/dist; \
     arch="$(/usr/local/texlive/dist/bin/*/tlmgr print-platform)"; \
     tlbin="/usr/local/texlive/dist/bin/$arch"; \
-    "$tlbin/tlmgr" install ${TEXLIVE_PACKAGES} >/tmp/tlmgr.log 2>&1 || { tail -50 /tmp/tlmgr.log >&2; exit 1; }; \
     root=/texroot; \
     dist=/usr/local/texlive/dist; \
     mkdir -p "$root$dist/bin/$arch" "$root$dist/texmf-dist" "$root/usr/local/texlive/texmf-local" \

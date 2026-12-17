@@ -168,8 +168,11 @@ def test_dependencies_come_from_the_lock_file_with_hashes() -> None:
     assert "--extra pandoc" in run  # the pinned pandoc build, the same as every install
     assert "--require-hashes" in run
     assert "bubblewrap" in run
-    assert "sha512sum -c install-tl-unx.tar.gz.sha512" in run
-    assert "tlpdbopt_install_docfiles 0" in run
+    # TeX Live comes from the shared install script, which verifies the installer archive.
+    assert "bash /tmp/install_texlive.sh /usr/local/texlive/dist" in run
+    script = (ROOT / "scripts" / "install_texlive_ci.sh").read_text(encoding="utf-8")
+    assert "sha512sum -c install-tl-unx.tar.gz.sha512" in script
+    assert "tlpdbopt_install_docfiles 0" in script
 
 
 def test_image_checks_every_named_bst_style_of_the_registry() -> None:
