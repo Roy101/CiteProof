@@ -1,0 +1,64 @@
+\begin{thebibliography}{}
+
+\bibitem[Bahdanau et~al., 2015]{bahdanau2015neural}
+Bahdanau, D., Cho, K., and Bengio, Y. (2015).
+\newblock Neural machine translation by jointly learning to align and
+  translate.
+\newblock In {\em 3rd International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[Devlin et~al., 2019]{devlin2019bert}
+Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. (2019).
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In {\em Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 4171--4186.
+
+\bibitem[Fellegi and Sunter, 1969]{fellegi1969theory}
+Fellegi, I.~P. and Sunter, A.~B. (1969).
+\newblock A theory for record linkage.
+\newblock {\em Journal of the American Statistical Association},
+  64(328):1183--1210.
+
+\bibitem[He et~al., 2016]{he2016deep}
+He, K., Zhang, X., Ren, S., and Sun, J. (2016).
+\newblock Deep residual learning for image recognition.
+\newblock In {\em 2016 IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 770--778.
+
+\bibitem[Kingma and Ba, 2015]{kingma2015adam}
+Kingma, D.~P. and Ba, J. (2015).
+\newblock Adam: A method for stochastic optimization.
+\newblock In {\em 3rd International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[Knuth, 1984]{knuth1984literate}
+Knuth, D.~E. (1984).
+\newblock Literate programming.
+\newblock {\em The Computer Journal}, 27(2):97--111.
+
+\bibitem[M{\"u}ller et~al., 2020]{mueller2020robust}
+M{\"u}ller, J., Garc{\'\i}a, A., and Barrault, L. (2020).
+\newblock Robust alignment of multilingual citation records.
+\newblock {\em Journal of Reference Extraction Tests}, 4(2):101--119.
+
+\bibitem[Nguy{\~{\^e}}n et~al., 2018]{nguyen2018accent}
+Nguy{\~{\^e}}n, T.~M., {\O}stergaard, S., and Dvo{\v{r}}{\'a}k, A. (2018).
+\newblock Accents, ligatures and diacritics in typeset bibliographies.
+\newblock In {\em Proceedings of the Workshop on Document Engineering Tests},
+  pages 12--19.
+
+\bibitem[Shannon, 1948]{shannon1948mathematical}
+Shannon, C.~E. (1948).
+\newblock A mathematical theory of communication.
+\newblock {\em Bell System Technical Journal}, 27(3):379--423.
+
+\bibitem[Vaswani et~al., 2017]{vaswani2017attention}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.~N.,
+  Kaiser, {\L}., and Polosukhin, I. (2017).
+\newblock Attention is all you need.
+\newblock In {\em Advances in Neural Information Processing Systems 30}, pages
+  5998--6008. Curran Associates, Inc.
+
+\end{thebibliography}

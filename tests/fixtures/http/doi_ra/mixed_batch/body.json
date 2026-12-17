@@ -1,0 +1,14 @@
+[
+  {
+    "DOI": "10.1038/nature14539",
+    "RA": "Crossref"
+  },
+  {
+    "DOI": "10.48550/arxiv.1706.03762",
+    "RA": "DataCite"
+  },
+  {
+    "DOI": "10.9999/doesnotexist.xyz",
+    "status": "DOI does not exist"
+  }
+]

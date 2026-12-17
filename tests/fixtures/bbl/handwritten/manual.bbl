@@ -1,0 +1,19 @@
+\begin{thebibliography}{99}
+
+% A list typed by hand, the way many short manuscripts do it.
+\bibitem{lamport1994}
+L. Lamport, \emph{{\LaTeX}: A Document Preparation System}, 2nd ed.
+Reading, MA: Addison-Wesley, 1994.
+
+% citeproof-disable-next-entry CP-MET-001 -- the publisher's own record is wrong
+\bibitem{knuth1997}
+D. E. Knuth, ``The art of computer programming,'' \textit{Addison-Wesley}, vol.~1, 1997.
+
+\bibitem{smith2020}
+J. Smith and M. M\"uller, ``A study of percent signs,'' % trailing comment
+\emph{Journal of Examples}, vol.~12, no.~3, pp. 45--67, 2020.
+Available: \url{https://example.org/a%20b_c}
+
+\bibitem[Doe(2019)]{doe2019}
+J. Doe, ``Deep things,'' in \emph{Proc. of the Workshop on Things}, 2019, pp. 1--10.
+\end{thebibliography}

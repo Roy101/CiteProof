@@ -1,0 +1,9 @@
+{
+ "queries": [
+  "https://www2.census.gov/topics/genealogy/2010surnames/names.zip"
+ ],
+ "request_failures": [],
+ "requests_sent": 1,
+ "rows": 2000,
+ "source": "surnames"
+}

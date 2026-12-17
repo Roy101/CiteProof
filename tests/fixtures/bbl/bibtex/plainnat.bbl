@@ -1,0 +1,24 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[G{\"o}del et~al.(2020)G{\"o}del, M{\"u}ller, and O'Brien]{goedel2020}
+Kurt G{\"o}del, Jos{\'e} M{\"u}ller, and Se{\'a}n O'Brien.
+\newblock On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search.
+\newblock In \emph{Proceedings of the 12th International Conference on Learning Representations ({ICLR})}, pages 101--115. Springer, 2020.
+\newblock \doi{10.1007/978-3-030-00000-0_7}.
+
+\bibitem[Knuth(1984)]{knuth1984}
+Donald~E. Knuth.
+\newblock \emph{The {\TeX}book}.
+\newblock Addison-Wesley, Reading, MA, 1984.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin]{vaswani2017}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock \emph{Advances in Neural Information Processing Systems}, 30:\penalty0 5998--6008, 2017.
+
+\end{thebibliography}

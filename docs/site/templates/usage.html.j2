@@ -1,0 +1,144 @@
+{#- Usage numbers, baked in when the site is built.
+
+Variables: usage (UsageStats: every number is a value read from its source, or None when the
+source could not be read), usage_day (date of the numbers, or None), check_continents and
+visit_continents (ContinentRow tuples, or None), check_country_count and
+visit_country_count, counting, repository, fmt (number formatter).
+-#}
+{% extends "templates/base.html.j2" %}
+{% macro plural(n, one, many) %}{{ fmt(n) }} {{ one if n == 1 else many }}{% endmacro %}
+{% macro figure(value) %}{% if value is none %}<span class="muted">not available yet</span>{% else %}{{ fmt(value) }}{% endif %}{% endmacro %}
+{% macro by_country(rows, what) %}
+<div class="table-wrap">
+<table>
+<caption class="visually-hidden">{{ what }} by continent and country</caption>
+<thead>
+<tr>
+<th scope="col">Continent</th>
+<th scope="col">Countries</th>
+<th scope="col" class="num">{{ what }}</th>
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr>
+<th scope="row">{{ row.continent }}</th>
+<td>{% for name, n in row.countries %}{{ name }} <span class="muted">({{ fmt(n) }})</span>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<td class="num">{{ fmt(row.total) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endmacro %}
+{% block toc %}
+<nav class="toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ul>
+<li><a href="#online-use">Online use</a></li>
+<li><a href="#project">Open-source project</a></li>
+<li><a href="#sources">How the numbers are made</a></li>
+</ul>
+</nav>
+{% endblock %}
+{% block content %}
+<article class="doc">
+<h1>Usage numbers</h1>
+<p class="lead">How much CiteProof is used, as far as it can be counted honestly.
+{% if usage_day %}
+These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
+{% else %}
+No numbers were read when this copy of the website was built.
+{% endif %}
+</p>
+
+<section aria-labelledby="online-use">
+<h2 id="online-use">Online use</h2>
+{% if not counting %}
+<p class="notice">This copy of the website counts nothing, so it has no numbers on how the website and the browser edition are used.</p>
+{% else %}
+<ul class="checklist">
+<li>
+{% if usage.browser_checks is none %}
+Finished checks in the browser edition: <span class="muted">not available yet</span>.
+{% else %}
+<strong>{{ plural(usage.browser_checks, "online check", "online checks") }}</strong> finished in the browser edition{% if check_continents is not none and usage.browser_checks > 0 %}, from {{ plural(check_country_count, "country", "countries") }} on {{ plural(check_continents | length, "continent", "continents") }}{% endif %}.
+{% endif %}
+</li>
+<li>
+{% if usage.site_visits is none %}
+Visits to this website: <span class="muted">not available yet</span>.
+{% else %}
+<strong>{{ plural(usage.site_visits, "visit", "visits") }}</strong> to the pages of this website{% if visit_continents is not none and usage.site_visits > 0 %}, from {{ plural(visit_country_count, "country", "countries") }}{% endif %}.
+{% endif %}
+</li>
+</ul>
+<p class="muted">Totals since visit counting was switched on. A visit is not a user: many people read these pages without running a check, and the program itself (command line, desktop app, Docker image, web interface) counts nothing, so its use does not appear here at all.</p>
+{% if check_continents %}
+<h3>Finished checks by country</h3>
+{{ by_country(check_continents, "Finished checks") }}
+{% endif %}
+{% if visit_continents %}
+<h3>Visits by country</h3>
+{{ by_country(visit_continents, "Visits") }}
+{% endif %}
+{% endif %}
+</section>
+
+<section aria-labelledby="project">
+<h2 id="project">Open-source project</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Figure</th>
+<th scope="col" class="num">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Stars on GitHub</th>
+<td class="num">{{ figure(usage.stars) }}</td>
+<td>{% if repository %}<a href="{{ repository.url }}">GitHub repository</a>{% else %}GitHub repository{% endif %}</td>
+</tr>
+<tr>
+<th scope="row">Forks on GitHub</th>
+<td class="num">{{ figure(usage.forks) }}</td>
+<td>{% if repository %}<a href="{{ repository.url }}">GitHub repository</a>{% else %}GitHub repository{% endif %}</td>
+</tr>
+<tr>
+<th scope="row">Downloads of release files (desktop app and Python packages)</th>
+<td class="num">{{ figure(usage.release_downloads) }}</td>
+<td>{% if repository %}<a href="{{ repository.url }}/releases">GitHub Releases</a>{% else %}GitHub Releases{% endif %}</td>
+</tr>
+<tr>
+<th scope="row">Downloads from PyPI in the last 30 days</th>
+<td class="num">{{ figure(usage.pypi_last_month) }}</td>
+<td><a href="https://pypistats.org/packages/citeproof">pypistats.org</a></td>
+</tr>
+<tr>
+<th scope="row">Pulls of the container image</th>
+<td class="num"><span class="muted">not available</span></td>
+<td>GitHub does not publish this number through its API</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">How the numbers are made</h2>
+<ul>
+{% if counting %}
+<li><strong>Online use</strong> comes from <a href="https://www.goatcounter.com/">GoatCounter</a>, an open-source counter that sets no cookies. It counts the same visitor at most once per page, and a visitor's finished checks at most once, within a few hours, so the real numbers can be higher: the figure for online checks counts visitors who finished at least one check. The country comes from GoatCounter, which derives it from the network address and does not keep that address. Only online checks are counted; offline checks and replays contact nothing. <a href="privacy.html#counting-on-this-website">What exactly is sent</a>.</li>
+{% else %}
+<li><strong>Online use</strong> is not counted by this copy of the website.</li>
+{% endif %}
+<li><strong>GitHub figures</strong> come from the GitHub REST API: stars, forks, and the download counts GitHub keeps for each file attached to a release.</li>
+<li><strong>PyPI downloads</strong> come from pypistats.org, which leaves out mirrors. It includes automated installs, such as continuous-integration jobs.</li>
+<li>A figure that could not be read when the site was built is shown as <span class="muted">not available yet</span>, never as zero or as an estimate.</li>
+</ul>
+</section>
+</article>
+{% endblock %}

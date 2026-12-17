@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/atom+xml"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "id_list",
+      "hep-th/9711200"
+    ]
+  ],
+  "provider": "arxiv",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "arxiv",
+        "value": "hep-th/9711200"
+      },
+      "mode": "identifier_lookup",
+      "provider": "arxiv",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "5f9865df45fc97d03b50bc8382aaccb42aadcf1e3e33b84b745130028257dafc",
+  "sanitized_url": "https://export.arxiv.org/api/query?id_list=hep-th%2F9711200",
+  "timeout_s": 20.0,
+  "url": "https://export.arxiv.org/api/query"
+}

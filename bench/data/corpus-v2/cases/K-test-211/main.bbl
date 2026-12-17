@@ -1,0 +1,108 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Burgos-Blondelle et~al.(2021)Burgos-Blondelle, Lancel, and L{\'e}monon-Waxin]{burgosblondelle2021dw2f}
+V.~Burgos-Blondelle, J.~Lancel, and I.~L{\'e}monon-Waxin.
+\newblock Introduction - investir le genre en histoire des sciences et des savoirs. pour une histoire plus juste.
+\newblock \emph{Cahiers Fran{\c{c}}ois Vi{\`e}te}, III-11:\penalty0 5--19, 2021.
+\newblock \doi{10.4000/cahierscfv.292}.
+
+\bibitem[Fox et~al.(2010)Fox, Levitt, and Nelson]{fox2010htde}
+S.~E. Fox, P.~Levitt, and C.~A. Nelson.
+\newblock How the timing and quality of early experiences influence the development of brain architecture.
+\newblock \emph{Child Development}, 81\penalty0 (1):\penalty0 28--40, 2010.
+\newblock \doi{10.1111/j.1467-8624.2009.01380.x}.
+
+\bibitem[Gou et~al.(2016)Gou, Sethi, Yue, and Zhang]{gou2016652w}
+Q.~Gou, S.~Sethi, J.~Yue, and J.~Zhang.
+\newblock Push and pull contracts in a local supply chain with an outside market*.
+\newblock \emph{Decision Sciences}, 47\penalty0 (6):\penalty0 1150--1177, 2016.
+\newblock \doi{10.1111/deci.12209}.
+
+\bibitem[He et~al.(2019)He, Shi, Han, Dong, Xie, Zhang, Zeng, and Yi]{he20195mt6}
+S.~He, D.~Shi, Z.~Han, Z.~Dong, Y.~Xie, F.~Zhang, W.~Zeng, and Q.~Yi.
+\newblock Heparinized silk fibroin hydrogels loading {FGF1} promote the wound healing in rats with full-thickness skin excision.
+\newblock \emph{BioMedical Engineering OnLine}, 18\penalty0 (1):\penalty0 97, 2019.
+\newblock \doi{10.1186/s12938-019-0716-4}.
+
+\bibitem[Lopez-Paz and Ranzato(2017)]{lopezpaz2017g4hs}
+D.~Lopez-Paz and M.~Ranzato.
+\newblock Gradient episodic memory for continual learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 30: Annual Conference on Neural Information Processing Systems 2017, December 4-9, 2017, Long Beach, CA, USA}, pages 6467--6476, 2017.
+
+\bibitem[Ma(2016)]{ma2016ldrk}
+Z.~Ma.
+\newblock Introduction.
+\newblock \emph{Computer-Aided Civil and Infrastructure Engineering}, 31\penalty0 (1):\penalty0 3, 2016.
+\newblock \doi{10.1111/mice.12180}.
+
+\bibitem[Pa{\v{s}}kauskas and Kastner(2012)]{paskauskas2012m6il}
+R.~Pa{\v{s}}kauskas and M.~Kastner.
+\newblock Equilibration in long-range quantum spin systems from a {BBGKY} perspective.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment}, 2012\penalty0 (02):\penalty0 P02005, 2012.
+\newblock \doi{10.1088/1742-5468/2012/02/p02005}.
+
+\bibitem[Patel et~al.(2016)Patel, Nguyen, and Baraniuk]{patel2016tenh}
+A.~B. Patel, M.~T. Nguyen, and R.~G. Baraniuk.
+\newblock A probabilistic framework for deep learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 29: Annual Conference on Neural Information Processing Systems 2016, December 5-10, 2016, Barcelona, Spain}, pages 2550--2558, 2016.
+
+\bibitem[Peyroles(2025)]{peyroles2025elcn}
+A.~Peyroles.
+\newblock Against political literature: What's next?
+\newblock \emph{Open Library of Humanities}, 11\penalty0 (1), 2025.
+\newblock \doi{10.16995/olh.17997}.
+
+\bibitem[Scott et~al.(2001)Scott, Dunn, and Goa]{scott2001ddhe}
+L.~J. Scott, C.~J. Dunn, and K.~L. Goa.
+\newblock Calcipotriol ointment: A review of its use in the management of psoriasis.
+\newblock \emph{American Journal of Clinical Dermatology}, 2\penalty0 (2):\penalty0 95--120, 2001.
+\newblock \doi{10.2165/00128071-200102020-00008}.
+
+\bibitem[{Silva Filho} et~al.(2015){Silva Filho}, McKenna, and McDevitt]{silvafilho2015aajx}
+R.~S. {Silva Filho}, M.~McKenna, and K.~McDevitt.
+\newblock {BlendingAd} hocand formal workflow models in support of different stakeholders needs.
+\newblock \emph{International Journal of Cooperative Information Systems}, 24\penalty0 (04):\penalty0 1550007, 2015.
+\newblock \doi{10.1142/s0218843015500070}.
+
+\bibitem[Takagi et~al.(2018)Takagi, Honda, Arai, Morihana, Takahashi, Oasa, and Itoh]{takagi201856vq}
+Y.~Takagi, S.~Honda, A.~Arai, K.~Morihana, J.~Takahashi, Y.~Oasa, and Y.~Itoh.
+\newblock The spectroscopic variations of the {FU} orionis object v960 mon.
+\newblock \emph{The Astronomical Journal}, 155\penalty0 (2):\penalty0 101, 2018.
+\newblock \doi{10.3847/1538-3881/aaa545}.
+
+\bibitem[Tan et~al.(2021)Tan, Mohapatra, and Boey]{tan20214e2k}
+E.~T.~A. Tan, S.~Mohapatra, and K.~H. Boey.
+\newblock Design and implementation of {GPIO} subsystem using external foundry i/o buffer.
+\newblock In \emph{2021 IEEE Asia Pacific Conference on Circuit and Systems (APCCAS)}, pages 109--112. IEEE, 2021.
+\newblock \doi{10.1109/apccas51387.2021.9687814}.
+
+\bibitem[Vavrek et~al.(2015)Vavrek, Viszlay, Kiktova, Lojka, Juhar, and Cizmar]{vavrek2015kcx4}
+J.~Vavrek, P.~Viszlay, E.~Kiktova, M.~Lojka, J.~Juhar, and A.~Cizmar.
+\newblock Query-by-example retrieval via fast sequential dynamic time warping algorithm.
+\newblock In \emph{2015 38th International Conference on Telecommunications and Signal Processing (TSP)}, pages 1--5. IEEE, 2015.
+\newblock \doi{10.1109/tsp.2015.7296440}.
+
+\bibitem[Wang et~al.(2018{\natexlab{a}})Wang, Yang, Long, Ding, Zou, Liao, and Cao]{wang201866ur}
+M.~Wang, Q.~Yang, J.~Long, Y.~Ding, X.~Zou, G.~Liao, and Y.~Cao.
+\newblock A comparative study of toxicity of tio2, zno, and ag nanoparticles to human aortic smooth-muscle cells.
+\newblock \emph{IJN}, Volume 13:\penalty0 8037--8049, 2018{\natexlab{a}}.
+\newblock \doi{10.2147/ijn.s188175}.
+
+\bibitem[Wang et~al.(2018{\natexlab{b}})Wang, Yang, Long, Ding, Zou, Liao, and Cao]{wang2018uz3w}
+M.~Wang, Q.~Yang, J.~Long, Y.~Ding, X.~Zou, G.~Liao, and Y.~Cao.
+\newblock A comparative study of toxicity of tio2, zno, and ag nanoparticles to human aortic smooth-muscle cells.
+\newblock \emph{IJN}, Volume 13:\penalty0 8037--8049, 2018{\natexlab{b}}.
+\newblock \doi{10.2147/ijn.s188175}.
+
+\bibitem[Wei et~al.(2013)Wei, Wu, and Melia]{wei2013lcqx}
+J.-J. Wei, X.-F. Wu, and F.~Melia.
+\newblock {THE} {GAMMA}-{RAY} {BURST} {HUBBLE} {DIAGRAM} {AND} {ITS} {IMPLICATIONS} {FOR} {COSMOLOGY}.
+\newblock \emph{The Astrophysical Journal}, 772\penalty0 (1):\penalty0 43, 2013.
+\newblock \doi{10.1088/0004-637x/772/1/43}.
+
+\end{thebibliography}

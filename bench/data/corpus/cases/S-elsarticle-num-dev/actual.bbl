@@ -1,0 +1,64 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{jeffrey2007usc5}
+D.~Jeffrey, N.~Gupta, Improving fault detection capability by selectively retaining test cases during test suite reduction, IEEE Transactions on Software Engineering 33~(2) (2007) 108--123.
+\newblock \href {https://doi.org/10.1109/tse.2007.18} {\path{doi:10.1109/tse.2007.18}}.
+
+\bibitem{gong2025hhsx}
+Y.~Gong, Y.~Song, Y.~Li, C.~Li, Y.~Zhang, {RelationAdapter}: Learning and transferring visual relation with diffusion transformers, in: NeurIPS, 2025.
+
+\bibitem{appan2017a3v4}
+R.~Appan, D.~E. Bolton, S.~Madhavaram, Strategy, decision making, and cognition: An integrative perspective, International Journal of Strategic Decision Sciences ~(3) (2017) 78--98.
+\newblock \href {https://doi.org/10.4018/ijsds.2017070104} {\path{doi:10.4018/ijsds.2017070104}}.
+
+\bibitem{vesely1977nmlr}
+V.~Vesel{\'y}, An algorithm for the computation of polynomial splines of odd degree, Kybernetika 13~(4) (1977) 282--289.
+
+\bibitem{engelfriet2015omeo}
+J.~Engelfriet, Erratum to: {\textquotedblleft}top-down tree transducers with regular look-ahead{\textquotedblright}, Theory of Computing Systems 58~(2) (2015) 377--379.
+\newblock \href {https://doi.org/10.1007/s00224-015-9647-z} {\path{doi:10.1007/s00224-015-9647-z}}.
+
+\bibitem{servi2017cfmc}
+L.~D. Servi, P.~R. Garvey, Deriving global criticality conditions from local dependencies using functional dependency network analysis ({FDNA}), Systems Engineering 20~(4) (2017) 297-306.
+\newblock \href {https://doi.org/10.1002/sys.21394} {\path{doi:10.1002/sys.21394}}.
+
+\bibitem{butlen2018ahvc}
+M.~Butlen, Literatura, literatura para a juventude e valores: da inculca{\c{c}}{\~a}o {\`a} interroga{\c{c}}{\~a}o, Educar em Revista 34~(72) (2018) 19-38.
+\newblock \href {https://doi.org/10.1590/0104-4060.62732} {\path{doi:10.1590/0104-4060.62732}}.
+
+\bibitem{cochran2017gor3}
+J.~M. Cochran, {\textquoteleft}but yehoshuah knew the numbers{\textquoteright}: Reading joshua cohen{\textquoteright}s book of numbers as biblical adaptation, Open Library of Humanities 3~(2) (2017).
+\newblock \href {https://doi.org/10.16995/olh.139} {\path{doi:10.16995/olh.139}}.
+
+\bibitem{zavalina2021xjoc}
+O.~Zavalina, X.~Wang, Q.~Cheng, Guest editorial, The Electronic Library 39~(3) (2021) 389--391.
+\newblock \href {https://doi.org/10.1108/el-06-2021-333} {\path{doi:10.1108/el-06-2021-333}}.
+
+\bibitem{folch2024lyh6}
+J.~P. Folch, C.~Tsay, R.~M. Lee, B.~Shafei, W.~Ormaniec, A.~Krause, M.~van~der Wilk, R.~Misener, M.~Mutny, Transition Constrained Bayesian Optimization via Markov Decision Processes, in: Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024, 2024.
+
+\bibitem{figueiredo2011lowo}
+V.~L. F.~d. Figueiredo, Literatura e cinema: interse{\c{c}}{\~o}es, Estudos de Literatura Brasileira Contempor{\^a}nea~(37) (2011) 13--26.
+\newblock \href {https://doi.org/10.1590/2316-4018371} {\path{doi:10.1590/2316-4018371}}.
+
+\bibitem{setty2025l7o7}
+V.~Setty, Fact-checking multilingual podcasts, in: Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining, ACM, 2025, pp. .
+\newblock \href {https://doi.org/10.1145/3701551.3706134} {\path{doi:10.1145/3701551.3706134}}.
+
+\bibitem{ye2021gfjk}
+C.~Ye, K.~Slavakis, J.~Nakuci, S.~F. Muldoon, J.~Medaglia, Online classification of dynamic multilayer-network time series in riemannian manifolds, in: ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), IEEE, 2021, pp. 3815--3819.
+\newblock \href {https://doi.org/10.1109/icassp39728.2021.9413560} {\path{doi:10.1109/icassp39728.2021.9413560}}.
+
+\bibitem{peschel2020invm}
+S.~Peschel, C.~L. M{\"u}ller, E.~von Mutius, A.-L. Boulesteix, M.~Depner, {NetCoMi}: network construction and comparison for microbiome data in r, Briefings in Bioinformatics 22~(4) (2020) bbaa290.
+\newblock \href {https://doi.org/10.1093/bib/bbaa290} {\path{doi:10.1093/bib/bbaa290}}.
+
+\bibitem{schrage1984bnbv}
+J.~F. Schrage, Reviews, Data Base 15~(4) (1984) 21--24.
+
+\end{thebibliography}

@@ -1,0 +1,117 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baur and Beer(1989)]{baur1989jbxw}
+C.~Baur and S.~Beer.
+\newblock Bildanalyse mit hilfe von {CAD}-oberfl{\"a}chenmodellen.
+\newblock \emph{Robotersysteme}, 5:\penalty0 105--110, 1989.
+
+\bibitem[Baydin et~al.(2014)Baydin, {L{\'o}pez de M{\'a}ntaras}, and Onta{\~n}{\'o}n]{baydin2014q4di}
+A.~G. Baydin, R.~{L{\'o}pez de M{\'a}ntaras}, and S.~Onta{\~n}{\'o}n.
+\newblock A semantic network-based evolutionary algorithm for computational creativity.
+\newblock \emph{Evolutionary Intelligence}, 8\penalty0 (1):\penalty0 3--21, 2014.
+\newblock \doi{10.1007/s12065-014-0119-1}.
+
+\bibitem[Chang et~al.(2020)Chang, Yu, Chang, Yang, and Kumar]{chang2020ggju}
+W.-C. Chang, F.~X. Yu, Y.-W. Chang, Y.~Yang, and S.~Kumar.
+\newblock Pre-training tasks for embedding-based large-scale retrieval.
+\newblock In \emph{8th International Conference on Learning Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020}, 2020.
+
+\bibitem[Chen and Wen(2011)]{chen2011cyae}
+L.~Chen and Y.~Wen.
+\newblock The role of bacterial biofilm in persistent infections and control strategies.
+\newblock \emph{International Journal of Oral Science}, 3\penalty0 (2):\penalty0 66--73, 2011.
+\newblock \doi{10.4248/ijos11022}.
+
+\bibitem[Chen et~al.(2017)Chen, Yin, Zhou, Xia, Liu, and Zou]{chen2017fyjf}
+Z.~Chen, M.~Yin, L.~Zhou, Y.~Xia, J.~Liu, and Y.~Zou.
+\newblock Variable parameter nonlinear control for maximum power point tracking considering mitigation of drive-train load.
+\newblock \emph{IEEE/CAA Journal of Automatica Sinica}, 4\penalty0 (2):\penalty0 252--259, 2017.
+\newblock \doi{10.1109/jas.2017.7510520}.
+
+\bibitem[Dong et~al.(2025)Dong, Hua, Zhang, Chen, and Chen]{dong2025bntt}
+G.~Dong, Y.~Hua, Y.~Zhang, Z.~Chen, and M.~Chen.
+\newblock Understanding and detecting fail-slow hardware failure bugs in cloud systems.
+\newblock In \emph{Proceedings of the 2025 USENIX Annual Technical Conference, USENIX ATC 2025, Boston, MA, USA, July 7-9, 2025}, pages 1127--1142, 2025.
+
+\bibitem[Hocky et~al.(2012)Hocky, Markland, and Reichman]{hocky2012s5z2}
+G.~M. Hocky, T.~E. Markland, and D.~R. Reichman.
+\newblock Growing point-to-set length scale correlates with growing relaxation times in model supercooled liquids.
+\newblock \emph{Physical Review Letters}, 108\penalty0 (22):\penalty0 225506, 2012.
+\newblock \doi{10.1103/physrevlett.108.225506}.
+
+\bibitem[James et~al.(2013)James, Tsamis, Walsh, Barlow, and Westmoquette]{james2013j25v}
+B.~L. James, Y.~G. Tsamis, J.~R. Walsh, M.~J. Barlow, and M.~S. Westmoquette.
+\newblock The lyman break analogue haro 11: spatially resolved chemodynamics with {VLT} {FLAMES}★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 430\penalty0 (3):\penalty0 2097--2112, 2013.
+\newblock \doi{10.1093/mnras/stt034}.
+
+\bibitem[Jin et~al.(2007)Jin, Wang, and Wen]{jin2007afks}
+T.~Jin, J.~Wang, and L.~Wen.
+\newblock Organizational modeling from event logs.
+\newblock In \emph{Sixth International Conference on Grid and Cooperative Computing (GCC 2007)}, pages 670--675. IEEE, 2007.
+\newblock \doi{10.1109/gcc.2007.93}.
+
+\bibitem[Lv et~al.(2013)Lv, Yang, Zhang, Chen, Pan, Guo, Wang, Li, Zhang, Zhang, et~al.]{lv20134zug}
+J.~Lv, Y.~Yang, H.~Zhang, W.~Chen, X.~Pan, Z.~Guo, C.~Wang, S.~Li, J.~Zhang, J.~Zhang, et~al.
+\newblock Prediction of outcomes in crescentic {IgA} nephropathy in a multicenter cohort study.
+\newblock \emph{Journal of the American Society of Nephrology}, 24\penalty0 (12):\penalty0 2118--2125, 2013.
+\newblock \doi{10.1681/asn.2012101017}.
+
+\bibitem[Magalh{\~a}es(2021)]{magalhaes202176lr}
+D.~Magalh{\~a}es.
+\newblock Do segredo {\`a} fofoca: mulheres que reescrevem a hist{\'o}ria na poesia brasileira contempor{\^a}nea.
+\newblock \emph{Revista Estudos Feministas}, 29\penalty0 (2), 2021.
+\newblock \doi{10.1590/1806-9584-2021v29n270608}.
+
+\bibitem[Maninger et~al.(2009{\natexlab{a}})Maninger, Wolkowitz, Reus, Epel, and Mellon]{maninger2009wmxk}
+N.~Maninger, O.~M. Wolkowitz, V.~I. Reus, E.~S. Epel, and S.~H. Mellon.
+\newblock Neurobiological and neuropsychiatric effects of dehydroepiandrosterone ({DHEA}) and {DHEA} sulfate ({DHEAS}).
+\newblock \emph{Frontiers in Neuroendocrinology}, 30\penalty0 (1):\penalty0 65--91, 2009{\natexlab{a}}.
+\newblock \doi{10.1016/j.yfrne.2008.11.002}.
+
+\bibitem[Maninger et~al.(2009{\natexlab{b}})Maninger, Wolkowitz, Reus, Epel, and Mellon]{maninger20092wrm}
+Nicole Maninger, Owen~M. Wolkowitz, Victor~I. Reus, Elissa~S. Epel, and Synthia~H. Mellon.
+\newblock Neurobiological and neuropsychiatric effects of dehydroepiandrosterone ({DHEA}) and {DHEA} sulfate ({DHEAS}).
+\newblock \emph{Frontiers in Neuroendocrinology}, 30\penalty0 (1):\penalty0 65--91, 2009{\natexlab{b}}.
+\newblock \doi{10.1016/j.yfrne.2008.11.002}.
+
+\bibitem[Niizeki and Hashimoto(1999)]{niizeki19993xfu}
+K.~Niizeki and K.~Hashimoto.
+\newblock Treatment of molluscum contagiosum with silver nitrate paste.
+\newblock \emph{Pediatric Dermatology}, 16\penalty0 (5):\penalty0 395--397, 1999.
+\newblock \doi{10.1046/j.1525-1470.1999.00104.x}.
+
+\bibitem[Pessoa and Ross(1995)]{pessoa1995tldc}
+L.~Pessoa and W.~D. Ross.
+\newblock A neural network model of 3-d lightness perception.
+\newblock In \emph{Advances in Neural Information Processing Systems 8, NIPS, Denver, CO, USA, November 27-30, 1995}, pages 844--850, 1995.
+
+\bibitem[Salter{-}Townshend et~al.(2012)Salter{-}Townshend, White, Gollini, and Murphy]{saltertownshend2012uuif}
+M.~Salter{-}Townshend, A.~White, I.~Gollini, and T.~B. Murphy.
+\newblock Review of statistical network analysis: models, algorithms, and software.
+\newblock \emph{Statistical Analysis and Data Mining: The ASA Data Science Journal}, 5\penalty0 (4):\penalty0 243--264, 2012.
+\newblock \doi{10.1002/sam.11146}.
+
+\bibitem[Schoen et~al.(2017)Schoen, Lucassen, Nembach, Koopmans, Silva, Back, and Shaw]{schoen2017fgnl}
+M.~A.~W. Schoen, J.~Lucassen, H.~T. Nembach, B.~Koopmans, T.~J. Silva, C.~H. Back, and J.~M. Shaw.
+\newblock Magnetic properties in ultrathin 3d transition-metal binary alloys. {II}. experimental verification of quantitative theories of damping and spin pumping.
+\newblock \emph{Physical Review B}, 95\penalty0 (13):\penalty0 134411, 2017.
+\newblock \doi{10.1103/physrevb.95.134411}.
+
+\bibitem[Simonovi{\'c} and Mi{\v{s}}ma{\v{s}}(2023)]{simonovic2023ei3u}
+M.~Simonovi{\'c} and P.~Mi{\v{s}}ma{\v{s}}.
+\newblock Theme-vowel class indeterminacy and root allomorphy in slovenian.
+\newblock \emph{Glossa: a journal of general linguistics}, 47\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8550}.
+
+\bibitem[Xu et~al.(2025)Xu, Hu, Abousamra, Li, and Chen]{xu2025nrih}
+M.~Xu, X.~Hu, S.~Abousamra, C.~Li, and C.~Chen.
+\newblock {MATCH}: Multi-faceted adaptive topo-consistency for semi-supervised histopathology segmentation.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\end{thebibliography}

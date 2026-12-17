@@ -1,0 +1,140 @@
+{#- Print rules of the static HTML report. render_html appends them to the shared stylesheet
+inside the report's one <style> element, so the Content-Security-Policy hash covers them.
+No colour literals: only the tokens of citeproof.css. -#}
+/* ---------------------------------------------------------------- print (report) */
+/* Paper: no filled bar, graphite text on white, each section on a new page, rows never split.
+   Browsers drop backgrounds when printing, so nothing here relies on a fill: the error field
+   and the solid error chip become an outline with dark text, and the words carry the state. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    color: var(--ink);
+    background-color: var(--paper);
+    font-size: 10.5pt;
+  }
+
+  .site-header {
+    min-height: 0;
+    padding: 0 0 6px;
+    color: var(--ink);
+    background-color: var(--paper);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .site-header .product,
+  .site-header .context,
+  .site-header .muted,
+  .site-header a {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .toc,
+  .skip-link,
+  .primary-action {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  main {
+    padding: 12px 0 0;
+  }
+
+  a,
+  a:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .muted,
+  .section-intro,
+  .tally-note,
+  .none-line,
+  .findings-none td,
+  .site-footer {
+    color: var(--ink);
+  }
+
+  .board,
+  .grid {
+    display: block;
+  }
+
+  .tally-row.is-error,
+  .tally-row.is-error > a,
+  .tally-row.is-error > span,
+  .tally-row.is-error .tally-note {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .tally-row.is-error {
+    border-left: var(--band) solid var(--error);
+  }
+
+  .headline-key,
+  .headline-calm {
+    color: var(--ink);
+  }
+
+  .badge,
+  .tone-error,
+  .tone-warning,
+  .tone-corrected,
+  .badge[data-verdict="VERIFIED_WITH_CORRECTIONS"] {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .tone-error {
+    border-width: 2px;
+  }
+
+  tbody tr:has([data-verdict="LIKELY_FABRICATED"]) > *,
+  tbody tr:hover > th,
+  tbody tr:hover > td {
+    background-color: var(--paper);
+  }
+
+  /* every top-level section starts a new page; the summary beside the board does not */
+  main > .section {
+    break-before: page;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  thead th {
+    position: static;
+  }
+
+  tr,
+  .panel,
+  .tally-row,
+  dl.facts {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  caption {
+    break-after: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}

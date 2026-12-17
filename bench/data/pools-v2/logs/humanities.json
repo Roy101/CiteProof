@@ -1,0 +1,35 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 2,
+ "queries": [
+  "https://api.crossref.org/works?filter=issn:2397-1835,type:journal-article,from-pub-date:2023,until-pub-date:2025,has-references:true&rows=100&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=issn:2056-6700,type:journal-article,from-pub-date:2023,until-pub-date:2025,has-references:true&rows=100&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.11647,type:book,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.11647,type:monograph,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.11647,type:edited-book,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.14324,type:book,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.14324,type:monograph,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.14324,type:edited-book,from-pub-date:2023,until-pub-date:2025&rows=60&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.1590,type:journal-article,from-pub-date:2021,until-pub-date:2025&query.bibliographic=poesia%20romance&rows=60&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference",
+  "https://api.crossref.org/works?filter=prefix:10.4000,type:journal-article,from-pub-date:2021,until-pub-date:2025&query.bibliographic=litterature%20histoire&rows=60&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference"
+ ],
+ "request_failures": [
+  [
+   "https://api.crossref.org/works/10.1037//0096-3445.111.1.1",
+   "http 301"
+  ]
+ ],
+ "requests_sent": 49,
+ "skipped": [
+  [
+   "doi:10.1037//0096-3445.111.1.1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5334/gjgl.242",
+   "in pool generation 1"
+  ]
+ ],
+ "source": "humanities",
+ "works": 194
+}

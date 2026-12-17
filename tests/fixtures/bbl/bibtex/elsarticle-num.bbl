@@ -1,0 +1,18 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{vaswani2017}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez, {\L}.~Kaiser, I.~Polosukhin, Attention is all you need, Advances in Neural Information Processing Systems 30 (2017) 5998--6008.
+
+\bibitem{goedel2020}
+K.~G{\"o}del, J.~M{\"u}ller, S.~O'Brien, On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search, in: Proceedings of the 12th International Conference on Learning Representations ({ICLR}), Springer, 2020, pp. 101--115.
+\newblock \href {https://doi.org/10.1007/978-3-030-00000-0_7} {\path{doi:10.1007/978-3-030-00000-0_7}}.
+
+\bibitem{knuth1984}
+D.~E. Knuth, The {\TeX}book, Addison-Wesley, Reading, MA, 1984.
+
+\end{thebibliography}

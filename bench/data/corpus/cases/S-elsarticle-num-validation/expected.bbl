@@ -1,0 +1,66 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{rogdakis2015pikx}
+K.~Rogdakis, Z.~Viskadourakis, A.~P. Petrovi{\'c}, E.~Choi, J.~Lee, C.~Panagopoulos, Geometric tuning of charge and spin correlations in manganite superlattices, Applied Physics Letters 106~(2) (2015) 023120.
+\newblock \href {https://doi.org/10.1063/1.4906347} {\path{doi:10.1063/1.4906347}}.
+
+\bibitem{knauer1969fosx}
+E.~Knauer, {\"U}ber die verteilung der zuf{\"a}lligen lebenszeit bei einem zuverl{\"a}ssigkeitstheoretischen systemmodell mit reparaturf{\"a}higen elementen, J. Inf. Process. Cybern. 5~(2) (1969) 91--96.
+
+\bibitem{han2024vvkm}
+X.~Han, C.~Shan, Y.~Shen, C.~Xu, H.~Yang, X.~Li, D.~Li, Training-free multi-objective diffusion model for 3d molecule generation, in: The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024, 2024.
+
+\bibitem{kislat2017xaub}
+F.~Kislat, H.~Krawczynski, Planck-scale constraints on anisotropic lorentz and {CPT} invariance violations from optical polarization measurements, Physical Review D 95~(8) (2017) 083013.
+\newblock \href {https://doi.org/10.1103/physrevd.95.083013} {\path{doi:10.1103/physrevd.95.083013}}.
+
+\bibitem{yanovsky2023tarq}
+I.~Yanovsky, A.~Tanner, A.~Akins, Reconstruction of {ICE} sheet temperature maps using a sparsity-based image deconvolution method, in: IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium, IEEE, 2023, pp. 5661--5664.
+\newblock \href {https://doi.org/10.1109/igarss52108.2023.10283184} {\path{doi:10.1109/igarss52108.2023.10283184}}.
+
+\bibitem{abdullah2014iz4k}
+M.~Abdullah, E.~Albin, A.~DiFranzo, M.~Frate, C.~Pitcher, C.~Shimmin, S.~Upadhyay, J.~Walker, P.~Weatherly, P.~J. Fox, D.~Whiteson, Systematically searching for new resonances at the energy frontier using topological models, Physical Review D 89~(9) (2014) 095002.
+\newblock \href {https://doi.org/10.1103/physrevd.89.095002} {\path{doi:10.1103/physrevd.89.095002}}.
+
+\bibitem{senter2017ejoq}
+P.~J. Senter, Cognitive styles used in evidence citation by ancient christian authors: The psychology of a major ancient controversy over the historicity of the pentateuch, and its implications for science education today, Open Library of Humanities 3~(1) (2017) 3.
+\newblock \href {https://doi.org/10.16995/olh.80} {\path{doi:10.16995/olh.80}}.
+
+\bibitem{cohen2014wrzo}
+T.~D. Cohen, R.~F. Lebed, Tetraquarks with exotic flavor quantum numbers at largencin {QCD}({AS}), Physical Review D 89~(5) (2014) 054018.
+\newblock \href {https://doi.org/10.1103/physrevd.89.054018} {\path{doi:10.1103/physrevd.89.054018}}.
+
+\bibitem{botta2008l272}
+A.~Botta, A.~Pescap{\'e}, G.~Ventre, Quality of service statistics over heterogeneous networks: Analysis and applications, European Journal of Operational Research 191~(3) (2008) 1075--1088.
+\newblock \href {https://doi.org/10.1016/j.ejor.2007.07.022} {\path{doi:10.1016/j.ejor.2007.07.022}}.
+
+\bibitem{alemi1996b3er}
+F.~Alemi, W.~Rom, E.~Eisenstein, Risk-adjusted control charts for health care assessment, Annals of Operations Research 67~(1) (1996) 45--60.
+\newblock \href {https://doi.org/10.1007/bf02187023} {\path{doi:10.1007/bf02187023}}.
+
+\bibitem{he20157unx}
+R.-Q. He, J.~Dai, Z.-Y. Lu, Natural orbitals renormalization group approach to the two-impurity kondo critical point, Physical Review B 91~(15) (2015) 155140.
+\newblock \href {https://doi.org/10.1103/physrevb.91.155140} {\path{doi:10.1103/physrevb.91.155140}}.
+
+\bibitem{kang20146ibs}
+Z.-B. Kang, Y.-Q. Ma, J.-W. Qiu, G.~Sterman, Heavy quarkonium production at collider energies: Factorization and evolution, Physical Review D 90~(3) (2014) 034006.
+\newblock \href {https://doi.org/10.1103/physrevd.90.034006} {\path{doi:10.1103/physrevd.90.034006}}.
+
+\bibitem{burns20175wwo}
+J.~Burns, C.~Forde, S.~Dockrell, Energy expenditure of standing compared to sitting while conducting office tasks, Human Factors: The Journal of the Human Factors and Ergonomics Society 59~(7) (2017) 1078--1087.
+\newblock \href {https://doi.org/10.1177/0018720817719167} {\path{doi:10.1177/0018720817719167}}.
+
+\bibitem{oprisescu2012sfvd}
+S.~Oprisescu, L.~Florea, Automatic 2d/3d {ToF} image fusion using the intrinsic dimension, in: 2012 9th International Conference on Communications (COMM), IEEE, 2012, pp. 99--102.
+\newblock \href {https://doi.org/10.1109/iccomm.2012.6262563} {\path{doi:10.1109/iccomm.2012.6262563}}.
+
+\bibitem{giddings2012mvyt}
+S.~B. Giddings, Black holes, quantum information, and unitary evolution, Physical Review D 85~(12) (2012) 124063.
+\newblock \href {https://doi.org/10.1103/physrevd.85.124063} {\path{doi:10.1103/physrevd.85.124063}}.
+
+\end{thebibliography}

@@ -1,0 +1,12 @@
+rules:
+  - id: ACME-META-001
+    name: acme-rule
+    description: A rule.
+    category: metadata
+    severity: warning
+    message: "Entry ${key}."
+    conditions: {exists: entry.fields.doi}
+    required_evidence:
+      - {source: crossref, fields: [doi, colour]}
+    applicable_formats: [bibtex]
+    version: "1.0.0"

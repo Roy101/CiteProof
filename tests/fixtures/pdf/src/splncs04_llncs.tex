@@ -1,0 +1,24 @@
+% Springer LNCS layout with splncs04.bst, without hyperref (no named destinations).
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\begin{document}
+\title{Numeric References Without Hyperlinks}
+\author{Fixture Corpus}
+\institute{Test Institute}
+\maketitle
+\begin{abstract}
+A paper in the Springer LNCS layout. The PDF has no hyperref anchors.
+\end{abstract}
+\section{Introduction}
+Attention~\cite{vaswani2017attention}, residual learning~\cite{he2016deep} and
+pre-training~\cite{devlin2019bert} are cited together as~\cite{vaswani2017attention,he2016deep,devlin2019bert}.
+Optimisation~\cite{kingma2015adam} and translation~\cite{bahdanau2015neural} follow.
+Classic work includes~\cite{shannon1948mathematical,fellegi1969theory,knuth1984literate}.
+A book~\cite{lamport1994latex} and a journal article~\cite{lecun2015deep} complete the list,
+together with~\cite{mueller2020robust}.
+\lipsum[1-3]
+\bibliographystyle{splncs04}
+\bibliography{refs}
+\end{document}

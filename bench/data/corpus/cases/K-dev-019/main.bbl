@@ -1,0 +1,107 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abels and Degen(1989)]{abels1989mixj}
+H.~Abels and H.~Degen.
+\newblock Gesch{\"a}ftsgraphik in {DTP}-anwendungen.
+\newblock \emph{Angew. Inform.}, 31\penalty0 (7):\penalty0 302--311, 1989.
+
+\bibitem[B{\'a}r{\'a}ny(2018)]{barany2018jw6k}
+A.~B{\'a}r{\'a}ny.
+\newblock {DOM} and dative case.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.639}.
+
+\bibitem[Chan(2011)]{chan2011heki}
+Tak~Cheung Chan.
+\newblock How do technology application and equity impact student achievement?
+\newblock \emph{International Journal of Cyber Ethics in Education}, 1\penalty0 (2):\penalty0 1--14, 2011.
+\newblock \doi{10.4018/ijcee.2011040101}.
+
+\bibitem[Choi(2013)]{choi2013qym2}
+S.-S. Choi.
+\newblock Polynomial time optimal query algorithms for finding graphs with arbitrary real weights.
+\newblock In \emph{COLT 2013 - The 26th Annual Conference on Learning Theory, June 12-14, 2013, Princeton University, NJ, USA}, pages 797--818, 2013.
+
+\bibitem[Coclite and di~Ruvo(2014)]{coclite20142c2d}
+G.~M. Coclite and L.~di~Ruvo.
+\newblock Well-posedness results for the short pulse equation.
+\newblock \emph{Zeitschrift f{\"u}r angewandte Mathematik und Physik}, 66\penalty0 (4):\penalty0 1529--1557, 2014.
+\newblock \doi{10.1007/s00033-014-0478-6}.
+
+\bibitem[Despi{\'c}(2017)]{despic2017pesm}
+M.~Despi{\'c}.
+\newblock Suspended morphology in serbian: Clitics vs. affixes.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.130}.
+
+\bibitem[Du et~al.(2024)Du, Chen, Zhang, Mumtaz, Li, and da~Costa]{du2024y3tx}
+J.~Du, Y.~Chen, P.~Zhang, S.~Mumtaz, X.~Li, and D.~B. da~Costa.
+\newblock An effective simultaneous channel estimation and sensing algorithm for mmwave {MIMO}-{OFDM} systems.
+\newblock \emph{IEEE Transactions on Wireless Communications}, 23\penalty0 (11):\penalty0 17054--17069, 2024.
+\newblock \doi{10.1109/twc.2024.3450531}.
+
+\bibitem[Engelfriet(2015)]{engelfriet2015ileb}
+J.~Engelfriet.
+\newblock Erratum to: {\textquotedblleft}top-down tree transducers with regular look-ahead{\textquotedblright}.
+\newblock \emph{Theory of Computing Systems}, 58\penalty0 (2):\penalty0 377--379, 2015.
+\newblock \doi{10.1007/s00224-015-9647-z}.
+
+\bibitem[Huber et~al.(2017)Huber, Eisele, and Meyer]{huber2017rqsd}
+F.~Huber, A.~Eisele, and F.~Meyer.
+\newblock The role of actual, ideal, and ought self{-}congruence in the consumption of hedonic versus utilitarian brands.
+\newblock \emph{Psychology \& Marketing}, 35\penalty0 (1):\penalty0 47--63, 2017.
+\newblock \doi{10.1002/mar.21070}.
+
+\bibitem[Kolkman et~al.(2022)Kolkman, Robachevsky, Gahnberg, and Badran]{kolkman2022pb2c}
+O.~Kolkman, A.~Robachevsky, C.~Gahnberg, and H.~Badran.
+\newblock Evolution of the edge, what about the internet?
+\newblock In \emph{Proceedings of the ACM SIGCOMM Workshop on Future of Internet Routing \& Addressing}, pages 1--5. ACM, 2022.
+\newblock \doi{10.1145/3527974.3546975}.
+
+\bibitem[Kupfer et~al.(2020)Kupfer, Qian, Balkanski, and Singer]{kupfer2020yyes}
+R.~Kupfer, S.~Qian, E.~Balkanski, and Y.~Singer.
+\newblock The adaptive complexity of maximizing a gross substitutes valuation.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\bibitem[Morrison and Taylor(2012)]{morrison2012i53u}
+D.~Morrison and W.~Taylor.
+\newblock Classifying bases for 6d f-theory models.
+\newblock \emph{Open Physics}, 10\penalty0 (5):\penalty0 1072--1088, 2012.
+\newblock \doi{10.2478/s11534-012-0065-4}.
+
+\bibitem[Sonmez et~al.(2012)Sonmez, Webb, and Tsekos]{sonmez201247i5}
+A.~E. Sonmez, A.~G. Webb, and N.~V. Tsekos.
+\newblock Image guided mechanically scanned and co-registered localized optical and {MR} spectroscopies.
+\newblock In \emph{2012 IEEE 12th International Conference on Bioinformatics \& Bioengineering (BIBE)}, pages 589--593. IEEE, 2012.
+\newblock \doi{10.1109/bibe.2012.6399738}.
+
+\bibitem[{Van Huy} et~al.(2017){Van Huy}, Long, O'Connor, and Tuyen]{vanhuy2017xl63}
+L.~{Van Huy}, P.~Long, A.~O'Connor, and P.~D. Tuyen.
+\newblock The development and measurement of a customer satisfaction index (e-{CSI}) in electronic banking: An application to the central vietnam region.
+\newblock \emph{International Journal of Strategic Decision Sciences}, 8\penalty0 (3):\penalty0 45--58, 2017.
+\newblock \doi{10.4018/ijsds.2017070102}.
+
+\bibitem[Vivier et~al.(1993)Vivier, Sorrell, Ackerly, Robertson, Rasmussen, Levine, and Anderson]{vivier19936js3}
+E.~Vivier, J.~M. Sorrell, M.~Ackerly, M.~J. Robertson, R.~A. Rasmussen, H.~Levine, and P.~Anderson.
+\newblock Developmental regulation of a mucinlike glycoprotein selectively expressed on natural killer cells.
+\newblock \emph{The Journal of experimental medicine}, 178\penalty0 (6):\penalty0 2023--2033, 1993.
+\newblock \doi{10.1084/jem.178.6.2023}.
+
+\bibitem[Weyns and Iftikhar(2023)]{weyns2023y6xv}
+D.~Weyns and U.~M. Iftikhar.
+\newblock {ActivFORMS}: A formally founded model-based approach to engineer self-adaptive systems.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology}, 32\penalty0 (1):\penalty0 1--48, 2023.
+\newblock \doi{10.1145/3522585}.
+
+\bibitem[Ye et~al.(2021)Ye, Slavakis, Nakuci, Muldoon, and Medaglia]{ye2021rtav}
+C.~Ye, K.~Slavakis, J.~Nakuci, S.~F. Muldoon, and J.~Medaglia.
+\newblock Online classification of dynamic multilayer-network time series in riemannian manifolds.
+\newblock In \emph{ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, pages 3815--3819. IEEE, 2021.
+\newblock \doi{10.1109/icassp39728.2021.9413560}.
+
+\end{thebibliography}

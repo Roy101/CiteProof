@@ -1,0 +1,32 @@
+# A1: matching algorithm (EVALUATION.md section 7.1). Variant (a), the fixed-weight
+# Fellegi-Sunter matcher, is the default configuration.
+
+[[variant]]
+name = "a1-exact-title"
+ablation = "A1"
+matcher = "exact-title"
+description = "(b) exact normalized title only"
+
+[[variant]]
+name = "a1-rule-baseline"
+ablation = "A1"
+matcher = "rule-baseline"
+description = "(c) title >= matching.title_similar, first-author family name, year +-1"
+
+[[variant]]
+name = "a1-sbmv-crossref"
+ablation = "A1"
+matcher = "sbmv-crossref"
+description = "(d) SBMV validation ported from Crossref marple, Crossref candidates only"
+
+[[variant]]
+name = "a1-title-levenshtein"
+ablation = "A1"
+matcher = "title-levenshtein"
+description = "(e) Fellegi-Sunter with the normalized Levenshtein ratio as title comparator"
+
+[[variant]]
+name = "a1-title-jaccard"
+ablation = "A1"
+matcher = "title-jaccard"
+description = "(e) Fellegi-Sunter with the token Jaccard index as title comparator"

@@ -1,0 +1,260 @@
+\begin{thebibliography}{43}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal and Garg(2016)]{agarwal2016zjec}
+Rajat Agarwal and P.~K. Garg.
+\newblock Statistical assessment of groundwater resources and long term trend using geospatial techniques.
+\newblock In \emph{2016 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)}, pages 1808--1811. IEEE, 2016.
+\newblock \doi{10.1109/igarss.2016.7729464}.
+
+\bibitem[Alonso-Ovalle and {Heredia Murillo}(2023)]{alonsoovalle2023gmoh}
+Luis Alonso-Ovalle and Elizabeth {Heredia Murillo}.
+\newblock Concessive scalar particles: Symmetric vs. non-symmetric alternatives. the case of spanish siquiera.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8574}.
+
+\bibitem[Altmann(1990)]{altmann1990tkt6}
+Gerry Altmann.
+\newblock \emph{Cognitive models of speech processing - psycholinguistic and computational perspectives}.
+\newblock ACL-MIT Press series in natural language processing. MIT Press, 1990.
+\newblock ISBN 0262011174.
+
+\bibitem[Bae and Lee(2000)]{bae2000jrkl}
+Jinuk Bae and Sukho Lee.
+\newblock Partitioning algorithms for the computation of average iceberg queries.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 276--286. Springer Berlin Heidelberg, 2000.
+\newblock ISBN 9783540679806.
+\newblock \doi{10.1007/3-540-44466-1_27}.
+
+\bibitem[Bertram et~al.(2020)Bertram, Mueller, and Mortensen]{bertram2020q3ap}
+Christian~Alexander Bertram, Georg~Otto Mueller, and Niels~Henrik Mortensen.
+\newblock Engineer-to-order plant design: Assessing system complexity and hour use based on directed network graphs.
+\newblock In \emph{2020 IEEE International Systems Conference (SysCon)}, pages 1--7. IEEE, 2020.
+\newblock \doi{10.1109/syscon47679.2020.9275912}.
+
+\bibitem[Besimi et~al.(2006)Besimi, Shehu, Abazi-Bexheti, and Dika]{besimi20063y3g}
+Adrian Besimi, Visar Shehu, Lejla Abazi-Bexheti, and Zamir Dika.
+\newblock Managing security in a new learning management system ({LMS}).
+\newblock In \emph{Proceedings of the ITI 2009 31st International Conference on Information Technology Interfaces}, pages 337--342. IEEE, 2006.
+\newblock \doi{10.1109/iti.2009.5196105}.
+
+\bibitem[Bosu and Ofori-Adjei(2000)]{bosu2000drbi}
+W~K Bosu and D~Ofori-Adjei.
+\newblock An audit of prescribing practices in health care facilities of the wassa west district of ghana.
+\newblock \emph{West African journal of medicine}, 19\penalty0 (4):\penalty0 298--308, 2000.
+
+\bibitem[Bullivant et~al.(2018)Bullivant, Smith, Williams, Mauerhan, Andrews, Fong, Bilinski, Kilpatrick, Milne, Fox, Cenko, Filippenko, Zheng, Kelly, and Clubb]{bullivant2018zciq}
+Christopher Bullivant, Nathan Smith, G~Grant Williams, Jon~C Mauerhan, Jennifer~E Andrews, Wen-Fai Fong, Christopher Bilinski, Charles~D Kilpatrick, Peter~A Milne, Ori~D Fox, S~Bradley Cenko, Alexei~V Filippenko, WeiKang Zheng, Patrick~L Kelly, and Kelsey~I Clubb.
+\newblock {SN} 2013fs and {SN} 2013fr: exploring the circumstellar-material diversity in type {II} supernovae.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 476\penalty0 (2):\penalty0 1497--1518, 2018.
+\newblock \doi{10.1093/mnras/sty045}.
+
+\bibitem[Cerniglia and Saraceno(2024)]{anon202462oe}
+Floriana Cerniglia and Francesco Saraceno, editors.
+\newblock \emph{Investing in the Structural Transformation: 2024 European Public Investment Outlook}.
+\newblock Open Book Publishers, 2024.
+\newblock ISBN 9781805114383.
+\newblock \doi{10.11647/obp.0434}.
+
+\bibitem[Das and Conti(2008)]{das20084pqf}
+Sajal~K. Das and Marco Conti.
+\newblock Editorial.
+\newblock \emph{Pervasive and Mobile Computing}, 4\penalty0 (1):\penalty0 1--2, 2008.
+\newblock \doi{10.1016/j.pmcj.2007.12.006}.
+
+\bibitem[de~Haan et~al.(2013)de~Haan, Boon, de~Jong, Hoeve, and Vermeieren]{dehaan2013g6ca}
+A~de~Haan, A~Boon, J~de~Jong, M~Hoeve, and R~Vermeieren.
+\newblock A meta-analytic review on treatment dropout in child and adolescent outpatient mental health care.
+\newblock \emph{Clinical Psychology Review}, 33\penalty0 (5):\penalty0 698--711, 2013.
+\newblock \doi{10.1016/j.cpr.2013.04.005}.
+
+\bibitem[Delgado et~al.(2000)Delgado, S{\'a}nchez, and Vila]{delgado2000x7t6}
+Miguel Delgado, Daniel S{\'a}nchez, and Maria~Amparo Vila.
+\newblock Fuzzy cardinality based evaluation of quantified sentences.
+\newblock \emph{International Journal of Approximate Reasoning}, 23\penalty0 (1):\penalty0 23--66, 2000.
+\newblock \doi{10.1016/s0888-613x(99)00031-6}.
+
+\bibitem[Dvornik et~al.(2021)Dvornik, Hadji, Derpanis, Garg, and Jepson]{dvornik2021ztgq}
+Nikita Dvornik, Isma Hadji, Konstantinos~G. Derpanis, Animesh Garg, and Allan~D. Jepson.
+\newblock Drop-{DTW}: Aligning common signal between sequences while dropping outliers.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 13782--13793, 2021.
+
+\bibitem[Efendiev et~al.(2013)Efendiev, Kronsbein, and Legoll]{efendiev2013od6m}
+Yalchin Efendiev, Cornelia Kronsbein, and Frederic Legoll.
+\newblock Multi-level monte carlo approaches for numerical homogenization, 2013.
+
+\bibitem[Fourey et~al.(2004)Fourey, Kong, and Herman]{fourey2004xjyh}
+S{\'e}bastien Fourey, T.Yung Kong, and Gabor~T. Herman.
+\newblock Generic axiomatized digital surface-structures.
+\newblock \emph{Discrete Applied Mathematics}, 139\penalty0 (1-3):\penalty0 65--93, 2004.
+\newblock \doi{10.1016/j.dam.2003.03.001}.
+
+\bibitem[Habiboullah and Ghassem(2024)]{habiboullah2024jv5a}
+Amina Habiboullah and Mohamed~El Ghassem.
+\newblock Satellite composite image based approach for flood forecasting using a conditional latent model.
+\newblock In \emph{2024 16th International Conference on Computer and Automation Engineering (ICCAE)}, pages 447--455. IEEE, 2024.
+\newblock \doi{10.1109/iccae59995.2024.10569303}.
+
+\bibitem[Haleplidis et~al.(2011)Haleplidis, Koufopavlou, and Denazis]{haleplidis2011gbmn}
+E.~Haleplidis, O.~Koufopavlou, and S.~Denazis.
+\newblock Forwarding and control element separation ({ForCES}) implementation experience.
+\newblock Technical report, RFC Editor, 2011.
+
+\bibitem[Hocky et~al.(2012)Hocky, Markland, and Reichman]{hocky2012j3ru}
+Glen~M. Hocky, Thomas~E. Markland, and David~R. Reichman.
+\newblock Growing point-to-set length scale correlates with growing relaxation times in model supercooled liquids.
+\newblock \emph{Physical Review Letters}, 108\penalty0 (22):\penalty0 225506, 2012.
+\newblock \doi{10.1103/physrevlett.108.225506}.
+
+\bibitem[Iguaz et~al.(2015)Iguaz, Aune, Aznar, Castel, Dafni, Davenport, Ferrer-Ribas, Galan, Garcia, Garza, et~al.]{iguaz2015ejx4}
+F.~J. Iguaz, S.~Aune, F.~Aznar, J.~F. Castel, T.~Dafni, M.~Davenport, E.~Ferrer-Ribas, J.~Galan, J.~A. Garcia, J.~G. Garza, et~al.
+\newblock Lowering the background level and the energy threshold of micromegas x-ray detectors for axion searches, 2015.
+
+\bibitem[Iqbal and Wild(2025)]{iqbal2025ptns}
+Anam Iqbal and Graham Wild.
+\newblock An ensemble clustering approach to recognize flight state in pilot training.
+\newblock In \emph{TENCON 2025 - 2025 IEEE Region 10 Conference (TENCON)}, pages 1038--1042. IEEE, 2025.
+\newblock \doi{10.1109/tencon66050.2025.11374976}.
+
+\bibitem[Kumar et~al.(2019)Kumar, Shanthi, Mahato, Soni, and Rajnikanth]{kumar2019gufz}
+Manish Kumar, Nithya Shanthi, Arun~Kumar Mahato, Shashank Soni, and P.S. Rajnikanth.
+\newblock Preparation of luliconazole nanocrystals loaded hydrogel for improvement of dissolution and antifungal activity.
+\newblock \emph{Heliyon}, 5:\penalty0 e01688, 2019.
+\newblock \doi{10.1016/j.heliyon.2019.e01688}.
+
+\bibitem[Lennartsson et~al.(2012)Lennartsson, Kushnir, Bergquist, and Jonsdottir]{lennartsson2012e2vb}
+Anna-Karin Lennartsson, Mark~M. Kushnir, Jonas Bergquist, and Ingibj{\"o}rg~H. Jonsdottir.
+\newblock {DHEA} and {DHEA}-s response to acute psychosocial stress in healthy men and women.
+\newblock \emph{Biological Psychology}, 90:\penalty0 143--149, 2012.
+\newblock \doi{10.1016/j.biopsycho.2012.03.003}.
+
+\bibitem[Li et~al.(2019)Li, Wang, Wang, Gao, Wei, Huang, Haijun, Gan, Wang, Mei, et~al.]{li20192eol}
+C.~Li, J.~Wang, Y.~Wang, H.~Gao, G.~Wei, Y.~Huang, Y.~Haijun, Y.~Gan, Y.~Wang, L.~Mei, et~al.
+\newblock Recent progress in drug delivery.
+\newblock \emph{Acta Pharmaceutica Sinica B}, 9:\penalty0 1145--1162, 2019.
+\newblock \doi{10.1016/j.apsb.2019.08.003}.
+
+\bibitem[Manchanda et~al.(2017)Manchanda, Mohanty, and Rohatgi]{manchanda20174hy4}
+Kajal Manchanda, Sandip Mohanty, and PallaviC Rohatgi.
+\newblock Misuse of topical corticosteroids over face: A clinical study.
+\newblock \emph{Indian Dermatology Online Journal}, 8\penalty0 (3), 2017.
+\newblock \doi{10.4103/idoj.idoj_535_15}.
+
+\bibitem[Mccracken et~al.(2012)Mccracken, Worley, and Mays]{mccracken2012jnar}
+Q.~Mccracken, D.~Y. Worley, and Q.~Mays.
+\newblock Between poetics and loss: oral tradition in the ottoman balkans.
+\newblock In \emph{Proceedings of the 18th International Conference on Human-Computer Interaction with Mobile Devices and Services}, pages 505--526. ACM, 2012.
+\newblock \doi{10.1145/2935363.2935880}.
+
+\bibitem[Oprica and Nord(2005)]{oprica2005sv3k}
+C.~Oprica and C.E. Nord.
+\newblock Changes in quality of life in persons with eczema and psoriasis after treatment in departments of dermatology.
+\newblock \emph{Clinical Microbiology and Infection}, 11\penalty0 (3):\penalty0 204--213, 2005.
+
+\bibitem[{Quinn, Gary}(2010)]{quinngary2010tdzb}
+{Quinn, Gary}.
+\newblock Schoolization: An account of the origins of regional variation in british sign language.
+\newblock \emph{Sign Language Studies}, 10:\penalty0 476, 2010.
+\newblock \doi{10.1353/sls.0.0056}.
+
+\bibitem[Ren et~al.(2018)Ren, Blanton, and Tavares]{ren2018mapk}
+Xuanle Ren, R.~D.~Shawn Blanton, and Vitor~Grade Tavares.
+\newblock Detection of {IJTAG} attacks using {LDPC}-based feature reduction and machine learning.
+\newblock In \emph{2018 IEEE 23rd European Test Symposium (ETS)}, pages 1--6. IEEE, 2018.
+\newblock \doi{10.1109/ets.2018.8400684}.
+
+\bibitem[Saller(1978)]{saller1978ekhu}
+R.~P. Saller.
+\newblock \emph{Patronage and social in the aristocracies of the Principate}.
+\newblock PhD thesis, Apollo - University of Cambridge Repository, 1978.
+
+\bibitem[Schaible and Yao(2011)]{schaible2011dqmv}
+S.~Schaible and J.~C. Yao.
+\newblock \emph{Preface}, volume~53.
+\newblock 2011.
+\newblock \doi{10.1007/s10898-011-9802-2}.
+
+\bibitem[Simonovi{\'c} and Mi{\v{s}}ma{\v{s}}(2023)]{simonovic2023axun}
+Marko Simonovi{\'c} and Petra Mi{\v{s}}ma{\v{s}}.
+\newblock Theme-vowel class indeterminacy and root allomorphy in slovenian.
+\newblock \emph{Glossa: a journal of general linguistics}, 47\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8417}.
+
+\bibitem[Skinner and Mcclain(2025)]{skinner2025xe6o}
+K.~A. Skinner and T.~Mcclain.
+\newblock Troponin t as a predictor of cognitive decline in primary care patients.
+\newblock \emph{Autoimmunity Reviews}, 12\penalty0 (8):\penalty0 295--302, 2025.
+\newblock \doi{10.1016/j.autrev.2025.07.003}.
+
+\bibitem[Soltan(2006)]{soltan2006jia5}
+Usama Soltan.
+\newblock Standard arabic subject-verb agreement asymmetry revisited in an agree-based minimalist syntax.
+\newblock In \emph{Linguistik Aktuell/Linguistics Today}, pages 239--265. John Benjamins Publishing Company, 2006.
+\newblock ISBN 9789027233561.
+\newblock \doi{10.1210/jcem-57-5-1084}.
+
+\bibitem[Tan et~al.(2022)Tan, Hu, Pan, Huang, and Huang]{tan2022ddze}
+Yiqin Tan, Pihe Hu, Ling Pan, Jiatai Huang, and Longbo Huang.
+\newblock {RLx2}: Training a sparse deep reinforcement learning model from scratch, 2022.
+
+\bibitem[Telemala(2022)]{telemala20223az2}
+Joseph~P. Telemala.
+\newblock \emph{Investigating language preferences in improving multilingual Swahili information retrieval}.
+\newblock PhD thesis, University of Cape Town, South Africa, 2022.
+
+\bibitem[Terada and Pinheiro(2001)]{terada2001gtzn}
+Routo Terada and Paulo~G. Pinheiro.
+\newblock Quadratic relations for s-boxes: Their minimum representations and bounds.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 294--309. Springer Berlin Heidelberg, 2001.
+\newblock ISBN 9783540426622.
+\newblock \doi{10.1007/3-540-4543-
+9-x_20}.
+
+\bibitem[Terrell et~al.(2009)Terrell, Aires, and Schweiger]{terrell2009va6h}
+S~Terrell, D~Aires, and E~S Schweiger.
+\newblock Treatment of acne vulgaris using blue light photodynamic therapy in an african-american patient.
+\newblock \emph{Journal of drugs in dermatology : JDD}, 8:\penalty0 669--671, 2009.
+
+\bibitem[Vermeulen et~al.(2007)Vermeulen, {Van Hattem}, Storm-Versloot, and Ubbink]{vermeulen20073hsl}
+H.~Vermeulen, J.M. {Van Hattem}, M.N. Storm-Versloot, and D.T. Ubbink.
+\newblock Topical silver for treating infected wounds.
+\newblock \emph{Cochrane Database of Systematic Reviews}, 2007.
+\newblock \doi{10.1002/14651858.cd005486.pub2}.
+
+\bibitem[Verstraete et~al.(2017)Verstraete, {Van den Berghe}, and Vanhorebeek]{verstraete2017d4ul}
+S.~Verstraete, G.~{Van den Berghe}, and I.~Vanhorebeek.
+\newblock What{\textquoteright}s new in the long-term neurodevelopmental outcome of critically ill children.
+\newblock \emph{Intensive Care Medicine}, 44\penalty0 (5):\penalty0 649--651, 2017.
+\newblock \doi{10.1007/s001-
+34-017-4968-9}.
+
+\bibitem[Yan et~al.(2018)Yan, Yang, Xue, Mei, Kong, Wang, and Li]{yan2018waf6}
+X.~L. Yan, L.~H. Yang, Z.~K. Xue, Z.~X. Mei, D.~F. Kong, J.~C. Wang, and Q.~L. Li.
+\newblock Simultaneous observation of a flux rope eruption and magnetic reconnection during an x-class solar flare.
+\newblock \emph{The Astrophysical Journal Letters}, 853\penalty0 (1):\penalty0 L18, 2018.
+\newblock \doi{10.3847/2041-8213/aaa6c2}.
+
+\bibitem[Zacharaki et~al.(2009)]{zacharaki2009m6du}
+EI~Zacharaki et~al.
+\newblock Classification of brain tumor type and grade using {MRI} texture and shape in a machine learning scheme.
+\newblock \emph{Magnetic Resonance in Medicine}, 62\penalty0 (6):\penalty0 1609--1618, 2009.
+\newblock \doi{10.1002/mrm.22147}.
+
+\bibitem[Zhang et~al.(2022)Zhang, Sun, Pan, and Lam]{zhang2022kpav}
+Linchuang Zhang, Yonghui Sun, Yingnan Pan, and Hak-Keung Lam.
+\newblock Reduced-order fault detection filter design for fuzzy semi-markov jump systems with partly unknown transition rates.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics: Systems}, 52\penalty0 (12):\penalty0 7702--7713, 2022.
+\newblock \doi{10.1109/tsmc.2022.3163719}.
+
+\bibitem[Zouboulis et~al.(2000)Zouboulis, Derumeaux, Decroix, Maciejewska-Udziela, Cambazard, and Stuhlert]{zouboulis2000fn5s}
+CH.C. Zouboulis, L.~Derumeaux, J.~Decroix, B.~Maciejewska-Udziela, F.~Cambazard, and A.~Stuhlert.
+\newblock A multicentre, single-blind, randomized comparison of a fixed clindamycin phosphate/tretinoin gel formulation (velac{\textregistered}) applied once daily and a clindamycin lotion formulation (dalacin t{\textregistered}) applied twice daily in the topical treatment of acne vulgaris: {VELAC}{\textregistered}{GEL} and {DALACIN} t{\textregistered}{LOTION} {FOR} {ACNE} {TREATMENT}.
+\newblock \emph{British Journal of Dermatology}, 143\penalty0 (3):\penalty0 498--505, 2000.
+\newblock \doi{10.1111/j.1365-2133.2000.03-
+701.x}.
+
+\end{thebibliography}

@@ -1,0 +1,132 @@
+{
+ "descriptor": {
+  "defaultConfiguration": {
+   "enabled": true,
+   "level": "warning"
+  },
+  "deprecatedIds": [
+   "CP-META-099"
+  ],
+  "fullDescription": {
+   "text": "A journal article has no DOI although a registry record with a DOI was found."
+  },
+  "help": {
+   "text": "A journal article has no DOI although a registry record with a DOI was found."
+  },
+  "helpUri": "https://example.invalid/citeproof/rules/CP-META-001",
+  "id": "CP-META-001",
+  "name": "missing-doi-journal-article",
+  "properties": {
+   "citeproof/category": "metadata",
+   "citeproof/version": "1.0.0",
+   "precision": "high",
+   "tags": [
+    "completeness",
+    "doi",
+    "metadata"
+   ]
+  },
+  "shortDescription": {
+   "text": "missing doi journal article"
+  }
+ },
+ "logicalLocations": [
+  {
+   "fullyQualifiedName": "smith2020deep",
+   "index": 0,
+   "kind": "object",
+   "name": "smith2020deep",
+   "properties": {
+    "bibtex/entryType": "article"
+   }
+  },
+  {
+   "fullyQualifiedName": "vaswani2017",
+   "index": 1,
+   "kind": "object",
+   "name": "vaswani2017",
+   "properties": {
+    "bibtex/entryType": "inproceedings"
+   }
+  },
+  {
+   "fullyQualifiedName": "vaswani2017.title",
+   "index": 2,
+   "kind": "property",
+   "name": "title",
+   "parentIndex": 1
+  }
+ ],
+ "result": {
+  "baselineState": "updated",
+  "fixes": [
+   {
+    "artifactChanges": [
+     {
+      "artifactLocation": {
+       "uri": "refs_v2.bib"
+      },
+      "replacements": [
+       {
+        "deletedRegion": {
+         "endColumn": 47,
+         "endLine": 12,
+         "startColumn": 16,
+         "startLine": 12
+        },
+        "insertedContent": {
+         "text": "Attention is All you Need"
+        }
+       }
+      ]
+     }
+    ],
+    "description": {
+     "text": "suggest: set title from evidence.crossref.title"
+    }
+   }
+  ],
+  "level": "error",
+  "locations": [
+   {
+    "logicalLocations": [
+     {
+      "fullyQualifiedName": "vaswani2017.title",
+      "index": 2
+     }
+    ],
+    "physicalLocation": {
+     "artifactLocation": {
+      "uri": "refs_v2.bib"
+     },
+     "region": {
+      "endColumn": 47,
+      "endLine": 12,
+      "startColumn": 16,
+      "startLine": 12
+     }
+    }
+   }
+  ],
+  "message": {
+   "text": "Title of 'vaswani2017' differs from Crossref (similarity 0.774194 < 0.90)."
+  },
+  "partialFingerprints": {
+   "citeproofIdentity/v1": "0655202cc923372567b3dd771cc8d01f",
+   "citeproofValue/v1": "90b875b4656c731017c0d32d097720fd"
+  },
+  "properties": {
+   "citeproof/evidenceSnapshot": "evsnap-2026-12-11T00:00:00Z-demo",
+   "citeproof/trace": [
+    {
+     "metric": "levenshtein_ratio",
+     "op": "similarity",
+     "score": 0.774194
+    }
+   ]
+  },
+  "ruleId": "CP-META-002",
+  "ruleIndex": 2,
+  "suppressions": []
+ }
+}

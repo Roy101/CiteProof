@@ -1,0 +1,26 @@
+# Metric definition: docs/STATISTICS.md, metric `retraction_status_distribution`.
+key: retraction_status_distribution
+name: "Publication status"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per publication-status outcome of the retraction and update check.
+measurement_function: "X = A, breakdown[s] = subjects whose retraction status is s"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Subjects with a verification result (B = A).
+applicability: >-
+  Subjects with a verification result.
+missing_data_policy: >-
+  The negative value is none_found (with the sources checked), never 'not retracted'. not_checked
+  and ambiguous are buckets and must not be merged into none_found.
+evidence_dependency: "provider and dataset evidence (through the verification results)"

@@ -1,0 +1,50 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "format",
+      "json"
+    ],
+    [
+      "pageSize",
+      "10"
+    ],
+    [
+      "query",
+      "PMCID:PMC7255293"
+    ],
+    [
+      "resultType",
+      "core"
+    ]
+  ],
+  "provider": "europepmc",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "pmcid",
+        "value": "PMC7255293"
+      },
+      "mode": "identifier_lookup",
+      "provider": "europepmc",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "ac5ea2c46724aa1cf0c33bc97a369c4930062f62fee6fa26a51d0bc1d53e4e9b",
+  "sanitized_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=10&query=PMCID%3APMC7255293&resultType=core",
+  "timeout_s": 20.0,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+}

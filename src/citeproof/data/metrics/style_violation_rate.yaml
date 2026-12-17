@@ -1,0 +1,32 @@
+# Metric definition: docs/STATISTICS.md, metric `style_violation_rate`.
+key: style_violation_rate
+name: "Style violation rate"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+definition: >-
+  Per style rule, the share of evaluable subjects with at least one finding, from the rule's
+  applicability counts. The total sums the rules of entry scope only.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    findings of the rule's applicability row.
+denominator:
+  id: B
+  description: >-
+    passed + findings of the rule's applicability row.
+applicability: >-
+  Style rules other than CP-STYLE-004 that have an applicability row. Subjects whose preconditions
+  are not true are not applicable. Without a resolved style the total is emitted with B = 0 and
+  every subject not applicable.
+missing_data_policy: >-
+  excluded_unknown = not_evaluable + unknown (rendered output missing or unavailable, conditions
+  unknown). When the style engine is unavailable every subject is not evaluable, B = 0 and the
+  value is null.
+evidence_dependency: "render evidence (through the rule applicability counts)"
+stratified_by:
+  - rule_id
+emits_total: true

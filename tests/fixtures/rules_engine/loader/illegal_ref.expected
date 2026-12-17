@@ -1,0 +1,1 @@
+illegal_ref.yaml:9:15: rules/0: Value error, unknown ref path(s) for scope 'entry': ['entry.nosuchfield'] (see 'citeproof rules schema' for the legal paths)

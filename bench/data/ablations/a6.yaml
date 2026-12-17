@@ -1,0 +1,11 @@
+ablation: A6
+title: Offline versus replay
+variants: {prefix: a6-}
+select: {splits: [test], tracks: [bib]}
+# (ii) equals (i) when the warm cache holds every exchange of the recording. Unavailable
+# outcomes (429, budget exhaustion) are not cached, so (ii) is also compared by verdict.
+checks:
+  - {check: result_hash_equal, variants: [a6-offline-warm]}
+  - {check: verdict_equal, variants: [a6-offline-warm]}
+  - {check: offline_empty, variants: [a6-offline-empty]}
+readouts: [far, identity_recall_strict, unresolved_rate, not_checked_rate]

@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/xml"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "dblp",
+        "value": "conf/dac/ZhangYY21"
+      },
+      "mode": "identifier_lookup",
+      "provider": "dblp",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "4aa9338b4e78015dd77b2400155c27b9cc45c8f22872c3b6730951a5af5432d2",
+  "sanitized_url": "https://dblp.org/rec/conf/dac/ZhangYY21.xml?app=CiteProof_0.1",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/rec/conf/dac/ZhangYY21.xml"
+}

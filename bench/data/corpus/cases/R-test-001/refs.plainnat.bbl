@@ -1,0 +1,225 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abada and Lucente(2014)]{abada2014erc3}
+A.~Abada and M.~Lucente.
+\newblock Looking for the minimal inverse seesaw realisation.
+\newblock \emph{Nuclear Physics B}, 885:\penalty0 651--678, 2014.
+\newblock \doi{10.1016/j.nuclphysb.2014.06.003}.
+
+\bibitem[{\r{A}}gerstrand et~al.(2015){\r{A}}gerstrand, Berg, Bj{\"o}rlenius, Breitholtz, Brunstr{\"o}m, and Fick]{agerstrand20154uvd}
+M.~{\r{A}}gerstrand, C.~Berg, B.~Bj{\"o}rlenius, M.~Breitholtz, B.~Brunstr{\"o}m, and J.~Fick.
+\newblock Improving environmental risk assessment of human pharmaceuticals.
+\newblock \emph{Environmental Science \& Technology}, 49:\penalty0 5336--5345, 2015.
+\newblock \doi{10.1021/acs.est.5b00302}.
+
+\bibitem[Agrell and Karlsson(2015)]{agrell20153hic}
+Erik Agrell and Magnus Karlsson.
+\newblock Influence of behavioral models on multiuser channel capacity.
+\newblock \emph{Journal of Lightwave Technology}, 33\penalty0 (17):\penalty0 3507--3515, 2015.
+\newblock \doi{10.1109/jlt.2015.2438951}.
+
+\bibitem[Barentsen(2016)]{barentsen2016y3iq}
+Geert Barentsen.
+\newblock K2ephem: v1.1.1, 2016.
+
+\bibitem[Bounceur et~al.(2018)Bounceur, Bezoui, and Euler]{bounceur2018zfb6}
+Ahcene Bounceur, Madani Bezoui, and Reinhardt Euler.
+\newblock \emph{Boundaries and Hulls of Euclidean Graphs}.
+\newblock Chapman and Hall/CRC, 2018.
+\newblock ISBN 9781351690287.
+\newblock \doi{10.1201/9781315169897}.
+
+\bibitem[BOWLBY(1961)]{bowlby1961qado}
+J~BOWLBY.
+\newblock Reduced air pollution exposure and insulin resistance in adolescents: a systematic review.
+\newblock \emph{The International journal of psycho-analysis}, 42:\penalty0 317--340, 1961.
+
+\bibitem[Campbell and Housley(2019)]{campbell2019lbgi}
+B.~Campbell and R.~Housley.
+\newblock {SIP}-based messaging with s/{MIME}.
+\newblock Technical report, RFC Editor, 2019.
+
+\bibitem[Cao et~al.(2016)Cao, Johansson, Nugent, Goobar, Nordin, Kulkarni, Cenko, Fox, Kasliwal, Fremling, et~al.]{cao2016jlgk}
+Yi~Cao, J.~Johansson, Peter~E. Nugent, A.~Goobar, Jakob Nordin, S.~R. Kulkarni, S.~Bradley Cenko, Ori~D. Fox, Mansi~M. Kasliwal, C.~Fremling, et~al.
+\newblock {ABSENCE} {OF} {FAST}-{MOVING} {IRON} {IN} {AN} {INTERMEDIATE} {TYPE} ia {SUPERNOVA} {BETWEEN} {NORMAL} {AND} {SUPER}-{CHANDRASEKHAR}.
+\newblock \emph{The Astrophysical Journal}, 823\penalty0 (2):\penalty0 147, 2016.
+\newblock \doi{10.3847/0004-637x/823/2/147}.
+
+\bibitem[Carley et~al.(2016)Carley, Wei, and Joseph]{carley2016uke4}
+Kathleen~M. Carley, Wei Wei, and Kenneth Joseph.
+\newblock High-dimensional network analytics: mapping topic networks in twitter data during the arab spring.
+\newblock In \emph{Big Data over Networks}, pages 278--300. Cambridge University Press, 2016.
+\newblock ISBN 9781316162750.
+\newblock \doi{10.1017/cbo9781316162750.011}.
+
+\bibitem[Chen(2006)]{chen2006tp6f}
+Toly Chen.
+\newblock Applying an intelligent neural system to predicting lot output time in a semiconductor fabrication factory.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 581--588. Springer Berlin Heidelberg, 2006.
+\newblock ISBN 9783540464846.
+\newblock \doi{10.1007/11893295_64}.
+
+\bibitem[Correa et~al.(1975)Correa, Haenszel, Cuello, Tannenbaum, and Archer]{correa1975o3oy}
+P.~Correa, W.~Haenszel, C.~Cuello, S.~Tannenbaum, and M.~Archer.
+\newblock A {MODEL} {FOR} {GASTRIC} {CANCER} {EPIDEMIOLOGY}.
+\newblock \emph{The Lancet}, 306\penalty0 (7924):\penalty0 58--60, 1975.
+\newblock \doi{10.1016/s0140-6736(75)90498-5}.
+
+\bibitem[Dai et~al.(2023)Dai, Xu, Hofmann, and Williams]{dai2023pozz}
+Siyu Dai, Wei Xu, Andreas Hofmann, and Brian Williams.
+\newblock Preference-wise testing of android apps via test amplification.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology}, 32\penalty0 (1):\penalty0 1--37, 2023.
+
+\bibitem[Dimou et~al.(2007)Dimou, Manikis, and Zervakis]{dimou2007nmj2}
+Ioannis~N. Dimou, Georgios~C. Manikis, and Michalis~E. Zervakis.
+\newblock Classifier fusion approaches for diagnostic cancer models.
+\newblock In \emph{32nd IEEE Conference on Local Computer Networks (LCN 2007)}, pages 799--806. IEEE, 2007.
+\newblock \doi{10.1109/lcn.2007.39}.
+
+\bibitem[{Ecdc}()]{ecdcndg2zg}
+{Ecdc}.
+\newblock \emph{Novel Coronavirus Disease 2019 ({COVID}-19) Pandemic: Increased Transmission in the {EU}/{EEA} and the {UK} {\textendash} Sixth Update}.
+
+\bibitem[Ferrari(2008)]{ferrari2008xyoo}
+Arianna Ferrari.
+\newblock Is it all about human nature? ethical challenges of converging technologies beyond a polarized debate.
+\newblock \emph{Innovation: The European Journal of Social Science Research}, 21:\penalty0 1--24, 2008.
+\newblock \doi{10.1080/13511610802002171}.
+
+\bibitem[Goshtasbpour et~al.(2023)Goshtasbpour, Cohen, and Perez-Cruz]{goshtasbpour2023j5a6}
+Shirin Goshtasbpour, Victor Cohen, and Fernando Perez-Cruz.
+\newblock Adaptive annealed importance sampling with constant rate progress, 2023.
+
+\bibitem[Green et~al.(2010)Green, McLaughlin, Berglund, Gruber, Sampson, Zaslavsky, et~al.]{green2010p5io}
+JG~Green, KA~McLaughlin, PA~Berglund, MJ~Gruber, NA~Sampson, AM~Zaslavsky, et~al.
+\newblock Childhood adversities and adult psychiatric disorders in the national comorbidity survey replication i: Associations with first onset of {DSM}-{IV} disorders.
+\newblock \emph{Archives of General Psychiatry}, 67:\penalty0 113--23, 2010.
+\newblock \doi{10.1001/archgenpsychiatry.2009.186}.
+
+\bibitem[Huber et~al.(2016)Huber, Schneeberger, Kowalinski, Frohlich, von Felten, Walter, Zinkler, Beine, Heinz, Borgwardt, and Lang]{huber2016o3ap}
+Christian~G Huber, Andres~R Schneeberger, Eva Kowalinski, Daniela Frohlich, Stefanie von Felten, Marc Walter, Martin Zinkler, Karl Beine, Andreas Heinz, Stefan Borgwardt, and Undine~E Lang.
+\newblock Suicide risk and absconding in psychiatric hospitals with and without open door policies: a 15 year, observational study.
+\newblock \emph{The Lancet Psychiatry}, 3\penalty0 (9):\penalty0 842--849, 2016.
+\newblock \doi{10.1016/s2215-0366(16)30168-7}.
+
+\bibitem[Jiao et~al.(2015)Jiao, Chen, Kohama, Graf, Bauer, Singleton, Zhu, Weng, Pang, Shang, et~al.]{jiao2015g6c3}
+Lin Jiao, Ye~Chen, Yoshimitsu Kohama, David Graf, E.~D. Bauer, John Singleton, Jian-Xin Zhu, Zongfa Weng, Guiming Pang, Tian Shang, et~al.
+\newblock Fermi surface reconstruction and multiple quantum phase transitions in the antiferromagnet {CeRhIn} 5.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 112\penalty0 (3):\penalty0 673--678, 2015.
+\newblock \doi{10.1073/pnas.1413932112}.
+
+\bibitem[Kramer(2011)]{kramer2011zruv}
+Michael~P. Kramer.
+\newblock Chapter 14. the art of assimilation: Ironies, ambiguities, aesthetics.
+\newblock In \emph{Modern Jewish Literatures}, pages 303--326. ACM Press, 2011.
+\newblock ISBN 9780812204360.
+\newblock \doi{10.9783/9780812204360-016}.
+
+\bibitem[Lim(2025)]{lim2025npdb}
+Sun~Sun Lim.
+\newblock \emph{Humanising Technology: Reflections on Design, Ethics and Inclusion}.
+\newblock WORLD SCIENTIFIC, 2025.
+\newblock ISBN 9789819825370.
+\newblock \doi{10.1142/14650}.
+
+\bibitem[Luby et~al.(2002)Luby, Vicisano, Gemmell, Rizzo, Handley, and Crowcroft]{luby2002lzpr}
+M.~Luby, L.~Vicisano, J.~Gemmell, L.~Rizzo, M.~Handley, and J.~Crowcroft.
+\newblock The use of forward error correction ({FEC}) in reliable multicast.
+\newblock Technical report, RFC Editor, 2002.
+
+\bibitem[{Mkassner} et~al.(2016){Mkassner}, Barz, Pican{\c{c}}o, {Snleu}, Xia, and {Toshi Kurauchi}]{mkassner201657yl}
+{Mkassner}, Michael Barz, Rafael Pican{\c{c}}o, {Snleu}, Andrew Xia, and {Toshi Kurauchi}.
+\newblock pupil: Pupil player hotfix release, 2016.
+
+\bibitem[Moult and Zhu(2018)]{moult2018nmh6}
+Ian Moult and Hua~Xing Zhu.
+\newblock Lattice study of neutrino oscillations near the critical point.
+\newblock \emph{Journal of High Energy Physics}, 2018\penalty0 (8):\penalty0 160, 2018.
+\newblock \doi{10.1007/jhep08(2018)160}.
+
+\bibitem[Nguyen et~al.(2020)Nguyen, Schleihauf, Kayhan, Matthes, Vrti{\v{c}}ka, and Hoehl]{nguyen2020ajeo}
+Trinh Nguyen, Hanna Schleihauf, Ezgi Kayhan, Daniel Matthes, Pascal Vrti{\v{c}}ka, and Stefanie Hoehl.
+\newblock The effects of interaction quality on neural synchrony during mother-child problem solving.
+\newblock \emph{Cortex}, 124, 2020.
+\newblock \doi{10.1016/j.cortex.2019.11.020}.
+
+\bibitem[Ochsner et~al.(2027)Ochsner, Silvers, and Buhle]{ochsner20273nkc}
+Kevin~N. Ochsner, Jennifer~A. Silvers, and Jason~T. Buhle.
+\newblock Functional imaging studies of emotion regulation a synthetic review and evolving model of the cognitive control of emotion.
+\newblock \emph{Annals of the New York Academy of Sciences}, 1251\penalty0 (1), 2027.
+\newblock \doi{10.1111/j.1749-6632.2012.06751.x}.
+
+\bibitem[Palma(2023)]{palma2023l5tj}
+P.~Palma.
+\newblock Kernel methods with self-supervised schedules.
+\newblock \emph{European Journal of Operational Research}, 176\penalty0 (8):\penalty0 394--417, 2023.
+\newblock \doi{10.1016/n.magj.0162.80.479}.
+
+\bibitem[Pramanik and Majumdar(2013)]{pramanik2013ghya}
+T.~Pramanik and A.S. Majumdar.
+\newblock Improving the fidelity of teleportation through noisy channels using weak measurement.
+\newblock \emph{Physics Letters A}, 377\penalty0 (44):\penalty0 3209--3215, 2013.
+\newblock \doi{10.1016/j.physleta.2013.10.012}.
+
+\bibitem[Ruhe et~al.(2024)Ruhe, Remez, Shaul, Kreuk, Chen, Synnaeve, Adi, and Lipman]{ruhe2024u373}
+David Ruhe, Tal Remez, Neta Shaul, Felix Kreuk, Ricky T.~Q. Chen, Gabriel Synnaeve, Yossi Adi, and Yaron Lipman.
+\newblock Discrete flow matching, 2024.
+
+\bibitem[{Sch{\"u}tze, Carson}(1996)]{schutzecarson1996qkzk}
+{Sch{\"u}tze, Carson}.
+\newblock \emph{The empirical base of linguistics: Grammaticality judgments and linguistic methodology}.
+\newblock 1996.
+
+\bibitem[Spiekermann(2015)]{spiekermann201547z6}
+Sarah Spiekermann.
+\newblock \emph{Ethical {IT} Innovation - A Value-Based System Design Approach}.
+\newblock CRC Press, 2015.
+\newblock ISBN 978-1-482-22635-5.
+
+\bibitem[Summers and Summers(1989)]{summers1989blmh}
+John~E. Summers and Edward~G. Summers.
+\newblock The computerized cataloguing of historic watercraft: A case study in information retrieval in museology.
+\newblock \emph{JASIS}, 40\penalty0 (4):\penalty0 253--261, 1989.
+
+\bibitem[Tavi et~al.(2019)Tavi, Alum{\"a}e, and Werner]{tavi2019gcid}
+Lauri Tavi, Tanel Alum{\"a}e, and Stefan Werner.
+\newblock Recognition of creaky voice from emergency calls.
+\newblock In \emph{Interspeech 2019}, pages 1990--1994. ISCA, 2019.
+\newblock \doi{10.21437/interspeech.2019-1253}.
+
+\bibitem[van~den Dries et~al.(2009)van~den Dries, Juffer, van IJzendoorn, and Bakermans-Kranenburg]{vandendries2009nyab}
+Linda van~den Dries, Femmie Juffer, Marinus~H. van IJzendoorn, and Marian~J. Bakermans-Kranenburg.
+\newblock Fostering security? a meta-analysis of attachment in adopted children.
+\newblock \emph{Children and Youth Services Review}, 31:\penalty0 410--421, 2009.
+\newblock \doi{10.1016/j.childyouth.2008.09.008}.
+
+\bibitem[Vila-L{\'o}pez and K{\"u}ster-Boluda(2018)]{vilalopez2018rsrc}
+Natalia Vila-L{\'o}pez and In{\'e}s K{\"u}ster-Boluda.
+\newblock Commercial versus technical cues to position a new product: Do hedonic and functional/healthy packages differ?
+\newblock \emph{Social Science \& Medicine}, 198:\penalty0 85--94, 2018.
+\newblock \doi{10.1016/j.socscimed.2017.12.018}.
+
+\bibitem[WANG and MA(2016)]{wang2016ytxx}
+GuoYu WANG and ShiWen MA.
+\newblock A time-series study of the association of rainfall, relative humidity and ambient temperature with hospitalizations for rotavirus and norovirus infection among children in hong kong.
+\newblock \emph{Chinese Science Bulletin}, 61\penalty0 (15):\penalty0 1632--1639, 2016.
+
+\bibitem[Wilson et~al.(2007)Wilson, Presti, Tassi, Overton, Cella, and Colonna]{wilson2007yp7m}
+Timothy~J. Wilson, Rachel~M. Presti, Ilaria Tassi, Edgar~T. Overton, Marina Cella, and Marco Colonna.
+\newblock {FcRL6}, a new {ITIM}-bearing receptor on cytolytic cells, is broadly expressed by lymphocytes following {HIV}-1 infection.
+\newblock \emph{Blood}, 109:\penalty0 3786--3793, 2007.
+\newblock \doi{10.1182/blood-2006-06-030023}.
+
+\bibitem[Yao and Mai(2026)]{yao2026cw6e}
+Haipeng Yao and Tianle Mai.
+\newblock \emph{{UAV} Swarm Cooperation: A Networking Perspective}.
+\newblock Springer Nature Switzerland, 2026.
+\newblock ISBN 9783031964435.
+\newblock \doi{10.1007/978-3-031-96444-2}.
+
+\end{thebibliography}

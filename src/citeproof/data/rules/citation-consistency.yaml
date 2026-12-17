@@ -1,0 +1,160 @@
+# CiteProof built-in rules: category "consistency" (citation/manuscript consistency), ids CP-CONS-NNN.
+# Facts come from core.consistency (no semantic claim checking). Normative description:
+# RULE_SPECIFICATION.md.
+rules:
+  - id: CP-CONS-001
+    name: venue-abbreviation-mix
+    description: >-
+      Some entries abbreviate venue names while others spell them out (counted over
+      distinct venues); one finding per venue written against the prevailing form. Only
+      the journal of a journal article and the book title of a part of a book or
+      proceedings are venues, and a venue read from a printed reference counts only when
+      its field was read with at least high confidence.
+    category: consistency
+    severity: info
+    scope: document
+    message: "Venue '${venue}' is written ${form} while most venues are ${prevailing}."
+    conditions:
+      check: {name: consistency.venue_abbreviation_mix, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [abbreviations, venue]
+    precision: medium
+
+  - id: CP-CONS-002
+    name: author-format-mix
+    description: >-
+      Given names are initials in some entries and full names in others (bibliography-wide
+      prevailing format vs minority entries). For a .bib bibliography the rule applies only
+      when the style prints given names as written (plain, unsrt, alpha, plainnat, ...);
+      a style that abbreviates them prints both forms alike, and an unknown style may.
+    category: consistency
+    severity: info
+    scope: document
+    message: "Entry '${entry}' writes given names as ${form}; the bibliography mostly uses ${prevailing}."
+    conditions:
+      check: {name: consistency.author_format_mix, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [authors]
+    precision: medium
+
+  - id: CP-CONS-003
+    name: title-capitalization-unprotected
+    description: >-
+      The style changes title case (sentence case), and the title contains acronyms,
+      proper nouns, chemical formulas or mixed-case tokens that are not brace-protected,
+      so they will be printed in lower case. One finding per token. A chemical element
+      symbol counts only as a whole word (Bi-directional is not bismuth).
+    category: consistency
+    severity: warning
+    field: title
+    message: "'${token}' in the title of '${key}' will be lower-cased by the style; protect it with braces."
+    preconditions:
+      all:
+        - exists: entry.fields.title
+        - equals: {ref: ctx.title_case_transform, value: sentence}
+    conditions:
+      check: {name: consistency.title_case_protection, params: {}}
+    correction_policy: {mode: suggest, field: title}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.1.0"
+    tags: [capitalization, braces]
+    precision: high
+
+  - id: CP-CONS-004
+    name: author-year-attribution-mismatch
+    description: >-
+      An author-year citation in the text names an author or year that explicitly disagrees
+      with the entry it resolves to (e.g. "Smith (2019)" citing Smith 2020). Only explicit
+      label text is compared; no claim is interpreted.
+    category: consistency
+    severity: warning
+    scope: citation
+    message: "An author-year citation of '${cited_key}' disagrees with the entry's ${aspect}."
+    preconditions:
+      equals: {ref: ctx.style_class, value: author-year}
+    conditions:
+      check: {name: consistency.attribution, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [latex, pdf]
+    version: "1.0.0"
+    tags: [attribution]
+    precision: high
+
+  - id: CP-CONS-005
+    name: title-capitalization-mix
+    description: >-
+      Titles are written in Title Case in some entries and sentence case in others while
+      the style prints them as written. Not evaluated when the style is unknown (a
+      sentence-casing style prints such titles consistently) or when neither form prevails.
+    category: consistency
+    severity: info
+    scope: document
+    message: "Inconsistent title capitalization: ${detail}."
+    preconditions:
+      equals: {ref: ctx.title_case_transform, value: as-is}
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.title_case_mix}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [capitalization]
+    precision: medium
+
+  - id: CP-CONS-006
+    name: title-overprotected
+    description: >-
+      The whole title is wrapped in an extra pair of braces, which stops the style from
+      applying its capitalization (inconsistent output across entries).
+    category: consistency
+    severity: info
+    field: title
+    message: "The title of '${key}' is fully brace-protected; the style cannot apply its capitalization."
+    preconditions:
+      all:
+        - exists: entry.fields.title
+        - in_list: {ref: ctx.title_case_transform, values: [sentence, title]}
+    conditions:
+      check: {name: consistency.title_overprotected, params: {}}
+    correction_policy: {mode: suggest, field: title}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [capitalization, braces]
+    precision: high
+
+  - id: CP-CONS-007
+    name: venue-name-variants
+    description: >-
+      The same venue (same ISSN or normalized venue identity) is written in different ways
+      across entries (venues as for CP-CONS-001).
+    category: consistency
+    severity: info
+    scope: document
+    message: "The same venue is written in different ways: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.venue_name_variants}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [abbreviations, venue]
+    precision: medium
+
+  - id: CP-CONS-008
+    name: author-name-variants
+    description: >-
+      The same person (same family name and compatible given names/initials) is written in
+      different ways across entries.
+    category: consistency
+    severity: info
+    scope: document
+    message: "The same author is written in different ways: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.author_name_variants}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [authors]
+    precision: medium

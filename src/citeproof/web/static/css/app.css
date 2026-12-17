@@ -1,0 +1,924 @@
+/* CiteProof web interface: additions to citeproof.css for the pages served by `citeproof serve`
+ * (and the browser edition). Same tokens and rules as citeproof.css (ARCHITECTURE.md section 19):
+ * graphite bar, white pages with cool-grey surfaces, one blue accent for links, the primary
+ * action, focus and the current tab; state colours only next to their words. Every colour is a
+ * token of citeproof.css. Radius at most 4px, no gradients, no shadows, no motion.
+ */
+
+/* ---------------------------------------------------------------- app bar */
+.topnav {
+  display: flex;
+  align-self: stretch;
+}
+
+.topnav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header .topnav a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  text-decoration: none;
+  border-top: var(--rule-strong) solid transparent;
+  border-bottom: var(--rule-strong) solid transparent;
+}
+
+.site-header .topnav a:hover {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-bottom-color: var(--bar-muted);
+}
+
+.site-header .topnav a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--bar-accent);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: var(--text-sm);
+}
+
+.site-header .link-button {
+  color: var(--bar-text);
+  background-color: var(--bar);
+}
+
+/* ---------------------------------------------------------------- run sections: a tab row */
+/* The run sections sit in one row under the bar, so the page keeps one strict left edge. */
+.layout {
+  display: block;
+}
+
+.toc.run-nav {
+  position: static;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  background-color: var(--paper);
+  border-right: 0;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.toc.run-nav ul {
+  display: flex;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+}
+
+.toc.run-nav li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+
+.toc.run-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: -2px;
+  padding: 0 4px 0 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: var(--rule-strong) solid transparent;
+}
+
+.toc.run-nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--hairline);
+}
+
+.toc.run-nav a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.toc.run-nav .count {
+  padding: 0 12px 0 4px;
+}
+
+/* The tab rows scroll sideways and clip whatever lies outside them, so their focus ring is
+   drawn inside the link (an inset 2px ring); the first link of a row gets 4px of room on the
+   left (taken back by the margin, so the text keeps the page edge; the phone bar does the same). */
+.toc.run-nav a:focus-visible,
+.site-header .topnav a:focus-visible {
+  outline-offset: -2px;
+}
+
+.toc.run-nav li:first-child a {
+  margin-left: -4px;
+  padding-left: 4px;
+}
+
+/* ---------------------------------------------------------------- page structure */
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--slate);
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 4px;
+  color: var(--slate);
+}
+
+.breadcrumbs a {
+  color: var(--slate);
+}
+
+.breadcrumbs a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.page-title {
+  margin: 0 0 24px;
+}
+
+.page-title p {
+  margin-top: 6px;
+}
+
+/* a citation key as the page heading */
+.page-title h1 .mono {
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 560px) minmax(0, 1fr);
+  gap: 0 48px;
+  align-items: start;
+}
+
+/* with no projects yet the New check form is the whole page */
+.page-grid.single {
+  grid-template-columns: minmax(0, 720px);
+}
+
+.page-grid > .section {
+  min-width: 0;
+}
+
+/* the one place to act on the start page: a blue rule instead of the graphite one */
+.section.new-check {
+  border-top-color: var(--accent);
+}
+
+.new-check .check-form {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.new-check h1 {
+  margin-bottom: 4px;
+}
+
+.more-options {
+  margin: 0 0 12px;
+}
+
+.more-options > summary,
+.more-items > summary {
+  color: var(--accent);
+}
+
+.more-items {
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* notices: a band in the tone's colour, the text stays graphite */
+.notice {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--hairline);
+  border-left: var(--rule-strong) solid var(--slate);
+  border-radius: 0;
+}
+
+.notice.tone-error {
+  color: var(--ink);
+  background-color: var(--error-tint);
+  border-color: var(--error-tint);
+  border-left-color: var(--error);
+}
+
+.notice.tone-warning {
+  color: var(--ink);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-tint);
+  border-left-color: var(--warning-band);
+}
+
+.notice.tone-verified {
+  color: var(--ink);
+  background-color: var(--verified-tint);
+  border-color: var(--verified-tint);
+  border-left-color: var(--verified);
+}
+
+.notice.tone-info,
+.notice.tone-neutral {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--surface);
+  border-left-color: var(--slate);
+}
+
+.form-error {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background-color: var(--error-tint);
+  border-left: var(--rule-strong) solid var(--error);
+  border-radius: 0;
+}
+
+/* long ids and paths inside a message wrap instead of running out of the box */
+.form-error,
+.notice {
+  overflow-wrap: anywhere;
+}
+
+.form-error p:last-child {
+  margin-bottom: 0;
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: var(--text-xs);
+  line-height: 18px;
+  text-align: center;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.sep {
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------- forms */
+.check-form {
+  margin: 0 0 16px;
+  padding: 12px 0 0;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.check-form.narrow {
+  max-width: 400px;
+}
+
+.check-form h3 {
+  margin: 0 0 12px;
+}
+
+.check-form > .help {
+  margin-bottom: 8px;
+}
+
+.field {
+  margin: 0 0 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.field input[type="text"],
+.field input[type="search"],
+.field input[type="password"],
+.field input[type="email"],
+.field input[type="url"],
+.field input[type="date"],
+.field select {
+  width: 100%;
+  min-height: 32px;
+}
+
+.field textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+input::placeholder {
+  color: var(--slate);
+  opacity: 1;
+}
+
+/* long folder and file names in running text wrap instead of widening the page */
+p .mono,
+.help .mono {
+  overflow-wrap: anywhere;
+}
+
+.field.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 8px;
+  align-items: baseline;
+}
+
+.field.check label {
+  display: inline;
+}
+
+.field.check input {
+  accent-color: var(--accent);
+}
+
+.field.check .help {
+  grid-column: 2;
+}
+
+.help {
+  margin: 2px 0 0;
+  font-size: var(--text-sm);
+  color: var(--slate);
+}
+
+.help.section-gap {
+  margin-bottom: 16px;
+}
+
+fieldset.options {
+  margin: 16px 0 12px;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: var(--rule) solid var(--ink);
+  border-radius: 0;
+}
+
+fieldset.options legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 8px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+fieldset.options > legend + * {
+  clear: both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+button:hover {
+  background-color: var(--surface-strong);
+}
+
+/* the primary action: a flat blue field with white text (one per page) */
+button.primary {
+  min-height: 40px;
+  padding: 8px 24px;
+  color: var(--paper);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+button.primary:hover {
+  color: var(--paper);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button:disabled,
+button.primary:disabled {
+  cursor: not-allowed;
+  color: var(--slate);
+  background-color: var(--surface);
+  border-color: var(--hairline);
+}
+
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* a date field moves the focus into its parts (and its calendar button), where :focus-visible
+   does not always reach the field itself */
+input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* the boundary of a text field or list box needs 3:1 against the page (WCAG 1.4.11) */
+input,
+select,
+textarea {
+  border-color: var(--slate);
+}
+
+.dropzone {
+  margin: 0 0 16px;
+  padding: 20px;
+  text-align: center;
+  background-color: var(--surface-strong);
+  border: 1px dashed var(--ink);
+  border-radius: var(--radius);
+}
+
+.dropzone.is-dragover {
+  background-color: var(--accent-tint);
+  border: 1px solid var(--accent);
+}
+
+.dropzone-label {
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.dropzone-title {
+  display: block;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.dropzone input[type="file"] {
+  max-width: 100%;
+}
+
+.dropzone-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.dropzone-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.dropzone-list:empty {
+  display: none;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+  padding: 12px 0;
+  border-top: var(--rule) solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.filter-bar .field {
+  margin: 0;
+}
+
+.filter-bar .field input[type="search"] {
+  min-width: 260px;
+}
+
+.decision-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.decision-form .field {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- tables */
+table.data td.mono,
+table.data th.mono {
+  overflow-wrap: break-word;
+}
+
+.sort-button {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: inherit;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.sort-button:hover {
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+.sort-mark {
+  font-size: 11px;
+  color: var(--slate);
+}
+
+th[aria-sort] .sort-mark {
+  color: var(--accent);
+}
+
+tr.is-selected > th,
+tr.is-selected > td {
+  background-color: var(--surface-strong);
+}
+
+tr.is-selected > th:first-child {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+tr[hidden] {
+  display: none;
+}
+
+.comparison td.mono {
+  min-width: 160px;
+}
+
+/* ---------------------------------------------------------------- progress */
+.progress-panel {
+  max-width: 720px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 8px 0;
+  accent-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- keyboard help */
+.keys-help {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  width: 320px;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.keys-help[hidden] {
+  display: none;
+}
+
+.keys-table th {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.keys-close {
+  margin-top: 8px;
+}
+
+.keys-option {
+  margin: 8px 0 0;
+}
+
+/* ---------------------------------------------------------------- review pages */
+.correction-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.correction-head h3 {
+  margin: 0;
+}
+
+.correction .decision-form {
+  margin-top: 8px;
+}
+
+.correction-reason {
+  margin: 0 0 8px;
+}
+
+/* every correction card uses the same column widths, so the cards line up */
+table.fixed {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.fixed .col-field {
+  width: 16%;
+}
+
+table.fixed .col-change {
+  width: 44%;
+}
+
+table.fixed .col-basis {
+  width: 16%;
+}
+
+table.fixed .col-evidence {
+  width: 24%;
+}
+
+table.fixed td,
+table.fixed th {
+  overflow-wrap: anywhere;
+}
+
+.printed-correction {
+  margin: 12px 0 0;
+}
+
+.printed-correction h3 {
+  margin-bottom: 4px;
+}
+
+pre.raw-body {
+  max-height: 480px;
+  overflow: auto;
+}
+
+.uses-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* the rule configuration form is followed by the rule pack section */
+form[data-rule-config] {
+  margin-bottom: 32px;
+}
+
+/* an empty state followed by the form or controls that take its next step */
+.empty + * {
+  margin-top: 16px;
+}
+
+/* sections side by side: the grid gap separates them (no extra section margin) */
+.grid {
+  margin-bottom: 40px;
+}
+
+.grid > .section {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- footer */
+.site-footer {
+  margin-top: 24px;
+}
+
+.footer-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-list li[hidden] {
+  display: none;
+}
+
+.site-footer .tagline {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.site-footer a {
+  color: var(--slate);
+}
+
+.link-button {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 400;
+  color: var(--slate);
+  text-decoration: underline;
+  background-color: transparent;
+  border: 0;
+}
+
+.link-button:hover {
+  background-color: transparent;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------------------------------------------------------------- wide windows */
+@media (min-width: 1100px) {
+  /* tables use the page as their scroll container, so the sticky head follows the window */
+  .table-wrap {
+    overflow-x: visible;
+  }
+}
+
+/* ---------------------------------------------------------------- narrow windows */
+@media (max-width: 1099px) {
+  .table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  /* the bar wraps: the main navigation becomes a scrolling row of its own */
+  .site-header {
+    gap: 0 16px;
+    padding-top: 4px;
+  }
+
+  .topnav {
+    order: 3;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+    overflow-x: auto;
+  }
+
+  .topnav ul {
+    padding: 0 var(--gutter);
+  }
+
+  .site-header .topnav a {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: var(--text-base);
+  }
+
+  .site-header .topnav li:first-child a {
+    margin-left: -4px;
+    padding-left: 4px;
+  }
+
+  /* the generic server label goes; the signed-in account stays, by its name alone */
+  .header-meta .server-label,
+  .header-meta .account-long {
+    display: none;
+  }
+
+  .header-meta .account-label {
+    max-width: 40vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* the run sections stay one scrolling row instead of wrapping into a block of links */
+  .toc.run-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .toc.run-nav li {
+    flex: none;
+  }
+
+  /* wide tables scroll sideways; the first column stays in view */
+  table.data > thead > tr > :first-child,
+  table.data > tbody > tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--paper);
+    border-right: 1px solid var(--hairline);
+  }
+
+  /* column headings stay on one line, so no header row grows taller than its text */
+  table.data thead th,
+  table.findings thead th {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  td .mono,
+  th .mono,
+  td.mono,
+  th.mono {
+    overflow-wrap: anywhere;
+  }
+
+  /* inside a sideways-scrolling table, file positions and identifiers keep their line and the
+     row key keeps about a dozen characters, so no column is squeezed to a few letters */
+  .table-wrap table.data > tbody > tr > th:first-child {
+    width: 9rem;
+    min-width: 9rem;
+  }
+
+  .table-wrap table.data td,
+  .table-wrap table.data td .mono,
+  .table-wrap table.data td.mono {
+    overflow-wrap: normal;
+  }
+
+  /* the source tag and file position of a record stay on one line, so the rows of the
+     references table keep one line of height while the table scrolls sideways */
+  .table-wrap table.data td.records-cell {
+    white-space: nowrap;
+  }
+
+  /* long finding labels wrap, so the summary tables fit the screen */
+  table.findings .badge {
+    white-space: normal;
+  }
+
+  .hide-narrow {
+    display: none;
+  }
+
+  .footer-list {
+    flex-direction: column;
+  }
+
+  .filter-bar .field input[type="search"] {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .filter-bar .field {
+    flex: 1 1 100%;
+  }
+
+  .field select {
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- print */
+@media print {
+  .topnav,
+  .header-meta,
+  .run-nav,
+  .breadcrumbs,
+  .check-form,
+  .filter-bar,
+  .decision-form,
+  .keys-help {
+    display: none;
+  }
+}

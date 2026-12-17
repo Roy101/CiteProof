@@ -1,0 +1,14 @@
+# ReDoS fixture (research note 10 section 7.4): '^(a+)+$' backtracks exponentially in
+# Python's 're' on "a"*n + "b"; RE2 matches it in linear time.
+rules:
+  - id: REDOS-SYN-001
+    name: catastrophic-pattern
+    description: A pattern that is catastrophic for backtracking engines.
+    category: syntax
+    severity: info
+    field: title
+    message: "Title of ${key} is only the letter a."
+    conditions:
+      matches: {ref: entry.fields.title, pattern: '^(a+)+$'}
+    applicable_formats: [bibtex]
+    version: "1.0.0"

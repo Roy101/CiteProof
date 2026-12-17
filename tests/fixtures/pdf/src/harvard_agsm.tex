@@ -1,0 +1,20 @@
+% Harvard author-year style: the harvard package with agsm.bst, without hyperref.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage{harvard}
+\title{References in the Harvard Style}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+\citeasnoun{ioannidis2005why} argued that many findings are false; \citeasnoun{wilkinson2016fair}
+proposed principles for data. Deep learning \cite{lecun2015deep}, protein structure
+\cite{jumper2021highly} and residual networks \cite{he2016deep} are examples.
+Record linkage \cite{fellegi1969theory} is older.
+\lipsum[1-2]
+\bibliographystyle{agsm}
+\bibliography{refs}
+\end{document}

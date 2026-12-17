@@ -1,0 +1,17 @@
+# Opt-in override for the full style sandbox (bubblewrap inside the container):
+#
+#   docker compose -f compose.yaml -f compose.sandbox.yaml up
+#
+# Docker's default confinement does not let bubblewrap create its namespaces. These options
+# loosen the container's own confinement so that the inner sandbox can work: seccomp and
+# AppArmor no longer filter the container's system calls and mounts, and /proc is not masked.
+# The container still runs as an ordinary user without Linux capabilities. Without this file,
+# official styles render with resource limits only ("limits-only"), and the report says so.
+# See docs/docker.md, "Sandbox".
+services:
+  citeproof:
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined
+      - no-new-privileges:true

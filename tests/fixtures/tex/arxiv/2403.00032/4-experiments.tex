@@ -1,0 +1,207 @@
+
+
+\section{Results and Discussion}\label{sec:results}
+In this section, we will evaluate how successfully \textsc{\modelabbrev} reconciles traditional impact quantification approaches with latent distance modeling. We denote as \textsc{\modelabbrev} the model with an impact function given as a probability density function ($f_i(t)=pdf_i(t)$), and as \textsc{\modelabbrev\ PA} the Preferential Attachment (PA) model with an impact function based on Eq. \eqref{eq:paag}. Lastly, we also consider the Fixed Impact (FI) variants of the models, where the impact functions are fixed, during training, to the empirical distribution of the citation data distributions, yielding the \textsc{FI-\modelabbrev} and \textsc{FI-\modelabbrev\ PA} models. The latter two models essentially combine an \textsc{IFM} model with the proposed \textsc{\modelabbrev} model. All experiments regarding the \textsc{DISEE} models have been conducted on an $8$ GB NVIDIA RTX $2070$ Super GPU. In addition, we adopted the Adam optimizer \citep{kingma2017adam} with a learning rate of $\text{lr}=0.1$ and ran it for $3000$ iterations. Our objective was to minimize the negative log-likelihood of the Single-Event Poisson Process, utilizing a case-control approach \citep{case_control} to achieve scalable inference. (\textit{For extensive training and implementation details, code release, as well as, a complexity analysis please visit the supplementary.})
+
+We test the proposed approach's effectiveness in the link prediction task by comparing it to the classical LDM which is not time-aware and does not quantify temporal impact, as well as, against four prominent baselines. We also consider multiple model ablations that are either able to characterize a node's impact or account for \textsc{GRL}, i.e. define node embeddings, but not both. For the task of link prediction, we remove $20\%$ of network links and we sample an equal amount of non-edges as negative samples and construct the test set. %Notably, these negative samples are sampled in a time-aware manner, meaning that we consider only pairs that are possibly to exist as missing links in the network (i.e. we do not consider node pairs where missing citations refer to papers citing future papers, as the target paper did not exist the time when the source paper was published). 
+The link removal is designed in such a way that the residual network stays connected. %Analytically, for each network, we do not consider removing links that make up the minimum spanning tree of the graph. 
+For the evaluation, we consider the Precision-Recall Area Under Curve (AUC-PR) score, as it is a metric not sensitive to the class imbalance between links and non-links (\textit{Receiver Operator Characteristic scores are provided in the supplementary}). We then continue by evaluating the quality of impact expression of \textsc{\modelabbrev} by visually presenting the inferred impact functions and comparing them against the \textsc{FI-\modelabbrev} model. Finally, we visualize the model's learned temporal space representing the target papers, accounting for their temporal impact in terms of their mass at a specific time point, and characterizing the different papers' lifespans.
+
+%\begin{table}[!t]
+%\centering
+%\begin{minipage}{0.48\textwidth}
+%\caption{AUC-ROC scores for varying representation sizes over three citation networks.}
+%\label{tab:roc-bip}
+%\centering
+%\resizebox{0.99\textwidth}{!}{%
+%\begin{tabular}{rcccccc}
+%\toprule
+%\multicolumn{1}{l}{} & \multicolumn{2}{c}{\textsl{ML}} & \multicolumn{2}{c}{\textsl{Phys}} & \multicolumn{2}{c}{\textsl{SoSci}}\\\cmidrule(rl){2-3}\cmidrule(rl){4-5}\cmidrule(rl){6-7}
+%\multicolumn{1}{r}{Dimension ($D$)}  &2	&3  &2 	&3	 &2  &3 \\\cmidrule(rl){1-1}\cmidrule(rl){2-2}\cmidrule(rl){3-3}\cmidrule(rl){4-4}\cmidrule(rl){5-5}\cmidrule(rl){6-6}\cmidrule(rl){7-7}
+%\textsc{PAM}    &	\multicolumn{2}{c}{0.810} & \multicolumn{2}{c}{0.838} & \multicolumn{2}{c}{0.796}\\
+%\textsc{TPAM \: Truncated}    & \multicolumn{2}{c}{0.806} & \multicolumn{2}{c}{0.836} & \multicolumn{2}{c}{0.790}\\
+%\textsc{TPAM \: Log Normal}    & \multicolumn{2}{c}{0.814} & \multicolumn{2}{c}{0.839} & \multicolumn{2}{c}{0.799}\\
+%\textsc{LDM}         &0.969	& 0.976 &0.963 	&0.973	 &0.956  & 0.963  \\
+%\midrule
+%\textsc{\modelabbrev \: Truncated}      &0.968	&0.977  &0.962 	&0.973	 & 0.960  & 0.965  \\
+%\textsc{\modelabbrev \: Log Normal}  &0.969	&0.976 & 0.961 &0.970 &0.957   &0.964    \\
+%\bottomrule  
+%\end{tabular}
+%}
+%\end{minipage}%
+%\hfill
+%\begin{minipage}{0.48\textwidth}
+%\caption{AUC-PR scores for varying representation sizes over three citation networks.}
+%\label{tab:pr-bip}
+%\centering
+%\resizebox{0.99\textwidth}{!}{%
+%\begin{tabular}{rcccccc}
+%\toprule
+%\multicolumn{1}{l}{} & \multicolumn{2}{c}{\textsl{ML}} & \multicolumn{2}{c}{\textsl{Phys}} & \multicolumn{2}{c}{\textsl{SoSci}}\\\cmidrule(rl){2-3}\cmidrule(rl){4-5}\cmidrule(rl){6-7}
+%\multicolumn{1}{r}{Dimension ($D$)}  &2	&3  &2 	&3	 &2  &3 \\\cmidrule(rl){1-1}\cmidrule(rl){2-2}\cmidrule(rl){3-3}\cmidrule(rl){4-4}\cmidrule(rl){5-5}\cmidrule(rl){6-6}\cmidrule(rl){7-7}
+%\textsc{PAM}    &	\multicolumn{2}{c}{0.823} & \multicolumn{2}{c}{0.841} & \multicolumn{2}{c}{0.814}\\
+%\textsc{TPAM \: Truncated}    & \multicolumn{2}{c}{0.812} & \multicolumn{2}{c}{0.836} & \multicolumn{2}{c}{0.806}\\
+%\textsc{TPAM \: Log Normal}    & \multicolumn{2}{c}{0.818} & \multicolumn{2}{c}{0.837} & \multicolumn{2}{c}{0.812}\\
+%\textsc{LDM}         &0.971	&0.977  &0.965 	&0.974	 &0.961  & 0.967  \\
+%\midrule
+%\textsc{\modelabbrev \: Truncated}      &0.970	&0.977  & 0.964	&0.973	 & 0.963  & 0.969 \\
+%\textsc{\modelabbrev \: Log Normal}  &0.971	&0.977 & 0963&0.972	 & 0.962  & 0.968   \\
+%\bottomrule    
+%\end{tabular}
+%}
+%\end{minipage}
+%\end{table}
+
+
+
+
+
+
+
+
+
+
+\textbf{Datasets}: In our experiments, we employ three real citation networks. Specifically, we use the OpenAlex dataset \citep{priem2022openalex}, exploring highly impactful scientific domains such as (i) \textit{Machine Learning}, (ii) \textit{Physics}, and (iii) \textit{Social Science}. Lastly, we also consider an artificial network generated based on the generative process as described in Section \ref{sec:DISEE}. In order to be able to characterize scientific impact, we consider papers that have been cited at least ten times while we assign zero mass to papers with less than ten incoming links. % Since there is no guarantee that such a filtering approach will define a network made up of nodes with a minimum degree of ten citations, we define a zero mass for the papers (target nodes) that survive the initial thresholding and have less than ten citations. 
+This yields a directed bipartite structure where target nodes have at least ten citations. Analytically, the network statistics are given in Table \ref{tab:dataset_statistics} where $|\mathcal{V}_1|$ is the number of target nodes, $|\mathcal{V}_2|$ the number of source nodes, and $|\mathcal{E}|$: the total number of links. (\textit{For more details see supplementary.})
+
+\textbf{Baselines}: In addition to the model ablations stated in Table \ref{tab:abl}, we employed four baselines relying on different encoding strategies. (i) \textsc{Node2Vec} \citep{node2vec-kdd16} is a well-known random walk-based approach that learns node embeddings by utilizing the co-occurrence frequencies of nodes within the generated node sequences. (ii) \textsc{CTDNE} \citep{rw_3} can be considered as its adaptation for temporal networks. It performs random walks based on the temporal characteristics of the network thereby incorporating the time information of the links. (iii) \textsc{Verse} \citep{tsitsulin2018verse} aims to extract latent representations reflecting Personalized Page Rank (PPR) similarity among nodes. Finally, we have employed the (iv) \textsc{NetSMF} model \citep{qiu2019netsmf} which learns embeddings by decomposing a designed matrix representing the high and low-order node interactions. (\textit{For more details see supplementary.})
+
+\begin{table*}[!t]
+\caption{AUC-PR scores over four networks. (Bold numbers denote the best-performing model.)}
+\label{tab:pr-bip}
+\begin{center}
+\resizebox{.96\textwidth}{!}{%
+\begin{tabular}{lcccccccccccccccc}\toprule
+\multicolumn{1}{l}{} & \multicolumn{4}{c}{\textsl{Art}} & \multicolumn{4}{c}{\textsl{ML}} & \multicolumn{4}{c}{\textsl{Phys}} & \multicolumn{4}{c}{\textsl{SoSci}}\\\cmidrule(rl){2-5}\cmidrule(rl){6-9}\cmidrule(rl){10-13}\cmidrule(rl){14-17}
+\multicolumn{1}{r}{Dimension ($D$)}  &1    &2	&3  &8 &1    &2	&3  &8   &1    &2 	&3  &8   &1    &2  &3 &8 \\\cmidrule(rl){1-1}\cmidrule(rl){2-5}\cmidrule(rl){6-9}\cmidrule(rl){10-13}\cmidrule(rl){14-17}
+\textsc{IFM}    & \multicolumn{4}{c}{.882} & \multicolumn{4}{c}{.610} & \multicolumn{4}{c}{.639} & \multicolumn{4}{c}{.572}\\
+\textsc{PAM}    & \multicolumn{4}{c}{.520} & \multicolumn{4}{c}{.810} & \multicolumn{4}{c}{.838} & \multicolumn{4}{c}{.796}\\
+\textsc{TPAM}   & \multicolumn{4}{c}{.903} & \multicolumn{4}{c}{.806} & \multicolumn{4}{c}{.836} & \multicolumn{4}{c}{.790}\\
+\textsc{Node2Vec} &.593   &.810	&.767  &.828    &.584   &.799	&.873  &.966    &.592    &.811	&.896	&.974    &.566    &.800  &.897  & .964   \\
+\textsc{Verse}   &.606   &.816	&.774  & .831   & .760  &.911	&.946  & .981   & .780   &.882	&.929	& .977   &.800    & .919 &.949  &\textbf{.976}    \\
+\textsc{CTDNE}   & .651  &.711	&.768  &.810    &.653   &.768	& .830 &.928    & .636   &.777	&.835	& .937   & .677   & .805 &.859  &.924    \\
+\textsc{NetSMF} &.749   &.834	&.834  & .847   & .713  &.750	& .818 & .913   &.750    &.790	&.867	&.936    &  .772  & .836 &.836  & .923   \\
+\textsc{LDM}     &.943  & .953  & .958  &.955   & \textbf{.953}    &.969	& .976 & \textbf{.983}   &\textbf{.940}    &\textbf{.963} 	&\textbf{.973}	& \textbf{.987}   &\textbf{.943}   &.956  & 0.963 & .975   \\
+\midrule
+\textsc{\modelabbrev \: PA }   &.947  &.955   &.957   & .956  & .944   &.967	&.973  & .979   &.926    &.958	&.968	&.981    &.930    &.958  &.965  & .971   \\
+\textsc{FI-\modelabbrev \: PA }    &.944  & .954  & .956  &.956   & .941  &.966	&.973  &.978    &.923    &.956	&.967	&.980    & .929   &.956  & .963 &.970    \\
+\textsc{\modelabbrev }   &\textbf{.955}  & \textbf{.962}  &\textbf{.963}   &\textbf{.961}   & \textbf{.953}    &\textbf{.970}	&\textbf{.977}  & .982   &.937    &\textbf{.963}  &\textbf{.973} & .984   &.939    &\textbf{.962}   &.968  & \textbf{.976}  \\
+\textsc{FI-\modelabbrev}   & \textbf{.955} &\textbf{.962}   & \textbf{.963}  & \textbf{.961}  & .952   &\textbf{.970}	&\textbf{.977}  & .982 &.934  &.962    &.972 & .983 & .940  & \textbf{.962}   &\textbf{.969}  &.975     \\
+\bottomrule  
+\end{tabular}%
+}
+\end{center}
+\end{table*}
+
+\begin{figure}[b]
+    \centering
+     \begin{subfigure}[t]{0.23\textwidth}
+        \includegraphics[width=\textwidth]{figures/experiments/MIX_paper_30_Truncated.png}
+        \caption{Artificial paper \# 1.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.23\textwidth}
+        \includegraphics[width=\textwidth]{figures/experiments/MIX_paper_80_Truncated.png}
+        \caption{Artificial paper \# 2.}
+    \end{subfigure}
+    \caption{\textsl{Artificial}: 
+    Comparison of the inferred impact functions, generated by a \textsc{\modelabbrev} Mixture Model with three \textsc{Truncated} normal distributions, to the true citation histogram of two papers from the \textsl{Art} dataset.}   
+    \label{fig:mix_main}
+\end{figure}
+\textbf{Link prediction}: %For the link prediction experiments, and for each network, we remove $20\%$ of the edges which are not the edges that construct the minimum spanning tree. Consequently, the residual network is guaranteed to stay connected. The removed edges are combined with a sample of the same number of node pairs, that are not the edges of the original network, to construct the negative instances for the testing set. We utilize the residual network to learn the node embeddings used for the link prediction experiments. 
+We here compare the results of \textsc{\modelabbrev} variants against the different model ablations and baselines in terms of their AUC-PR scores, as presented in Table \ref{tab:pr-bip}. Scores for our models are presented as the mean value of three independent runs of the Adam optimizer (error bars were found in the $10^{-4}$ scale and thus omitted). We here provide the scores for the \textsc{DISEE} model and variants under the \textsc{Log-Normal} distribution. Similar results are obtained while also considering the \textsc{Truncated} normal distribution, and they are provided in the supplementary. We here observe, that the best performance is achieved by model specifications that define an embedding space, i.e. the \textsc{DISEE} variants and \textsc{LDM} models. The Preferential Attachment Models in both the static (\textsc{PAM}) and temporal (\textsc{TPAM}) versions are characterized by an approximately $15\%$ decrease in their link prediction score. This highlights the importance and benefits of the predictive performance an embedding space provides. Contrasting the performance of \textsc{DISEE} against the \textsc{LDM}, we witness almost identical scores, verifying that \textsc{DISEE} successfully inherited the link prediction power of the \textsc{LDM}. Comparing now to the baselines, we here observe that all of the \textsc{DISEE} variants and the \textsc{LDM} are characterized by mostly a significantly higher performance. Notably, the \textsc{DISEE PA} and \textsc{FI-DISEE PA} models show a small decrease in the performance. Lastly, fixing the impact functions in the \textsc{FI-DISEE} and \textsc{FI-DISEE PA} models does not have an effect on the model performance. Contrasting the \textsc{DISEE} and \textsc{LDM} models on the \textsl{Art} network, we observe a higher performance from the former. However, this advantage diminishes as the dimensionality increases, attributed to the expression and conveyance of temporal information by the latent space.
+
+\begin{figure*}[!t]
+    \centering
+     \begin{subfigure}[b]{0.24\textwidth}
+        \includegraphics[width=\textwidth]{figures/experiments/paper_1_Log-normal_Truncated.png}
+        \caption{Deep Residual Learning for Image Recognition \citep{ifm1}.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \includegraphics[width=\textwidth]{figures/experiments/paper_2_Log-normal_Truncated.png}
+        \caption{Gradient-based learning applied to document recognition \citep{ifm2}.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \includegraphics[width=\textwidth]{figures/experiments/paper_3_Log-normal_Truncated.png}
+        \caption{Structural equation modeling in practice \citep{ifm3}.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+\includegraphics[width=\textwidth]{figures/experiments/paper_4_Log-normal_Truncated.png}
+        \caption{LIBSVM: A library for support vector machines \citep{ifm4}.}
+    \end{subfigure}
+    \caption{\textsl{Machine Learning}: \textsc{\modelabbrev} and \textsc{FI-\modelabbrev} models \textsc{Truncated} normal, and \textsc{Log-Normal} inferred impact function visualizations compared to the true citation histogram for four highly cited \textsl{ML} papers.}     
+    \label{fig:ML_ln}
+\end{figure*}
+% for four popular \textsl{Machine Learning} papers with different citation dynamics
+
+\begin{figure*}[!t]
+\begin{subfigure}{0.24\textwidth}
+        \includegraphics[width=1\textwidth]{figures/sup/ML_1998_plot.png}
+        \caption{1998}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.24\textwidth}
+        \includegraphics[width=1\textwidth]{figures/sup/ML_2008_plot.png}
+        \caption{2008}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.24\textwidth}
+        \includegraphics[width=1\textwidth]{figures/sup/ML_2018_plot.png}
+        \caption{2018}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.24\textwidth}
+        \includegraphics[width=1\textwidth]{figures/sup/ML_2028_plot.png}
+        \caption{2023}
+    \end{subfigure}
+ \caption{\textsl{Machine Learning}: \textsc{\modelabbrev} 2-dimensional embedding space \textsc{Log-Normal} yearly evolution. Node sizes are based on each paper's mass, $f_i(t)\exp{(\alpha_i)}$. Nodes are color-coded based on their publication year.}
+ \label{fig:history}
+\end{figure*}
+
+\begin{figure*}[!ht]
+  \centering    
+  \begin{subfigure}[t]{0.24\linewidth}
+\includegraphics[width=\linewidth]{figures/experiments/SOC1998.png}
+    \caption{\textsl{SoSci} 1998}
+    \label{fig:soc1998}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.24\linewidth}
+    \includegraphics[width=\linewidth]{figures/experiments/SOC2008.png}
+    \caption{\textsl{SoSci} 2008}
+    \label{fig:soc2008}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.24\linewidth}
+    \includegraphics[width=\linewidth]{figures/experiments/SOC2023.png}
+    \caption{\textsl{SoSci} 2023}
+    \label{fig:soc2023}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.24\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/experiments/Phys.png}
+    \caption{\textsl{Phys} 2023}
+    \label{fig:phys}
+  \end{subfigure}
+  \caption{\textsc{\modelabbrev} 2-dimensional embedding space \textsc{Log-Normal}: \textsl{Social Science} (a)-(c) field evolution throughout the years with nodes color-coded based on their publication year. \textsl{Physics} present day status (d) with nodes color-coded based on years passed from their publication. Node sizes are based on each paper's mass, $f_i(t)\exp{(\alpha_i)}$.}
+ \label{fig:history2}
+
+\end{figure*}
+
+
+\textbf{Impact quantification and space visualization}: We now continue by addressing the quality of paper impact characterization based on a target paper's incoming citation dynamics. In Figure \ref{fig:ML_ln}, we provide the inferred impact functions of the \textsc{\modelabbrev} and \textsc{FI-\modelabbrev}, under the \textsc{Log-Normal} and \textsc{Truncated} normal distributions. We further show the true impact dynamics through the citation histogram for each one of the corresponding papers. For the \textsc{Truncated} normal case we witness a general agreement between \textsc{\modelabbrev} and \textsc{FI-\modelabbrev} models, describing well the ground truth citation pattern. For the \textsc{Log-Normal} case, we witness a similar impact shape if the paper lifespan is short in terms of its incoming citation pattern. For larger lifespans \textsc{\modelabbrev} defines a much larger standard deviation than the \textsc{FI-\modelabbrev} returning heavier tails. In general, when compared to the true citation histogram both models using the \textsc{Log-Normal} distribution provide much heavier tails when the paper lifespan exceeds the $2$-year threshold. %The \textsc{Log-Normal} distribution is not invariant to the scale of the x-axis and this can be potentially a reason for observing this kind of behavior, meaning that the choice of the time resolution is not optimal. 
+Nevertheless, the \textsc{Log-Normal} heavier tails may be more appropriate for future impact predictions (as papers stay "alive" longer).
+
+Finally, we here provide embedding space visualizations of the target papers, accounting for their temporal impact in terms of their mass at a specific time point. Analytically, Figures \ref{fig:history} and \ref{fig:history2} (a)-(c) show the evolution of the embedding space for the domain of \textsl{Machine Learning} and \textsl{Social Sciences} from the year $1988$ until $2023$. We here observe how papers are published in a specific year and after they accumulate a specific amount of impact/mass they perish in the next years/snapshots of the network. Lastly, Figure \ref{fig:history2} (d) shows the present day status of the \textsl{Physics} based on the years passed from the publication for each paper. %It is also worth mentioning, that the domain of \textsl{Machine Learning} has undergone a significant increase in the paper outputs as the years progress. 
+%As the years progress, paper masses reach much larger magnitudes than in the earlier years, defining higher research significance, and accumulating higher citation numbers and impact which can be explained by the increase in published \textsl{Machine Learning} works.
+
+\textbf{Broader scope:} Our proposed approach has a general aim of providing a principled analysis of single-event dynamic networks, reconciling impact characterization with graph representation learning. We highlight here that the impact function can further be extended to kernel density estimation approaches, non-parametric methods, and mixture models. As an example, in Figure \ref{fig:mix_main} we provide an example of a mixture-model for the \textsl{Art} network. We witness how more advanced methods can accurately describe more complex citation patterns. This showcases the generalization power of \textsc{DISEE} which does not solely rely on a specific choice of impact function. %Similary, for the embedding space approaches we chose the LDM as it has recently been shown \cite{nakis22hbdm} to provide powerful low-dimensional embeddings but we can easily extend the modeling to additional rate functions. Following these, we argue that the proposed approach is of general use and importance for studying single-event dynamic networks.
+
+
+
+
+

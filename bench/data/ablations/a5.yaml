@@ -1,0 +1,6 @@
+ablation: A5
+title: Provider outages (derived fault snapshots)
+variants: {prefix: a5-}
+select: {splits: [test, external]}
+checks: [far_not_increase]
+readouts: [far, fier, unresolved_rate, fabricated_recall_at_design, identity_recall_strict, not_checked_rate]

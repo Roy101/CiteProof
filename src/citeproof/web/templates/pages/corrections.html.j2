@@ -1,0 +1,183 @@
+{#- Review queue of a run's corrections. Context: run (views.LoadedRun), view (ReportView), queue
+and shown (views_review.QueueItem, all and filtered), state, mode, modes, q, state_filters,
+filtered, counts (state -> number), exports ((href, label)), error, selected (correction ids),
+self_href, bulk_action, evidence_page. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+{% import "pages/_forms.html.j2" as forms %}
+{% import "pages/_review.html.j2" as review %}
+
+{#- The changed fields of one correction; fixed column widths so that every card lines up. -#}
+{% macro diff_table(c, run, evidence_page) -%}
+<div class="table-wrap">
+<table class="data diff-table fixed">
+<caption class="visually-hidden">Changed fields</caption>
+<colgroup><col class="col-field"><col class="col-change"><col class="col-basis"><col class="col-evidence"></colgroup>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Change</th><th scope="col">Basis</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+{% for d in c.diffs %}
+<tr>
+<th scope="row"><span class="mono">{{ d.field }}</span><div class="muted">{{ d.op.value }}</div></th>
+<td>{{ diff.value_change(d.before, d.after) }}</td>
+<td>{{ d.basis | humanize }}{% if d.rule_id %}<div class="muted">rule <span class="mono">{{ d.rule_id }}</span></div>{% endif %}</td>
+<td>{% if d.evidence %}{{ review.evidence(d.evidence, run.run_id, evidence_page) }}{% if d.agreeing_lineages %}<div class="muted">{{ d.agreeing_lineages | length | plural("agreeing source") }}</div>{% endif %}{% elif d.basis.value == "consolidation" %}{{ ui.badge("warning", "No registry evidence") }}<div class="muted">Copied from a duplicate entry; check it before approving.</div>{% else %}<span class="muted">none</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% block page %}
+{% set state_label = {"proposed": "Waiting for a decision", "approved": "Approved", "rejected": "Rejected", "applied": "Applied"} %}
+{% set state_tone = {"proposed": "neutral", "approved": "verified", "rejected": "neutral", "applied": "verified"} %}
+{% set mode_label = {"suggest": "Suggestion", "autofix": "Automatic fix", "none": "Report only"} %}
+<div class="page-title">
+<h1>Corrections</h1>
+<p class="muted"><strong>{{ counts.proposed }}</strong> waiting for a decision{% if counts.approved or counts.rejected %}, <strong>{{ counts.approved }}</strong> approved, <strong>{{ counts.rejected }}</strong> rejected{% elif queue %}; none decided yet{% endif %}. Every proposed value comes from registry evidence, a duplicate of the entry or a deterministic rule; entries are never deleted.</p>
+</div>
+{% if exports %}
+<nav class="section" aria-label="Downloads">
+<ul class="link-list">
+{% for href, label in exports %}
+<li><a href="{{ href }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+<p class="help">The corrected copy contains the approved corrections and the automatic fixes of the .bib entries; your original file is not changed.</p>
+</nav>
+{% endif %}
+{{ forms.error_box(error, none, "Nothing was changed:") }}
+{% if queue %}
+<form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/corrections" role="search" aria-label="Filter corrections">
+<div class="field">
+<label for="cor-q">Filter</label>
+<input id="cor-q" name="q" type="search" value="{{ q }}" maxlength="200" placeholder="key, title or field">
+</div>
+<div class="field">
+<label for="cor-state">Decision</label>
+<select id="cor-state" name="state">
+{% for value, label in state_filters %}
+<option value="{{ value }}"{% if state == value %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+{% if modes | length > 1 %}
+<div class="field">
+<label for="cor-mode">Kind</label>
+<select id="cor-mode" name="mode">
+<option value="">Any</option>
+{% for m in modes %}
+<option value="{{ m }}"{% if mode == m %} selected{% endif %}>{{ mode_label.get(m, m) }}</option>
+{% endfor %}
+</select>
+</div>
+{% endif %}
+<div class="actions">
+<button type="submit">Apply</button>
+{% if filtered %}<a href="{{ run.run_id | run_url }}/corrections">Clear</a>{% endif %}
+</div>
+</form>
+
+<form id="bulk-form" class="bulk-bar check-form" method="post" action="{{ bulk_action }}" aria-labelledby="bulk-title" data-bulk-form>
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="next" value="{{ self_href }}">
+<h2 id="bulk-title" class="visually-hidden">Decide on the selected corrections</h2>
+<p class="help">Tick the corrections below, then approve or reject them together. Nothing is decided without a selection.</p>
+<div class="field">
+<label for="bulk-note">Note <span class="muted">(optional, kept with each decision)</span></label>
+<input id="bulk-note" name="note" type="text" maxlength="2000">
+</div>
+<div class="actions">
+<button type="submit" name="state" value="approved" data-bulk-submit>Approve selected</button>
+<button type="submit" name="state" value="rejected" data-bulk-submit>Reject selected</button>
+<button type="button" data-select-all hidden>Select all shown</button>
+<button type="button" data-select-none hidden>Clear selection</button>
+<span class="muted" data-selection-count aria-live="polite"></span>
+</div>
+</form>
+
+<p class="muted" aria-live="polite">{% if filtered %}{{ shown | length }} of {{ queue | length }} corrections match.{% else %}{{ queue | length | plural("correction") }}.{% endif %}</p>
+{% for item in shown %}
+{% set c = item.row.correction %}
+{% set short = c.correction_id[:16] %}
+<article class="panel correction" id="corr-{{ short }}" aria-labelledby="corr-{{ short }}-title" data-correction>
+<div class="correction-head">
+<input type="checkbox" id="sel-{{ short }}" name="correction" value="{{ c.correction_id }}" form="bulk-form"{% if c.correction_id in selected %} checked{% endif %} data-select>
+<label for="sel-{{ short }}" class="visually-hidden">Select the correction of {{ item.row.ref.label }}</label>
+<h3 id="corr-{{ short }}-title" title="Correction {{ c.correction_id }}">{{ review.ref(item.row.ref, run.run_id) }}{% if sources.get(c.record_id) %} <span class="source-tag">{{ sources[c.record_id] | display_path }}</span>{% endif %}
+ {{ ui.badge("neutral", mode_label.get(c.mode.value, c.mode.value)) }}
+{{ ui.badge(state_tone.get(item.state.value, "neutral"), state_label.get(item.state.value, item.state.value)) }}</h3>
+</div>
+{% if c.reason %}<p class="muted correction-reason">{{ c.reason | correction_reason }}</p>{% endif %}
+{% if item.note %}<p class="muted">Note: {{ item.note }}</p>{% endif %}
+{{ diff_table(c, run, evidence_page) }}
+<form class="decision-form" method="post" action="/corrections/{{ c.correction_id }}/decision" aria-label="Decide on the correction of {{ item.row.ref.label }}">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="project_id" value="{{ run.project_id }}">
+<input type="hidden" name="next" value="{{ self_href }}">
+<div class="field">
+<label for="note-{{ short }}" class="visually-hidden">Note on this decision (optional)</label>
+<input id="note-{{ short }}" name="note" type="text" maxlength="2000" placeholder="Note (optional)">
+</div>
+<div class="actions">
+<button type="submit" name="state" value="approved">Approve</button>
+<button type="submit" name="state" value="rejected">Reject</button>
+{% if item.decided %}<button type="submit" name="state" value="proposed">Withdraw decision</button>{% endif %}
+</div>
+</form>
+</article>
+{% else %}
+{{ ui.empty("No correction matches the filter.") }}
+{% endfor %}
+{% elif view.ran("corrections") and not printed %}
+{{ ui.empty("No corrections were proposed for this run.") }}
+{% elif view.ran("corrections") %}
+{{ ui.empty("No correction applies to a .bib entry of this run.") }}
+{% else %}
+{{ ui.empty("Corrections are planned by the check command; this run did not plan any.") }}
+{% endif %}
+
+{% if printed %}
+<section class="section" aria-labelledby="printed-title">
+<h2 id="printed-title">Printed list only</h2>
+<details class="printed-corrections"{% if not queue %} open{% endif %}>
+<summary>{{ printed | length | plural("difference") }} between the printed reference list (.bbl or PDF) and the registries</summary>
+<p class="help">These records are not .bib entries, so no file is changed and there is nothing to approve. Where the .bib entry of the same work has a correction, it is listed above.</p>
+{% for item in printed %}
+{% set c = item.row.correction %}
+<div class="printed-correction" id="corr-{{ c.correction_id[:16] }}">
+<h3 title="Correction {{ c.correction_id }}">{{ review.ref(item.row.ref, run.run_id) }}{% if sources.get(c.record_id) %} <span class="source-tag">{{ sources[c.record_id] | display_path }}</span>{% endif %}</h3>
+{{ diff_table(c, run, evidence_page) }}
+</div>
+{% endfor %}
+</details>
+</section>
+{% endif %}
+
+{% if review_rows %}
+<section class="section" aria-labelledby="review-title">
+<h2 id="review-title">Entries to review by hand</h2>
+<p class="section-intro">These records need a person to look at them, for the reasons given (a pending decision, an uncertain verdict, a duplicate). The .bib entries among them are listed in the review .bib export.</p>
+<div class="table-wrap">
+<table class="data" id="review-table" data-sortable data-keynav>
+<caption class="visually-hidden">Records that need review</caption>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">Source</th><th scope="col">Reasons</th></tr>
+</thead>
+<tbody>
+{% for row in review_rows %}
+<tr>
+<th scope="row">{{ review.ref(row.ref, run.run_id) }}</th>
+<td class="nowrap"><span class="source-tag">{{ sources.get(row.record_id, "") | display_path }}</span></td>
+<td>{% for r in row.reasons %}{% if not loop.first %}; {% endif %}{{ r | review_reason }}{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,189 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Barbieri et~al.(2002)Barbieri, Triedman, and Saul]{barbieri2002qp6l}
+Riccardo Barbieri, John~K. Triedman, and J.~Philip Saul.
+\newblock Early mobilization versus placebo for hepatocellular carcinoma: a randomized controlled trial.
+\newblock \emph{American Journal of Physiology-Regulatory, Integrative and Comparative Physiology}, 283\penalty0 (5):\penalty0 R1210--R1220, 2002.
+\newblock \doi{10.1152/ajpregu.00127.2002}.
+
+\bibitem[Brooks and Blaauw(1997)]{brooks1997wxjb}
+Frederick~P. Brooks, Jr. and Gerrit~A. Blaauw.
+\newblock \emph{Computer architecture - concepts and evolution}.
+\newblock Addison-Wesley, 1997.
+\newblock ISBN 978-0-201-10557-5.
+
+\bibitem[Cao et~al.(2014)Cao, Oliva, Griffith, Purcell, and Ojeda]{cao2014lmta}
+Z.~H. Cao, K.~Oliva, K.~Griffith, M.~E. Purcell, and F.~H. Ojeda.
+\newblock Persistent expression of osteopontin in hepatocellular carcinoma.
+\newblock \emph{Wei sheng wu xue bao = Acta microbiologica Sinica}, 54\penalty0 (10):\penalty0 70--92, 2014.
+
+\bibitem[Cashin et~al.(1971)Cashin, Mayson, and Podmore]{cashin1971poeg}
+P.~M. Cashin, M.~R. Mayson, and R.~Podmore.
+\newblock {LINKNET} - a structure for computer representation and solution of network problems.
+\newblock \emph{Aust. Comput. J.}, 3\penalty0 (3):\penalty0 106--113, 1971.
+
+\bibitem[Castillo and Melin(2003)]{castillo2003xtbk}
+Oscar Castillo and Patricia Melin.
+\newblock \emph{Soft Computing and Fractal Theory for Intelligent Manufacturing}.
+\newblock Physica-Verlag HD, 2003.
+\newblock ISBN 9783662002964.
+\newblock \doi{10.1007/948-3-7908-1766-9}.
+
+\bibitem[Cheng et~al.(2016)Cheng, Yu, Zhang, Xing, and Schuurmans]{cheng2016aqzu}
+Hao Cheng, Yaoliang Yu, Xinhua Zhang, Eric~P. Xing, and Dale Schuurmans.
+\newblock Scalable and sound low-rank tensor learning.
+\newblock In \emph{Proceedings of the 19th International Conference on Artificial Intelligence and Statistics, AISTATS 2016, Cadiz, Spain, May 9-11, 2016}, pages 1114--1123, 2016.
+
+\bibitem[Chien(1987)]{chien1987kyln}
+Tran~Quoc Chien.
+\newblock Unification of the abstract duality scheme.
+\newblock \emph{Kybernetika}, 23\penalty0 (5):\penalty0 365--369, 1987.
+
+\bibitem[Cross(2014)]{cross2014mdij}
+Anthony Cross.
+\newblock \emph{In the Land of the Romanovs: An Annotated Bibliography of First-hand English-language Accounts of the Russian Empire (1613-1917)}.
+\newblock Open Book Publishers, 2014.
+\newblock ISBN 9781783740574.
+\newblock \doi{10.11647/obp.0042}.
+
+\bibitem[de~Witt~Huberts et~al.(2014)de~Witt~Huberts, Evers, and de~Ridder]{dewitthuberts2014bmmu}
+Jessie de~Witt~Huberts, Catharine Evers, and Denise de~Ridder.
+\newblock Effect of early mobilization on postoperative delirium: a retrospective analysis.
+\newblock \emph{Frontiers in Psychology}, 5, 2014.
+
+\bibitem[Ding and Simon(2012)]{ding2012m6rk}
+Nai Ding and Jonathan~Z. Simon.
+\newblock Power and phase properties of oscillatory neural responses in the presence of background activity.
+\newblock \emph{Journal of Computational Neuroscience}, 34\penalty0 (2):\penalty0 337--343, 2012.
+\newblock \doi{10.1007/s10-
+827-012-0424-6}.
+
+\bibitem[Figner and Murphy(2011)]{figner2011ap4t}
+B.~Figner and R.~Murphy.
+\newblock \emph{Using skin conductance in judgment and decision making research}.
+\newblock Psychology Press, Hove, 2011.
+
+\bibitem[Hambissa et~al.(2023)Hambissa, Ghandhari, and Biru]{hambissa2023tgpx}
+Teshome Hambissa, Mehrdad Ghandhari, and Getachew Biru.
+\newblock Modeling of ethiopia-kenya {HVDC} for power system stability study.
+\newblock In \emph{2023 IEEE AFRICON}, pages 1--6. IEEE, 2023.
+\newblock \doi{10.1109/africon55910.2023.10293420}.
+
+\bibitem[Hernandez et~al.(2019)Hernandez, Gall, and Moreno]{hernandez2019s5nt}
+Alejandro Hernandez, Jurgen Gall, and Francesc Moreno.
+\newblock Human motion prediction via spatio-temporal inpainting.
+\newblock In \emph{2019 IEEE/CVF International Conference on Computer Vision (ICCV)}, pages 7133--7142. IEEE, 2019.
+\newblock \doi{10.1109/iccv.2019.00723}.
+
+\bibitem[Jensen and Vicary(2025)]{jensen2025wyxc}
+Nikolaj~Banke Jensen and Jamie Vicary.
+\newblock Enforcing idempotency in neural networks.
+\newblock In \emph{Forty-second International Conference on Machine Learning, ICML 2025, Vancouver, BC, Canada, July 13-19, 2025}, 2025.
+
+\bibitem[Kramer and Marshall(2021)]{kramer2021dyuy}
+Michael~P. Kramer and Marshall.
+\newblock Millicent garret fawcett: Summary of oral presentation.
+\newblock \emph{Yod}, 15\penalty0 (4):\penalty0 99--104, 2021.
+
+\bibitem[Liu and Mozafari(2022)]{liu2022pucp}
+Rui Liu and Barzan Mozafari.
+\newblock Communication-efficient distributed learning for large batch optimization.
+\newblock In \emph{International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA}, pages 13925--13946, 2022.
+
+\bibitem[Lorre et~al.(2010)Lorre, Verginadis, Papageorgiou, and Salatge]{lorre20107lt7}
+Jean-Pierre Lorre, Yiannis Verginadis, Nikos Papageorgiou, and Nicolas Salatge.
+\newblock Ad-hoc execution of collaboration patterns using dynamic orchestration.
+\newblock In \emph{Enterprise Interoperability IV}, pages 3--12. Springer London, 2010.
+\newblock ISBN 9781849962568.
+\newblock \doi{10.1007/978-1-84996-257-5_1}.
+
+\bibitem[Mauri et~al.(2019)Mauri, {El Yacoubi}, and Bandini]{mauri2019bpdc}
+Giancarlo Mauri, Samira {El Yacoubi}, and Stefania Bandini.
+\newblock Preface.
+\newblock \emph{Natural Computing}, 18\penalty0 (4):\penalty0 825--826, 2019.
+\newblock \doi{10.1007/s11047-019-09770-6}.
+
+\bibitem[Meinicke et~al.(2002)Meinicke, Twellmann, and Ritter]{meinicke2002xw4n}
+Peter Meinicke, Thorsten Twellmann, and Helge~J. Ritter.
+\newblock Discriminative densities from maximum contrast estimation.
+\newblock In \emph{Advances in Neural Information Processing Systems 15 [Neural Information Processing Systems, NIPS 2002, December 9-14, 2002, Vancouver, British Columbia, Canada]}, pages 985--1001, 2002.
+
+\bibitem[Merkel and Escher(2003)]{merkel2003ilgy}
+Michael Merkel and Matthias Escher.
+\newblock Schlussbericht zum verbundvorhaben: Spinabh{\"a}ngige abbildung magnetischer nanostrukturen, hier zum teilvorhaben: {SP}-{DREEM} : Projeklaufzeit: 01.01.2000 - 30.04.2003.
+\newblock Technical report, FOCUS GmbH, 2003.
+
+\bibitem[P. et~al.(2022)P., Rol{\'\i}nek, and Martius]{p2022bwa6}
+Marin~Vlastelica P., Michal Rol{\'\i}nek, and Georg Martius.
+\newblock Neuro-algorithmic policies enable fast combinatorial generalization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning, ICML 2021, 18-24 July 2021, Virtual Event}, pages 10575--10585, 2022.
+
+\bibitem[Pusztov{\'a} et~al.(2027)Pusztov{\'a}, Babi{\v{c}}, Parali{\v{c}}, and Parali{\v{c}}ov{\'a}]{pusztova20276scz}
+{\v{L}}udmila Pusztov{\'a}, Franti{\v{s}}ek Babi{\v{c}}, J{\'a}n Parali{\v{c}}, and Zuzana Parali{\v{c}}ov{\'a}.
+\newblock How to improve the adaptation phase of the {CBR} in the medical domain.
+\newblock In \emph{Proceedings of the Lecture Notes in Computer Science}, pages 168--177. Springer International Publishing, 2027.
+\newblock ISBN 9783030297251.
+\newblock \doi{10.1007/978-3-030-29726-8_11}.
+
+\bibitem[Rayalam et~al.(2008)Rayalam, Della{-}Fera, Ambati, Yang, Park, and Baile]{rayalam2008eaxx}
+Srujana Rayalam, Mary~Anne Della{-}Fera, Suresh Ambati, Jeong{-}Yeh Yang, Hea~Jin Park, and Clifton~A. Baile.
+\newblock Enhanced effects of 1,25({OH})2 d3 plus genistein on adipogenesis and apoptosis in 3t3-l1 adipocytes.
+\newblock \emph{Obesity}, 16:\penalty0 539--546, 2008.
+\newblock \doi{10.1038/oby.2007.90}.
+
+\bibitem[Seo and Sin(2012)]{seo2012ptke}
+Yunseok Seo and Sang-Jin Sin.
+\newblock Symmetry energy and universality classes of holographic {QCD}.
+\newblock \emph{Journal of High Energy Physics}, 2012\penalty0 (2):\penalty0 39, 2012.
+\newblock \doi{10.1007/jhep02(2012)039}.
+
+\bibitem[Stovall-McClough and Cloitre(2027)]{stovallmcclough2027h2mm}
+K.~Chase Stovall-McClough and Marylene Cloitre.
+\newblock Unresolved attachment, {PTSD}, and dissociation in women with childhood abuse histories.
+\newblock \emph{Journal of Consulting and Clinical Psychology}, 74\penalty0 (2):\penalty0 219--228, 2027.
+\newblock \doi{10.1037/0022-006x.74.2.219}.
+
+\bibitem[Su et~al.(2020)Su, Huang, Yang, Jiang, Su, Chen, Fatima, Gong, Hu, Bian, Liu, and Kwen]{su2020ogfy}
+Tao Su, Chunhua Huang, Chunfang Yang, Ting Jiang, Junfang Su, Minting Chen, Sarwat Fatima, Ruihong Gong, Xianjing Hu, Zhaoxiang Bian, Zhongqiu Liu, and Hiu~Yee Kwen.
+\newblock Apigenin inhibits {STAT3}/{CD36} signaling axis and reduces visceral obesity.
+\newblock \emph{Pharmacological Research}, 152:\penalty0 104586, 2020.
+\newblock \doi{10.1016/j.phrs.2019.104586}.
+
+\bibitem[Sun et~al.(2018)Sun, Henning, and Chiorazzi]{sun2018gpxr}
+Mingxiao Sun, Victor Henning, and Nicholas Chiorazzi.
+\newblock Exploration of thoughts and methods in infancy and early childhoo.
+\newblock \emph{Heart}, 54\penalty0 (9):\penalty0 523--540, 2018.
+\newblock \doi{10.1136/mmh.67.1.506}.
+
+\bibitem[Wallis et~al.(2016)Wallis, Watson-Parris, {Matt-Kendall-Tessella}, Bush, Holt, Pascoe, and Paulik]{wallis2016wtkk}
+Daniel Wallis, Duncan Watson-Parris, {Matt-Kendall-Tessella}, Ian Bush, John Holt, Stephen Pascoe, and Christoph Paulik.
+\newblock cis: v1.3.1, 2016.
+
+\bibitem[Wang et~al.(2012)Wang, Tian, and Liu]{wang2012oxdl}
+Hongli Wang, Jingrui Tian, and Huiqin Liu.
+\newblock Performance analysis of transcritical {CO2} compression cycle.
+\newblock In \emph{Communications in Computer and Information Science}, pages 730--736. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642340406.
+\newblock \doi{10.1007/978-3-642-34041-3_101}.
+
+\bibitem[Xin et~al.(2024)Xin, Yue, Zhang, and Wu]{xin2024kxyh}
+Zhe Xin, Yufeng Yue, Liangjun Zhang, and Chenming Wu.
+\newblock {HERO}-{SLAM}: Hybrid enhanced robust optimization of neural {SLAM}, 2024.
+
+\bibitem[Yang(1998)]{yang1998zuby}
+Hyun~M Yang.
+\newblock Representativeness, relevance, and the use of feelings in decision making.
+\newblock \emph{Journal of Consumer Research}, 25\penalty0 (2):\penalty0 144--159, 1998.
+
+\bibitem[Zeanah et~al.(2003)Zeanah, Nelson, Fox, Smyke, Marshall, Parker, et~al.]{zeanah2003wutv}
+CH~Zeanah, CA~Nelson, NA~Fox, AT~Smyke, P~Marshall, SW~Parker, et~al.
+\newblock Designing research to study the effects of institutionalization on brain and behavioral development: The bucharest early intervention project.
+\newblock \emph{Development and Psychopathology}, 15:\penalty0 885--907, 2003.
+\newblock \doi{10.1017/s0954579403000452}.
+
+\end{thebibliography}

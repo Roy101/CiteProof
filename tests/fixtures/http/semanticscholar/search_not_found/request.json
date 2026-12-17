@@ -1,0 +1,39 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ],
+    [
+      "query",
+      "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "semanticscholar",
+      "title": "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "c553e082e09b36f146af2f23e3aa5161eea817f3ecc26f3dbb7e145e672824c5",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear&query=Quantum+gradient+flows+for+hyperbolic+sheaf+transformers+in+marine+phenology",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/search/match"
+}

@@ -1,0 +1,47 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "filter",
+      "title.search:Ileal-lymphoid-nodular hyperplasia non-specific colitis and pervasive developmental disorder in children"
+    ],
+    [
+      "include_pulled",
+      "true"
+    ],
+    [
+      "per_page",
+      "10"
+    ],
+    [
+      "select",
+      "id,doi,title,display_name,alternate_titles,publication_year,publication_date,type,authorships,primary_location,locations,biblio,ids,is_retracted,is_pulled,pull_notice_works"
+    ]
+  ],
+  "provider": "openalex",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "openalex",
+      "title": "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "d20786a5a7b6c95f1c6e7181bca0e957be2d5b94e7e706813caec4ff3e499254",
+  "sanitized_url": "https://api.openalex.org/works?filter=title.search%3AIleal-lymphoid-nodular+hyperplasia+non-specific+colitis+and+pervasive+developmental+disorder+in+children&include_pulled=true&per_page=10&select=id%2Cdoi%2Ctitle%2Cdisplay_name%2Calternate_titles%2Cpublication_year%2Cpublication_date%2Ctype%2Cauthorships%2Cprimary_location%2Clocations%2Cbiblio%2Cids%2Cis_retracted%2Cis_pulled%2Cpull_notice_works",
+  "timeout_s": 20.0,
+  "url": "https://api.openalex.org/works"
+}

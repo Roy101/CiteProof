@@ -1,0 +1,53 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "q",
+      "A Probabilistic Algorithm for k SAT Based on Limited Local Search and Restart Schöning"
+    ],
+    [
+      "format",
+      "json"
+    ],
+    [
+      "h",
+      "10"
+    ],
+    [
+      "c",
+      "0"
+    ],
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [
+        "Schöning"
+      ],
+      "identifier": null,
+      "mode": "search",
+      "provider": "dblp",
+      "title": "A Probabilistic Algorithm for k-SAT Based on Limited Local Search and Restart",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "b20c6e139b32af84ac3f7af3ebb5658e8b5816e55e51f032d85f00c7d3b3d0dd",
+  "sanitized_url": "https://dblp.org/search/publ/api?app=CiteProof_0.1&c=0&format=json&h=10&q=A+Probabilistic+Algorithm+for+k+SAT+Based+on+Limited+Local+Search+and+Restart+Sch%C3%B6ning",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/search/publ/api"
+}

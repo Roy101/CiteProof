@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "vaswani2017",
+      "label": "[1]",
+      "markup": "<div class=\"csl-left-margin\">[1] </div><div class=\"csl-right-inline\">A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A.N. Gomez, Ł. Kaiser, I. Polosukhin, Attention is all you need, in: Advances in Neural Information Processing Systems, Curran Associates, Inc., Red Hook, NY, 2017: pp. 5998–6008.</div>",
+      "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A.N. Gomez, Ł. Kaiser, I. Polosukhin, Attention is all you need, in: Advances in Neural Information Processing Systems, Curran Associates, Inc., Red Hook, NY, 2017: pp. 5998–6008."
+    },
+    {
+      "key": "goedel2020",
+      "label": "[2]",
+      "markup": "<div class=\"csl-left-margin\">[2] </div><div class=\"csl-right-inline\">K. Gödel, J. Müller, S. O’Brien, On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search, J. Mach. Learn. Res. 21 (2020) 101–115. https://doi.org/10.1007/978-3-030-00000-0_7.</div>",
+      "text": "K. Gödel, J. Müller, S. O’Brien, On Bayesian inference for sorting & search, J. Mach. Learn. Res. 21 (2020) 101–115. https://doi.org/10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": "[3]",
+      "markup": "<div class=\"csl-left-margin\">[3] </div><div class=\"csl-right-inline\">D.E. Knuth, The TeXbook, Addison-Wesley, Reading, MA, 1984.</div>",
+      "text": "D.E. Knuth, The TeXbook, Addison-Wesley, Reading, MA, 1984."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "elsevier-with-titles",
+  "style_sha256": "392ae4204ad19d6538437492889c899bede1f5935ef58c3ab0beebb247d16dd4",
+  "suppressed_categories": []
+}

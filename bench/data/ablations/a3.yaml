@@ -1,0 +1,5 @@
+ablation: A3
+title: Rule sets
+variants: {prefix: a3-}
+select: {splits: [test], suites: [K, S, C, D]}
+readouts: [issue_precision, issue_recall, control_false_alarm_rate, style_precision, style_recall, pair_precision, pair_recall]

@@ -1,0 +1,28 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1234/timeout"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "d95126d8f2fbf7148e9f2eb2f800b457ca12119af3bcb12bfc8f04b22b109a9b",
+  "sanitized_url": "https://api.crossref.org/works/10.1234/timeout",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1234/timeout"
+}

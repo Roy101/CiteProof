@@ -1,0 +1,19 @@
+# citeproof unified diff
+# citeproof: 0.1.0.dev0
+# command: check
+# result_hash: af024432be534d668dbddc2dd3d228f0e5d72a21a519d891d83f8b989715e3eb
+# config_hash: f77186f3299f63f9ce2274f069b4e5c7ddb0a3ae5bef2ac0857f3a33d427a942
+# rules_hash: d5d6e0915ad5adbf35b752eea0bacecda4c145035483e56c7bf29c274062ed79
+# suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+# approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# style: bst:plain sha256=19f2cf88686b86aaa8e65d5f0313a92499815761e04b42e84ea2c3dc3685ada9
+# snapshot_id: b42d9a04fad6442bc3a6aca8b24e659c22b17cb9448daec01b163d8e6b7bc214
+# as_of_date: 2026-12-11
+# python: 3.12.15
+# unicodedata: 15.0.0
+# packages: anyascii==0.3.3 bibtexparser==2.1.0 charset-normalizer==3.5.3 citeproc-py==0.13.1 google-re2==1.1.20261208 latexcodec==3.0.1 lxml==6.2.1 pdfminer.six==20260107 pdfplumber==0.11.11 pybtex==0.26.1 pydantic==2.14.4 pydantic-core==2.50.5 pylatexenc==2.11 pypdfium2==5.15.2 rapidfuzz==3.14.7 ruamel.yaml==0.19.1
+# engines: bibtex==0.99e (TeX Live 2026)
+# plugins: none
+# data: csl=f8b9a63e922e9eed9cc4ceb7ee0b79d28c6d87e810ba93c8ebe4144650387baf csl_known_gaps.yaml=a9ebcbd5d89a9c5cf6462211be5e3e3b4ed09afab697331fccbda3aab63777bf metrics=e7a14f7f677a2de01884f145a3406fbe531ccf1ce217a70050c6321c75187bfb rules=0865d82616a97a86b835e7e029cdb02194a144294724d954d5951576e4b1c2ac schemas=1cc7acf9a08da33a9ec956b445f6d2565c6076d99df79deaf2ab91e0607d41b8 venues=d73038a7500a7d29e512ac86185120e02052b6be6ead0aca3cb57249f7249496 verification=4572fbc2587affa4bfa670ade45eea3ea5fb4f5b56016f615d642712b497d959 wordlists=ecc183fd0a5c06297c02163773733e1ab9604685f04abd45cd5e9c2d6596643f
+# datasets: none

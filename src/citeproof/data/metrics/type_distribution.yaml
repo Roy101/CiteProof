@@ -1,0 +1,26 @@
+# Metric definition: docs/STATISTICS.md, metric `type_distribution`.
+key: type_distribution
+name: "Publication types"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per normalized lower-case entry type as written (or inferred for PDF
+  references). It is not mapped to the verified work kind.
+measurement_function: "X = A, breakdown[t] = subjects with entry_type t"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Subjects with a determinable entry type (B = A).
+applicability: >-
+  Always.
+missing_data_policy: >-
+  Subjects whose entry_type view has confidence UNKNOWN are counted in excluded_unknown.
+evidence_dependency: "none"

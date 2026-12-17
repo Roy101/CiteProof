@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.9999/doesnotexist.xyz"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "d7c9cdc9e649238a1d30e6efec247cd826ec8f3b18e4a6957e19fc4df359644e",
+  "sanitized_url": "https://api.crossref.org/works/10.9999/doesnotexist.xyz",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.9999/doesnotexist.xyz"
+}

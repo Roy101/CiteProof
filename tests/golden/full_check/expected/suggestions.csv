@@ -1,0 +1,5 @@
+path,line,column,pdf_page,page_label,page_unavailable_reason,key,record_id,rule_ids,original_text,proposed_text,evidence_ids
+paper.pdf,,,1,,,[1],54df0cf9e40d80a0:0,CP-META-007,"[1] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pages 770–778, 2016.",10.1109/cvpr.2016.90,6e0ed19b6fcf327b8a88faed7eb7f63449df6b76ffb681799542400b7f153f72
+paper.pdf,,,1,,,[2],54df0cf9e40d80a0:1,CP-META-007,"[2] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521(7553):436–444, 2015.",10.1038/nature14539,477dd02f80c2be68450fcfbdd5718089c532b96e3c6db92a0a83c70d1fe18a48
+paper.pdf,,,1,,,[3],54df0cf9e40d80a0:2,CP-META-007,"[3] Claude E. Shannon. A mathematical theory of communication. Bell System Technical Journal, 27(3):379–423, 1948.",10.1002/j.1538-7305.1948.tb01338.x,dae57c872325e5b7908610b3361a297d05fa0b2fca6574fed168d9f96648e4b8
+refs.bib,34,1,,,location_not_mapped,hochreiter1997long,ef9f0911013bf11c:3,CP-COV-002,hochreiter1997long,,

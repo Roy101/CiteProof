@@ -1,0 +1,22 @@
+% ACM conference layout (acmart sigconf, two columns) with ACM-Reference-Format.bst.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{lipsum}
+\settopmatter{printacmref=false,printfolios=true}
+\begin{document}
+\title{References in the ACM Layout}
+\author{Fixture Corpus}
+\affiliation{\institution{Test Institute}\city{Test City}\country{Test Country}}
+\begin{abstract}
+A short paper using the ACM reference format.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Attention~\cite{vaswani2017attention}, residual networks~\cite{he2016deep} and
+BERT~\cite{devlin2019bert} are frequently cited. Optimisation~\cite{kingma2015adam}
+and translation~\cite{bahdanau2015neural} are related, as are~\cite{lecun2015deep,jumper2021highly}.
+Classic results include~\cite{shannon1948mathematical} and~\cite{fellegi1969theory};
+tools include~\cite{knuth1984literate,lamport1994latex}.
+\lipsum[1-3]
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}

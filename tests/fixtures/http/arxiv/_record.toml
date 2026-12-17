@@ -1,0 +1,98 @@
+# Recording spec for the arXiv export API fixtures. Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/arxiv/_record.toml --overwrite
+provider = "arxiv"
+output = "tests/fixtures/http/arxiv"
+min_interval_ms = 5000
+max_requests = 4
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "1706.03762" }
+note = "New-style id; the entry id carries the latest version (v7); published is the v1 date."
+
+[[case]]
+name = "found_with_doi"
+kind = "found_with_doi"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "hep-th/9711200" }
+note = "Old-style id with arxiv:journal_ref and arxiv:doi (the published version's DOI), note 04 section 2.3b."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "2412.99999" }
+note = "Well-formed but unassigned id: 200 Atom feed with opensearch:totalResults 0 and no entry (arxiv.total_results_zero@1)."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+derive_from = "found"
+expect = "unavailable"
+reason = "rate_limited"
+answers = [{ status = 429, headers = [["content-type", "text/html"]], body = "Rate exceeded." }]
+note = "The arXiv 429 observed live (note 04 section 2.1): text/html body 'Rate exceeded.', no Retry-After."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+derive_from = "found"
+expect = "unavailable"
+reason = "server_error"
+answers = [{ status = 500, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/error_500.xml" }]
+note = "HTTP 500 with the Atom error feed observed live for old-style versioned ids (note 04 section 2.3b)."
+
+[[case]]
+name = "error_entry"
+kind = "error_entry"
+derive_from = "found"
+expect = "unavailable"
+reason = "server_error"
+answers = [{ status = 200, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/error_200.xml" }]
+note = "An Atom error entry (<id>https://arxiv.org/api/errors</id>) with status 200 is UNAVAILABLE(server_error), never not-found (VERIFICATION_PROTOCOL.md section 6)."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+derive_from = "found"
+expect = "unavailable"
+reason = "timeout"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+derive_from = "found"
+expect = "unavailable"
+reason = "anti_bot"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body><div id=\"challenge-platform\">Checking your browser before accessing export.arxiv.org.</div></body></html>" }]
+note = "A bot-challenge HTML page served with status 200 instead of Atom. Never parsed."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/drift_no_total.xml" }]
+note = "A feed with an entry but without opensearch:totalResults (schema drift)."
+
+[[case]]
+name = "wrong_entry"
+kind = "wrong_entry"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/wrong_entry.xml" }]
+note = "totalResults 1 but the entry is another paper: never mapped to the requested id."
+
+[[case]]
+name = "xxe"
+kind = "xxe"
+derive_from = "found"
+expect = "found"
+answers = [{ status = 200, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/xxe.xml" }]
+note = "A feed declaring an external entity (file:///etc/passwd) used in the title: the entity is never resolved, nothing is read from disk or the network."

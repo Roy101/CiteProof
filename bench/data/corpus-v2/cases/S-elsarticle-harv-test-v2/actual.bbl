@@ -1,0 +1,97 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Ahrens and Hartmann(2012)}]{ahrens2012rgh3}
+\bibinfo{author}{Ahrens, B.}, \bibinfo{author}{Hartmann, A.K.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Excitations in high-dimensional random-field ising magnets}.
+\newblock \bibinfo{journal}{Physical Review B} \bibinfo{volume}{85}, \bibinfo{pages}{224421}.
+\newblock \DOIprefix\doi{10.1103/physrevb.85.224421}.
+%Type = Inproceedings
+\bibitem[{Bellemare et~al.(2012)Bellemare, Veness and Bowling}]{bellemare2012xwhi}
+\bibinfo{author}{Bellemare, M.G.}, \bibinfo{author}{Veness, J.}, \bibinfo{author}{Bowling, M.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Sketch-based linear value function approximation}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States}, pp. \bibinfo{pages}{2222--2230}.
+%Type = Inproceedings
+\bibitem[{Brisaboa et~al.(2021)Brisaboa, Fari{\~n}a, Otero-Gonz{\'a}lez and Rodeiro}]{brisaboa2021m2jl}
+\bibinfo{author}{Brisaboa, N.}, \bibinfo{author}{Fari{\~n}a, A.}, \bibinfo{author}{Otero-Gonz{\'a}lez, D.}, \bibinfo{author}{Rodeiro, T.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{An efficient representation of enriched temporal trajectories}, in: \bibinfo{booktitle}{Proceedings of the 10th International Conference on Data Science, Technology and Applications}, \bibinfo{publisher}{SCITEPRESS - Science and Technology Publications}. pp. \bibinfo{pages}{49--59}.
+\newblock \DOIprefix\doi{10.5220/0010558700490059}.
+%Type = Article
+\bibitem[{Chen et~al.(2017)Chen, Yin, Zhou, Xia, Liu and Zou}]{chen2017xik6}
+\bibinfo{author}{Chen, Z.}, \bibinfo{author}{Yin, M.}, \bibinfo{author}{Zhou, L.}, \bibinfo{author}{Xia, Y.}, \bibinfo{author}{Liu, J.}, \bibinfo{author}{Zou, Y.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Variable parameter nonlinear control for maximum power point tracking considering mitigation of drive-train load}.
+\newblock \bibinfo{journal}{IEEE/CAA Journal of Automatica Sinica} \bibinfo{volume}{4}, \bibinfo{pages}{252--259}.
+\newblock \DOIprefix\doi{10.1109/jas.2017.7510520}.
+%Type = Inproceedings
+\bibitem[{Ciancarini et~al.(2023)Ciancarini, Farina, Kruglov, Succi and Thapaliya}]{ciancarini2023mp2h}
+\bibinfo{author}{Ciancarini, P.}, \bibinfo{author}{Farina, M.}, \bibinfo{author}{Kruglov, A.}, \bibinfo{author}{Succi, G.}, \bibinfo{author}{Thapaliya, A.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{A reflection on the use of systemic thinking in software development}, in: \bibinfo{booktitle}{Proceedings of the 18th International Conference on Evaluation of Novel Approaches to Software Engineering}, \bibinfo{publisher}{SCITEPRESS - Science and Technology Publications}. pp. \bibinfo{pages}{}.
+\newblock \DOIprefix\doi{10.5220/0011963300003464}.
+%Type = Article
+\bibitem[{Conroy et~al.(2013)Conroy, van Dokkum and Graves}]{conroy201363vk}
+\bibinfo{author}{Conroy, C.}, \bibinfo{author}{van Dokkum, P.G.}, \bibinfo{author}{Graves, G.J.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{{STRONTIUM} {AND} {BARIUM} {IN} {EARLY}-{TYPE} {GALAXIES}}.
+\newblock \bibinfo{journal}{The Astrophysical Journal} \bibinfo{volume}{763}, \bibinfo{pages}{L25}.
+\newblock \DOIprefix\doi{10.1088/2041-8205/763/2/l25}.
+%Type = Article
+\bibitem[{Eld{\'e}n and Ahmadi{-}Asl(2018)}]{elden2018ix6z}
+\bibinfo{author}{Eld{\'e}n, L.}, \bibinfo{author}{Ahmadi{-}Asl, S.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Solving bilinear tensor least squares problems and application to hammerstein identification}.
+\newblock \bibinfo{journal}{Numerical Linear Algebra with Applications} \bibinfo{volume}{26}, \bibinfo{pages}{e2226}.
+\newblock \DOIprefix\doi{10.1002/nla.2226}.
+%Type = Article
+\bibitem[{Firth(1956)}]{firth1956c4g3}
+\bibinfo{author}{Firth, J.R.}, \bibinfo{year}{1956}.
+\newblock \bibinfo{title}{Linguistic analyis and translation [abstract and discussion]}.
+\newblock \bibinfo{journal}{Mech. Transl. Comput. Linguistics} \bibinfo{volume}{3}, \bibinfo{pages}{3}.
+%Type = Article
+\bibitem[{Gonzalez(2023)}]{gonzalez2023og7e}
+\bibinfo{author}{Gonzalez, A.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Interrogative particles in polar questions: the view from finnish and turkish}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{8}.
+\newblock \DOIprefix\doi{10.16995/glossa.6487}.
+%Type = Article
+\bibitem[{Oviedo-Casado et~al.(2020)Oviedo-Casado, {\v{S}}anda, Hauer and Prior}]{oviedocasado2020qbyx}
+\bibinfo{author}{Oviedo-Casado, S.}, \bibinfo{author}{{\v{S}}anda, F.}, \bibinfo{author}{Hauer, J.}, \bibinfo{author}{Prior, J.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Magnetic pulses enable multidimensional optical spectroscopy of dark states}.
+\newblock \bibinfo{journal}{The Journal of Chemical Physics} \bibinfo{volume}{152}, \bibinfo{pages}{084201}.
+\newblock \DOIprefix\doi{10.1063/1.5139409}.
+%Type = Article
+\bibitem[{Padhi et~al.(2015)Padhi, Wagner and Mohapatra}]{padhi2015hnqx}
+\bibinfo{author}{Padhi, S.S.}, \bibinfo{author}{Wagner, S.M.}, \bibinfo{author}{Mohapatra, P.K.J.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{``Design of auction parameters to reduce the effect of collusion}.''
+\newblock \bibinfo{journal}{Decision Sciences} \bibinfo{volume}{47}, \bibinfo{pages}{1016--1047}.
+\newblock \DOIprefix\doi{10.1111/deci.12159}.
+%Type = Inproceedings
+\bibitem[{Pessoa and Ross(1995)}]{pessoa1995m5fl}
+\bibinfo{author}{Pessoa, L.}, \bibinfo{author}{Ross, W.D.}, \bibinfo{year}{1995}.
+\newblock \bibinfo{title}{A neural network model of 3-d lightness perception}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 8, NIPS, Denver, CO, USA, November 27-30, 1995}, pp. \bibinfo{pages}{844--850}.
+%Type = Article
+\bibitem[{Sgurev et~al.(2004)Sgurev, Hadjiski and Jotsov}]{sgurev2004svhp}
+\bibinfo{author}{Sgurev, V.}, \bibinfo{author}{Hadjiski, M.}, \bibinfo{author}{Jotsov, V.}, \bibinfo{year}{2004}.
+\newblock \bibinfo{title}{Recent developments in intelligent systems}.
+\newblock \bibinfo{journal}{International Journal of Intelligent Systems} \bibinfo{volume}{19}, \bibinfo{pages}{301--302}.
+\newblock \DOIprefix\doi{10.1002/int.10163}.
+%Type = Inproceedings
+\bibitem[{Shahan and {Sheeba Rani}(2020)}]{shahan2020vya7}
+\bibinfo{author}{Shahan, K.A.}, \bibinfo{author}{{Sheeba Rani}, J.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{FPGA} based convolution and memory architecture for convolutional neural network}, in: \bibinfo{booktitle}{2020 33rd International Conference on VLSI Design and 2020 19th International Conference on Embedded Systems (VLSID)}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{}.
+\newblock \DOIprefix\doi{10.1109/vlsid49098.2020.00049}.
+%Type = Article
+\bibitem[{Sullivan(2024)}]{sullivan20243jzi}
+\bibinfo{author}{Sullivan, E.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Tim renkow{\textquoteright}s jerk: Cringe comedy, disability and political correctness}.
+\newblock \bibinfo{journal}{Open Library of Humanities} \bibinfo{volume}{10}.
+\newblock \DOIprefix\doi{10.16995/olh.16348}.
+
+\end{thebibliography}

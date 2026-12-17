@@ -1,0 +1,216 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Appan et~al.(2017)Appan, Bolton, and Madhavaram]{appan2017lvha}
+Radha Appan, Dorcia~E. Bolton, and Sreedhar Madhavaram.
+\newblock A privacy-preserving framework for scheduling in wireless sensor networks.
+\newblock \emph{International Journal of Strategic Decision Sciences}, 8\penalty0 (3):\penalty0 78--98, 2017.
+\newblock \doi{10.4018/lpbhy.7066198459}.
+
+\bibitem[Azreg-A{\"\i}nou et~al.(2017)Azreg-A{\"\i}nou, Bahamonde, and Jamil]{azregainou2017lxbq}
+Mustapha Azreg-A{\"\i}nou, Sebastian Bahamonde, and Mubasher Jamil.
+\newblock Strong gravitational lensing by a charged kiselev black hole, 2017.
+
+\bibitem[Barnett and Meadows(2020)]{barnett20205jsa}
+D~Barnett and Anne Meadows.
+\newblock A time-series study of the association of rainfall, relative humidity and ambient temperature with hospitalizations for wilson's disease in non-adult patients: A systematic review.
+\newblock \emph{Current Opinion in Psychology}, 15\penalty0 (5):\penalty0 183--198, 2020.
+\newblock \doi{10.1016/t.hkbjcy.6653.07.834}.
+
+\bibitem[Baroni et~al.(2014)Baroni, Kuusi, and Urbano]{baroni2014keii}
+Paolo Baroni, Tuomo Kuusi, and Jos{\'e}~Miguel Urbano.
+\newblock A quantitative modulus of continuity for the two-phase stefan problem.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 214\penalty0 (2):\penalty0 545--573, 2014.
+\newblock \doi{10.1007/s00205-014-0762-9}.
+
+\bibitem[Brauer and van~den Driessche(1998)]{brauer1998pgxs}
+Fred Brauer and P.~van~den Driessche.
+\newblock Models for transmission of disease with immigration of infectives.
+\newblock \emph{Mathematical Biosciences}, 171\penalty0 (2):\penalty0 143--154, 1998.
+\newblock \doi{10.1016/s0025-5564(01)00057-8}.
+
+\bibitem[Chen et~al.(2020)Chen, Shen, Alemi, and Torra]{chen2020qfeg}
+Yen-Kuang Chen, Dinggang Shen, Farrokh Alemi, and Vicen{\c{c}} Torra.
+\newblock Ethical decision making with information systems students: Quality-aware metropolis-hastings sampling for machine translation.
+\newblock In \emph{The 12th IEEE International Conference on Fuzzy Systems, 2003. FUZZ '03.}, pages 430--443. IEEE, 2020.
+
+\bibitem[Coclite and di~Ruvo(2014)]{coclite2014netj}
+Giuseppe~Maria Coclite and Lorenzo di~Ruvo.
+\newblock Well-posedness results for the short pulse equation.
+\newblock \emph{Zeitschrift f{\"u}r angewandte Mathematik und Physik}, 66\penalty0 (4):\penalty0 1529--1557, 2014.
+\newblock \doi{10.1007/s00033-014-0458-6}.
+
+\bibitem[Dai et~al.(2020)Dai, Xu, Hofmann, and Williams]{dai2020weaf}
+Siyu Dai, Wei Xu, Andreas Hofmann, and Brian Williams.
+\newblock An empowerment-based solution to robotic manipulation tasks with sparse rewards, 2020.
+
+\bibitem[Dawson et~al.(2007)Dawson, Schell, and Filion]{dawson2007mnbe}
+M.~Dawson, A.~Schell, and D.~Filion.
+\newblock \emph{The electrodermal system}.
+\newblock Cambridge Univeristy Press, Cambridge, 2007.
+
+\bibitem[Emami et~al.(2023)Emami, {Ruiz Pastor}, and Mart{\'\i}nez-Mu{\~n}oz]{emami20236ev5}
+Seyedsaman Emami, Carlos {Ruiz Pastor}, and Gonzalo Mart{\'\i}nez-Mu{\~n}oz.
+\newblock Multi-task gradient boosting.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 97--107. Springer Nature Switzerland, 2023.
+\newblock ISBN 9783031407246.
+\newblock \doi{10.1007/978-3-031-40725-3_9}.
+
+\bibitem[Engelfriet(2015)]{engelfriet2015a2zg}
+Joost Engelfriet.
+\newblock Erratum to: {\textquotedblleft}top-down tree transducers with regular look-ahead{\textquotedblright}.
+\newblock \emph{Theory of Computing Systems}, 58\penalty0 (2):\penalty0 377--379, 2015.
+\newblock \doi{10.1007/s00224-015-9647-z}.
+
+\bibitem[Fan et~al.(2025)Fan, Wang, Chen, and Zhou]{fan2025j4un}
+Mingyuan Fan, Fuyi Wang, Cen Chen, and Jianying Zhou.
+\newblock Boosting gradient leakage attacks: Data reconstruction in realistic {FL} settings, 2025.
+
+\bibitem[Faria et~al.(2024)Faria, Agrawal, Farinhas, Rei, de~Souza, and Martins]{faria2024qizn}
+Gon{\c{c}}alo Rui~Alves Faria, Sweta Agrawal, Ant{\'o}nio Farinhas, Ricardo Rei, Jos{\'e} Guilherme~Camargo de~Souza, and Andr{\'e} F.~T. Martins.
+\newblock {QUEST}: Quality-aware metropolis-hastings sampling for machine translation.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Fog and Boudagher-Fadel(2025)]{fog2025xcyi}
+Agner Fog and MK~Boudagher-Fadel.
+\newblock Andr{\'e} kaspi, la r{\'e}volution am{\'e}ricaine, 1763-1789: Introduction to world history (1831); opening address at the faculty of letters, 9 january 1834; preface to history of france(1869).
+\newblock \emph{Educar em Revista}, 34\penalty0 (7):\penalty0 20--31, 2025.
+
+\bibitem[{Gallistel Randy Charles}(1990)]{gallistelrandycharle1990z47g}
+{Gallistel Randy Charles}.
+\newblock \emph{The organization of learning}.
+\newblock 1990.
+
+\bibitem[Ganguly(2014)]{ganguly20147wf4}
+Debdip Ganguly.
+\newblock Sign changing solution of the hardy-sobolev-maz'ya equation, 2014.
+
+\bibitem[Gong et~al.(2025)Gong, Song, Li, Li, and Zhang]{gong2025avzr}
+Yan Gong, Yiren Song, Yicheng Li, Chenglin Li, and Yin Zhang.
+\newblock {RelationAdapter}: Learning and transferring visual relation with diffusion transformers.
+\newblock In \emph{NeurIPS}, 2025.
+
+\bibitem[Gr{\"o}ner et~al.(2017)Gr{\"o}ner, H{\"o}hne, Kleiner, and Kloas]{groner20173y43}
+Frederike Gr{\"o}ner, Christin H{\"o}hne, Wibke Kleiner, and Werner Kloas.
+\newblock Prevalence and determinants of renal function decline in older adults.
+\newblock \emph{Chemosphere}, 166:\penalty0 473--481, 2017.
+\newblock \doi{10.1016/j.chemosphere.2016.09.116}.
+
+\bibitem[Huber et~al.(2017)Huber, Eisele, and Meyer]{huber2017mw3j}
+Frank Huber, Anita Eisele, and Frederik Meyer.
+\newblock Active pharmaceutical ingredients entering the aquatic environment from wastewater treatment works: A cause for concern?
+\newblock \emph{Psychology \& Marketing}, 35\penalty0 (1):\penalty0 47--63, 2017.
+
+\bibitem[Hurt et~al.(2023)Hurt, Cortes, Wall, and Dobbs]{hurt2023qldt}
+Q.~D. Hurt, C.~P. Cortes, Z.~Wall, and Z.~T. Dobbs.
+\newblock Role of serum ferritin in circulating asthma.
+\newblock \emph{Acta Paediatrica}, 102\penalty0 (6):\penalty0 398--410, 2023.
+\newblock \doi{10.1111/zmf.54908}.
+
+\bibitem[Kessassi(2025)]{kessassi2025zxgp}
+Celia Kessassi.
+\newblock \emph{Modelling the induction of social stress in immersive virtual reality simulations. (Mod{\'e}liser l'induction de stress social dans des simulations immersives en r{\'e}alit{\'e} virtuelle)}.
+\newblock PhD thesis, IMT Atlantique Bretagne Pays de la Loire, Brest, France, 2025.
+
+\bibitem[Koppitz(2015)]{koppitz2015x7be}
+Robert Koppitz.
+\newblock \emph{Effect of Deformation History on Punching Resistance of Reinforced Concrete Slabs}.
+\newblock PhD thesis, Lausanne, EPFL, 2015.
+
+\bibitem[Lastname(2016)]{lastname2016pbkk}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2016.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lastname(2017)]{lastname2017pilq}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2017.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Parrott and Bennie(2013)]{parrott2013zaa4}
+J.~L. Parrott and D.~T. Bennie.
+\newblock \emph{Life-Cycle Exposure of Fathead Minnows to a Mixture of Six Common Pharmaceuticals and Triclosan}, volume~72.
+\newblock 2013.
+\newblock \doi{10.1080/15287390902769428}.
+
+\bibitem[Perrey-Debain and Abrahams(2007)]{perreydebain2007au23}
+Emmanuel Perrey-Debain and I.~David Abrahams.
+\newblock A diffusion analysis approach to {TE} mode propagation in randomly perturbed optical waveguides.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 68\penalty0 (2):\penalty0 523--543, 2007.
+\newblock \doi{10.1137/060673874}.
+
+\bibitem[Rocha(2016)]{rocha20162pgg}
+Rejane~C. Rocha.
+\newblock Apresenta{\c{c}}{\~a}o - al{\'e}m do livro: literatura e novas m{\'\i}dias.
+\newblock \emph{Estudos de Literatura Brasileira Contempor{\^a}nea}, \penalty0 (47):\penalty0 11--17, 2016.
+\newblock \doi{10.1590/2316-4018471}.
+
+\bibitem[Rodriguez-Morales et~al.(2021)Rodriguez-Morales, Li, Alvestegui, Shang, Arnold, Leuschen, Larsen, Shepherd, Hvidegaard, and Forsberg]{rodriguezmorales2021kuno}
+Fernando Rodriguez-Morales, Jilu Li, Daniel Gomez-Garcia Alvestegui, Jiaxuan Shang, Emily Arnold, Carlton Leuschen, Christopher Larsen, Andrew Shepherd, Sine~Munk Hvidegaard, and Rene Forsberg.
+\newblock Correction to {\textquotedblleft}a compact, reconfigurable, multi-{UWB} radar for snow thickness evaluation and altimetry: Development and field trials{\textquotedblright}.
+\newblock \emph{IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 14:\penalty0 8729--8729, 2021.
+\newblock \doi{10.1109/jstars.2021.3106755}.
+
+\bibitem[Safe(1998)]{safe1998cr65}
+S~H Safe.
+\newblock Hazard and risk assessment of chemical mixtures using the toxic equivalency factor approach.
+\newblock \emph{Environmental Health Perspectives}, 106:\penalty0 1051--1058, 1998.
+\newblock \doi{10.1289/ehp.98106s41051}.
+
+\bibitem[Schaad(2012)]{schaad20127thf}
+J.~Schaad.
+\newblock S/{MIME} capabilities for public key definitions.
+\newblock Technical report, RFC Editor, 2012.
+
+\bibitem[Sihag et~al.(2023)Sihag, Mateos, McMillan, and Ribeiro]{sihag2023yue4}
+Saurabh Sihag, Gonzalo Mateos, Corey McMillan, and Alejandro Ribeiro.
+\newblock Explainable brain age prediction using covariance neural networks, 2023.
+
+\bibitem[Vecchiato et~al.(2011)Vecchiato, Toppi, Astolfi, Fallani, {De Vico Fallani}, Cincotti, et~al.]{vecchiato2011zdvz}
+G.~Vecchiato, J.~Toppi, L.~Astolfi, F.~F. D.~V. Fallani, F.~{De Vico Fallani}, F.~Cincotti, et~al.
+\newblock Spectral {EEG} frontal asymmetries correlate with the experienced pleasantness of {TV} commercial advertisements.
+\newblock \emph{Medical \& Biological Engineering \& Computing}, 49:\penalty0 579--583, 2011.
+\newblock \doi{10.1007/s11517-011-0747-x}.
+
+\bibitem[Venkatraman et~al.(2015)Venkatraman, Dimoka, Pavlou, Vo, Hampton, Bollinger, et~al.]{venkatraman2015yesy}
+V.~Venkatraman, A.~Dimoka, P.~A. Pavlou, K.~Vo, W.~Hampton, B.~Bollinger, et~al.
+\newblock Predicting advertising success beyond traditional measures: New insights from neurophysiological methods and market response modeling.
+\newblock \emph{Journal of Marketing Research}, 52:\penalty0 436--452, 2015.
+\newblock \doi{10.1509/jmr.13.0593}.
+
+\bibitem[Vera et~al.(2017)Vera, Biggs, Mcneil, and Cunningham]{vera2017zff7}
+S.~Vera, N.~Biggs, O.~Mcneil, and J.~Cunningham.
+\newblock Bloom filter cascades with verifiable sketches.
+\newblock In \emph{2021 10th Mediterranean Conference on Embedded Computing (MECO)}, pages 1--21. IEEE, 2017.
+
+\bibitem[Walukiewicz()]{walukiewiczndjmmd}
+Igor Walukiewicz.
+\newblock Finding your way in a forest: On different types of trees and their properties.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 1--4. Springer Berlin Heidelberg.
+\newblock ISBN 9783540784975.
+\newblock \doi{10.1007/978-3-540-78499-9_1}.
+
+\bibitem[Wei et~al.(2017)Wei, Hong, and Lu]{wei2017obd4}
+Chen-Yu Wei, Yi-Te Hong, and Chi-Jen Lu.
+\newblock Tracking the best expert in non-stationary stochastic environments, 2017.
+
+\bibitem[Wheeler et~al.(2016)Wheeler, Ewing, and Carmona]{wheeler2016pwzo}
+X.~Wheeler, J.~Ewing, and E.~Carmona.
+\newblock Osteopontin as a predictor of renal function decline in pregnant women.
+\newblock \emph{Biochemia Medica}, pages 297--302, 2016.
+
+\bibitem[Winograd and Flores(1992)]{winograd1992pmsc}
+Terry Winograd and Fernando Flores.
+\newblock \emph{Erkenntnis Maschinen verstehen - zur Neugestaltung von Computersystemen, 2. Auflage}.
+\newblock Rotbuch Rationen. Rotbuch Verlag, 1992.
+\newblock ISBN 978-3-88022-750-7.
+
+\end{thebibliography}

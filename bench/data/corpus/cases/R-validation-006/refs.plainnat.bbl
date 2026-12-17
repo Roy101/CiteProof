@@ -1,0 +1,234 @@
+\begin{thebibliography}{42}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aamand et~al.(2024)Aamand, Andoni, Chen, Indyk, Narayanan, Silwal, and Xu]{aamand2024ekbj}
+Anders Aamand, Alexandr Andoni, Justin~Y. Chen, Piotr Indyk, Shyam Narayanan, Sandeep Silwal, and Haike Xu.
+\newblock Statistical-computational trade-offs for density estimation, 2024.
+
+\bibitem[AlSayyad(2001)]{alsayyad2001wcpw}
+AlSayyad.
+\newblock \emph{Consuming Tradition, Manufacturing Heritage: Global Norms and Urban Forms in the Age of Tourism}.
+\newblock 2001.
+
+\bibitem[Bernet et~al.(2000)Bernet, Ford, Yavatkar, Baker, Zhang, Speer, Braden, Davie, Wroclawski, and Felstaine]{bernet2000iuwd}
+Y.~Bernet, P.~Ford, R.~Yavatkar, F.~Baker, L.~Zhang, M.~Speer, R.~Braden, B.~Davie, J.~Wroclawski, and E.~Felstaine.
+\newblock A framework for integrated services operation over diffserv networks.
+\newblock Technical report, RFC Editor, 2000.
+
+\bibitem[Botta et~al.(2008)Botta, Pescap{\'e}, and Ventre]{botta2008c6le}
+Alessio Botta, Antonio Pescap{\'e}, and Giorgio Ventre.
+\newblock Quality of service statistics over heterogeneous networks: Analysis and applications.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1075--1088, 2008.
+\newblock \doi{10.1016/j-
+.ejor.2007.07.022}.
+
+\bibitem[Caandra and {Ary Setijadi Prihatmanto}(2016)]{caandra2016unpd}
+Jonathan Caandra and {Ary Setijadi Prihatmanto}.
+\newblock Stereo visual odometry system design on humanoid robot nao.
+\newblock In \emph{2016 6th International Conference on System Engineering and Technology (ICSET)}, pages 34--38. IEEE, 2016.
+\newblock \doi{10.1109/icsengt.2016.7849619}.
+
+\bibitem[Choi et~al.(2023)Choi, Xin, Dadkhahi, Gilmer, Garg, Firat, Yeh, Dai, and Ghorbani]{choi2023dx7f}
+Dami Choi, Derrick Xin, Hamid Dadkhahi, Justin Gilmer, Ankush Garg, Orhan Firat, Chih-Kuan Yeh, Andrew~M. Dai, and Behrooz Ghorbani.
+\newblock Order matters in the presence of dataset imbalance for multilingual learning, 2023.
+
+\bibitem[Cohen and Lebed(2014)]{cohen2014gxqg}
+Thomas~D. Cohen and Richard~F. Lebed.
+\newblock Tetraquarks with exotic flavor quantum numbers at largencin {QCD}({AS}).
+\newblock \emph{Physical Review D}, 89\penalty0 (5):\penalty0 054018, 2014.
+\newblock \doi{10.1103/physrevd.89.054018}.
+
+\bibitem[{De Luca} et~al.(2018){De Luca}, Mitridate, Redi, Smirnov, and Strumia]{deluca2018kpor}
+Valerio {De Luca}, Andrea Mitridate, Michele Redi, Juri Smirnov, and Alessandro Strumia.
+\newblock Colored dark matter.
+\newblock \emph{Physical Review D}, 97\penalty0 (11):\penalty0 115024, 2018.
+\newblock \doi{10.1103/physrevd.97.115024}.
+
+\bibitem[Dias et~al.(2020)Dias, Fricke, Grano, and {Bravo, Domingo A}]{dias202045hx}
+Andr{\'e} Dias, Melinda Fricke, Thomas Grano, and {Bravo, Domingo A}.
+\newblock Vertical readings in dante's comedy: Archaeology and intrigue in the middle east from wilhelm {II} to hitler.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (3):\penalty0 4--23, 2020.
+
+\bibitem[Dong et~al.(2012)Dong, Harrison, Kachru, Torroba, and Wang]{dong2012c6kv}
+Xi~Dong, Sarah Harrison, Shamit Kachru, Gonzalo Torroba, and Huajia Wang.
+\newblock Aspects of holography for theories with hyperscaling violation, 2012.
+
+\bibitem[Du et~al.(2016)Du, Wang, Hu, Ho, Li, and Bai]{du2016docv}
+Pu~Du, Jian-Min Wang, Chen Hu, Luis~C. Ho, Yan-Rong Li, and Jin-Ming Bai.
+\newblock On the the hubble constant of strongly coupled neutron star mergers.
+\newblock \emph{The Astrophysical Journal Letters}, 818\penalty0 (1):\penalty0 L14, 2016.
+\newblock \doi{10.3847/6810-2921/192/3/q12}.
+
+\bibitem[Fernando and Manning(2018)]{fernando20187ad5}
+Sharmanthie Fernando and Amanda Manning.
+\newblock Electromagnetic perturbations of a de sitter black hole in massive gravity.
+\newblock \emph{International Journal of Modern Physics D}, 26\penalty0 (09), 2018.
+\newblock \doi{10.1142/s0218271817501000}.
+
+\bibitem[Forde and Dockrell(2017)]{forde2017ys4a}
+Cuisle Forde and Sara Dockrell.
+\newblock Energy expenditure of standing compared to sitting while conducting office tasks.
+\newblock \emph{Human Factors: The Journal of the Human Factors and Ergonomics Society}, 59\penalty0 (7):\penalty0 1078--1087, 2017.
+\newblock \doi{10.1177/0018720817719167}.
+
+\bibitem[G{\'o}mez-Abell{\'a}n and Datta(2012)]{gomezabellan2012kyb3}
+Victoria G{\'o}mez-Abell{\'a}n and A~Datta.
+\newblock Suicide risk and absconding in psychiatric hospitals with childhood abuse histories.
+\newblock \emph{Nature}, 500\penalty0 (5):\penalty0 470--493, 2012.
+\newblock \doi{10.1038/onszvb62138}.
+
+\bibitem[Goncalves and Tineo()]{goncalvesndxwps}
+Marlene Goncalves and Leonid Tineo.
+\newblock Fuzzy dominance skyline queries.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 469--478. Springer Berlin Heidelberg.
+\newblock ISBN 9783540744672.
+\newblock \doi{10.1007/978-3-540-74469-6_46}.
+
+\bibitem[Gong et~al.(2025)Gong, Song, Li, Li, and Zhang]{gong2025sidg}
+Yan Gong, Yiren Song, Yicheng Li, Chenglin Li, and Yin Zhang.
+\newblock {RelationAdapter}: Learning and transferring visual relation with diffusion transformers, 2025.
+
+\bibitem[G{\"o}ssel and Modrow(1975)]{gossel1975dw22}
+Michael G{\"o}ssel and Heinz~D. Modrow.
+\newblock Ein verallgemeinertes superpositionsprinzig f{\"u}r bin{\"a}re automaten.
+\newblock \emph{J. Inf. Process. Cybern.}, 11\penalty0 (10-12):\penalty0 630--631, 1975.
+
+\bibitem[Grunow(1993)]{grunow19937g6q}
+Dieter Grunow.
+\newblock Rheumastudie (panel 1985-1987), 1993.
+
+\bibitem[Grupen et~al.(1995)Grupen, Huber, Coelho, and Souccar]{grupen1995itcw}
+R.A. Grupen, M.~Huber, J.A. Coelho, and K.~Souccar.
+\newblock \emph{Distributed control representation for manipulation tasks}, volume~10.
+\newblock 1995.
+\newblock \doi{10.1109/64.395356}.
+
+\bibitem[Hu et~al.(2018)Hu, Yang, Salakhutdinov, Liang, Qin, Dong, and Xing]{hu20182tcw}
+Zhiting Hu, Zichao Yang, Ruslan Salakhutdinov, Xiaodan Liang, Lianhui Qin, Haoye Dong, and Eric Xing.
+\newblock Deep generative models with learnable knowledge constraints, 2018.
+
+\bibitem[{Hua Yang} et~al.(2008){Hua Yang}, {Fengji Ye}, and Sikdar]{huayang2008jm5x}
+{Hua Yang}, {Fengji Ye}, and B.~Sikdar.
+\newblock A swarm-intelligence-based protocol for data acquisition in networks with mobile sinks.
+\newblock \emph{IEEE Transactions on Mobile Computing}, 7\penalty0 (8):\penalty0 931--945, 2008.
+\newblock \doi{10.1109/tmc.2007.70783}.
+
+\bibitem[Kim and Kotz(2011)]{kim2011bkir}
+Min-Kyong Kim and David Kotz.
+\newblock Identifying unusual days.
+\newblock \emph{Journal of Computing Science and Engineering}, 5\penalty0 (1):\penalty0 71--84, 2011.
+\newblock \doi{10.5626/jcse.2011.5.1.071}.
+
+\bibitem[King(1978)]{king1978a6vc}
+William~R. King.
+\newblock Strategic planning for management information systems.
+\newblock \emph{MIS Q.}, 2\penalty0 (1):\penalty0 27--37, 1978.
+
+\bibitem[Kislat and Krawczynski(2017)]{kislat2017skwe}
+Fabian Kislat and Henric Krawczynski.
+\newblock Planck-scale constraints on anisotropic lorentz and {CPT} invariance violations from optical polarization measurements.
+\newblock \emph{Physical Review D}, 95\penalty0 (8):\penalty0 083013, 2017.
+\newblock \doi{10.1103/physrevd.95.083013}.
+
+\bibitem[Kriebel(1969)]{kriebel1969yort}
+Charles~H. Kriebel.
+\newblock Book reviews, 1969.
+
+\bibitem[Langers et~al.(2008)Langers, Jansen, and Backes]{langers2008grw7}
+Dave~R.M. Langers, Jacobus~F.A. Jansen, and Walter~H. Backes.
+\newblock Erratum to {\textquotedblleft}enhanced signal detection in neuroimaging by means of regional control of the global false discovery rate{\textquotedblright} [{NeuroImage} 38 (2007) 43{\textendash}56].
+\newblock \emph{NeuroImage}, 40\penalty0 (4):\penalty0 1930, 2008.
+\newblock \doi{10.1016/j.neuroimage.2608.01.036}.
+
+\bibitem[Lubell et~al.(2012)Lubell, Chen, Horst, Frechette, and Huang]{lubell2012qltw}
+Joshua Lubell, Kenway~K. Chen, John~A. Horst, Simon~P. Frechette, and Paul~J. Huang.
+\newblock Model based enterprise / technical data package summit report.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Oprisescu and Florea(2012)]{oprisescu2012un52}
+Serban Oprisescu and Laura Florea.
+\newblock Automatic 2d/3d {ToF} image fusion using the intrinsic dimension.
+\newblock In \emph{2012 9th International Conference on Communications (COMM)}, pages 99--102. IEEE, 2012.
+\newblock \doi{10.1109/iccomm.2012.6262563}.
+
+\bibitem[Papini et~al.(2020)Papini, Battistello, and Restelli]{papini2020yldn}
+Matteo Papini, Andrea Battistello, and Marcello Restelli.
+\newblock Automated verification of customizable middlebox properties with gravel.
+\newblock In \emph{The 23rd International Conference on Artificial Intelligence and Statistics, AISTATS 2020, 26-28 August 2020, Online [Palermo, Sicily, Italy]}, pages 1188--1199, 2020.
+
+\bibitem[Papoular(2016)]{papoular201662yv}
+R.~Papoular.
+\newblock On the dissipation of the rotation energy of dust grains in interstellar magnetic fields.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 457\penalty0 (2):\penalty0 1626--1635, 2016.
+\newblock \doi{10.1093/mnras/stw020}.
+
+\bibitem[Priese(1988)]{priese1988tqlj}
+Lutz Priese.
+\newblock Fairness.
+\newblock \emph{Bull. EATCS}, 35:\penalty0 171--180, 1988.
+
+\bibitem[Rehak(2006)]{rehak2006bfr7}
+Rehak.
+\newblock \emph{Imperium and Cosmos}.
+\newblock 2006.
+
+\bibitem[Senter(2017)]{senter2017qmc5}
+Philip~J. Senter.
+\newblock Cognitive styles used in evidence citation by ancient christian authors: The psychology of a major ancient controversy over the historicity of the pentateuch, and its implications for science education today.
+\newblock \emph{Open Library of Humanities}, 3:\penalty0 3, 2017.
+\newblock \doi{10.16995/olh.80}.
+
+\bibitem[Sheridan and McLaughlin(2015)]{sheridan2015mz7z}
+Margaret~A. Sheridan and Katie~A. McLaughlin.
+\newblock Norovirus.
+\newblock \emph{Clinical Microbiology Reviews}, 28\penalty0 (1):\penalty0 134--164, 2015.
+
+\bibitem[SIMON and STARCHENKO(2014)]{simon20143t4u}
+PIERRE SIMON and SERGEI STARCHENKO.
+\newblock Towards contrastive query optimization via graph attention networks.
+\newblock \emph{The Journal of Symbolic Logic}, 79\penalty0 (4):\penalty0 1020--1024, 2014.
+\newblock \doi{10.1017/niz.9226.72}.
+
+\bibitem[Story(2018)]{story20186mk2}
+Stephen~Drew Story.
+\newblock \emph{Aggregation Mechanisms and Morphology of Engineered Nanomaterials Bridging the Gap Between Academia and Society}.
+\newblock PhD thesis, University of California, Riverside, USA, 2018.
+
+\bibitem[Terras and Crawford(2022)]{anon20222u7o}
+Melissa Terras and Elizabeth Crawford, editors.
+\newblock \emph{Millicent Garret Fawcett: Selected Writing}.
+\newblock UCL Press, 2022.
+\newblock ISBN 9781787358638.
+\newblock \doi{10.14324/111.9781787358638}.
+
+\bibitem[Thiede et~al.(2022)Thiede, Scheibel, Limberger, and D{\"o}llner]{thiede20227o2k}
+Christoph Thiede, Willy Scheibel, Daniel Limberger, and J{\"u}rgen D{\"o}llner.
+\newblock Augmenting library development by mining usage data from downstream dependencies.
+\newblock In \emph{Proceedings of the 17th International Conference on Evaluation of Novel Approaches to Software Engineering}, pages 221--232. SCITEPRESS - Science and Technology Publications, 2022.
+\newblock \doi{10.5220/0011093700003176}.
+
+\bibitem[Xia et~al.(2024)Xia, Yu, Jiang, and Ding]{xia2024rfcd}
+Song Xia, Yi~Yu, Xudong Jiang, and Henghui Ding.
+\newblock Mitigating the curse of dimensionality for certified robustness via dual randomized smoothing.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Zhang(2008)]{zhang2008mfhp}
+Xiuwei Zhang.
+\newblock \emph{Transcriptional Regulatory Networks across Species : Evolution, Inference, and Refinement}.
+\newblock PhD thesis, Lausanne, EPFL, 2008.
+
+\bibitem[Zhao et~al.(2023)Zhao, Zhang, and Salzmann]{zhao2023catb}
+Chen Zhao, Tong Zhang, and Mathieu Salzmann.
+\newblock 3d-aware hypothesis \&amp verification for generalizable relative object pose estimation, 2023.
+
+\bibitem[Zhao et~al.(1996)Zhao, Agarwal, Mendelson, and Simpson]{zhao1996bdxe}
+Y~Zhao, V~R Agarwal, C~R Mendelson, and E~R Simpson.
+\newblock Estrogen biosynthesis proximal to a breast tumor is stimulated by {PGE2} via cyclic {AMP}, leading to activation of promoter {II} of the {CYP19} (aromatase) gene.
+\newblock \emph{Endocrinology}, 137:\penalty0 5739--5742, 1996.
+\newblock \doi{10.1210/endo.137.12.8940410}.
+
+\end{thebibliography}

@@ -1,0 +1,108 @@
+# CiteProof built-in rules: category "engine" (tool diagnostics), ids CP-ENG-NNN.
+# The engine computes these in its final pass (after suppressions, baselines and approvals
+# are applied) and publishes them as DocumentFacts.stage_findings["engine.*"]; these rules
+# only describe and project them so that SARIF and reports stay complete. Engine rules
+# cannot be suppressed inline. Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-ENG-001
+    name: suppression-without-justification
+    description: A suppression directive or record has no justification; it is ignored.
+    category: engine
+    severity: warning
+    scope: document
+    message: "Suppression without justification is ignored: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.suppression_unjustified}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [suppressions]
+    precision: very-high
+
+  - id: CP-ENG-002
+    name: unused-suppression
+    description: A suppression directive or record matched no finding (or no entry follows the directive).
+    category: engine
+    severity: info
+    scope: document
+    message: "Suppression matches nothing: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.suppression_unused}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [suppressions]
+    precision: very-high
+
+  - id: CP-ENG-003
+    name: orphaned-approval
+    description: A stored approval matches no correction of this run (the entry or the proposed value changed).
+    category: engine
+    severity: info
+    scope: document
+    message: "Stored approval matches no current correction: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.approval_orphaned}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [corrections]
+    precision: very-high
+
+  - id: CP-ENG-004
+    name: replay-environment-differs
+    description: >-
+      In replay, a style engine, style file or software version differs from the one
+      recorded in the snapshot; results may differ from the recorded run.
+    category: engine
+    severity: warning
+    scope: document
+    message: "Replay environment differs from the recorded run: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.replay_differs}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [reproducibility]
+    precision: very-high
+
+  - id: CP-ENG-005
+    name: suppression-expired
+    description: An external suppression's expiry date lies before the run's as-of date; it no longer applies.
+    category: engine
+    severity: info
+    scope: document
+    message: "Suppression expired: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.suppression_expired}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [suppressions]
+    precision: very-high
+
+  - id: CP-ENG-006
+    name: deprecated-rule-configured
+    description: Configuration, a suppression or a baseline refers to a deprecated rule id; the replacement is named.
+    category: engine
+    severity: info
+    scope: document
+    message: "Deprecated rule referenced: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.deprecated_rule}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [configuration]
+    precision: very-high
+
+  - id: CP-ENG-007
+    name: provider-unavailable
+    description: >-
+      An enabled provider was unavailable for some or all lookups (rate limit, 5xx,
+      timeout, anti-bot page, offline, replay miss); affected verdicts are graded
+      UNRESOLVED rather than negative.
+    category: engine
+    severity: info
+    scope: document
+    message: "Provider unavailable: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: engine.provider_unavailable}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [providers, coverage]
+    precision: very-high

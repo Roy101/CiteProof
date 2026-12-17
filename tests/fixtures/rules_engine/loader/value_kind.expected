@@ -1,0 +1,1 @@
+value_kind.yaml:9:21: rules/0: Value error, operator not applicable to the value kind of its ref: ['equals: entry.signals']

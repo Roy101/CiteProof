@@ -1,0 +1,126 @@
+# CiteProof built-in rules: category "status" (publication status), ids CP-STAT-NNN.
+# Retraction status is synthesized from Crossref update-to/updated-by, Retraction Watch,
+# PubMed/OpenAlex flags (core.verdict.retraction); it is orthogonal to the verdict and never
+# asserts "not retracted" (NONE_FOUND). Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-STAT-001
+    name: retracted-work-cited
+    description: The cited work has been retracted (fully or partially).
+    category: status
+    severity: error
+    message: "'${key}' has been retracted."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [retracted, partially_retracted]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [retraction]
+    precision: very-high
+
+  - id: CP-STAT-002
+    name: expression-of-concern
+    description: An expression of concern has been published for the cited work.
+    category: status
+    severity: warning
+    message: "An expression of concern has been published for '${key}'."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [expression_of_concern]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [retraction]
+    precision: very-high
+
+  - id: CP-STAT-003
+    name: preprint-superseded
+    description: >-
+      A preprint is cited although a published version exists (registry relation such as
+      is-preprint-of, an arXiv journal-ref DOI, or a related record in this bibliography).
+      Replacing the reference is a different publication and is never automatic. Not
+      stated for an entry that names a journal or proceedings (it describes a published
+      version; a preprint identifier on it is CP-META-001) or that already carries the
+      published version's DOI.
+    category: status
+    severity: info
+    message: "Preprint '${key}' has a published version (${published})."
+    conditions:
+      check: {name: status.superseded_preprint, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [preprints]
+    precision: high
+
+  - id: CP-STAT-004
+    name: withdrawn-work-cited
+    description: The cited work has been withdrawn or removed by its publisher.
+    category: status
+    severity: error
+    message: "'${key}' has been withdrawn or removed by its publisher."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [withdrawn, removed]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [retraction]
+    precision: very-high
+
+  - id: CP-STAT-005
+    name: corrected-work-cited
+    description: A correction or erratum has been published for the cited work; check whether it affects the citing statement.
+    category: status
+    severity: info
+    message: "A correction has been published for '${key}'."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [corrected]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [corrections]
+    precision: very-high
+
+  - id: CP-STAT-006
+    name: retraction-status-ambiguous
+    description: Sources disagree about the retraction status of the cited work; manual review is needed.
+    category: status
+    severity: info
+    message: "Sources disagree about the retraction status of '${key}'."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [ambiguous]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [retraction]
+    precision: high
+
+  - id: CP-STAT-007
+    name: notice-cited-instead-of-work
+    description: >-
+      The matched record is itself a retraction, correction or erratum notice rather than
+      the article (typically a DOI copied from the notice page). Not stated when the
+      entry's own title names the notice (Erratum to ..., Correction to ...): the entry
+      cites the notice.
+    category: status
+    severity: warning
+    message: "'${key}' resolves to a notice (retraction/correction), not to the article."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - not:
+            check: {name: status.title_names_notice, params: {}}
+    conditions:
+      equals: {ref: evidence.best.work_kind, value: notice}
+    required_evidence:
+      - {source: any, fields: [work_kind]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [retraction, corrections]
+    precision: high
+
+  - id: CP-STAT-008
+    name: reinstated-work-cited
+    description: The cited work was retracted and later reinstated; the citation is valid but the history is noted.
+    category: status
+    severity: info
+    message: "'${key}' was retracted and later reinstated."
+    conditions:
+      in_list: {ref: entry.retraction_status, values: [reinstated]}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [retraction]
+    precision: very-high

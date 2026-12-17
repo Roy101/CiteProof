@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and tool caches
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# CiteProof local state (caches, evidence stores, run outputs, project state)
+.citeproof/
+citeproof-out/
+*.sqlite
+*.sqlite3
+*.db
+
+# Secrets: user config belongs in ~/.config/citeproof, never in the repo
+.env
+.env.*
+citeproof.local.toml
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

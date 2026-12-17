@@ -1,0 +1,196 @@
+/* Browser edition: the few rules the shared web UI stylesheets (citeproof.css, fonts.css,
+ * app.css) do not cover. Every colour is a token of citeproof.css. */
+
+/* ---------------------------------------------------------------- page */
+main {
+  max-width: 1040px;
+  margin: 0;
+}
+
+.page-title h1 {
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.page-title p {
+  max-width: 72ch;
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+/* the one place to act: a blue rule over the form, as on the New check page */
+.check-form {
+  max-width: 720px;
+  margin: 0 0 40px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--accent);
+}
+
+.check-form h2 {
+  margin: 24px 0 8px;
+  font-size: var(--text-lg);
+}
+
+.check-form h2:first-child {
+  margin-top: 0;
+}
+
+#loading-panel progress,
+#progress-panel progress {
+  max-width: 480px;
+}
+
+#report-frame {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 480px;
+  margin: 8px 0 0;
+  background-color: var(--paper);
+  border: 1px solid var(--hairline);
+  border-top: var(--rule) solid var(--ink);
+  border-radius: 0;
+}
+
+#report-frame[hidden] {
+  display: none;
+}
+
+.download-list {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.download-list li {
+  display: block;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.download-list .muted {
+  font-size: var(--text-sm);
+}
+
+.notes:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- results */
+/* "Needs attention" and the final Passed / Failed line, as the command line prints them. */
+.attention {
+  margin: 0 0 16px;
+}
+
+/* the Passed / Failed line: graphite text with a band in the tone's colour */
+.gate-line {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 0;
+  border-left: var(--rule-strong) solid var(--slate);
+  border-radius: 0;
+}
+
+.gate-line.tone-error {
+  color: var(--ink);
+  background-color: var(--error-tint);
+  border-color: var(--error-tint);
+  border-left-color: var(--error);
+}
+
+.gate-line.tone-warning {
+  color: var(--ink);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-tint);
+  border-left-color: var(--warning-band);
+}
+
+.gate-line.tone-verified {
+  color: var(--ink);
+  background-color: var(--verified-tint);
+  border-color: var(--verified-tint);
+  border-left-color: var(--verified);
+}
+
+.attention h3 {
+  margin: 16px 0 4px;
+  font-size: var(--text-md);
+}
+
+.attention-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.attention-list li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* the state words of the list are chips of the shared system: error is the one solid chip,
+   warning an amber tint with an amber outline */
+.attention-list strong[class^="tone-"] {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+  border: 1px solid;
+  border-radius: var(--radius);
+}
+
+.attention-list strong.tone-error {
+  color: var(--paper);
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.attention-list strong.tone-warning {
+  color: var(--warning);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-line);
+}
+
+/* ---------------------------------------------------------------- footer */
+/* the closing line of the footer, on a line of its own */
+.site-footer .tagline {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* the footer items are spaced by the gap rather than by the "|" separators of the markup, so
+   that no separator is left dangling at the start or end of a line when the items wrap; on a
+   narrow window they stack, one per line */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.site-footer .sep {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .page-title h1 {
+    font-size: 24px;
+  }
+
+  .page-title p {
+    font-size: var(--text-base);
+  }
+
+  .site-footer {
+    flex-direction: column;
+  }
+}

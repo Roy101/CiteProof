@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "s2_corpus",
+        "value": "13756489"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "9eb1b80e3a2a70caa485661caf48f83ba305b2d84337e42a0296b10b8d6f9aed",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/CorpusId:13756489?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/CorpusId:13756489"
+}

@@ -1,0 +1,35 @@
+{#- The static HTML report. Context: view (html_report.ReportView), manifest, result,
+evidence_base (None in the static file). -#}
+{% extends "base.html.j2" %}
+
+{% block nav %}
+<nav class="toc" aria-label="Report sections">
+<ul>
+{% for item in view.nav %}
+<li><a href="#{{ item.anchor }}">{{ item.title }}</a>{% if item.count is not none %}<span class="count">{{ item.count }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h1>{{ view.title }}</h1>
+<p class="muted">Result <span class="mono hash">{{ manifest.result_hash }}</span></p>
+{% include "report/_summary.html.j2" %}
+{% include "report/_references.html.j2" %}
+{% include "report/_issues.html.j2" %}
+{% include "report/_corrections.html.j2" %}
+{% include "report/_duplicates.html.j2" %}
+{% include "report/_citations.html.j2" %}
+{% include "report/_style.html.j2" %}
+{% include "report/_statistics.html.j2" %}
+{% include "report/_suggestions.html.j2" %}
+{% include "report/_rules.html.j2" %}
+{% include "report/_diagnostics.html.j2" %}
+{% include "report/_details.html.j2" %}
+{% include "report/_manifest.html.j2" %}
+{% endblock %}
+
+{% block footer %}
+CiteProof {{ manifest.versions.citeproof }}. Deterministic report: the same inputs, configuration, software versions and evidence snapshot give the same result hash (<span class="mono">{{ manifest.result_hash[:12] }}</span>).
+{% endblock %}

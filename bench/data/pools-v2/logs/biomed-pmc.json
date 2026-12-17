@@ -1,0 +1,103 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 2,
+ "queries": [
+  "pmc esearch: dermatology",
+  "pmc esearch: nephrology",
+  "pmc esearch: psychiatry",
+  "pmc esearch: endocrinology",
+  "pmc esearch: gastroenterology",
+  "pmc esearch: ophthalmology",
+  "pmc esearch: rheumatology",
+  "pmc esearch: nutrition",
+  "pmc esearch: obstetrics",
+  "pmc esearch: radiology"
+ ],
+ "request_failures": [
+  [
+   "https://api.crossref.org/works/10.1111/j.1525-1438.2006.00419.x",
+   "http 301"
+  ],
+  [
+   "https://api.crossref.org/works/10.4176/070928",
+   "http 301"
+  ]
+ ],
+ "requests_sent": 26,
+ "skipped": [
+  [
+   "doi:10.1007/s40618-019/01037-2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1111/j.1525-1438.2006.00419.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.4176/070928",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "pmc:PMC6489240",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC6554320",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC6723212",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7050659",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7205172",
+   "licence CC-BY-2.0 is not on the allow-list"
+  ],
+  [
+   "pmc:PMC7280870",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7398190",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7494086",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7711497",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7720668",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7739022",
+   "licence CC-BY-2.0 is not on the allow-list"
+  ],
+  [
+   "pmc:PMC7796847",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7938015",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7954715",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8129811",
+   "fewer than 20 structured references"
+  ]
+ ],
+ "source": "biomed-pmc",
+ "works": 299
+}

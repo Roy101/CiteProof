@@ -1,0 +1,23 @@
+% Superscript numeric citations (cite package option superscript) with unsrt and hyperref.
+% A footnote marker on the first page must not be read as a citation.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage[superscript]{cite}
+\usepackage[hidelinks]{hyperref}
+\title{Superscript Citations}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+Earlier work\cite{vaswani2017attention,he2016deep,devlin2019bert,kingma2015adam} has been
+extended. This claim is supported.\cite{bahdanau2015neural} A remark is made in a
+footnote here\footnote{This footnote is not a citation.} and the text continues. Deep
+learning\cite{lecun2015deep} and protein structure\cite{jumper2021highly} are
+mentioned, as are\cite{he2016deep,devlin2019bert} again.
+\lipsum[1-2]
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

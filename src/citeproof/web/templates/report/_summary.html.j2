@@ -1,0 +1,150 @@
+{% import "_macros/ui.html.j2" as ui %}
+{#- Findings with something found get a row each; the ones with a count of 0 are folded into one
+grey "None:" line at the end of the table, followed by the findings that were only suppressed
+and the ones whose stage did not run. Each row has an id, so the board can link to it. -#}
+{% macro findings_table(table_id, caption, rows) -%}
+{% set fold = view.fold(rows) %}
+<div class="table-wrap">
+<table class="findings" id="{{ table_id }}">
+<caption>{{ caption }}</caption>
+{% if fold.shown %}
+<thead>
+<tr><th scope="col">Finding</th><th scope="col" class="num">Count</th><th scope="col">Affected</th></tr>
+</thead>
+{% endif %}
+<tbody>
+{% for f in fold.shown %}
+<tr id="finding-{{ f.code }}" data-finding="{{ f.code }}">
+<th scope="row">{{ ui.chip(f.tone, f.label, f.code) }}<div class="muted">{{ f.explanation }}</div></th>
+{{ ui.num(f.count) }}
+<td>{% for item in f.items %}{% if not loop.first %}, {% endif %}{{ ui.ref(item) }}{% else %}<span class="muted">none</span>{% endfor %}</td>
+</tr>
+{% endfor %}
+{% if fold.none_labels or fold.held_text or fold.unchecked_text %}
+<tr class="findings-none" data-findings-none="{{ fold.folded }}" data-none-count="{{ fold.none_labels | length }}">
+<td colspan="3">{% if fold.none_labels %}<span class="none-line"><strong>None:</strong> {% for label in fold.none_labels %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}{{ label }}{% endfor %}.</span>{% endif %}{% if fold.held_text %} <span class="none-found">{{ fold.held_text }}</span>{% endif %}{% if fold.unchecked_text %} <span class="muted">{{ fold.unchecked_text }}</span>{% endif %}</td>
+</tr>
+{% endif %}
+</tbody>
+</table>
+</div>
+{%- endmacro %}
+{#- A verdict chip from a CountRow: the code is carried, so every verdict is drawn the same
+way everywhere (Verified with corrections is a tinted outline, not a plain one). -#}
+{% macro verdict_chip(tone, label, code) -%}
+<span class="badge tone-{{ tone }}" data-verdict="{{ code }}">{{ label }}</span>
+{%- endmacro %}
+{#- The run at a glance, in the same order as the run overview of the web pages: the sentence,
+the counts line and the one primary action, then the numbers board (placed in the left column
+on a wide screen) and the findings tables. -#}
+{% set hl = view.headline %}
+<div class="board" id="summary">
+<section class="section summary" aria-labelledby="summary-title">
+<h2 id="summary-title" class="headline">{% if hl.tone == "error" %}<span class="headline-key">{% elif hl.tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ hl.key }}</span></h2>
+{% if hl.rest %}<p class="headline-rest">{{ hl.rest }}</p>{% endif %}
+<p class="lead"><strong>{{ view.publications | length }} {{ "publication" if view.publications | length == 1 else "publications" }}</strong> from {{ view.records | length }} {{ "record" if view.records | length == 1 else "records" }}{% if view.record_sources %} ({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for s in view.severities %}{% set n = view.severity_totals[loop.index0] %}{% if not loop.first %}, {% endif %}{{ n }} {{ s | severity_label | lower }}{{ "s" if n != 1 and s.value != "info" else "" }}{% endfor %}{% if view.suppressed_total %}; {{ view.suppressed_total }} suppressed{% endif %}.</p>
+{{ ui.primary_action([view.primary] if view.primary else []) }}
+{{ ui.input_problems(view.input_problems) -}}
+</section>
+{{ ui.numbers_board(view.board_title, view.board, view.publications | length) }}
+<div class="board-findings">
+{{ findings_table("key-findings", "Findings that matter most", view.key_findings) }}
+{{ findings_table("other-findings", "Other findings", view.other_findings) }}
+</div>
+</div>
+<section class="section" id="verdicts" aria-labelledby="verdicts-title">
+<h2 id="verdicts-title">Verdicts and issues</h2>
+<dl class="facts">
+<dt>Command</dt><dd class="mono">{{ manifest.command }}</dd>
+<dt>Mode</dt><dd>{{ manifest.mode.value }}</dd>
+<dt>As of</dt><dd class="mono">{{ manifest.as_of_date }}</dd>
+<dt>Inputs</dt><dd>{% for a in manifest.inputs %}{% if not loop.first %}, {% endif %}<span class="mono">{{ a.path | display_path }}</span>{% else %}<span class="muted">none</span>{% endfor %}</dd>
+<dt>Publications</dt><dd>{{ view.publications | length }}</dd>
+<dt>Records</dt><dd>{{ view.records | length }}{% if view.record_sources %} <span class="muted">({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %})</span>{% endif %}</dd>
+<dt>Stages</dt><dd>{{ manifest.stages_run | join(", ") }}</dd>
+</dl>
+<div class="grid">
+<div>
+{% if view.ran("verdict") %}
+<div class="table-wrap">
+<table>
+<caption>Verdicts</caption>
+<thead>
+<tr><th scope="col">Verdict</th><th scope="col">Code</th><th scope="col" class="num">Publications</th><th scope="col" class="num">Records</th></tr>
+</thead>
+<tbody>
+{#- Verdicts nothing received are folded into one "None:" line after the others, in the fixed verdict order. -#}
+{% set zero_verdicts = [] %}
+{% for row in view.verdict_rows %}
+{% if row.count or row.publications %}
+<tr><th scope="row">{{ verdict_chip(row.tone, row.label, row.code) }}</th><td class="mono">{{ row.code }}</td>{{ ui.num(row.publications) }}{{ ui.num(row.count) }}</tr>
+{% else %}
+{% set _ = zero_verdicts.append(row.label) %}
+{% endif %}
+{% endfor %}
+{% set unverified_publications = view.publications | selectattr("verdict", "none") | list | length %}
+{% if view.not_verified or unverified_publications %}
+<tr><th scope="row">{{ ui.badge("neutral", "Not verified") }}</th><td class="muted">no verification result</td>{{ ui.num(unverified_publications) }}{{ ui.num(view.not_verified) }}</tr>
+{% endif %}
+{{ ui.none_line(zero_verdicts, 4) -}}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("Verification did not run for this command, so there are no verdicts.") }}
+{% endif %}
+</div>
+<div>
+<div class="table-wrap">
+<table>
+<caption>Issues by category</caption>
+<thead>
+<tr><th scope="col">Category</th>{% for s in view.severities %}<th scope="col" class="num">{{ ui.severity(s) }}</th>{% endfor %}<th scope="col" class="num">Suppressed</th></tr>
+</thead>
+<tbody>
+{% for row in view.category_rows %}
+<tr><th scope="row">{{ row.category | category_label }}</th>{% for n in row.counts %}{{ ui.num(n) }}{% endfor %}{{ ui.num(row.suppressed) }}</tr>
+{% else %}
+<tr><td colspan="{{ view.severities | length + 2 }}" class="muted">No issues.</td></tr>
+{% endfor %}
+</tbody>
+<tfoot>
+<tr><th scope="row">Total</th>{% for n in view.severity_totals %}{{ ui.num(n) }}{% endfor %}{{ ui.num(view.suppressed_total) }}</tr>
+</tfoot>
+</table>
+</div>
+{% if view.baseline_rows %}
+<div class="table-wrap">
+<table>
+<caption>Compared with the baseline</caption>
+<thead>
+<tr><th scope="col">Baseline state</th><th scope="col" class="num">Issues</th></tr>
+</thead>
+<tbody>
+{% for row in view.baseline_rows %}
+<tr><th scope="row">{{ row.label }}</th>{{ ui.num(row.count) }}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No baseline was used for this run.</p>
+{% endif %}
+</div>
+</div>
+<details>
+<summary>What the verdicts mean</summary>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Verdict</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+{% for label, tone, meaning, code in view.verdict_meanings %}
+<tr><th scope="row">{{ verdict_chip(tone, label, code) }}</th><td>{{ meaning }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+</section>

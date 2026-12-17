@@ -1,0 +1,291 @@
+# Release: build CiteProof for Windows, macOS (Apple silicon and Intel) and Linux with
+# PyInstaller, smoke-test every built program, build the Python packages (wheel and source
+# archive), attach all of them and their SHA256SUMS to a draft GitHub release, and publish the
+# Python packages to PyPI.
+#
+# - A pushed tag "v<version>" (equal to the package version) builds, tests and creates a
+#   draft release; a maintainer reviews and publishes it. The PyPI upload runs in the "pypi"
+#   environment: give that environment required reviewers (Settings > Environments) so that
+#   the upload waits for an approval.
+# - "Run workflow" (workflow_dispatch) builds and tests only; the archives and SHA256SUMS are
+#   kept as workflow artifacts for a week. Nothing is uploaded to PyPI.
+#
+# PyPI uses trusted publishing (no API token is stored): once, before the first release,
+# register the project "citeproof" on PyPI and add this repository, the workflow file
+# "release.yml" and the environment "pypi" as a trusted publisher (docs/site/pages/deployment.md).
+#
+# The programs are not code-signed; packaging/pyinstaller/QUICKSTART.txt (inside every
+# archive) explains the first-start confirmation on Windows and macOS.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NO_COLOR: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  build:
+    name: Standalone program (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest supported Ubuntu image, so that the program runs on older glibc versions.
+          - target: linux-x64
+            runner: ubuntu-22.04
+          - target: windows-x64
+            runner: windows-2025
+          - target: macos-arm64
+            runner: macos-15
+          - target: macos-x86_64
+            runner: macos-15-intel
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          # release builds never restore a cache
+          enable-cache: false
+      - name: Create the build environment (locked runtime dependencies, the wheel, PyInstaller)
+        shell: bash
+        env:
+          CITEPROOF_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          BUILD_ENV="$RUNNER_TEMP/build-env"
+          uv venv --python 3.12 "$BUILD_ENV"
+          uv export --locked --no-dev --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/runtime.txt"
+          uv pip install --python "$BUILD_ENV" --require-hashes -r "$RUNNER_TEMP/runtime.txt"
+          uv build --wheel --out-dir "$RUNNER_TEMP/wheel"
+          uv pip install --python "$BUILD_ENV" --no-deps "$RUNNER_TEMP"/wheel/*.whl
+          uv pip install --python "$BUILD_ENV" --require-hashes -r packaging/pyinstaller/requirements-build.txt
+          if [ "$RUNNER_OS" = "Windows" ]; then py="$BUILD_ENV/Scripts/python.exe"; else py="$BUILD_ENV/bin/python"; fi
+          version=$("$py" -I -c "import importlib.metadata as m; print(m.version('citeproof'))")
+          echo "PY=$py" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Check that the tag names the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "The tag $TAG does not match the package version $VERSION (expected v$VERSION)." >&2
+            exit 1
+          fi
+      - name: Build the program
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH
+          "$PY" -I packaging/pyinstaller/build.py --out dist-app --work "$RUNNER_TEMP/pyinstaller" --target "$TARGET"
+      - name: Unpack the archive as a user would
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/unpacked"
+          case "$TARGET" in
+            linux-*) tar -xzf dist-app/*.tar.gz -C "$RUNNER_TEMP/unpacked" ;;
+            macos-*) ditto -x -k dist-app/*.zip "$RUNNER_TEMP/unpacked" ;;
+            windows-*) pwsh -NoProfile -Command 'Expand-Archive -Path (Get-Item dist-app/*.zip).FullName -DestinationPath "$env:RUNNER_TEMP/unpacked"' ;;
+          esac
+          folder="$RUNNER_TEMP/unpacked/citeproof-$VERSION-$TARGET"
+          if [ "$RUNNER_OS" = "Windows" ]; then exe="$folder/citeproof.exe"; else exe="$folder/citeproof"; fi
+          test -f "$exe"
+          test -f "$folder/QUICKSTART.txt"
+          echo "APP=$exe" >> "$GITHUB_ENV"
+      - name: Smoke test (version, replayed check with the golden result hash, serve)
+        shell: bash
+        run: uv run --no-project --python 3.12 python scripts/smoke_install.py "$APP" --expect-version "$VERSION"
+      - name: Smoke test (double-click start, clean stop, CSL renderer worker)
+        shell: bash
+        run: uv run --no-project --python 3.12 python packaging/pyinstaller/smoke.py "$APP"
+      - name: Keep the archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: citeproof-${{ matrix.target }}
+          path: dist-app/*
+          if-no-files-found: error
+          retention-days: 7
+
+  python-packages:
+    name: Python packages (wheel and source archive)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - name: Build the wheel and the source archive
+        shell: bash
+        env:
+          CITEPROOF_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH
+          uv build --out-dir dist-python
+          ls -l dist-python
+          test "$(ls dist-python/*.whl | wc -l)" -eq 1
+          test "$(ls dist-python/*.tar.gz | wc -l)" -eq 1
+      - name: Check that the tag names the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          wheel=$(basename dist-python/*.whl)
+          if [ "$wheel" != "citeproof-${TAG#v}-py3-none-any.whl" ]; then
+            echo "The tag $TAG does not match the wheel $wheel." >&2
+            exit 1
+          fi
+      - name: Smoke test the wheel (version, replayed check with the golden result hash, serve)
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv venv --python 3.12 "$RUNNER_TEMP/wheel-env"
+          uv pip install --python "$RUNNER_TEMP/wheel-env" dist-python/*.whl
+          uv run --no-project --python 3.12 python scripts/smoke_install.py "$RUNNER_TEMP/wheel-env/bin/citeproof"
+      - name: Keep the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-packages
+          path: dist-python/*
+          if-no-files-found: error
+          retention-days: 7
+
+  checksums:
+    name: SHA256SUMS
+    needs: [build, python-packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: citeproof-*
+          merge-multiple: true
+          path: release
+      - name: Fetch the Python packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-packages
+          path: release
+      - name: Compute SHA256SUMS
+        shell: bash
+        working-directory: release
+        run: |
+          set -euo pipefail
+          ls -1 | grep -E '\.(zip|tar\.gz|whl)$' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          # four standalone programs, the wheel and the source archive
+          test "$(wc -l < SHA256SUMS)" -eq 6
+          cat SHA256SUMS
+      - name: Keep SHA256SUMS
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: SHA256SUMS
+          path: release/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Draft release
+    needs: checksums
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the archives and SHA256SUMS
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          merge-multiple: true
+          path: release
+      - name: Verify the checksums again
+        shell: bash
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+      - name: Create or update the draft release
+        shell: bash
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          files=(*.zip *.tar.gz *.whl SHA256SUMS)
+          # The Docker workflow may create the same draft release at the same time: if creating
+          # fails because it exists by now, upload into it.
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --draft --verify-tag --title "CiteProof ${TAG#v}" --generate-notes \
+              || gh release view "$TAG" > /dev/null
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
+
+  pypi:
+    name: Publish to PyPI
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/project/citeproof/
+    permissions:
+      # trusted publishing: a short-lived token for this upload only
+      id-token: write
+    steps:
+      - name: Fetch the Python packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-packages
+          path: dist
+      - name: Fetch SHA256SUMS
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: SHA256SUMS
+          path: sums
+      - name: Verify the packages against SHA256SUMS
+        shell: bash
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          for f in *; do grep -E "^[0-9a-f]{64}  ${f//./\\.}\$" ../sums/SHA256SUMS; done > ../expected
+          test "$(wc -l < ../expected)" -eq 2
+          sha256sum --check ../expected
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist

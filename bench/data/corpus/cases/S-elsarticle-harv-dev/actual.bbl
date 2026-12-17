@@ -1,0 +1,93 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Cremers et~al.(2005)Cremers, Mauw and de~Vink}]{cremers20055fn3}
+\bibinfo{author}{Cremers, C.}, \bibinfo{author}{Mauw, S.}, \bibinfo{author}{de~Vink, E.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{A syntactic criterion for injectivity of authentication protocols}.
+\newblock \bibinfo{journal}{Electronic Notes in Theoretical Computer Science} \bibinfo{volume}{135}, \bibinfo{pages}{23--38}.
+\newblock \DOIprefix\doi{10.1016/j.entcs.2005.06.006}.
+%Type = Article
+\bibitem[{Denert(1980)}]{denert1980wb7w}
+\bibinfo{author}{Denert, E.}, \bibinfo{year}{1980}.
+\newblock \bibinfo{title}{Projektbibliotheken - das aktuelle schlagwort}.
+\newblock \bibinfo{journal}{Inform. Spektrum} \bibinfo{volume}{3}, \bibinfo{pages}{51--59}.
+%Type = Article
+\bibitem[{{DOS SANTOS} et~al.(2013){DOS SANTOS}, ONIGA, MCLEMAN, CALDWELL and WANG}]{dossantos2013c2dj}
+\bibinfo{author}{{DOS SANTOS}, M.M.}, \bibinfo{author}{ONIGA, T.}, \bibinfo{author}{MCLEMAN, A.S.}, \bibinfo{author}{CALDWELL, M.}, \bibinfo{author}{WANG, C.H.T.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Toward quantum gravity measurement by cold atoms}.
+\newblock \bibinfo{journal}{Journal of Plasma Physics} \bibinfo{volume}{79}, \bibinfo{pages}{437--442}.
+\newblock \DOIprefix\doi{10.1017/s0022377813000202}.
+%Type = Article
+\bibitem[{Engelfriet(2015)}]{engelfriet20156bhq}
+\bibinfo{author}{Engelfriet, J.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Erratum to: {\textquotedblleft}top-down tree transducers with regular look-ahead{\textquotedblright}}.
+\newblock \bibinfo{journal}{Theory of Computing Systems} \bibinfo{volume}{58}, \bibinfo{pages}{377--379}.
+\newblock \DOIprefix\doi{10.1007/s00224-015-9647-z}.
+%Type = Article
+\bibitem[{Jevec(1997)}]{jevec1997iyq5}
+\bibinfo{author}{Jevec, T.E.}, \bibinfo{year}{1997}.
+\newblock \bibinfo{title}{Designing and Managing Information in the Fast Lane}.
+\newblock \bibinfo{journal}{First Monday} \bibinfo{volume}{2}.
+\newblock \DOIprefix\doi{10.5210/fm.v2i8.545}.
+%Type = Inproceedings
+\bibitem[{Kolkman et~al.(2022)Kolkman, Robachevsky, Gahnberg and Badran}]{kolkman2022tkdd}
+\bibinfo{author}{Kolkman, O.}, \bibinfo{author}{Robachevsky, A.}, \bibinfo{author}{Gahnberg, C.}, \bibinfo{author}{Badran, H.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Evolution of the Edge, What About the Internet?}, in: \bibinfo{booktitle}{Proceedings of the ACM SIGCOMM Workshop on Future of Internet Routing \& Addressing}, \bibinfo{publisher}{ACM}. pp. \bibinfo{pages}{1--5}.
+\newblock \DOIprefix\doi{10.1145/3527974.3546975}.
+%Type = Inproceedings
+\bibitem[{Kupfer et~al.(2020)Kupfer, Qian, Balkanski and Singer}]{kupfer2020t3uc}
+\bibinfo{author}{Kupfer, R.}, \bibinfo{author}{Qian, S.}, \bibinfo{author}{Balkanski, E.}, \bibinfo{author}{Singer, Y.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The adaptive complexity of maximizing a gross substitutes valuation}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}.
+%Type = Inproceedings
+\bibitem[{Matos and Robles(2017)}]{matos2017wje2}
+\bibinfo{author}{Matos, T.}, \bibinfo{author}{Robles, V.H.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Scalar field (wave) dark matter}, in: \bibinfo{booktitle}{The Fourteenth Marcel Grossmann Meeting}, \bibinfo{publisher}{WORLD SCIENTIFIC}. pp. \bibinfo{pages}{2051--2057}.
+\newblock \DOIprefix\doi{10.1142/9789813226609_0224}.
+%Type = Article
+\bibitem[{Kwon et~al.(2025)Kwon, Ko, Kim and Kim}]{kwon2025wok5}
+\bibinfo{author}{Kwon, M.}, \bibinfo{author}{Ko, J.}, \bibinfo{author}{Kim, K.}, \bibinfo{author}{Kim, J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{``Preference distillation via value based reinforcement learning}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}.''
+%Type = Inproceedings
+\bibitem[{Minchev et~al.(2016)Minchev, Chiappini and Martig}]{minchev2016p7cn}
+\bibinfo{author}{Minchev, I.}, \bibinfo{author}{Chiappini, C.}, \bibinfo{author}{Martig, M.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Milky way chemo{-}dynamics in the era of gaia}.
+\newblock \bibinfo{journal}{Astronomische Nachrichten} \bibinfo{volume}{}, \bibinfo{pages}{944--948}.
+\newblock \DOIprefix\doi{10.1002/asna.201612404}.
+%Type = Inproceedings
+\bibitem[{Mukherjee et~al.(2021)Mukherjee, Wen, Chaudhari, Reps, Chaudhuri and Jermaine}]{mukherjee2021mh6p}
+\bibinfo{author}{Mukherjee, R.}, \bibinfo{author}{Wen, Y.}, \bibinfo{author}{Chaudhari, D.}, \bibinfo{author}{Reps, T.W.}, \bibinfo{author}{Chaudhuri, S.}, \bibinfo{author}{Jermaine, C.M.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Neural Program Generation Modulo Static Analysis}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pp. \bibinfo{pages}{18984--18996}.
+%Type = Article
+\bibitem[{Saran et~al.(2015)Saran, Pushkarna and Tiwari}]{saran201553yn}
+\bibinfo{author}{Saran, J.}, \bibinfo{author}{Pushkarna, N.}, \bibinfo{author}{Tiwari, R.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Recurrence relations for single and product moments of dual generalized order statistics from a general class of distributions}.
+\newblock \bibinfo{journal}{Journal of Statistical Theory and Applications} \bibinfo{volume}{14}, \bibinfo{pages}{123}.
+\newblock \DOIprefix\doi{10.2991/jsta.2015.14.2.2}.
+%Type = Article
+\bibitem[{Schrage(1984)}]{schrage1984efyt}
+\bibinfo{author}{Schrage, J.F.}, \bibinfo{year}{}. (1984)
+\newblock \bibinfo{title}{Reviews}.
+\newblock \bibinfo{journal}{Data Base} \bibinfo{volume}{15}, \bibinfo{pages}{21--24}.
+%Type = Article
+\bibitem[{Vaddi et~al.(2016)Vaddi, O{\textquoteright}Dea, Baum, Whitmore, Ahmed, Pierce and Leary}]{vaddi201675dd}
+\bibinfo{author}{Vaddi, S.}, \bibinfo{author}{O{\textquoteright}Dea, C.P.}, \bibinfo{author}{Baum, S.A.}, \bibinfo{author}{Whitmore, S.}, \bibinfo{author}{Ahmed, R.}, \bibinfo{author}{Pierce, K.}, \bibinfo{author}{Leary, S.}, \bibinfo{year}{2016},
+\newblock \bibinfo{title}{{CONSTRAINTS} {ON} {FEEDBACK} {IN} {THE} {LOCAL} {UNIVERSE}: {THE} {RELATION} {BETWEEN} {STAR} {FORMATION} {AND} {AGN} {ACTIVITY} {IN} {EARLY}-{TYPE} {GALAXIES}}.
+\newblock \bibinfo{journal}{The Astrophysical Journal} \bibinfo{volume}{818}, \bibinfo{pages}{182}.
+\newblock \DOIprefix\doi{10.3847/0004-637x/818/2/182}.
+%Type = Inproceedings
+\bibitem[{Wu et~al.(2023)Wu, Niu, Chinazzi, Ma and Yu}]{wu20233kpl}
+\bibinfo{author}{Wu, D.}, \bibinfo{author}{Niu, R.}, \bibinfo{author}{Chinazzi, M.}, \bibinfo{author}{Ma, Y.A.}, \bibinfo{author}{Yu, R.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Disentangled multi-fidelity deep bayesian active learning}, in: \bibinfo{booktitle}{International Conference on Machine Learning, ICML 2023, 23-29 July 2023, Honolulu, Hawaii, USA}, pp. \bibinfo{pages}{37624--37634}.
+
+\end{thebibliography}

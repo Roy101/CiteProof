@@ -1,0 +1,31 @@
+{
+"result":{
+"query":"Attentional* Transfer* is All* You* Need* Technology* aware* Layout* Pattern* Generation* Zhang*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"51.62"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"0"
+},
+"hits":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"@first":"0",
+"hit":[{
+"@score":"16",
+"@id":"3001790",
+"info":{"authors":{"author":[{"@pid":"167/1261-9","text":"Xiaopeng Zhang 0009"},{"@pid":"17/8386","text":"Haoyu Yang"},{"@pid":"y/EFYYoung","text":"Evangeline F. Y. Young"}]},"title":"Attentional Transfer is All You Need: Technology-aware Layout Pattern Generation.","venue":"DAC","pages":"169-174","year":"2021","type":"Conference and Workshop Papers","access":"closed","key":"conf/dac/ZhangYY21","doi":"10.1109/DAC18074.2021.9586227","ee":"https://doi.org/10.1109/DAC18074.2021.9586227","url":"https://dblp.org/rec/conf/dac/ZhangYY21"},
+"url":"URL#3001790"
+}
+]
+}
+}
+}

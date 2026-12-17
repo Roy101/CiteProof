@@ -1,0 +1,19 @@
+# Vendored word lists. One [[file]] per word list in this directory (this manifest and NOTICE
+# excepted). tests/unit/pdf_refs/test_wordlist.py recomputes every sha256 and byte count and
+# fails on unlisted or missing files. The sha256 is recorded with every PDF extraction, so a
+# refreshed list changes extraction results only together with its recorded hash.
+
+[meta]
+schema = 1
+
+[[file]]
+path = "scowl-american-english.txt"
+format = "one-word-per-line"
+source = "SCOWL (Spell Checker Oriented Word Lists), via the Debian/Ubuntu package wamerican"
+url = "http://wordlist.aspell.net/"
+package = "wamerican 2020.12.07-4build1 (/usr/share/dict/american-english)"
+license = "SCOWL licence (permissive; see NOTICE)"
+retrieved = "2026-12-12"
+bytes = 985084
+sha256 = "9e66281f7e51445eab6857488ff6e3d768afffadb7fb1adbef5e4617bee4a53b"
+note = "unmodified; used for line-end de-hyphenation of extracted PDF text"

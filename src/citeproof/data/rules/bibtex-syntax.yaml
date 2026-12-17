@@ -1,0 +1,250 @@
+# CiteProof built-in rules: category "syntax" (BibTeX syntax), ids CP-SYN-NNN.
+# Normative description: RULE_SPECIFICATION.md. Strings that look like numbers MUST be quoted.
+rules:
+  - id: CP-SYN-001
+    name: unparseable-block
+    description: >-
+      A block of the .bib file could not be parsed as an entry, @string, @preamble or
+      @comment. bibtex/biber skip or misread it, so the entries it contains are lost.
+    category: syntax
+    severity: error
+    scope: document
+    message: "A block of the bibliography could not be parsed: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: bibtex.failed_block}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [parse]
+    precision: very-high
+
+  - id: CP-SYN-002
+    name: duplicate-citation-key
+    description: >-
+      The same citation key (compared case-insensitively, as bibtex does) occurs more than
+      once in one file. Only one of the entries can be cited; the others are unreachable.
+    category: syntax
+    severity: error
+    message: "Citation key '${key}' is defined more than once in this file."
+    conditions:
+      matches: {ref: entry.logical_key, pattern: '#[0-9]+$'}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [keys, duplicates]
+    precision: very-high
+
+  - id: CP-SYN-003
+    name: duplicate-field
+    description: A field occurs more than once in the same entry; bibtex keeps the first value and warns.
+    category: syntax
+    severity: warning
+    message: "Entry '${key}' repeats field(s): ${fields}."
+    conditions:
+      check: {name: bibtex.duplicate_fields, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [fields]
+    precision: very-high
+
+  - id: CP-SYN-004
+    name: missing-required-field
+    description: >-
+      A field required for the entry type by the bibtex (btxdoc) or biblatex data model is
+      missing, with alternatives (author/editor, date/year) honoured. Values inherited
+      through crossref/xdata count as present.
+    category: syntax
+    severity: error
+    message: "@${type} '${key}' lacks required field '${missing}'."
+    conditions:
+      check: {name: bibtex.required_fields, params: {data_model: auto}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [fields, completeness]
+    precision: very-high
+
+  - id: CP-SYN-005
+    name: unbalanced-braces
+    description: A field value has unbalanced braces or an unterminated quoted string.
+    category: syntax
+    severity: error
+    message: "Field '${field}' of '${key}' has unbalanced braces or quotes."
+    conditions:
+      check: {name: bibtex.brace_balance, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [braces]
+    precision: very-high
+
+  - id: CP-SYN-006
+    name: undefined-string-macro
+    description: A field refers to an @string macro that is defined nowhere in the inputs or the style.
+    category: syntax
+    severity: error
+    message: "Field '${field}' of '${key}' uses undefined macro '${macro}'."
+    conditions:
+      check: {name: bibtex.undefined_macro, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [macros]
+    precision: high
+
+  - id: CP-SYN-007
+    name: missing-crossref-target
+    description: A crossref, xref or xdata field names a key that is not in the bibliography.
+    category: syntax
+    severity: error
+    message: "Entry '${key}' refers to parent entry/entries not in the bibliography."
+    conditions:
+      exists: entry.unresolved_parents
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [crossref]
+    precision: very-high
+
+  - id: CP-SYN-008
+    name: nonstandard-month
+    description: >-
+      The month field is not a three-letter month macro (jan ... dec) or, for biblatex, an
+      integer 1-12; styles then print it verbatim or cannot sort by it.
+    category: syntax
+    severity: info
+    field: month
+    message: "month of '${key}' is '${original}'; expected '${expected}'."
+    preconditions:
+      exists: entry.fields.month
+    conditions:
+      check: {name: bibtex.month_format, params: {}}
+    correction_policy: {mode: suggest, field: month}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [dates]
+    precision: very-high
+
+  - id: CP-SYN-009
+    name: invalid-page-range
+    description: >-
+      The pages field is neither a single page/article number nor an ascending range
+      (a-b, a--b, a+); descending ranges and stray text are reported.
+    category: syntax
+    severity: warning
+    field: pages
+    message: "pages '${original}' of '${key}' is not a valid page range."
+    preconditions:
+      exists: entry.fields.pages
+    conditions:
+      not:
+        check: {name: bibtex.page_range_valid, params: {field: pages}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [pages]
+    precision: high
+
+  - id: CP-SYN-010
+    name: unknown-entry-type
+    description: >-
+      The entry type is not defined by the data model of the detected backend (bibtex
+      standard types, or biblatex types and aliases); styles fall back to @misc.
+    category: syntax
+    severity: warning
+    field: "@type"
+    message: "@${type} ('${key}') is not a known entry type for ${backend}."
+    conditions:
+      not:
+        check: {name: bibtex.known_type, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [types]
+    precision: high
+
+  - id: CP-SYN-011
+    name: malformed-year
+    description: The year field is not a four-digit year (biblatex date ranges belong in date).
+    category: syntax
+    severity: warning
+    field: year
+    message: "year '${original}' of '${key}' is not a four-digit year."
+    preconditions:
+      exists: entry.fields.year
+    conditions:
+      not:
+        matches: {ref: entry.fields.year, pattern: '^\s*[0-9]{4}\s*$'}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [dates]
+    precision: very-high
+
+  - id: CP-SYN-012
+    name: invalid-key-characters
+    description: >-
+      The citation key contains characters that break \cite or bibtex (whitespace, comma,
+      braces, backslash, '#', '%', '~', or non-ASCII with classic bibtex).
+    category: syntax
+    severity: warning
+    message: "Citation key '${key}' contains unsafe character(s): ${chars}."
+    conditions:
+      check: {name: bibtex.key_charset, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [keys]
+    precision: very-high
+
+  - id: CP-SYN-013
+    name: raw-non-ascii-for-bibtex
+    description: >-
+      A field contains raw non-ASCII characters while the backend is classic 8-bit bibtex,
+      which mis-sorts, mis-abbreviates and may mis-case them; LaTeX escapes are portable.
+    category: syntax
+    severity: info
+    message: "Field '${field}' of '${key}' contains raw non-ASCII characters (${chars})."
+    preconditions:
+      equals: {ref: ctx.backend, value: bibtex}
+    conditions:
+      check: {name: bibtex.non_ascii_for_bibtex, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex]
+    version: "1.0.0"
+    tags: [encoding]
+    precision: high
+
+  - id: CP-SYN-014
+    name: malformed-name-list
+    description: >-
+      A name list is not "and"-separated as bibtex requires (e.g. comma-separated authors,
+      a trailing or doubled "and", more than two commas in one name).
+    category: syntax
+    severity: error
+    message: "Name list '${field}' of '${key}' is malformed: ${problem}."
+    conditions:
+      check: {name: bibtex.name_list_syntax, params: {fields: [author, editor, translator]}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [authors]
+    precision: high
+
+  - id: CP-SYN-015
+    name: empty-field
+    description: A field is present but empty or whitespace only, which suppresses inherited or default values.
+    category: syntax
+    severity: info
+    message: "Field '${field}' of '${key}' is empty."
+    conditions:
+      check: {name: bibtex.empty_field, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [fields]
+    precision: very-high
+
+  - id: CP-SYN-016
+    name: unescaped-special-character
+    description: >-
+      A text field contains an unescaped LaTeX special character ('%' comments out the rest
+      of the .bbl line; '&' and '#' are errors outside url/doi/eprint/file fields).
+    category: syntax
+    severity: warning
+    message: "Field '${field}' of '${key}' contains unescaped '${char}'."
+    conditions:
+      check: {name: bibtex.unescaped_special, params: {chars: ["%", "&", "#"]}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [latex]
+    precision: high

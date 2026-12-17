@@ -1,0 +1,36 @@
+# Metric definition: docs/STATISTICS.md, metric `field_completeness`.
+key: field_completeness
+name: "Required-field completeness"
+version: 1.0.0
+unit: field
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of required-field slots (subject x requirement of its entry type in the required-field
+  table of the detected backend) that are satisfied. A requirement with alternatives
+  (author|editor) is satisfied when any alternative is present; inherited values count.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Satisfied slots.
+denominator:
+  id: B
+  description: >-
+    Satisfied plus unsatisfied slots.
+applicability: >-
+  Subjects whose entry type has requirements in the required-field table of the detected backend
+  (bibtex table for bibtex or an unknown backend, biblatex table for biber). Other subjects are
+  not applicable (counted in the total only).
+missing_data_policy: >-
+  An undetermined slot (no alternative present, at least one undetermined) is counted in
+  excluded_unknown, in slots. A subject whose entry type is undetermined contributes no slots and
+  is counted once in the total's excluded_unknown.
+evidence_dependency: "required-field table of the bibtex.required_fields check (CP-SYN-004)"
+iso25012_characteristic: completeness
+stratified_by:
+  - entry_type
+  - field
+emits_total: true

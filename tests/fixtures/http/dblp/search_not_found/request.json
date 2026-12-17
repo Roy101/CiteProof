@@ -1,0 +1,53 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "q",
+      "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology Nobodyington"
+    ],
+    [
+      "format",
+      "json"
+    ],
+    [
+      "h",
+      "10"
+    ],
+    [
+      "c",
+      "0"
+    ],
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [
+        "Nobodyington"
+      ],
+      "identifier": null,
+      "mode": "search",
+      "provider": "dblp",
+      "title": "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "afcbcd39ab07a0f81eeb2735762880f3ff4266739a6de5645f762346fcb415fd",
+  "sanitized_url": "https://dblp.org/search/publ/api?app=CiteProof_0.1&c=0&format=json&h=10&q=Quantum+gradient+flows+for+hyperbolic+sheaf+transformers+in+marine+phenology+Nobodyington",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/search/publ/api"
+}

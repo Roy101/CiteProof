@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{refs.bib}
+\title{Biblatex Test}
+\author{Carla Doe \and Dan Roe}
+\begin{document}
+\maketitle
+\parencite[see][12]{beta,alpha} \textcite{gamma} \autocite[cf.][]{delta}.
+\textcites(pre)(post)[a][b]{gamma}[c]{alpha} and \parencites{zeta}{eta}.
+\footcite{epsilon} \smartcite{theta} \cite[42]{iota}.
+\citeauthor{alpha} \citetitle{beta} \citeyear{gamma} \Textcite{delta}.
+\volcite[see]{3}[45]{iota} \citefield{alpha}{title} \fullcite{zeta}.
+\cite{alpha,
+  beta} % \cite{commented}
+\begin{verbatim}
+\parencite{inverbatim}
+\end{verbatim}
+\nocite{eta,theta}
+\nocite{*}
+\printbibliography
+\end{document}

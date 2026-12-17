@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/atom+xml"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "id_list",
+      "1706.03762"
+    ]
+  ],
+  "provider": "arxiv",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "arxiv",
+        "value": "1706.03762"
+      },
+      "mode": "identifier_lookup",
+      "provider": "arxiv",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "9015f717d89bb04a282ff01254a61aa710397a15792f3f0030627b7f9cb1532d",
+  "sanitized_url": "https://export.arxiv.org/api/query?id_list=1706.03762",
+  "timeout_s": 20.0,
+  "url": "https://export.arxiv.org/api/query"
+}

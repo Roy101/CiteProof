@@ -1,0 +1,95 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cashin et~al.(1971)Cashin, Mayson, and Podmore]{cashin19713lmn}
+P.~M. Cashin, M.~R. Mayson, and R.~Podmore. (1971)
+\newblock {LINKNET} - a structure for computer representation and solution of network problems.
+\newblock \emph{Aust. Comput. J.}, 3\penalty0 (3):\penalty0 106--113
+
+\bibitem[Gat et~al.(2024)Gat, Remez, Shaul, Kreuk, Chen, Synnaeve, Adi, and Lipman]{gat2024obmr}
+Itai Gat, Tal Remez, Neta Shaul, Felix Kreuk, Ricky T.~Q. Chen, Gabriel Synnaeve, Yossi Adi, and Yaron Lipman.
+\newblock Discrete flow matching.
+\newblock In \emph{NeurIPS}, 2024.
+
+\bibitem[Doyle(2017)]{doyle2017eol3}
+Tony Doyle.
+\newblock ``Weapons of math destruction: How big data increases inequality and threatens democracy: , by cathy o'neil. new york, {NY}: Crown publishers, 2016. 272 pp. \$26.00 hardcover. {ISBN} 9780553418811 (hardcover).''
+\newblock \emph{The Information Society}, 33\penalty0 (5):\penalty0 301--302, 2017.
+\newblock \doi{10.1080/01972243.2017.1354593}.
+
+\bibitem[Gerasimou(2022)]{gerasimou2022m2bc}
+Georgios Gerasimou,
+\newblock Corrigendum to gerasimou (2021) and comment on banerjee (2022).
+\newblock \emph{Journal of Economic Theory}, 205:\penalty0 105542, 2022.
+\newblock \doi{10.1016/j.jet.2022.105542}.
+
+\bibitem[Golovnev and Smirnov(2017)]{golovnev2017splk}
+Alexey Golovnev and Fedor Smirnov.
+\newblock Dealing with ghost-free massive gravity without explicit square roots of matrices.
+\newblock \emph{Physics Letters B}, 770:\penalty0 209--212, 2017.
+\newblock \doi{10.1016/j.physletb.2017.04.058}.
+
+\bibitem[Hossain et~al.(2017)Hossain, Milajerdi, Wang, Eshete, Gjomemo, Sekar, Stoller, and Venkatakrishnan]{hossain2017iuzu}
+Md~Nahid Hossain, Sadegh~M. Milajerdi, Junao Wang, Birhanu Eshete, Rigel Gjomemo, R.~Sekar, Scott~D. Stoller, and V.~N. Venkatakrishnan.
+\newblock {SLEUTH}: Real-time attack scenario reconstruction from {COTS} audit data.
+\newblock In \emph{26th USENIX Security Symposium, USENIX Security 2017, Vancouver, BC, Canada, August 16-18, 2017}, pages 487--504, 2017.
+
+\bibitem[Leitgeb(2019)]{leitgeb2019bzu7}
+Hannes Leitgeb.
+\newblock Correction to: {HYPE}: A system of hyperintensional logic (with an application to semantic paradoxes).
+\newblock \emph{Journal of Philosophical Logic}, 48\penalty0 (2):\penalty0 407--407, 2019.
+\newblock \doi{10.1007/s10992-018-09497-2}.
+
+\bibitem[Mascitti et~al.(2020)Mascitti, Cucinotta, and Marinoni]{mascitti2020sar5}
+Agostino Mascitti, Tommaso Cucinotta, and Mauro Marinoni.
+\newblock An adaptive, utilization-based approach to schedule real-time tasks for {ARM} big.{LITTLE} architectures.
+\newblock \emph{SIGBED Rev.}, 17\penalty0 (1):\penalty0 18--23, 2020.
+\newblock \doi{10.1145/3412821.3412824}.
+
+\bibitem[Maurya et~al.(2016)Maurya, Kulkarni, Thamizhavel, Paudyal, and Dhar]{maurya2016kbd6}
+Arvind Maurya, Ruta Kulkarni, Arumugam Thamizhavel, Durga Paudyal, and Sudesh~Kumar Dhar.
+\newblock Kondo lattice and antiferromagnetic behavior in quaternary {CeTAl4Si2} (t = rh, ir) single crystals.
+\newblock \emph{Journal of the Physical Society of Japan}, 85\penalty0 (3):\penalty0 034720, 2016.
+\newblock \doi{10.7566/jpsj.85.034720}.
+
+\bibitem[Oeckl(2015)]{oeckl2015wkpv}
+Robert Oeckl.
+\newblock Schr{\"o}dinger-feynman quantization and composition of observables in general boundary quantum field theory.
+\newblock \emph{Advances in Theoretical and Mathematical Physics}, 19\penalty0 (2):\penalty0 451--506, 2015.
+\newblock \doi{10.4310/atmp.2015.v19.n2.a2}.
+
+\bibitem[Oliveira(2015)]{oliveira2015a3pa}
+Lucas Amaral~de Oliveira.
+\newblock M{\'a}rio augusto medeiros da silva - a descoberta do ins{\'o}lito: literatura negra e literatura perif{\'e}rica no brasil (1960-2000).
+\newblock \emph{Estudos de Literatura Brasileira Contempor{\^a}nea}, \penalty0 (45):\penalty0 465-471, 2015.
+\newblock \doi{10.1590/2316-40184519}.
+
+\bibitem[Ovadyahu(2015)]{ovadyahu2015jbkd}
+Z.~Ovadyahu.
+\newblock Coexistence of electron-glass phase and persistent photoconductivity in {GeSbTe} compounds.
+\newblock \emph{Phys. Rev. B}, 91\penalty0 (9):\penalty0 094204, 2015.
+\newblock \doi{10.1103/physrevb.91.094204}.
+
+\bibitem[R{\o}stvik and Fyfe(2018)]{rostvik2018augg}
+Camilla~M{\o}rk R{\o}stvik and Aileen Fyfe.
+\newblock Ladies, gentlemen, and scientific publication at the royal society, 1945{\textendash}1990.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.265}.
+
+\bibitem[Russo(2013)]{russo2013jph7}
+Fran{\c{c}}ois Russo. (2013)
+\newblock L{\textquoteright}{\oe}uvre du p{\`e}re fran{\c{c}}ois russo en histoire et philosophie des sciences et des techniques.
+\newblock \emph{Bulletin de la Sabix}, 53:\penalty0 65--68
+\newblock \doi{10.4000/sabix.1078}.
+
+\bibitem[Verikoukis et~al.(2017)Verikoukis, Minerva, Guizani, Datta, Chen, and Muller]{verikoukis2017v6kx}
+Christos Verikoukis, Roberto Minerva, Mohsen Guizani, Soumya~Kanti Datta, Yen-Kuang Chen, and Hausi~A. Muller.
+\newblock Internet of things: Part 2.
+\newblock \emph{IEEE Communications Magazine}, 55\penalty0 (2):\penalty0 114--115, 2017.
+\newblock \doi{10.1109/mcom.2017.7842420}.
+
+\end{thebibliography}

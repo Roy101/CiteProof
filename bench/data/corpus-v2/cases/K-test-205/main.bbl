@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bartolomucci et~al.(2011)Bartolomucci, Possenti, Mahata, Fischer-Colbrie, Loh, and Salton]{bartolomucci2011t3xk}
+A.~Bartolomucci, R.~Possenti, S.~K. Mahata, R.~Fischer-Colbrie, Y.~P. Loh, and S.~R.~J. Salton.
+\newblock The extended granin family: Structure, function, and biomedical implications.
+\newblock \emph{Endocrine Reviews}, 32\penalty0 (6):\penalty0 755--797, 2011.
+\newblock \doi{10.1210/er.2010-0027}.
+
+\bibitem[Belussi et~al.(1998)Belussi, Bertino, and Catania]{belussi1998c5l6}
+A.~Belussi, E.~Bertino, and B.~Catania.
+\newblock An extended algebra for constraint databases.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}, 10\penalty0 (5):\penalty0 686--705, 1998.
+\newblock \doi{10.1109/69.729722}.
+
+\bibitem[Buwalda et~al.(2014{\natexlab{a}})Buwalda, Boere, Dijkstra, Feijen, Vermonden, and Hennink]{buwalda2014xivk}
+S.~J. Buwalda, K.~W.~M. Boere, P.~J. Dijkstra, J.~Feijen, T.~Vermonden, and W.~E. Hennink.
+\newblock Hydrogels in a historical perspective: From simple networks to smart materials.
+\newblock \emph{Journal of Controlled Release}, 190:\penalty0 254--273, 2014{\natexlab{a}}.
+\newblock \doi{10.1016/j.jconrel.2014.03.052}.
+
+\bibitem[Buwalda et~al.(2014{\natexlab{b}})Buwalda, Boere, Dijkstra, Feijen, Vermonden, and Hennink]{buwalda2014ib7y}
+Sytze~J. Buwalda, Kristel~W.M. Boere, Pieter~J. Dijkstra, Jan Feijen, Tina Vermonden, and Wim~E. Hennink.
+\newblock Hydrogels in a historical perspective: From simple networks to smart materials.
+\newblock \emph{Journal of Controlled Release}, 190:\penalty0 254--273, 2014{\natexlab{b}}.
+\newblock \doi{10.1016/j.jconrel.2014.03.052}.
+
+\bibitem[Chen and Wen(2011)]{chen2011ref3}
+L.~Chen and Y.~Wen.
+\newblock The role of bacterial biofilm in persistent infections and control strategies.
+\newblock \emph{International Journal of Oral Science}, 3\penalty0 (2):\penalty0 66--73, 2011.
+\newblock \doi{10.4248/ijos11022}.
+
+\bibitem[Chen et~al.(2015)Chen, Tang, Zhang, Hu, and Liu]{chen2015qi2v}
+S.~Chen, Z.~Tang, H.~Zhang, W.~Hu, and Z.~Liu.
+\newblock Prediction of renal outcomes in patients with crescentic lupus nephritis.
+\newblock \emph{The American Journal of the Medical Sciences}, 349\penalty0 (4):\penalty0 298--305, 2015.
+\newblock \doi{10.1097/maj.0000000000000399}.
+
+\bibitem[Degala et~al.(2024)Degala, Tewari, Kamra, Kasiviswanathan, and Pandey]{degala2024fn2g}
+S.~K.~B. Degala, R.~P. Tewari, P.~Kamra, U.~Kasiviswanathan, and R.~Pandey.
+\newblock Segmentation and estimation of fetal biometric parameters using an attention gate double u-net with guided decoder architecture.
+\newblock \emph{Computers in Biology and Medicine}, 180:\penalty0 109000, 2024.
+\newblock \doi{10.1016/j.compbiomed.2024.109000}.
+
+\bibitem[{Di Domizio} et~al.(2014){Di Domizio}, Demaria, and Gilliet]{didomizio2014jqto}
+J.~{Di Domizio}, O.~Demaria, and M.~Gilliet.
+\newblock Plasmacytoid dendritic cells in melanoma: Can we revert bad into good?
+\newblock \emph{Journal of Investigative Dermatology}, 134\penalty0 (7):\penalty0 1797--1800, 2014.
+\newblock \doi{10.1038/jid.2014.155}.
+
+\bibitem[Jajodia(1988)]{jajodia1988aaef}
+S.~Jajodia.
+\newblock Letter from the {TC} chair.
+\newblock \emph{IEEE Data Eng. Bull.}, 11\penalty0 (2):\penalty0 1, 1988.
+
+\bibitem[Li et~al.(2010)Li, Lim, Huang, and Guo]{li2010e4bx}
+G.~Li, Y.~C. Lim, C.~Huang, and S.~Guo.
+\newblock Novel low complexity lattice filters with overflow property close to the normalized lattice.
+\newblock In \emph{Proceedings of 2010 IEEE International Symposium on Circuits and Systems}, pages 725--728. IEEE, 2010.
+\newblock \doi{10.1109/iscas.2010.5537477}.
+
+\bibitem[Lindstr{\"o}m et~al.(2010)Lindstr{\"o}m, {\r{A}}man, and Norberg]{lindstrom2010syi6}
+C.~Lindstr{\"o}m, J.~{\r{A}}man, and A.~Norberg.
+\newblock Increased prevalence of burnout symptoms in parents of chronically ill children.
+\newblock \emph{Acta Paediatrica}, 99\penalty0 (3):\penalty0 427--432, 2010.
+\newblock \doi{10.1111/j.1651-2227.2009.01586.x}.
+
+\bibitem[Maninger et~al.(2009)Maninger, Wolkowitz, Reus, Epel, and Mellon]{maninger2009eadw}
+N.~Maninger, O.~M. Wolkowitz, V.~I. Reus, E.~S. Epel, and S.~H. Mellon.
+\newblock Neurobiological and neuropsychiatric effects of dehydroepiandrosterone ({DHEA}) and {DHEA} sulfate ({DHEAS}).
+\newblock \emph{Frontiers in Neuroendocrinology}, 30\penalty0 (1):\penalty0 65--91, 2009.
+\newblock \doi{10.1016/j.yfrne.2008.11.002}.
+
+\bibitem[Paparounas and Salzmann(2023)]{paparounas2023sccl}
+L.~Paparounas and M.~Salzmann.
+\newblock First conjunct clitic doubling, the person case constraint, and first conjunct agreement: Insights from modern greek.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8417}.
+
+\bibitem[Reuter(1985)]{reuter1985zn5t}
+A.~Reuter.
+\newblock Database sharing - das aktuelle schlagwort.
+\newblock \emph{Inform. Spektrum}, 8\penalty0 (4):\penalty0 225--226, 1985.
+
+\bibitem[Sacha et~al.(2006)Sacha, Fabula, Wyatt, and Vickery]{sacha2006kczs}
+J.~Sacha, A.~Fabula, P.~Wyatt, and S.~Vickery.
+\newblock Simulating realistic eyelash looks.
+\newblock In \emph{ACM SIGGRAPH 2006 Research posters on - SIGGRAPH '06}, page~29. ACM Press, 2006.
+\newblock \doi{10.1145/1179622.1179654}.
+
+\bibitem[Shih and Inkelas(2019)]{shih20192xty}
+S.~S. Shih and S.~Inkelas.
+\newblock Autosegmental aims in surface-optimizing phonology.
+\newblock \emph{Linguistic Inquiry}, 50\penalty0 (1):\penalty0 137--196, 2019.
+\newblock \doi{10.1162/ling_a_00304}.
+
+\bibitem[Sun et~al.(2011)Sun, Zhang, Shen, Sebastian, Dickinson, Fox-Talbot, Reinblatt, Steenbergen, Harmon, and Gerecht]{sun2011hsfd}
+G.~Sun, X.~Zhang, Y.-I. Shen, R.~Sebastian, L.~E. Dickinson, K.~Fox-Talbot, M.~Reinblatt, C.~Steenbergen, J.~W. Harmon, and S.~Gerecht.
+\newblock Dextran hydrogel scaffolds enhance angiogenic responses and promote complete skin regeneration during burn wound healing.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 108\penalty0 (52):\penalty0 20976--20981, 2011.
+\newblock \doi{10.1073/pnas.1115973108}.
+
+\bibitem[Xu et~al.(2025)Xu, Hu, Abousamra, Li, and Chen]{xu2025kcoz}
+M.~Xu, X.~Hu, S.~Abousamra, C.~Li, and C.~Chen.
+\newblock {MATCH}: Multi-faceted adaptive topo-consistency for semi-supervised histopathology segmentation.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Zacharaki et~al.(2009)Zacharaki, Wang, Chawla, {Soo Yoo}, Wolf, Melhem, and Davatzikos]{zacharaki2009wb63}
+E.~I. Zacharaki, S.~Wang, S.~Chawla, D.~{Soo Yoo}, R.~Wolf, E.~R. Melhem, and C.~Davatzikos.
+\newblock Classification of brain tumor type and grade using {MRI} texture and shape in a machine learning scheme.
+\newblock \emph{Magnetic Resonance in Medicine}, 62\penalty0 (6):\penalty0 1609--1618, 2009.
+\newblock \doi{10.1002/mrm.22147}.
+
+\end{thebibliography}

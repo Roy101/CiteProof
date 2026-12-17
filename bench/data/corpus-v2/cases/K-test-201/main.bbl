@@ -1,0 +1,107 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bartolomucci et~al.(2011)Bartolomucci, Possenti, Mahata, Fischer-Colbrie, Loh, and Salton]{bartolomucci2011nrpv}
+A.~Bartolomucci, R.~Possenti, S.~K. Mahata, R.~Fischer-Colbrie, Y.~P. Loh, and S.~R.~J. Salton.
+\newblock The extended granin family: Structure, function, and biomedical implications.
+\newblock \emph{Endocrine Reviews}, 32\penalty0 (6):\penalty0 755--797, 2011.
+\newblock \doi{10.1210/er.2010-0027}.
+
+\bibitem[Bosu and Ofori-Adjei(2000)]{bosu2000pyrp}
+W.~K. Bosu and D.~Ofori-Adjei.
+\newblock An audit of prescribing practices in health care facilities of the wassa west district of ghana.
+\newblock \emph{West African journal of medicine}, 19\penalty0 (4):\penalty0 298--303, 2000.
+
+\bibitem[Campbell(2007)]{campbell2007blri}
+I.~Campbell.
+\newblock Chi{-}squared and fisher{\textendash}irwin tests of two{-}by{-}two tables with small sample recommendations.
+\newblock \emph{Statistics in Medicine}, 26\penalty0 (19):\penalty0 3661--3675, 2007.
+\newblock \doi{10.1002/sim.2832}.
+
+\bibitem[Caragiannis et~al.(2012)Caragiannis, Covey, Feldman, Homan, Kaklamanis, Karanikolas, Procaccia, and Rosenschein]{caragiannis2012ncvn}
+I.~Caragiannis, J.~A. Covey, M.~Feldman, C.~M. Homan, C.~Kaklamanis, N.~Karanikolas, A.~D. Procaccia, and J.~S. Rosenschein.
+\newblock On the approximability of dodgson and young elections.
+\newblock \emph{Artificial Intelligence}, 187-188:\penalty0 31--51, 2012.
+\newblock \doi{10.1016/j.artint.2012.04.004}.
+
+\bibitem[Carilli and Walter(2013)]{carilli2013jzfs}
+C.~L. Carilli and F.~Walter.
+\newblock Cool gas in high-redshift galaxies.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 51\penalty0 (1):\penalty0 105--161, 2013.
+\newblock \doi{10.1146/annurev-astro-082812-140953}.
+
+\bibitem[Emami and Firouzjahi(2013)]{emami2013dkpm}
+R.~Emami and H.~Firouzjahi.
+\newblock Curvature perturbations in anisotropic inflation with symmetry breaking.
+\newblock \emph{Journal of Cosmology and Astroparticle Physics}, 2013\penalty0 (10):\penalty0 041--041, 2013.
+\newblock \doi{10.1088/1475-7516/2013/10/041}.
+
+\bibitem[Erler et~al.(2014)Erler, Horowitz, Mantry, and Souder]{erler2014lwjr}
+J.~Erler, C.~J. Horowitz, S.~Mantry, and P.~A. Souder.
+\newblock Weak polarized electron scattering.
+\newblock \emph{Annual Review of Nuclear and Particle Science}, 64\penalty0 (1):\penalty0 269--298, 2014.
+\newblock \doi{10.1146/annurev-nucl-102313-025520}.
+
+\bibitem[Franke(1982)]{franke1982leqo}
+H.~W. Franke.
+\newblock Computergrafik-galerie: Robert ishi.
+\newblock \emph{Angew. Inform.}, 24\penalty0 (1):\penalty0 43--48, 1982.
+
+\bibitem[Hamano et~al.(2015)Hamano, Fujimoto, Aoki, and Nakamura]{hamano2015jiml}
+N.~Hamano, D.~Fujimoto, Y.~Aoki, and H.~Nakamura.
+\newblock Nonlinear adaptive control of interior permanent magnet synchronous motor with dynamics copper loss minimization.
+\newblock In \emph{2015 IEEE Conference on Control Applications (CCA)}, pages 1680--1685. IEEE, 2015.
+\newblock \doi{10.1109/cca.2015.7320851}.
+
+\bibitem[Itzfeldt(1983)]{itzfeldt1983lsdv}
+W.~D. Itzfeldt.
+\newblock Methodische anforderungen an software-kennzahlen.
+\newblock \emph{Angew. Inform.}, 25\penalty0 (2):\penalty0 55--61, 1983.
+
+\bibitem[Kelly(1998)]{kelly19986bsr}
+M.~H. Kelly.
+\newblock Rule- and idiosyncratically derived denominal verbs: Effects on language production and comprehension.
+\newblock \emph{Memory \& Cognition}, 26\penalty0 (2):\penalty0 369--381, 1998.
+\newblock \doi{10.3758/bf03201147}.
+
+\bibitem[Kleiner et~al.(2016)Kleiner, Heintz, and Tadokoro]{kleiner2016flbq}
+A.~Kleiner, F.~Heintz, and S.~Tadokoro.
+\newblock Editorial: Special issue on safety, security, and rescue robotics ({SSRR}), part 2.
+\newblock \emph{Journal of Field Robotics}, 33\penalty0 (4):\penalty0 409--410, 2016.
+\newblock \doi{10.1002/rob.21661}.
+
+\bibitem[Knickmeyer et~al.(2008)Knickmeyer, Gouttard, Kang, Evans, Wilber, Smith, Hamer, Lin, Gerig, and Gilmore]{knickmeyer20085fvq}
+R.~C. Knickmeyer, S.~Gouttard, C.~Kang, D.~Evans, K.~Wilber, J.~K. Smith, R.~M. Hamer, W.~Lin, G.~Gerig, and J.~H. Gilmore.
+\newblock A structural {MRI} study of human brain development from birth to 2 years.
+\newblock \emph{The Journal of Neuroscience}, 28\penalty0 (47):\penalty0 12176--12182, 2008.
+\newblock \doi{10.1523/jneurosci.3479-08.2008}.
+
+\bibitem[Maurer and {Salman Khan}(2010)]{maurer2010slky}
+H.~Maurer and M.~{Salman Khan}.
+\newblock Research trends in the field of e{-}learning from 2003 to 2008: A scientometric and content analysis for selected journals and conferences using visualization.
+\newblock \emph{Interactive Technology and Smart Education}, 7\penalty0 (1):\penalty0 5--18, 2010.
+\newblock \doi{10.1108/17415651011031617}.
+
+\bibitem[Mendelzon et~al.(1997)Mendelzon, Mihaila, and Milo]{mendelzon1997li2v}
+Alberto~O. Mendelzon, George~A. Mihaila, and Tova Milo.
+\newblock Querying the world wide web.
+\newblock \emph{Int J Digit Libr}, 1\penalty0 (1):\penalty0 54--67, 1997.
+\newblock \doi{10.1007/s007990050004}.
+
+\bibitem[Speck et~al.(2016)Speck, Holzegel, Luk, and Wong]{speck2016wf3y}
+J.~Speck, G.~Holzegel, J.~Luk, and W.~Wong.
+\newblock Stable shock formation for nearly simple outgoing plane symmetric waves.
+\newblock \emph{Annals of PDE}, 2\penalty0 (2):\penalty0 10, 2016.
+\newblock \doi{10.1007/s40818-016-0014-4}.
+
+\bibitem[Zellou and Dahan(2019)]{zellou2019xab3}
+G.~Zellou and D.~Dahan.
+\newblock Listeners maintain phonological uncertainty over time and across words: The case of vowel nasality in english.
+\newblock \emph{Journal of Phonetics}, 76:\penalty0 100910, 2019.
+\newblock \doi{10.1016/j.wocn.2019.06.001}.
+
+\end{thebibliography}

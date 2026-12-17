@@ -1,0 +1,27 @@
+# Metric definition: docs/STATISTICS.md, metric `verified_ratio`.
+key: verified_ratio
+name: "Verified share"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of conclusively verified subjects (VERIFIED or VERIFIED_WITH_CORRECTIONS) among the
+  subjects whose verification reached a conclusion. Its complement is not a fabrication rate.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Subjects with verdict VERIFIED or VERIFIED_WITH_CORRECTIONS.
+denominator:
+  id: B
+  description: >-
+    Subjects with any verdict except UNRESOLVED and NOT_CHECKED.
+applicability: >-
+  Subjects with a verification result whose verdict is not NOT_CHECKED.
+missing_data_policy: >-
+  UNRESOLVED (not enough relevant providers reachable) is counted in excluded_unknown, never as
+  'not verified'. NOT_CHECKED and missing results are not applicable.
+evidence_dependency: "provider evidence (through the verification results)"

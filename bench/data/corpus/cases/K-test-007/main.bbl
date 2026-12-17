@@ -1,0 +1,125 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Amoruso et~al.(2009)Amoruso, Baraldi, Tarantino, and Blonda]{amoruso20097hgv}
+N.~Amoruso, A.~Baraldi, C.~Tarantino, and P.~Blonda.
+\newblock Spectral rules and geostatistic features for characterizing olive groves in {QuickBird} images.
+\newblock In \emph{2009 IEEE International Geoscience and Remote Sensing Symposium}, pages IV--228--IV--231. IEEE, 2009.
+\newblock \doi{10.1109/igarss.2009.5417332}.
+
+\bibitem[Belli and Linschulte(2010)]{belli20105gj2}
+F.~Belli and M.~Linschulte.
+\newblock Event-driven modeling and testing of real-time web services.
+\newblock \emph{Service Oriented Computing and Applications}, 4\penalty0 (1):\penalty0 3--15, 2010.
+\newblock \doi{10.1007/s11761-010-0056-5}.
+
+\bibitem[{Bertelini Scrochio} et~al.(2025){Bertelini Scrochio}, Oliveira, Hamari, de~Carvalho~Jerico, and Ralio]{berteliniscrochio2025xjcv}
+D.~{Bertelini Scrochio}, W.~Oliveira, J.~Hamari, M.~de~Carvalho~Jerico, and V.~R.~Z. Ralio.
+\newblock Cross-cultural adaptation of the gameful experience scale ({GAMEX}) in brazilian portuguese.
+\newblock In \emph{Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play}, pages 30--37. ACM, 2025.
+\newblock \doi{10.1145/3744736.3749357}.
+
+\bibitem[Campomanes-{\'A}lvarez et~al.(2013)Campomanes-{\'A}lvarez, Cord{\'o}n, and Damas]{campomanesalvarez2013xqtw}
+B.~R. Campomanes-{\'A}lvarez, O.~Cord{\'o}n, and S.~Damas.
+\newblock Evolutionary multi-objective optimization for mesh simplification of 3d open models.
+\newblock \emph{ICA}, 20\penalty0 (4):\penalty0 375--390, 2013.
+\newblock \doi{10.3233/ica-130443}.
+
+\bibitem[Clough et~al.(2008)Clough, Jones, McAndrew, and Scanlon]{clough2008jp4d}
+G.~Clough, A.~C. Jones, P.~McAndrew, and E.~Scanlon.
+\newblock Informal learning with {PDAs} and smartphones.
+\newblock \emph{Journal of Computer Assisted Learning}, 24\penalty0 (5):\penalty0 359--371, 2008.
+\newblock \doi{10.1111/j.1365-2729.2007.00268.x}.
+
+\bibitem[Correia et~al.(2018)Correia, Beko, {Da Silva Cruz}, and Tomic]{correia2018llvz}
+S.~D. Correia, M.~Beko, L.~A. {Da Silva Cruz}, and S.~Tomic.
+\newblock Elephant herding optimization for energy-based localization.
+\newblock \emph{Sensors}, 18\penalty0 (9):\penalty0 2849, 2018.
+\newblock \doi{10.3390/s18092849}.
+
+\bibitem[Dinh et~al.(2007)Dinh, Hu, Sikka, Corke, Overs, and Brosnan]{dinh20074zy4}
+T.~L. Dinh, W.~Hu, P.~Sikka, P.~Corke, L.~Overs, and S.~Brosnan.
+\newblock Design and deployment of a remote robust sensor network: Experiences from an outdoor water quality monitoring network.
+\newblock In \emph{32nd IEEE Conference on Local Computer Networks (LCN 2007)}, pages 799--806. IEEE, 2007.
+\newblock \doi{10.1109/lcn.2007.39}.
+
+\bibitem[Hambissa et~al.(2023)Hambissa, Ghandhari, and Biru]{hambissa2023zses}
+T.~Hambissa, M.~Ghandhari, and G.~Biru.
+\newblock Modeling of ethiopia-kenya {HVDC} for power system stability study.
+\newblock In \emph{2023 IEEE AFRICON}, pages 1--6. IEEE, 2023.
+\newblock \doi{10.1109/africon55910.2023.10293420}.
+
+\bibitem[Hein and Monk(2016)]{hein2016der3}
+T.~C. Hein and C.~S. Monk.
+\newblock Research review: Neural response to threat in children, adolescents, and adults after child maltreatment {\textendash} a quantitative meta{-}analysis.
+\newblock \emph{Journal of Child Psychology and Psychiatry}, 58\penalty0 (3):\penalty0 222--230, 2016.
+\newblock \doi{10.1111/jcpp.12651}.
+
+\bibitem[Jin et~al.(2021)Jin, Xu, Shi, Xiao, and Gu]{jin2021pyte}
+T.~Jin, P.~Xu, J.~Shi, X.~Xiao, and Q.~Gu.
+\newblock {MOTS}: Minimax optimal thompson sampling.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning, ICML 2021, 18-24 July 2021, Virtual Event}, pages 5074--5083, 2021.
+
+\bibitem[Levihn-Kutzler(2018)]{levihnkutzler2018ruud}
+K.~Levihn-Kutzler.
+\newblock From global risk to private catastrophe: The domestic and the planetary in daniel kramb{\textquoteright}s from here and susannah waters{\textquoteright} cold comfort.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.378}.
+
+\bibitem[Morioka et~al.(2022)Morioka, Kwan, Okabe, and McLafferty]{morioka2022zlih}
+W.~Morioka, M.~Kwan, A.~Okabe, and S.~L. McLafferty.
+\newblock A statistical method for analyzing agglomeration zones of co{-}location between diverse facilities on a street network.
+\newblock \emph{Transactions in GIS}, 26\penalty0 (6):\penalty0 2536--2557, 2022.
+\newblock \doi{10.1111/tgis.12969}.
+
+\bibitem[Moult and Zhu(2018)]{moult2018wtkf}
+I.~Moult and H.~X. Zhu.
+\newblock Simplicity from recoil: the three-loop soft function and factorization for the energy-energy correlation.
+\newblock \emph{Journal of High Energy Physics}, 2018\penalty0 (8):\penalty0 160, 2018.
+\newblock \doi{10.1007/jhep08(2018)160}.
+
+\bibitem[Soh and Tatikonda(2014)]{soh2014kq2f}
+D.~W. Soh and S.~Tatikonda.
+\newblock Testing unfaithful gaussian graphical models.
+\newblock In \emph{Advances in Neural Information Processing Systems 27: Annual Conference on Neural Information Processing Systems 2014, December 8-13 2014, Montreal, Quebec, Canada}, pages 2681--2689, 2014.
+
+\bibitem[van Loenen(2018)]{vanloenen2018liad}
+E.~van Loenen.
+\newblock Marriage and sexuality in pearl abraham{\textquoteright}s the romance reader and hush by judy brown.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.260}.
+
+\bibitem[Wang et~al.(2015)Wang, Nahum, and Senthil]{wang2015glu3}
+C.~Wang, A.~Nahum, and T.~Senthil.
+\newblock Topological paramagnetism in frustrated spin-1 mott insulators.
+\newblock \emph{Physical Review B}, 91\penalty0 (19):\penalty0 195131, 2015.
+\newblock \doi{10.1103/physrevb.91.195131}.
+
+\bibitem[Wang et~al.(2019)Wang, Hua, and Wan]{wang2019uykc}
+K.~Wang, H.~Hua, and X.~Wan.
+\newblock Controllable unsupervised text attribute transfer via editing entangled latent representation.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 11034--11044, 2019.
+
+\bibitem[Wojtowytsch(2023)]{wojtowytsch2023pifp}
+S.~Wojtowytsch.
+\newblock Stochastic gradient descent with noise of machine learning type part i: Discrete time analysis.
+\newblock \emph{Journal of Nonlinear Science}, 33\penalty0 (3):\penalty0 45, 2023.
+\newblock \doi{10.1007/s00332-023-09903-3}.
+
+\bibitem[Wu et~al.(2016)Wu, Liao, Chen, and Lan]{wu2016euok}
+Bo-Jian Wu, Hsun-Yi Liao, Hsing-Kang Chen, and Tsuo-Hung Lan.
+\newblock Psychopathology, psychopharmacological properties, decision-making capacity to consent to clinical research and the willingness to participate among long-term hospitalized patients with schizophrenia.
+\newblock \emph{Psychiatry Research}, 237:\penalty0 323--330, 2016.
+\newblock \doi{10.1016/j.psychres.2016.01.020}.
+
+\bibitem[Zhou et~al.(2018)Zhou, Chen, Liu, Liu, and Zhu]{zhou201832ft}
+Q.-S. Zhou, K.~Chen, X.~Liu, Y.-R. Liu, and S.-L. Zhu.
+\newblock Surveying exotic pentaquarks with the typical q q q q q {\textasciimacron} configuration.
+\newblock \emph{Physical Review C}, 98\penalty0 (4):\penalty0 045204, 2018.
+\newblock \doi{10.1103/physrevc.98.045204}.
+
+\end{thebibliography}

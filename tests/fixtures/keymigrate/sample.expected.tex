@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[numbers]{natbib}
+% Old key in a comment: \cite{he2016deep} must NOT change
+\begin{document}
+Résumé — ResNets \cite{he2016deep} and \citep[see][p.~3]{he2016deep, ren2015faster}.
+\citet*{he2016deep} showed\footnote{Also \citealp{he2015deep_arxiv}.} that
+\parencite[42]{he2016deep} \textcite{vanbeethoven} \autocite[cf.][]{he2016deep}.
+\cites(pre)(post)[a][b]{he2016deep}[c][d]{vanbeethoven} and \Citeauthor{he2016deep}.
+Inline \verb|\cite{HeZRS16}| stays. % trailing \citep{HeZRS16}
+\begin{verbatim}
+\cite{HeZRS16}
+\end{verbatim}
+\nocite{he2016deep,atlas2012}\nocite{*}
+\cite{he2016deep,%
+      he2016deep}
+\cite {HeZRS16x} \cite{ he2016deep }
+\begin{lstlisting}
+\cite{HeZRS16}
+\end{lstlisting}
+\citep[see also \citealp{he2016deep}]{ren2015faster} \parencite*{he2016deep}
+\volcite[pre]{2}[45]{he2016deep} \defcitealias{he2016deep}{Paper~I}
+\begin{minted}{latex}
+\cite{HeZRS16}
+\end{minted}
+\lstinline|\cite{HeZRS16}| \textcite{x,  he2015deep_arxiv ,y}
+\newcommand{\mycite}[1]{\cite{#1}} \mycite{he2016deep}
+\bibliography{refs}
+\end{document}

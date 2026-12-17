@@ -1,0 +1,13 @@
+rules:
+  - id: ACME-META-001
+    name: acme-rule
+    description: A rule.
+    category: metadata
+    severity: warning
+    message: "Entry ${key}."
+    conditions:
+      check:
+        name: extraction.low_confidence
+        params: {below: very_low}
+    applicable_formats: [bibtex]
+    version: "1.0.0"

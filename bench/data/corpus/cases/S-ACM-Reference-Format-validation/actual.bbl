@@ -1,0 +1,173 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Banerjee et~al\mbox{.}(2017)]%
+        {banerjee201754mu}
+\bibfield{author}{\bibinfo{person}{Anirban Banerjee}, \bibinfo{person}{Arnab Char}, {and} \bibinfo{person}{Bibhash Mondal}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Spectra of general hypergraphs}.
+\newblock \bibinfo{journal}{\emph{Linear Algebra Appl.}}  \bibinfo{volume}{518} (\bibinfo{year}{2017}), \bibinfo{pages}{14--30}.
+\newblock
+\href{https://doi.org/10.1016/j.laa.2016.12.022}{doi:\nolinkurl{10.1016/j.laa.2016.12.022}}
+
+
+\bibitem[Caselle et~al\mbox{.}(2018)]%
+        {caselle2018hdyf}
+\bibfield{author}{\bibinfo{person}{Michele Caselle}, \bibinfo{person}{Alessandro Nada}, {and} \bibinfo{person}{Marco Panero}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{QCD} thermodynamics from lattice calculations with nonequilibrium methods: The {SU}(3) equation of state}.
+\newblock \bibinfo{journal}{\emph{Physical Review D}} \bibinfo{volume}{98}, \bibinfo{number}{5} (\bibinfo{year}{2018}), \bibinfo{pages}{054513}.
+\newblock
+\href{https://doi.org/10.1103/physrevd.98.054513}{doi:\nolinkurl{10.1103/physrevd.98.054513}}
+
+
+\bibitem[Chandra and {Ary Setijadi Prihatmanto}(2016)]%
+        {chandra20167jgf}
+\bibfield{author}{\bibinfo{person}{Jonathan Chandra} {and} \bibinfo{person}{{Ary Setijadi Prihatmanto}}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Stereo visual odometry system design on humanoid robot Nao}. In \bibinfo{booktitle}{\emph{2016 6th International Conference on System Engineering and Technology (ICSET)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{34--38}.
+\newblock
+\href{https://doi.org/10.1109/icsengt.2016.7849619}{doi:\nolinkurl{10.1109/icsengt.2016.7849619}}
+
+
+\bibitem[Cohen and Lebed(2014)]%
+        {cohen20146ymr}
+\bibfield{author}{\bibinfo{person}{Thomas~D. Cohen} {and} \bibinfo{person}{Richard~F. Lebed}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Tetraquarks with exotic flavor quantum numbers at largeNcin {QCD}({AS})}.
+\newblock \bibinfo{journal}{\emph{Physical Review D}} \bibinfo{volume}{89}, \bibinfo{number}{5} (\bibinfo{year}{2014}), \bibinfo{pages}{054018}.
+\newblock
+\href{https://doi.org/10.1103/physrevd.89.054018}{doi:\nolinkurl{10.1103/physrevd.89.054018}}
+
+
+\bibitem[Flachi(2013)]%
+        {flachi20136ir4}
+\bibfield{author}{\bibinfo{person}{Antonino Flachi}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Strongly Interacting Fermions and Phases of the Casimir Effect}.
+\newblock \bibinfo{journal}{\emph{Physical Review Letters}} \bibinfo{volume}{110}, \bibinfo{number}{6} (\bibinfo{year}{2013}), \bibinfo{pages}{060401}.
+\newblock
+\href{https://doi.org/10.1103/physrevlett.110.060401}{doi:\nolinkurl{10.1103/physrevlett.110.060401}}
+
+
+\bibitem[Janakova(2011)]%
+        {janakova2011aljd}
+\bibfield{author}{\bibinfo{person}{Milena Janakova}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Visualization and Simulation for the Analysis of Business Intelligence Products}.
+\newblock \bibinfo{journal}{\emph{International Journal of E-Entrepreneurship and Innovation}} \bibinfo{volume}{2}, \bibinfo{number}{4} (\bibinfo{year}{2011}), \bibinfo{pages}{20--31}.
+\newblock
+\href{https://doi.org/10.4018/jeei.2011100102}{doi:\nolinkurl{10.4018/jeei.2011100102}}
+
+
+\bibitem[Kriebel(1969)]%
+        {kriebel19694jsa}
+\bibfield{author}{\bibinfo{person}{Charles~H. Kriebel}.} \bibinfo{year}{1969}\natexlab{}.
+\newblock \showarticletitle{Book Reviews}.
+\newblock \bibinfo{journal}{\emph{Data Base}} \bibinfo{volume}{1}, \bibinfo{number}{4} (\bibinfo{year}{1969}), \bibinfo{pages}{15--16}.
+\newblock
+
+
+\bibitem[Li(2015)]%
+        {li2015y5t5}
+\bibfield{author}{\bibinfo{person}{Yi Li}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Exact results for itinerant ferromagnetism in at2g-orbital system on cubic and square lattices}.
+\newblock \bibinfo{journal}{\emph{Physical Review B}} \bibinfo{volume}{91}, \bibinfo{number}{11} (\bibinfo{year}{2015}), \bibinfo{pages}{115122}.
+\newblock
+\href{https://doi.org/10.1103/physrevb.91.115122}{doi:\nolinkurl{10.1103/physrevb.91.115122}}
+
+
+\bibitem[Massa(2014)]%
+        {massa2014lx3m}
+\bibfield{author}{\bibinfo{person}{Francesco Massa}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Philippe Rousseau, Rossella Saetta Cottone ({\'e}d.), Diego Lanza, lecteur des {\oe}uvres de l{\textquoteright}Antiquit{\'e}. Po{\'e}sie, philosophie, histoire de la philologie}.
+\newblock \bibinfo{journal}{\emph{Anabases}}  \bibinfo{volume}{20} (\bibinfo{year}{2014}), \bibinfo{pages}{437--439}.
+\newblock
+\href{https://doi.org/10.4000/anabases.5172}{doi:\nolinkurl{10.4000/anabases.5172}}
+
+
+\bibitem[Palenta and Meinel(2017)]%
+        {palenta20174neb}
+\bibfield{author}{\bibinfo{person}{Stefan Palenta} {and} \bibinfo{person}{Reinhard Meinel}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{A continuous Riemann{\textendash}Hilbert problem for colliding plane gravitational waves}.
+\newblock \bibinfo{journal}{\emph{Classical and Quantum Gravity}} \bibinfo{volume}{34}, \bibinfo{number}{19} (\bibinfo{year}{2017}), \bibinfo{pages}{195011}.
+\newblock
+\href{https://doi.org/10.1088/1361-6382/aa88dd}{doi:\nolinkurl{10.1088/1361-6382/aa88dd}}
+
+
+\bibitem[SIMON and STARCHENKO(2014)]%
+        {simon2014nz3y}
+\bibfield{author}{\bibinfo{person}{PIERRE SIMON} {and} \bibinfo{person}{SERGEI STARCHENKO}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{{ON} {FORKING} {AND} {DEFINABILITY} {OF} {TYPES} {IN} {SOME} {DP}-{MINIMAL} {THEORIES}}.
+\newblock \bibinfo{journal}{\emph{The Journal of Symbolic Logic}} \bibinfo{volume}{79}, \bibinfo{number}{4} (\bibinfo{year}{2014}), \bibinfo{pages}{1020--1024}.
+\newblock
+\href{https://doi.org/10.1017/jsl.2014.45}{doi:\nolinkurl{10.1017/jsl.2014.45}}
+
+
+\bibitem[Sinz and Thiel(1986)]%
+        {sinz1986jlo4}
+\bibfield{author}{\bibinfo{person}{Elmar~J. Sinz} {and} \bibinfo{person}{Franz~H. Thiel}.} \bibinfo{year}{1986}\natexlab{}.
+\newblock \showarticletitle{{LITSYS}: Verwaltung von Literaturkatalogen auf Personal Computern unter Verwendung eines erweiterten Codasyl-Datenbanksystems}.
+\newblock \bibinfo{journal}{\emph{Angew. Inform.}} \bibinfo{volume}{28}, \bibinfo{number}{9} (\bibinfo{year}{1986}), \bibinfo{pages}{371--381}.
+\newblock
+
+
+\bibitem[Spala et~al\mbox{.}(2011)]%
+        {spala2011dczq}
+\bibfield{author}{\bibinfo{person}{Patti Spala}, \bibinfo{person}{Athanasios~G. Malamos}, \bibinfo{person}{Anastasios Doulamis}, {and} \bibinfo{person}{George Mamakis}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Extending {MPEG}-7 for efficient annotation of complex web 3D scenes}.
+\newblock \bibinfo{journal}{\emph{Multimedia Tools and Applications}} \bibinfo{volume}{59}, \bibinfo{number}{2} (\bibinfo{year}{2011}), \bibinfo{pages}{463--504}.
+\newblock
+\href{https://doi.org/10.1007/s11042-011-0790-5}{doi:\nolinkurl{10.1007/s11042-011-0790-5}}
+
+
+\bibitem[Ts'o(1999)]%
+        {tso19997xlt}
+\bibfield{author}{\bibinfo{person}{Theodore~Y. Ts'o}.} \bibinfo{year}{1999}\natexlab{}.
+\newblock \showarticletitle{Standalone Device Drivers in Linux}. In \bibinfo{booktitle}{\emph{Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference, June 6-11, 1999, Monterey, California, USA}}. \bibinfo{pages}{27--40}.
+\newblock
+
+
+\bibitem[Viaggiu(2017)]%
+        {viaggiu2017gbld}
+\bibfield{author}{\bibinfo{person}{Stefano Viaggiu}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Axial and polar gravitational wave equations in a de Sitter expanding universe by Laplace transform}.
+\newblock \bibinfo{journal}{\emph{Classical and Quantum Gravity}} \bibinfo{volume}{34}, \bibinfo{number}{3} (\bibinfo{year}{2017}), \bibinfo{pages}{035018}.
+\newblock
+\href{https://doi.org/10.1088/1361-6382/aa5570}{doi:\nolinkurl{10.1088/1361-6382/aa5570}}
+
+
+\end{thebibliography}

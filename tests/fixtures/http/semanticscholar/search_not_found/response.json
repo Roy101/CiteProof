@@ -1,0 +1,11 @@
+{
+  "body_file": "body.json",
+  "headers": [
+    [
+      "content-type",
+      "application/json"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T18:11:51Z",
+  "status": 404
+}

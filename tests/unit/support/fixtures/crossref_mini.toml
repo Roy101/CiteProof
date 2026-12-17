@@ -1,0 +1,87 @@
+# Recording spec for the conformance-suite self-test fixtures (tests/unit/support).
+# The live cases are real Crossref answers; the failure cases are synthetic, derived from
+# the recorded request, in the shapes documented in docs/research/02-crossref.md and
+# docs/research/04-dblp-arxiv-datacite.md.
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py \
+#       tests/unit/support/fixtures/crossref_mini.toml --overwrite
+provider = "crossref"
+output = "tests/unit/support/fixtures/http/crossref"
+min_interval_ms = 1500
+
+[[case]]
+name = "found"
+kind = "found"
+expect = "found"
+note = "Live Crossref /works/{doi} answer for a well-known DOI."
+[case.request]
+url = "https://api.crossref.org/works/10.1145/362384.362685"
+headers = [["accept", "application/json"]]
+queries = [{ mode = "identifier_lookup", identifier = { type = "doi", value = "10.1145/362384.362685" } }]
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+expect = "not_found"
+not_found_rule = "crossref.404_text_plain@1"
+note = "Live Crossref answer for an unregistered DOI: 404 text/plain 'Resource not found.'."
+[case.request]
+url = "https://api.crossref.org/works/10.1234/citeproof-does-not-exist-0001"
+headers = [["accept", "application/json"]]
+queries = [{ mode = "identifier_lookup", identifier = { type = "doi", value = "10.1234/citeproof-does-not-exist-0001" } }]
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "found"
+answers = [{ status = 429, headers = [], body = "" }]
+note = "HTTP 429 with an empty body, as observed in docs/research/02-crossref.md section 2.2."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [{ status = 503, headers = [["content-type", "text/html"]], body = "<html><body><h1>503 Service Unavailable</h1></body></html>" }]
+note = "Generic 503 error page."
+
+[[case]]
+name = "server_error_then_ok"
+kind = "server_error_then_ok"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [
+  { status = 503, headers = [["content-type", "text/html"]], body = "<html><body><h1>503 Service Unavailable</h1></body></html>" },
+  { status = 200, headers = [["content-type", "application/json"]], body_path = "tests/unit/support/fixtures/http/crossref/found/body.json" },
+]
+note = "Sequence 503 then 200: one request sees the 503 (the transport, not the provider, retries)."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "found"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found"
+answers = [{ status = 202, headers = [["content-type", "text/html; charset=utf-8"]], body = "<!doctype html><html><head><title>Making sure you&#39;re not a bot!</title></head><body><script id=\"anubis_challenge\" type=\"application/json\">{\"rules\":{\"algorithm\":\"metarefresh\",\"difficulty\":1}}</script><p>This website is running Anubis version <code>v1.27.0</code>.</p></body></html>" }]
+note = "HTTP 202 + Anubis challenge page, the shape documented for DBLP in docs/research/04-dblp-arxiv-datacite.md section 1.1."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body = "{\"status\":\"ok\",\"message-type\":\"work\",\"message-version\":\"2.0.0\",\"message\":[]}" }]
+note = "Crossref envelope whose message is a list instead of a work object."

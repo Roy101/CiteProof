@@ -1,0 +1,28 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1234/flaky"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "07286626f0a9ccab43d4382d349fe1f34c245898343ae781dc0b599a8856948c",
+  "sanitized_url": "https://api.crossref.org/works/10.1234/flaky",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1234/flaky"
+}

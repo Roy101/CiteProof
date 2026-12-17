@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bcf:controlfile version="3.11" bltxversion="3.20" xmlns:bcf="https://sourceforge.net/projects/biblatex">
+  <bcf:bibdata section="0">
+    <bcf:datasource type="file" datatype="bibtex" glob="false">refs.bib</bcf:datasource>
+  </bcf:bibdata>
+  <bcf:section number="0">
+    <bcf:citekey order="1" intorder="1">he2016deep</bcf:citekey>
+  </bcf:section>
+</bcf:controlfile>

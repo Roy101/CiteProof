@@ -1,0 +1,33 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="statistics" aria-labelledby="statistics-title">
+<h2 id="statistics-title">Statistics</h2>
+{% if not view.ran("stats") %}
+{{ ui.empty("Statistics were not computed for this command.") }}
+{% elif view.metrics %}
+<p class="section-intro">Values are exact ratios rounded half-to-even to 6 decimals. Unknown values are excluded from the denominator and counted separately. Counts that do not apply are omitted and listed as diagnostics; ratios and distributions that do not apply are shown as not applicable (denominator 0).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Metric</th><th scope="col">Population</th><th scope="col">Stratum</th><th scope="col" class="num">Value</th><th scope="col" class="num">Numerator</th><th scope="col" class="num">Denominator</th><th scope="col" class="num">Excluded unknown</th><th scope="col" class="num">Not applicable</th></tr>
+</thead>
+<tbody>
+{% for row in view.metrics %}
+{% set m = row.metric %}
+<tr>
+<th scope="row"><span class="mono">{{ m.key }}</span>{% if row.name %}<div class="muted">{{ row.name }}{% if row.measurement %}: <span class="mono">{{ row.measurement }}</span>{% endif %}</div>{% endif %}</th>
+<td>{{ m.population | humanize }}</td>
+<td class="mono">{{ ui.text_or_none(m.stratum, "total") }}</td>
+<td class="num mono">{% if m.value is not none %}{{ m.value }}{% elif row.breakdown %}{% for bucket, n in row.breakdown %}<div>{{ bucket }}: {{ n }}</div>{% endfor %}{% else %}<span class="muted">not applicable</span>{% endif %}</td>
+{{ ui.num(m.numerator) }}
+{{ ui.num(m.denominator) }}
+{{ ui.num(m.excluded_unknown) }}
+{{ ui.num(m.not_applicable) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No metric was applicable to these inputs.") }}
+{% endif %}
+</section>

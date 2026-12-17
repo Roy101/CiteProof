@@ -1,0 +1,24 @@
+[
+  {
+    "body_file": "body.json",
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "retrieved_at": "2026-12-11T09:30:00Z",
+    "status": 503
+  },
+  {
+    "body_file": "body-2.json",
+    "headers": [
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "retrieved_at": "2026-12-11T09:30:00Z",
+    "status": 200
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "db",
+      "pubmed"
+    ],
+    [
+      "id",
+      "9500320"
+    ],
+    [
+      "retmode",
+      "json"
+    ]
+  ],
+  "provider": "pubmed",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "pmid",
+        "value": "9500320"
+      },
+      "mode": "identifier_lookup",
+      "provider": "pubmed",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "c29095134c16d1a11a98e307cc640e71e143193e7c0d5d7f38e2c9caa08829fc",
+  "sanitized_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=9500320&retmode=json",
+  "timeout_s": 20.0,
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+}

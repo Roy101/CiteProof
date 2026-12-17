@@ -1,0 +1,20 @@
+{#- A page written in Markdown: body is the rendered HTML, toc the (anchor, label) pairs of
+its second-level headings. -#}
+{% extends "templates/base.html.j2" %}
+{% block toc %}
+{% if toc %}
+<nav class="toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ul>
+{% for anchor, label in toc %}
+<li><a href="#{{ anchor }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+{% endif %}
+{% endblock %}
+{% block content %}
+<article class="doc">
+{{ body | safe }}
+</article>
+{% endblock %}

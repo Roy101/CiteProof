@@ -1,0 +1,15 @@
+{
+  "body_file": "body.txt",
+  "headers": [
+    [
+      "content-type",
+      "text/plain"
+    ],
+    [
+      "retry-after",
+      "5"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:49:00Z",
+  "status": 429
+}

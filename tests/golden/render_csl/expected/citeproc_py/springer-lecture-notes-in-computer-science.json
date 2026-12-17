@@ -1,0 +1,36 @@
+{
+  "engine": "citeproc_py",
+  "engine_version": "0.13.1",
+  "entries": [
+    {
+      "key": "vaswani2017",
+      "label": "1.",
+      "markup": "1.Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I.: Attention is all you need. In: Advances in Neural Information Processing Systems. pp. 5998–6008. Curran Associates, Inc., Red Hook, NY (2017).",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I.: Attention is all you need. In: Advances in Neural Information Processing Systems. pp. 5998–6008. Curran Associates, Inc., Red Hook, NY (2017)."
+    },
+    {
+      "key": "goedel2020",
+      "label": "2.",
+      "markup": "2.Gödel, K., Müller, J., O'Brien, S.: On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 101–115 (2020). https://doi.org/10.1007/978-3-030-00000-0_7.",
+      "text": "Gödel, K., Müller, J., O'Brien, S.: On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 101–115 (2020). https://doi.org/10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": "3.",
+      "markup": "3.Knuth, D.E.: The TeXbook. Addison-Wesley, Reading, MA (1984).",
+      "text": "Knuth, D.E.: The TeXbook. Addison-Wesley, Reading, MA (1984)."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "springer-lecture-notes-in-computer-science",
+  "style_sha256": "2a39373f13af4ec0f5d5c1986e91c3312e1a5480457fef2604c7495fefd01d84",
+  "suppressed_categories": [
+    "citation-number-collapsing",
+    "initialize-false",
+    "label-separator",
+    "nlm-month-spacing",
+    "punctuation-in-quote",
+    "raw-date"
+  ]
+}

@@ -1,0 +1,27 @@
+# Metric definition: docs/STATISTICS.md, metric `citation_frequency`.
+key: citation_frequency
+name: "Citation frequency"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Histogram of how often subjects are cited: the number of subjects cited exactly k times. For
+  publications, an occurrence citing any member counts once.
+measurement_function: "X = A, breakdown[str(k)] = subjects with n(s) = k"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Subjects (B = A).
+applicability: >-
+  Citation data is available. Otherwise every subject is not applicable and B = 0.
+missing_data_policy: >-
+  Counted occurrences are facts. Occurrences with uncertain resolution contribute to no subject;
+  no subject is marked unknown because of them.
+evidence_dependency: "none"

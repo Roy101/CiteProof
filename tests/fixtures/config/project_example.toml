@@ -1,0 +1,44 @@
+# citeproof.toml (project) - the example of ARCHITECTURE.md section 15
+# contact_email: put it in the user config (~/.config/citeproof/config.toml) or CITEPROOF_CONTACT_EMAIL
+
+[privacy]
+allowed_identifier_types = ["doi", "arxiv", "isbn", "issn", "pmid", "pmcid", "dblp", "openalex", "s2", "s2_corpus"]
+min_title_confidence = "high"
+
+[providers.dblp]
+enabled = true
+max_requests_per_run = 500
+search_rows = 5
+
+[matching]
+upper = 12000              # integer milli-bits
+lower = 4000
+ambiguity_margin = 2000
+[matching.weights.title]
+exact = 10814
+near = 5129
+similar = 1000
+diff = -6626
+
+[verdict]
+min_reachable_providers_for_fabrication = 2   # may only be raised
+min_strong_signal_groups = 2                  # may only be raised
+
+[rules]
+paths = ["rules/local.yaml"]
+severity_overrides = { "CP-STYLE-005" = "off" }
+suppressions_file = ".citeproof/suppressions.yaml"
+baseline_file = ".citeproof/baseline.json"
+
+[style]
+style = "IEEEtran"         # .bst name or "csl:<id>"
+
+[manuscript]
+authors = ["Doe, Jane"]    # overrides extraction for self_citation_ratio
+
+[sandbox]
+wall_timeout_s = 10
+
+[ci]
+fail_on = "error"
+fail_on_regression = true

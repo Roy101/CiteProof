@@ -1,0 +1,88 @@
+{
+  "licence": "CC0-1.0",
+  "note": "Title templates and word lists written by the benchmark maintainers for synthetic fabricated titles. Slots are written {slot}.",
+  "domains": {
+    "cs": {
+      "templates": [
+        "{adj} {method} for {task}",
+        "{method} with {adj} {object}",
+        "Towards {adj} {task} via {method}",
+        "{adj} {object} in {setting}: {adj2} {method}",
+        "Learning {object} for {task} under {constraint}",
+        "On the {property} of {adj} {method}",
+        "{method}: {adj} {task} at scale",
+        "A {adj} framework for {task} in {setting}",
+        "Revisiting {method} for {adj} {task}",
+        "{task} with {constraint}: a {adj} approach"
+      ],
+      "adj": ["scalable", "robust", "efficient", "adaptive", "hierarchical", "sparse", "incremental", "distributed", "verifiable", "lightweight", "contrastive", "self-supervised", "privacy-preserving", "energy-aware", "probabilistic", "compositional", "latency-aware", "fault-tolerant", "explainable", "multi-resolution"],
+      "adj2": ["practical", "provable", "unified", "fast", "modular", "streaming"],
+      "method": ["graph attention networks", "program synthesis", "transformer encoders", "bloom filter cascades", "consensus protocols", "kernel methods", "symbolic execution", "diffusion samplers", "hash-based indexing", "reinforcement learning", "type inference", "approximate query processing", "federated optimization", "neural ranking", "model checking", "cache partitioning"],
+      "task": ["code search", "query optimization", "anomaly detection", "entity resolution", "log parsing", "scheduling", "link prediction", "malware classification", "compiler testing", "speech recognition", "image retrieval", "traffic engineering", "dependency analysis", "test generation", "stream processing", "load balancing"],
+      "object": ["representations", "embeddings", "invariants", "workloads", "summaries", "sketches", "policies", "schedules", "proofs", "traces"],
+      "setting": ["edge clusters", "heterogeneous networks", "multi-tenant clouds", "low-resource languages", "embedded systems", "open-source ecosystems", "wireless sensor networks", "data lakes"],
+      "constraint": ["label noise", "limited memory", "adversarial drift", "partial observability", "strict latency budgets", "weak supervision"],
+      "property": ["convergence", "expressiveness", "sample complexity", "stability", "robustness", "generalization"]
+    },
+    "biomed": {
+      "templates": [
+        "{adj} {exposure} and {outcome} in {population}: a {design}",
+        "Association of {exposure} with {outcome} among {population}",
+        "{marker} as a predictor of {outcome} in {population}",
+        "Effect of {intervention} on {outcome}: a {design}",
+        "{adj} expression of {marker} in {disease}",
+        "Prevalence and determinants of {outcome} in {population}",
+        "Role of {marker} in {adj} {disease}",
+        "{intervention} versus {intervention2} for {disease}: a {design}"
+      ],
+      "adj": ["elevated", "reduced", "early", "persistent", "transient", "aberrant", "circulating", "maternal", "chronic", "subclinical"],
+      "exposure": ["vitamin D status", "sleep duration", "air pollution exposure", "statin use", "shift work", "dietary fibre intake", "physical inactivity", "antibiotic exposure"],
+      "outcome": ["cardiovascular events", "insulin resistance", "cognitive decline", "preterm birth", "hospital readmission", "postoperative delirium", "renal function decline", "bone mineral density loss"],
+      "population": ["older adults", "adolescents", "pregnant women", "patients with heart failure", "kidney transplant recipients", "primary care patients", "rural communities", "intensive care patients"],
+      "design": ["prospective cohort study", "randomized controlled trial", "cross-sectional study", "case-control study", "retrospective analysis", "systematic review"],
+      "marker": ["interleukin-6", "serum ferritin", "microRNA-21", "troponin T", "C-reactive protein", "hepcidin", "galectin-3", "osteopontin"],
+      "disease": ["type 2 diabetes", "colorectal cancer", "chronic kidney disease", "multiple sclerosis", "asthma", "sepsis", "hepatocellular carcinoma", "rheumatoid arthritis"],
+      "intervention": ["early mobilization", "intermittent fasting", "low-dose aspirin", "telemonitoring", "high-intensity interval training", "probiotic supplementation"],
+      "intervention2": ["usual care", "placebo", "standard therapy", "delayed treatment"]
+    },
+    "physics": {
+      "templates": [
+        "{adj} {phenomenon} in {system}",
+        "Observation of {phenomenon} in {system}",
+        "{method} study of {phenomenon} near {regime}",
+        "Constraints on {quantity} from {probe}",
+        "{adj} {phenomenon} and {phenomenon2} in {system}",
+        "Signatures of {phenomenon} in {probe}",
+        "Exact results for {quantity} in {system}",
+        "On the {quantity} of {adj} {system}"
+      ],
+      "adj": ["anomalous", "topological", "nonequilibrium", "emergent", "chiral", "frustrated", "strongly coupled", "long-range", "dissipative", "relativistic"],
+      "phenomenon": ["spin transport", "superconductivity", "quantum criticality", "charge density waves", "entanglement growth", "magnon condensation", "gravitational lensing", "neutrino oscillations", "dark matter annihilation", "many-body localization"],
+      "phenomenon2": ["thermalization", "phase separation", "symmetry breaking", "edge states", "hydrodynamic flow"],
+      "system": ["kagome antiferromagnets", "twisted bilayer graphene", "ultracold Fermi gases", "neutron star mergers", "trapped-ion chains", "Weyl semimetals", "dwarf galaxies", "heavy-ion collisions"],
+      "method": ["Monte Carlo", "renormalization group", "density functional", "tensor network", "lattice", "perturbative"],
+      "regime": ["the unitary limit", "the critical point", "the Mott transition", "zero temperature", "the strong-coupling limit"],
+      "quantity": ["the equation of state", "the Hubble constant", "the spectral gap", "the thermal conductivity", "the entanglement entropy", "the neutrino mass hierarchy"],
+      "probe": ["cosmic microwave background anisotropies", "weak lensing surveys", "Lyman-alpha forest data", "precision spectroscopy", "collider data", "pulsar timing arrays"]
+    },
+    "humanities": {
+      "templates": [
+        "{topic} and the {concept} of {place} in the {period}",
+        "Reading {genre} after {event}: {concept} and {concept2}",
+        "The {concept} of {topic}: {genre} in {place}, {span}",
+        "{topic} in {period} {place}",
+        "Between {concept} and {concept2}: {topic} in {place}",
+        "Rethinking {topic}: {genre} and {concept} in the {period}",
+        "Writing {topic} in {place} during the {period}"
+      ],
+      "topic": ["memory", "translation", "pilgrimage", "print culture", "urban space", "female authorship", "exile", "religious dissent", "landscape", "oral tradition", "scientific instruments", "court ritual"],
+      "concept": ["politics", "poetics", "economy", "geography", "afterlife", "materiality", "rhetoric", "ethics"],
+      "concept2": ["belonging", "authority", "spectacle", "reform", "community", "loss"],
+      "place": ["Venice", "the Low Countries", "Castile", "colonial Bengal", "the Baltic", "Byzantium", "Edo Japan", "the Habsburg lands", "early modern London", "the Ottoman Balkans"],
+      "period": ["late medieval", "early modern", "eighteenth-century", "nineteenth-century", "interwar", "postwar"],
+      "genre": ["the epistolary novel", "devotional poetry", "travel writing", "chronicles", "the periodical press", "sermons", "court drama"],
+      "event": ["the Reformation", "the Napoleonic wars", "the plague", "partition", "independence", "the revolution"],
+      "span": ["1550-1650", "1700-1780", "1815-1848", "1880-1914", "1919-1939"]
+    }
+  }
+}

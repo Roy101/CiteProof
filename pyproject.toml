@@ -1,0 +1,238 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "citeproof"
+# "urls" is filled at build time by hatch_build.py from [tool.citeproof.distribution].
+dynamic = ["version", "urls"]
+description = "Deterministic, rule-based bibliography verification and citation auditing (no AI/ML at runtime)."
+readme = "README.md"
+requires-python = ">=3.12"
+# The code is MIT. The wheel also carries unmodified third-party data files with their own
+# terms: CSL styles and locales (CC BY-SA 3.0) and the notices of the venue lists and word
+# list; their licence texts and NOTICE files are installed with the package metadata.
+license = "MIT AND CC-BY-SA-3.0"
+license-files = [
+  "LICENSE",
+  "src/citeproof/data/csl/LICENSE-CC-BY-SA-3.0.txt",
+  "src/citeproof/data/csl/NOTICE",
+  "src/citeproof/data/venues/NOTICE",
+  "src/citeproof/data/wordlists/NOTICE",
+]
+authors = [{ name = "CiteProof contributors" }]
+keywords = [
+  "bibtex",
+  "bibliography",
+  "citation",
+  "reference-checking",
+  "doi",
+  "crossref",
+  "latex",
+  "static-analysis",
+  "sarif",
+  "verification",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Framework :: FastAPI",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Text Processing :: Markup :: LaTeX",
+  "Typing :: Typed",
+]
+
+# Pinning policy (ARCHITECTURE.md, ADR-015):
+#  * Libraries whose behaviour changes analysis OUTPUT are pinned exactly ("=="),
+#    because identical inputs + config + software versions + snapshot must give
+#    identical results. Their versions are recorded in every RunManifest.
+#  * Infrastructure libraries (HTTP, CLI, templating, validation) use compatible
+#    ranges with the researched version (00-SUMMARY section 1) as the floor.
+#  * Forbidden: GROBID clients, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, refextract,
+#    unidecode, any ML/embedding/NLI/LLM package. tests/test_architecture.py enforces this.
+dependencies = [
+  # --- output-affecting, exact pins -------------------------------------------
+  "bibtexparser==2.1.0",        # lossless .bib round-trip (MIT)
+  "pybtex==0.26.1",             # name parsing, @string/# macro expansion (MIT); NOT used as a .bst renderer
+  "pylatexenc==2.11",           # forced by bibtexparser's pylatexenc~=2.10 (MIT)
+  "anyascii==0.3.3",            # ASCII folding (ISC); replaces GPL unidecode
+  "rapidfuzz==3.14.7",          # string similarity (MIT)
+  "citeproc-py==0.13.1",        # pure-Python CSL fallback engine (BSD-2-Clause-Views)
+  "pdfplumber==0.11.11",        # chars/positions/fonts; laparams never enabled (MIT)
+  "pdfminer.six==20260107",     # parser under pdfplumber; pinned because char output depends on it
+  "pypdfium2==5.15.2",          # hyperref destinations, page labels, fast pre-scan (BSD-3/Apache-2.0)
+  "google-re2==1.1.20261208",   # linear-time regex for rule patterns
+  "lxml==6.2.1",                # Atom/XML parsing (arXiv, DBLP XML), citeproc-py dependency; not 7.0b
+  # --- infrastructure, compatible ranges ----------------------------------------
+  "pydantic>=2.14.4,<3",
+  "ruamel.yaml>=0.19.1,<0.20",
+  "httpx>=0.29.0,<0.30",        # NOT 1.0.dev
+  "tenacity>=9.2.1,<10",
+  "typer>=0.29.3,<1",
+  "jinja2>=3.1.6,<4",
+  "jsonschema>=4.26,<5",        # SARIF 2.1.0 schema validation
+  # The local web UI and REST API (`citeproof serve`) are part of every install, so a plain
+  # `pipx install citeproof` gives the browser interface too. All three are small pure-Python
+  # wheels available on Linux, macOS and Windows.
+  "fastapi>=0.167.0,<1",
+  "uvicorn>=0.56.0,<1",
+  "python-multipart>=0.0.34",
+]
+
+[project.optional-dependencies]
+# Kept so that `pip install "citeproof[api]"` from older instructions still works; the web
+# packages are base dependencies now.
+api = [
+  "fastapi>=0.167.0,<1",
+  "uvicorn>=0.56.0,<1",
+  "python-multipart>=0.0.34",
+]
+# GPL-2.0+ pandoc binary, used only as a sandboxed subprocess (ADR-004).
+pandoc = ["pypandoc_binary==1.17"]
+dev = [
+  "pytest>=9.2.0",
+  "respx>=0.23.1",
+  "hypothesis>=6.173",
+  "ruff>=0.17",
+  "mypy>=2.4",
+  "pytest-cov>=7.1.0",
+  "hatchling>=1.27",            # build backend; tests/unit/packaging checks hatch_build.py
+]
+
+[project.scripts]
+citeproof = "citeproof.cli:main"
+
+# Plugin entry-point groups (ARCHITECTURE.md section 17): citeproof.providers,
+# citeproof.checks, citeproof.rulepacks, citeproof.styles. Third-party packages declare them.
+
+# The benchmark harness (EVALUATION.md section 8) is a separate development-only distribution in
+# the same workspace. It is never part of the citeproof wheel or sdist. Install it with
+# `uv sync --all-packages --extra dev --extra api --extra pandoc`.
+[tool.uv.workspace]
+members = ["bench"]
+
+# Distribution settings. `repository` is the public repository address, e.g.
+# "https://github.com/<owner>/citeproof"; the project URLs on PyPI (source, issues,
+# releases, documentation) are derived from it by hatch_build.py. Empty means "no URLs yet".
+# The release workflow sets CITEPROOF_REPOSITORY_URL from the repository it runs in, which
+# takes precedence. `documentation` optionally replaces the derived GitHub Pages address
+# (for example a custom domain).
+[tool.citeproof.distribution]
+repository = "https://github.com/Roy101/CiteProof"
+documentation = ""
+
+[tool.hatch.version]
+path = "src/citeproof/__init__.py"
+
+[tool.hatch.metadata.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citeproof"]
+exclude = ["__pycache__", "*.py[cod]"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/citeproof",
+  "tests",
+  "docs",
+  "scripts",
+  "packaging",
+  "ARCHITECTURE.md",
+  "CONTRIBUTING.md",
+  "EVALUATION.md",
+  "LICENSE",
+  "README.md",
+  "REQUIREMENTS.md",
+  "RULE_SPECIFICATION.md",
+  "VERIFICATION_PROTOCOL.md",
+  "hatch_build.py",
+  "pyproject.toml",
+  "uv.lock",
+]
+exclude = ["__pycache__", "*.py[cod]"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Test tiers. Gating lives in tests/support/pytest_plugin.py (loaded by
+# tests/conftest.py): `network` tests are skipped unless CITEPROOF_LIVE=1, `benchmark`
+# tests unless CITEPROOF_BENCH=1; `tex`/`sandbox`/`pandoc` tests are skipped when the
+# engine is missing, or fail instead under CITEPROOF_REQUIRE_ENGINES=1.
+# `pythonpath = ["."]` keeps `tests.support` importable under --import-mode=importlib.
+addopts = "-ra --strict-markers --import-mode=importlib"
+pythonpath = ["."]
+markers = [
+  "network: the live marker; talks to a real registry (skipped unless CITEPROOF_LIVE=1)",
+  "tex: needs a TeX Live installation (bibtex, kpsewhich)",
+  "sandbox: needs bubblewrap (bwrap) able to create namespaces",
+  "pandoc: needs the pandoc binary",
+  "integration: crosses a layer boundary or uses SQLite or the filesystem",
+  "golden: compares output bytes against committed files",
+  "e2e: CLI subprocess, API TestClient or web pages",
+  "property: hypothesis-based",
+  "benchmark: evaluation runs (skipped unless CITEPROOF_BENCH=1)",
+  "slow: takes more than 5 s",
+  "posix: relies on POSIX file semantics (mode bits, symlinks, FIFOs); skipped on Windows",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["citeproof"]
+# the command-line tests run `python -m citeproof` in subprocesses; measure those too
+parallel = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+precision = 1
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "@(abc\\.)?abstractmethod",
+  "\\.\\.\\.$",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "DTZ", "S", "TID"]
+ignore = ["S101"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S603", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["re2", "pybtex.*", "bibtexparser.*", "pylatexenc.*", "citeproc.*", "pdfplumber.*", "pypdfium2.*", "lxml.*"]
+ignore_missing_imports = true
+
+# Build-only tools; never runtime dependencies. `docs`: the documentation site generator
+# (scripts/build_site.py). The Markdown library is pinned exactly because it shapes the
+# published pages, which must be reproducible byte for byte.
+[dependency-groups]
+docs = [
+    "markdown-it-py==4.3.0",
+]

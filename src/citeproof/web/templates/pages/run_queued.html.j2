@@ -1,0 +1,31 @@
+{#- A check waiting for an earlier one. Context: state (QueueState), project, text,
+running_href, error ((message, hint) or None), refresh, progress_json. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page_head %}
+{% if refresh %}
+<noscript><meta http-equiv="refresh" content="{{ refresh }}"></noscript>
+{% endif %}
+{% endblock %}
+
+{% block page %}
+<h1>Check of {{ project.name }}</h1>
+<section class="section progress-panel" aria-labelledby="progress-title" data-progress="{{ progress_json }}" data-status="{{ 'running' if state.status == 'queued' else state.status }}">
+{% if state.status == "queued" %}
+<h2 id="progress-title">Queued</h2>
+<p>{{ ui.badge("neutral", "Queued") }} <span class="muted">Checks run one at a time on {{ shell.where }}.</span></p>
+<p id="progress-text" role="status" aria-live="polite" data-progress-text>{{ text }}</p>
+{% if running_href %}<p><a href="{{ running_href }}">See the check that is running now</a></p>{% endif %}
+<p class="muted">This page updates itself and shows the progress as soon as the check starts. You can leave it and come back from the project page.</p>
+<noscript><p class="muted">Without JavaScript the page reloads every {{ refresh }} seconds.</p></noscript>
+{% else %}
+<h2 id="progress-title">The check failed</h2>
+<div class="form-error" role="alert">
+<p><strong>The check did not start.</strong>{% if error %} {{ error[0] }}{% endif %}</p>
+{% if error and error[1] %}<p class="muted">{{ error[1] }}</p>{% endif %}
+</div>
+{% endif %}
+<p><a href="/projects/{{ state.project_id | urlencode }}">Back to the project</a></p>
+</section>
+{% endblock %}

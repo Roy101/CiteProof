@@ -1,0 +1,29 @@
+# Metric definition: docs/STATISTICS.md, metric `provider_outcome_distribution`.
+key: provider_outcome_distribution
+name: "Provider outcomes"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+definition: >-
+  Per provider, the number of subjects whose lookup ended found, not_found or unavailable.
+measurement_function: "X = A, breakdown[o] = subjects whose coverage row for this provider has outcome o"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Subjects with a consulted coverage row for the provider (B = A).
+applicability: >-
+  Subjects with a coverage row for the provider. Rows with unavailable_reason = disabled, and
+  subjects without a row, are not applicable.
+missing_data_policy: >-
+  unavailable is a bucket, not a missing value: rate limits, 5xx responses, time-outs, anti-bot
+  pages, offline and replay misses are all unavailable, never not_found.
+evidence_dependency: "provider evidence (through the verification coverage rows)"
+stratified_by:
+  - provider
+emits_total: false

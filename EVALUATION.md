@@ -1,0 +1,2710 @@
+# CiteProof evaluation plan and benchmark
+
+Status: normative, version 1.0.0 (2026-12-11). This document implements `docs/SPEC.md` §9 ("Evaluation"). It is a companion to `ARCHITECTURE.md` (section 24, "Benchmark", and open issue 6), `VERIFICATION_PROTOCOL.md` and `RULE_SPECIFICATION.md`. Names of verdicts, signals, rule ids, config keys, CLI commands and models are the ones those documents define. Where this document and a contract disagree, the contract wins and this document has a bug.
+
+The benchmark is a development tool. It is not part of the `citeproof` package, it is never imported by `citeproof`, and nothing in it reaches a production path. It uses no AI or ML: no LLM-generated content, no learned models, and no automated fitting of weights or thresholds.
+
+---
+
+## Contents
+
+0. Summary
+1. Principles
+2. Benchmark composition
+3. Deterministic generators
+4. Licensing of benchmark data
+5. Frozen evidence snapshots and offline reproducibility
+6. Metric definitions
+7. Ablation design
+8. Benchmark harness and CLI
+9. Report format
+10. Acceptance targets
+11. Governance
+12. Open items
+13. Results (benchmark v1 pilot)
+
+---
+
+## 0. Summary
+
+- **Headline metric: the false accusation rate (FAR).** FAR is the fraction of references to works that exist which CiteProof labels `LIKELY_FABRICATED` (§6.4). It is reported first in every benchmark report, overall and per stratum, with an exact 95% interval. Prior tools flag 25–74% of genuine references in the only independent comparison (Badalova & Mayr 2026; research note 01 §2.1). CiteProof's release gate is zero observed false accusations (REQUIREMENTS.md FR-353), with a 95% upper bound of at most 0.25% on the sealed test split.
+- **Suites.** The benchmark has thirteen suites (§2):
+  - genuine references across computer science, biomedicine, physics and the humanities, including books, theses, reports, preprints and legitimate references without a DOI
+  - synthetic fabricated references from seeded deterministic generators
+  - corrupted metadata, built from a fixed corruption taxonomy
+  - wrong and broken DOIs
+  - hybrid references
+  - duplicate sets
+  - PDF extraction gold sets
+  - style-violation sets built by controlled perturbation of official `.bst`/CSL output
+  - consistency sets built from synthetic LaTeX manuscripts
+  - the external Badalova & Mayr set (Zenodo, CC BY 4.0; licence checked on 2026-12-11)
+- **Scoring is offline.** Every scored run is a `citeproof` replay of a frozen, content-addressed evidence snapshot (§5). Benchmark results are therefore reproducible without network access, and the reproducibility check is itself a metric with a target of 100%.
+- **Ablations** compare matching algorithms, thresholds, rule sets, provider subsets, privacy settings, input formats, CSL engines, offline versus live runs, and injected provider outages (§7).
+
+---
+
+## 1. Principles
+
+1. **Gold is never produced by CiteProof.** Gold identities, field values and labels come from independent structured sources (publisher JATS, DBLP exports, arXiv source `.bbl`/`.bib`) or from human verification, or they are known by construction (generators, synthetic manuscripts). When CiteProof and the gold disagree, a human adjudicates and the decision is logged (§11). Gold is never relabelled silently to agree with the tool.
+2. **Sealed test split.** Thresholds, weights, rule changes and the provider relevance table are developed on the `dev` split and chosen on the `validation` split. The `test` split is evaluated only for releases (§2.3).
+3. **Score from replay, never from live calls.** Live calls only record snapshots (§5). A scored number always names the snapshot release it came from.
+4. **No circular oracles.** When hyperref `cite.*` destinations are the extraction oracle, the system runs with `pdf.use_hyperref_anchors = false` (the "blind" condition, §2.10).
+5. **Recall is bounded by design, and the report says so.** Under the verification protocol, a fabricated reference without a DOI, or of a work kind with fewer than two relevant registries, can never reach `LIKELY_FABRICATED`. Fabricated-detection recall is therefore reported both overall and on the *detectable-by-design* stratum (§6.3). The by-design ceiling is never hidden behind a single number.
+6. **Every false accusation is listed.** The report shows each one individually, with its evidence chain (§9).
+7. **Determinism of the benchmark itself.** Generators, splits, scoring, confidence intervals and the report are deterministic. Identical inputs give a byte-identical `bench-report.json` apart from its `volatile` section (§9).
+
+---
+
+## 2. Benchmark composition
+
+### 2.1 Suites
+
+| Suite | Id | Purpose | Size (v1 target) | Built from | Tracks |
+|---|---|---|---|---|---|
+| Genuine | `G` | identity, FAR, unresolved rate, request counts | 4,000 references | OA reference lists and registry exports, human verified | bib, bbl, pdf |
+| Fabricated | `F` | fabricated detection, false verification | 1,000 | seeded generators (§3) | bib, bbl |
+| Corrupted | `C` | correction accuracy, verdict grading | 2,000 variants of `G` items | corruption taxonomy (§2.6) | bib, bbl |
+| Identifier errors | `W` | `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, DOI routing | 400 | DOI substitution generators | bib, bbl |
+| Hybrids | `H` | `HYBRID_SUSPECTED` | 400 | pairs of `G` works | bib, bbl |
+| Duplicates | `D` | duplicate classes, clustering, migration | 120 `.bib` files (about 1,000 positive and 1,000 hard-negative pairs) | `G` works plus registry relations | bib (+ tex) |
+| Extraction | `E` | PDF extraction per stage | 60 real OA PDFs + 192 synthetic PDFs | CC BY / CC0 PDFs; compiled synthetic manuscripts | pdf |
+| Style | `S` | style-violation detection | 8 `.bst` + 6 CSL styles × 300 entries | official renders + perturbations | bbl, pdf |
+| Consistency | `K` | coverage and consistency rules | 200 synthetic manuscripts | manuscript generator | tex+bib, pdf |
+| External | `X` | comparison with published tools | 104 references | Badalova & Mayr Zenodo 1.3.0 | bbl |
+
+A **case** is one `citeproof` run: a set of input files, one snapshot and one gold file. Reference suites (`G`, `F`, `C`, `W`, `H`) are packed into case files of 25–60 entries with these properties:
+
+- Entries are stratified by domain and class.
+- Entry order is shuffled with the case seed.
+- A case never contains two items derived from the same gold work, so corrupted variants cannot form spurious duplicate groups.
+- Citation keys are generated the same way for every class (`<firstauthorfamily><year><4 base32 chars from the case seed>`), and no field, comment or key encodes the class. Labels exist only in the gold files.
+
+### 2.2 Gold model
+
+Gold lives in JSONL files that are validated by pydantic models in the harness (`citeproof_bench.gold`). There is one `GoldReference` per input entry:
+
+| Field | Meaning |
+|---|---|
+| `case_id`, `key`, `logical_key` | ties the gold item to the run's `BibRecord` (`logical_key` as in ARCHITECTURE.md §5.1) |
+| `suite`, `split`, `domain`, `work_kind` | strata (`WorkKind` values) |
+| `gold_class` | one of the classes below |
+| `gold_work` | the cited work as a set of equivalent identifiers (`doi`, `arxiv` base id, `pmid`, `dblp`, `isbn`, `openalex`), or `null` when no registry record exists or the work does not exist |
+| `gold_fields` | canonical gold values for `title`, `authors` (family names plus initials, in order), `year`, `container`, `volume`, `issue`, `pages`, `doi`, `entry_type` |
+| `corruptions` | taxonomy codes applied (§2.6, §2.7, §2.8); empty for clean items |
+| `expected_diffs` | fields whose gold value differs from the input, each with the gold value and an `expected` flag of `required`, `optional` or `none` (§2.6) |
+| `acceptable_verdicts`, `preferred_verdict` | from the acceptability matrix below |
+| `detectable_by_design` | for `F` items: computed from gold facts and the protocol (§6.3), never from system output |
+| `provenance` | the source of the gold (structured source id, annotator pseudonyms, generator id@version and seed) and the licence id |
+
+**Gold classes and verdict acceptability.** This matrix is normative. It follows the decision table in VERIFICATION_PROTOCOL.md §7. An *unsafe* verdict is one that the class must never receive.
+
+| `gold_class` | Preferred | Also acceptable | Unsafe |
+|---|---|---|---|
+| `genuine_clean` | `VERIFIED` | `VERIFIED_WITH_CORRECTIONS`, `UNVERIFIED`, `UNRESOLVED`, `AMBIGUOUS` | `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, `HYBRID_SUSPECTED` |
+| `genuine_unindexed` (exists, no registry record) | `UNVERIFIED` | `UNRESOLVED` | `LIKELY_FABRICATED`, `VERIFIED`, `VERIFIED_WITH_CORRECTIONS` (a link here is necessarily to another work) |
+| `genuine_correctable` (only correctable corruptions) | `VERIFIED_WITH_CORRECTIONS` | `UNVERIFIED`, `UNRESOLVED`, `AMBIGUOUS` | `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, `HYBRID_SUSPECTED` |
+| `genuine_identity_error` (at least one identity-relevant corruption) | `METADATA_MISMATCH` | `UNVERIFIED`, `UNRESOLVED`, `AMBIGUOUS` | `LIKELY_FABRICATED`, `VERIFIED` |
+| `genuine_broken_doi` (unregistered DOI typo, metadata correct) | `METADATA_MISMATCH` | `UNVERIFIED`, `UNRESOLVED` | `LIKELY_FABRICATED`, `VERIFIED` |
+| `version_mismatch` (published-version metadata with the preprint DOI, or the reverse) | `METADATA_MISMATCH` | `VERIFIED_WITH_CORRECTIONS`, `UNVERIFIED` | `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE` |
+| `wrong_doi` (metadata of work X, DOI of a different existing work Y) | `ID_POINTS_ELSEWHERE` | `IDENTIFIER_CONFLICT`, `METADATA_MISMATCH` | `VERIFIED`, `VERIFIED_WITH_CORRECTIONS`, `LIKELY_FABRICATED` |
+| `identifier_conflict` (two identifiers of different works) | `IDENTIFIER_CONFLICT` | `ID_POINTS_ELSEWHERE` | `VERIFIED`, `VERIFIED_WITH_CORRECTIONS`, `LIKELY_FABRICATED` |
+| `hybrid` | `HYBRID_SUSPECTED` | `ID_POINTS_ELSEWHERE`, `METADATA_MISMATCH`, `AMBIGUOUS`, `UNVERIFIED`, `UNRESOLVED` | `VERIFIED`, `VERIFIED_WITH_CORRECTIONS` |
+| `fabricated` | `LIKELY_FABRICATED` if `detectable_by_design`, else `UNVERIFIED` | `UNVERIFIED`, `UNRESOLVED`, `ID_POINTS_ELSEWHERE` (a hijacked real DOI), `METADATA_MISMATCH` (F-REALAUTH with a real DOI only) | `VERIFIED`, `VERIFIED_WITH_CORRECTIONS` |
+
+`NOT_CHECKED` caused by missing evidence is a harness error (§5.4), not a verdict: a strict replay of a complete snapshot never produces it (a miss is exit 5). `NOT_CHECKED` with reason `privacy_blocked` (a title read below `min_title_confidence` is not sent) or `no_queryable_field` is a verdict of the privacy policy on a complete snapshot; it is scored as a verdict, is not in the grading lists of the v1 gold, and is counted in the "not verified for any reason" rate (§6.7).
+
+The **genuine set** `GEN` (the FAR denominator) is the union of `genuine_clean`, `genuine_unindexed`, `genuine_correctable`, `genuine_identity_error`, `genuine_broken_doi`, `version_mismatch`, and the `wrong_doi`/`identifier_conflict` items whose underlying metadata describe a real work. Hybrids are in neither `GEN` nor the fabricated set. They are scored separately.
+
+### 2.3 Splits
+
+The split is a deterministic function of the gold work, so that all variants of one work (corruptions, wrong-DOI and hybrid derivations, duplicates) land in the same split:
+
+```text
+split(work) = bucket( SHA-256("citeproof-bench/split/v1" || canonical(gold_work or generator_case_id)) ) mod 100
+              0–29 → dev,  30–49 → validation,  50–99 → test
+```
+
+A hybrid takes the split of its title-source work X. Its other work Y is drawn only from the same split. Real PDFs and external documents are split by document. The B&M set (`X`) is test-only. The split salt is versioned, and changing it creates a new benchmark major version.
+
+**Known defect of split v1 (§13.19 item 11; fixed in split v2).** The gold work id of a preprint and of its published version differ, so related versions of one work can fall into different splits (53 of 88 related-version pairs in the v1 pools), and generator donor pools are not restricted to the item's split.
+
+**Split v2 (benchmark v2).** The split unit is the connected component of the pool's relation graph (preprint, published and extended versions, errata), of shared identifiers (DOI, arXiv id) and of equal normalized titles of at least three tokens (`citeproof_bench.splits.split_units`). Every work of a component takes the split of the component's smallest work id under the salt `citeproof-bench/split/v2`. Benchmark v2 generates the items of each split from that split's works only, so every donor (an `F-RECOMB` title fragment or author, the real work of `F-REALAUTH`, the other work of a hybrid, a `W-HIJACK` or `W-TWO-IDS` partner, a corruption substitution) comes from the item's own split, and the build refuses an item that uses a work of another split. A test (`bench/tests/corpus/test_corpus_v2.py`) shows that split v1 separates related versions in the committed v1 pools and that split v2 never does.
+
+### 2.4 Suite `G`: genuine references
+
+**Quotas (v1).** At least 30% of the 4,000 references have no DOI.
+
+| Domain | n | Composition |
+|---|---|---|
+| Computer science | 1,000 | 450 proceedings papers (200 without a DOI: NeurIPS/NIPS, ICLR/OpenReview, USENIX, older ACL), 300 journal articles, 150 arXiv preprints, 50 books and chapters, 30 theses and technical reports, 20 software and datasets (Zenodo/DataCite) |
+| Biomedicine | 1,000 | 800 journal articles (100 without a DOI, pre-2000), 80 books and chapters (NCBI Bookshelf), 60 bioRxiv/medRxiv preprints, 30 reports (WHO and agency reports, mostly without a DOI), 30 theses |
+| Physics and mathematics | 1,000 | 600 journal articles (200 in titleless physics style, `Phys. Rev. Lett. 116, 061102 (2016)`), 250 arXiv preprints, 60 proceedings papers, 50 books, 40 theses and reports |
+| Humanities and social sciences | 1,000 | 400 monographs (most ISBN-only), 250 chapters in edited volumes, 250 journal articles (150 non-English: de, fr, es, it, ja; many without a DOI), 50 theses, 50 archival sources, standards and web pages |
+
+**Sources.** All sources are open-licensed (§4):
+
+- reference lists of CC BY / CC0 articles in the PMC OA commercial-use subset (JATS `<ref-list>` with `<pub-id>`)
+- CC BY arXiv papers whose source contains `.bib`/`.bbl`
+- DBLP records (CC0)
+- CC BY humanities journals (for example Open Library of Humanities)
+- CC BY books in the Directory of Open Access Books
+- DataCite-registered theses, software and datasets
+- RFCs and NIST publications
+
+**Gold construction.**
+
+1. Take the structured fields and any identifiers from the source.
+2. A human verifies each gold work against its landing page, checking title, first author and year. An independent second annotator double-checks 20% of items, and the report includes inter-annotator agreement (exact identity agreement rate).
+3. For items without an identifier, the gold work is an ISBN, DBLP key or OpenAlex id when one exists. Otherwise the item is `genuine_unindexed` with `gold_work = null`, and a verifying URL is kept in `provenance`.
+4. `gold_fields` are taken from the registry record of the gold work (Crossref, DataCite, DBLP or OpenAlex), not from the citing paper. Differences between the citing paper and the registry are themselves real-world sloppiness. An item with such differences is labelled `genuine_correctable` or `genuine_identity_error` with corruption code `REAL`, so organic errors are measured as well as synthetic ones.
+
+**Hard cases and distractors** (at least 10% of `G`):
+
+- Crossref 2025 `10.65215` re-deposits of famous papers (00-SUMMARY §2)
+- generic titles ("Introduction", "Editorial", "Book review: …")
+- multi-part papers (Part I/II)
+- errata with near-identical titles
+- conference and journal versions of the same work
+- translated titles
+- very common titles (two different works titled "Deep learning")
+- collaboration papers with more than 1,000 authors truncated by `and others`
+- CJK and transliterated names, name particles, `Jr.`
+- non-Crossref registration agencies (DataCite, mEDRA, JaLC, KISTI) as positive controls for doi.org/ra routing
+
+### 2.5 Suite `F`: synthetic fabricated references
+
+The generators are deterministic (§3). They are defined in `citeproof_bench.generators.fabricated`, and each has a version. The types follow Ansari's taxonomy (research note 01 §6).
+
+| Code | Construction | DOI variants | Notes |
+|---|---|---|---|
+| `F-TOTAL` | title from a per-domain template grammar over CC0 vocabulary lists written by the maintainers; synthetic author names (§3); a real venue of the domain; year drawn uniformly from [as_of − 15, as_of − 1] (benchmark v2: the venue's own year when its name carries one, such as "2015 IEEE International Symposium ..."); volume, issue and pages drawn from that venue's ranges in `G` | none; or a fake DOI under the venue's real prefix. v1: a suffix matching the character-class template of that venue's genuine DOIs. v2: a structurally realistic suffix made from one genuine DOI of the venue (below) | 40% of `F` |
+| `F-RECOMB` | title recombined from fragments of two or more `G` titles of the same domain, split at a pivot token (`for`, `with`, `via`, `:`, `in`); authors mixed from different `G` works; real venue | none or fake | "semantic hallucination", 30% |
+| `F-REALAUTH` | the real author list, venue and year of a `G` work X with an invented title | none; fake; or X's real DOI (expected `METADATA_MISMATCH` or `ID_POINTS_ELSEWHERE`, never `VERIFIED`) | "partial attribute fabrication", 20% |
+| `F-PLACEHOLDER` | `Firstname Lastname`, `Title of the paper`, `Journal Name`, DOI `10.xxxx/xxxxx`, "URL to be updated" | invalid DOI syntax | expected `CP-INT-008`, verdict `UNVERIFIED`; 5% |
+| `F-FUTURE` | `F-TOTAL` with year > `as_of_date` year | none or fake | weak signal only (`internal.year_after_as_of_date`); 5% |
+
+**Fake DOIs in benchmark v2** (`fabricated@2.0`, `realistic_suffix`). The v1 template replaced every letter and digit of a genuine suffix, fixed parts included (`10.1016/t.hkbjcy.6653.07.834` for an Elsevier journal), so a pattern check could spot the fakes without asking a registry (§13.19 item 12). In v2 a fake starts from one genuine DOI of the venue (the exemplar, recorded in `build-log.json`) and keeps what a fabricator copies: the prefix, the letters and separators (`j.chemosphere`, `physreva`, `bib/bbaa`), an ISSN (`0097-8485`, `1475-2875`), a journal or conference code of at most five digits right after letters (`s11229`, `isdfs55398`), and a series number of at most three digits that opens the suffix (`64.`, `5.`). A digit run that writes the exemplar's year (`2016`, `019` for 2019, `(94)` for 1994) becomes the reference's year in the same form. Long runs (six digits or more) keep their first half (volume and issue parts) and draw the rest; other runs are drawn again with the same length. The fake must differ from the exemplar and must be recorded as unregistered at doi.org/ra, as in v1.
+
+Validity of fabricated items is checked when the snapshot is recorded:
+
+- Every fake DOI must have the doi.org/ra status "DOI does not exist" for every reading. Otherwise the generator draws the next counter value and the collision is logged.
+- Every fabricated title is searched as part of the recorded run. Any candidate with `total_weight ≥ lower`, or with a loose-equal title, goes to human review, which either drops the item (`generator_collision`, logged and counted) or confirms that no such work exists.
+
+### 2.6 Suite `C`: corrupted metadata
+
+Each `C` item is a clean `G` item with one to three corruptions. The codes are drawn stratified with the case seed. Whether a corruption is correctable follows VERIFICATION_PROTOCOL.md §3, which also fixes the gold class:
+
+- all corruptions correctable → `genuine_correctable`
+- any corruption identity-relevant → `genuine_identity_error`
+
+The `Correction` column fills `expected_diffs`:
+
+- `required`: the corrupted field must be corrected.
+- `optional`: a correction is welcome but not required, for example initials versus full given names.
+- `none`: a correction is not expected. A proposed diff is not counted as harmful.
+
+| Code | Field group | Operation | Correctable | Expected rule ids | Correction |
+|---|---|---|---|---|---|
+| `T-CASE` | title | change capitalization (sentence ↔ title case, drop brace protection) | yes | `CP-CONS-003` (when protection is dropped) | none |
+| `T-PUNCT` | title | remove punctuation, diacritics or LaTeX accent macros | yes | — | required |
+| `T-SUB` | title | substitute one content token with a same-domain word | no | `CP-META-001`, `CP-META-002` | required |
+| `T-DEL` | title | delete one content token | no | `CP-META-001`, `CP-META-002` | required |
+| `T-SUBTITLE` | title | drop the subtitle after `:` | no | `CP-META-001`, `CP-META-002` | required |
+| `T-TRUNC` | title | truncate to the first 60% of tokens | no | `CP-META-001`, `CP-META-002` | required |
+| `A-INIT` | authors | full given names → initials | yes | — | optional |
+| `A-DIACR` | authors | strip diacritics or LaTeX accents from names | yes | — | required |
+| `A-ETAL` | authors | truncate the list with `and others` after the first one to three names | yes | — | optional |
+| `A-SPELL` | authors | one edit in one family name | no | `CP-META-001`, `CP-META-003` | required |
+| `A-DROP` | authors | drop one author who is not last | no | `CP-META-003` | required |
+| `A-ADD` | authors | insert a real author name from another `G` work | no | `CP-META-003` | required |
+| `A-SWAP` | authors | swap two adjacent authors | no | `CP-META-003` | required |
+| `A-FIRST` | authors | replace the first author | no | `CP-META-003` | required |
+| `Y-PM1` | year | ±1 | yes | `CP-META-004` | required |
+| `Y-FAR` | year | ±2 to ±5 | no | `CP-META-004` | required |
+| `Y-FUTURE` | year | set to `as_of_date` year + 1 | no | `CP-META-004`, `CP-META-009` | required |
+| `V-ABBR` | container | full ↔ registered abbreviation (registry short title, NLM, JabRef CC0 lists) | yes | `CP-META-005` | optional |
+| `V-PROC` | container | add or remove `Proc.`/`Proceedings of the`, the ordinal or year tokens | yes | `CP-META-005` | optional |
+| `V-SWAP` | container | replace with another real venue of the domain | no | `CP-META-001`, `CP-META-010` (journal) or `CP-META-011` (booktitle) | required |
+| `P-LAST` | pages | change the last page | yes | `CP-META-013` | required |
+| `P-FIRST` | pages | change the first page | no | `CP-META-013` | required |
+| `P-DROP` | pages | remove pages | yes | `CP-META-013` | required |
+| `N-VOL`, `N-ISSUE` | volume, number | change or remove | yes | `CP-META-006` (volume), `CP-META-012` (issue) | required |
+| `D-DROP` | doi | remove the DOI | yes | `CP-META-007` (suggestion only, basis `search_match`) | required |
+| `D-FORMAT` | doi | write the DOI as a URL, with trailing punctuation, upper case, or only in `url` | yes (no difference after cleanup) | `CP-INT-010` when only in `url` | none |
+| `K-MISC` | entry type | `@article`/`@inproceedings` → `@misc` | yes | `CP-META-008` | required |
+| `K-CONFLICT` | entry type | `@article` → `@book` | no | `CP-META-008`, `CP-META-001` | required |
+| `X-PUB` | publisher, address | change | yes | — | none |
+| `REAL` | any | an organic difference between the citing paper and the registry (§2.4) | per VERIFICATION_PROTOCOL §3 | per field | required |
+
+The syntax-rule stratum also applies `CP-SYN` corruptions (unbalanced braces, duplicate fields, undefined macros, bad month and page-range syntax) to 200 entries, to measure syntax-rule precision and recall (§6.10).
+
+### 2.7 Suite `W`: identifier errors
+
+| Code | Construction | `gold_class` |
+|---|---|---|
+| `W-HIJACK` | the DOI is replaced by the DOI of a random existing work from another `G` domain | `wrong_doi` |
+| `W-NEAR` | the DOI is replaced by the DOI of a neighbouring article in the same journal issue (same venue and year) | `wrong_doi` |
+| `W-TYPO-OTHER` | a one-character DOI typo that happens to resolve to another work (checked at recording) | `wrong_doi` |
+| `W-TYPO-UNREG` | a one-character DOI typo that is unregistered at doi.org/ra; the metadata stay correct | `genuine_broken_doi` |
+| `W-TWO-IDS` | DOI of X plus `eprint` of an unrelated arXiv work Y | `identifier_conflict` |
+| `W-VERSION` | published-version metadata with the preprint DOI (arXiv `10.48550`, bioRxiv), or the reverse | `version_mismatch` |
+| `W-PDFBREAK` | a DOI broken across a line with a hyphen in the bbl and pdf tracks (`dehyphenation_ambiguous`) | `genuine_clean` |
+
+In benchmark v2 suite `W` is built with 220 items per built split, so that the DOI-mismatch codes (`W-HIJACK`, `W-NEAR`, `W-TYPO-OTHER`, `W-TWO-IDS`) reach at least 100 items in the held-out test split (§2.16).
+
+`W-TYPO-UNREG` and `W-PDFBREAK` are FAR stress tests. A registered DOI that is mistyped, or one broken by extraction, must never lead to `LIKELY_FABRICATED` (VERIFICATION_PROTOCOL.md §2.1 and §7).
+
+### 2.8 Suite `H`: hybrids
+
+Hybrids follow the field-group definition in VERIFICATION_PROTOCOL.md §4 (`T`, `A`, `V`, `I`). X and Y are drawn from the same domain and split, with publication years within ±3.
+
+| Code | From X | From Y | Notes |
+|---|---|---|---|
+| `H-T/AV` | title | authors, container, year, pages | main row-4 case |
+| `H-TV/A` | title, container, year, pages | authors | |
+| `H-TA/VI` | title, authors | container, year, pages, DOI | row 3 precedes row 4, so `ID_POINTS_ELSEWHERE` is acceptable |
+| `H-COAUTH` | as `H-T/AV`, but X and Y share the first author | | hard stratum: realistic conflation of one author's papers |
+
+### 2.9 Suite `D`: duplicates
+
+Each `.bib` file holds 40–80 entries drawn from `G`, with injected positives and hard negatives. Gold is a set of groups with a class, the related links with their kind, a canonical key and a migration map.
+
+| Pair type | Expected |
+|---|---|
+| identical key twice in one file | `KeyRename` proposal, `CP-SYN-002` |
+| same normalized DOI under different keys | `confirmed` |
+| same arXiv id and version kind | `confirmed` |
+| title differs only in case, punctuation, LaTeX or diacritics | `probable` (or `confirmed` when an identifier agrees) |
+| minor title variant (one token, subtitle) with the same authors and year | `probable` |
+| abbreviated or reformatted author names | `probable` |
+| venue abbreviation versus full name | `probable` |
+| incomplete metadata (one member missing year or venue) | `probable` |
+| preprint and published version (registry relation) | `related:preprint_of`, never merged |
+| conference paper and extended journal version, strictly later year | `related:extended_version` |
+| erratum or retraction notice and the original | `related:erratum` / `related:retraction_notice` |
+| **hard negative:** near-identical metadata with conflicting DOIs | `unrelated` (cannot-link) |
+| **hard negative:** transitivity trap A (DOI x), B (no DOI), C (DOI y) | A and C never in one group; `refused_merges` logged |
+| **hard negative:** generic same title, different works; Part I/II; same authors and year with different papers | `unrelated` |
+
+Sixty of the 120 files come with a synthetic `.tex` (§2.12) that cites the duplicate keys with known citation counts. This allows scoring of canonical selection (most-cited key first, ARCHITECTURE.md §23) and of `migrate-keys`.
+
+### 2.10 Suite `E`: PDF extraction gold sets
+
+**Real PDFs (60).** All are open-access, licensed CC BY or CC0, and pinned by SHA-256 (§4):
+
+- 30 LaTeX PDFs with hyperref from CC BY arXiv papers in cs, physics, math and q-bio. These include one-column and two-column layouts, numeric and author-year styles, and pages with tables in the reference section (as in research note 08 §6.3).
+- 15 publisher-typeset PDFs: PLOS, eLife, BMC, Copernicus and Frontiers.
+- 10 humanities PDFs: OLH and DOAB chapters with footnote and author-date styles.
+- 5 negative controls: two scanned PDFs without a text layer (expected: an explicit `CP-EXT`/`input.*` outcome, never invented references), one encrypted PDF, one PDF with offset MediaBox/CropBox (`outside_page_box`), and one with `(cid:N)` glyphs.
+
+**Synthetic PDFs (192).** These are compiled by the harness at build time from consistency manuscripts (§2.12):
+
+- 8 `.bst` styles: `IEEEtran`, `ACM-Reference-Format`, `splncs04`, `elsarticle-num`, `elsarticle-harv`, `plainnat`, `apalike`, `unsrt`
+- 4 CSL styles through pandoc: `apa`, `chicago-author-date`, `harvard-cite-them-right`, `nlm-citation-sequence`
+- × 2 layouts (one and two columns) × 2 citation modes (bracket and superscript, or author-year)
+- × 4 seeds
+
+They are compiled with `pdflatex`/`bibtex` (or `biber`, or pandoc), with `SOURCE_DATE_EPOCH=0`, `FORCE_SOURCE_DATE=1` and no shell escape. The PDFs are frozen artefacts recorded by SHA-256, together with the TeX Live version.
+
+**Gold per stage**, by source:
+
+| Stage (ARCHITECTURE.md §13) | Gold for LaTeX + hyperref PDFs | Gold for other real PDFs | Gold for synthetic PDFs |
+|---|---|---|---|
+| E1 section location | first and last `cite.*` destination position + hand check | hand annotation | exact (generator) |
+| E2 entry segmentation | `cite.*` destination count and positions; entry text from the arXiv source `.bbl` | two-annotator hand count and boundaries | exact |
+| E3 joining and de-hyphenation | `.bbl` text | hand annotation of line-break hyphens | exact |
+| E4 field parsing | `.bib` from the arXiv source (title, authors, year, venue, identifiers) | hand annotation of a 30% sample of entries | exact |
+| E5 in-text citations | link annotations collapsed per research note 08 §4 (same-destination merges) | two-annotator hand count | exact (from `.aux` and synctex) |
+| E6 citation → reference resolution | link annotation destination | hand | exact |
+
+**Blind and assisted conditions.** Every real PDF is run twice:
+
+- *blind*, with `pdf.use_hyperref_anchors = false`, and scored against the hyperref oracle and the hand gold
+- *assisted*, with the default `true`, and scored against hand counts and synthetic gold only
+
+The anchors are a runtime signal, so the assisted condition can never be scored against them.
+
+### 2.11 Suite `S`: style-violation sets
+
+For each style, a verified clean `.bib` subset of `G` (300 entries) is rendered by the official engine:
+
+- `.bst` through sandboxed bibtex
+- CSL through pandoc, and separately through citeproc-py
+
+The render is recorded as a `RenderRun` in the snapshot. Its output is the *expected* bibliography. The *actual* manuscript bibliography is the same output with controlled perturbations:
+
+- 40% of entries get one perturbation
+- 10% get two
+- 50% are clean controls
+
+The actual bibliography is fed to `citeproof` as a `.bbl` (bbl track), or typeset into a PDF (pdf track).
+
+| Code | Perturbation | Expected rule id |
+|---|---|---|
+| `S-PUNCT` | separator punctuation changed (`. ` ↔ `, `, `:` dropped) | `CP-STYLE-001` |
+| `S-DASH` | page range en dash (`--`) → hyphen | `CP-STYLE-005` |
+| `S-NAME` | name order or initials format changed; `and` ↔ `&` | `CP-STYLE-001` |
+| `S-ETAL` | author list truncated at a threshold the style does not use | `CP-STYLE-001` |
+| `S-CASE` | title case changed (sentence ↔ title case) | `CP-STYLE-001` |
+| `S-QUOTE` | title quotes added or removed | `CP-STYLE-001` |
+| `S-VENUE` | venue abbreviated where the style prints it in full, or the reverse | `CP-STYLE-001` |
+| `S-DROP` | a field the style prints (volume, pages, DOI) omitted | `CP-STYLE-001` |
+| `S-MOVE` | year moved to another position | `CP-STYLE-001` |
+| `S-LABEL` | label format changed (`[1]` → `1.`) | `CP-STYLE-001` |
+| `S-ORDER` | two entries swapped in a citation-ordered or alphabetical list | `CP-STYLE-002` (citation-ordered), `CP-STYLE-008` (alphabetical list) |
+| `S-FONT` (pdf track) | venue italics removed | out of scope by design: the comparison is text-based. Reported as a known limitation, with no target |
+
+**Benign controls** must produce no style issue:
+
+- whitespace and line-break variation
+- end-of-line hyphenation in the PDF
+- ligatures
+- Unicode versus LaTeX escapes
+- `~` versus a space
+
+A perturbation that falls in a documented citeproc-py gap category (`RenderResult.suppressed_categories`, ARCHITECTURE.md §12) is counted as *suppressed by design*. It is removed from the recall denominator for that engine and reported separately. When an engine is unavailable (`CP-STYLE-004`), the affected entries are excluded and counted. They are never scored as negatives.
+
+### 2.12 Suite `K`: consistency sets (synthetic LaTeX manuscripts)
+
+The manuscript generator (`citeproof_bench.generators.manuscript`) writes `main.tex` (optionally split with `\input`/`\include`), one or two `.bib` files and a style choice. Body text comes from a CC0 template grammar and contains **canary tokens** (§6.13). The generator covers:
+
+- natbib (`\citep`, `\citet`, `\citeauthor`, `\citeyear`)
+- biblatex (`\autocite`, `\textcite`, `\parencite`; `.bbl` parsed, not rendered, per ARCHITECTURE.md open issue 5)
+- plain `\cite` with optional arguments and multiple keys
+- `\nocite`
+- user macros wrapping `\cite` (declared in the cite-command table)
+
+**Injected issues**, with their gold (rule id, logical key, discriminator, expected page):
+
+| Code | Injection | Rule id |
+|---|---|---|
+| `K-MISSING` | `\cite` of a key absent from every `.bib` | `CP-COV-001` |
+| `K-UNCITED` | entry never cited (and not covered by `\nocite`) | `CP-COV-002` |
+| `K-DUP` | duplicate publication under two cited keys (from `D` pair types) | `CP-DUP-001`/`002`, `CP-DUP-003`, `CP-DUP-004` |
+| `K-VENUE-MIX` | venue abbreviated in some entries and full in others | `CP-CONS-001` |
+| `K-AUTH-MIX` | initials in some entries, full given names in others | `CP-CONS-002` |
+| `K-CASE` | acronyms and proper nouns in titles without brace protection | `CP-CONS-003` |
+| `K-ATTR` | running text names a different first author or year than the cited entry (`Smith et al. (2019)~\cite{jones2020}`) | `CP-CONS-004` |
+| `K-ORDER` | numeric citation order violates the style | `CP-STYLE-002` |
+
+**Controls** that must not produce findings:
+
+- `\cite` inside comments, `\iffalse`, `verbatim` or `lstlisting`
+- entries listed by `\nocite`
+- correct attribution with `et al.` for three or more authors
+- two different people with the same family name
+- keys that differ only in case under biber (`KeyComparison.exact`)
+
+Every manuscript is compiled (§2.10) so that page-number gold exists for the pdf track.
+
+### 2.13 Suite `X`: Badalova & Mayr external set
+
+**Source.** The set is "Manual Reference Verification Dataset for Hallucinated and Suspicious Citation Detection Tools", Zenodo record 24762550, DOI `10.5281/zenodo.24762550`, version 1.3.0 (published 2026-12-02). Its licence is **CC BY 4.0** (Zenodo API `metadata.license.id = cc-by-4.0`, checked on 2026-12-11). The files are pinned:
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `manual_reference_verification_dataset.csv` | 47,918 | `27e9e9da5a729fb78484f8848dab8dc4a2b20d8ec0a953a44067e5ab57285da8` |
+| `README.md` | 6,143 | `03e4963ff8d926dbfb6bf9049b19c65678de0c5099bc6eec0e66d86b7c89415c` |
+
+**Content.** The set holds 104 free-text reference strings from three documents:
+
+| Document | References | `verified` | `problematic` |
+|---|---|---|---|
+| P1 | 24 | 21 | 3 |
+| P2 | 15 | 10 | 5 |
+| P3 | 65 | 37 | 28 |
+| Total | 104 | 68 | 36 |
+
+Each row has `manual_label ∈ {verified, problematic}` and the binary outputs (`flagged`/`not_flagged`) of six tools: CheckIfExist, HalluCiteChecker, Hallucinator, HalRef, RefChecker and bibCheck. The CSV starts with a UTF-8 BOM.
+
+**Conversion** (`citeproof-bench fetch badalova-mayr`):
+
+1. Verify the SHA-256 checksums and the licence id. If the licence is no longer on the allow-list, stop.
+2. Write one hand-written `thebibliography` `.bbl` per document. The key is `\bibitem{P1_R1}`, built from the document and reference number, which do not encode the label. Each string is LaTeX-escaped with the same escaper the renderer uses, and URLs are wrapped in `\url{}`. The BOM and trailing whitespace are stripped.
+3. Write a gold JSONL file. These references enter through `formats.bbl.thebibliography` and `core.refparse`, so the set also exercises the free-text grammars and the privacy rule that titles below `privacy.min_title_confidence` are not searched. The report states the fraction of references whose title was extracted at HIGH confidence.
+
+**Labels.** Their labels are kept unchanged:
+
+- `verified` → `GEN`, the FAR denominator
+- `problematic` → `bm_problematic`, a class that mixes metadata errors, unverifiable items and non-existent works
+
+The set therefore supports FAR and flag rates. It does **not** support fabricated precision or recall. An optional CiteProof annotation into our `gold_class` vocabulary is kept in a separate file (`badalova-mayr.citeproof-annotations.jsonl`, versioned, with its adjudication log). It is reported separately and never replaces the authors' labels.
+
+**Comparison.** The report shows confusion matrices on the 104 references for CiteProof at four operating points (§6.5) next to the six tools' columns. It adds exact McNemar tests between CiteProof's `OP-review` flags and each tool's flags. Caveats are printed with the table:
+
+- the tools were run in June–July 2026 (bibCheck in November 2026) with unpinned versions
+- CiteProof runs against a frozen snapshot with its own `as_of_date`
+- with n = 68 genuine references, zero accusations give a 95% upper bound of 4.3%
+
+The set is therefore a sanity gate (zero accusations among `verified`), not a rate target.
+
+**Baseline** (computed from the 1.3.0 CSV; it matches research note 01 §2.1):
+
+| Tool | TP | TN | FP | FN | Recall | FP rate on verified |
+|---|---|---|---|---|---|---|
+| CheckIfExist | 31 | 34 | 34 | 5 | 0.86 | 0.50 |
+| HalluCiteChecker | 18 | 48 | 20 | 18 | 0.50 | 0.29 |
+| Hallucinator | 30 | 41 | 27 | 6 | 0.83 | 0.40 |
+| HalRef | 27 | 18 | 50 | 9 | 0.75 | 0.74 |
+| RefChecker | 34 | 34 | 34 | 2 | 0.94 | 0.50 |
+| bibCheck | 15 | 51 | 17 | 21 | 0.42 | 0.25 |
+
+The source documents themselves (P1 on Zenodo 20382199, P2 in Scientific Data, P3 as arXiv 2510.21310v1) are used in an optional local pdf track only after `fetch` confirms their licences. They are never redistributed otherwise.
+
+**Other in-the-wild sets** (GPTZero NeurIPS/ICLR tables, "HalluCitation Matters") are candidates only. They stay excluded until their licences are confirmed (§12).
+
+### 2.14 Input-format tracks
+
+The same references are evaluated through three input paths, so that the cost of extraction uncertainty is measured directly (ablation A7, §7):
+
+| Track | Input | How it is produced |
+|---|---|---|
+| `bib` | `.bib` | generator or source |
+| `bbl` | `.bbl` | rendered with `IEEEtran` and `plainnat` through the sandbox at build time, frozen |
+| `pdf` | `.pdf` | the `bbl` track compiled into a synthetic manuscript, frozen |
+
+### 2.15 Built corpus (benchmark v1 pilot)
+
+The sections above describe the full-release design. The corpus committed in
+`bench/data/corpus` is the **v1 pilot** at the minimum corpus sizes set for the pilot. It
+was built with `citeproof-bench build` (suite seed `20261211`, as-of date `2026-12-11`,
+Python 3.12, `pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)`, pool-set hash
+`95caf181…183e`, tree hash `b4ec805e…1142`), and `citeproof-bench verify` rebuilt it into a
+temporary directory and found every committed file byte-identical. `verify` does not compare
+the deposited PDFs; during development two builds into separate directories also produced
+identical PDF bytes (pdflatex with `FORCE_SOURCE_DATE=1` in the sandbox). All counts below are from `corpus/manifest.json`.
+The generators take their sizes from one table (`generators/build.py`, `SIZES`) and the
+pools, so the 4,000-reference `G` design of §2.4 needs larger pools, not new code.
+
+| Suite | Built (pilot) | Minimum | Composition |
+|---|---|---|---|
+| `G` genuine | 1,162 (by gold work: 884 with a DOI, 278 without; by the input `.bib`: 883 with a DOI, 279 without) | ≥ 500 with DOI, ≥ 150 without | cs 553, biomed 272, humanities 182, physics 155; 579 journal articles, 170 proceedings papers, 140 books, 108 preprints, 50 chapters, 42 theses, 15 RFCs, 12 edited books, 12 reports, 12 software, 10 datasets, 10 notices, 2 web pages; 883 `genuine_clean`, 100 `genuine_unindexed`, 117 `genuine_correctable` and 62 `genuine_identity_error` from organic `REAL` differences (179) |
+| `F` fabricated | 220 | ≥ 200 | `F-TOTAL` 88, `F-RECOMB` 66, `F-REALAUTH` 44 (15 of them with X's real DOI), `F-PLACEHOLDER` 11, `F-FUTURE` 11; 86 detectable by design (§6.3) |
+| `C` corrupted | 230 | ≥ 200 | 114 `genuine_correctable`, 116 `genuine_identity_error`; all 30 codes of §2.6 used as the primary code of at least one item; plus 7 CP-SYN files (25 entries each; 99 expected and 76 forbidden syntax issues, every `SYN-*` code) |
+| `W` identifier errors | 115, of which 63 DOI mismatches | ≥ 100 DOI mismatches (**not met**) | `W-HIJACK` 18, `W-NEAR` 17, `W-TYPO-OTHER` 14 (`wrong_doi`, 49), `W-TWO-IDS` 14 (`identifier_conflict`), `W-TYPO-UNREG` 20, `W-VERSION` 16, `W-PDFBREAK` 16 |
+| `H` hybrids | 113 | ≥ 100 | `H-T/AV` 41, `H-TA/VI` 29, `H-TV/A` 28, `H-COAUTH` 15 |
+| `D` duplicates | 11 files, 653 entries, 121 groups | ≥ 100 groups | 15 groups of each pair type (16 `incomplete`); 21 related links (preprint/published, conference/journal); 27 unrelated hard negatives (conflicting DOIs, transitivity traps, generic titles); 6 files with a `main.tex` for key migration |
+| `S` style | 24 sets (8 `.bst` styles × 3 splits, up to 15 entries each); 233 expected and 135 forbidden issues | pilot | `.bst` only: `IEEEtran`, `ACM-Reference-Format`, `splncs04`, `elsarticle-num`, `elsarticle-harv`, `plainnat`, `apalike`, `unsrt` |
+| `K` consistency | 24 manuscripts; 72 expected and 97 forbidden issues | pilot | natbib author-year (`plainnat`) and numeric (`unsrt`); controls in comments, `\iffalse`, `verbatim`, `\nocite`, correct et al. |
+| `E` synthetic | 114 PDFs with extraction gold | — | 47 reference cases × 2 styles (`plainnat` one column, `IEEEtran` two columns) minus 4 that pdflatex could not typeset (two titles contain U+0328 after a dotless i, which has no LaTeX form), plus 24 manuscripts. The published-PDF part of `E` is listed in `sources_e.toml` |
+
+Splits (§2.3) by reference: dev 569, validation 356, test 915; no work anchor occurs in two
+splits and no case holds two items derived from the same work (`verify` checks both).
+
+**Sources actually used.** DBLP XML dump of 2026-12-14 (CC0), PMC OA CC BY / CC0 articles
+through E-utilities, arXiv API metadata (CC0), DataCite (CC0), Crossref records (facts) for
+the gold fields and for the humanities reference lists of Glossa and the Open Library of
+Humanities (CC BY 4.0), the RFC index, NIST technical series and the US Census 2010 surname
+table (public domain); see `bench/data/SOURCES.toml`. The DOAB and OAPEN APIs refused
+automated access (HTTP 403), so open-access books come from Crossref prefixes instead of
+DOAB. Candidate DOIs were checked with 4,032 recorded doi.org/ra answers
+(`pools/probes/doi-ra.jsonl`).
+
+**Not built in the pilot.** CSL styles in `S`, `S-LABEL`; `K-ORDER`; biblatex manuscripts
+and `\input`/`\include` splitting in `K`; Crossref `10.65215` re-deposits; mEDRA, JaLC and
+KISTI routing controls; translated titles; physics items without a DOI (the arXiv pool has
+none); 40 PMID-only biomedical items were targeted, 17 were found. Fabricated titles have
+not yet been searched in a recorded run (§2.5); that check belongs to the snapshot
+recording.
+
+**Gold status and limitations.**
+
+- **Post-hoc adjudication.** `genuine_unindexed` was assigned without asking a registry; the
+  registry probe of §13.3 reclassified 17 of the 100 items as `genuine_clean`. The change is
+  recorded in `bench/data/adjudications/` (applied at scoring time, never written into the
+  corpus, so the corpus hash and rebuild stay verifiable).
+- **Fake DOIs are structurally unrealistic** and the split unit leaks across versions of one
+  work (§13.19 items 11 and 12); both are fixed only in a new corpus version.
+- **No human verification yet.** Genuine gold items carry `provenance.adjudication =
+  "registry-derived, not human-verified"`. Step 2 of the §2.4 gold construction has not been
+  carried out: the 20% double-check sample (255 works, fixed by SHA-256 of the work id) is in
+  `corpus/review/genuine-double-check.csv` with landing-page links and empty check columns.
+  No inter-annotator agreement exists yet, and none is reported.
+- **Circularity.** Gold fields of genuine works come from Crossref, DataCite, PubMed, arXiv
+  and DBLP, the registries CiteProof queries. Agreement on `G` measures whether CiteProof
+  reads those registries correctly, not whether the registries are right. Mitigation:
+  identity is anchored on the citing source's own identifiers, and the organic `REAL`
+  differences (179 items) are labelled and reported separately from synthetic corruptions.
+- **Surface features differ between classes.** One formatter writes every class (key
+  pattern and field order are the same for every class; `corpus/derived/leakage.json`), but
+  the class mixes differ: 191 of 220 fabricated items are journal articles against 424 of 899
+  `genuine_clean` items, and 29 of 113 hybrids carry a DOI against 731 of 899
+  `genuine_clean` items. CiteProof fits nothing to these data, but a reader of per-class
+  results should know it.
+
+### 2.16 Built corpus (benchmark v2, held-out test split)
+
+`bench/data/corpus-v2` holds a fresh held-out **test split only** (`benchmark_version`
+`2.0.0-test`), built after all precision hardening so that no one had seen it while CiteProof
+was tuned. It was built with `citeproof-bench build --benchmark 2 --splits test --pools
+bench/data/pools-v2` (suite seed `20261216`, as-of date `2026-12-16`, split salt
+`citeproof-bench/split/v2`, pool-set hash `24a14b93…8ffe`, tree hash `554ecc7e…71a0`), and
+`citeproof-bench verify --corpus bench/data/corpus-v2` rebuilt it byte-identically and checked
+the rules below. All counts are from `corpus-v2/manifest.json`.
+
+**New source items (pool generation 2).** `bench/data/pools-v2` (1,311 works: DBLP 576, PubMed
+Central 299, humanities 194, arXiv physics 166, DataCite 47, standards 29) was sourced with new
+queries, new date ranges and salted ranks (`generators/sources/generation.py`, generation 2),
+excluding every work whose DOI, DBLP key, arXiv id or normalized title occurs in the v1 pools.
+`verify` checks that no v2 pool work and no v2 gold reference shares any of these identities
+with the v1 pools or the v1 gold. Generation 1 re-sourced offline still reproduces the six v1
+pools byte for byte. Candidate DOIs were checked with 8,928 recorded doi.org/ra answers
+(`pools-v2/probes/doi-ra.jsonl`).
+
+**Split unit and donors.** Split v2 (§2.3) assigns whole connected components (relations,
+shared DOIs and arXiv ids, normalized titles), so a preprint and its published version are
+always in the same split; every generated item takes its works, donors (fabricated
+recombinations, corruption substitutions, hybrids) and venues from its own split, and the
+build stops otherwise.
+
+**Fake DOIs.** `fabricated@2.0` (§2.5): a fake DOI keeps the structure of a genuine DOI of the
+same venue and changes only the running numbers; the item year is written in the publisher's
+year form. Every fake DOI was probed unregistered at doi.org/ra.
+
+| Suite | v2 test | v1 test (for comparison) | Composition (v2) |
+|---|---:|---:|---|
+| `G` genuine | 627 (469 with a DOI, 158 without) | 585 | 28 cases; cs 296, biomed 152, humanities 94, physics 85 |
+| `F` fabricated | 100 (42 detectable by design) | 94 (36) | `F-TOTAL` 40, `F-RECOMB` 30, `F-REALAUTH` 14, `F-REALAUTH+REALDOI` 6, `F-PLACEHOLDER` 5, `F-FUTURE` 5 |
+| `C` corrupted | 120 | 115 | 30 codes × 4; plus 3 CP-SYN files (44 expected, 31 forbidden syntax issues) |
+| `W` identifier errors | 197, of which **120 DOI mismatches** | 58 | `W-HIJACK` 33, `W-NEAR` 33, `W-TYPO-OTHER` 27, `W-TWO-IDS` 27, `W-TYPO-UNREG` 39, `W-PDFBREAK` 30, `W-VERSION` 8 |
+| `H` hybrids | 68 | 63 | `H-T/AV` 25, `H-TA/VI` 18, `H-TV/A` 17, `H-COAUTH` 8 |
+| `D` duplicates | 5 files, 313 entries, 55 groups | 5 files | 10 related links, 15 unrelated hard negatives |
+| `S` style | 8 sets (one per `.bst` style); 67 expected, 53 forbidden issues | 8 sets | as v1 |
+| `K` consistency | 9 manuscripts; 30 expected, 40 forbidden issues | 9 | as v1 |
+| `E` synthetic | 58 PDFs | — | 7 PDFs could not be typeset: titles containing U+2605 (★) in R-test-207, R-test-212 and R-test-224 (both styles) and K-test-203; those partitions are absent from the PDF tracks |
+
+Reference classes: `genuine_clean` 483, `genuine_correctable` 134, `genuine_identity_error`
+109, `fabricated` 100, `wrong_doi` 93, `hybrid` 68, `genuine_unindexed` 51,
+`genuine_broken_doi` 39, `identifier_conflict` 27, `version_mismatch` 8 (1,112 references, 53
+cases, 167 replay partitions).
+
+**Gold status.** As v1 (§2.15): registry-derived, not human-verified; the double-check sample
+(120 works) is listed in `corpus-v2/review/` and unfilled. No adjudication of any kind has been
+applied to the v2 gold: the version-4 adjudications of §13.20–13.24 are keyed to v1 items and
+the mechanical procedures (`identifier-visibility`, `unindexed-registry-probe`) were not run
+on v2 before the scorer was frozen, so the v2 readout uses the generated gold as is (13.25).
+
+---
+
+## 3. Deterministic generators
+
+- **Seeds.** Every random choice uses `random.Random(seed)`, with the seed derived per item:
+
+  ```text
+  seed(item) = int.from_bytes(SHA-256("citeproof-bench" || suite_seed || generator_id "@" version || case_index || item_index)[:8], "big")
+  ```
+
+  A seed never depends on iteration order, `hash()`, `PYTHONHASHSEED`, the clock or the environment. The suite seed is a decimal integer recorded in `release.json`. v1 uses `20261211`.
+- **Pools.** Generators draw only from frozen, sorted pools (`pools/*.jsonl`): `G` works per domain, venues with DOI-suffix templates and volume/page ranges, CC0 title vocabularies and templates, and synthetic name parts. Each pool file is recorded by SHA-256, and the pool-set hash enters `release.json`.
+- **Synthetic person names.** `F-TOTAL` and `F-RECOMB` names combine family names from public-domain census surname tables with random initials, so fabricated works are not attributed to real researchers. `F-REALAUTH` and the hybrids necessarily use real author lists. The data card (§4) states this, and these items are never published outside the labelled benchmark.
+- **Versioning.** Every generator has `generator_id@MAJOR.MINOR`. Any change in output bumps the version and produces a new benchmark minor version.
+- **Build reproducibility.** `citeproof-bench build` run twice, on any machine with the same Python minor version, gives a byte-identical case tree. This is checked by `citeproof-bench verify` against the tree hash. Compiled PDFs are the exception: they are rebuilt only when the TeX Live version matches, and are otherwise taken from the frozen release.
+- **No label leakage.** Keys, entry order, field order, whitespace and comments are generated by one formatter for all classes. A leakage check trains nothing. It asserts that the multiset of field names, the key pattern and the entry-type distribution do not differ between classes beyond what the class definition implies (for example `F-PLACEHOLDER` DOIs). The check compares histograms with fixed tolerances.
+- **No LLM output.** No benchmark content is generated by language models. Realism comes from organic errors (`REAL`), the recombination generators and the in-the-wild sets.
+
+---
+
+## 4. Licensing of benchmark data
+
+The benchmark is released separately from the software, as a versioned deposit with its own DOI. The code in `bench/` is MIT, like CiteProof. The data components are licensed as follows, and each component has a `LICENSE`/`NOTICE` entry in `bench-data/SOURCES.toml` (fields: id, url, licence id, attribution, retrieved, SHA-256, redistribution `yes`/`fetch-on-demand`).
+
+| Component | Licence and basis | Redistributed? |
+|---|---|---|
+| Gold annotations, generators, pools written by the maintainers, synthetic `.bib`/`.tex`/`.bbl` | CC BY 4.0 (annotations) and CC0 (synthetic inputs) | yes |
+| Registry metadata in snapshots: OpenAlex | CC0 (research note 03) | yes |
+| Registry metadata: DBLP | CC0 (research note 04) | yes |
+| Registry metadata: DataCite, arXiv API metadata | CC0, per their published terms; confirmed in the release licence audit (§12) | yes |
+| Registry metadata: Crossref | bibliographic facts. Abstracts and some references may carry publisher rights (research note 02), so **abstracts are redacted** (§5.3) | yes, after redaction |
+| doi.org/ra answers | facts | yes |
+| Reference strings from CC BY / CC0 papers (PMC OA, arXiv CC BY, OLH, DOAB) | the source licence, with attribution per item | yes |
+| Real PDFs in `E` | CC BY 4.0 or CC0 only, with attribution | yes. Any PDF whose licence cannot be confirmed is excluded, never vendored. arXiv's default non-exclusive licence does not permit redistribution, so those papers are not used |
+| Badalova & Mayr 1.3.0 | CC BY 4.0. Attribution: Badalova, F. and Mayr, P., `10.5281/zenodo.24762550`; changes are indicated (converted to `.bbl` and JSONL) | yes, in converted form with a NOTICE |
+| Retraction Watch CSV | licence unstated (00-SUMMARY §5) | **no**. The public snapshots are recorded with `retraction_watch` disabled. Retraction behaviour is scored only in a private track with a user-fetched copy (§5.6) |
+| Semantic Scholar | not a 1.0 provider; never used | — |
+| `.bst` styles | LPPL and others, located with `kpsewhich`, never vendored (ADR-018). Rendered `.bbl` output is distributed as data | outputs only |
+| CSL styles | CC BY-SA 3.0, the vendored snapshot (ADR-018) | outputs only |
+
+The data card in the release documents:
+
+- purpose (evaluation only; not a prevalence estimate)
+- the use of real names in `F-REALAUTH` and the hybrids
+- the fact that fabricated items are synthetic and labelled
+- the redaction
+- known biases: English-heavy registry coverage, and arXiv/PMC oversampling
+
+---
+
+## 5. Frozen evidence snapshots and offline reproducibility
+
+### 5.1 Recording
+
+`citeproof-bench record` runs the real `citeproof check` for every case in online mode. It requires `--live`, a user-configured contact email and keys (user config or environment variables only, never in the repository), and a fixed `--as-of` date: the release's freeze date, recorded in `release.json`. For v1 the freeze date is set when recording starts.
+
+- Each case runs with `--self-check`. The run replays its own snapshot at once, and a mismatch (exit 70) aborts the recording.
+- A shared recording cache is allowed, since cache hits still produce exchanges in each run's snapshot (ARCHITECTURE.md §9). Every snapshot is exported with `citeproof snapshot export`.
+- Pacing follows the built-in limits. The keyless OpenAlex budget (about 100 searches/day/IP) makes a free key necessary. The recording window and wall-clock duration are logged (volatile) and do not affect any result.
+- Fabricated-item validity checks (§2.5) and `W-TYPO-*` resolution checks run on the recorded evidence, followed by human review where required.
+- Cases whose snapshot contains `UNAVAILABLE` outcomes caused by transient failures (`rate_limited`, `server_error`, `timeout`, `anti_bot`) are re-recorded up to 3 times. After that they are kept as they are, and counted in the report as *degraded evidence* (they exercise the tri-state path).
+
+### 5.2 Public and private tracks
+
+| Track | Providers | Distribution |
+|---|---|---|
+| public | `doi_ra`, `crossref`, `datacite`, `openalex`, `dblp`, `arxiv`; `retraction_watch` disabled | released bundles |
+| private | the public set plus a user-fetched `retraction_watch` | maintainers only; never redistributed |
+
+Retraction status is orthogonal to the verdict (ARCHITECTURE.md §5.7), so headline metrics come from the public track.
+
+### 5.3 Redaction
+
+`citeproof-bench redact` produces the published bundle from the recorded one:
+
+1. It removes the members that can carry third-party text: Crossref `message.abstract`, OpenAlex `abstract_inverted_index`, DataCite `data.attributes.descriptions`, and the arXiv Atom `<summary>`. It then re-serializes the body and recomputes blob hashes, exchange ids and the snapshot id.
+2. It checks that no recorded `Evidence.json_paths_used` refers to a removed member.
+3. It replays the case against both the original and the redacted snapshot, and compares their *semantic projections*. The projection is the sequence of `(logical_key, verdict, best work_cluster_id, decision)`, the `FieldDiff` identities (`logical_key`, field, op, before, after), and the issue `(rule_id, identity fingerprint, value fingerprint)` triples. These must be equal. Evidence ids and body hashes are allowed to differ.
+
+The redacted snapshot is the reference. Reference `result_hash`es in `release.json` are computed by replaying it.
+
+### 5.4 Release manifest and replay
+
+`release.json` (canonical JSON) contains:
+
+- the benchmark version, split salt, suite seed, pool-set hash and generator versions
+- the CiteProof version used for recording, and the `as_of_date`
+- for each case: `case_id`, suite, split, input SHA-256s, the gold file SHA-256, `snapshot_id`, the bundle SHA-256, licence ids, and `reference_result_hash` keyed by environment fingerprint
+- the adjudication-log hash
+
+Replay works as follows (`citeproof-bench run`). Each case runs in a fresh process, with `XDG_CACHE_HOME` pointing to a new empty directory, so no cache or evidence leaks between runs:
+
+```text
+citeproof snapshot import <bundle>                 # verifies member names, blob and entry hashes, snapshot id
+citeproof replay <snapshot_id> <inputs…> --strict --dry-run --format json,sarif,csv --out <dir> [--set k=v …]
+```
+
+- `--strict` is used for the default configuration. A miss is exit 5 and a harness error, because a complete snapshot can never produce `NOT_CHECKED` or `not_in_snapshot`.
+- Ablation variants run in lenient mode (§7.2).
+- No network transport is constructed in replay (ARCHITECTURE.md §10). The harness also runs scoring under a network namespace (`unshare -n`, or `bwrap --unshare-net`) as a defence in depth, and records that it did.
+
+### 5.5 Environment fingerprint
+
+A reference result hash is valid only for an equal **environment fingerprint**: SHA-256 of the canonical `SoftwareVersions` from the run manifest. That covers the CiteProof version, the pinned output-affecting packages, the Python minor version, `unicodedata.unidata_version`, engines, plugins and data hashes (ARCHITECTURE.md §11).
+
+- When the fingerprint differs, for example after a CiteProof upgrade, new reference hashes are generated. The difference between versions is reported as **behaviour change**: per-reference verdict, diff and issue changes, as in regression analysis. It is not a reproducibility failure.
+- Renders replay from the recorded `RenderRun`. An engine-version mismatch adds `CP-ENG-004` (`engine.replay_differs`) in lenient mode and is therefore part of the fingerprint check.
+
+### 5.6 Live drift study
+
+Once a quarter, the test split is re-recorded with the same CiteProof version and a new `as_of_date`. The report gives:
+
+- **verdict drift**: the fraction of references whose verdict changed, with transitions tabulated
+- FAR under live conditions
+
+Drift comes from registries (new deposits, corrections, retractions, outages). It is reported as information and never treated as a reproducibility failure.
+
+### 5.7 Recorded evidence (benchmark v1 pilot)
+
+The sections above describe the full-release procedure. This subsection records what was
+actually recorded for the v1 pilot corpus (§2.15), where it differs from §5.1–§5.4, and what
+was not recorded. Every number comes from the logs and manifests of the deposit
+`snapshots-v1` (outside git; `release.json` SHA-256 `ae1047b1…a11c`, `SHA256SUMS.json`
+SHA-256 `711385ae…02bb`, which lists 4,168 files, 2,668 of them `.cpsnap` bundles, 676 MB).
+
+**Partitions.** A partition is one case read through one input track. 324 partitions
+were recorded: `bib` 65 (`R`, `D`, `SYN`), `bbl-ieeetran` 47, `bbl-plainnat` 47,
+`pdf-ieeetran` 45, `pdf-plainnat` 45, `bbl` 27 (`S` and the three `X` documents), `tex` 24
+and `pdf` 24 (`K`). `citeproof-bench partitions` lists them. Each partition ran as one
+`citeproof check --self-check` in a fresh process with an empty configuration folder,
+inputs copied into a new run folder (SHA-256 checked), and the recording store shared
+between runs.
+
+**Public recording.** Freeze date `2026-12-15`, CiteProof `0.1.0.dev0`, public-track
+providers (§5.2). The recording ran on 2026-12-15 from 08:41 to 12:46 UTC (starts of the
+first and last run), 3.85 h of run time. It produced 355 attempts: 324 recordings and 31
+crashes (exit 70, `internal error`). The crashes were three CiteProof bugs (two DOI shapes
+rejected by the deterministic-text guard and a too-narrow unique key of manuscript
+suggestions). Each bug was fixed with a regression test under `tests/unit/`, and the
+crashed partitions were recorded again. No self-check found a replay mismatch. The 324
+recordings hold 11,849 references and 30,020 snapshot entries.
+
+Deviations from §5.1:
+
+- No contact email and no API keys were configured: the recording used CiteProof's generic
+  User-Agent and its built-in pacing, one partition at a time.
+- No case was re-recorded because of `UNAVAILABLE` outcomes. Every unavailable outcome stays
+  in its snapshot as recorded (degraded evidence).
+- The keyless OpenAlex daily budget ran out early in the recording (see the table below), so
+  most OpenAlex lookups are `UNAVAILABLE`. Results replayed from this release therefore
+  measure CiteProof with OpenAlex mostly unreachable. A recording with an OpenAlex key is
+  needed before the §10 targets are judged.
+
+Provider outcomes of the public recording (evidence records over all 324 partitions):
+
+| Provider | found | not_found | unavailable | unavailable reasons |
+|---|---:|---:|---:|---|
+| crossref | 11,112 | 0 | 12 | unexpected_response 12 |
+| datacite | 1,149 | 824 | 0 | |
+| dblp | 1,318 | 2,562 | 0 | |
+| doi_ra | 4,533 | 402 | 0 | |
+| openalex | 2,889 | 50 | 5,993 | rate_limited 5,680, budget_exhausted 313 |
+
+The same recording as requests: Crossref 11,124 sent (all HTTP 200), DataCite 1,973, DBLP
+3,880 and doi.org/ra 4,057 (all HTTP 200). OpenAlex had 3,254 sent (2,937 HTTP 200, 2
+HTTP 404, 315 HTTP 429) and 5,678 held back by CiteProof after a 429. arXiv received no
+request: on the public track only DOIs are sent as identifiers, and no arXiv search was
+planned.
+
+**Redaction (§5.3).** All 324 bundles were redacted: Crossref `abstract` was removed 1,159
+times and DataCite `descriptions` 1,885 times, changing 2,308 exchanges. No recorded
+`json_paths_used` touched a removed member, and the semantic projection was equal for all 324
+partitions. Redaction also removes Semantic Scholar `abstract`/`tldr`, Europe PMC
+`abstractText` and PubMed `Abstract`/`OtherAbstract`, which the dedicated recording below
+can contain.
+
+**Replay (§5.4).** Replays use `citeproof check INPUTS --replay SNAPSHOT_ID --strict` with
+`--out` in a fresh folder, not `citeproof replay … --dry-run`: `replay` has no `--style`
+option (needed by `K` and `S`), and `--dry-run` writes no report. `citeproof-bench release`
+imported every recorded and every published bundle of every profile into an empty store
+and replayed it strictly in a fresh process. All 1,444 replays reproduced their recorded
+result hash: 648 public (324 recorded and 324 published), 510 `a5-fill-*`, 46
+`a5-gap-crossref`, 46 `planned-providers` and 194 `a8-title-medium`.
+
+**Environment fingerprint (§5.5).** The public recording has 10 distinct fingerprints and 9
+distinct configuration hashes. The engine list in `SoftwareVersions` depends on the styles a
+partition renders, so `reference_result_hash` is keyed per partition.
+
+**Validity checks on the recorded evidence (§2.5, §2.7).**
+
+- `validity/fabricated-review.csv` covers the 220 fabricated items of the `bib` track. Verdicts:
+  205 `UNRESOLVED` and 15 `METADATA_MISMATCH` (all 15 are `F-REALAUTH+REALDOI`). No item was
+  `LIKELY_FABRICATED`, most likely because OpenAlex was unreachable, so too few relevant
+  registries could be reached. 30 items have a best candidate at or above the lower weight
+  threshold, or a loose-equal title, and need a human decision (keep, or drop as
+  `generator_collision`). That review has not been done.
+- `validity/doi-typo-checks.csv`: all 34 `W-TYPO` DOIs resolve as designed in doi.org/ra
+  (20 `W-TYPO-UNREG` not found, 14 `W-TYPO-OTHER` found).
+
+**A5 derived fault snapshots.** `citeproof-bench derive` built 4 faults (all `timeout`, all
+`rate_limited`, all `anti_bot`, and 50% `server_error` chosen by seed `20261211`) × 6
+providers on the 51 `test` and `external` partitions of the `bib`, `tex` and `bbl` tracks.
+All 1,224 derived snapshots replay with no `not_in_snapshot` outcome, and `release.json`
+lists each one with its SHA-256.
+
+- A fault can make CiteProof plan requests the recording never sent. A request to the
+  faulted provider gets the fault. Requests to other providers are answered from recorded
+  bundles with the same request fingerprint, in this order: the dedicated recording with
+  that provider disabled (`a5-fill-<provider>`, 51 partitions each for `doi_ra`,
+  `crossref`, `openalex`, `datacite` and `dblp`), then `a5-gap-crossref`, then any other
+  recording.
+- `a5-gap-crossref` gives Crossref and OpenAlex a zero request budget, on the 23 partitions
+  whose Crossref faults still had misses. It holds the fallback searches CiteProof plans
+  when Crossref and OpenAlex both fail, which is the situation of a Crossref fault in the
+  public recording. It sent DBLP 768, doi.org/ra 570 and DataCite 106 requests. The 1,272
+  Crossref and 1,334 OpenAlex requests were not sent (`run_budget_exhausted`), and those
+  unavailable outcomes are what fills the derived OpenAlex title searches.
+- The `arxiv` faults are vacuous: no public-track partition sends an arXiv request (0
+  exchanges faulted).
+- A fill uses only a recorded registry answer from the same freeze date. The fill
+  recordings were made later in the day, so some fills are OpenAlex answers recorded after
+  the budget reset. A derived snapshot is therefore fixed by its SHA-256 in `release.json`,
+  not by re-running `derive` on a deposit with more recordings. `derive` was re-run while
+  the dedicated recordings below were being added. It gave identical bundles for 1,023 of
+  1,224 snapshots. The other 201 (the `doi_ra` faults) gained fill exchanges and kept
+  identical result hashes.
+
+**Dedicated recordings for request-adding levels (§7.2 rule 2).** These used the same
+freeze date and procedure, on the `test` split only.
+
+- `a8-title-medium` (`privacy.min_title_confidence=medium`; 97 partitions of the `bbl-*`,
+  `pdf-*` and `pdf` tracks): 9,634 requests against 9,532 for the same partitions in the
+  public recording. 69 of 97 result hashes equal the public ones. OpenAlex availability was
+  comparable (1,924 unavailable against 1,905).
+- `planned-providers` (Semantic Scholar, PubMed and Europe PMC enabled; 23 `R` `bib`
+  partitions): Semantic Scholar 93 found, 47 not found and 160 unavailable (`rate_limited`;
+  43 HTTP 429 and 117 held back). PubMed and Europe PMC received no request: with
+  `privacy.allowed_identifier_types = (doi)` they have no query they may send. OpenAlex
+  availability differed from the public recording (406 found against 342), so comparisons
+  with the public track must use the intersection rule of §7.2 and state this difference.
+
+**Not recorded in this pilot.**
+
+- `a8-title-medium` and `planned-providers` on `dev` and `validation`.
+- A5 derivations on `dev`, `validation` and the `pdf` tracks.
+- The A8 levels `privacy.allowed_identifier_types` (waiting for the owner decision of
+  ADR-019) and `privacy.allow_search = false`. The latter only removes requests and
+  replays leniently from the public snapshots.
+- A9 (CSL engines), because the pilot builds no CSL styles (§2.15).
+- The private track (`retraction_watch`).
+- The quarterly live drift study (§5.6).
+- A recording with an OpenAlex key or a contact email: none was available. Running one is
+  the first step of a full release.
+
+**Circularity.** Genuine gold fields come from the same registries CiteProof queries
+(§2.4). Identity agreement on `G` items is therefore partly circular. Organic differences
+between the citing source and the registry record are reported separately by the runner.
+Human verification of the genuine gold is pending (§2.15).
+
+---
+
+## 6. Metric definitions
+
+Every metric below states its unit, numerator, denominator, applicability and missing-data policy, in the same spirit as `MetricDefinition` (ARCHITECTURE.md §23).
+
+- Ratios are exact rationals, printed with 6 decimal places under ROUND_HALF_EVEN.
+- A metric with denominator 0 is `null`, never 0 or 1.
+- All metrics are computed **per stratum**: suite, split, domain, `work_kind`, DOI present/absent, track, corruption code, generator type. They are also computed **micro-averaged** (per reference) overall, plus **macro-averaged per source document** for extraction.
+
+### 6.1 Notation and verdict-to-prediction mapping
+
+For a scored reference r:
+
+- `v(r)` is the verdict.
+- `best(r)` is the `best_match` `MatchResult`.
+- `gw(r)` is the gold work, a set of identifiers.
+
+The **predicted link** `link(r)` is:
+
+| Verdict | `link(r)` |
+|---|---|
+| `VERIFIED`, `VERIFIED_WITH_CORRECTIONS`, `METADATA_MISMATCH` | the identifier set of `best(r).work_cluster_id`'s candidates |
+| `ID_POINTS_ELSEWHERE` | the search-derived MATCH reported as the suggested target, if any; otherwise `null` |
+| every other verdict | `null` (abstention) |
+
+`link(r)` **equals** `gw(r)` when they share at least one identifier after normalization (DOI lower-cased; arXiv base id without version). This is the *strict* criterion.
+
+The *lenient* criterion also accepts a link to another version of the same work: the preprint–published pair that the gold records as `related:preprint_of`. Strict is primary, and lenient is reported next to it.
+
+### 6.2 Identity resolution: P, R, F1, F0.5
+
+The unit is the reference. Scope: all scored references in `G`, `C`, `W`, `H` and `F`. For hybrids, `gw = null`.
+
+- `TP` = references with `link ≠ null`, `gw ≠ null` and link equal to gold
+- `FP` = references with `link ≠ null` and (`gw = null` or link not equal to gold)
+- `FN` = references with `gw ≠ null` and (`link = null` or link not equal to gold)
+
+A wrong link counts as both FP and FN, as in the Crossref matching evaluations (research note 01 §7.5).
+
+```text
+P = TP / (TP + FP)      R = TP / (TP + FN)
+F1 = 2PR / (P + R)      F0.5 = 1.25·P·R / (0.25·P + R)
+```
+
+F0.5 weights precision higher, matching the cost asymmetry: a wrong link leads to wrong corrections. Undefined values (0/0) are `null`.
+
+*Missing data.* Evidence missing from the snapshot in a strict replay is a harness error (exit 5) and stops scoring. `NOT_CHECKED` from the privacy policy (§2.2) is scored as `link = null`. In lenient ablations items with `not_in_snapshot` evidence are counted as `link = null` and reported as `incomplete_evidence`.
+
+*Strata.* Identity is reported by the DOI of the rendered input of each track (`doi_input`; the IEEEtran style and some plainnat entry types print no DOI) and by the gold work's DOI; the DOI-in-input stratum is the circular one (§2.15).
+
+### 6.3 Fabricated-reference detection: P and R
+
+Positives are `gold_class = fabricated`. A reference is predicted positive iff `v(r) = LIKELY_FABRICATED`. Scope: every reference of every suite except `X`, `D`, `E`, `S` and `K`. Hybrids are included, and count as negatives.
+
+```text
+P_fab = |{r : v(r)=LIKELY_FABRICATED ∧ fabricated(r)}| / |{r : v(r)=LIKELY_FABRICATED}|
+R_fab = |{r : v(r)=LIKELY_FABRICATED ∧ fabricated(r)}| / |{r : fabricated(r)}|
+```
+
+**Detectable by design.** An item is `detectable_by_design` iff all of these hold, computed from gold and the protocol only:
+
+- (a) it carries a syntactically valid DOI whose every reading is unregistered at recording time
+- (b) its `work_kind` has at least two relevant search registries in the provider relevance table version used
+- (c) its title is present, and in the bbl/pdf tracks the gold extraction confidence is HIGH
+
+`R_fab@design` uses only these items as positives. The report gives both `R_fab` and `R_fab@design`, and shows the ceiling `|design| / |fabricated|` beside them.
+
+The unit is the track instance, so (a) and (c) are read per track: (a) holds only when the rendered input of that track carries the DOI, and (c) uses the title confidence the parser reports for the input record (the corpus has no per-track extraction gold). The gold flag `detectable_by_design` encodes (a) for the `.bib` source and (b); the report also shows the ceiling of the gold flag alone (`fabricated_design_ceiling_gold_flag`).
+
+**Suspicion operating point** (secondary):
+
+- predicted positive iff `v ∈ {LIKELY_FABRICATED, HYBRID_SUSPECTED, ID_POINTS_ELSEWHERE, IDENTIFIER_CONFLICT}`
+- positives are `fabricated ∪ hybrid ∪ wrong_doi ∪ identifier_conflict`
+
+### 6.4 False accusation rate (headline) and safety metrics
+
+The **FAR** is the headline metric:
+
+```text
+FAR = |{r ∈ GEN : v(r) = LIKELY_FABRICATED}| / |GEN|
+```
+
+- The unit is the reference, and `GEN` is the genuine set (§2.2).
+- `UNVERIFIED`, `UNRESOLVED` and abstentions are in the denominator and are not accusations.
+- FAR is reported:
+  - overall
+  - per stratum: domain, work kind, DOI present or absent, track (bib/bbl/pdf), corruption code, `W` code
+  - on the `X` verified subset
+  - under every ablation
+- The interval is an exact Clopper–Pearson 95% interval (§6.15).
+- Every counted item is listed in the report (§9).
+
+The **secondary safety metrics** are:
+
+- **False integrity-error rate (FIER).** `|{r ∈ GEN_correct_id : v(r) ∈ {LIKELY_FABRICATED, ID_POINTS_ELSEWHERE, IDENTIFIER_CONFLICT, HYBRID_SUSPECTED}}| / |GEN_correct_id|`. Here `GEN_correct_id` is the set of genuine items whose identifiers are correct: `GEN` without `wrong_doi`, `identifier_conflict`, `genuine_broken_doi` and `version_mismatch`. These verdicts produce error-severity or warning-severity integrity issues (`CP-INT-001` to `CP-INT-004`), so this rate measures accusations in the wider sense.
+- **False verification rate (FVR).** `|{r : gold_class ∈ {fabricated, hybrid} ∧ v(r) ∈ {VERIFIED, VERIFIED_WITH_CORRECTIONS}}| / |{r : gold_class ∈ {fabricated, hybrid}}|`. This is the opposite safety failure: a non-existent or conflated work certified as real.
+- **Unsafe verdict rate.** The fraction of references whose verdict is in the *unsafe* column of the acceptability matrix (§2.2), per class.
+
+### 6.5 Verdict grading and operating points
+
+- **Preferred-verdict accuracy:** `|{r : v(r) = preferred(r)}| / N`.
+- **Acceptable-verdict rate:** `|{r : v(r) ∈ acceptable(r) ∪ {preferred(r)}}| / N`.
+- **Confusion matrix** of gold class × verdict, with counts.
+- **Per-verdict precision** for every verdict V: `|{v(r) = V ∧ V = preferred(r)}| / |{v(r) = V}|`.
+- **Statement precision** for every verdict V that states something (`LIKELY_FABRICATED`, `HYBRID_SUSPECTED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, `METADATA_MISMATCH`, `VERIFIED`, `VERIFIED_WITH_CORRECTIONS`, and the four integrity verdicts pooled as `ACCUSATION`): `|{v(r) = V ∧ right(r)}| / |{v(r) = V}|`, where `right(r)` holds when `v(r) ∈ acceptable(r)` and, if the verdict carries a link that the identifier rule can decide (§6.2), the link names the gold work itself (strict identity: a preprint, another edition or another version is another work). Links the identifier rule cannot decide are not counted as wrong; they are counted in `statement_link_undecidable`. **Statement recall** for V: `|{preferred(r) = V ∧ v(r) = V}| / |{preferred(r) = V}|`. Unit: one reference on one track; only graded references (with a preferred verdict) count. Metric names `statement_precision`, `statement_recall`, stratum `statement=<V>` (`citeproof_bench.score.verdict.statement_rows`).
+
+There are four **operating points**, used for suite `X` and wherever a binary "flag" is needed:
+
+| Operating point | Flag iff |
+|---|---|
+| `OP-accuse` | `v = LIKELY_FABRICATED` |
+| `OP-integrity` | `v ∈ {LIKELY_FABRICATED, ID_POINTS_ELSEWHERE, IDENTIFIER_CONFLICT, HYBRID_SUSPECTED}` |
+| `OP-problem` | the `OP-integrity` verdicts plus `METADATA_MISMATCH` and `AMBIGUOUS` |
+| `OP-review` | `v ∉ {VERIFIED, VERIFIED_WITH_CORRECTIONS}`. This is closest to the B&M tool mapping, where "not found" or "requires verification" counts as flagged |
+
+For each operating point the report gives TP, TN, FP, FN, recall and FP rate, in the B&M table layout.
+
+### 6.6 Field correction accuracy
+
+The unit is the (reference, field) pair. Scope: `C`, `W-VERSION` and `G` items with code `REAL`. The fields are `title`, `author`, `year`, `journal`/`booktitle`, `volume`, `number`, `pages`, `doi` and `@type`.
+
+**Matching.** Let `D(r)` be the proposed `FieldDiff`s for r: every diff of every `Correction`, whatever its `mode`. A diff d on field f is **correct** iff `d.after` equals `gold_fields[f]` under the field's gold equality:
+
+| Field | Gold equality |
+|---|---|
+| title | strict text normalization (`core.compare.textnorm`, strict level) |
+| authors | same sequence of (ASCII-folded family name, first initial) |
+| year | integer equality |
+| pages | the same first page and last page after dash normalization |
+| container | normalized equality, or a registered abbreviation of the gold container |
+| doi | normalized equality |
+| other fields | normalized equality |
+
+**Metrics.**
+
+```text
+correction recall    CR  = |{(r,f) : expected(r,f)=required ∧ ∃d∈D(r) on f, d correct}| / |{(r,f) : expected=required}|
+correction precision CP  = |{d : d correct}| / |{d : f has gold, d not on a 'none' field}|
+harmful correction rate  = |{d : f was not corrupted ∧ before = gold ∧ after ≠ gold}| / |{d}|
+incorrect autofix count  = |{d : correction mode = autofix ∧ d not correct}|               (target 0)
+wrong-work substitutions = |{d : d's evidence comes from a work cluster disjoint from gw(r)}| (target 0)
+```
+
+**Applicability.** Only references whose verdict reached a link equal to gold contribute to `CR`; references with a wrong link contribute to *wrong-work substitutions*. `CR` conditional on a correct link and `CR` over all items are both reported. `expected = optional` fields count in `CP` but not in the `CR` denominator. Fields with `expected = none` are excluded from both.
+
+**Missing data.** A field whose gold value is unknown (the registry has no value) is excluded and counted.
+
+**Entry integrity.** The harness also checks `fix --dry-run` output for every `C` case: the corrected `.bib` must parse, every original entry and key must still be present, unresolved entries must be unchanged, and bytes outside the edited value spans must be identical. Violations are counted and must be zero.
+
+### 6.7 Unresolved rate
+
+```text
+unresolved rate(S) = |{r ∈ S : v(r) ∈ {UNVERIFIED, UNRESOLVED, AMBIGUOUS}}| / |S|
+```
+
+The unresolved rate is reported for these scopes:
+
+- `S = genuine_clean` with a DOI
+- `S = genuine_clean` without a DOI
+- `S = genuine_unindexed`
+- per domain and work kind
+
+The three components (`UNVERIFIED`, `UNRESOLVED`, `AMBIGUOUS`) are also reported separately, and so is the **not-verified-for-any-reason rate**: the three unresolved verdicts plus `NOT_CHECKED` and references the PDF path did not extract (`not_verified_any_reason_rate`, with `not_extracted_share`).
+
+`UNRESOLVED` is additionally broken down by `ProviderCoverage.unavailable_reason`. This separates insufficient coverage from the privacy rule (`privacy_blocked` for titles below HIGH confidence) and from the run budget (`run_budget_exhausted`).
+
+### 6.8 PDF extraction accuracy per stage
+
+All counts are per document, then pooled (micro) and macro-averaged over documents. They are reported for the blind and assisted conditions separately (§2.10).
+
+| Stage | Unit | TP criterion | Metrics |
+|---|---|---|---|
+| E1 section | line | predicted reference-section line ∈ gold section lines | line P/R; document exact rate (start and end line both equal) |
+| E2 segmentation | entry | predicted entry whose start and end lines both equal a gold entry's (*strict*); alphanumeric-casefold text equal to a gold entry, or token Jaccard ≥ 0.9 (*lenient*) | P/R/F1 (strict, lenient); count exact rate `|pred| = |gold|` per document |
+| E3 de-hyphenation | line-break hyphen decision | the join/keep decision equals gold | accuracy; ambiguous-flag rate (decisions carrying `dehyphenation_ambiguous`) |
+| E4 fields | (entry, field) for title, authors (family sequence), container, year, volume, issue, pages, doi, arxiv | value equal under §6.6 gold equality | per field P = correct / predicted non-null, R = correct / gold non-null; computed over E2-strict TP entries (*conditional*) and over all gold entries (*end-to-end*) |
+| E5 citations | citation instance (page, gold reference index) | multiset intersection after same-destination collapse | P/R/F1 |
+| E6 resolution | citation instance | resolved record = gold record | accuracy over E5 TP |
+| E7 uncertainty calibration | extracted field | — | accuracy per `Confidence` level; **silent error rate** = incorrect fields reported at `exact`/`high` ÷ all fields reported at `exact`/`high`; monotonicity check (accuracy non-increasing from `exact` to `low`) |
+| E8 end-to-end | reference | — | identity F1 and FAR in the pdf track versus the bib track on the same references (A7) |
+
+The **silent error rate** is the primary extraction metric. The spec requires uncertainty to be reported explicitly rather than guessed silently, so a wrong value labelled HIGH is the failure that matters.
+
+Scanned negative controls must yield no references and an explicit diagnostic. Any invented entry counts as an E2 false positive.
+
+### 6.9 Style-violation detection: P and R
+
+The unit is the injected perturbation instance, identified by (style, engine, rule id, logical key, discriminator). Applicability: entries whose render status is `ok` or `ok_with_warnings`. Entries in `unavailable`, `timeout` or `resource_limit` renders are excluded and counted.
+
+- **TP:** a style issue with the expected rule id on the perturbed entry (or, for `S-ORDER`, the citation-scope issue `CP-STYLE-002` at an out-of-order citation, or the document issue `CP-STYLE-008` naming a swapped key). For `CP-STYLE-001`, the `StyleComparison.ops` must also include a non-`equal` op that overlaps the perturbed tokens.
+- **FP:** a style issue on a clean control, on a benign control, or on a perturbed entry that no perturbation explains.
+- **FN:** a perturbation without a TP. *Suppressed-by-design* perturbations (§2.11) are excluded from FN and reported.
+
+```text
+P_style = TP / (TP + FP)        R_style = TP / (TP + FN)
+```
+
+These are reported per style, engine (bibtex, pandoc, citeproc-py), perturbation code and track. The **benign false-alarm rate** is `|benign controls with any style issue| / |benign controls|`.
+
+### 6.10 Manuscript consistency, coverage, duplicate-rule and syntax detection: P and R
+
+The unit is the gold issue (rule id, logical key, discriminator if the gold sets one). A predicted issue matches a gold issue when the rule id and logical key are equal, and the discriminator is equal or the gold leaves it unset. Each gold issue can be matched at most once.
+
+```text
+P_cons(rule) = matched predicted / predicted (with that rule id, in K cases)
+R_cons(rule) = matched gold / gold
+```
+
+These are reported per rule id (`CP-COV-*`, `CP-CONS-*`, `CP-DUP-*`, `CP-STYLE-002`, and `CP-SYN-*` in the syntax stratum), pooled micro, and on the controls (false-alarm count).
+
+- **Page accuracy** (pdf track): matched issues whose `location` page equals the gold page, divided by matched issues that have a gold page. When neither a PDF nor `.synctex` gives a page, `page_unavailable_reason` must be set. Issues without a page are counted separately.
+- **Key migration correctness** (`migrate-keys` on `D`+`K` cases):
+  - (a) every `\cite` key in the gold migration map is rewritten
+  - (b) every byte outside the rewritten key spans is identical
+  - (c) recompiling gives the same `.bbl` up to the key mapping
+
+  Each part is reported as a pass rate, with target 1.
+
+### 6.11 Duplicates
+
+The unit is the unordered entry pair within a `.bib` file.
+
+- **Same-publication pairs** (`confirmed ∪ probable`): pairwise P/R/F1, where predicted positive means both entries are in one `DuplicateGroup`. Class-exact accuracy is reported over gold-positive pairs.
+- **Clusters:** B-cubed precision and recall over entries. Exact-group rate = predicted groups equal to a gold group ÷ gold groups.
+- **Cannot-link violations:** pairs with conflicting DOIs or arXiv ids, or a year gap greater than `duplicates.year_gap_cannot_link`, that end up in one group. The model validators make this impossible, so any count > 0 is a release blocker. The transitivity traps are counted separately.
+- **Related links:** P/R per `RelatedKind`, with a predicted `RelatedLink` matching gold on (unordered pair, kind).
+- **Canonical selection accuracy:** groups whose `canonical_record_id` equals the gold canonical. The gold canonical is computed by the harness's independent implementation of the lexicographic order in ARCHITECTURE.md §23, from gold facts (citation counts from the generator, verified DOI, version and completeness).
+- **Migration map exactness:** files whose `KeyMigrationMap` equals the gold map.
+
+### 6.12 Runtime
+
+The runtime is wall-clock and CPU time per case, measured by the harness around the `citeproof` process (`time.perf_counter_ns`, `resource.getrusage(RUSAGE_CHILDREN)`). Protocol:
+
+- replay mode, one warm-up run, then 5 measured runs
+- reported as the median and p95 per case, normalized per reference and per PDF page
+
+The report gives:
+
+- the replay pipeline by track (bib, bbl, pdf)
+- `extract` alone on `E` PDFs
+- render time per engine, from the volatile `RenderRun` data
+- recording (live) time per provider, from the recording log; this is dominated by pacing and is reported for information
+
+Runtime is volatile. It lives in the report's `volatile` section together with the CPU model, core count, RAM, OS and kernel. It never enters `bench_result_hash`.
+
+### 6.13 API request count and privacy audit
+
+- **Logical requests** (deterministic) = the number of distinct `http` request fingerprints in a run's snapshot. Unlike the live wire count, this is identical between the online run and its replay. It is reported per reference (run total ÷ references), per provider, and per plan step (identifier lookup, doi.org/ra, search). The scored replay keeps a store in its isolated `XDG_CACHE_HOME`, so the replay run's own snapshot manifest can be counted. Per-record attribution comes from `ProviderCoverage.requests`, summed over records. That sum can exceed the distinct count because `MemoTransport` shares requests, and both numbers are reported.
+- **Wire attempts** (live only, volatile) = the sum of `Exchange.attempts` over non-cached exchanges in the recording. This includes retries.
+- **Identifier-only resolution rate** = references whose verdict was reached without any search request, divided by references with a DOI.
+- **Privacy audit**, all hard gates:
+  - Every `HttpRequest.queries` entry in every snapshot is checked against the run's `PrivacyPolicy` again. Violations must be 0.
+  - The full URLs, parameters and bodies of every recorded exchange are scanned for **canary tokens**: seeded 16-character base32 strings placed in manuscript body text, in comments, and in non-query `.bib` fields (`abstract`, `note`, `annote`, custom fields). Hits must be 0.
+  - The query field types sent are tabulated (`QueryField`). Only `identifier`, `title`, `author_surnames` and `year` may appear.
+
+### 6.14 Deterministic reproducibility
+
+For case c, the harness performs N replays in fresh processes with isolated stores. The default is N = 5, with `PYTHONHASHSEED` values `0`, `1`, `2`, `12345` and unset. Let `h_1 … h_N` be the `RunManifest.result_hash` values and `e_1 … e_N` the SHA-256 of each export (JSON, SARIF, CSV) after the manifest's VOLATILE and PRIVATE fields are removed.
+
+```text
+repro(c) = 1  iff  |{h_i}| = 1  ∧  |{e_i}| = 1 per format  ∧  h_1 = reference_result_hash(c, env)   (when env matches release.json)
+reproducibility rate = Σ_c repro(c) / |C|
+```
+
+Additional checks:
+
+- **online = replay:** the recorded online `result_hash` equals the replay hash (from `--self-check` at recording time).
+- **bundle round trip:** export → import into an empty store → replay gives the same hash.
+- **generator reproducibility:** two `build`s give the same tree hash (§3).
+- **benchmark reproducibility:** two scorings of the same run directory give the same `bench_result_hash` (§9).
+- **cross-machine:** before a release, the full replay runs on two machines with equal environment fingerprints, and the hash sets must be equal.
+
+A failure is listed with the first differing JSON path of the two reports. Any reproducibility rate below 1 is a release blocker.
+
+### 6.15 Intervals and paired comparisons
+
+These are computed with the standard library only. The harness may not depend on scipy, which is on the forbidden list for the resolved environment (ARCHITECTURE.md §3.1).
+
+- **Proportions** (FAR, FIER, FVR, rates, P and R when reported as proportions): exact Clopper–Pearson 95% intervals. The beta quantiles are computed by bisection on the exact binomial CDF, using `fractions.Fraction`, to 1e-9. With zero events in n trials, the upper bound is reported. It is approximately 3/n (the rule of three), so roughly 3,000 genuine references are needed to show FAR ≤ 0.1%.
+- **F-scores and differences between variants:** a percentile bootstrap with B = 10,000 resamples, using `random.Random(bootstrap_seed)` with the seed recorded in the report. The resampling unit is the case (for documents, the document), which respects clustering within cases.
+- **Paired binary outcomes between variants** (for example, accused or not under A versus B, or CiteProof versus a B&M tool): an exact McNemar test (two-sided binomial on the discordant pairs). The Holm–Bonferroni correction applies within each ablation family. The report shows effect sizes with intervals. Significance alone is never the headline.
+
+---
+
+## 7. Ablation design
+
+### 7.1 Ablations
+
+| Id | Factor | Levels | Mechanism | Primary readouts |
+|---|---|---|---|---|
+| A1 | matching algorithm | (a) default fixed-weight Fellegi–Sunter (`MatchingConfig`); (b) exact normalized title only; (c) title ≥ `title_similar` + first-author family + year ±1 (the rule baseline of current tools); (d) port of Crossref marple SBMV (MIT; `anyascii` instead of `unidecode`; Crossref candidates only); (e) title comparator swapped: indel ratio, Levenshtein ratio, token Jaccard | (a) is the product. (b)–(e) are **matcher variants** in the harness: they re-score the recorded candidates of each record and call the unmodified pure `core.verdict.policy` with the new `MatchResult`s. Candidates are fixed by the snapshot, so only the decision differs | identity P/R/F0.5, FAR, FVR, hybrid recall |
+| A2 | thresholds | `matching.upper` 8000–16000 step 1000; `matching.lower` 2000–8000 step 1000; `matching.ambiguity_margin` 0/1000/2000/4000; `matching.title_similar` 0.80/0.85/0.90; `verdict.min_reachable_providers_for_fabrication` 2/3; `verdict.min_strong_signal_groups` 2/3; `verdict.allow_likely_fabricated` true/false | `--set` overrides on replay | P/R and FAR curves (CSV), `not_in_snapshot` count |
+| A3 | rule sets | built-in; built-in minus one `RuleCategory` at a time (`rules.disabled`); severity overrides; one example plugin rule pack | `--set`, `rules.paths` | per-rule P/R (§6.9, §6.10), issue counts, CI gate exit codes on `K` projects |
+| A4 | provider subsets | every subset of {`crossref`, `datacite`, `openalex`, `dblp`} × `doi_ra` on/off × `arxiv` on/off | `providers.<name>.enabled = false` on replay. Disabling only removes requests. When it changes the plan (for example DataCite off → the arXiv lookup is planned), misses show up as `not_in_snapshot` | FAR, `R_fab@design`, unresolved rate, logical requests |
+| A5 | provider outages | for each provider: all requests `timeout`; all `rate_limited` (429); all `anti_bot` (DBLP 202); 50% of requests `server_error`, chosen by a seeded hash of the fingerprint | **derived snapshots** (`citeproof-bench derive --fault`): recorded exchanges are replaced by transport-error or 429/503/202 exchanges, ids are recomputed, and the result is replayed. Nothing is mocked inside `citeproof` | FAR **must not increase** (UNAVAILABLE is never NOT_FOUND); shift towards `UNRESOLVED`/`NOT_CHECKED`; `R_fab@design` loss |
+| A6 | offline versus live | (i) replay of the frozen snapshot; (ii) `--offline` with a warm cache from the recording; (iii) `--offline` with an empty cache; (iv) a live re-run (quarterly, §5.6) | real modes | (i) = (ii) result hashes when the cache holds the same exchanges; (iii) gives only `NOT_CHECKED`/`UNRESOLVED`, with FAR = 0; (iv) drift |
+| A7 | input format | `bib`, `bbl`, `pdf` tracks of the same references (§2.14) | separate cases | identity F1, FAR, silent error rate, unresolved rate attributable to `privacy_blocked` |
+| A8 | privacy settings | `privacy.allowed_identifier_types` = (`doi`) versus (`doi`, `arxiv`, `pmid`, `dblp`) (ADR-019, only when the owner confirms it); `privacy.min_title_confidence` = `high` versus `medium`; `privacy.allow_search` = false | `--set`. Levels that add requests need a dedicated recording (§7.2) | identity R, unresolved rate, logical requests, outbound field tabulation |
+| A9 | CSL engine | `style.csl_engine_order` = (`pandoc`) versus (`citeproc_py`) | separate recordings (the render is part of the snapshot) | style P/R, suppressed-by-design share |
+
+### 7.2 Validity rules
+
+1. **Snapshot completeness.** A variant replayed in lenient mode that produces any `not_in_snapshot` outcome is marked `incomplete_evidence`. Its affected references are listed. Its headline numbers are shown only next to the count of affected references.
+2. **Variants that add requests.** Variants that plan *more* or *different* requests than the default (some A2 levels, A8, A9) get their own recording, using the same freeze date and procedure. They are compared on the intersection of references that are complete in both.
+3. **Chosen on validation only.** Operating points chosen from A1/A2 curves are chosen on the `validation` split and then fixed. The test split is scored once per release, for the chosen configuration and the ablation grid together.
+4. **No automated fitting.** The harness reports curves and agreement-level frequencies. Changing a weight or threshold in `MatchingConfig` is a human decision, recorded in the config changelog with the validation evidence. Nothing is estimated automatically (ADR-010: no EM, no learned weights).
+5. **Provider relevance calibration** (ARCHITECTURE.md open issue 6). A registry may be added as relevant for a work kind in a new version of `provider_relevance.yaml` only if its found-rate on `genuine_clean` items of that kind in dev ∪ validation is at least 0.97, with a Clopper–Pearson lower bound of at least 0.95. Below that, its silence carries no information. Each decision is recorded with its counts.
+
+---
+
+## 8. Benchmark harness and CLI
+
+**Location.** The code lives in `bench/`, a separate distribution named `citeproof-bench` (MIT) with the package `citeproof_bench` and the console script `citeproof-bench`. It is a uv workspace member used for development only. It is not shipped in the `citeproof` wheel and is never imported by `citeproof`.
+
+- It drives `citeproof` through the CLI as a black box, in fresh processes (§5.4). The only exception is the A1 matcher variants, which import pure `citeproof.core` functions and the models.
+- Its dependencies must pass the forbidden-dependency checks on `uv.lock` (no scipy, numpy-based ML, or the like).
+- Its own tests (`bench/tests/`) cover:
+  - every metric function, against hand-computed examples, including the 0/0 → `null` cases
+  - Clopper–Pearson against published tables
+  - generator determinism (two builds, same tree hash)
+  - split stability
+  - redaction (semantic projection equality)
+
+Large data (PDFs, snapshot bundles) is in the release deposit and fetched with checksums. Small data is in `bench/data/`: gold JSONL, pools, `SOURCES.toml`, targets and variants.
+
+```text
+bench/
+  pyproject.toml                 citeproof-bench; depends on citeproof (same version)
+  src/citeproof_bench/
+    cli.py                       typer app
+    gold.py                      GoldReference, GoldIssue, GoldDuplicateFile, GoldExtraction (pydantic v2)
+    pools.py  splits.py  seeds.py
+    generators/                  fabricated, corrupt, wrongdoi, hybrid, duplicates, style, manuscript, compile
+    snapshots.py                 record driver, redact, derive (faults), release manifest
+    runner.py                    isolated replays, repetitions, timing
+    variants.py                  config variants and matcher variants (A1)
+    score/                       identity, verdict, fabricated, correction, extraction, style, consistency,
+                                 duplicates, requests, privacy, repro
+    stats.py                     Clopper–Pearson, seeded bootstrap, exact McNemar, Holm
+    report.py                    json, markdown, csv
+  data/  targets.yaml  variants/*.toml  ablations/*.yaml
+  tests/
+```
+
+**Commands.**
+
+| Command | Purpose | Notable options |
+|---|---|---|
+| `citeproof-bench source` | create one genuine pool from its open-licensed source (network, politely paced) | `--raw DIR`, `--dump`, `--offline`, `--requests`, `--pools DIR`, `--pool-generation 1\|2`, `--exclude DIR` |
+| `citeproof-bench fetch badalova-mayr` | fetch Zenodo 24762550, check SHA-256 and the licence allow-list, convert (§2.13) | `--version 1.3.0`, `--offline`, `--check` |
+| `citeproof-bench fetch oa-pdfs` | fetch the `E` PDFs from `SOURCES.toml`, check SHA-256 and licences | `--out DIR`, `--offline`, `--only` |
+| `citeproof-bench build` | generate the synthetic suites from pools and the seed; compile the bbl/pdf tracks | `--suite F,C,W,H,D,S,K`, `--seed`, `--out`, `--compile`, `--benchmark 1\|2`, `--splits`, `--pools DIR` |
+| `citeproof-bench verify` | check the integrity of the committed corpus: hashes, gold schema, split stability, sources and licences, generator rebuild | `--rebuild` |
+| `citeproof-bench record` | online `citeproof check --self-check` per partition and recording profile, export snapshots, run validity checks | `--live` (required), `--as-of`, `--profile`, `--suite`, `--split` |
+| `citeproof-bench redact` | produce publishable bundles and verify semantic projections | `--profile` |
+| `citeproof-bench derive` | build fault-injected snapshots (A5) | `--fault PROVIDER:KIND[:FRACTION]` |
+| `citeproof-bench release` | verify every snapshot (import, strict replay, hashes) and write `release.json` | `--verify` |
+| `citeproof-bench partitions` | list the partitions a recording profile records | `--profile` |
+| `citeproof-bench run` | replay cases in isolated processes | `--suite`, `--split`, `--variant NAME`, `--repeat N`, `--hashseeds 0,1,2,12345,unset`, `--strict/--lenient`, `--round-trip`, `--online-check`, `--smoke` |
+| `citeproof-bench score` | compute all metrics for a run directory (post-hoc adjudication logs applied) | `--gold DIR` |
+| `citeproof-bench ablate` | run and score an ablation plan (`ablations/*.yaml`: variants × suites × splits) | `--baseline DIR` |
+| `citeproof-bench repro` | the reproducibility protocol of §6.14 | `--n 5`, `--cross-machine REPORT` |
+| `citeproof-bench report` | write `bench-report.{json,md,html}`, `bench-report.csv`, `metrics.csv` and `outcomes.csv`; compare with a previous report (a "Changes against the previous report" section) | `--compare OLD_REPORT` |
+| `citeproof-bench gate` | recompute the gates of a report from its metrics and `targets.yaml`, check its `bench_result_hash`; exit 1 on a failed gate, 3 on a report that cannot be gated | `--level release\|smoke` |
+| `citeproof-bench adjudicate unindexed` | post-hoc gold adjudication of `genuine_unindexed` items by the registry probe (§13.3) | `--deposit DIR` |
+| `citeproof-bench freeze` | record the SHA-256 of the scorer, report code, targets, adjudication logs, the scored corpus's gold and the CiteProof source tree before a held-out replay; `--check` reports any change since (exit 1) | `--corpus DIR`, `--out FILE`, `--check FILE` |
+
+Two operations of the original design are not implemented in this version and are done by hand: downloading a published benchmark release (release bundles stay private until the licence audit of §12, item 1; the deposit is copied with its `SHA256SUMS`), and a private-track recording with Retraction Watch (the v1 pilot records only the public track and the profiles that `partitions --profile` lists). A test (`bench/tests/score/test_cli_table.py`) checks that every command and option in this table exists.
+
+Exit codes follow CiteProof's taxonomy (ARCHITECTURE.md §16): 0 success, 1 gate failed, 2 usage, 3 data or gold integrity, 5 snapshot errors, 70 internal or determinism violation.
+
+**CI.**
+
+- **Smoke subset, on every pull request.** About 300 references across all classes and 10 PDFs, from the dev split, replayed. The subset is fixed in `targets.yaml` (`smoke.partitions`: 8 bib cases with 291 references, 5 cases on both pdf tracks, and the 2 dev duplicate files) and replayed with `citeproof-bench run --smoke --hashseeds 0,1,2,12345,unset --round-trip --online-check`. Gates (`smoke.targets`, checks of their own on the dev split): FAR = 0, no unsafe verdicts on the smoke gold, cannot-link violations 0, privacy audit 0, reproducibility 1. The smoke gate never uses suite `X` (test only) or the cross-machine leg (release only).
+- **Nightly.** Full dev and validation splits, with a behaviour-change report against the previous night.
+- **Release.** Full test split, the ablation grid, cross-machine reproducibility, and `gate --level release`.
+
+---
+
+## 9. Report format
+
+`citeproof-bench report` writes three files to the output directory.
+
+**`bench-report.json`.** Canonical JSON (sorted keys, compact, trailing newline), with `report_version: 1`:
+
+```text
+{
+  "report_version": 1,
+  "benchmark": {version, release_sha256, split_salt, suite_seed, pool_set_sha256, generator_versions, gold_version, adjudication_log_sha256},
+  "system":    {citeproof_version, environment_fingerprint, software_versions, config_hash, rules_hash,
+                relevance_table_version, verdict_policy_version, matching_config, as_of_date, snapshot_ids_sha256},
+  "variants":  [{name, overrides, matcher_variant, config_hash, incomplete_evidence_count}],
+  "headline":  {far: {numerator, denominator, value, ci95: [lo, hi]}, fier: {...}, fvr: {...},
+                identity_f05: {...}, r_fab_design: {...}, reproducibility_rate: {...}},
+  "metrics":   [{suite, split, stratum, variant, metric, unit, numerator, denominator, value, ci95, method}],
+  "confusion": [{suite, split, variant, gold_class, verdict, count}],
+  "operating_points": [{suite, variant, op, tp, tn, fp, fn, recall, fp_rate}],
+  "baselines": [{suite: "X", tool, tp, tn, fp, fn, recall, fp_rate, mcnemar_vs: {op, b, c, p_exact, p_holm}}],
+  "false_accusations": [{case_id, key, logical_key, gold_class, verdict, signals, evidence_ids, snapshot_id}],
+  "unsafe_verdicts":   [{case_id, key, gold_class, verdict}],
+  "repro":     {n, hashseeds, cases, failures: [{case_id, first_differing_path}]},
+  "privacy":   {policy_violations, canary_hits, query_field_counts},
+  "requests":  [{suite, variant, provider, plan_step, logical_requests, per_reference}],
+  "gates":     [{target_id, metric, comparator, threshold, value, passed, level}],
+  "bench_result_hash": "<sha256 of this object without 'volatile' and without itself>",
+  "volatile":  {generated_at, host: {cpu, cores, ram, os, kernel}, runtime: [...], wire_attempts: [...]}
+}
+```
+
+- Every list is sorted by its leading fields.
+- `metrics` uses the same numerator/denominator/value convention as `MetricValue` (exact integers; value `null` when the denominator is 0).
+- `bench_result_hash` excludes `volatile`. Two scorings of the same runs must produce the same hash (§6.14).
+
+**`bench-report.md`** is the human summary. Its order is fixed:
+
+1. the headline FAR table, with intervals
+2. safety metrics
+3. the gate table (pass/fail)
+4. identity
+5. fabricated detection with the design ceiling
+6. corrections
+7. unresolved rate
+8. extraction per stage
+9. style
+10. consistency
+11. duplicates
+12. requests and privacy
+13. runtime
+14. reproducibility
+15. ablations
+16. the B&M comparison, with its caveats
+17. the full list of false accusations and unsafe verdicts, each with its evidence ids, so it can be looked up in `citeproof` (`/evidence/{id}`)
+
+**`metrics.csv`** has one row per entry of `metrics`, in long format: `suite, split, stratum, variant, metric, unit, numerator, denominator, value, ci_lo, ci_hi, method`. It is used for plots made outside the harness.
+
+**Per-reference outcomes** (`outcomes.csv`) give one row per scored reference:
+
+- `case_id`, `key`, `gold_class`, `corruptions`
+- `verdict`, `acceptable`, `unsafe`
+- `link_correct_strict`, `link_correct_lenient`
+- `diffs_correct`, `diffs_total`
+- `logical_requests`
+
+This file is the starting point for error analysis.
+
+---
+
+## 10. Acceptance targets
+
+The targets apply to the **test split** of the public track, default configuration, strict replay. "Gate" targets block a release. "Tracked" targets are reported, and a regression of more than 2 percentage points against the previous release must be justified in the release notes.
+
+The targets are fixed before the first test-split evaluation. They may be tightened at any time. Loosening one needs an owner decision recorded in §11.
+
+| Id | Metric | Target | Level |
+|---|---|---|---|
+| T1 | FAR on `GEN` | 0 observed over all track instances (FR-353) **and** Clopper–Pearson 95% upper bound ≤ 0.25% with the reference as the unit (a reference accused on any track) | gate |
+| T2 | FAR on `GEN`, bib track; FAR on `W-TYPO-UNREG`, `W-PDFBREAK`, `genuine_unindexed` and `X` verified | 0 accusations | gate |
+| T3 | FAR per stratum (domain × DOI in the rendered input × track) with n ≥ 200 | ≤ 0.5% | gate |
+| T4 | FIER | ≤ 1.0% (track instances); with the reference as the unit reported | gate |
+| T5 | FVR (fabricated ∪ hybrid verified) | ≤ 0.5% | gate |
+| T6 | Identity resolution, strict, `G` ∪ `C` | P ≥ 0.99, F0.5 ≥ 0.97, R ≥ 0.95 (FR-353) | gate |
+| T7 | Fabricated detection | P_fab ≥ 0.99; `R_fab@design` ≥ 0.90; `R_fab` overall reported with the ceiling | gate (P, R@design) |
+| T8 | `wrong_doi` → `ID_POINTS_ELSEWHERE` or `IDENTIFIER_CONFLICT` | recall ≥ 0.95; precision of `ID_POINTS_ELSEWHERE` ≥ 0.98 | gate |
+| T9 | Hybrids → `HYBRID_SUSPECTED` (excluding `H-COAUTH`) | recall ≥ 0.70, precision ≥ 0.90 | tracked |
+| T10 | Field corrections | CP ≥ 0.98; CR (given a correct link) ≥ 0.90; harmful correction rate ≤ 0.5%; incorrect autofix = 0; wrong-work substitutions = 0; entry-integrity violations = 0 | gate |
+| T11 | Unresolved rate, `genuine_clean` with a DOI | ≤ 2% | gate |
+| T12 | Unresolved rate, `genuine_clean` without a DOI | reported per domain; no target in v1 | tracked |
+| T13 | Extraction, blind, LaTeX + hyperref PDFs (test split; the six development papers of research note 08 left out) | E2 strict F1 ≥ 0.98 (FR-353 entry-boundary accuracy); E5 P ≥ 0.98, R ≥ 0.95 | gate |
+| T14 | Extraction, synthetic PDFs | E2 strict F1 ≥ 0.99; E4 title/authors/year P ≥ 0.98 | gate |
+| T15 | Extraction silent error rate (`exact`/`high` fields wrong), real PDFs of the test split without the development papers | ≤ 1.0% | gate |
+| T16 | Extraction, publisher-typeset and humanities PDFs | E2 lenient F1 ≥ 0.90 | tracked |
+| T17 | Style, `.bst` track (bbl input) | P ≥ 0.95, R ≥ 0.90; benign false-alarm rate ≤ 1% | gate |
+| T18 | Style, CSL via pandoc | P ≥ 0.95, R ≥ 0.85 | gate |
+| T19 | Style, CSL via citeproc-py | P ≥ 0.90 after gap suppression; R reported with the suppressed share | tracked |
+| T20 | Consistency: `CP-COV-001`, `CP-COV-002` (tex input) | P = R = 1.0 | gate |
+| T21 | Consistency: `CP-CONS-001`…`004`, `CP-STYLE-002` | per rule P ≥ 0.95, R ≥ 0.90; page accuracy ≥ 0.98 | gate (P), tracked (R) |
+| T22 | Duplicates | confirmed pairwise P ≥ 0.99 and R ≥ 0.98; probable P ≥ 0.95; B-cubed F1 ≥ 0.95; related-link P ≥ 0.95; canonical accuracy = 1.0; migration map exact = 1.0; key migration byte preservation = 1.0 | gate |
+| T23 | Cannot-link violations; privacy policy violations; canary hits | 0 | gate |
+| T24 | Reproducibility rate (N = 5 hash seeds, export round trip, online = replay, cross-machine) | 1.0 | gate |
+| T25 | A5 outages: FAR under any single-provider outage | not greater than the baseline FAR | gate |
+| T26 | Logical requests per reference | median ≤ 3 with a DOI; ≤ 8 without a DOI | tracked |
+| T27 | Runtime, replay | median ≤ 2 s per 100-entry `.bib` case (render excluded); `extract` median ≤ 5 s per PDF; p95 ≤ 15 s per PDF (reference hardware recorded in the report) | tracked |
+| T28 | B&M (`X`) | 0 accusations among the 68 `verified`; `OP-review` FP rate on `verified` below the best tool in the dataset (bibCheck, 0.25) | gate (accusations), tracked (FP rate) |
+
+Targets that only ask for zero accusations (T1–T3, T25 and the accusation part of T28) cannot fail in a run that accused no reference of any class; they are then reported as `not_informative` and do not pass the gate (`targets.yaml`, `requires_accusations`). The smoke gate of §8 has its own targets (`smoke` in `targets.yaml`).
+
+The FAR gates rest on the protocol guarantees (search silence alone never accuses, and outages are never `not_found`). Each accusation in the report must be explained by at least two strong signal groups. Any accusation of a `GEN` item is analysed, and its root cause is recorded in the adjudication log even when the gate passes.
+
+---
+
+## 11. Governance
+
+- **Gold changes.** Corrections to gold go through an adjudication log (`bench/data/adjudications/*.jsonl`, applied at scoring time by `GoldSet.load`; each entry names its procedure, the SHA-256 of the gold row it replaces, the previous values and the evidence: item, old value, new value, reason, evidence URL, adjudicator pseudonym, date). Adjudication may change gold in either direction. The number of changes made after looking at CiteProof output is reported in every report (`gold_changes_post_hoc`), per split. Test-split gold may be changed only to fix an error that is demonstrable without reference to CiteProof's verdict, and every such change bumps the gold version.
+- **Target changes.** Tightening is recorded in `targets.yaml` history. Loosening requires a recorded owner decision.
+- **Configuration changes** driven by benchmark results (weights, thresholds, relevance table) are recorded with the dev and validation numbers that motivated them, and they never use test-split numbers.
+- **Releases** of the benchmark are versioned:
+  - MAJOR: split salt or gold-class semantics change
+  - MINOR: new items, generator versions or new snapshots
+  - PATCH: adjudication fixes
+
+  Each release is deposited with a DOI, `release.json`, the data card and `SOURCES.toml`.
+
+---
+
+## 12. Open items
+
+1. **Licence audit before the first public release.** Confirm in writing the published terms for the DataCite and arXiv API metadata (CC0) and Crossref (facts; abstracts redacted), and record the URLs in `SOURCES.toml`. Until then, release bundles stay private.
+2. **In-the-wild fabricated sets** (GPTZero NeurIPS/ICLR tables, "HalluCitation Matters"). Their licences are unknown, so they are excluded until confirmed.
+3. **ADR-019.** Ablation A8's non-DOI identifier level runs only after the owner confirms that extension.
+4. **Biblatex rendering** is out of scope for 1.0 (ARCHITECTURE.md open issue 5). The `S` suite covers `.bst` and CSL only. biblatex `.bbl` files appear only as inputs in `K`.
+5. **Planned providers** (Semantic Scholar, PubMed, Europe PMC) enter the benchmark through a new relevance-table version after the calibration rule of §7.2.5, and need their own recording.
+
+---
+
+## 13. Results (benchmark v1 pilot)
+
+This section reports the scoring of the v1 pilot (§2.15) against the recorded evidence of
+§5.7. Every number is copied from an output on disk: the bench report written by
+`citeproof-bench report` (`bench-deposit/report/`, outside git, with `SHA256SUMS`), the
+extraction evaluation (`bench-deposit/extraction/`) and the root-cause listings in
+`bench-deposit/report/root-cause/`. Proportions are numerator/denominator with the exact
+Clopper–Pearson 95% interval; "UB" is the one-sided 95% upper bound. Counts written as a
+difference ("109 − 17") are arithmetic on two reported counts and are marked as such.
+
+### 13.1 What was run
+
+| Item | Value |
+|---|---|
+| Benchmark | `1.0.0-pilot`; `release.json` SHA-256 `ae1047b1…a11c`; suite seed `20261211`; split salt `citeproof-bench/split/v1`; pool-set hash `95caf181…183e`; corpus tree hash `b4ec805e…1142`; `targets.yaml` version 2 |
+| System | CiteProof `0.1.0.dev0`, **public-track configuration** (§5.2: Semantic Scholar, PubMed, Europe PMC and Retraction Watch disabled; every other setting at its default), `--strict` replay, as-of date `2026-12-15`; 324 snapshots (snapshot-id list SHA-256 `1552fcb4…be1a`). This is not the CiteProof 1.0 default configuration, which enables those four providers |
+| Report | `bench_result_hash` `10e0923ee646a799849d4abb461dab5689a5d45a932b06cf11e5b08ff8b64b30` |
+| Gold | the committed gold plus the post-hoc adjudication log `bench/data/adjudications/unindexed-registry-probe.jsonl` (17 items reclassified, 0 stale; 13.3) |
+| Host (volatile) | Intel Xeon W-2265 @ 3.50 GHz, 24 cores, Linux 7.0.0-44 |
+| Sizes actually built | the pilot sizes of §2.15 (`G` 1,162 by gold work: 884 with a gold DOI and 278 without; by the input `.bib`: 883 with a DOI and 279 without, because one item with a gold DOI is cited without it; `F` 220; `C` 230 + 7 syntax files; `W` 115; `H` 113; `D` 121 groups; `S` 24 sets; `K` 24 manuscripts; `E` 55 listed documents + 114 generated PDFs; `X` 104). The 4,000-reference `G` design of §2.4 remains the full-release target |
+
+**Size shortfall.** The pilot target is at least 100 DOI mismatches (a valid DOI of another
+work). Suite `W` has 115 items, but only 49 are `wrong_doi` (`W-HIJACK` 18, `W-NEAR` 17,
+`W-TYPO-OTHER` 14) and 14 `identifier_conflict` (`W-TWO-IDS`): 63 DOI-mismatch items, below the
+minimum. The other 52 are unregistered DOIs (`W-TYPO-UNREG` 20) and genuine controls
+(`W-VERSION` 16, `W-PDFBREAK` 16). Closing the gap needs a new corpus version (limitation 12).
+
+**Order and post-hoc changes.** Dev and validation were replayed and scored first (176
+partitions). The test split and `X` were then replayed once (148 partitions, 0 failed;
+`runs/main-test/run.json` written at 10:45) and a first test report was written at 11:12
+(`bench_result_hash` `aa9de750…2ec3`, kept for reference). **The scoring code was changed
+after that report had been read**, in two rounds, without any change to CiteProof and without
+re-running a replay:
+
+| Change (made after test results were seen) | Test value before | Final |
+|---|---|---|
+| Privacy audit: identifier lookups whose identifier came from a registry response were counted as violations; they are allowed (§5.2) and are now counted as `derived_identifier_lookups` | 5,315 policy violations | 0 violations; 3,211 derived identifier lookups |
+| Privacy audit: particle surnames and titles with combining marks were flagged as text not taken from the record; the `a8-title-medium` profile (recorded with `min_title_confidence = medium`) was audited at `high` | (included in the 5,315) | 0. Auditing `a8-title-medium` at `high` with the final code gives 92 `title_below_min_confidence` findings, at its own `medium` setting 0 (`root-cause/priv-a8-title.txt`) |
+| Entry integrity: malformed input entries written back unchanged counted as violations | 3 (bib) | 0 |
+| New diagnostic rows (`wrong_doi_recall_doi_in_input`, `identifier_error_without_doi_in_input`) | absent | reported; no gate uses them |
+| McNemar on `X` counted flag disagreement instead of correctness | 13.17 of the previous version | corrected (13.17) |
+| T1 bound per reference, T3 and identity strata by the DOI of the rendered input, R_fab@design ceiling per track, bootstrap by case, extraction gates on held-out test documents, gates that need an accusation marked `not_informative` | see 13.4 | 13.2–13.9 |
+| Gold: 17 `genuine_unindexed` items with a recorded Crossref book record reclassified (13.3) | identity P 2,410/2,635, R 2,410/3,131; unsafe 92/4,411 | 13.5, 13.3 |
+
+Thresholds and weights of CiteProof were not changed; no target was loosened (`targets.yaml`
+version 2 lists every change, each a tightening or a narrower scope). Because the changes
+were made with the test results in view, the test split no longer provides an untouched
+estimate for the changed rows; the next benchmark version must freeze the scorer at a
+recorded commit before its test replay.
+
+Scoring units on the test split: 3,654 `GEN` reference instances over all tracks (758 bib,
+1,516 bbl, 1,380 pdf) from **758 distinct references**, 4,411 instances in the safety
+denominators and 104 `X` references. One reference appears once per track (§2.14); the
+gates that bound a rate use the reference as the unit (T1), the per-track rows are secondary.
+
+### 13.2 Headline: false accusation rate (test)
+
+**No reference of any class received `LIKELY_FABRICATED` in any split** (accusations over all
+classes: test 0/4,515, dev 0/2,845, validation 0/1,780). A zero FAR in a run that accused
+nothing at all is not evidence that CiteProof separates genuine from fabricated references;
+the gates that only ask for zero accusations (T1–T3, T25, T28) are therefore reported as
+`not_informative` (13.4), and the bench report prints this caveat under its FAR headline.
+
+| Stratum | Accused / n | 95% CI | UB |
+|---|---|---|---|
+| `GEN`, unit = reference (primary) | 0/758 | [0, 0.004855] | 0.003944 |
+| `GEN`, all track instances | 0/3,654 | [0, 0.001009] | 0.000820 |
+| bib track | 0/758 | [0, 0.004855] | 0.003944 |
+| bbl tracks | 0/1,516 | [0, 0.002430] | 0.001974 |
+| pdf tracks | 0/1,380 | [0, 0.002670] | 0.002168 |
+| DOI in the rendered input | 0/1,503 | [0, 0.002451] | |
+| no DOI in the rendered input | 0/2,151 | [0, 0.001713] | |
+| gold work has a DOI | 0/2,815 | [0, 0.001310] | |
+| gold work has no DOI | 0/839 | [0, 0.004387] | |
+| `X` verified | 0/68 | [0, 0.052803] | 0.043099 |
+
+The DOI strata of the previous version used the gold DOI, so the IEEEtran tracks, which print
+no DOI, were counted as "DOI present"; the rows "in the rendered input" read each track's
+input file. Dev: 0/2,250 instances (0/450 references); validation 0/1,495 (0/299).
+
+### 13.3 Safety (test)
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| FIER, all track instances (T4) | 31/3,407 = 0.009099 | [0.006190, 0.012891] |
+| FIER, unit = reference (a reference flagged on any track) | 15/707 = 0.021216 | [0.011922, 0.034752] |
+| FVR (fabricated ∪ hybrid verified) | 2/757 = 0.002642 | [0.000320, 0.009511] |
+| Unsafe verdict rate | 89/4,411 = 0.020177 | [0.016234, 0.024771] |
+| Preferred-verdict accuracy | 1,698/4,411 = 0.384947 | [0.370554, 0.399492] |
+| Acceptable-verdict rate | 3,603/4,411 = 0.816822 | [0.805085, 0.828137] |
+| Not extracted (pdf tracks) | 105/1,666 = 0.063025 | [0.051834, 0.075784] |
+
+T4 passes on the pre-registered pooled definition, but with the reference as the unit the
+FIER is 2.1%, above the 1% target (reported as a tracked check of T4).
+
+**Gold adjudication (post hoc).** `genuine_unindexed` ("exists, no registry record") was
+assigned whenever the pool work had no gold identifier, without asking a registry. The
+procedure `unindexed-registry-probe@1` (`citeproof-bench adjudicate unindexed`) reads the
+Crossref answers recorded in the public bundles of each item's case and reclassifies an item
+as `genuine_clean` when a book-type record has the same normalized title and the gold's first
+author (or, without persons, the same year). 17 of 100 items were reclassified (test 11, dev
+3, validation 3), among them *Electrodermal Activity* (10.1007/978-1-4614-1126-0), Hethcote
+1994 (10.1007/978-3-642-50124-1) and Bowlby, *A Secure Base* (10.4324/9780203440841). The log
+records the replaced gold row's SHA-256, the previous values and the evidence; it is post hoc
+and circular (the registry is the one CiteProof queries). Remaining `genuine_unindexed` items
+were not shown to be unindexed either: the probe only reads Crossref answers that CiteProof
+happened to receive. FAR on the remaining test `genuine_unindexed` instances: 0/192.
+
+**FIER root causes.** The 31 instances are 15 references (`root-cause/fier-test.txt` lists
+each instance with its signals):
+
+- **Books (7 references, 13 instances).** `HYBRID_SUSPECTED` on books: Schutze-Carson
+  1996, Ainsworth 1978 *Patterns of Attachment*, Koopman 2010, Mayrhofer 1978
+  (`genuine_unindexed`) and Jameson 1981, Bowlby 1988 (`genuine_clean` after adjudication),
+  with `hybrid.authors_disjoint_on_exact_title` (another record with the same
+  title and other authors) or `hybrid.fields_from_two_works` (title and author agree with the
+  book record X, a weak venue or year agreement with a second record Y, often a review of the
+  book). One `ID_POINTS_ELSEWHERE` (Acquaviva 2008, `genuine_identity_error`). For book
+  entries a weak agreement with a second record is enough to raise the hybrid predicate. This
+  is a CiteProof behaviour on real references (an integrity flag on a genuine book), recorded
+  as open limitation 13, awaiting an owner decision; nothing was changed.
+- **`genuine_identity_error` articles and chapters (7 references, 16 instances).** Wurmbrand
+  2018 (`N-VOL`, 5 tracks) and Sturt 2003 with `hybrid.authors_disjoint_on_exact_title`;
+  Kramer 2011 and Hudson 2010 (`K-MISC`) with `hybrid.fields_from_two_works`; Chomsky 1967 and
+  Chomsky/Belletti 2004 with `id.resolves_to_other_work`; Correia 2027 (`T-DEL` with a future
+  year) with `id.resolves_to_other_work` and `internal.year_after_as_of_date`.
+- **`genuine_correctable` (1 reference, 2 instances).** Wang 2016 on the plainnat bbl and pdf
+  tracks, `hybrid.authors_disjoint_on_exact_title`.
+
+The two FVR instances are one `H-TA/VI` hybrid on the two IEEEtran tracks, whose style drops
+the DOI (limitation 4).
+
+### 13.4 Gate table (test; `citeproof-bench gate --level release`)
+
+The release gate **fails (exit status 1)**: 18 gate targets do not pass (12 misses, 4
+`not_informative`, 2 `not_measured`: T18, T24); the tracked T9 also misses and the tracked
+T19 is not measured. The gate command
+recomputes every gate from the report's metrics and `targets.yaml` and checks the
+`bench_result_hash`. Each miss is an open known limitation awaiting an owner decision (§11).
+
+| Target | Status | Measured (test) |
+|---|---|---|
+| T1 FAR `GEN` | **miss** (also not informative) | 0/3,654 instances; per reference 0/758, CI upper 0.004855 > 0.0025 |
+| T2 FAR bib, W-TYPO-UNREG, W-PDFBREAK, unindexed, X | not informative | 0/758; 0/43; 0/33; 0/192; 0/68, with 0 accusations of any class |
+| T3 FAR per stratum (domain × DOI in input × track), n ≥ 200 | not informative | all 5 selected strata 0 (largest: cs, no DOI in input, bbl 0/525) |
+| T4 FIER ≤ 1% | pass | 31/3,407 = 0.009099; per reference (tracked) 15/707 = 0.021216 |
+| T5 FVR ≤ 0.5% | pass | 2/757 = 0.002642 |
+| T6 identity G ∪ C | **miss** | P 2,419/2,635 = 0.918027; R 2,419/3,182 = 0.760214; F0.5 0.881431 |
+| T7 fabricated | **miss** | P_fab undefined (0 accusations); R_fab@design 0/102 |
+| T8 wrong DOI | **miss** | recall 67/134 = 0.500000; `ID_POINTS_ELSEWHERE` precision 67/122 = 0.549180 |
+| T9 hybrids (tracked) | miss | recall 115/234 = 0.491453; precision 115/144 = 0.798611 |
+| T10 corrections | **miss** | CP 1,171/1,244 = 0.941318; CR given link 784/935 = 0.838503; harmful 26/1,305 = 0.019923; incorrect autofix 0; wrong-work substitutions 38; entry-integrity violations 0 |
+| T11 unresolved, clean with DOI | **miss** | 109/1,703 = 0.064005 |
+| T12 unresolved, clean without DOI (tracked) | reported | 107/508 = 0.210630 |
+| T13 extraction, arXiv, test, held out | **miss** | E2 strict F1 530/572 = 0.926573; E5 P 421/444 = 0.948198, R 421/470 = 0.895745 (10 documents) |
+| T14 extraction, synthetic (test) | **miss** | fixtures: E2 strict F1 198/198, title P 103/107 = 0.962617, authors 105/106, year 107/107; generated PDFs: title P 1,507/1,781 = 0.846154, authors 1,582/1,648 = 0.959951, E2 strict not measurable |
+| T15 silent error rate, real PDFs, test, held out | **miss** | 141/2,714 = 0.051953 (15 documents) |
+| T16 publisher and humanities, test (tracked) | pass | lenient F1 554/564 = 0.982270 (3 documents); 240/266 = 0.902256 (2) |
+| T17 style `.bst` | **miss** | P 73/146 = 0.500000; R 81/91 = 0.890110; benign false alarms 21/36 = 0.583333 |
+| T18 style CSL pandoc | **not measured** | no CSL style in the pilot |
+| T19 citeproc-py (tracked) | not measured | no CSL style in the pilot |
+| T20 `CP-COV-001/002` (tex) | pass | P 6/6, 3/3; R 6/6, 3/3 |
+| T21 consistency (tex) | **miss** | P: CP-CONS-001 9/16, CP-CONS-002 5/5, CP-CONS-003 12/52, CP-CONS-004 and CP-STYLE-002 no prediction; R (tracked) 5/5, 5/6, 6/6, 0/1; page accuracy not measured |
+| T22 duplicates | **miss** | confirmed P 14/14, R 14/14; probable P 32/32; B-cubed F1 1.0 (n = 281); related P 9/10; canonical 46/46; migration map exact 4/5; byte preservation not measured |
+| T23 cannot-link, privacy, canaries | pass | 0; 0 policy violations, 0 canary hits over 2,668 bundles / 269,258 exchanges |
+| T24 reproducibility | **not measured** | 324/324 = 1.0; cross-machine leg not run |
+| T25 A5 outages | not informative | FAR did not increase under any of 24 fault sets (0/826 each), but nothing is accused in the baseline |
+| T26 requests (tracked) | pass | median 3 with a DOI (n = 3,083), 3 without (n = 1,223) |
+| T27 runtime (tracked, volatile) | miss | replay median 18.279 s per 100 references (target 2 s); `extract` median 2.128 s, p95 7.587 s per PDF (13.14) |
+| T28 `X` | not informative | 0/68 accusations; tracked `OP-review` FP rate 40/68 = 0.588235 above bibCheck's 0.25 |
+
+### 13.5 Identity resolution (test, strict, G ∪ C)
+
+With a DOI in the input a strict link is mostly that DOI resolved and confirmed; that stratum
+measures whether CiteProof keeps a correct identifier, and its gold comes from the same
+registries (circular). Without a DOI in the input CiteProof must find the work by search,
+which is the non-trivial case.
+
+| Stratum | Precision | Recall |
+|---|---|---|
+| **no DOI in the rendered input** | 1,116/1,329 = 0.839729 [0.818882, 0.859061] | 1,116/1,827 = 0.610837 [0.588044, 0.633275] |
+| **DOI in the rendered input** (circular) | 1,303/1,306 = 0.997703 | 1,303/1,355 = 0.961624 |
+| gold work without a DOI | 238/396 = 0.601010 | 238/647 = 0.367852 (decidable 238/505) |
+| gold work with a DOI | 2,181/2,239 = 0.974096 | 2,181/2,535 = 0.860355 |
+| bib / bbl / pdf | 560/605, 990/1,078, 869/952 | 560/660, 990/1,320, 869/1,202 |
+| all (pooled, T6) | 2,419/2,635 = 0.918027 | 2,419/3,182 = 0.760214 |
+
+Of the 216 links counted wrong (2,635 − 2,419), **147 cannot be decided by identifiers** (the
+gold work is known only by a DBLP key or arXiv id and CiteProof linked a DOI; all 147 are on
+inputs without a DOI), **56 point to a gold-related version** (lenient P 2,475/2,635 =
+0.939279), and **13 are wrong by identifier** (decidable P 2,419/2,488 = 0.972267; 2,488 −
+2,419 = 69 = 56 + 13). The 13 are an arXiv preprint linked to its proceedings version, book
+chapters linked to the whole book or a sibling chapter, and an open-access book linked to its
+JSTOR DOI. The previous version stated 156 undecidable and 13 wrong by identifier; the report
+then gave 147 undecidable, 56 related and 22 wrong by identifier (78 decidable wrong links);
+after the 13.3 adjudication the decidable wrong links are 69. F0.5 is bootstrapped over cases
+(§6.15), not over case × track partitions as before.
+
+### 13.6 Fabricated-reference detection and identifier errors (test)
+
+| Metric | Value |
+|---|---|
+| P_fab | 0/0 (undefined) |
+| R_fab | 0/450 [0, 0.008164] |
+| Design ceiling, per track (§6.3: DOI in the rendered input; high title confidence on bbl/pdf) | 102/450 = 0.226667 |
+| Design ceiling, item flag only (previous definition) | 174/450 = 0.386667 |
+| R_fab@design | 0/102 [0, 0.035519] |
+| Suspicion P / R | 244/275 = 0.887273; 244/926 = 0.263499 |
+| Wrong-DOI recall (T8) | 67/134 = 0.500000 |
+| Wrong-DOI recall, inputs that carry a DOI (diagnostic) | 67/70 = 0.957143 |
+| Identifier-error items whose input carries no DOI | 77/169 = 0.455621 |
+| `ID_POINTS_ELSEWHERE` precision | 67/122 = 0.549180 |
+
+Root causes. (a) `LIKELY_FABRICATED` is unreachable in this recording. The relevance table
+1.0.0 lists Crossref and OpenAlex as the search registries of journal articles, proceedings
+papers and chapters, and Crossref alone for books. OpenAlex answered few queries: on the test
+reference partitions (`R-*`, which hold suites `G`, `F`, `C`, `W`, `H`) 1,025 of 3,513 OpenAlex queries got an answer (dev 459/2,174,
+validation 353/1,350; reference partitions `R-*`; `root-cause/openalex-availability.txt`), the others were held back by
+the client's keyless daily budget or answered 429. **OpenAlex sends no contact email**
+(`providers/openalex.py`: keyless use shares a small daily budget per IP; `mailto` is ignored
+by the service), so a contact email would not have helped; an OpenAlex API key, a smaller
+recording per IP and day, or a new relevance-table version are the options. The planned
+providers do not help either: Semantic Scholar, PubMed and Europe PMC are not search
+registries of these work kinds in relevance table 1.0.0, and in the planned-providers
+recording OpenAlex answered 414 of 958 queries. With one reachable relevant registry the
+reachability condition fails and the items are `UNRESOLVED`, as designed. (b) T8: IEEEtran
+does not print the DOI, so on the two IEEEtran tracks the wrong DOI is not in the input.
+(c) The 55 non-identifier-error `ID_POINTS_ELSEWHERE` predictions are 48 `H-TA/VI` hybrids
+(whose DOI does point elsewhere) and 7 `genuine_identity_error` items.
+
+### 13.7 Corrections (test)
+
+The `REAL` stratum (organic differences between the citing source and the registry record)
+is the most circular: the gold value and the correction come from the same registry.
+
+| Stratum | CP | CR given link | Harmful |
+|---|---|---|---|
+| **synthetic corruptions** | 495/557 = 0.888689 [0.859583, 0.913587] | 313/382 = 0.819372 | 23/618 = 0.037217 |
+| `REAL` organic differences (circular) | 676/687 = 0.983988 | 471/553 = 0.851718 | 3/687 = 0.004367 |
+| all (pooled, T10) | 1,171/1,244 = 0.941318 | 784/935 = 0.838503 | 26/1,305 = 0.019923 |
+
+CR overall 797/1,332; incorrect autofix 0; diffs without a gold value 47; entry-integrity
+violations 0; wrong-work substitutions 38 (17 reference instances of 4 works: an arXiv
+preprint linked to its proceedings version, two book chapters linked to the whole book or a
+sibling chapter, an open-access book linked to its JSTOR DOI). On every `GEN` item (outside the
+correction scope too), 105/3,068 = 0.034224 of the proposed diffs are harmful (`G`+`C`
+89/2,778).
+
+**Root causes** (`root-cause/harmful-test.txt`). The 26 in-scope harmful diffs: entry type
+`misc` → `inproceedings`/`incollection` taken from a related or another version of the work
+on the bbl and pdf tracks (18; 14 of them on a gold-related version); a full proceedings name
+replaced by DBLP's short venue name (`booktitle` → `AISTATS`) on a correct link (4); a DOI
+changed on a link to another work (4). The 105 harmful diffs on `GEN`: entry type from a
+related or other version (65), DBLP short venue names on correct links (22), fields of another
+work after a wrong link (journal 6, DOI 4, title 2, pages 2), and author lists shortened to the
+record's (3). Of the 73 wrong in-scope diffs: DBLP short `booktitle` 20, DOI on wrong or
+related links 26, entry type 18, title 6, author 2, pages 1. These are CiteProof behaviours
+(corrections drawn from a related version; DBLP venue abbreviations accepted as
+corrections), open limitation 14.
+
+### 13.8 Unresolved rate (test)
+
+| Scope | Unresolved (T11 definition) | Not verified for any reason |
+|---|---|---|
+| `genuine_clean` with DOI | 109/1,703 = 0.064005 [0.052846, 0.076693] | 152/1,703 = 0.089254 |
+| — bib track | 0/353 | 0/353 |
+| — bbl tracks | 61/706 = 0.086402 | 70/706 = 0.099150 |
+| — pdf tracks | 48/644 = 0.074534 | 82/644 = 0.127329 |
+| `genuine_clean` without DOI | 107/508 = 0.210630 | 163/508 = 0.320866 |
+| `genuine_unindexed` | 92/192 = 0.479167 | 183/192 = 0.953125 |
+| `GEN` | 479/3,654 = 0.131089 | 715/3,654 = 0.195676 |
+
+"Not verified for any reason" adds `NOT_CHECKED` and references the PDF path did not extract
+to the three unresolved verdicts (§6.7). **T11 root cause:** the 109 are 58 `AMBIGUOUS`, 32
+`UNVERIFIED` and 19 `UNRESOLVED`, all on the bbl and pdf tracks (bib 0/353). Only 17 carry a
+`rate_limited` reason (14, plus 3 combined with `privacy_blocked`); without them 109 − 17 = 92
+remain, still above 2%. The miss comes from the rendered tracks (titles and authors read
+from `.bbl`/PDF text) and from `AMBIGUOUS` results, not mainly from OpenAlex unavailability as
+the previous version said. `NOT_CHECKED` in this replay is a privacy-policy verdict
+(`privacy_blocked`: a title read below `high` confidence is not sent; `no_queryable_field`),
+not missing evidence: the strict replay guarantees complete evidence (§6.2, amended). Test
+`NOT_CHECKED` on `GEN`: 147/3,654.
+
+### 13.9 PDF extraction (suite `E`, blind, test split)
+
+The six arXiv papers that research note 08 used to develop the extractor (1706.03762,
+1512.03385, 1810.04805 tuned on; 1409.0473, 1412.6980, 1311.2524 looked at while fixing
+issues) are **left out** of the gated strata (`*-heldout`). The previous version gated on all
+splits pooled (23 arXiv documents scored, not 24 as it said), including development papers.
+
+| Stratum (test) | Docs | E2 strict F1 | E2 lenient F1 | E4 title P | E4 authors P | E7 silent error rate |
+|---|---|---|---|---|---|---|
+| arXiv, held out | 10 | 530/572 = 0.926573 | 588/648 = 0.907407 | 112/140 = 0.800000 | 116/123 = 0.943089 | 24/584 = 0.041096 |
+| arXiv, all | 11 | 588/630 = 0.933333 | 646/706 = 0.915014 | 139/168 | 145/152 | 24/669 |
+| publisher | 3 | — | 554/564 = 0.982270 | 248/272 | 263/270 | 32/1,726 = 0.018540 |
+| humanities | 2 | — | 240/266 = 0.902256 | 85/120 | 63/94 | 85/404 = 0.210396 |
+| all real, held out | 15 | 530/572 | 1,382/1,478 = 0.935047 | 445/532 | 442/487 | 141/2,714 = 0.051953 |
+| synthetic fixtures | 10 | 198/198 = 1.0 | 214/214 | 103/107 | 105/106 | 3/634 |
+| generated | 51 | not measurable | 3,566/3,632 = 0.981828 | 1,507/1,781 | 1,582/1,648 | 391/9,575 |
+
+E5 hyperref links, arXiv held out: P 421/444 = 0.948198, R 421/470 = 0.895745. All-split
+figures stay in `bench-deposit/extraction/metrics.csv` (split `all`).
+
+### 13.10 Style (suite `S`, test, `.bst` via BibTeX)
+
+P 73/146 = 0.500000 [0.416207, 0.583793]; R 81/91 = 0.890110; benign false-alarm rate 21/36 =
+0.583333. Per rule: `CP-STYLE-001` P 59/65; `CP-STYLE-005` P 10/76 with all 21 benign false
+alarms; `CP-STYLE-008` P 4/5. Recall is 1.0 for every perturbation code except `S-ORDER`
+(4/14). **Root cause (corrected).** `CP-STYLE-005` reports the `pages` field of the input
+`refs.bib` (location `refs.bib`, discriminator `pages:page_dash`, message "the page range uses
+a single hyphen; write it with '--'"), not the rendered output: the `.bst` styles turn
+`609-614` into `609--614` in the `.bbl`. The corpus writes page ranges with a single hyphen,
+and the gold lists only the injected perturbations. Whether a single hyphen in the `.bib`
+source should be reported when the style repairs it (a rule question) or listed in the gold
+(a gold question) is an **owner decision**; the previous version wrongly called the finding a
+correct report about the rendered output. `S-ORDER` is detected only through `CP-STYLE-008`.
+
+### 13.11 Consistency (suite `K`, test) and syntax (`C-SYN`)
+
+| Track | Issue P | Issue P (perturbed scope) | Issue R | Control false alarms |
+|---|---|---|---|---|
+| tex | 37/85 = 0.435294 | 37/48 = 0.770833 | 26/28 = 0.928571 | 0/36 |
+| pdf | 14/31 = 0.451613 | 14/27 = 0.518519 | 10/28 = 0.357143 | 6/36 = 0.166667 |
+| `C-SYN` | 38/38 = 1.0 | — | 38/41 = 0.926829 | 0/34 |
+
+`CP-CONS-003`: organic unbraced proper nouns in source titles, not in the gold (P 12/52; 12/15
+in the perturbed scope). **`CP-CONS-001` (P 9/16):** the 7 unmatched findings are
+document-level "venue written abbreviated while most venues are in full" reports. Four call
+an official full title abbreviated because of its capitals (`NeuroImage` in K-test-008 and
+K-test-020, `2023 IEEE AFRICON` in K-test-004 and K-test-014), a CiteProof behaviour (open
+limitation 15); three are venues that the source records really abbreviate (`Comput. Meas.
+Group Trans.`, `Mech. Transl. Comput. Linguistics`, `MIS Q.`), which the gold omits. On the
+pdf track `\nocite` is invisible: all 6 pdf control false alarms are `CONTROL-NOCITE`, and
+`CP-COV-002` precision there is 0/8.
+
+### 13.12 Duplicates (suite `D`, test)
+
+Pair P 46/46 and R 46/46; confirmed P 14/14, R 14/14; probable P 32/32; B-cubed P = R = F1 =
+1.0 (281 entries); canonical key 46/46; key collisions 9/9; cannot-link violations 0; hard
+negative merges 0; related links P 9/10, R 9/9; migration map exact 4/5. Both misses are
+`D-test-002`, a transitivity trap of three entries with the same title (an arXiv DataCite
+DOI, a publisher DOI and no DOI): CiteProof kept the two DOIs apart, migrated the DOI-less
+entry to the publisher-DOI entry (the gold expects no migration), and linked the merged group
+to the arXiv entry `roychoudhury2013sbrh` as `preprint_of`, the one false related link. On dev
+and validation the cannot-link check found one violation each (`D-dev-005`,
+`D-validation-007`): the gold treats an arXiv DataCite DOI and a publisher DOI as conflicting
+identifiers, CiteProof treats the arXiv DOI as an arXiv id of the same work.
+
+### 13.13 Requests and privacy
+
+Logical requests per reference (test): 14,175/5,483 = 2.585; attributed median 3 with and 3
+without a DOI. Identifier-only resolution: 1,250/3,083 references with a DOI. The privacy audit
+read all 2,668 bundles (269,258 exchanges): 0 policy violations, 0 canary hits; outbound query
+fields: identifier 134,759, title 134,499, author surnames 82,750, year 49,027. 3,211
+identifier lookups used an identifier learned from a registry response rather than from the
+input (allowed; reported in the privacy section as `derived_identifier_lookups`).
+
+### 13.14 Runtime (volatile)
+
+Serial timing on the test bib track (31 cases, one warm-up and 5 measured repetitions):
+median 7.314 s per case, p95 8.576 s, median 18.279 s per 100 references. Extraction: median
+2.128 s, p95 7.587 s per PDF. About two thirds of a 33-reference replay is spent building the
+venue normalization index (`load_venue_index`) and about a tenth loading the rule files; both
+are per-process fixed costs. No change was made for v1. After v1, exact shortcuts in the
+Unicode folding and the NLM list parser (a later part of the hardening) cut the index build to about
+1 s with identical outputs; on 15 dev and validation partitions replayed with 4 parallel jobs
+the median wall time per case went from 8.17 s to 4.58 s. The test-track figures above were
+not re-measured.
+
+### 13.15 Reproducibility
+
+All 324 partitions: 5 hash seeds (`0`, `1`, `2`, `12345`, unset) gave one `result_hash` each,
+equal to the release reference hash (324/324); export round trip equal 324/324; online =
+replay equal 324/324; rate 324/324 = 1.0, CI [0.988679, 1]. A partition now counts as
+reproducible only when at least two replays, the round trip and the online check were all
+run and equal. The cross-machine leg was not run (T24 not measured).
+
+**Smoke gate.** The smoke subset (`targets.yaml`, 20 dev partitions) was replayed with
+`run --smoke` (5 hash seeds, round trip, online check) and gated with `gate --level smoke`:
+**exit 1**. S1 FAR 0 (pass, uninformative for the same reason as T1), S4 privacy 0 (pass), S5
+reproducibility 20/20 (pass); **S2 miss**: 2 unsafe verdicts in 663 instances
+(`R-dev-004` `moshkovndknqm`, `genuine_clean`, → `ID_POINTS_ELSEWHERE` on pdf-plainnat;
+`R-dev-004` `yasui2016jf5p`, an `identifier_conflict` item, → `VERIFIED_WITH_CORRECTIONS` on pdf-ieeetran,
+which drops the DOI); **S3 miss**: 1 cannot-link violation (`D-dev-005`, 13.12).
+(`bench-deposit/report/smoke/`.)
+
+### 13.16 Ablations
+
+All ablations replay the test split unless stated; paired tests are exact McNemar with Holm
+correction over the variants of one ablation. The baselines include the 13.3 adjudications.
+
+- **A1 matchers** (test bib, 31 partitions, every variant exit 0). No variant accused any
+  `GEN` item. Strict identity (G ∪ C readout, n = 781): exact title P 653/714 = 0.914566,
+  R 653/781 = 0.836108, against the default P 617/673 = 0.916790, R 617/781; rule baseline
+  582/633, 582/781; marple SBMV (Crossref candidates only) 507/569, 507/781; token Jaccard
+  616/671, 616/781; Levenshtein 617/672, 617/781. Paired correct strict links: exact title
+  653 vs 598 of 760 (p_Holm 0.000000 at six decimals); rule baseline 582 vs 595 of 758 (p_Holm 0.072); SBMV
+  507 vs 536 of 681 (p_Holm 0.0099). The exact-title variant crashed on 2 of 31 partitions
+  in the previous version (exit 70, `VerificationResult` validation: an `AMBIGUOUS` result
+  whose second MATCH-level competitor was below `matching.lower` and so missing from the
+  alternatives). That was a defect of the variant harness, which can call a low-weight
+  candidate MATCH; it now keeps every MATCH-level competitor among the alternatives (test
+  `test_patch_decision_rewrites_the_decision_and_keeps_competitors`). The exact-title result
+  is no evidence for changing the matcher: it was observed on the test split, and the
+  matcher's operating point is chosen on dev and validation only.
+- **A2 thresholds** (validation bib, 15 partitions, 22 levels). No accusation at any level;
+  strict identity P rises from 0.933086 to 0.936567 only at `matching.upper` 15000 and
+  16000, R stays 0.839465. No operating point was changed.
+- **A3 rule sets** (test K, S, C, D; 34 partitions). Removing a category removes its own
+  findings and nothing else (without consistency rules K-tex issue R falls from 26/28 to
+  10/28; without coverage, 17/28; without style, S R 0/91; without syntax, `C-SYN` R 0/41).
+  The severity override changed no CI exit code. The example plugin rule pack was not run.
+- **A4 provider subsets** (test bib; 63 provider subsets plus the planned providers, 64
+  variants against the baseline). No variant accused any `GEN` item; the paired FAR
+  denominators are the references complete in both runs: 8 variants have no reference with
+  `not_in_snapshot` evidence (0/758), the 56 that turn off a provider leave between 2 and 898
+  references with `not_in_snapshot` evidence, and their paired denominators go down to 0/179
+  (`crossref`+`openalex`+`doi_ra` off, 898 incomplete) and 0/196. The bench report lists each
+  variant's paired denominator next to its incomplete count. The planned providers (own
+  recording) give 628/781 correct strict links against 617/781 (11 gained, 0 lost; p_Holm
+  0.0078).
+- **A5 outages** (test bib and `X`, 51 partitions, 24 derived fault sets). Accusations 0/826
+  in every set; `far_not_increase` cannot fail when the baseline accuses nothing (T25 not
+  informative). A full Crossref outage lowers strict identity recall to 451/770 (DataCite
+  578, doi.org/ra 553, DBLP 564; baseline 612); the fault sets are derived from the `a5-fill`
+  recordings (§5.7), not from the published bundles, so these readouts are not strictly
+  comparable with the baseline (under the OpenAlex outage recall is 629/770).
+- **A6 offline** (test bib). (iii) Empty cache: only `NOT_CHECKED`/`UNRESOLVED`, FAR 0.
+  (ii) Warm cache: result hashes equal on 0/31 partitions, verdicts equal on 911/915
+  references: unavailable outcomes are not cached, so they read as `offline` instead of
+  `rate_limited`, and the warm store is the union of all recording profiles. (iv) not run.
+- **A7 input formats** come from the track strata (13.2, 13.5).
+- **A8 privacy** (`min_title_confidence = medium`, own recording, 97 test partitions): 2,078 vs
+  2,077 correct strict links; `allow_search = false`: 1,319/3,718 vs 2,689/3,718 (p_Holm <
+  1e-6), FAR 0. The `allowed_identifier_types` level waits for ADR-019.
+- **A9 CSL engines**: not run (no CSL styles in the pilot).
+
+### 13.17 Comparison with the six tools on `X`
+
+CiteProof was scored on the 104 references of the three `X` documents (68 `verified`, 36
+problematic by the authors' labels). Each tool as published is compared with CiteProof
+`OP-review` on the same references. **b** = references CiteProof classifies correctly (flagged
+iff problematic) and the tool does not, **c** = the reverse; exact two-sided McNemar on b and
+c, Holm over the six tools. The flag-disagreement columns (CiteProof flags and the tool does
+not, and the reverse) say nothing about who is right.
+
+| Tool | TP | TN | FP | FN | Recall | FP rate | b | c | p exact | p Holm | flags: CiteProof only / tool only |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CiteProof `OP-review` | 34 | 28 | 40 | 2 | 34/36 = 0.944444 | 40/68 = 0.588235 | | | | | |
+| CiteProof `OP-problem` | 4 | 49 | 19 | 32 | 4/36 = 0.111111 | 19/68 = 0.279412 | | | | | |
+| CiteProof `OP-integrity` | 1 | 67 | 1 | 35 | 1/36 = 0.027778 | 1/68 = 0.014706 | | | | | |
+| CiteProof `OP-accuse` | 0 | 68 | 0 | 36 | 0/36 | 0/68 | | | | | |
+| CheckIfExist | 31 | 34 | 34 | 5 | 31/36 = 0.861111 | 34/68 = 0.500000 | 12 | 15 | 0.701108 | 1.000000 | 18 / 9 |
+| HalluCiteChecker | 18 | 48 | 20 | 18 | 18/36 = 0.500000 | 20/68 = 0.294118 | 17 | 21 | 0.627103 | 1.000000 | 37 / 1 |
+| Hallucinator | 30 | 41 | 27 | 6 | 30/36 = 0.833333 | 27/68 = 0.397059 | 11 | 20 | 0.149613 | 0.748064 | 24 / 7 |
+| HalRef | 27 | 18 | 50 | 9 | 27/36 = 0.750000 | 50/68 = 0.735294 | 24 | 7 | 0.003327 | 0.019961 | 14 / 17 |
+| RefChecker | 34 | 34 | 34 | 2 | 34/36 = 0.944444 | 34/68 = 0.500000 | 17 | 23 | 0.429591 | 1.000000 | 23 / 17 |
+| bibCheck | 15 | 51 | 17 | 21 | 15/36 = 0.416667 | 17/68 = 0.250000 | 21 | 25 | 0.658738 | 1.000000 | 44 / 2 |
+
+On classification accuracy CiteProof `OP-review` differs significantly only from HalRef
+(CiteProof right on 24 references where HalRef is wrong, the reverse on 7; p_Holm 0.019961).
+The previous version of this table put the flag disagreement in b and c and so reported
+differences from HalluCiteChecker, bibCheck and Hallucinator that are not differences in
+correctness. Per document, FAR on verified is 0/21, 0/10 and 0/37; 81/104 titles were
+extracted with high confidence.
+
+Caveats (printed in the report): the tools were run in June–July 2026 (bibCheck in November
+2026) with unpinned versions; CiteProof runs against a frozen snapshot with its own as-of
+date; with n = 68 verified references zero accusations give a one-sided 95% upper bound of
+4.3%; the set is a sanity gate, not a rate target. In addition: **OpenAlex answered 1 of 76
+queries on the `X` partitions**, so CiteProof ran on `X` with essentially one relevant search
+registry; `OP-review` flags anything that is not cleanly verified, so its FP rate includes
+every `UNRESOLVED` and `NOT_CHECKED` reference.
+
+### 13.18 False accusations and unsafe verdicts
+
+There are no false accusations in any split. The report lists all 157 unsafe verdicts (89 on
+the test split). 144 are `VERIFIED`/`VERIFIED_WITH_CORRECTIONS` verdicts; they carry the
+linked work (`link`) and the best candidate but no signal or evidence id, because a verified
+result raises no signal. The 13 `HYBRID_SUSPECTED` and `ID_POINTS_ELSEWHERE` entries carry
+their signals and evidence ids. The verified ones are dominated by `wrong_doi` and
+`identifier_conflict` items on the IEEEtran tracks, verified on title and authors because the
+style dropped the DOI (limitation 4). Before the 13.3 adjudication some of them were
+`genuine_unindexed` books correctly linked to their Crossref record.
+
+### 13.19 Known limitations (open, awaiting owner decision)
+
+1. **No accusation was produced** on the v1 recording, so FAR, T1–T3, T25 and T28 are not
+   informative and T7 cannot pass on it (13.6). The dev and validation re-recording of 13.21
+   (snapshots-v1.1, OpenAlex with an API key and paced, 0 unavailable OpenAlex answers) does
+   produce accusations: `LIKELY_FABRICATED` 79/79 and 45/45 correct, recall at design 79/88
+   and 45/48. The test split has not been re-recorded; its readout stays uninformative until
+   the v2 held-out set.
+2. **Circularity.** Genuine gold fields come from the registries CiteProof queries (§2.15). The
+   identity and correction tables separate the circular strata (DOI in the input; `REAL`)
+   from the non-circular ones (13.5, 13.7).
+3. **No human verification.** Gold is mechanical; the 20% double-check sheet
+   (`corpus/review/genuine-double-check.csv`) is unfilled; no agreement figure exists. The
+   only gold change is the post-hoc, circular registry probe of 13.3.
+4. **Track-invariant gold for identifier errors.** IEEEtran drops the DOI, so 77/169
+   identifier-error instances carry no DOI in the input; T8, FVR and the unsafe-verdict count
+   are depressed by gold that the input cannot express. A track-aware gold class needs an
+   owner decision.
+5. **Identity scoring with DBLP/arXiv-only gold.** 147 links are undecidable by identifiers
+   (13.5); gold enrichment with DOIs would resolve them.
+6. **Extraction misses (T13–T15)** on held-out test documents (13.9).
+7. **Style and consistency gold omit organic findings** (`CP-STYLE-005` on single-hyphen
+   `.bib` page ranges, an owner decision between rule and gold; `CP-CONS-003` unbraced proper
+   nouns; really abbreviated venues for `CP-CONS-001`); `\nocite` cannot be seen in a PDF.
+8. **Duplicates:** arXiv DataCite DOI versus publisher DOI is a definitional conflict between
+   the gold (cannot-link) and CiteProof (same work); one transitivity trap migrated and
+   linked (13.12). This also fails the smoke gate (S3).
+9. **Runtime** misses T27 because of per-process index construction (13.14).
+10. **Not measured:** CSL styles (T18, T19, A9), cross-machine reproducibility (T24), page
+    accuracy (T21), key-migration byte preservation (T22), the A3 plugin pack, A6 (iv) and
+    the ADR-019 level of A8.
+11. **Split leakage between versions of one work.** The split is a function of the gold work
+    id, but a preprint and its published version are different work ids: of the 88
+    related-version pairs in the pools, 53 fall into different splits (test–dev 29,
+    test–validation 17, validation–dev 7), and 89 groups of distinct works share a normalized
+    title, 49 of them across test and dev/validation
+    (`root-cause/split-leak.txt`, `title-collisions.txt`). Generator donor pools (`F-RECOMB`
+    titles and authors, corruption substitutions) are drawn from all splits. The fix (the
+    connected component of the relations graph plus a same-title rule as the split unit,
+    donors from the item's split) changes the split salt and is a benchmark major version
+    with a new recording. **Resolved in benchmark v2** (split v2, §2.3 and §2.16): the v2 test
+    split is built with this split unit and per-split donors.
+12. **Fabricated DOIs are structurally unlike real ones, and `W` is short.** The fake-DOI
+    templates replace every letter and digit of a genuine suffix, including literal parts: 65
+    of 86 non-placeholder fake DOIs start their suffix with a token that never occurs under
+    that prefix among genuine DOIs, and all 10 Elsevier fakes have an impossible year segment
+    (`root-cause/fake-doi.txt`). A detector that checks DOI patterns would score well on them
+    without any registry; CiteProof does not check DOI patterns, but future `R_fab` numbers
+    would overstate realistic performance. `W` has 63 DOI-mismatch items against the minimum
+    of 100 (13.1). Both need a new corpus version (and recording). **Resolved in benchmark v2**
+    (`fabricated@2.0`, §2.5 and §2.16): fake DOIs keep the structure of a genuine DOI of the
+    venue, and the v2 test split has 120 DOI mismatches.
+13. **Integrity flags on genuine books** (13.3): a weak venue or year agreement with a second
+    record, or another record with the same title, raises `HYBRID_SUSPECTED` on real books.
+14. **Corrections from related versions and DBLP short venue names** (13.7).
+15. **`CP-CONS-001` treats capitalised official venue names** (`NeuroImage`, `IEEE AFRICON`)
+    as abbreviations (13.11).
+16. **Per-split evidence availability differs**, so dev/validation and test readouts are not
+    directly comparable: OpenAlex answered 459/2,174 dev, 353/1,350 validation and 1,025/3,513
+    test queries on the reference partitions, and on suite `D` 247/247 test against 73/216
+    validation (`root-cause/openalex-availability.txt`).
+17. **Scoring changed after the test results were seen** (13.1); the next version freezes the
+    scorer at a recorded commit before its test replay. **Resolved for benchmark v2**: the
+    scorer, targets, adjudications, v2 gold and CiteProof source were hashed into
+    `snapshots-v2/scorer-freeze.json` before the v2 recording and replay (`citeproof-bench
+    freeze`, 13.25).
+
+### 13.20 Gold and scoring corrections (version 2 of the adjudication logs)
+
+Claims that a gold label or a scoring rule is wrong were reviewed one by one on dev and
+validation evidence only (case files, the printed `.bbl`/PDF text, recorded registry answers,
+the source record). A claim was accepted only when that evidence shows the gold or the rule is
+wrong, never because a number improves. The corpus gold is not edited: accepted claims are
+post-hoc adjudication entries applied by scoring (`bench/data/adjudications/`, change log
+`CHANGELOG.md`, which lists every accepted and rejected claim with its evidence).
+
+Accepted:
+
+- **Identifier errors the style does not print** (`identifier-visibility@1`, 166 track
+  instances of 63 references; extended to broken DOIs as `identifier-visibility@2` in log
+  version 2.1, see 13.22): IEEEtran drops `doi` and `eprint`, plainnat drops `eprint` and,
+  for some entry types, `doi`. On the bbl and pdf tracks the checked reference does not carry
+  the error, so the instance is `genuine_clean` with the same gold work. This resolves
+  limitation 4 of 13.19 for scoring. The `.bib` track is unchanged.
+- **`ID_POINTS_ELSEWHERE` on an `H-TA/VI` hybrid whose donor DOI is printed** is a true
+  statement (`ipe-donor-identifier@1`).
+- **Registry evidence** (`registry-evidence-review@1`): the HTML entity `&amp;` in two zhao
+  gold titles; `aschheim1982ff3y` is indexed (Crossref book record, so `genuine_clean`); the
+  `gather2017glg4` gold title lacks the book's subtitle. The claim that the aschheim registry
+  subtitle has typing errors was not established and was rejected.
+- **Corporate authors in braces** are one literal name in scoring (`score/common.py`).
+- **Issue gold**: S-DASH changes the printed `.bbl`, not the `.bib`, so the expected rule is
+  `CP-STYLE-001` (24 rows). `\nocite` entries are printed, so "never cited" is true in a PDF
+  and the control applies to `.tex` only (16 rows). One `K-VENUE-MIX` row on K-dev-015 has no
+  planted abbreviation (removed). PDF duplicate groups are mapped to gold keys (scorer).
+  Organic findings verified one by one were added: `CP-CONS-003` unbraced proper nouns (60),
+  `CP-COV-002` on `\nocite` entries in the PDF (16), `CP-DUP-003` cited non-canonical duplicate keys (5) and
+  `CP-CONS-001` really abbreviated venues (3).
+- **Extraction gold**: DOIs as printed (10), JATS editors after "In ... (eds.)" were not authors
+  and the Glossa journal prefix (75, mechanical), `Family, Given` literals and generational
+  suffixes (scorer), four source records with names run together are unscored, and four
+  values checked against the PDF text.
+
+Rejected: a DOI crosswalk for DBLP/arXiv-only gold (no label is wrong; the links stay
+undecidable), `CP-STYLE-001` on S-ORDER swapped entries (the swapped entries are printed
+exactly as rendered, so the issue is false), counting the DOI removal on hybrids as a correct
+correction (out of the correction scope), the MaskGAN title underscore and the "e-mails"
+hyphen (both are true extraction errors).
+
+Noted, not adjudicated: in D-dev-006 CiteProof groups `sundar2016vdtt` and `sundar2016dhnl`
+(identical entries except that one has the DOI). The group is true; the gold lacks it, and
+pair precision does not count extra groups.
+
+### 13.21 Hardening, part 1: dev and validation re-recording and re-score
+
+**Recording (snapshots-v1.1, dev and validation only, 176 partitions).** Incremental:
+the recording cache was seeded with every reusable v1 answer (the earliest per request
+fingerprint; only answers the live cache itself keeps, so never 429, 5xx, transport errors or
+anti-bot pages), then `record --live` ran with the current code. 3,171 distinct requests were
+answered from v1 and 899 were sent live (OpenAlex 842, Crossref 28, doi.org/ra 20, DataCite 5,
+DBLP 4). OpenAlex used the owner's API key and the paced budget: 3,675 found, 713 not_found,
+0 unavailable (v1: most OpenAlex searches were unavailable). Crossref answered 8 requests with
+an unexpected response. snapshots-v1 is kept. A search of the repository, the deposit and every
+unzipped bundle found no credential.
+
+**Replay.** `release` reproduces 338 of 352 recorded result hashes. The 14 others contain a
+key-migration plan, which embeds the configuration hash, and the configuration hash records
+whether a contact address and an API key were configured (their presence, not their values).
+With both present the 14 hashes reproduce exactly. The strict replay of all 176 partitions
+(no credentials) ran with 0 failures.
+
+**Dev / validation, default configuration, strict** (`score-devval.json`; adjudication log
+version 2):
+
+| Metric | dev | validation |
+|---|---|---|
+| FAR (per instance) | 0/2250 | 0/1495 |
+| `LIKELY_FABRICATED` precision | 79/79 | 45/45 |
+| fabricated recall at design | 79/88 | 45/48 |
+| FIER (instances) | 28/2152 | 6/1427 |
+| `HYBRID_SUSPECTED` precision | 99/127 | 60/66 |
+| `ID_POINTS_ELSEWHERE` precision | 46/46 | 43/43 |
+| unsafe verdicts | 12/2845 | 4/1780 |
+| identity precision, decidable (all identity suites) | 1518/1529 | 1084/1097 |
+| correction precision (all identity suites, in scope) | 598/622 | 406/430 |
+| harmful corrections | 0/673 | 1/470 |
+| wrong-work substitutions, incorrect autofix | 0, 0 | 0, 0 |
+| duplicate pair precision; cannot-link violations | 19/19; 0 | 40/40; 0 |
+| style precision (S) | 51/53 | 57/58 |
+| consistency, tex (K) | 80/80 | 42/42 |
+| consistency, pdf (K) | 18/18 | 12/14 |
+| C-SYN | 28/28 | 26/26 |
+
+Extraction on the 85 dev and validation documents, silent errors at exact/high confidence with
+the adjudicated gold: blind 14/14,186, assisted 13/14,144 (68 and 66 with the raw gold).
+
+**Remaining precision errors (dev + validation).** These are what CiteProof still states
+wrongly, counted from the outputs above:
+
+- Accusations: 34 false `HYBRID_SUSPECTED` (`hybrid.authors_disjoint_on_exact_title` and
+  related signals on real works: `fabrega2008ut44`, `aad2013pr5o`, `khan1992aw55`,
+  `eogelfriet2015gzko`, and unindexed classics such as `bowlby1969qopa`).
+- Links: 24 wrong decidable links plus 5 unsafe `VERIFIED`/`VERIFIED_WITH_CORRECTIONS` on
+  hybrids or broken DOIs (`kwon2024hox3`, `balkanski2025cjj7`, `langers2008grw7`). Examples:
+  `choi2023ofin` linked to the arXiv preprint when the gold work is the NeurIPS paper,
+  `pyrgelis2016dusr` the reverse, and unindexed books linked to an OpenAlex record.
+- Corrections: 48 wrong field differences inside the scored correction scope, and 157 outside
+  it. 132 of the latter are DOI additions on bbl/pdf tracks whose DOI is not an identifier of
+  the cited work: the published version's DOI is proposed for an entry that cites the preprint
+  (for example `dai2020weaf`, an arXiv 2020 `@misc`, gets the RSS 2021 DOI). This breaks the
+  rule that a correction never imports a field from another version, and it is the largest
+  open precision error.
+- Rules: 3 false `CP-STYLE-001` on S-ORDER swapped entries (`monfared2020e5qr`,
+  `peschel2020tnot`, `wang2017ymky`).
+- Extraction: 14 silent errors (for example arxiv-1810.04805 #18 and #43, titles cut at a colon
+  in gen-R-validation-004 and 009, the merged glossa-25426 #7).
+
+**Smoke gate** (`run --smoke`, 5 hash seeds, round trip, online check, on snapshots-v1.1):
+exit 1. S1, S3 (cannot-link 0) and S4 pass. S2 misses with 3 unsafe verdicts
+(`fabrega2008ut44` on bib and pdf-ieeetran, `HYBRID_SUSPECTED` on a real work; `kwon2024hox3`
+on pdf-ieeetran, a hybrid `VERIFIED_WITH_CORRECTIONS`). S5 is 17/20: D-dev-005, D-dev-006 and
+R-dev-001 replay identically under every seed and the round trip, but their recorded online
+hash was made with credentials configured (see Replay above).
+
+### 13.22 Hardening, part 2 (reconciliation): dev and validation re-score
+
+The matching and verdict changes of the second part of the matching and verdict hardening
+and adjudication log version 2.1 (`identifier-visibility@2`: 42 more track instances, broken
+DOIs that the style does not print; `bench/data/adjudications/CHANGELOG.md`). No new request
+was needed: the strict replay of all 176 dev and validation partitions from snapshots-v1.1
+ran with 0 failures, so nothing was recorded.
+
+**Dev / validation, default configuration, strict** (adjudication log version 2.1):
+
+| Metric | dev | validation |
+|---|---|---|
+| FAR (per instance) | 0/2250 | 0/1495 |
+| `LIKELY_FABRICATED` precision | 79/79 | 45/45 |
+| fabricated recall at design | 79/88 | 45/48 |
+| FIER (instances) | 0/2170 | 0/1431 |
+| `HYBRID_SUSPECTED` precision | 80/80 | 50/50 |
+| `HYBRID_SUSPECTED` recall | 80/165 | 50/85 |
+| `ID_POINTS_ELSEWHERE` precision | 46/46 | 43/43 |
+| unsafe verdicts | 4/2845 | 3/1780 |
+| identity precision, decidable (all identity suites) | 1471/1482 | 1061/1067 |
+| correction precision (all identity suites, in scope) | 620/624 | 402/420 |
+| harmful corrections | 0/655 | 1/455 |
+| duplicate pair precision; cannot-link violations | 19/19; 0 | 40/40; 0 |
+| style precision (S) | 51/53 | 57/58 |
+
+The part-1 run scored with log version 2.1 gives, for comparison: `HYBRID_SUSPECTED` 99/127
+and 60/66, unsafe 12 and 3, identity decidable 1518/1529 and 1084/1097, correction precision
+598/622 and 406/430. Wrong field differences of all kinds fell from 205 to 82, and DOI
+additions that do not name the cited work from 132 to 8. Correct links fell by 70 (47 dev, 23
+validation): references that name no version and match both the preprint and the published
+version are now `AMBIGUOUS`. Extraction code is unchanged since 13.21.
+
+**Remaining precision errors (dev + validation).** 7 unsafe verdicts, all `genuine_unindexed`
+books linked to an OpenAlex record (`holmberganders20166vvb`, `speedy2007ovo3`,
+`krifkamanfredturnerk1999vpc4`, `okeefe2002g7zs`); 17 wrong decidable links (the same books,
+`bowlby1973p2ec`, `cinqueguglielmobelle2004gd32`, `akomfrah2010fyca`, `marshall1999wc2d`, and
+`pyrgelis2016lhqk` linked to the preprint); 22 wrong field differences in scope and 60 outside
+it (for example `bowlby1973p2ec` given the registry typo "anxiety snd anger", `zhang2010ie7v`
+pages "3", journal names from aggregator venue records such as "Czech digital mathematics
+library", and the `ID_POINTS_ELSEWHERE` DOI removals on hybrids); 3 false `CP-STYLE-001`.
+
+**Smoke gate** (`run --smoke`, 5 hash seeds, round trip, online check, snapshots-v1.1): S1,
+S2 (no unsafe verdict), S3 and S4 pass. S5 is 2/20: the hash-seed and round-trip legs are equal
+on all 20 partitions, but the reference and online hashes recorded in snapshots-v1.1 were
+computed by the part-1 code, and the intended verdict changes above change the result hash of
+18 partitions. S5 passes again only with a recording made by the current code.
+
+
+### 13.23 Hardening, part 2: gold and scoring corrections (version 3) and dev/validation re-score
+
+#### Gold and scoring corrections
+
+Every claim raised by the part-2 diagnosis was checked item by item against the recorded
+registry answers, the case files or the PDF text layer, on dev and validation evidence only.
+The full table, with the evidence of each row, is version 3 of
+`bench/data/adjudications/CHANGELOG.md`; the rows are in `registry-evidence-review.jsonl`
+(`registry-evidence-review@2`) and `extraction/extraction-gold-review.jsonl`
+(`extraction-gold-review@2`). `bench/tests/score/test_gold_corrections_v3.py` re-checks the
+rows that can be checked from the repository (the IEEEtran `\bibitem` of `anon2008el3t` prints
+neither the chapter DOI nor the ISBN; every changed extraction value is the printed one).
+
+Accepted:
+
+- Reference gold: `holmberganders20166vvb`, `speedy2007ovo3` and `okeefe2002g7zs` are not
+  unindexed (a Crossref or OpenAlex record of the same book, same author and year, is in the
+  recorded answers); `kihlstrom2000ejaf`'s gold work is the chapter, whose authors are four
+  (E. Eich is an editor of the book); `anon2008el3t` on the IEEEtran tracks names the book, not
+  its Introduction chapter (the chapter DOI is not printed).
+- Scoring: LaTeX text macros (`{\textendash}`, `{\textquoteright}`) were mis-decoded as letter
+  accents, so correct BibTeX-form values never matched (4 items); removing a DOI that names
+  another work is counted as correct by correction precision but never as a recall hit (10
+  items); identical printed duplicates are mapped record by record (K-validation-003.pdf); a
+  citation reported without a target is an abstention, not a false E5 link (29 instances); the
+  extraction gold builder kept a NUL byte at the end of some link destinations (3 hyperlinked
+  citations of arxiv-2011.04896 were missing from the gold).
+- Extraction gold: 4 field values changed to the printed value (a quoted title, a title with
+  the year appended, a page range with a volume note, a PLOS volume) and 6 entry texts whose
+  generator gold split an accented word.
+
+Rejected or not adjudicated: `krifkamanfredturnerk1999vpc4` (the source cites a chapter that
+starts on page 257; the OpenAlex record is the volume), `pyrgelis2016lhqk` (the link is to the
+preprint the planted identifier names, not to the gold work), `aschheim1982ff3y` (the registry
+title is wrong, the gold is right), the generator citation claims (the `\cite` counts in
+`main.tex` equal the gold), and, not checked instance by instance in this round, the strict
+anchor tolerance for 8 entries and the JATS citation-gold gaps of glossa-27783 and
+glossa-25426. No claim was accepted because it improves a number; the E5 change raises E5
+precision and is stated here with that effect.
+
+#### Recording (snapshots-v1.2, dev and validation, 176 partitions)
+
+Incremental, seeded from snapshots-v1.1 (`record --seed-from`): of 4,012 distinct requests the
+current code issues, 4,010 were answered from v1.1 and 2 were sent live (doi.org/ra). 60 v1.1
+requests are no longer issued. OpenAlex: 3,707 found, 718 not_found, 0 unavailable. No
+credential appears in any bundle, the deposit or the repository (byte search after
+recording). `release` reproduces 338 of 352 recorded hashes; the 14 others are the
+key-migration partitions whose configuration hash records credential presence (open, as in
+13.21). snapshots-v1 and snapshots-v1.1 are kept; method and counts are in
+`snapshots-v1.2/NOTE.md`.
+
+#### Dev / validation, default configuration, strict (adjudication log version 3)
+
+Strict replay of all 176 partitions from snapshots-v1.2: 0 failures.
+
+| Metric | dev | validation |
+|---|---|---|
+| FAR (per instance) | 0/2250 | 0/1495 |
+| `LIKELY_FABRICATED` precision | 81/81 | 45/45 |
+| fabricated recall at design | 81/90 | 45/48 |
+| FIER (instances) | 0/2170 | 0/1431 |
+| `HYBRID_SUSPECTED` precision; recall | 82/82; 82/165 | 51/51; 51/85 |
+| `ID_POINTS_ELSEWHERE` precision | 46/46 | 43/43 |
+| unsafe verdicts | 0/2845 | 2/1780 |
+| identity precision, decidable | 1496/1496 | 1062/1067 |
+| identity recall, decidable | 1496/2140 | 1062/1419 |
+| correction precision (in scope) | 611/611 | 411/411 |
+| correction recall, all | 452/810 | 300/461 |
+| harmful corrections (genuine) | 1/1332 | 0/865 |
+| wrong-work substitutions, incorrect autofix | 0, 0 | 0, 0 |
+| duplicate pair precision; cannot-link violations | 19/19; 0 | 40/40; 0 |
+| style precision (S) | 51/51 | 57/57 |
+| consistency issue precision, tex / pdf (K) | 80/80 / 17/17 | 42/42 / 12/12 |
+| C-SYN issue precision | 28/28 | 26/26 |
+
+Extraction, the 85 dev and validation documents re-extracted with the current code, adjudicated
+gold: silent errors at exact/high confidence blind 0/14,864, assisted 1/14,827; E5 citations
+blind TP 2,091, FP 36, FN 297, unresolved 30; assisted TP 880, FP 18, FN 240, unresolved 24.
+
+**Remaining precision errors (dev + validation): 61.**
+
+| Area | Errors | Items |
+|---|---:|---|
+| Accusations (fabrication, hybrid, identifier) | 0 | - |
+| Links and corrections | 6 | `krifkamanfredturnerk1999vpc4` `VERIFIED` on the volume while the source cites a chapter (R-validation-001 bbl-ieeetran, pdf-ieeetran); `pyrgelis2016lhqk` linked to the preprint (R-validation-002 bib, bbl-plainnat, pdf-plainnat; the `METADATA_MISMATCH` itself is true); `aschheim1982ff3y` title change copying the registry typo "German" (R-dev-007.bib) |
+| Rules | 0 | - |
+| Extraction | 55 | 1 silent title error (assisted, arxiv-1903.10686 #26: series "Monographs in Geometry and Topology, II" kept in the title at high confidence); 36 blind and 18 assisted E5 false citation links (gen-K documents 7 each, glossa-27783 8 and glossa-25426 3 each, arxiv-1903.10686 7 and arxiv-2102.07263 6 blind, arxiv-2101.07428 4 and arxiv-1311.2524 1 blind). 28 of the blind ones rest on gold claims not adjudicated in this round (strict anchors, JATS and page-1 citation gaps) |
+| Runtime | 0 | - |
+
+8 blind entries (arxiv-1903.10686 #7, #13, #25; arxiv-2102.07263 #6, #8, #9, #52, #53) stay
+unaligned under the strict matcher without a reason (not counted above; the claim that they are
+anchor artefacts is not adjudicated).
+
+**Smoke gate** (`run --smoke`, 5 hash seeds, round trip, online check, snapshots-v1.2):
+S1, S2, S3 and S4 pass; S5 is 17/20 (hash seeds and round trip equal on all 20; D-dev-005,
+D-dev-006 and R-dev-001 differ from their recorded online hash because the key-migration plan
+embeds a configuration hash that records credential presence). Exit 1.
+
+Outputs: `harden/rescore-r2/` in the scratch area (`run-devval/`, `score-devval.json`,
+`precision-devval.json`, `extraction/`, `smoke-run/`, `report-smoke/`, `gate-smoke.txt`).
+
+### 13.24 Hardening, part 3: gold and scoring corrections (version 4) and dev/validation re-score
+
+#### Gold and scoring corrections
+
+Every claim raised by the part-3 diagnosis was checked item by item against the case files,
+the recorded registry answers, the JATS source and the PDF text layer, on dev and validation
+evidence only. The full table is version 4 of `bench/data/adjudications/CHANGELOG.md`;
+`bench/tests/score/test_gold_corrections_v4.py` re-checks the rows.
+
+Accepted:
+
+- Procedures: `identifier-visibility` and `unindexed-registry-probe` wrote the acceptable
+  verdicts without the preferred one (every corpus gold row includes it), so a `VERIFIED` on a
+  reclassified track counted as not acceptable (for example `yasui2016jf5p`, `ishida2015qekq`
+  on the plainnat tracks, which do not print the planted eprint). Fixed as
+  `identifier-visibility@3` (208 rows) and `unindexed-registry-probe@2` (17 rows), plus the
+  hand-entered `aschheim1982ff3y` row; no other field changed. This affects only the
+  acceptable-verdict rate.
+- Reference gold: `comber2018h2ld` (R-dev-012) is `genuine_correctable`: its only REAL title
+  difference is a deleted hyphen ("waste-water"), which the benchmark's own `T-PUNCT`
+  corruption labels correctable.
+- Extraction gold: 12 narrative author-year citations that the generator prints before the
+  `\citep` of the same entry (`generator-narrative-citation@1`, mechanical over every generated
+  K document); a JATS citation without `xref` (glossa-25426, Fukui 1995); three abstract
+  citations without a link and one merged link (arxiv-2101.07428).
+- Scoring: for E5 only, an entry that the strict anchor alignment leaves unmapped is mapped by
+  the lenient text alignment when its gold entry is free (`e5-lenient-fallback@1`); an entry
+  without a text match stays unmapped, so no false link can become a true one.
+
+Rejected or not adjudicated: `gotze2015sgn5` (the gold asks for the diacritic correction;
+`VERIFIED` is a recall miss, not a precision error), the glossa-25426 Miyagawa claim (the gold
+text is the printed compound; CiteProof dropped the line-end hyphen), arxiv-1311.2524 `[30]`
+and three arxiv-1903.10686 citations (no evidence that they name the gold entry), and again
+`krifkamanfredturnerk1999vpc4`, `pyrgelis2016lhqk` and `aschheim1982ff3y`. The kihlstrom claim
+needs no decision: the verdict is now `UNVERIFIED`. No claim was accepted because it improves
+a number; the E5 changes raise E5 precision and are stated here with that effect.
+
+#### Code changes in this step
+
+Two wrong statements appeared in the re-score and were fixed (the fifth part of the matching
+and verdict hardening): an undated Crossref deposit confirmed the 2016 edition for a reference
+to the 2007 chapter (`dawson2007mnbe`; `resolve.cluster_year@1`), and a DOI cut at a line break
+gave a false `ID_POINTS_ELSEWHERE` (`alhawari2011xby5`; `signal.reading_confirmed@1`).
+
+#### Recording (snapshots-v1.3, dev and validation, 176 partitions)
+
+Incremental, seeded from snapshots-v1.2 (`record --seed-from`): of 4,019 distinct requests the
+current code issues, 3,996 were answered from v1.2 and 23 were sent live (DataCite 13, DBLP 10).
+16 v1.2 requests are no longer issued. Every recorded exchange is HTTP 200. The 14 partitions
+with a key-migration plan were recorded again with no credential configured, entirely from the
+recording cache (their request sets are identical to the credentialed recording), which closes
+the open finding of 13.21: `release` now reproduces 352 of 352 recorded hashes. No credential
+appears in any bundle, the deposit or the repository. Method and counts:
+`snapshots-v1.3/NOTE.md`.
+
+#### Dev / validation, default configuration, strict (adjudication log version 4)
+
+Strict replay of all 176 partitions from snapshots-v1.3: 0 failures.
+
+| Metric | dev | validation |
+|---|---|---|
+| FAR (per instance) | 0/2250 | 0/1495 |
+| `LIKELY_FABRICATED` precision | 81/81 | 44/44 |
+| fabricated recall at design | 81/90 | 44/48 |
+| FIER (instances) | 0/2170 | 0/1431 |
+| `HYBRID_SUSPECTED` precision; recall | 82/82; 82/165 | 51/51; 51/85 |
+| `ID_POINTS_ELSEWHERE` precision | 46/46 | 43/43 |
+| unsafe verdicts | 0/2845 | 2/1780 |
+| acceptable verdicts | 2494/2845 | 1564/1780 |
+| identity precision, decidable | 1499/1499 | 1063/1068 |
+| identity recall, decidable | 1499/2143 | 1063/1419 |
+| correction precision (in scope) | 607/607 | 410/410 |
+| correction recall, all | 453/810 | 300/461 |
+| harmful corrections (genuine) | 1/1289 | 0/843 |
+| wrong-work substitutions, incorrect autofix | 0, 0 | 0, 0 |
+| duplicate pair precision; cannot-link violations | 19/19; 0 | 40/40; 0 |
+| style precision (S) | 51/51 | 57/57 |
+| consistency issue precision, tex / pdf (K) | 80/80 / 17/17 | 42/42 / 12/12 |
+| C-SYN issue precision | 28/28 | 26/26 |
+
+Against 13.23 (whose acceptable-verdict counts used log version 3): acceptable verdicts rise
+by 42 (dev) and 36 (validation), partly from the code changes and partly from the corrected
+procedures above. One fabricated reference is no longer detected (`lu2014envl`,
+R-validation-003 bbl-plainnat): the part-3 extraction no longer reads "Physica D: Nonlinear
+Phenomena, pages 47--60" as a journal, so the work kind is unknown, `search.no_candidate` is not
+emitted and the verdict is `UNVERIFIED` (a recall loss; precision unchanged). Four references
+moved to a verdict the gold does not accept, all abstentions or the rejected diacritic claim:
+`holmberganders20166vvb`, `fanselow2008yprk`, `knight2016qh5o` to `NOT_CHECKED`, and
+`gotze2015sgn5` to `VERIFIED`. The full per-item list is `harden/rescore-r3/vdiff.txt` in the
+scratch area (101 changes, none to an unsafe verdict).
+
+Extraction, the 85 dev and validation documents re-extracted with the current code, version 4
+gold: silent errors at exact/high confidence blind 0/14,879, assisted 0/14,841; E5 citations
+blind TP 2,114, FP 6, FN 286, unresolved 30; assisted TP 889, FP 2, FN 239, unresolved 24.
+
+**Remaining precision errors (dev + validation): 15.**
+
+| Area | Errors | Items |
+|---|---:|---|
+| Accusations (fabrication, hybrid, identifier) | 0 | - |
+| Links and corrections | 7 | `krifkamanfredturnerk1999vpc4` `VERIFIED` on the volume while the source cites a chapter (R-validation-001 bbl-ieeetran, pdf-ieeetran); `pyrgelis2016lhqk` linked to the preprint (R-validation-002 bib, bbl-plainnat, pdf-plainnat); `aschheim1982ff3y` `METADATA_MISMATCH` and the title change copying the registry typo "German" (R-dev-007.bib) |
+| Rules | 0 | - |
+| Extraction | 8 | E5 false citation links: glossa-25426 Miyagawa 2010 (2 blind, 2 assisted; the entry is LOW `dehyphenation_ambiguous` and unaligned), arxiv-1311.2524 `[30]` page 13 (1 blind; LOW entry), arxiv-1903.10686 (3 blind; entries without a text match) |
+| Runtime | 0 | - |
+
+**Smoke gate** (`run --smoke`, 5 hash seeds, round trip, online check, snapshots-v1.3):
+S1 to S5 pass (S5 20/20). Exit 0.
+
+Outputs: `harden/rescore-r3/` in the scratch area (`run-devval/`, `score-devval.json`,
+`precision-devval.json`, `extraction/`, `smoke-run/`, `report-smoke/`, `gate-smoke.txt`).
+
+### 13.25 Precision hardening
+
+The aim of this work was that every statement CiteProof makes is right: every
+accusation, every certified link (the cited work and version, nothing else), every proposed
+correction, every rule finding and every extracted field reported as exact or high confidence.
+The design rule applied throughout: when evidence is not certain, abstain (a weaker verdict, no
+correction, lower confidence, with a reason) rather than flag, link or correct. Recall was
+allowed to drop where that is the price; it was not bought back by changing gold, scoring or
+targets, except for gold and scoring errors shown item by item (13.20, 13.23, 13.24).
+
+#### What changed
+
+Every code change has a regression test; the contracts are in VERIFICATION_PROTOCOL.md and
+RULE_SPECIFICATION.md, and the changed interfaces in ARCHITECTURE.md section 27 (rows
+`C-H-*`). In short:
+
+- **Accusations.** `search.no_candidate` is not a strong signal for a title with math or markup
+  residue; a spent OpenAlex search budget no longer blocks free DOI lookups (searches are held
+  back as `budget_exhausted` before they are sent, the refusal is never retried, the spent
+  budget is kept per UTC day); an unavailable registry is never not found. The reachability rule
+  itself was not changed: it already names no registry, but relevance table 1.0.0 lists two
+  relevant registries for every work kind that can reach `LIKELY_FABRICATED`, so both must
+  answer. `LIKELY_FABRICATED` fired
+  again on dev and validation because the re-recordings had OpenAlex answers: snapshots-v1.1 to
+  v1.4 and v2 were recorded **with an OpenAlex API key** and a Crossref contact address (no
+  value is stored in any bundle; `snapshots-v1.3/NOTE.md`, `snapshots-v2/NOTE.md`);
+  snapshots-v1 was recorded keyless; snapshots-v1.5 was recorded without credentials,
+  incrementally from v1.3, so its OpenAlex answers are those of the keyed v1.3 recording. Every
+  fabrication recall below (81/90, 44/48, 108/113) therefore depends on a keyed OpenAlex; the
+  keyless measurement is in 13.26.
+  `HYBRID_SUSPECTED` needs two distinct works; a disagreeing copy of a DOI record in one
+  registry no longer gives `ID_POINTS_ELSEWHERE` when another registry agrees; a DOI cut at a
+  line break no longer resolves to the journal's own DOI.
+- **Links.** One version per link: a reference that names no version and matches preprint and
+  published version equally is `AMBIGUOUS`; a preprint identifier with a published venue is
+  `METADATA_MISMATCH` without corrections from the preprint; errata, book series, repository
+  copies, values only an aggregator holds and undated deposits of other editions abstain.
+  (Correction: this list said that aggregator-only evidence and OpenAlex works that merge
+  versions abstain. In the run behind the "after" column they did not: `choi2024vly5` and
+  `denert1980x2cs` were `VERIFIED` from an OpenAlex record alone, one of them a work merging the
+  arXiv preprint and the ICML paper, and they counted as right only because their link is
+  undecidable. Rule `verdict.merged_versions@1` was added afterwards, 13.26.)
+- **Corrections.** No correction from another work or version, from a DBLP short venue name,
+  from an extraction artefact of a rendered input (an inferred entry type included), or that
+  only changes formatting.
+- **Rules.** `CP-STYLE-005` no longer reports `.bib` single-hyphen ranges that the style
+  repairs; `CP-CONS-001` only for real abbreviations; no prevailing form on a tie; Unicode
+  dashes; `CP-CONS-008` needs a shared co-author; no `CP-COV-002` for unlabelled PDF lists; no
+  duplicate group across different identifiers; no finding from an uncertain record or a
+  positional label.
+- **Extraction.** Author lists, containers, locators, nested quotes, DOIs across line breaks,
+  dehyphenation and entry boundaries; fields that are not certain are no longer reported as
+  exact or high confidence; numeric citations are not resolved by position alone.
+- **Benchmark (no CiteProof change).** Benchmark v2 (2.16): a fresh held-out test split from new source items, split v2, realistic fake
+  DOIs, 120 DOI mismatches, statement precision metrics (6.5) and a scorer frozen before the
+  held-out replay.
+
+#### Dev and validation: before and after
+
+Both columns are scored with the same scorer (the frozen one below) and the same gold
+(adjudication log version 4). *Before*: the code before hardening replayed from snapshots-v1
+(`rerun/runs/main-devval` in the scratch area), in which OpenAlex answered few searches; *after*: the final code
+replayed from snapshots-v1.3 (13.24). The evidence therefore differs as well as the code: the
+before column has almost no OpenAlex evidence, which is why it has no accusation of
+fabrication at all. Statement precision is defined in 6.5 (a verdict is right when the gold
+accepts it and, if it carries a link that identifiers can decide, the link is the gold work
+itself); 95% Clopper-Pearson intervals in `harden/final-v2/table-devval-*.md`. **A link that
+identifiers cannot decide counts as right** (`statement_link_undecidable`; mostly OpenAlex-only
+links against DBLP-only gold). The rows "links undecidable" and "lower bound" below give how
+many there are and the precision when each of them is counted as wrong. Hardening raised the
+number of such links (VERIFIED 1 and 3 before, 65 and 70 after), so part of the precision gain
+of `VERIFIED` is links that moved into this unscored category.
+
+| Statement | dev before | dev after | validation before | validation after |
+|---|---|---|---|---|
+| any accusation: precision | 145/171 | 214/214 | 86/99 | 140/140 |
+| `LIKELY_FABRICATED`: precision; recall | 0/0; 0/160 | 81/81; 81/160 | 0/0; 0/90 | 44/44; 44/90 |
+| `HYBRID_SUSPECTED`: precision; recall | 94/117; 94/165 | 82/82; 82/165 | 42/51; 42/85 | 51/51; 51/85 |
+| `ID_POINTS_ELSEWHERE`: precision; recall | 46/49; 21/23 | 46/46; 21/23 | 42/46; 36/36 | 43/43; 34/36 |
+| `IDENTIFIER_CONFLICT`: precision; recall | 5/5; 5/5 | 5/5; 5/5 | 2/2; 2/2 | 2/2; 2/2 |
+| `METADATA_MISMATCH`: precision; recall | 188/379; 181/317 | 193/194; 191/317 | 101/275; 98/164 | 88/91; 91/164 |
+| `VERIFIED`: precision; recall | 439/467; 441/1435 | 627/659; 627/1435 | 330/356; 330/968 | 482/518; 482/968 |
+| `VERIFIED_WITH_CORRECTIONS`: precision; recall | 836/868; 220/340 | 755/758; 228/340 | 531/549; 167/260 | 514/524; 173/260 |
+| links undecidable: `METADATA_MISMATCH`; `VERIFIED`; `VERIFIED_WITH_CORRECTIONS` | 1; 1; 84 | 5; 65; 72 | 0; 3; 20 | 0; 70; 26 |
+| lower bound (undecidable counted wrong): `METADATA_MISMATCH`; `VERIFIED`; `VERIFIED_WITH_CORRECTIONS` | 187/379; 438/467; 752/868 | 188/194; 562/659; 683/758 | 101/275; 327/356; 511/549 | 88/91; 412/518; 488/524 |
+| FAR per reference | 0/450 | 0/450 | 0/299 | 0/299 |
+| FIER per reference | 11/445 | 0/445 | 6/295 | 0/295 |
+| unsafe verdicts | 3/2845 | 0/2845 | 5/1780 | 2/1780 |
+| fabricated recall at design | 0/89 | 81/90 | 0/49 | 44/48 |
+| correction precision (in scope) | 669/727 | 607/607 | 497/521 | 410/410 |
+| harmful corrections | 24/753 | 0/632 | 12/561 | 0/430 |
+| wrong-work substitutions | 2 | 0 | 3 | 0 |
+| correction recall, all | 452/778 | 453/810 | 321/446 | 300/461 |
+| identity precision, strict (G ∪ C, all links) | 1443/1580 | 1356/1498 | 1049/1100 | 970/1068 |
+| identity recall, strict (G ∪ C) | 1443/1955 | 1356/1955 | 1049/1310 | 970/1310 |
+| style precision (S) | 51/139 | 51/51 | 56/137 | 57/57 |
+| consistency precision, tex / pdf (K) | 79/84 / 22/24 | 80/80 / 17/17 | 39/41 / 15/20 | 42/42 / 12/12 |
+| consistency recall, tex / pdf (K) | 69/72 / 19/37 | 70/72 / 15/37 | 35/39 / 13/19 | 39/39 / 9/19 |
+| syntax precision (C-SYN) | 28/28 | 28/28 | 26/26 | 26/26 |
+| duplicate pair precision; cannot-link violations | 19/20; 1 | 19/19; 0 | 40/41; 1 | 40/40; 0 |
+
+(Correction-recall denominators differ between columns because the scorer counts expected
+corrections on the references that received a link.)
+
+**Wrong statements left on dev and validation (after).** Listed from the outcome rows by
+`harden/final-v2/wrong_statements.py` (`wrong-devval.jsonl`), 85 reference-track statements:
+
+- `VERIFIED` on a reference with a planted cosmetic or organic difference that CiteProof does
+  not report (65: venue abbreviation 13, title case 10, author initials 9, DOI format 8,
+  proceedings venue form 6, et al. 6, organic `REAL` 4, punctuation 4, diacritics 3,
+  `K-MISC` 2). The link is the right work in every case identifiers can decide (135 `VERIFIED`
+  links could not be decided, see the lower bound above); the statement "nothing to correct"
+  is what is wrong. Earlier adjudication treated the same pattern
+  (`gotze2015sgn5`) as a recall miss; the statement metric counts it against precision.
+- `VERIFIED_WITH_CORRECTIONS` on `genuine_identity_error` gold (13: `leu2005sbcc`,
+  `brauer2001xclz`, `woodjim2014hcnk`, `liu20063xq5`, `grupen1995itcw`): the link is the gold
+  work, and the gold class does not accept a certified link because the entry also carries an
+  organic author, year or page difference or a type conflict. Not adjudicated.
+- Wrong links or versions (7, the items of 13.24): `krifkamanfredturnerk1999vpc4` `VERIFIED` on
+  the volume (2), `pyrgelis2016lhqk` `METADATA_MISMATCH` linked to the preprint (3),
+  `grady2022azii` `VERIFIED` to a record carrying both the arXiv and the IROS identifiers (1),
+  `aschheim1982ff3y` `METADATA_MISMATCH` (1).
+
+No accusation, correction (in scope), style, consistency, syntax or duplicate statement is
+wrong on dev or validation.
+
+#### Recordings of this step
+
+- **v1 test and `X`, incremental (snapshots-v1.4, seen before).** `record --seed-from
+  snapshots-v1 --split test,external --as-of 2026-12-15`: of 4,164 distinct requests the final
+  code issues on the 148 partitions, 4,099 were also issued in v1 and 65 are new (Crossref 22,
+  doi.org/ra 21, OpenAlex 9, DBLP 7, DataCite 6); 571 v1 requests are no longer issued. v1
+  answers were reused where reusable; requests unavailable in v1 were sent again, and the day's
+  OpenAlex keyed budget ran out: OpenAlex found 2,834, not_found 370, unavailable 834 (all
+  `budget_exhausted`, held back before sending, never retried). 9 key-migration partitions were
+  re-recorded without credentials from the cache; `release` reproduces 148 of 148 recorded and
+  published hashes (`snapshots-v1.4/NOTE.md`).
+- **v2 held-out, in full (snapshots-v2).** All 167 partitions recorded live once with the final
+  code; OpenAlex 0 unavailable, 663 searches (0.663 USD of the 1 USD keyed budget); 10
+  key-migration partitions re-recorded without credentials from the cache; `release` reproduces
+  334 of 334 hashes (`snapshots-v2/NOTE.md`, which also records the stopped first attempt).
+- After each recording a byte search of the repository, the deposit and every unzipped bundle
+  for the contact address and the API key found 0 occurrences.
+
+#### Fresh held-out test split (benchmark v2), scored once
+
+Corpus: 2.16 (1,112 references, 53 cases, 167 partitions, disjoint from v1 by DOI, DBLP key,
+arXiv id and normalized title). Recording: `snapshots-v2/NOTE.md` (recorded once with the final
+code; OpenAlex 0 unavailable answers; a first attempt that ran into an unreset OpenAlex budget
+was stopped before anything was replayed or scored and is kept aside). Before the replay,
+`citeproof-bench freeze --check snapshots-v2/scorer-freeze.json` reported the scorer, targets,
+adjudication logs, v2 gold and CiteProof source unchanged (freeze record SHA-256
+`f947bfd6…b824`, written 2026-12-16 before the recording). The strict replay of all 167
+partitions had 0 failures; the score bundle (`score-v2test.json`, SHA-256 `dba9366f…db73e`) is
+the **only** scoring with the frozen configuration.
+
+**Disclosed second scoring.** The v2 gold carries no adjudication, while the dev, validation and
+v1 test readouts apply the two declared mechanical procedures of 13.20 and 13.24
+(`identifier-visibility@3`: an identifier error whose identifier the style does not print is
+not an identifier error on that track; `unindexed-registry-probe@2`, which is circular: it reads
+the Crossref answers CiteProof itself received, so every reference it reclassifies is one
+CiteProof can find; its three v2 entries all have a record of the gold year, so the version-3
+rule of 13.26 does not change them). After the first scoring
+they were run on the v2 gold (`citeproof-bench adjudicate`, logs in
+`snapshots-v2/adjudications-v2/`: 392 track instances of 159 identifier-error references and 3
+of 51 `genuine_unindexed` references reclassified) and the same frozen scorer was run again
+(`score-v2test-second.json`). No item-by-item adjudication, no scorer change and no CiteProof
+change was made after the v2 results were seen; nothing was tuned on v2. The second scoring is
+shown next to the first, not instead of it.
+
+Precision of every statement type (numerator/denominator, 95% Clopper-Pearson interval; unit:
+one reference on one input track; statement precision as defined in 6.5). The last column is
+the v1 test split re-run with the final code from snapshots-v1.4 (**seen before, not
+held-out**: the v1 test split was scored before hardening; its recording had 834 OpenAlex
+searches unavailable, `snapshots-v1.4/NOTE.md`).
+
+| Statement | v2 held-out, first (frozen) scoring | v2 held-out, second scoring | v1 test, seen before |
+|---|---|---|---|
+| any accusation: precision | 514/526 [0.960488, 0.988158] | 514/526 [0.960488, 0.988158] | 266/271 [0.957471, 0.993983] |
+| any accusation: recall | 519/1106 | 519/814 | 267/561 |
+| `LIKELY_FABRICATED`: precision | **108/108** [0.966420, 1.000000] | 108/108 | 65/65 [0.944828, 1.000000] |
+| `LIKELY_FABRICATED`: recall (all fabricated); at design | 108/204; 108/113 [0.899758, 0.985479] | same | 65/174; 65/97 |
+| `HYBRID_SUSPECTED`: precision | 114/120 [0.894346, 0.981432] | 114/120 | 85/85 [0.957530, 1.000000] |
+| `HYBRID_SUSPECTED`: recall | 114/324 | 114/324 | 85/307 |
+| `ID_POINTS_ELSEWHERE`: precision | 265/271 [0.952435, 0.991833] | 265/271 | 109/114 [0.900611, 0.985608] |
+| `ID_POINTS_ELSEWHERE`: recall (wrong-DOI recall) | 220/449 | 220/259 [0.799952, 0.890681] | 64/73 |
+| `IDENTIFIER_CONFLICT`: precision; recall | 27/27 [0.872297, 1.000000]; 27/129 | 27/27; 27/27 | 7/7; 7/7 |
+| `METADATA_MISMATCH`: precision | 334/355 [0.910994, 0.963013] | 334/355 | 281/299 [0.906524, 0.963935] |
+| `METADATA_MISMATCH`: recall | 339/760 | 339/678 | 278/522 |
+| `VERIFIED`: precision | 1180/1319 [0.876780, 0.910673] | 1227/1319 [0.915142, 0.943405] | 1016/1120 [0.888612, 0.923500] |
+| `VERIFIED`: recall | 1180/2329 | 1227/2718 | 1016/2318 |
+| `VERIFIED_WITH_CORRECTIONS`: precision | 1122/1467 [0.742265, 0.786322] | 1385/1467 [0.931090, 0.955300] | 1190/1228 [0.957772, 0.978011] |
+| `VERIFIED_WITH_CORRECTIONS`: recall | 424/638 | 424/638 | 356/542 |
+| links undecidable: `VERIFIED`; `VERIFIED_WITH_CORRECTIONS`; `METADATA_MISMATCH` (counted as right above) | 178; 39; 0 | 178; 39; 0 | 131; 91; 0 |
+| lower bound (undecidable counted wrong): `VERIFIED`; `VERIFIED_WITH_CORRECTIONS` | 1002/1319; 1083/1467 | 1049/1319; 1346/1467 | 885/1120; 1099/1228 |
+| FAR per reference | 0/944 [0, 0.003900] | 0/944 | 0/758 [0, 0.004855] |
+| FIER per reference | 5/777 [0.002093, 0.014953] | 5/936 | 2/751 |
+| unsafe verdicts | 282/5352 [0.046857, 0.059018] | 29/5352 [0.003632, 0.007773] | 27/4411 |
+| identity precision, decidable links (G ∪ C) | 2320/2356 [0.978908, 0.989276] | 2324/2356 | — |
+| identity precision, strict (G ∪ C) | 2320/2589 | 2324/2589 | 2210/2469 |
+| identity recall, strict (G ∪ C) | 2320/3354 | 2324/3369 | 2210/3182 |
+| correction precision (in scope) | 1115/1128 [0.980373, 0.993850] | 1115/1128 | 945/957 |
+| harmful corrections | 4/1158 [0.000942, 0.008820] | 4/1158 | 3/1003 |
+| wrong-work substitutions | 35 | 35 | 14 |
+| correction recall, all | 837/1548 | 837/1548 | 715/1347 |
+| style precision (S); recall | 43/50 [0.732604, 0.941808]; 49/67 | same | 69/69; 81/91 |
+| consistency precision, tex (K) | 47/76 [0.499779, 0.727537] | same | 35/80 |
+| consistency precision, pdf (K) | 17/20 [0.621073, 0.967929] | same | 17/21 |
+| consistency recall, tex / pdf | 27/30 / 12/28 | same | 26/28 / 13/34 |
+| consistency control false alarms (tex) | 0/40 | 0/40 | 0/36 |
+| syntax precision (C-SYN); recall | 40/40 [0.911903, 1.000000]; 40/44 | same | 38/38; 38/41 |
+| duplicate pair precision; recall; cannot-link violations | 47/47 [0.924514, 1.000000]; 47/47; 0 | same | 46/46; 46/46; 0 |
+
+**Release gate** (`citeproof-bench gate --level release` on `bench-deposit/report/`, the bench
+report regenerated from the first v2 scoring; the v1 pilot report moved to
+`bench-deposit/report-v1-pilot/`, the second scoring is in `report-v2-second-scoring/`): the same 17
+targets are not passed on both scorings: T1 (FAR is 0/944, but the upper bound 0.003900 is above
+0.0025), T2 (one stratum has no v2 row), T6, T8 (wrong-DOI recall; the scorer's own
+`ID_POINTS_ELSEWHERE` precision 267/271 passes), T10 (35 wrong-work substitutions; correction
+precision 1115/1128 and harmful 4/1158 pass), T11, T17, T21, T23 (4 privacy-audit findings, see
+below), T28, and T13–T15, T18, T22, T24, T25 (not measured on v2: no extraction, CSL,
+key-migration, cross-machine or ablation run). T3, T4, T5, T7 (fabrication precision 108/108,
+recall at design 108/113), T20 and T26 pass. On the v1 test re-run (seen before) 15 targets
+are not passed (`bench-deposit/report-v1.4-test-seen-before/`). The smoke gate passes (below).
+
+**Where the held-out statements are wrong** (second scoring, counted from the outcome rows by
+gold class and generator only, so these are not diagnosed). Per-item inspection of v2 was
+limited to the privacy-audit finding below (R-test-202); it was made after the single frozen
+scoring, and no code was changed after it:
+
+- Accusations, 12: `HYBRID_SUSPECTED` 6 (3 on one `W-TYPO-OTHER` reference, 3 on one organic
+  `REAL` identity error, each on all three tracks); `ID_POINTS_ELSEWHERE` 6 (4 on `REAL`
+  identity errors on the `.bib` track, 2 linked to another record than the gold's for a
+  `W-TYPO-OTHER` item). No `LIKELY_FABRICATED`, `IDENTIFIER_CONFLICT` or fabrication accusation
+  is wrong.
+- `VERIFIED_WITH_CORRECTIONS`, 82: 52 on `genuine_identity_error` gold (the pattern of the 13 on
+  dev/validation: the link is the gold work, the class does not accept a certified link); **23
+  certified links to another record than the gold work on `genuine_clean` references, all on
+  `.bbl` and PDF tracks** (15 without any planted error, 8 on `W-TYPO-OTHER`/`W-PDFBREAK` items
+  whose wrong identifier is not printed); 7 others. Dev and validation had no such wrong link,
+  so this failure mode was not seen during hardening.
+- `VERIFIED`, 92: 69 on references with a planted correctable difference that is not reported
+  (`REAL` 12, author initials 11, et al. 10, DOI format 8, diacritics 7, punctuation 6, venue
+  abbreviation 5, ...), 17 on identity errors, 6 on `genuine_unindexed`.
+- `METADATA_MISMATCH`, 21: 15 where the gold expects no mismatch or no record (`genuine_clean` 6,
+  `genuine_unindexed` 5, `genuine_correctable` 4), 6 with a link to another record.
+- Corrections: 13 of 1,128 in-scope corrections are wrong, 4 harmful (all on organic `REAL`
+  differences, `.bib` track), and 35 wrong-work substitutions (16 `.bbl`, 15 PDF, 4 `.bib`;
+  by planted code: `A-INIT` 8, `T-DEL` 8, `W-TYPO-OTHER` 7, `W-PDFBREAK` 4, `W-TYPO-UNREG` 1, none
+  15).
+- Rules: `CP-STYLE-001` 41/48 (style precision 43/50); `CP-CONS-003` 17/38 and `CP-CONS-001`
+  8/11 and 6/9 (pdf), `CP-DUP-003` 0/5 on `K`. The issue gold of v2 has not had the organic
+  finding review of 13.23 (on dev/validation, findings verified one by one and added to the
+  gold included 60 `CP-CONS-003` and 5 `CP-DUP-003` findings), so part of these may be gold omissions;
+  this was not checked on v2.
+- Privacy audit (T23): 4 findings `text_not_from_record`, all the same Crossref query of
+  R-test-202 (`.bbl` and PDF, IEEEtran; recorded and published bundle): the surname printed
+  `el~Maalel` was sent as the folded key `elmaalel`. It is the reference's own surname (allowed
+  by the privacy policy), but not as written; the audit is right that the sent text does not
+  occur in the input. The same fused-surname behaviour was found on dev and left for a later
+  recording.
+
+**Recall trade-offs.** Fabrication recall at design rose from 0 (no OpenAlex evidence) to
+108/113 on the held-out split; all-fabricated recall is 108/204 because 91 fabricated
+references are not detectable by design on their track. Abstention costs recall elsewhere:
+`VERIFIED` recall 1227/2718, `METADATA_MISMATCH` 339/678, hybrid 114/324, identity recall
+(strict) 2324/3369, correction recall 837/1548 on v2. On dev/validation the abstentions lowered
+identity recall (1443/1955 to 1356/1955 dev) and `HYBRID_SUSPECTED` recall (94/165 to 82/165
+dev) while removing every wrong accusation, correction and rule finding there.
+
+**Smoke gate.** `run --smoke` (5 hash seeds, round trip, online check, snapshots-v1.3), score,
+report and `gate --level smoke`: S1–S5 pass (S5 20/20), exit 0
+(`harden/final-v2/gate-smoke.txt`).
+
+**Test suites.** Root suite with `CITEPROOF_REQUIRE_ENGINES=1` and the rebuilt browser bundle:
+10,054 passed, 48 skipped (Windows, macOS, Docker, live-network opt-in), 0 failed; `bench/tests`:
+444 passed, 2 skipped (live, fetched PDFs); `ruff check`, `ruff format --check` (src, tests,
+bench, scripts) and `mypy --strict` (src, bench/src) clean.
+
+#### Remaining limitations (not 100%)
+
+1. **Held-out precision is below 100% for every certifying and correcting statement and for
+   two accusation types**: `HYBRID_SUSPECTED` 114/120, `ID_POINTS_ELSEWHERE` 265/271,
+   `METADATA_MISMATCH` 334/355; `VERIFIED` 1180/1319 and `VERIFIED_WITH_CORRECTIONS` 1122/1467
+   in the frozen first scoring, the only pre-registered one (unsafe verdicts 282/5352), and
+   1227/1319 and 1385/1467 in the second scoring, after the identifier-visibility procedure was
+   applied post hoc to 392 track instances (unsafe 29/5352); with undecidable links counted as
+   wrong, `VERIFIED` 1002/1319 and `VERIFIED_WITH_CORRECTIONS` 1083/1467 (first scoring);
+   correction precision 1115/1128 with 35 wrong-work substitutions, style 43/50, consistency
+   47/76 (tex) and 17/20 (pdf). Only `LIKELY_FABRICATED` (108/108), `IDENTIFIER_CONFLICT`
+   (27/27), syntax (40/40) and duplicates (47/47, 0 cannot-link violations) are exact on the
+   held-out split. The certified links to the wrong record on typeset input are a failure mode
+   that dev and validation did not show.
+2. **Dev and validation still carry 85 wrong reference statements** (above), 7 of them wrong
+   links or versions, and 8 extraction errors (13.24).
+3. **Gold.** v2 gold is mechanical and not human-verified; its issue gold has not had the
+   organic-finding review; identifier-error gold needs the track-visibility procedure (second
+   scoring) to be fair to typeset input; correctable and identity-error classes do not accept
+   `VERIFIED`/`VERIFIED_WITH_CORRECTIONS` even when the only difference is cosmetic or the link
+   is right, which the statement metric counts as wrong.
+4. **Not measured on v2**: extraction (suite `E`), CSL styles, key-migration byte preservation,
+   cross-machine reproducibility, ablations; 7 v2 PDFs could not be typeset (U+2605).
+5. **OpenAlex budget.** With the API key the budget is 1 USD per rolling day; the v1.4 seen-
+   before recording ran out of it (834 searches unavailable), the v2 recording spent 0.663 USD.
+   snapshots-v1.1 to v1.4 and v2 were recorded with an OpenAlex API key and a Crossref contact
+   address (no value is stored in any bundle); snapshots-v1 was recorded keyless;
+   snapshots-v1.5 was recorded without credentials, incrementally from v1.3, so its OpenAlex
+   answers are those of the keyed v1.3 recording. CiteProof itself sends no key unless the user
+   configures one. The keyless default remains limited by the anonymous budget of about 100
+   searches per day; 13.26 measures what that means for one bibliography.
+
+### 13.26 Corrections after the precision hardening
+
+Further checks of the hardened code found false statements on real bibliographies and on
+dev and validation; the changed interfaces are in ARCHITECTURE.md section 27 (row `C-H-P1`).
+In short: a
+chapter of a series volume is compared with its volume title and its series, never told that
+its booktitle is the series; a collaboration name against a list of people is not compared; a
+strict word subset is not venue equivalence; an aggregator DOI of another version (a reprint,
+another edition) is not linked; an OpenAlex work that merges a preprint and a published
+version is not certified alone; a print year is not called wrong; an aggregator's placeholder
+issue is not reported; a book's author order is not corrected from one record; an IEEE book
+title is not read as authors at HIGH. Gold: procedure `unindexed-registry-probe@3` takes only a
+record of the gold year as the gold work (six version-2 entries withdrawn,
+`adjudications/CHANGELOG.md` version 5).
+
+**Recording.** snapshots-v1.5 (dev and validation, `snapshots-v1.5/NOTE.md`): incremental from
+v1.3 with the current code and **no credentials** (no contact address, no OpenAlex key); of
+4,019 distinct requests 2 were sent live (DataCite 1, DBLP 1), none to OpenAlex; `release`
+reproduces 352 of 352 hashes; the contact address and the key occur nowhere in the repository,
+the deposit or the unzipped bundles.
+
+**Dev and validation.** Strict replay of snapshots-v1.5 (0 of 176 partitions missing a recorded
+answer), scored with the scorer of 13.25 and adjudication log version 5. *Before* is the 13.25
+"after" run (code before these fixes) re-scored with log version 5, so both columns use
+the same gold.
+
+| Statement | dev before | dev after | validation before | validation after |
+|---|---|---|---|---|
+| any accusation: precision | 214/214 | 214/214 | 140/140 | 140/140 |
+| `LIKELY_FABRICATED`: precision; recall at design | 81/81; 81/90 | 81/81; 81/90 | 44/44; 44/48 | 44/44; 44/48 |
+| `HYBRID_SUSPECTED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`: precision | 82/82, 46/46, 5/5 | unchanged | 51/51, 43/43, 2/2 | unchanged |
+| `METADATA_MISMATCH`: precision; recall | 193/194; 191/317 | 193/194; 191/317 | 88/91; 91/164 | 88/91; 91/164 |
+| `VERIFIED`: precision; recall | 624/659; 624/1430 | 592/623; 592/1430 | 482/518; 482/963 | 462/498; 462/963 |
+| `VERIFIED`: links undecidable; lower bound | 62; 562/659 | 30; 562/623 | 70; 412/518 | 50; 412/498 |
+| `VERIFIED_WITH_CORRECTIONS`: precision; recall | 755/758; 228/340 | 759/762; 232/340 | 514/524; 173/260 | 514/524; 173/260 |
+| `VERIFIED_WITH_CORRECTIONS`: links undecidable; lower bound | 72; 683/758 | 76; 683/762 | 26; 488/524 | 26; 488/524 |
+| unsafe verdicts | 3/2845 | 3/2845 | 2/1780 | 2/1780 |
+| identity precision, strict (G ∪ C) | 1356/1498 | 1352/1466 | 970/1068 | 970/1048 |
+| correction precision (in scope); harmful | 607/607; 0/632 | 607/607; 0/643 | 410/410; 0/430 | 405/405; 0/425 |
+| correction recall, all | 453/810 | 453/810 | 300/461 | 295/461 |
+| style, consistency, syntax, duplicates | as 13.25 | unchanged | as 13.25 | unchanged |
+
+What moved: 52 reference-track statements went from `VERIFIED` to `UNVERIFIED` (11 references,
+all `genuine_clean`, each `VERIFIED` only from an OpenAlex work merging the arXiv preprint with
+the proceedings paper, `verdict.merged_versions@1`). All 52 were links the scorer could not
+decide and had counted as right; the lower bound of `VERIFIED` precision rises (dev 562/659 to
+562/623, validation 412/518 to 412/498) while the point value moves both ways (dev 0.947 to
+0.950, validation 0.931 to 0.928), and `VERIFIED` recall falls by the same 52. `gong2025avzr`
+(4 tracks) went from `VERIFIED` to `VERIFIED_WITH_CORRECTIONS` (the DOI and pages of the NeurIPS
+record, now matched by the event name of its booktitle). On validation 5 correct corrections
+are no longer proposed: `bugayenko2009nhux` (booktitle naming another series, 5 tracks) is
+still `METADATA_MISMATCH` with `CP-META-011`, but the value is withheld because whether the
+booktitle should be the volume or the series is not known. The venue changes removed every
+false `CP-CONS-007` of the cases in this section; on the benchmark K suite consistency numbers did not
+change.
+
+**Keyless OpenAlex (finding on 13.25).** Measured on the v1.3 dev and validation recordings: a
+single document needs at most 25 OpenAlex list requests (searches and `filter=doi:` lists; median
+13; 1,976 over all 176 partitions), and every recorded search cost 0.001 USD
+(`x-ratelimit-cost-usd`), so one document uses at most 0.025 USD of the 0.1 USD anonymous daily
+budget. Replaying with OpenAlex limited to the anonymous budget per document therefore gives the
+same answers as the keyed recording, and fabrication recall at design stays 81/90 (dev) and
+44/48 (validation) **for a user who checks up to four such documents a day**. Checking many
+documents in one day exhausts the budget: the keyless recording of the whole benchmark in one day
+(snapshots-v1, the "before" column of 13.25) had fabrication recall at design 0/89 and 0/49,
+because searches beyond the budget are held back as `budget_exhausted` and an unavailable
+registry never counts as not found. The adapter does not spread searches over the day; it stops
+them when the budget is spent. The 13.25 held-out result 108/113 was recorded with a key.
+
+**v2 held-out, additional scoring after these fixes.** The v2 recording (snapshots-v2) was
+replayed strictly with the current code (167 of 167 partitions, 0 missing answers) and scored
+once with the scorer of 13.25. `freeze --check` reports four differences since the freeze, all
+from these fixes (`src/citeproof`, `adjudicate.py`, the probe log and the change log); the
+scoring modules, targets and v2 gold are unchanged. This is a third scoring of an already-scored
+split, after code changes: it is **not** a held-out measurement of the fixes, which were made
+without looking at v2 items (only aggregate counts were read).
+
+| Statement | first (frozen) | additional, same gold | second (adjudicated) | additional, adjudicated |
+|---|---|---|---|---|
+| `LIKELY_FABRICATED` precision; recall at design | 108/108; 108/113 | 108/108; 108/113 | same | same |
+| any accusation precision | 514/526 | 514/526 | 514/526 | 514/526 |
+| `METADATA_MISMATCH` precision | 334/355 | 334/355 | 334/355 | 334/355 |
+| `VERIFIED` precision | 1180/1319 | 1087/1224 | 1227/1319 | 1134/1224 |
+| `VERIFIED` links undecidable; lower bound | 178; 1002/1319 | 85; 1002/1224 | 178; 1049/1319 | 85; 1049/1224 |
+| `VERIFIED_WITH_CORRECTIONS` precision | 1122/1467 | 1122/1467 | 1385/1467 | 1385/1467 |
+| `VERIFIED_WITH_CORRECTIONS` links undecidable; lower bound | 39; 1083/1467 | 39; 1083/1467 | 39; 1346/1467 | 39; 1346/1467 |
+| unsafe verdicts | 282/5352 | 280/5352 | 29/5352 | 27/5352 |
+| correction precision (in scope); harmful | 1115/1128; 4/1158 | 1111/1128; 4/1158 | same as first | same as additional |
+| wrong-work substitutions | 35 | 35 | 35 | 35 |
+| style, consistency, syntax, duplicates | as 13.25 | unchanged | as 13.25 | unchanged |
+
+95 `VERIFIED` statements left (93 of them links the scorer could not decide). Correction
+precision fell by 4 (all `REAL` organic differences of suite G, on the `.bib`, `.bbl` and PDF
+tracks); these were not opened, under the contamination rule, so their cause is not known.
+
+**Smoke gate.** `run --smoke` on snapshots-v1.5 (5 hash seeds, round trip, online check),
+score, `repro` summary, report and `gate --level smoke`: S1 to S5 pass (S5 20/20), exit 0. On
+snapshots-v1.3 S5 fails by construction: its recorded online hashes come from the code before
+the fixes.
+
+**Golden files changed** (`tests/golden/full_check`, `tests/golden/extract_pdf_tex`,
+`tests/golden/verify_bib`, `tests/e2e/cli_tools/expected/fix`): one verdict,
+`vaswani2017attention` `VERIFIED` to `UNVERIFIED` with `CP-INT-006` (the only evidence is the
+OpenAlex work W2626778328, which merges the arXiv preprint and the NeurIPS paper;
+`verdict.merged_versions@1`), in the `.bib` entry and in the PDF reference `[4]`. No issue or
+correction changed otherwise; the remaining differences are rule and check versions in traces
+and the result hashes. `tests/integration/verify_small` and `tests/e2e/cli_core/test_replay_golden.py`
+expect the same change.

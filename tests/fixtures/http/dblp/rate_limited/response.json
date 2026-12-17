@@ -1,0 +1,11 @@
+{
+  "body_file": "body.bin",
+  "headers": [
+    [
+      "retry-after",
+      "60"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:51:04Z",
+  "status": 429
+}

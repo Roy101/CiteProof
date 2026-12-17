@@ -1,0 +1,66 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{hamouid2015reu2}
+K.~Hamouid, K.~Adi, Efficient certificateless web-of-trust model for public-key authentication in {MANET}, Computer Communications 63 (2015) 24--39.
+\newblock \href {https://doi.org/10.1016/j.comcom.2015.02.009} {\path{doi:10.1016/j.comcom.2015.02.009}}.
+
+\bibitem{zhuang2012ntoz}
+Z.~Zhuang, C.~Guo, Building cloud-ready video transcoding system for content delivery networks ({CDNs}), in: 2012 IEEE Global Communications Conference (GLOBECOM), IEEE, 2012, pp. .
+\newblock \href {https://doi.org/10.1109/glocom.2012.6503417} {\path{doi:10.1109/glocom.2012.6503417}}.
+
+\bibitem{rahmani201862lf}
+H.~Rahmani, T.~Rietveld, C.~Gussenhoven, Post-focal \& factive deaccentuation in persian, Glossa: a journal of general linguistics 3~(1) (2018).
+\newblock \href {https://doi.org/10.5334/gjgl.328} {\path{doi:10.5334/gjgl.328}}.
+
+\bibitem{wong2012kh5t}
+W.~Wong, {Liang Wang}, J.~Kangasharju, Neighborhood search and admission control in cooperative caching networks, in: 2012 IEEE Global Communications Conference (GLOBECOM), IEEE, 2012, pp. 2852--2858.
+\newblock \href {https://doi.org/10.1109/glocom.2012.6503549} {\path{doi:10.1109/glocom.2012.6503549}}.
+
+\bibitem{moussa2010l7pz}
+H.~Moussa, T.~Gao, I.-L. Yen, F.~Bastani, J.-J. Jeng, Toward effective service composition for real-time {SOA}-based systems, Service Oriented Computing and Applications 4~(1) (2010) 17--31.
+\newblock \href {https://doi.org/10.1007/s11761-010-0057-4} {\path{doi:10.1007/s11761-010-0057-4}}.
+
+\bibitem{mamontov2021jzek}
+E.~V. Mamontov, R.~N. Dyatlov, A.~A. Dvagilev, O.~V. Melnik, The modeling of ion oscillations in rapidly oscillating quadrupole fields when crossing the mathieu diagram stability boundaries, in: 2021 10th Mediterranean Conference on Embedded Computing (MECO), IEEE, 2021, pp. 1--4.
+\newblock \href {https://doi.org/10.1109/meco52532.2021.9460205} {\path{doi:10.1109/meco52532.2021.9460205}}.
+
+\bibitem{crabbe2003uejn}
+M.~C. Crabbe, D.~J. Smith, Erratum to {\textquotedblleft}computer modelling and estimation of recruitment patterns of non-branching coral colonies at three sites in wakatobi marine park, s.e. sulawesi, indonesia; implications for coral reef conservation{\textquotedblright}, Computational Biology and Chemistry 27~(4-5) (2003) 521.
+\newblock \href {https://doi.org/10.1016/j.compbiolchem.2003.10.001} {\path{doi:10.1016/j.compbiolchem.2003.10.001}}.
+
+\bibitem{basterogil2014vtry}
+M.~Bastero-Gil, A.~Berera, I.~G. Moss, R.~O. Ramos, Cosmological fluctuations of a random field and radiation fluid, Journal of Cosmology and Astroparticle Physics 2014~(05) (2014) 004--004.
+\newblock \href {https://doi.org/10.1088/1475-7516/2014/05/004} {\path{doi:10.1088/1475-7516/2014/05/004}}.
+
+\bibitem{chen2021rvfg}
+X.~Chen, E.~Hazan, Black-box control for linear dynamical systems, in: Conference on Learning Theory, COLT 2021, 15-19 August 2021, Boulder, Colorado, USA, 2021, pp. 1114--1143.
+
+\bibitem{chowdhury2011mcbh}
+S.~Chowdhury, J.~K. Sing, D.~K. Basu, M.~Nasipuri, ``Face recognition by generalized two-dimensional {FLD} method and multi-class support vector machines, Applied Soft Computing 11~(7) (2011) 4282--4292.''
+\newblock \href {https://doi.org/10.1016/j.asoc.2010.12.002} {\path{doi:10.1016/j.asoc.2010.12.002}}.
+
+\bibitem{szeto2018yh5j}
+K.~Szeto, The roles of academic libraries in shaping music publishing in the digital age, Library Trends 67~(2) (2018) 303--318,
+\newblock \href {https://doi.org/10.1353/lib.2018.0038} {\path{doi:10.1353/lib.2018.0038}}.
+
+\bibitem{palamidessi20012wwj}
+C.~Palamidessi, Foreword, Theoretical Computer Science 253~(2) (2001) 153.
+\newblock \href {https://doi.org/10.1016/s0304-3975(00)00092-x} {\path{doi:10.1016/s0304-3975(00)00092-x}}.
+
+\bibitem{liu20164ocr}
+Z.~T. Liu, M.~Y. Li, Q.~F. Li, J.~S. Liu, W.~Li, H.~F. Yang, Q.~Yao, C.~C. Fan, X.~G. Wan, Z.~Wang, D.~W. Shen, ``Direct observation of the dirac nodes lifting in semimetallic perovskite {SrIrO3} thin films, Scientific Reports 6~(1) (2016) 30309.''
+\newblock \href {https://doi.org/10.1038/srep30309} {\path{doi:10.1038/srep30309}}.
+
+\bibitem{kim2008e4gc}
+H.~Kim, S.~Ahn, {BPLRU}: A buffer management scheme for improving random writes in flash storage, in: 6th USENIX Conference on File and Storage Technologies, FAST 2008, February 26-29, 2008, San Jose, CA, USA, 2008, pp. 239-252.
+
+\bibitem{decuba2017gimx}
+C.~de~Cuba, Noun complement clauses as referential modifiers, Glossa: a journal of general linguistics 2~(1) (2017).
+\newblock \href {https://doi.org/10.5334/gjgl.53} {\path{doi:10.5334/gjgl.53}}.
+
+\end{thebibliography}

@@ -1,0 +1,26 @@
+# Metric definition: docs/STATISTICS.md, metric `related_link_count`.
+key: related_link_count
+name: "Related-publication links"
+version: 1.0.0
+unit: cluster
+kind: count
+populations:
+  - original_entries
+definition: >-
+  Number of related-publication links (preprint and published version, conference and extended
+  journal version, erratum, retraction notice, other version) whose two endpoints project to
+  different unique publications.
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    Number of related links whose endpoints are different publications; per stratum, the links of
+    that kind.
+applicability: >-
+  Always.
+missing_data_policy: >-
+  Links come only from registry relations or explicit rules; none are inferred here.
+evidence_dependency: "none"
+stratified_by:
+  - related_kind
+emits_total: true

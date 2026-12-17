@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "datacite",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.5281/zenodo.25101382"
+      },
+      "mode": "identifier_lookup",
+      "provider": "datacite",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "4685c6dd3b9629936c1b32f63c028531839aea54ed5132cef3f388c1a162a130",
+  "sanitized_url": "https://api.datacite.org/dois/10.5281/zenodo.25101382",
+  "timeout_s": 20.0,
+  "url": "https://api.datacite.org/dois/10.5281/zenodo.25101382"
+}

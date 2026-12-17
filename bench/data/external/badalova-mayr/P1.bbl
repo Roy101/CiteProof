@@ -1,0 +1,80 @@
+% Suite X of the CiteProof benchmark: document P1 of the Badalova and Mayr
+% manual reference verification dataset, version 1.3.0, doi:10.5281/zenodo.24762550,
+% licence cc-by-4.0. Changed from the original CSV: each reference string is one
+% item keyed by document and reference number, LaTeX-escaped, URLs wrapped for LaTeX,
+% trailing whitespace removed. Labels are not part of this file. See NOTICE.
+\begin{thebibliography}{24}
+
+\bibitem{P1_R1}
+Agrawal, L. A., Tan, S., Soylu, D., Ziems, N., Khare, R., Opsahl-Ong, K., Singhvi, A., Shandilya, H., Ryan, M. J., Jiang, M., Potts, C., Sen, K., Dimakis, A. G., Stoica, I., Klein, D., Zaharia, M., \& Khattab, O. (2025). GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning \url{https://arxiv.org/abs/2507.19457}
+
+\bibitem{P1_R2}
+ANSI/NISO Z39.96-2024: JATS: Journal Article Tag Suite (2024). \url{https://www.niso.org/publications/z3996-2024-jats}
+
+\bibitem{P1_R3}
+Atanassova, I., \& Bertin, M. (2024). Breaking Boundaries in Citation Parsing: A Comparative Study of Generative LLMs and Traditional Out-of-the-box Citation Parsers. Proceedings of the 14th Workshop on Bibliometric-Enhanced Information Retrieval (BIR)
+
+\bibitem{P1_R4}
+Atanassova, I., Bertin, M., \& Mayr, P. (2020). Synthetic versus Real Reference Strings for Citation Parsing. Proceedings of the 16th International Conference on Semantic Systems, 165?172
+
+\bibitem{P1_R5}
+CiteX. (2026). CiteX: Workshop on Citation Extraction and Parsing. \url{https://sites.google.com/view/workshop-on-citation-extractio/startseite}
+
+\bibitem{P1_R6}
+COMET. (2025). cometadata/citation-parsing-lora-qwen3-0.6b. \url{https://huggingface.co/cometadata/citation-parsing-lora-qwen3-0.6b}
+
+\bibitem{P1_R7}
+Di Giambattista, C., \& Heibi, I. (2025, October). OpenCitations: an open infrastructure enabling Open Research Information. \url{https://doi.org/10.5281/zenodo.17199853}
+
+\bibitem{P1_R8}
+European Commission. (2025). Open Research Europe: Full article corpus. \url{https://open-research-europe.ec.europa.eu}
+
+\bibitem{P1_R9}
+Garnett, A. (2016). The XML Markup Evaluation Corpus. In Public Knowledge Project. \url{https://pkp.sfu.ca/2016/04/18/the-xml-markup-evaluation-corpus/}
+
+\bibitem{P1_R10}
+Gemma, Kamath, A., Ferret, J., Pathak, S., Vieillard, N., Merhej, R., Perrin, S., Matejovicova, T., Ram{\quotesinglbase}, A., Rivi{\v{S}}re, M., Rouillard, L., Mesnard, T., Cideron, G., Grill, J., Ramos, S., Yvinec, E., Casbon, M., Pot, E., Penchev, I., ? Hussenot, L. (2025). Gemma 3 Technical Report. \url{https://arxiv.org/abs/2503.19786}
+
+\bibitem{P1_R11}
+Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A., Vaughan, A., Yang, A., Fan, A., Goyal, A., Hartshorn, A., Yang, A., Mitra, A., Sravankumar, A., Korenev, A., Hinsvark, A., ? Ma, Z. (2024). The Llama 3 Herd of Models. \url{https://arxiv.org/abs/2407.21783}
+
+\bibitem{P1_R12}
+Grennan, M., Schibel, M., Collins, A., \& Beel, J. (2019). GIANT: The 1-Billion Annotated Synthetic Bibliographic-Reference-String Dataset for Deep Citation Parsing. In E. Curry, M. T. Keane, A. Ojo, \& D. Salwala (Eds.), Proceedings for the 27th AIAI irish conference on artificial intelligence and cognitive science, galway, ireland, december 5-6, 2019 (Vol. 2563, pp. 260?271). CEUR-WS.org. \url{https://ceur-ws.org/Vol-2563/aics_25.pdf}
+
+\bibitem{P1_R13}
+Jiang, A., Sablayrolles, A., et al. (2023). Mistral 7B. arXiv preprint arXiv:2310.06825. \url{https://arxiv.org/abs/2310.06825}
+
+\bibitem{P1_R14}
+Kapfer, C., Stine, K., Narasimhan, B., Mentzel, C., \& Candes, E. (2025). Marlowe: Stanford?s GPU-based Computational Instrument (Version 0.1). Zenodo. \url{https://doi.org/10.5281/zenodo.14751899}
+
+\bibitem{P1_R15}
+Lipinski, M., Yao, K., Breitinger, C., Beel, J., \& Gipp, B. (2013). Evaluation of Header Metadata Extraction Approaches and Tools for Scientific PDF Documents. Proceedings of the 13th ACM/IEEE-CS Joint Conference on Digital Libraries, 385?386
+
+\bibitem{P1_R16}
+Lopez, P. (2009). GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications. International Journal on Document Analysis and Recognition, 13(1), 1?23
+
+\bibitem{P1_R17}
+Microsoft Corporation. (2025). MarkItDown: A Python Tool for Converting Files to Markdown. \url{https://github.com/microsoft/markitdown}
+
+\bibitem{P1_R18}
+OpenAI, Agarwal, S., Ahmad, L., Ai, J., Altman, S., Applebaum, A., Arbus, E., Arora, R. K., Bai, Y., Baker, B., Bao, H., Barak, B., Bennett, A., Bertao, T., Brett, N., Brevdo, E., Brockman, G., Bubeck, S., Chang, C., ? Zhao, S. (2025). gpt-oss-120b \& gpt-oss-20b Model Card. \url{https://arxiv.org/abs/2508.10925}
+
+\bibitem{P1_R19}
+OpenCitations. (2025). Workshop on Open Citations and Open Scholarly Metadata. \url{https://workshop-oc.github.io/}
+
+\bibitem{P1_R20}
+sarin, parth, \& Alperin, J. P. (2025). Citation Parsing and Analysis with Language Models. arXiv Preprint arXiv:2505.15948
+
+\bibitem{P1_R21}
+Tkaczyk, D., Fedoryszak, M., Dendek, P., \& Bolikowski, ?. (2018). Evaluation and Comparison of Open Source Bibliographic Reference Parsers. Scientometrics, 117(1), 1?29
+
+\bibitem{P1_R22}
+Weimer, V., Shahid, M. A., Heck, T., Oerder, T., Mayr, P., \& Schindler, C. (2025, October). Open Citation Data for Educational Research. \url{https://doi.org/10.5281/zenodo.16325125}
+
+\bibitem{P1_R23}
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., Gao, C., Huang, C., Lv, C., Zheng, C., Liu, D., Zhou, F., Huang, F., Hu, F., Ge, H., Wei, H., Lin, H., Tang, J., ? Qiu, Z. (2025). Qwen3 Technical Report. \url{https://arxiv.org/abs/2505.09388}
+
+\bibitem{P1_R24}
+Yang, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., Li, C., Liu, D., Huang, F., Wei, H., Lin, H., \& al., et. (2025). Qwen2.5 Technical Report. arXiv preprint arXiv:2412.15115. \url{https://doi.org/10.48550/arXiv.2412.15115}
+
+\end{thebibliography}

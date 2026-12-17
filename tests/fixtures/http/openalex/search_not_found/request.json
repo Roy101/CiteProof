@@ -1,0 +1,47 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "filter",
+      "title.search:Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
+    ],
+    [
+      "include_pulled",
+      "true"
+    ],
+    [
+      "per_page",
+      "10"
+    ],
+    [
+      "select",
+      "id,doi,title,display_name,alternate_titles,publication_year,publication_date,type,authorships,primary_location,locations,biblio,ids,is_retracted,is_pulled,pull_notice_works"
+    ]
+  ],
+  "provider": "openalex",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "openalex",
+      "title": "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "eb18a4bceaf45def081b9c0ec9095de57bcdcdcaadccbf029a5ef5a145a9bd06",
+  "sanitized_url": "https://api.openalex.org/works?filter=title.search%3AQuantum+gradient+flows+for+hyperbolic+sheaf+transformers+in+marine+phenology&include_pulled=true&per_page=10&select=id%2Cdoi%2Ctitle%2Cdisplay_name%2Calternate_titles%2Cpublication_year%2Cpublication_date%2Ctype%2Cauthorships%2Cprimary_location%2Clocations%2Cbiblio%2Cids%2Cis_retracted%2Cis_pulled%2Cpull_notice_works",
+  "timeout_s": 20.0,
+  "url": "https://api.openalex.org/works"
+}

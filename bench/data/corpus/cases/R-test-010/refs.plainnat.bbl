@@ -1,0 +1,207 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ali and Murshed(2005)]{ali2005sfqz}
+Mortuza Ali and Manzur Murshed.
+\newblock Lossless compression of correlated images/data with low complexity encoder using distributed source coding techniques.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 302--309. Springer Berlin Heidelberg, 2005.
+\newblock ISBN 9783540290698.
+\newblock \doi{10.1007/11559573_38}.
+
+\bibitem[Ariki(2017)]{ariki20175wvz}
+Taketo Ariki.
+\newblock Self-consistent hyperfluid, 2017.
+
+\bibitem[Belli and Linschulte(2010)]{belli20103kvv}
+Fevzi Belli and Michael Linschulte.
+\newblock Event-driven modeling and testing of real-time web services.
+\newblock \emph{Service Oriented Computing and Applications}, 4\penalty0 (1):\penalty0 3--15, 2010.
+\newblock \doi{10.1007/s11761-010-0056-5}.
+
+\bibitem[Chamorro(2018)]{chamorro2018qwug}
+Gloria Chamorro.
+\newblock Offline interpretation of subject pronouns by native speakers of spanish.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.256}.
+
+\bibitem[Cheng et~al.(2016)Cheng, Yu, Zhang, Schuurmans, and Xing]{cheng20163vap}
+Hao Cheng, Yaoliang Yu, Xinhua Zhang, Dale Schuurmans, and Eric~P. Xing.
+\newblock Scalable and sound low-rank tensor learning.
+\newblock In \emph{Proceedings of the 19th International Conference on Artificial Intelligence and Statistics, AISTATS 2016, Cadiz, Spain, May 9-11, 2016}, pages 1114--1123, 2016.
+
+\bibitem[Chowdhury et~al.(2016)Chowdhury, Babenko, and Dang]{chowdhury2016ndx4}
+Abdur Chowdhury, Artem Babenko, and Q.B. Dang.
+\newblock {QUEST}: Quality-aware metropolis-hastings sampling for optimization problems in sparse recovery.
+\newblock In \emph{2006 International Conference of the IEEE Engineering in Medicine and Biology Society}, pages 5334--5342. IEEE, 2016.
+\newblock \doi{10.1109/xfakr.6689.233965}.
+
+\bibitem[Correia et~al.(2027)Correia, Beko, {Da Silva Cruz}, et~al.]{correia2027qyns}
+S{\'e}rgio~D. Correia, Marko Beko, Luis~A. {Da Silva Cruz}, et~al.
+\newblock Elephant optimization for energy-based localization.
+\newblock \emph{Sensors}, 18\penalty0 (9):\penalty0 2849, 2027.
+\newblock \doi{10.3390/s18092849}.
+
+\bibitem[Cs{\"o}rg{\H{o}} and Kasza(2018)]{csorgo2018vrlp}
+Tam{\'a}s Cs{\"o}rg{\H{o}} and G{\'a}bor Kasza.
+\newblock Scaling properties of spectra in new exact solutions of rotating, multi-component fireball hydrodynamics.
+\newblock \emph{Universe}, 4\penalty0 (4):\penalty0 58, 2018.
+\newblock \doi{10.3390/universe4040058}.
+
+\bibitem[Daugherty et~al.(2008)Daugherty, Li, and Biocca]{daugherty20082ys6}
+Terry Daugherty, Hairong Li, and Frank Biocca.
+\newblock Consumer learning and the effects of virtual experience relative to indirect and direct product experience.
+\newblock \emph{Psychology \& Marketing}, 25:\penalty0 568--586, 2008.
+\newblock \doi{10.1002/mar.20225}.
+
+\bibitem[Ding and Simon(2009)]{ding2009sbty}
+Nai Ding and Jonathan~Z. Simon.
+\newblock Power and phase properties of oscillatory neural responses in the presence of background activity.
+\newblock \emph{International Journal of Control}, 82\penalty0 (7):\penalty0 1229--1236, 2009.
+\newblock \doi{10.1080/00207170802506370}.
+
+\bibitem[Grossman and Peset(2014)]{grossman2014srw7}
+Yuval Grossman and Clara Peset.
+\newblock Neutrino masses in {RPV} models with two pairs of higgs doublets.
+\newblock \emph{Journal of High Energy Physics}, 2014\penalty0 (4):\penalty0 33, 2014.
+\newblock \doi{10.1007/jhep04(2014)033}.
+
+\bibitem[Guo et~al.(2024)Guo, Yi, et~al.]{guo2024ansx}
+Hui Guo, Grace~Y. Yi, et~al.
+\newblock Learning from noisy labels via conditional distributionally robust optimization, 2024.
+
+\bibitem[Hagemann et~al.(2021)Hagemann, Knorr, Janssen, and Stiller]{hagemann20214cqe}
+Annika Hagemann, Moritz Knorr, Holger Janssen, and Christoph Stiller.
+\newblock Inferring bias and uncertainty in camera calibration, 2021.
+
+\bibitem[Huang et~al.(2015)Huang, Xiao, L{\"u}, Wang, He, and Geng]{huang2015es6t}
+Yin Huang, Cheng-jian Xiao, Qi~Fang L{\"u}, Rong Wang, Jun He, and Lisheng Geng.
+\newblock A numerical approach to blow-up issues for dispersive perturbations of burgers{\textquoteright} equation.
+\newblock \emph{Physica D: Nonlinear Phenomena}, 295-296:\penalty0 46--65, 2015.
+
+\bibitem[Jin et~al.(2025)Jin, Jin, Li, Zou, and Yu]{jin2025otnj}
+Xirui Jin, Renbiao Jin, Boying Li, Danping Zou, and Wenxian Yu.
+\newblock {PlanarGS}: High-fidelity indoor 3d gaussian splatting guided by vision-language planar priors.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Kriegel and Scotognella(2015)]{kriegel20154zvt}
+Ilka Kriegel and Francesco Scotognella.
+\newblock Anomalous magnon condensation and symmetry breaking in dwarf galaxies.
+\newblock \emph{Optical Materials}, 44:\penalty0 54--57, 2015.
+
+\bibitem[Lin et~al.(2024)Lin, Li, et~al.]{lin2024cx7h}
+Jimmy Lin, Junkai Li, et~al.
+\newblock Jointly modeling spatio-temporal features of tactile signals for action classification.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 38\penalty0 (12):\penalty0 13817--13825, 2024.
+\newblock \doi{10.1609/aaai.v38i12.29288}.
+
+\bibitem[Liu and Yang(2017)]{liu2017ukti}
+Mingrui Liu and Tianbao Yang.
+\newblock Adaptive accelerated gradient converging method under h"olderian error bound condition.
+\newblock In \emph{Advances in Neural Information Processing Systems 30: Annual Conference on Neural Information Processing Systems 2017, December 4-9, 2017, Long Beach, CA, USA}, pages 3104--3114, 2017.
+
+\bibitem[Morioka et~al.(2025)Morioka, Kwan, Okabe, and McLafferty]{morioka2025eafr}
+Wataru Morioka, Mei{-}Po Kwan, Atsuyuki Okabe, and Sara~L. McLafferty.
+\newblock Lifted action models learning from partial traces.
+\newblock \emph{Artificial Intelligence}, 339:\penalty0 104256, 2025.
+
+\bibitem[Mukherjee et~al.(2021)Mukherjee, Wen, Chaudhari, Reps, Chaudhuri, and Jermaine]{mukherjee2021ldav}
+Rohan Mukherjee, Yeming Wen, Dipak Chaudhari, Thomas~W. Reps, Swarat Chaudhuri, and Chris Jermaine.
+\newblock Neural program generation modulo static analysis, 2021.
+
+\bibitem[Nava et~al.(2017)Nava, Arriaga, Gil, Costa, and Meyers]{nava2017glgo}
+S.~Nava, X.~Arriaga, F.~Gil, T.~Costa, and B.~B. Meyers.
+\newblock Early mobilization versus placebo for asthma: a retrospective analysis.
+\newblock \emph{European Psychiatry}, 48\penalty0 (11):\penalty0 6--18, 2017.
+
+\bibitem[Ochsner et~al.(2012)Ochsner, Silvers, and Buhle]{ochsner20127mp3}
+Kevin~N. Ochsner, Jennifer~A. Silvers, and Jason~T. Buhle.
+\newblock Functional imaging studies of emotion regulation: a synthetic review and evolving model of the cognitive control of emotion.
+\newblock \emph{Annals of the New York Academy of Sciences}, 1251, 2012.
+\newblock \doi{10.1111/j.1749-6632.2012.06751.x}.
+
+\bibitem[Over and Modugno(2021)]{over2021kxi2}
+Harriet Over and Francesmary Modugno.
+\newblock Social responses to stress: Meta-analytic evidence for its role in socioemotional development.
+\newblock \emph{The Lancet}, 336\penalty0 (10):\penalty0 228--250, 2021.
+
+\bibitem[Pusztov{\'a} et~al.(2019)Pusztov{\'a}, Babi{\v{c}}, Parali{\v{c}}, and Parali{\v{c}}ov{\'a}]{pusztova2019kzou}
+{\v{L}}udmila Pusztov{\'a}, Franti{\v{s}}ek Babi{\v{c}}, J{\'a}n Parali{\v{c}}, and Zuzana Parali{\v{c}}ov{\'a}.
+\newblock How to improve the adaptation phase of the {CBR} in the medical domain.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 168--177. Springer International Publishing, 2019.
+\newblock ISBN 9783030297251.
+\newblock \doi{10.1007/978-3-030-29726-8_11}.
+
+\bibitem[Sharpe(2018)]{sharpe20187lr7}
+Jae Sharpe.
+\newblock Exile and the poetics of edo japan in the nineteenth-century.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.240}.
+
+\bibitem[Shastri and Kulkarni(2018)]{shastri2018ey44}
+Apoorva~S. Shastri and Anand~J. Kulkarni.
+\newblock Multi-cohort intelligence algorithm: an intra- and inter-group learning behaviour based socio-inspired optimisation methodology.
+\newblock \emph{International Journal of Parallel, Emergent and Distributed Systems}, 33\penalty0 (6):\penalty0 675--715, 2018.
+\newblock \doi{10.1080/17445760.2018.1472262}.
+
+\bibitem[Small et~al.(2019)Small, Kemp, Larson, Youngblood, Woodruff, and Camacho]{small20195kog}
+R.~Small, I.~J. Kemp, X.~Larson, M.~Youngblood, L.~Woodruff, and V.~Camacho.
+\newblock Towards probabilistic stream processing via symbolic execution.
+\newblock \emph{IEEE Transactions on Software Engineering}, 33\penalty0 (9):\penalty0 107--120, 2019.
+
+\bibitem[Stovall-McClough and Dozier(2016)]{stovallmcclough2016alny}
+KC~Stovall-McClough and M~Dozier.
+\newblock \emph{Attachment states of mind and psychopathology in adulthood}.
+\newblock Guilford, New York, NY, 3rd ed. edition, 2016.
+
+\bibitem[Verbeek(2013)]{verbeek2013bdsm}
+Theo Verbeek.
+\newblock The poetics of landscape: court drama in the baltic, 1700-1780.
+\newblock \emph{Cahiers de philosophie de l{\textquoteright}Universit{\'e} de Caen}, 50:\penalty0 45--54, 2013.
+\newblock \doi{10.4000/jcel.128}.
+
+\bibitem[von Kulessa and Seth(2017)]{anon2017vhff}
+Rotraud von Kulessa and Catriona Seth, editors.
+\newblock \emph{L{\textquoteright}id{\'e}e de l{\textquoteright}Europe: au Si{\`e}cle des Lumi{\`e}res}.
+\newblock Open Book Publishers, 2017.
+\newblock ISBN 9781783743438.
+\newblock \doi{10.11647/obp.0116}.
+
+\bibitem[Weichold et~al.(1997)Weichold, Jiang, Dunn, Bloom, Malkovska, Hensel, et~al.]{weichold19976rw4}
+FF~Weichold, YZ~Jiang, DE~Dunn, M~Bloom, V~Malkovska, NF~Hensel, et~al.
+\newblock Regulation of a graft-versus-leukemia effect by major histocompatibility complex class {II} molecules on leukemia cells: {HLA}-{DR1} expression renders k562 cell tumors resistant to adoptively transferred lymphocytes in severe combined immunodeficiency mice/nonobese diabetic mice.
+\newblock \emph{Blood}, 90:\penalty0 4553--4558, 1997.
+\newblock \doi{10.1182/blood.v90.11.4553}.
+
+\bibitem[Wong et~al.(2012)Wong, {Liang Wang}, and Kangasharju]{wong2012byjn}
+Walter Wong, {Liang Wang}, and Jussi Kangasharju.
+\newblock Neighborhood search and admission control in cooperative caching networks.
+\newblock In \emph{2012 IEEE Global Communications Conference (GLOBECOM)}, pages 2852--2858. IEEE, 2012.
+\newblock \doi{10.1109/glocom.2012.6503549}.
+
+\bibitem[Woods(1960)]{woods1960a63q}
+Walter~A. Woods.
+\newblock Psychological dimensions of consumer decision.
+\newblock \emph{Journal of Marketing}, 24:\penalty0 15--19, 1960.
+\newblock \doi{10.1177/002224296002400303}.
+
+\bibitem[Xu(2015)]{xu2015atba}
+Hu~Xu.
+\newblock \emph{Solver tuning with genetic algorithms}.
+\newblock PhD thesis, University of Dundee, UK, 2015.
+
+\bibitem[Zhao et~al.(2024)Zhao, Zhang, and Salzmann]{zhao2024yik6}
+Chen Zhao, Tong Zhang, and Mathieu Salzmann.
+\newblock 3d-aware hypothesis \& verification for generalizable relative object pose estimation.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Zhou et~al.(2018)Zhou, Chen, Liu, Liu, and Zhu]{zhou2018syf3}
+Qin-Song Zhou, Kan Chen, Xiang Liu, Yan-Rui Liu, and Shi-Lin Zhu.
+\newblock Surveying exotic pentaquarks with the typical q q q q q {\textasciimacron} configuration.
+\newblock \emph{Physical Review C}, 98\penalty0 (4):\penalty0 045204, 2018.
+\newblock \doi{10.1103/physrevc.98.845204}.
+
+\end{thebibliography}

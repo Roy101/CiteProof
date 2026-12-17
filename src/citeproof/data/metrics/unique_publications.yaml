@@ -1,0 +1,23 @@
+# Metric definition: docs/STATISTICS.md, metric `unique_publications`.
+key: unique_publications
+name: "Unique publications"
+version: 1.0.0
+unit: publication
+kind: count
+populations:
+  - unique_publications
+definition: >-
+  Number of distinct publications after collapsing confirmed and probable duplicate groups.
+  Related publications (preprint, extended version, erratum, retraction notice) are not collapsed.
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    |U|, the number of unique publications.
+applicability: >-
+  Always. Without a duplicates stage |U| = |E| and the diagnostic stats.duplicates_not_run is
+  emitted.
+missing_data_policy: >-
+  Pairs the duplicate engine could not decide stay separate publications. There is no 'maybe'
+  collapse.
+evidence_dependency: "none"

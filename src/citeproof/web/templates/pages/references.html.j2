@@ -1,0 +1,101 @@
+{#- References of a run, one row per publication (a bibliography entry together with the
+.bbl item and PDF reference aligned with it). Context: run (views.LoadedRun), view, rows
+(PublicationRow), total, flt (views.ReferenceFilter), sources, verdict_options ((code, label)),
+has_unverified. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title">
+<h1>References</h1>
+<p class="muted">One row per publication. When a paper appears both in the .bib file and in the printed list (.bbl or PDF), its records are grouped and the most serious verdict is shown; open <em>records</em> to see each one.</p>
+</div>
+<form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/references" role="search" aria-label="Filter references">
+<div class="field">
+<label for="ref-q">Filter</label>
+<input id="ref-q" name="q" type="search" value="{{ flt.q }}" maxlength="200" placeholder="key, author, title or file" data-filter-input="references-table">
+</div>
+<div class="field">
+<label for="ref-verdict">Verdict</label>
+<select id="ref-verdict" name="verdict">
+<option value="">Any</option>
+{% for code, label in verdict_options %}
+<option value="{{ code }}"{% if flt.verdict == code %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+{% if has_unverified %}<option value="NONE"{% if flt.verdict == "NONE" %} selected{% endif %}>Not verified</option>{% endif %}
+</select>
+</div>
+<div class="field">
+<label for="ref-severity">Has issues</label>
+<select id="ref-severity" name="severity">
+<option value="">Any</option>
+{% for value, label in (("error", "Error"), ("warning", "Warning"), ("info", "Info")) %}
+<option value="{{ value }}"{% if flt.severity == value %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+{% if sources | length > 1 %}
+<div class="field">
+<label for="ref-source">Source</label>
+<select id="ref-source" name="source">
+<option value="">Any</option>
+{% for s in sources %}
+<option value="{{ s }}"{% if flt.source == s %} selected{% endif %}>{{ s | display_path }}</option>
+{% endfor %}
+</select>
+</div>
+{% endif %}
+<div class="actions">
+<button type="submit">Apply</button>
+{% if flt.active %}<a href="{{ run.run_id | run_url }}/references">Clear</a>{% endif %}
+</div>
+</form>
+<p class="muted" id="references-count" aria-live="polite" data-filter-count="references-table">{% if flt.active %}{{ rows | length }} of {{ total }} publications match.{% else %}{{ total | plural("publication") }} from {{ view.records | length | plural("record") }}.{% endif %}</p>
+{% if rows %}
+<div class="table-wrap">
+<table class="data" id="references-table" data-sortable data-keynav data-filterable>
+<caption class="visually-hidden">References, one row per publication</caption>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Verdict</th>
+<th scope="col" class="num" title="Errors">{{ ui.badge("error", "E") }}<span class="visually-hidden"> errors</span></th>
+<th scope="col" class="num" title="Warnings">{{ ui.badge("warning", "W") }}<span class="visually-hidden"> warnings</span></th>
+<th scope="col" class="num" title="Info">{{ ui.badge("info", "I") }}<span class="visually-hidden"> info</span></th>
+<th scope="col">Records</th>
+<th scope="col" class="num nowrap" title="Registries that found the work / did not / could not be reached">Found / not / unavail.</th>
+<th scope="col">Retraction</th>
+<th scope="col" class="num">Fixes</th>
+</tr>
+</thead>
+<tbody>
+{% for pub in rows %}
+{% set row = pub.primary %}
+{% set v = row.verification %}
+<tr>
+<th scope="row"><a{% if pub.ref.mono %} class="mono"{% endif %} href="{{ row.record.record_id | record_url(run.run_id) }}">{{ pub.ref.label }}</a>{% if pub.ref.secondary %} <span class="mono muted secondary-key">{{ pub.ref.secondary }}</span>{% endif %}</th>
+<td data-sort="{{ pub.verdict.value if pub.verdict else 'ZZZ' }}">{{ ui.verdict(pub.verdict) }}{% if pub.verdicts_differ %} <span class="muted nowrap">records differ</span>{% endif %}</td>
+{{ ui.num(pub.severity_counts[0]) }}
+{{ ui.num(pub.severity_counts[1]) }}
+{{ ui.num(pub.severity_counts[2]) }}
+<td class="records-cell" data-sort="{{ pub.members | length }}">{% if pub.members | length == 1 %}<span class="source-tag" title="{{ row.source }}">{{ pub.members[0].tag }}</span> <span class="mono muted"{% if row.record.location.path %} title="{{ row.record.location.path }}"{% endif %}>{{ ui.text_or_none(row.location | display_path) }}</span>{% else %}<details class="records">
+<summary>{{ pub.members | length }} records <span class="muted">({{ pub.sources }})</span></summary>
+<ul class="record-list">
+{% for m in pub.members %}
+<li><span class="source-tag" title="{{ m.source }}">{{ m.tag }}</span> <a{% if m.row.ref.mono %} class="mono"{% endif %} href="{{ m.row.record.record_id | record_url(run.run_id) }}">{{ m.row.ref.label }}</a> <span class="mono muted"{% if m.row.record.location.path %} title="{{ m.row.record.location.path }}"{% endif %}>{{ ui.text_or_none(m.row.location | display_path) }}</span> {{ ui.verdict(m.row.verification.verdict if m.row.verification else none) }}</li>
+{% endfor %}
+</ul>
+</details>{% endif %}</td>
+<td class="num nowrap" data-sort="{{ row.found }}">{% if v %}{{ row.found }} / {{ row.not_found }} / {{ row.unavailable }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td class="nowrap">{% if pub.retraction and pub.retraction.value not in ("none_found", "not_checked") %}{{ ui.badge(pub.retraction | retraction_tone, pub.retraction | retraction_label) }}{% elif pub.retraction %}<span class="muted">{{ pub.retraction | retraction_label }}</span>{% else %}<span class="muted">n/a</span>{% endif %}</td>
+{% set fixes = pub.members | map(attribute="row") | map(attribute="corrections") | map("length") | sum %}
+{{ ui.num(fixes) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No reference matches the filter." if flt.active else "This run has no references.") }}
+{% endif %}
+{% endblock %}

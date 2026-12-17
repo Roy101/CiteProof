@@ -1,0 +1,198 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[ano(2014)]{anon2014heil}
+Precise 3d deep brain stimulation electrode location based on multimodal neuroimage fusion.
+\newblock In \emph{Proceedings of the International Conference on Physiological Computing Systems}, pages 48--54. SCITEPRESS - Science and and Technology Publications, 2014.
+\newblock \doi{10.5220/0004727700480054}.
+
+\bibitem[Ardo(2022)]{ardo2022myib}
+Bruno Ardo.
+\newblock Editorial.
+\newblock \emph{IEEE Instrumentation \& Measurement Magazine}, 25\penalty0 (4):\penalty0 2--2, 2022.
+\newblock \doi{10.1109/mim.2022.9777777}.
+
+\bibitem[Arons et~al.(2020)Arons, Hatfield, Reddy, et~al.]{arons2020gnsj}
+MM~Arons, KM~Hatfield, SC~Reddy, et~al.
+\newblock Presymptomatic {SARS}-{CoV}-2 infections and transmission in a skilled nursing facility.
+\newblock \emph{New England Journal of Medicine}, 382\penalty0 (22):\penalty0 2081--2090, 2020.
+\newblock \doi{10.1056/nejmoa2008457}.
+
+\bibitem[Bi et~al.(2023)Bi, Liu, Liu, Teo, Zhao, and Chai]{bi2023melj}
+Le~Bi, Tingting Liu, Zhen Liu, Jason Teo, Yumeng Zhao, and Yanjie Chai.
+\newblock Modeling heterogeneous behaviors with different strategies in a terrorist attack.
+\newblock \emph{Virtual Reality \& Intelligent Hardware}, 5\penalty0 (4):\penalty0 351--365, 2023.
+\newblock \doi{10.1016/j.vrih.2022.09.002}.
+
+\bibitem[Bignell et~al.(2015)Bignell, Paudyal, Chiappini, and Dupuis]{bignell20154t3j}
+C.~Bignell, Durga Paudyal, C.~Chiappini, and Ma{\"\i}t{\'e} Dupuis.
+\newblock Milky way chemo-dynamics in manganite superlattices.
+\newblock \emph{Astronomy \& Astrophysics}, 591\penalty0 (1), 2015.
+\newblock \doi{10.1051/9556-1997/812094497}.
+
+\bibitem[Br{\'e}hier et~al.(2015)Br{\'e}hier, Gazeau, Gouden{\`e}ge, and Rousset]{brehier2015hiha}
+Charles-Edouard Br{\'e}hier, Maxime Gazeau, Ludovic Gouden{\`e}ge, and Mathias Rousset.
+\newblock Tensor network study of magnon condensation near the critical point.
+\newblock \emph{ESAIM: Proceedings and Surveys}, 48:\penalty0 364--384, 2015.
+\newblock \doi{10.1051/rzcr/040008633}.
+
+\bibitem[Dickerson et~al.(2023)Dickerson, Esmaeili, Morgenstern, and Zhang]{dickerson2023n4pa}
+John~P. Dickerson, Seyed~A. Esmaeili, Jamie~H. Morgenstern, and Claire~Jie Zhang.
+\newblock Doubly constrained fair clustering.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[Dressler(2009)]{dressler20097kho}
+Falko Dressler.
+\newblock Bio-inspired networking {\textemdash} self-organizing networked embedded systems.
+\newblock In \emph{Understanding Complex Systems}, pages 285--302. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783540776567.
+\newblock \doi{10.1007/978-3-540-77657-4_13}.
+
+\bibitem[Dupuis et~al.(2017)Dupuis, Freidel, and Girelli]{dupuis2017b34v}
+Ma{\"\i}t{\'e} Dupuis, Laurent Freidel, and Florian Girelli.
+\newblock Chiral many-body localization and thermalization in neutron star mergers.
+\newblock \emph{Physical Review D}, 96\penalty0 (8):\penalty0 086017, 2017.
+
+\bibitem[Fejer and Simovici(2023)]{fejer2023jskn}
+Peter~A Fejer and Dan~A Simovici.
+\newblock \emph{Logical Foundations of Computer Science: (In 2 volumes)Vol 1: Propositional {LogicVol} 2: Predicate Logic}.
+\newblock WORLD SCIENTIFIC, 2023.
+\newblock ISBN 9789811289361.
+\newblock \doi{10.1142/13714}.
+
+\bibitem[Garoufalia et~al.(2019)Garoufalia, Prodromidou, Machairas, et~al.]{garoufalia2019kkuj}
+Z~Garoufalia, A~Prodromidou, N~Machairas, et~al.
+\newblock Liver transplantation for wilson's disease in non-adult patients: A systematic review.
+\newblock \emph{Transplantation Proceedings}, 51:\penalty0 443--445, 2019.
+\newblock \doi{10.1016/j.transproceed.2019.01.017}.
+
+\bibitem[Grunow(1993)]{grunow199346fp}
+Dieter Grunow.
+\newblock Rheumastudie (panel: 2. welle 1986), 1993.
+
+\bibitem[He et~al.(2015)He, Dai, and Lu]{he2015kwzz}
+Rong-Qiang He, Jianhui Dai, and Zhong-Yi Lu.
+\newblock Natural orbitals renormalization group approach to the two-impurity kondo critical point.
+\newblock \emph{Physical Review B}, 91\penalty0 (15):\penalty0 155140, 2015.
+\newblock \doi{10.1103/physrevb.91.155140}.
+
+\bibitem[{Krifka Manfred Turner Ken}(1999)]{krifkamanfredturnerk1999vpc4}
+{Krifka Manfred Turner Ken}.
+\newblock \emph{The semantics/pragmatics interface from different points of view}.
+\newblock 1999.
+
+\bibitem[Langers et~al.(2008)Langers, Jansen, and Backes]{langers2008i6q7}
+Dave~R.M. Langers, Jacobus~F.A. Jansen, and Walter~H. Backes.
+\newblock Erratum to {\textquotedblleft}enhanced signal detection in neuroimaging by means of regional control of the global false discovery rate{\textquotedblright} [{NeuroImage} 38 (2007) 43{\textendash}56].
+\newblock \emph{NeuroImage}, 40\penalty0 (4):\penalty0 1930, 2008.
+\newblock \doi{10.1016/j.neuroimage.2008.01.036}.
+
+\bibitem[Learned-Miller and Ahammad(2004)]{learnedmiller20046wrw}
+Erik~G. Learned-Miller and Parvez Ahammad.
+\newblock Joint {MRI} bias removal using entropy minimization across images.
+\newblock In \emph{Advances in Neural Information Processing Systems 17 [Neural Information Processing Systems, NIPS 2004, December 13-18, 2004, Vancouver, British Columbia, Canada]}, pages 761--768, 2004.
+
+\bibitem[Lemler(2010)]{lemler2010u6bu}
+David Lemler.
+\newblock Entre {\'e}ternit{\'e} et contingence : la loi chez ma{\"\i}monide: Une {\'e}tude compar{\'e}e du guide des {\'e}gar{\'e}s et du livre de la connaissance.
+\newblock \emph{Yod}, 15:\penalty0 57--91, 2010.
+\newblock \doi{10.4000/yod.671}.
+
+\bibitem[Li et~al.(2021)Li, Xu, Ma, and Luo]{li2021lteu}
+Ruixiang Li, Rui Xu, Yuanyuan Ma, and Xiangyang Luo.
+\newblock {LandmarkMiner}: Street-level network landmarks mining method for {IP} geolocation.
+\newblock \emph{ACM Transactions on Internet of Things}, 2\penalty0 (3):\penalty0 1--22, 2021.
+\newblock \doi{10.1145/3457409}.
+
+\bibitem[Lochovsky(1983)]{lochovsky1983pebm}
+Frederick~H. Lochovsky.
+\newblock Letter from the editor.
+\newblock \emph{IEEE Database Eng. Bull.}, 6\penalty0 (3):\penalty0 1, 1983.
+
+\bibitem[{Mu{\~n}oz P{\'e}rez}(2018)]{munozperez2018ds3y}
+Carlos {Mu{\~n}oz P{\'e}rez}.
+\newblock Recognizing copies: On the definition of non-distinctiveness.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.271}.
+
+\bibitem[Nava et~al.(2013)Nava, Mercado, Keyes, Rhodes, Dyer, and Mendoza]{nava2013icx4}
+D.~Nava, Z.~Mercado, P.~Keyes, K.~Rhodes, H.~Y. Dyer, and K.~Mendoza.
+\newblock The economy of court ritual: court drama in early modern london, 1919-1939.
+\newblock \emph{Brain and Language}, 15\penalty0 (11):\penalty0 250--273, 2013.
+
+\bibitem[Navarro(2018)]{navarro2018tbr4}
+Fabiola Navarro.
+\newblock Preservation or conservation? two frameworks on the right to truth in the mexican drug war.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.338}.
+
+\bibitem[Pan et~al.(2020)Pan, Cai, and Huang]{pan2020nx6y}
+Ling Pan, Qingpeng Cai, and Longbo Huang.
+\newblock Softmax deep double deterministic policy gradients.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\bibitem[Petty(2012)]{petty20125zmd}
+Eyvon~M Petty.
+\newblock {NIST} time and frequency bulletin, no. 652.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Saha et~al.(2020)Saha, Kusupati, Simhadri, et~al.]{saha2020wo4h}
+Oindrila Saha, Aditya Kusupati, Harsha~Vardhan Simhadri, et~al.
+\newblock {RNNPool}: Efficient non-linear pooling for {RAM} constrained inference, 2020.
+
+\bibitem[Senter(2017)]{senter2017xcux}
+Philip~J. Senter.
+\newblock C-t inheritance and the left periphery in old japanese.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (1):\penalty0 3, 2017.
+
+\bibitem[Siegel et~al.(2019)Siegel, Guzman, Hanson, Olivares, Dasilva, and Ledesma]{siegel2019ms4g}
+E.~U. Siegel, V.~Guzman, Q.~Hanson, M.~Olivares, A.~Q. Dasilva, and I.~Ledesma.
+\newblock Towards sparse scheduling via type inference.
+\newblock \emph{Journal of Nonlinear Science}, 33\penalty0 (4):\penalty0 46--57, 2019.
+
+\bibitem[Tiow et~al.(2005)Tiow, Yingyi, and Yang]{tiow2005ljml}
+T.T. Tiow, C.~Yingyi, and S.~Yang.
+\newblock Distributed code generation using object level analysis.
+\newblock In \emph{The Fifth International Conference on Computer and Information Technology (CIT'05)}, pages 858--862. IEEE, 2005.
+\newblock \doi{10.1109/cit.2005.98}.
+
+\bibitem[Uribe et~al.(2011)Uribe, Keenan, and Velasco]{uribe2011ufan}
+Q.~Uribe, A.~Keenan, and L.~Velasco.
+\newblock Kernel methods with multi-resolution embeddings.
+\newblock In \emph{Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security}, pages 1732--1745. ACM, 2011.
+
+\bibitem[Wang et~al.(2015)Wang, Zhang, Yun, and Wu]{wang2015sy3g}
+Shupeng Wang, Xiao-Yu Zhang, Xiaochun Yun, and Guangjun Wu.
+\newblock Joint recovery and representation learning for robust correlation estimation based on partially observed data.
+\newblock In \emph{2015 IEEE International Conference on Data Mining Workshop (ICDMW)}, pages 925--931. IEEE, 2015.
+\newblock \doi{10.1109/icdmw.2015.36}.
+
+\bibitem[Westera et~al.(2008)Westera, Nadolski, Hummel, and Wopereis]{westera2008ctzj}
+W.~Westera, R.J. Nadolski, H.G.K. Hummel, and I.G.J.H. Wopereis.
+\newblock Serious games for higher education: a framework for reducing design complexity.
+\newblock \emph{Journal of Computer Assisted Learning}, 24\penalty0 (5):\penalty0 420--432, 2008.
+\newblock \doi{10.1111/j.1365-2729.2008.00279.x}.
+
+\bibitem[Yanovsky et~al.(2023)Yanovsky, Tonner, and Akins]{yanovsky2023pfo6}
+Igor Yanovsky, Alan Tonner, and Alex Akins.
+\newblock Reconstruction of {ICE} sheet temperature maps using a sparsity-based image deconvolution method.
+\newblock In \emph{IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium}. IEEE, 2023.
+\newblock \doi{10.1109/igarss52108.2023.10283184}.
+
+\bibitem[Zeanah and Gleason(2014)]{zeanah2014hs7t}
+Charles~H. Zeanah and Mary~Margaret Gleason.
+\newblock Annual research review: Attachment disorders in early childhood {\textendash} clinical presentation, causes, correlates, and treatment.
+\newblock \emph{Journal of Child Psychology and Psychiatry}, 56:\penalty0 207--222, 2014.
+\newblock \doi{10.1111/jcpp.12347}.
+
+\bibitem[Zhou et~al.(2017)Zhou, Zhen, Wang, Zhang, Qiu, Wang, Jiang, and Wang]{zhou2017wy4u}
+Hong-Lu Zhou, Shan-Shan Zhen, Jin-Xia Wang, Can-Jing Zhang, Chao Qiu, Song-Mei Wang, Xi~Jiang, and Xuan-Yi Wang.
+\newblock Chronic expression of {microRNA}-21 in hepatocellular carcinoma.
+\newblock \emph{Journal of Infection}, 75\penalty0 (3):\penalty0 216--224, 2017.
+\newblock \doi{10.1016/l.tujx.1922.78.253}.
+
+\end{thebibliography}

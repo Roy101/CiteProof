@@ -1,0 +1,96 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Curtis(2017)}]{curtis2017psyz}
+\bibinfo{author}{Curtis, C.P.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Standards of justice for human being and doing in kim stanley robinson{\textquoteright}s 2312 and c. s. friedman{\textquoteright}s this alien shore}.
+\newblock \bibinfo{journal}{Open Library of Humanities} \bibinfo{volume}{3}.
+\newblock \DOIprefix\doi{10.16995/olh.114}.
+%Type = Article
+\bibitem[{Du et~al.(2016)Du, Wang, Hu, Ho, Li and Bai}]{du2016rdsd}
+\bibinfo{author}{Du, P.}, \bibinfo{author}{Wang, J.M.}, \bibinfo{author}{Hu, C.}, \bibinfo{author}{Ho, L.C.}, \bibinfo{author}{Li, Y.R.}, \bibinfo{author}{Bai, J.M.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{THE} {FUNDAMENTAL} {PLANE} {OF} {THE} {BROAD}-{LINE} {REGION} {IN} {ACTIVE} {GALACTIC} {NUCLEI}}.
+\newblock \bibinfo{journal}{The Astrophysical Journal Letters} \bibinfo{volume}{818}, \bibinfo{pages}{L14}.
+\newblock \DOIprefix\doi{10.3847/2041-8205/818/1/l14}.
+%Type = Inproceedings
+\bibitem[{Hong et~al.(2021)Hong, Pan, Cai and Liu}]{hong2021cist}
+\bibinfo{author}{Hong, F.}, \bibinfo{author}{Pan, L.}, \bibinfo{author}{Cai, Z.}, \bibinfo{author}{Liu, Z.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Garment4d: Garment reconstruction from point cloud sequences}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pp. \bibinfo{pages}{27940--27951}.
+%Type = Article
+\bibitem[{Imreh(1981)}]{imreh1981jqdr}
+\bibinfo{author}{Imreh, B.}, \bibinfo{year}{1981}.
+\newblock \bibinfo{title}{On finite nilpotent automata}.
+\newblock \bibinfo{journal}{Acta Cybern.} \bibinfo{volume}{5}, \bibinfo{pages}{281--293}.
+%Type = Article
+\bibitem[{Li et~al.(2021)Li, Xu, Ma and Luo}]{li2021kwmt}
+\bibinfo{author}{Li, R.}, \bibinfo{author}{Xu, R.}, \bibinfo{author}{Ma, Y.}, \bibinfo{author}{Luo, X.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{{LandmarkMiner}: Street-level network landmarks mining method for {IP} geolocation}.
+\newblock \bibinfo{journal}{ACM Transactions on Internet of Things} \bibinfo{volume}{2}, \bibinfo{pages}{1--22}.
+\newblock \DOIprefix\doi{10.1145/3457409}.
+%Type = Article
+\bibitem[{Li(2015)}]{li20155prv}
+\bibinfo{author}{Li, Y.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Exact results for itinerant ferromagnetism in at2g-orbital system on cubic and square lattices}.
+\newblock \bibinfo{journal}{Physical Review B} \bibinfo{volume}{91}, \bibinfo{pages}{115122}.
+\newblock \DOIprefix\doi{10.1103/physrevb.91.115122}.
+%Type = Article
+\bibitem[{Palenta and Meinel(2017)}]{palenta20176f23}
+\bibinfo{author}{Palenta, S.}, \bibinfo{author}{Meinel, R.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{A continuous riemann{\textendash}hilbert problem for colliding plane gravitational waves}.
+\newblock \bibinfo{journal}{Classical and Quantum Gravity} \bibinfo{volume}{34}, \bibinfo{pages}{195011}.
+\newblock \DOIprefix\doi{10.1088/1361-6382/aa88dd}.
+%Type = Article
+\bibitem[{Shalin et~al.(2015)Shalin, Ginzburg, Orlov, Iorsh, Belov, Kivshar and Zayats}]{shalin2015v4jg}
+\bibinfo{author}{Shalin, A.S.}, \bibinfo{author}{Ginzburg, P.}, \bibinfo{author}{Orlov, A.A.}, \bibinfo{author}{Iorsh, I.}, \bibinfo{author}{Belov, P.A.}, \bibinfo{author}{Kivshar, Y.S.}, \bibinfo{author}{Zayats, A.V.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Scattering suppression from arbitrary objects in spatially dispersive layered metamaterials}.
+\newblock \bibinfo{journal}{Physical Review B} \bibinfo{volume}{91}, \bibinfo{pages}{125426}.
+\newblock \DOIprefix\doi{10.1103/physrevb.91.125426}.
+%Type = Article
+\bibitem[{Shukla and Pathak(2013)}]{shukla2013vni2}
+\bibinfo{author}{Shukla, C.}, \bibinfo{author}{Pathak, A.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Hierarchical quantum communication}.
+\newblock \bibinfo{journal}{Physics Letters A} \bibinfo{volume}{377}, \bibinfo{pages}{1337--1344}.
+\newblock \DOIprefix\doi{10.1016/j.physleta.2013.04.010}.
+%Type = Article
+\bibitem[{Silva(2015)}]{silva2015hqe3}
+\bibinfo{author}{Silva, M.C.d.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Literatura e inf{\^a}ncia: entre filosofia, hist{\'o}ria e "desprop{\'o}sitos"}.
+\newblock \bibinfo{journal}{Estudos de Literatura Brasileira Contempor{\^a}nea} , \bibinfo{pages}{197--210}\DOIprefix\doi{10.1590/2316-40184611}.
+%Type = Article
+\bibitem[{Uddin et~al.(2015)Uddin, Bhat, Bashir, Bashir and Ahmad}]{uddin2015l24y}
+\bibinfo{author}{Uddin, S.}, \bibinfo{author}{Bhat, R.A.}, \bibinfo{author}{Bashir, I.u.}, \bibinfo{author}{Bashir, W.}, \bibinfo{author}{Ahmad, J.S.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Systematic of particle thermal freeze-out in a hadronic fireball at {RHIC}}.
+\newblock \bibinfo{journal}{Nuclear Physics A} \bibinfo{volume}{934}, \bibinfo{pages}{121--132}.
+\newblock \DOIprefix\doi{10.1016/j.nuclphysa.2014.11.010}.
+%Type = Inproceedings
+\bibitem[{Wang et~al.(2015)Wang, Zhang, Yun and Wu}]{wang20157455}
+\bibinfo{author}{Wang, S.}, \bibinfo{author}{Zhang, X.Y.}, \bibinfo{author}{Yun, X.}, \bibinfo{author}{Wu, G.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Joint recovery and representation learning for robust correlation estimation based on partially observed data}, in: \bibinfo{booktitle}{2015 IEEE International Conference on Data Mining Workshop (ICDMW)}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{925--931}.
+\newblock \DOIprefix\doi{10.1109/icdmw.2015.36}.
+%Type = Article
+\bibitem[{Westera et~al.(2008)Westera, Nadolski, Hummel and Wopereis}]{westera2008tota}
+\bibinfo{author}{Westera, W.}, \bibinfo{author}{Nadolski, R.}, \bibinfo{author}{Hummel, H.}, \bibinfo{author}{Wopereis, I.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Serious games for higher education: a framework for reducing design complexity}.
+\newblock \bibinfo{journal}{Journal of Computer Assisted Learning} \bibinfo{volume}{24}, \bibinfo{pages}{420--432}.
+\newblock \DOIprefix\doi{10.1111/j.1365-2729.2008.00279.x}.
+%Type = Inproceedings
+\bibitem[{Yao et~al.(2024)Yao, Wang, Zhu, Lin, Li, Li and Hu}]{yao2024hvj3}
+\bibinfo{author}{Yao, X.}, \bibinfo{author}{Wang, Y.}, \bibinfo{author}{Zhu, P.}, \bibinfo{author}{Lin, W.}, \bibinfo{author}{Li, J.}, \bibinfo{author}{Li, W.}, \bibinfo{author}{Hu, Q.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Socialized learning: Making each other better through multi-agent collaboration}, in: \bibinfo{booktitle}{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pp. \bibinfo{pages}{56927--56945}.
+%Type = Inproceedings
+\bibitem[{Zhang et~al.(2010)Zhang, Zhang, Greenberg, Hu, Mahajan and Christian}]{zhang2010ldvk}
+\bibinfo{author}{Zhang, Z.}, \bibinfo{author}{Zhang, M.}, \bibinfo{author}{Greenberg, A.G.}, \bibinfo{author}{Hu, Y.C.}, \bibinfo{author}{Mahajan, R.}, \bibinfo{author}{Christian, B.}, \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Optimizing cost and performance in online service provider networks}, in: \bibinfo{booktitle}{Proceedings of the 7th USENIX Symposium on Networked Systems Design and Implementation, NSDI 2010, April 28-30, 2010, San Jose, CA, USA}, pp. \bibinfo{pages}{33--48}.
+
+\end{thebibliography}

@@ -1,0 +1,36 @@
+{
+  "engine": "citeproc_py",
+  "engine_version": "0.13.1",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "markup": "Gödel, K., J. Müller, and S. O'Brien. “On Bayesian Inference for Sorting & Search”. <i>Journal of Machine Learning Research</i> 21, no. 4 (2020): 101–15. https://doi.org/10.1007/978-3-030-00000-0_7.",
+      "text": "Gödel, K., J. Müller, and S. O'Brien. “On Bayesian Inference for Sorting & Search”. Journal of Machine Learning Research 21, no. 4 (2020): 101–15. https://doi.org/10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "markup": "Knuth, D. E. <i>The TeXbook</i>. Addison-Wesley, 1984.",
+      "text": "Knuth, D. E. The TeXbook. Addison-Wesley, 1984."
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "markup": "Vaswani, A., N. Shazeer, N. Parmar, et al. “Attention Is All You Need”. <i>Advances in Neural Information Processing Systems</i> (Red Hook, NY) 30 (2017): 5998–6008.",
+      "text": "Vaswani, A., N. Shazeer, N. Parmar, et al. “Attention Is All You Need”. Advances in Neural Information Processing Systems (Red Hook, NY) 30 (2017): 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "chicago-notes-bibliography",
+  "style_sha256": "4b6be4bceaf8f3c31b49331c9f9e38c977f666d6ab80e19a2ac8482c7511abeb",
+  "suppressed_categories": [
+    "citation-number-collapsing",
+    "initialize-false",
+    "label-separator",
+    "nlm-month-spacing",
+    "punctuation-in-quote",
+    "raw-date"
+  ]
+}

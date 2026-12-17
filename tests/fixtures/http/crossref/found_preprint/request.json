@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1364/opticaopen.29459153.v1"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "c03e86e4ba6a2d4274dbd8416bd8f8697774eee9c57d2f5baa6cf36f0960cc7f",
+  "sanitized_url": "https://api.crossref.org/works/10.1364/opticaopen.29459153.v1",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1364/opticaopen.29459153.v1"
+}

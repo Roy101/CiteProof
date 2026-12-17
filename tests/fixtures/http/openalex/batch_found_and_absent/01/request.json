@@ -1,0 +1,63 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "filter",
+      "doi:10.1038/nature14539|10.9999/citeproof-does-not-exist-0002"
+    ],
+    [
+      "include_pulled",
+      "true"
+    ],
+    [
+      "per_page",
+      "100"
+    ],
+    [
+      "select",
+      "id,doi,title,display_name,alternate_titles,publication_year,publication_date,type,authorships,primary_location,locations,biblio,ids,is_retracted,is_pulled,pull_notice_works"
+    ]
+  ],
+  "provider": "openalex",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1038/nature14539"
+      },
+      "mode": "identifier_lookup",
+      "provider": "openalex",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    },
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.9999/citeproof-does-not-exist-0002"
+      },
+      "mode": "identifier_lookup",
+      "provider": "openalex",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "b8d9049ba9f98054afe91e3e2bb7a014c67e50b352556be4d4fc772ebf8b8fe1",
+  "sanitized_url": "https://api.openalex.org/works?filter=doi%3A10.1038%2Fnature14539%7C10.9999%2Fciteproof-does-not-exist-0002&include_pulled=true&per_page=100&select=id%2Cdoi%2Ctitle%2Cdisplay_name%2Calternate_titles%2Cpublication_year%2Cpublication_date%2Ctype%2Cauthorships%2Cprimary_location%2Clocations%2Cbiblio%2Cids%2Cis_retracted%2Cis_pulled%2Cpull_notice_works",
+  "timeout_s": 20.0,
+  "url": "https://api.openalex.org/works"
+}

@@ -1,0 +1,15 @@
+# A4: provider subsets (EVALUATION.md section 7.1): every subset of the search registries
+# times doi.org/ra and arXiv on/off. Disabling a provider only removes requests.
+
+[[grid]]
+kind = "provider_subsets"
+ablation = "A4"
+registries = ["crossref", "datacite", "openalex", "dblp"]
+switches = ["doi_ra", "arxiv"]
+
+[[variant]]
+name = "a4-planned-providers"
+ablation = "A4"
+profile = "planned-providers"
+description = "Semantic Scholar, PubMed and Europe PMC enabled (dedicated recording)"
+factor = { enabled = ["crossref", "datacite", "dblp", "doi_ra", "europepmc", "openalex", "pubmed", "semanticscholar"] }

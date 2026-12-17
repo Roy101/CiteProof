@@ -1,0 +1,40 @@
+% Planted attribution, coverage and list problems in an author-year reference list. Every
+% reference is synthetic; the journal names do not exist.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[authoryear,round]{natbib}
+\pagestyle{plain}
+\begin{document}
+\section{Introduction}
+Early results were reported by Smith et al. (2019), and the method was refined by
+Jones and Lee (2018). A broader view is given in (Brown, 2017; Garcia, 2016).
+Other authors disagree (Taylor and Moore, 2015).
+
+\begin{thebibliography}{6}
+\bibitem[Smith et~al.(2020)Smith, Doe, and Roe]{smith2020planted}
+John Smith, Alice Doe, and Robert Roe.
+\newblock Planted results for consistency testing.
+\newblock \emph{Journal of Synthetic Fixtures}, 12(3):45--67, 2020.
+
+\bibitem[Brown(2017)]{brown2017planted}
+Emily Brown.
+\newblock A broad view of planted references.
+\newblock \emph{Journal of Synthetic Fixtures}, 9(1):1--20, 2017.
+
+\bibitem[Jones and Lee(2018)]{jones2018planted}
+Mark Jones and Susan Lee.
+\newblock Refining planted methods.
+\newblock \emph{Synthetic Methods Review}, 4(2):100--120, 2018.
+
+\bibitem[Garcia(2016)]{garcia2016planted}
+Maria Garcia.
+\newblock An early account of planted data.
+\newblock \emph{Synthetic Methods Review}, 2(4):10--19, 2016.
+
+\bibitem[Garcia(2016)]{garcia2016second}
+Maria Garcia.
+\newblock A second account of planted data.
+\newblock \emph{Synthetic Methods Review}, 2(5):30--39, 2016.
+\end{thebibliography}
+\end{document}

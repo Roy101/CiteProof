@@ -1,0 +1,233 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adve and Vernon(2004)]{adve2004trkf}
+Vikram~S. Adve and Mary~K. Vernon.
+\newblock Parallel program performance prediction using deterministic task graph analysis.
+\newblock \emph{ACM Transactions on Computer Systems}, 22\penalty0 (1):\penalty0 94--136, 2004.
+\newblock \doi{10.1145/966785.966788}.
+
+\bibitem[Ashutosh et~al.(2017)Ashutosh, Ipseeta, and Sandeep]{ashutosh2017tgfi}
+K~Ashutosh, RM~Ipseeta, and R~Sandeep.
+\newblock Assessment of prescription pattern of antidiabetic drugs in the outpatient department of a tertiary care hospital.
+\newblock \emph{International Journal of Clinical Endocrinology and Metabolism}, 3\penalty0 (1):\penalty0 001--007, 2017.
+\newblock \doi{10.17352/ijcem.000021}.
+
+\bibitem[Baldridge et~al.(2015)Baldridge, Nice, McCune, Yokoyama, Kambal, {Whea- don}, et~al.]{baldridge2015pmpr}
+MT~Baldridge, TJ~Nice, BT~McCune, CC~Yokoyama, A~Kambal, M~{Whea- don}, et~al.
+\newblock Commensal microbes and interferon-lambda determine persistence of enteric murine norovirus infection.
+\newblock \emph{Science}, 347\penalty0 (6219), 2015.
+\newblock \doi{10.1126/science.1258025}.
+
+\bibitem[Barker et~al.(2005)Barker, Barker, Burr, Polk, and Smid]{barker2005uz5u}
+E~B Barker, W~C Barker, W~E Burr, W~T Polk, and M~E Smid.
+\newblock Recommendation for key management, part 1 :: general.
+\newblock Technical report, National Institute of Standards and Technology, 2005.
+
+\bibitem[Baydin et~al.(2014)Baydin, {L{\'o}pez de M{\'a}ntaras}, and Onta{\~n}{\'o}n]{baydin2014gc6a}
+At{\i}l{\i}m~G{\"u}ne{\c{s}} Baydin, Ramon {L{\'o}pez de M{\'a}ntaras}, and Santiago Onta{\~n}{\'o}n.
+\newblock A semantic network-based evolutionary algorithm for computational creativity.
+\newblock \emph{Evolutionary Intelligence}, 8\penalty0 (1):\penalty0 3--21, 2014.
+\newblock \doi{10.1007/s12065-014-0119-1}.
+
+\bibitem[Brammer et~al.(2013)Brammer, van Dokkum, Illingworth, Bouwens, Labb{\'e}, Franx, Momcheva, and Oesch]{brammer2013md5a}
+Gabriel~B. Brammer, Pieter~G. van Dokkum, Garth~D. Illingworth, Rychard~J. Bouwens, Ivo Labb{\'e}, Marijn Franx, Ivelina Momcheva, and Pascal~A. Oesch.
+\newblock A {TENTATIVE} {DETECTION} {OF} {AN} {EMISSION} {LINE} {AT} 1.6 {\ensuremath{\mu}}m {FOR} {THE} z {\ensuremath{\sim}} 12 {CANDIDATE} {UDFj}-39546284.
+\newblock \emph{The Astrophysical Journal}, 765\penalty0 (1):\penalty0 L2, 2013.
+\newblock \doi{10.1088/2041-8205/765/1/l2}.
+
+\bibitem[B{\"u}ttner and {Ito, JunkoMester, Armin}(2020)]{buttner2020prl2}
+Kai~M B{\"u}ttner and {Ito, JunkoMester, Armin}.
+\newblock Against political literature: a sutton hoo case study.
+\newblock \emph{Histoire, m{\'e}decine et sant{\'e}}, 26\penalty0 (2):\penalty0 150--169, 2020.
+
+\bibitem[Cao(2018)]{cao2018bz4y}
+Siyan~{\textquotedblleft}Stewart{\textquotedblright} Cao.
+\newblock Cellular stress responses and gut microbiota in inflammatory bowel disease.
+\newblock \emph{Gastroenterology Research and Practice}, 2018:\penalty0 7192646, 2018.
+\newblock \doi{10.1155/2018/7192646}.
+
+\bibitem[Chen et~al.(2023)Chen, Zeng, Wang, Luo, Xiao, and Xu]{chen2023sv5u}
+Kuiyong Chen, Hangbing Zeng, Wen Wang, Yuanpeng Luo, Litao Xiao, and Hui Xu.
+\newblock Research on the application of indoor and outdoor inspection robots in a 110kv boosting station of a solar power plant.
+\newblock In \emph{2023 IEEE 6th International Conference on Information Systems and Computer Aided Education (ICISCAE)}, pages 347--350. IEEE, 2023.
+\newblock \doi{10.1109/iciscae59047.2023.10393728}.
+
+\bibitem[Csarnovics et~al.(2016)Csarnovics, Hajdu, Heged{\'{u}}s, K{\"o}k{\'e}nyesi, R{\'a}cz, and Csik]{csarnovics2016l6ly}
+I.~Csarnovics, P.~Hajdu, Cs. Heged{\'{u}}s, S.~K{\"o}k{\'e}nyesi, R.~R{\'a}cz, and A.~Csik.
+\newblock Preliminary studies of creation of gold nanoparticles on titanium surface towards biomedical applications.
+\newblock \emph{Vacuum}, 126:\penalty0 55--58, 2016.
+\newblock \doi{10.1016/j.vacuum.2016.01.013}.
+
+\bibitem[Danielsen et~al.(2006)Danielsen, Gulliver, and Parker]{danielsen2006jzlm}
+Lars~Eirik Danielsen, T.~Aaron Gulliver, and Matthew~G. Parker.
+\newblock Aperiodic propagation criteria for boolean functions.
+\newblock \emph{Information and Computation}, 204\penalty0 (5):\penalty0 741--770, 2006.
+\newblock \doi{10.1016/j.ic.2006.01.004}.
+
+\bibitem[Daviaud et~al.(2017)Daviaud, Wong, Gauzzi, and Dupays]{daviaud2017su7r}
+Fran{\c{c}}ois Daviaud, Willie Wong, P.~Gauzzi, and A.~Dupays.
+\newblock Dynamic behavior of stochastic gene expression models in collective modes of excitation.
+\newblock \emph{SPIN}, 7\penalty0 (9):\penalty0 1730001--1730014, 2017.
+\newblock \doi{10.1142/s2010324755764448}.
+
+\bibitem[Davidson(2013)]{davidson2013jqjv}
+Kathryn Davidson.
+\newblock Court ritual in late medieval venice.
+\newblock \emph{Semantics and Pragmatics}, 6, 2013.
+\newblock \doi{10.3765/sp.6.4}.
+
+\bibitem[{Di Domizio} et~al.(2014){Di Domizio}, Demaria, and Gilliet]{didomizio2014mcrd}
+Jeremy {Di Domizio}, Olivier Demaria, and Michel Gilliet.
+\newblock Plasmacytoid dendritic cells in melanoma: Can we revert bad into good?
+\newblock \emph{Journal of Investigative Dermatology}, 134:\penalty0 1797--1800, 2014.
+\newblock \doi{10.1038/jid.2014.155}.
+
+\bibitem[Elgharably et~al.(2014)Elgharably, Ganesh, Dickerson, Khanna, Abas, Ghatak, Dixit, Bergdall, Roy, and Sen]{elgharably2014f33q}
+Haytham Elgharably, Kasturi Ganesh, Jennifer Dickerson, Savita Khanna, Motaz Abas, Piya~Das Ghatak, Sriteja Dixit, Valerie Bergdall, Sashwati Roy, and Chandan~K. Sen.
+\newblock A modified collagen gel dressing promotes angiogenesis in a preclinical swine model of chronic ischemic wounds.
+\newblock \emph{Wound Repair and Regeneration}, 22:\penalty0 720--729, 2014.
+\newblock \doi{10.1111/wrr.12229}.
+
+\bibitem[Fan et~al.(2012)Fan, Liu, Li, and Chen]{fan20123kpz}
+Jingfang Fan, Maoxin Liu, Liangsheng Li, and Xiaosong Chen.
+\newblock Continuous percolation phase transitions of random networks under a generalized achlioptas process, 2012.
+
+\bibitem[Goergen et~al.(2019)Goergen, Wojcik, Drescher, Pinnapireddy, Br{\"u}{\ss}ler, Bakowsky, and Jedelsk{\'a}]{goergen20194fxi}
+Nathalie Goergen, Matthias Wojcik, Simon Drescher, Shashank~Reddy Pinnapireddy, Jana Br{\"u}{\ss}ler, Udo Bakowsky, and Jarmila Jedelsk{\'a}.
+\newblock The use of artificial gel forming bolalipids as novel formulations in antimicrobial and antifungal therapy.
+\newblock \emph{Pharmaceutics}, 11:\penalty0 307, 2019.
+\newblock \doi{10.3390/pharmaceutics11070307}.
+
+\bibitem[Hamano et~al.(2015)Hamano, Fujimoto, Aoki, and Nakamura]{hamano2015mfk4}
+N.~Hamano, D.~Fujimoto, Y~Aoki, and H.~Nakamura.
+\newblock Nonlinear adaptive control of interior permanent magnet synchronous motor with dynamics copper loss preface, 2015.
+
+\bibitem[Ibrayim et~al.(2024)Ibrayim, Chen, Hamdulla, Kang, and Zhang]{ibrayim202445em}
+Mayire Ibrayim, Mengmeng Chen, Askar Hamdulla, Jianjun Kang, and Chunhu Zhang.
+\newblock A real-time scene uyghur text detection network based on feature complementation.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 59--75. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031705489.
+\newblock \doi{10.1111/j.1468-3083.2012.04451.x}.
+
+\bibitem[Joodaki et~al.(2019)Joodaki, Kettani, and Dusek]{joodaki2019tllu}
+Mojtaba Joodaki, Omar Kettani, and Martin Dusek.
+\newblock Engineer-to-order plant design: Theories, practice and evaluation.
+\newblock \emph{IEEE Transactions on Industrial Informatics}, 14\penalty0 (12):\penalty0 4885--4902, 2019.
+\newblock \doi{10.1109/tii.2019.2807791}.
+
+\bibitem[{Kaufmann, M}(2020)]{kaufmannm2020oafe}
+{Kaufmann, M}.
+\newblock Hacking surveillance.
+\newblock \emph{First Monday}, 2020.
+\newblock \doi{10.5210/fm.v25i5.10006}.
+
+\bibitem[Kleiner et~al.(2016)Kleiner, Heintz, and Tadokoro]{kleiner2016p36c}
+Alexander Kleiner, Fredrik Heintz, and Satoshi Tadokoro.
+\newblock Editorial: Special issue on safety, security, and rescue robotics ({SSRR}), part 2.
+\newblock \emph{Journal of Field Robotics}, 33\penalty0 (4):\penalty0 409--410, 2016.
+\newblock \doi{10.1002/rob.-
+21661}.
+
+\bibitem[Kordon(2004)]{kordon2004uks3}
+Arthur~K. Kordon.
+\newblock Hybrid intelligent systems for industrial data analysis.
+\newblock \emph{International Journal of Intelligent Systems}, 19\penalty0 (4):\penalty0 367--383, 2004.
+\newblock \doi{10.1002/int.10163}.
+
+\bibitem[Kriss et~al.(2018)Kriss, Hazleton, Nusbacher, Martin, and Lozupone]{kriss2018k34v}
+Michael Kriss, Keith~Z Hazleton, Nichole~M Nusbacher, Casey~G Martin, and Catherine~A Lozupone.
+\newblock Low diversity gut microbiota dysbiosis: drivers, functional implications and recovery.
+\newblock \emph{Current Opinion in Microbiology}, 44:\penalty0 34--40, 2018.
+\newblock \doi{10.1145/1544012.1544044}.
+
+\bibitem[Laurini(2001)]{laurini2001prp2}
+Robert Laurini.
+\newblock \emph{Information systems for urban planning - a hypermedia co-operative approach}.
+\newblock Taylor \& Francis, 2001.
+\newblock ISBN 978-0-748-40964-8.
+
+\bibitem[Lindstr{\"o}m et~al.(2010)Lindstr{\"o}m, {\r{A}}man, and Norberg]{lindstrom20107nvg}
+C~Lindstr{\"o}m, J~{\r{A}}man, and AL~Norberg.
+\newblock Increased prevalence of burnout symptoms in parents of chronically ill children.
+\newblock \emph{Acta Paediatrica}, 99\penalty0 (3):\penalty0 427--432, 2010.
+\newblock \doi{10.1111/j.1651-2227.2009.01587.x}.
+
+\bibitem[Mehta et~al.(2012)Mehta, Bechard, Cahill, Wang, Day, and Duggan]{mehta2012mu32}
+N.M. Mehta, L.J. Bechard, N.~Cahill, M.~Wang, A.~Day, and C.P. Duggan.
+\newblock Nutritional practices and their relationship to clinical outcomes in critically ill children{\textemdash}an international multicenter cohort study*.
+\newblock \emph{Critical Care Medicine}, 40:\penalty0 2204--2211, 2012.
+\newblock \doi{10.1097/ccm.0b013e31824e18a8}.
+
+\bibitem[Oprica and Nord(2005)]{oprica2005xwvs}
+C.~Oprica and C.E. Nord.
+\newblock European surveillance study on the antibiotic susceptibility of propionibacterium acnes.
+\newblock \emph{Clinical Microbiology and Infection}, 11\penalty0 (3):\penalty0 204--213, 2005.
+\newblock \doi{10.1111/j.1669-0691.2004.01055.x}.
+
+\bibitem[Oviedo-Casado et~al.(2020)Oviedo-Casado, {\v{S}}anda, Hauer, and Prior]{oviedocasado2020uw5m}
+Santiago Oviedo-Casado, Franti{\v{s}}ek {\v{S}}anda, J{\"u}rgen Hauer, and Javier Prior.
+\newblock Analyzing the carrier mobility in transition{-}metal dichalcogenide {MoS2} field{-}effect transistors.
+\newblock \emph{The Journal of Chemical Physics}, 152\penalty0 (8):\penalty0 084201, 2020.
+
+\bibitem[Pang et~al.(2022)Pang, Li, Xi, Ji, and Wang]{pang2022mqxq}
+Ren Pang, Changjiang Li, Zhaohan Xi, Shouling Ji, and Ting Wang.
+\newblock Neural architectural backdoors, 2022.
+
+\bibitem[Razavi et~al.(2019)Razavi, Oord, Poole, and Vinyals]{razavi2019dunp}
+Ali Razavi, A{\"a}ron van~den Oord, Ben Poole, and Oriol Vinyals.
+\newblock Preventing posterior collapse with delta-{VAEs}, 2019.
+
+\bibitem[Rehman et~al.(2023)Rehman, Valentini, Cinque, {Di Marco}, and Santucci]{rehman2023ov42}
+Abdul Rehman, Roberto Valentini, Elena Cinque, Piergiuseppe {Di Marco}, and Fortunato Santucci.
+\newblock On the impact of multiple access interference in {LTE}-v2x and {NR}-v2x sidelink communications.
+\newblock \emph{Sensors}, 23\penalty0 (10):\penalty0 4901, 2023.
+\newblock \doi{10.3390/s2310-
+4901}.
+
+\bibitem[Sch{\"a}fer(1994)]{schafer1994cmgl}
+Peter Sch{\"a}fer.
+\newblock \emph{Echtzeitsimulation aktiver Mehrk{\"o}rpersysteme auf Transputernetzen}.
+\newblock PhD thesis, University of Stuttgart, Germany, 1994.
+
+\bibitem[Scott et~al.(2001)Scott, Dunn, and Goa]{scott2001paoo}
+Lesley~J. Scott, Christopher~J. Dunn, and Karen~L. Goa.
+\newblock Calcipotriol ointment: A review of its use in the management of psoriasis.
+\newblock \emph{American Journal of Clinical Dermatology}, 2:\penalty0 95--120, 2001.
+\newblock \doi{10.2165/00128071-200102020-00008}.
+
+\bibitem[Siegmund(1999)]{siegmund1999b3ud}
+Gerd Siegmund.
+\newblock \emph{Technik der Netze (4. Aufl.)}.
+\newblock Springer Publishing, 1999.
+\newblock ISBN 978-3-7785-2637-8.
+
+\bibitem[{Singh, PR ChilanaR Bhargava}(2024)]{singhprchilanarbharg20247eot}
+{Singh, PR ChilanaR Bhargava}.
+\newblock Politics of recognition and representation in indian stand-up comedy.
+\newblock page~95. Springer International Publishing, 2024.
+\newblock ISBN 9783031394263.
+\newblock \doi{10.1007/978-3-031-39427-0_5}.
+
+\bibitem[Vavrek et~al.(2015)Vavrek, Viszlay, Kiktova, Lojka, Juhar, and Cizmar]{vavrek2015mdos}
+Jozef Vavrek, Peter Viszlay, Eva Kiktova, Martin Lojka, Jozef Juhar, and Anton Cizmar.
+\newblock Query-by-example retrieval via fast sequential dynamic time warping algorithm.
+\newblock In \emph{2015 38th International Conference on Telecommunications and Signal Processing (TSP)}, pages 1--5. IEEE, 2015.
+\newblock \doi{10.1109/tsp.2015.7296441}.
+
+\bibitem[Vivarelli et~al.(2019)Vivarelli, Salemi, Candido, Falzone, Santagati, Stefani, et~al.]{vivarelli2019vrni}
+S~Vivarelli, R~Salemi, S~Candido, L~Falzone, M~Santagati, S~Stefani, et~al.
+\newblock Gut microbiota and cancer: From pathogenesis to therapy.
+\newblock \emph{Cancers}, 11\penalty0 (1):\penalty0 38, 2019.
+\newblock \doi{10.3390/cancers11010038}.
+
+\bibitem[Woods(1980)]{woods1980deig}
+Dolores. Woods.
+\newblock \emph{Language and existence}.
+\newblock PhD thesis, University of Alberta Library, 1980.
+
+\end{thebibliography}

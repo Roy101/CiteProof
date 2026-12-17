@@ -1,0 +1,31 @@
+# Recording spec for the RegistrationAgencyResolver path of the conformance-suite self-test.
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py \
+#       tests/unit/support/fixtures/doi_ra_mini.toml --overwrite
+provider = "doi_ra"
+output = "tests/unit/support/fixtures/http/doi_ra"
+min_interval_ms = 1500
+
+[[case]]
+name = "batch"
+kind = "batch"
+expect = "found,not_found"
+not_found_rule = "doi_ra.does_not_exist@1"
+call = "resolve"
+note = "Live doi.org/ra answer for one registered and one unregistered DOI (comma-separated batch)."
+[case.request]
+url = "https://doi.org/ra/10.1145/362384.362685,10.1234/citeproof-does-not-exist-0001"
+headers = [["accept", "application/json"]]
+queries = [
+  { mode = "identifier_lookup", identifier = { type = "doi", value = "10.1145/362384.362685" } },
+  { mode = "identifier_lookup", identifier = { type = "doi", value = "10.1234/citeproof-does-not-exist-0001" } },
+]
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+call = "resolve"
+derive_from = "batch"
+answers = [{ status = 502, headers = [["content-type", "text/html"]], body = "<html><body>502 Bad Gateway</body></html>" }]
+note = "Generic 502 page."

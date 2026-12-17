@@ -1,0 +1,76 @@
+{#- Layout of every web page. Context: shell (views.Shell), csrf_token, csrf_field, page_title.
+Blocks: page (the page content), page_head (extra elements in <head>). -#}
+{% extends "base.html.j2" %}
+{% import "pages/_forms.html.j2" as forms %}
+{% import "_macros/ui.html.j2" as ui_shell %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/fonts.css">
+<link rel="stylesheet" href="/static/css/app.css">
+{% for src in shell.scripts %}
+<script src="{{ src }}" defer></script>
+{% endfor %}
+{% block page_head %}{% endblock %}
+{% endblock %}
+
+{% block header %}
+<a class="product" href="/">CiteProof</a>
+{% if shell.nav %}
+<nav class="topnav" aria-label="Main">
+<ul>
+{% for item in shell.nav %}
+<li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+{% endif %}
+<span class="header-meta">
+{% if shell.offline %}<span class="badge tone-neutral" title="This server never contacts a registry">Offline server</span>{% endif %}
+{% if shell.account_name %}<span class="muted account-label" title="{{ shell.server_label }}"><span class="account-long">Signed in as </span>{{ shell.account_name }}{% if shell.account_admin %}<span class="account-long"> (administrator)</span>{% endif %}</span>
+{% elif shell.server_label == "Private session" %}<span class="muted account-label">{{ shell.server_label }}</span>
+{% else %}<span class="muted server-label">{{ shell.server_label }}</span>{% endif %}
+{% if shell.signed_in %}
+<form class="inline-form" method="post" action="/logout">{{ forms.csrf(csrf_token, csrf_field) }}<button type="submit" class="link-button">Sign out</button></form>
+{% endif %}
+</span>
+{% endblock %}
+
+{% block nav %}
+{{ ui_shell.tabs(shell.run_nav, "Run sections") }}
+{% endblock %}
+
+{% block content %}
+{{ ui_shell.breadcrumbs(shell.breadcrumbs) }}
+{% for tone, text in shell.notices %}
+<p class="notice tone-{{ tone }}" role="status">{{ text }}</p>
+{% endfor %}
+{% block page %}{% endblock %}
+<div id="keys-help" class="keys-help panel" role="dialog" aria-modal="false" aria-labelledby="keys-help-title" hidden>
+<h2 id="keys-help-title">Keyboard shortcuts</h2>
+<table class="keys-table">
+<caption class="visually-hidden">Keyboard shortcuts</caption>
+<tbody>
+<tr><th scope="row"><kbd>j</kbd> / <kbd>k</kbd></th><td>Next / previous row of the table</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>Open the selected row</td></tr>
+<tr><th scope="row"><kbd>/</kbd></th><td>Go to the filter field</td></tr>
+<tr><th scope="row"><kbd>?</kbd></th><td>Show or hide this list</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>Close this list</td></tr>
+</tbody>
+</table>
+<div class="field check keys-option">
+<input id="keys-enabled" type="checkbox" data-keys-toggle checked>
+<label for="keys-enabled">Single-key shortcuts (j, k, / and ?)</label>
+<p class="help">Turn them off if you use speech input or they get in the way; the choice is kept in this browser.</p>
+</div>
+<button type="button" class="keys-close" data-keys-close>Close</button>
+</div>
+{% endblock %}
+
+{% block footer %}
+<ul class="footer-list">
+<li>CiteProof {{ shell.version }}</li>
+<li>Runs on {{ shell.where }}; only identifiers and titles are sent to registries, and nothing in offline mode.</li>
+<li><a href="/api/v1/openapi.json">REST API description</a></li>
+<li data-keys-item hidden><button type="button" class="link-button" data-keys-open aria-controls="keys-help">Keyboard shortcuts</button></li>
+</ul>
+{% endblock %}

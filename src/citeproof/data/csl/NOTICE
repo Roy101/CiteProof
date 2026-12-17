@@ -1,0 +1,34 @@
+CiteProof CSL data (citeproof/data/csl)
+=======================================
+
+This directory redistributes, unmodified, Citation Style Language (CSL) styles and locale
+files from the CSL project, https://citationstyles.org/. Every file, its upstream URL, the
+upstream commit, its byte count and its SHA-256 are recorded in SOURCES.toml; CiteProof checks
+each file against that manifest before using it, and a test recomputes every hash.
+
+CSL styles (styles/*.csl, renamed-styles.json)
+----------------------------------------------
+Source: https://github.com/citation-style-language/styles
+Commit: 26a1c55f49ab01e215f6cd1aff7ad756ba7f4209 (retrieved 2026-12-12)
+Licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0),
+https://creativecommons.org/licenses/by-sa/3.0/. The full licence text is in
+LICENSE-CC-BY-SA-3.0.txt. The lists of authors and contributors in each style's <info>
+metadata are kept as they are.
+
+CSL locales (locales/locales-*.xml, locales/locales.json)
+--------------------------------------------------------
+Source: https://github.com/citation-style-language/locales
+Commit: 1d8cae8dcf374f0afc637d4b2085ccba99efde97 (retrieved 2026-12-12)
+Licence: CC BY-SA 3.0, as above. The translator listings in each locale file are kept as
+they are.
+
+Attribution
+-----------
+Citation styles and locales: the Citation Style Language project and its contributors,
+https://citationstyles.org/. The ShareAlike terms apply to these data files only, not to the
+CiteProof code that reads them (MIT licence). A style that is changed must be renamed (new
+<id> and <title>), keep its author list and stay under CC BY-SA; CiteProof never changes the
+files in this directory.
+
+BibTeX styles (.bst) are not redistributed by CiteProof. They are located in the local TeX
+installation with kpsewhich.

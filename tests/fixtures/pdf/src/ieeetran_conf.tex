@@ -1,0 +1,30 @@
+% IEEEtran conference layout (two columns) with IEEEtran.bst, the cite package and hyperref.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Two-Column Numeric References}
+\author{\IEEEauthorblockN{Fixture Corpus}}
+\maketitle
+\begin{abstract}
+A short conference paper whose reference list uses the IEEEtran style.
+\end{abstract}
+\section{Introduction}
+Residual networks~\cite{he2016deep} and attention~\cite{vaswani2017attention} are
+widely used; see also~\cite{devlin2019bert,kingma2015adam,bahdanau2015neural,girshick2014rich}.
+Deep learning is surveyed in~\cite{lecun2015deep}. Protein structure prediction is
+discussed in~\cite{jumper2021highly}.
+\lipsum[1-2]
+\section{Related Work}
+Long short-term memory~\cite{hochreiter1997long}, information theory~\cite{shannon1948mathematical}
+and record linkage~\cite{fellegi1969theory} are classic results. Literate programming~\cite{knuth1984literate}
+and \LaTeX{}~\cite{lamport1994latex,goossens1994companion} are tools. Reproducibility~\cite{ioannidis2005why}
+and data principles~\cite{wilkinson2016fair} matter too.
+\lipsum[3-5]
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

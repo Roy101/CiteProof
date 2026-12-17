@@ -1,0 +1,108 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adve and Vernon(2004)]{adve2004tsek}
+V.~S. Adve and M.~K. Vernon.
+\newblock Parallel program performance prediction using deterministic task graph analysis.
+\newblock \emph{ACM Transactions on Computer Systems}, 22\penalty0 (1):\penalty0 94--136, 2004.
+\newblock \doi{10.1145/966785.966788}.
+
+\bibitem[Boloukat and Foroud(2018)]{boloukat201855py}
+M.~H.~S. Boloukat and A.~A. Foroud.
+\newblock Multiperiod planning of distribution networks under competitive electricity market with penetration of several microgrids, part i: Modeling and solution methodology.
+\newblock \emph{IEEE Transactions on Industrial Informatics}, 14\penalty0 (11):\penalty0 4884--4894, 2018.
+\newblock \doi{10.1109/tii.2018.2807396}.
+
+\bibitem[Cramer et~al.(2016)Cramer, de~Juan, and Tetreault]{cramer2016yldr}
+H.~Cramer, P.~de~Juan, and J.~Tetreault.
+\newblock Sender-intended functions of emojis in {US} messaging.
+\newblock In \emph{Proceedings of the 18th International Conference on Human-Computer Interaction with Mobile Devices and Services}, pages 504--509. ACM, 2016.
+\newblock \doi{10.1145/2935334.2935370}.
+
+\bibitem[Das and Conti(2008)]{das2008rirt}
+S.~K. Das and M.~Conti.
+\newblock Editorial.
+\newblock \emph{Pervasive and Mobile Computing}, 4\penalty0 (1):\penalty0 1--2, 2008.
+\newblock \doi{10.1016/j.pmcj.2007.12.001}.
+
+\bibitem[Fonseca et~al.(2014)Fonseca, Rodrigues, and Brandenburg]{fonseca20144oaw}
+P.~Fonseca, R.~Rodrigues, and B.~B. Brandenburg.
+\newblock {SKI}: Exposing kernel concurrency bugs through systematic schedule exploration.
+\newblock In \emph{11th USENIX Symposium on Operating Systems Design and Implementation, OSDI '14, Broomfield, CO, USA, October 6-8, 2014}, pages 415--431, 2014.
+
+\bibitem[Gavinsky(2012)]{gavinsky2012rngr}
+D.~Gavinsky.
+\newblock Quantum predictive learning and communication complexity with single input.
+\newblock \emph{Quantum Information and Computation}, 12\penalty0 (7\&8):\penalty0 575--588, 2012.
+\newblock \doi{10.26421/qic12.7-8-3}.
+
+\bibitem[Hadjisavvas et~al.(2009)Hadjisavvas, Schaible, and Yao]{hadjisavvas2009hctr}
+N.~Hadjisavvas, S.~Schaible, and J.-C. Yao.
+\newblock Preface.
+\newblock \emph{Journal of Global Optimization}, 46\penalty0 (4):\penalty0 487--488, 2009.
+\newblock \doi{10.1007/s10898-009-9451-x}.
+
+\bibitem[Horn(2021)]{horn2021wb2m}
+G.-R. Horn.
+\newblock Philippe buton, histoire du gauchisme. l{\textquoteright}h{\'e}ritage de mai 68: Paris, perrin, 2021, 560 p.
+\newblock \emph{Histoire Politique}, 2021.
+\newblock \doi{10.4000/histoirepolitique.2378}.
+
+\bibitem[Kleijweg et~al.(2013)Kleijweg, Verbraak, and {Van Dijk}]{kleijweg2013kapw}
+J.~H.~M. Kleijweg, M.~J. P.~M. Verbraak, and M.~K. {Van Dijk}.
+\newblock The clinical utility of the maslach burnout inventory in a clinical population.
+\newblock \emph{Psychological Assessment}, 25\penalty0 (2):\penalty0 435--441, 2013.
+\newblock \doi{10.1037/a0031334}.
+
+\bibitem[Nestle et~al.(2005)Nestle, Conrad, Tun-Kyi, Homey, Gombert, Boyman, Burg, Liu, and Gilliet]{nestle2005gspq}
+F.~O. Nestle, C.~Conrad, A.~Tun-Kyi, B.~Homey, M.~Gombert, O.~Boyman, G.~Burg, Y.-J. Liu, and M.~Gilliet.
+\newblock Plasmacytoid predendritic cells initiate psoriasis through interferon-{\ensuremath{\alpha}} production.
+\newblock \emph{The Journal of Experimental Medicine}, 202\penalty0 (1):\penalty0 135--143, 2005.
+\newblock \doi{10.1084/jem.20050500}.
+
+\bibitem[Olivieri et~al.(2021)Olivieri, Askarpour, and di~Nitto]{olivieri2021wecz}
+P.~Olivieri, M.~Askarpour, and E.~di~Nitto.
+\newblock Experimental implementation of discrete time quantum walk with the {IBM} qiskit library.
+\newblock In \emph{2021 IEEE/ACM 2nd International Workshop on Quantum Software Engineering (Q-SE)}, pages 33--38. IEEE, 2021.
+\newblock \doi{10.1109/q-se52541.2021.00014}.
+
+\bibitem[Platonov et~al.(2013)Platonov, Hlav{\'a}c, and L{\'o}rencz]{platonov2013424x}
+M.~Platonov, J.~Hlav{\'a}c, and R.~L{\'o}rencz.
+\newblock Using power-up {SRAM} state of atmel {ATmega1284P} microcontrollers as physical unclonable function for key generation and chip identification.
+\newblock \emph{Information Security Journal: A Global Perspective}, 22\penalty0 (5-6):\penalty0 244--250, 2013.
+\newblock \doi{10.1080/19393555.2014.891279}.
+
+\bibitem[Rowland et~al.(2014)Rowland, Riggs, Gilfillan, Bugatti, Vermi, Kolbeck, Unanue, Sanjuan, and Colonna]{rowland2014gs4k}
+S.~L. Rowland, J.~M. Riggs, S.~Gilfillan, M.~Bugatti, W.~Vermi, R.~Kolbeck, E.~R. Unanue, M.~A. Sanjuan, and M.~Colonna.
+\newblock Early, transient depletion of plasmacytoid dendritic cells ameliorates autoimmunity in a lupus model.
+\newblock \emph{Journal of Experimental Medicine}, 211\penalty0 (10):\penalty0 1977--1991, 2014.
+\newblock \doi{10.1084/jem.20132620}.
+
+\bibitem[Schoen et~al.(2017)Schoen, Lucassen, Nembach, Koopmans, Silva, Back, and Shaw]{schoen2017g73y}
+M.~A.~W. Schoen, J.~Lucassen, H.~T. Nembach, B.~Koopmans, T.~J. Silva, C.~H. Back, and J.~M. Shaw.
+\newblock Magnetic properties in ultrathin 3d transition-metal binary alloys. ii. experimental verification of quantitative theories of damping and spin pumping.
+\newblock \emph{Phys. Rev. B}, 95\penalty0 (13):\penalty0 134411, 2017.
+\newblock \doi{10.1103/physrevb.95.134411}.
+
+\bibitem[Shih and Inkelas(2019)]{shih2019kvtj}
+S.~S. Shih and S.~Inkelas.
+\newblock Autosegmental aims in surface-optimizing phonology.
+\newblock \emph{Linguistic Inquiry}, 50\penalty0 (1):\penalty0 137--196, 2019.
+\newblock \doi{10.1162/ling_a_00304}.
+
+\bibitem[Vivarelli et~al.(2019)Vivarelli, Salemi, Candido, Falzone, Santagati, Stefani, Torino, Banna, Tonini, and Libra]{vivarelli2019l4bq}
+S.~Vivarelli, R.~Salemi, S.~Candido, L.~Falzone, M.~Santagati, S.~Stefani, F.~Torino, G.~L. Banna, G.~Tonini, and M.~Libra.
+\newblock Gut microbiota and cancer: From pathogenesis to therapy.
+\newblock \emph{Cancers}, 11\penalty0 (1):\penalty0 38, 2019.
+\newblock \doi{10.3390/cancers11010038}.
+
+\bibitem[Yuan et~al.(2025)Yuan, Cui, Wang, Ding, Wang, Shan, Liu, Deng, Chen, Xie, et~al.]{yuan2025zca4}
+L.~Yuan, G.~Cui, H.~Wang, N.~Ding, X.~Wang, B.~Shan, Z.~Liu, J.~Deng, H.~Chen, R.~Xie, et~al.
+\newblock Advancing {LLM} reasoning generalists with preference trees.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\end{thebibliography}

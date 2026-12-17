@@ -1,0 +1,82 @@
+{#- Metric catalogue, generated from the packaged metric definitions (data/metrics/*.yaml).
+
+Variables: metrics (MetricDefinition, sorted by key).
+-#}
+{% extends "templates/base.html.j2" %}
+{% block toc %}
+<nav class="toc" aria-label="Metrics">
+<p class="toc-title">Metrics</p>
+<ul>
+<li><a href="#overview">Overview</a></li>
+{% for m in metrics %}
+<li><a href="#{{ m.key }}">{{ m.name }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+{% endblock %}
+{% block content %}
+<article class="doc wide">
+<h1>Metric catalogue</h1>
+<p class="lead">The statistics section of every report computes these {{ metrics | length }} metrics. Each is defined by a fixed formula over counted subjects; there are no weighted or composite scores. The catalogue is generated from the metric definitions that ship with CiteProof{% if version %} {{ version }}{% endif %}.</p>
+<p>Ratios are exact fractions, rounded half to even when printed. A metric whose denominator is zero has no value rather than a made-up one, and subjects whose value cannot be determined are counted separately as <em>excluded (unknown)</em>. Each metric names its populations: the <em>original entries</em> as written in your files, the <em>unique publications</em> after duplicates are merged, or both.</p>
+
+<section class="section" aria-labelledby="overview">
+<h2 id="overview">Overview</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Metric</th>
+<th scope="col">Key</th>
+<th scope="col">Kind</th>
+<th scope="col">Unit</th>
+<th scope="col">Formula</th>
+</tr>
+</thead>
+<tbody>
+{% for m in metrics %}
+<tr>
+<th scope="row"><a href="#{{ m.key }}">{{ m.name }}</a></th>
+<td class="mono">{{ m.key }}</td>
+<td>{{ m.kind }}</td>
+<td>{{ m.unit }}</td>
+<td class="mono">{{ m.measurement_function }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+{% for m in metrics %}
+<section class="section metric" aria-labelledby="{{ m.key }}">
+<h2 id="{{ m.key }}">{{ m.name }} <span class="mono muted">{{ m.key }}</span></h2>
+<p>{{ m.definition }}</p>
+<dl class="facts">
+<dt>Formula</dt>
+<dd class="mono">{{ m.measurement_function }}</dd>
+<dt>Numerator ({{ m.numerator.id }})</dt>
+<dd>{{ m.numerator.description }}</dd>
+<dt>Denominator</dt>
+<dd>{% if m.denominator %}({{ m.denominator.id }}) {{ m.denominator.description }}{% else %}<span class="muted">none ({{ m.kind }})</span>{% endif %}</dd>
+<dt>Applies to</dt>
+<dd>{{ m.applicability }}</dd>
+<dt>Missing data</dt>
+<dd>{{ m.missing_data_policy }}</dd>
+<dt>Populations</dt>
+<dd>{% for p in m.populations %}{{ p | string | replace("_", " ") }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+<dt>Kind and unit</dt>
+<dd>{{ m.kind }}, per {{ m.unit }}</dd>
+{% if m.stratified_by %}
+<dt>Broken down by</dt>
+<dd>{% for s in m.stratified_by %}{{ s | replace("_", " ") }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+{% endif %}
+<dt>Evidence used</dt>
+<dd>{{ m.evidence_dependency }}</dd>
+<dt>Version</dt>
+<dd>{{ m.version }}</dd>
+</dl>
+</section>
+{% endfor %}
+</article>
+{% endblock %}

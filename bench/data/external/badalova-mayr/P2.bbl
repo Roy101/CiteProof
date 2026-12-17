@@ -1,0 +1,53 @@
+% Suite X of the CiteProof benchmark: document P2 of the Badalova and Mayr
+% manual reference verification dataset, version 1.3.0, doi:10.5281/zenodo.24762550,
+% licence cc-by-4.0. Changed from the original CSV: each reference string is one
+% item keyed by document and reference number, LaTeX-escaped, URLs wrapped for LaTeX,
+% trailing whitespace removed. Labels are not part of this file. See NOTICE.
+\begin{thebibliography}{15}
+
+\bibitem{P2_R1}
+Daina Bouquin et al. ?Credit Lost: Two decades of software citation in astronomy?. In: F1000Research 9 (2020), p. 1257. doi: 10.12688/f1000research.26932.2
+
+\bibitem{P2_R2}
+James Howison and Julia Bullard. ?Software in the scientific literature: Problems with seeing, finding, and using software mentioned in the biology literature?. In: Journal of the Association for Information Science and Technology 67.9 (2015), pp. 2137?2155. doi: 10.1002/asi.23538
+
+\bibitem{P2_R3}
+Caifan Du, James Howison, and Patrice Lopez. ?Softcite: Automatic Extraction of Software Mentions in Research Literature?. In: Poster abstracts of the 1st Workshop on Natural Language Processing and Data Mining for Scientific Text Workshop (SciNLP). 2020
+
+\bibitem{P2_R4}
+Caifan Du et al. ?Softcite dataset: A dataset of software mentions in biomedical and economic research publications?. In: Journal of the Association for Information Science and Technology 72.7 (2021), pp. 870?884. doi: 10.1002/asi.24454
+
+\bibitem{P2_R5}
+James Howison et al. Softcite Dataset Version 2. Version 2.0. Zenodo, June 2023. doi: 10.5281/zenodo.7995565. url: \url{https://doi.org/10.5281/zenodo.7995565}
+
+\bibitem{P2_R6}
+Daniel Schindler, Benjamin Zapilko, and Frank Krger. ?SoMeSci?A 5 Star Open Data Gold Standard Knowledge Graph of Software Mentions in Scientific Articles?. In: Scientific Data 9.1 (2022), p. 212. doi: 10.1038/s41597-022-01328-8
+
+\bibitem{P2_R7}
+Goran Duck et al. ?A survey of bioinformatics database and software usage through mining the literature?. In: PLOS ONE 11.6 (2016), e0157989. doi: 10.1371/journal.pone.0157989
+
+\bibitem{P2_R8}
+Ana-Maria Istrate et al. ?A large dataset of software mentions in the biomedical literature?. In: arXiv (Sept. 2022). arXiv:2209.00693 [cs]. doi: 10.48550/arXiv.2209.00693. url: \url{http://arxiv.org/abs/2209.00693} (visited on 04/24/2025)
+
+\bibitem{P2_R9}
+Daniel Schindler, Benjamin Zapilko, and Frank Krger. ?SoftwareKG?a knowledge graph of software mentions from biomedical literature?. In: Semantic Web 14.1 (2022), pp. 73?95. doi: 10.3233/SW-223172
+
+\bibitem{P2_R10}
+Matteo Cancellieri, David Pride, and Petr Knoth. ?Identifying and extracting Data Access Statements from full-text academic articles?. In: Proceedings of the Joint Conference on Digital Libraries, JCDL 2025 (2025)
+
+\bibitem{P2_R11}
+Petr Knoth et al. ?CORE: A Global Aggregation Service for Open Access Papers?. en. In: Scientific Data 10.1 (June 2023). Publisher: Nature Publishing Group, p. 366. issn: 2052-4463. doi: 10.1038/s41597-023-02208-w. url: \url{https://www.nature.com/articles/s41597-023-02208-w} (visited on 04/24/2025
+
+\bibitem{P2_R12}
+Patrice Lopez et al. ?Mining Software Entities in Scientific Literature: Document-level NER for an Extremely Imbalance and Large-scale Task?. In: Proceedings of the 30th ACM International Conference on Information \& Knowledge Management. CIKM ?21. New York, NY, USA: Association for Computing Machinery, Oct. 2021, pp. 3986?3995. isbn: 978-1-4503-8446-9. doi: 10.1145/3459637.3481936. url: \url{https://dl.acm.org/} doi/10.1145/3459637.3481936 (visited on 04/24/2025
+
+\bibitem{P2_R13}
+Micha? Marci?czuk and Marcin Oleksy. ?Inforex ? a Collaborative System for Text Corpora Annotation and Analysis Goes Open?. In: Proceedings of the International Conference on Recent Advances in Natural Language Processing (RANLP 2019). Ed. by Ruslan Mitkov and Galia Angelova. Varna, Bulgaria: INCOMA Ltd., Sept. 2019, pp. 711?719. doi: 10.26615/978-954-452-056-4\_083. url: \url{https://aclanthology.org/R19-1083/}
+
+\bibitem{P2_R14}
+David Pride et al. ?SoFAIR Project Dataset - An annotated dataset of software mentions in full text scientific articles.? In: Nature Scientific Data (Nov. 2025). doi: 10.21954/ou.rd.30374830.v2. url: \url{https://ordo.open.ac.uk/articles/dataset/SoFAIR_Project_Dataset_-_An_annotated_dataset_of_software_mentions_in_full_text_scientific_articles_/30374830}
+
+\bibitem{P2_R15}
+Arfon M. Smith, Daniel S. Katz, and Kyle E. Niemeyer. ?Software citation principles?. en. In: PeerJ Computer Science 2 (Sept. 2016). Publisher: PeerJ Inc., e86. issn: 2376-5992. doi: 10.7717/peerj-cs.86. url: \url{https://peerj.com/articles/cs-86} (visited on 06/03/2025)
+
+\end{thebibliography}

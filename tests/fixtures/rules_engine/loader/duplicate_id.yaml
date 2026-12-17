@@ -1,0 +1,19 @@
+rules:
+  - id: ACME-META-001
+    name: acme-rule
+    description: A rule.
+    category: metadata
+    severity: warning
+    message: "Entry ${key}."
+    conditions: {exists: entry.fields.doi}
+    applicable_formats: [bibtex]
+    version: "1.0.0"
+  - id: ACME-META-001
+    name: acme-other
+    description: Another rule.
+    category: metadata
+    severity: info
+    message: x
+    conditions: {exists: entry.fields.doi}
+    applicable_formats: [bibtex]
+    version: "1.0.0"

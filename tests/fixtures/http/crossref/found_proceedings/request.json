@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1109/cvpr.2016.90"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "13e042de6b1d418e63ccb6e7205181b8327a4489e59a4c076d5274ef93c22d63",
+  "sanitized_url": "https://api.crossref.org/works/10.1109/cvpr.2016.90",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1109/cvpr.2016.90"
+}

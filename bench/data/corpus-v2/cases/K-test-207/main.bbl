@@ -1,0 +1,114 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bereg(2005)]{bereg2005udb6}
+S.~Bereg.
+\newblock Equipartitions of measures by 2-fans.
+\newblock \emph{Discrete \& Computational Geometry}, 34\penalty0 (1):\penalty0 87--96, 2005.
+\newblock \doi{10.1007/s00454-004-1151-1}.
+
+\bibitem[Chang and Zhang(2011)]{chang2011htif}
+C.~Chang and L.~Zhang.
+\newblock Cellulose-based hydrogels: Present status and application prospects.
+\newblock \emph{Carbohydrate Polymers}, 84\penalty0 (1):\penalty0 40--53, 2011.
+\newblock \doi{10.1016/j.carbpol.2010.12.023}.
+
+\bibitem[Chattopadhyay and Raines(2014)]{chattopadhyay2014uoaa}
+S.~Chattopadhyay and R.~T. Raines.
+\newblock Collagen{-}based biomaterials for wound healing.
+\newblock \emph{Biopolymers}, 101\penalty0 (8):\penalty0 821--833, 2014.
+\newblock \doi{10.1002/bip.22486}.
+
+\bibitem[Danielsen et~al.(2006)Danielsen, Gulliver, and Parker]{danielsen2006fhwt}
+L.~E. Danielsen, T.~A. Gulliver, and M.~G. Parker.
+\newblock Aperiodic propagation criteria for boolean functions.
+\newblock \emph{Information and Computation}, 204\penalty0 (5):\penalty0 741--770, 2006.
+\newblock \doi{10.1016/j.ic.2006.01.004}.
+
+\bibitem[{Di Bernardino} et~al.(2015){Di Bernardino}, Monti, Leuzzi, and Querzoli]{dibernardino2015qn7v}
+A.~{Di Bernardino}, P.~Monti, G.~Leuzzi, and G.~Querzoli.
+\newblock Water-channel study of flow and turbulence past a two-dimensional array of obstacles.
+\newblock \emph{Boundary-Layer Meteorology}, 155\penalty0 (1):\penalty0 73--85, 2015.
+\newblock \doi{10.1007/s10546-014-9987-2}.
+
+\bibitem[Efird et~al.(2025)Efird, Murphy, Zylberberg, and Fyshe]{efird2025ar4i}
+C.~D. Efird, A.~Murphy, J.~Zylberberg, and A.~Fyshe.
+\newblock Finding shared decodable concepts and their negations in the brain.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Hara et~al.(1998{\natexlab{a}})Hara, Harumoto, Tsukamoto, and Nishio]{hara1998o5fz}
+T.~Hara, K.~Harumoto, M.~Tsukamoto, and S.~Nishio.
+\newblock Database migration: a new architecture for transaction processing in broadband networks.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}, 10\penalty0 (5):\penalty0 839--854, 1998{\natexlab{a}}.
+\newblock \doi{10.1109/69.729745}.
+
+\bibitem[Hara et~al.(1998{\natexlab{b}})Hara, Harumoto, Tsukamoto, and Nishio]{hara1998yr3f}
+T.~Hara, K.~Harumoto, M.~Tsukamoto, and S.~Nishio.
+\newblock Database migration: a new architecture for transaction processing in broadband networks.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}, 10\penalty0 (5):\penalty0 839--854, 1998{\natexlab{b}}.
+\newblock \doi{10.1109/69.729745}.
+
+\bibitem[Hay(2018)]{hay2018exly}
+R.~Hay.
+\newblock Therapy of skin, hair and nail fungal infections.
+\newblock \emph{Journal of Fungi}, 4\penalty0 (3):\penalty0 99, 2018.
+\newblock \doi{10.3390/jof4030099}.
+
+\bibitem[Lemny(2022)]{lemny2022ya44}
+S.~Lemny.
+\newblock Anouchka vasak, 1797. pour une histoire m{\'e}t{\'e}ore: Paris, anamosa, 2022.
+\newblock \emph{Revue d'histoire culturelle}, 5, 2022.
+\newblock \doi{10.4000/rhc.2878}.
+
+\bibitem[Maoua et~al.(2015)Maoua, {El Maalel}, Boughattas, Kalboussi, Ghariani, Nouira, Zili, Denguezli, and Mrizak]{maoua2015ybpe}
+M.~Maoua, O.~{El Maalel}, W.~Boughattas, H.~Kalboussi, N.~Ghariani, R.~Nouira, J.~Zili, M.~Denguezli, and N.~Mrizak.
+\newblock Qualit{\'e} de vie et activit{\'e} professionnelle des patients atteints de psoriasis au centre tunisien.
+\newblock \emph{Archives des Maladies Professionnelles et de l'Environnement}, 76\penalty0 (5):\penalty0 439--448, 2015.
+\newblock \doi{10.1016/j.admp.2015.02.005}.
+
+\bibitem[Menze et~al.(2015)Menze, Jakab, Bauer, Kalpathy-Cramer, Farahani, Kirby, Burren, Porz, Slotboom, Wiest, et~al.]{menze2015abkg}
+B.~H. Menze, A.~Jakab, S.~Bauer, J.~Kalpathy-Cramer, K.~Farahani, J.~Kirby, Y.~Burren, N.~Porz, J.~Slotboom, R.~Wiest, et~al.
+\newblock The multimodal brain tumor image segmentation benchmark ({BRATS}).
+\newblock \emph{IEEE Transactions on Medical Imaging}, 34\penalty0 (10):\penalty0 1993--2024, 2015.
+\newblock \doi{10.1109/tmi.2014.2377694}.
+
+\bibitem[Nnoruka and Okoye(2006)]{nnoruka2006r4ht}
+E.~Nnoruka and O.~Okoye.
+\newblock Topical steroid abuse: its use as a depigmenting agent.
+\newblock \emph{Journal of the National Medical Association}, 98\penalty0 (6):\penalty0 934--939, 2006.
+
+\bibitem[Peng et~al.(2011)Peng, Yang, Tseng, and Hor]{peng2011wm5j}
+Y.-H. Peng, C.-B. Yang, C.-T. Tseng, and C.-Y. Hor.
+\newblock The indexing for one-dimensional proportionally-scaled strings.
+\newblock \emph{Information Processing Letters}, 111\penalty0 (7):\penalty0 318--322, 2011.
+\newblock \doi{10.1016/j.ipl.2010.12.001}.
+
+\bibitem[Peters et~al.(2004)Peters, Unger, Kirkpatrick, Gatti, and Monari]{peters2004jrhy}
+K.~Peters, R.~E. Unger, C.~J. Kirkpatrick, A.~M. Gatti, and E.~Monari.
+\newblock Effects of nano-scaled particles on endothelial cell function in vitro: Studies on viability, proliferation and inflammation.
+\newblock \emph{Journal of Materials Science: Materials in Medicine}, 15\penalty0 (4):\penalty0 321--325, 2004.
+\newblock \doi{10.1023/b:jmsm.0000021095.36878.1b}.
+
+\bibitem[Sullivan(2024)]{sullivan2024jjxu}
+Emma Sullivan.
+\newblock Tim renkow{\textquoteright}s jerk: Cringe comedy, disability and political correctness.
+\newblock \emph{Open Library of Humanities}, 10\penalty0 (2), 2024.
+\newblock \doi{10.16995/olh.16348}.
+
+\bibitem[Vivarelli et~al.(2019)Vivarelli, Salemi, Candido, Falzone, Santagati, Stefani, Torino, Banna, Tonini, and Libra]{vivarelli2019nxq6}
+S.~Vivarelli, R.~Salemi, S.~Candido, L.~Falzone, M.~Santagati, S.~Stefani, F.~Torino, G.~L. Banna, G.~Tonini, and M.~Libra.
+\newblock Gut microbiota and cancer: From pathogenesis to therapy.
+\newblock \emph{Cancers}, 11\penalty0 (1):\penalty0 38, 2019.
+\newblock \doi{10.3390/cancers11010038}.
+
+\bibitem[Wei et~al.(2013)Wei, Wu, and Melia]{wei2013gvjx}
+J.-J. Wei, X.-F. Wu, and F.~Melia.
+\newblock The gamma-ray burst hubble diagram and its implications for cosmology.
+\newblock \emph{The Astrophysical Journal}, 772\penalty0 (1):\penalty0 43, 2013.
+\newblock \doi{10.1088/0004-637x/772/1/43}.
+
+\end{thebibliography}

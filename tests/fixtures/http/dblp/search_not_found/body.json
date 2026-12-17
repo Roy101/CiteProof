@@ -1,0 +1,23 @@
+{
+"result":{
+"query":"Quantum* gradient* flows* for* hyperbolic* sheaf* transformers* in marine* phenology* Nobodyington*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"12.86"
+},
+"completions":{
+"@total":"0",
+"@computed":"0",
+"@sent":"0"
+},
+"hits":{
+"@total":"0",
+"@computed":"0",
+"@sent":"0",
+"@first":"0"}
+}
+}

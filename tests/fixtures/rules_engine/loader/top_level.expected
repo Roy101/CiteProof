@@ -1,0 +1,1 @@
+top_level.yaml:1:1: rules: the top level must be a mapping with the single key 'rules'

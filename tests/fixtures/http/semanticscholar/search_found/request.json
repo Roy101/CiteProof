@@ -1,0 +1,39 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ],
+    [
+      "query",
+      "Attention Is All You Need"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "semanticscholar",
+      "title": "Attention Is All You Need",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "0ef610f21f7572e54f6ab8e977222baa952075d3e4ec6f29235232a0d5706ca7",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/search/match?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear&query=Attention+Is+All+You+Need",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/search/match"
+}

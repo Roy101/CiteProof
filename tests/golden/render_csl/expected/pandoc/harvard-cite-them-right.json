@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "markup": "Gödel, K., Müller, J. and O’Brien, S. (2020) <span>“On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search,”</span> <em>Journal of Machine Learning Research</em>, 21(4), pp. 101–115. Available at: https://doi.org/10.1007/978-3-030-00000-0_7.",
+      "text": "Gödel, K., Müller, J. and O’Brien, S. (2020) “On Bayesian inference for sorting & search,” Journal of Machine Learning Research, 21(4), pp. 101–115. Available at: https://doi.org/10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "markup": "Knuth, D.E. (1984) <em>The TeXbook</em>. Reading, MA: Addison-Wesley.",
+      "text": "Knuth, D.E. (1984) The TeXbook. Reading, MA: Addison-Wesley."
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "markup": "Vaswani, A. <em>et al.</em> (2017) <span>“Attention is all you need,”</span> <em>Advances in Neural Information Processing Systems</em>. Red Hook, NY: Curran Associates, Inc., pp. 5998–6008.",
+      "text": "Vaswani, A. et al. (2017) “Attention is all you need,” Advances in Neural Information Processing Systems. Red Hook, NY: Curran Associates, Inc., pp. 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "harvard-cite-them-right",
+  "style_sha256": "4f46dc2f4aaebc9a9cf961cbc96256919d1fb72eeb4ed16a71dcde2198a265e6",
+  "suppressed_categories": []
+}

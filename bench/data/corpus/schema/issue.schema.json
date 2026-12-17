@@ -1,0 +1,140 @@
+{
+ "additionalProperties": false,
+ "description": "One expected finding. ``polarity = forbidden`` marks a control that must not fire.",
+ "properties": {
+  "case_id": {
+   "minLength": 1,
+   "title": "Case Id",
+   "type": "string"
+  },
+  "code": {
+   "description": "injection code (S-DASH, K-MISSING, CP-SYN corruption, ...)",
+   "minLength": 1,
+   "title": "Code",
+   "type": "string"
+  },
+  "discriminator": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Discriminator"
+  },
+  "expected_page": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Expected Page"
+  },
+  "field": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Field"
+  },
+  "logical_key": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Logical Key"
+  },
+  "note": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Note"
+  },
+  "polarity": {
+   "default": "expected",
+   "enum": [
+    "expected",
+    "forbidden"
+   ],
+   "title": "Polarity",
+   "type": "string"
+  },
+  "rule_ids": {
+   "description": "any of these rule ids satisfies the gold",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "title": "Rule Ids",
+   "type": "array"
+  },
+  "split": {
+   "enum": [
+    "dev",
+    "validation",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "suite": {
+   "enum": [
+    "G",
+    "F",
+    "C",
+    "W",
+    "H",
+    "D",
+    "E",
+    "S",
+    "K",
+    "X"
+   ],
+   "title": "Suite",
+   "type": "string"
+  },
+  "track": {
+   "enum": [
+    "bib",
+    "bbl",
+    "pdf",
+    "tex"
+   ],
+   "title": "Track",
+   "type": "string"
+  }
+ },
+ "required": [
+  "case_id",
+  "suite",
+  "split",
+  "track",
+  "code",
+  "rule_ids"
+ ],
+ "title": "GoldIssue",
+ "type": "object"
+}

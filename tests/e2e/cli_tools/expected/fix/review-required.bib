@@ -1,0 +1,438 @@
+@comment{CiteProof review-required bibliography
+  Each entry below needs a decision by a person. The comment before an entry lists
+  why (reason codes), the findings reported for it and the corrections waiting for
+  approval. Entries are copied as written; nothing in them has been changed.
+  run result: 690520875293e35ae52e9f49483c6857ebc907bc5287c7777ebd64cf210b81cf
+  entries: 30}
+
+@comment{review wakefield1998
+  source: refs.bib, line 22
+  reasons: retraction:retracted
+  finding CP-DUP-007 (info): 'wakefield1998' is related to the erratum/notice entry lancet2010retraction.
+  finding CP-STAT-001 (error): 'wakefield1998' has been retracted.}
+@article{wakefield1998,
+  author  = {Wakefield, A. J. and Murch, S. H. and Anthony, A. and others},
+  title   = {Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children},
+  journal = {The Lancet},
+  year    = {1998},
+  volume  = {351},
+  number  = {9103},
+  pages   = {637--641},
+  doi     = {10.1016/S0140-6736(97)11096-0}
+}
+
+@comment{review vaswani2017arxiv
+  source: refs.bib, line 44
+  reasons: correction:pending
+  finding CP-DUP-005 (info): Preprint 'vaswani2017arxiv' and its published version vaswani2017short are both in the bibliography.
+  finding CP-DUP-009 (warning): 'vaswani2017arxiv' shares an identifier with conflict2015 but their titles and authors differ; one identifier is probably wrong.
+  finding CP-META-007 (info): 'vaswani2017arxiv' has no DOI; the matched record has '10.48550/arxiv.1706.03762'.
+  finding CP-STAT-003 (info): Preprint 'vaswani2017arxiv' has a published version (entry 'vaswani2017short').
+  pending correction 26f9474c1a6c (suggest)
+  add doi = (10.48550/arxiv.1706.03762)}
+@misc{vaswani2017arxiv,
+  author        = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  title         = {Attention Is All You Need},
+  year          = {2017},
+  eprint        = {1706.03762},
+  archiveprefix = {arXiv}
+}
+
+@comment{review kingma2014adam
+  source: refs.bib, line 94
+  reasons: correction:pending
+  finding CP-META-007 (info): 'kingma2014adam' has no DOI; the matched record has '10.48550/arxiv.1412.6980'.
+  pending correction f36597cf527d (suggest)
+  add doi = (10.48550/arxiv.1412.6980)}
+@misc{kingma2014adam,
+  author        = {Kingma, Diederik P. and Ba, Jimmy},
+  title         = {Adam: A Method for Stochastic Optimization},
+  year          = {2014},
+  eprint        = {1412.6980},
+  archiveprefix = {arXiv}
+}
+
+@comment{review lecun2015nopages
+  source: refs.bib, line 102
+  reasons: correction:pending; duplicate:confirmed
+  finding CP-DUP-008 (warning): 'lecun2015nopages' looks like deeplearning2015wrongdoi but their identifiers conflict.
+  finding CP-META-006 (info): volume of 'lecun2015nopages' is '(unknown)'; crossref has '521'.
+  finding CP-META-012 (info): number of 'lecun2015nopages' is '(unknown)'; crossref has issue '7553'.
+  finding CP-META-013 (info): pages of 'lecun2015nopages' are '(unknown)'; crossref has '436-444'.
+  pending correction f5d2c44ac052 (suggest)
+  add pages = (436--444)}
+@article{lecun2015nopages,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Nature},
+  year    = {2015},
+  doi     = {10.1038/nature14539}
+}
+
+@comment{review silver2016pages
+  source: refs.bib, line 110
+  reasons: correction:pending; duplicate:confirmed
+  finding CP-DUP-009 (warning): 'silver2016pages' shares an identifier with deeplearning2015wrongdoi but their titles and authors differ; one identifier is probably wrong.
+  finding CP-META-012 (info): number of 'silver2016pages' is '(unknown)'; crossref has issue '7587'.
+  finding CP-META-013 (info): pages of 'silver2016pages' are '(484--490)'; crossref has '484-489'.
+  pending correction ca6e0d9de136 (suggest)
+  change pages: (484--490) -> (484--489)}
+@article{silver2016pages,
+  author  = {Silver, David and Huang, Aja and Maddison, Chris J. and others},
+  title   = {Mastering the game of {Go} with deep neural networks and tree search},
+  journal = {Nature},
+  year    = {2016},
+  volume  = {529},
+  pages   = {484--490},
+  doi     = {10.1038/nature16961}
+}
+
+@comment{review hochreiter1997nodoi
+  source: refs.bib, line 120
+  reasons: correction:pending; duplicate:probable
+  finding CP-META-007 (info): 'hochreiter1997nodoi' has no DOI; the matched record has '10.1162/neco.1997.9.8.1735'.
+  pending correction 718a1ac564bc (suggest)
+  add doi = (10.1162/neco.1997.9.8.1735)}
+@article{hochreiter1997nodoi,
+  author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation},
+  year    = {1997},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780}
+}
+
+@comment{review vaswani2017short
+  source: refs.bib, line 130
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'vaswani2017short' could not be confirmed in the reachable registries (not evidence of fabrication).}
+@inproceedings{vaswani2017short,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki},
+  title     = {Attention is All you Need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2017}
+}
+
+@comment{review lecun2015science
+  source: refs.bib, line 137
+  reasons: correction:pending; duplicate:confirmed; verdict:METADATA_MISMATCH
+  finding CP-DUP-008 (warning): 'lecun2015science' looks like deeplearning2015wrongdoi but their identifiers conflict.
+  finding CP-META-001 (warning): 'lecun2015science' was identified, but identity-relevant metadata differs from the registry record.
+  finding CP-META-010 (warning): journal of 'lecun2015science' is '(Science)'; crossref has 'Nature'.
+  finding CP-META-012 (info): number of 'lecun2015science' is '(unknown)'; crossref has issue '7553'.
+  pending correction 5e8f495ff715 (suggest)
+  add number = (7553)
+  pending correction 926154f12ba5 (suggest)
+  change journal: (Science) -> (Nature)}
+@article{lecun2015science,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Science},
+  year    = {2015},
+  volume  = {521},
+  pages   = {436--444},
+  doi     = {10.1038/nature14539}
+}
+
+@comment{review deeplearning2015wrongdoi
+  source: refs.bib, line 147
+  reasons: correction:pending; verdict:ID_POINTS_ELSEWHERE
+  finding CP-DUP-008 (warning): 'deeplearning2015wrongdoi' looks like conflict2015, lecun2015deep, lecun2015nopages, lecun2015science but their identifiers conflict.
+  finding CP-DUP-009 (warning): 'deeplearning2015wrongdoi' shares an identifier with silver2016go, silver2016pages but their titles and authors differ; one identifier is probably wrong.
+  finding CP-INT-002 (error): The identifier of 'deeplearning2015wrongdoi' resolves to a different work; best match by metadata: '10.1038/nature14539'.
+  finding CP-META-006 (info): volume of 'deeplearning2015wrongdoi' is '(unknown)'; crossref has '521'.
+  finding CP-META-012 (info): number of 'deeplearning2015wrongdoi' is '(unknown)'; crossref has issue '7553'.
+  finding CP-META-013 (info): pages of 'deeplearning2015wrongdoi' are '(unknown)'; crossref has '436-444'.
+  pending correction 7eb668f0852e (suggest)
+  change doi: (10.1038/nature16961) -> (10.1038/nature14539)}
+@article{deeplearning2015wrongdoi,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Nature},
+  year    = {2015},
+  doi     = {10.1038/nature16961}
+}
+
+@comment{review conflict2015
+  source: refs.bib, line 155
+  reasons: duplicate:confirmed; verdict:IDENTIFIER_CONFLICT
+  finding CP-DUP-008 (warning): 'conflict2015' looks like deeplearning2015wrongdoi but their identifiers conflict.
+  finding CP-DUP-009 (warning): 'conflict2015' shares an identifier with vaswani2017arxiv but their titles and authors differ; one identifier is probably wrong.
+  finding CP-INT-003 (error): Identifiers of 'conflict2015' resolve to conflicting works.}
+@article{conflict2015,
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title   = {Deep learning},
+  journal = {Nature},
+  year    = {2015},
+  doi     = {10.1038/nature14539},
+  eprint  = {1706.03762},
+  archiveprefix = {arXiv}
+}
+
+@comment{review hybrid2016go
+  source: refs.bib, line 165
+  reasons: verdict:HYBRID_SUSPECTED
+  finding CP-INT-004 (warning): 'hybrid2016go' appears to combine metadata of two different works.}
+@article{hybrid2016go,
+  author  = {Miller, Thomas and Okafor, Grace},
+  title   = {Mastering the game of Go with deep neural networks and tree search},
+  journal = {Nature},
+  year    = {2016}
+}
+
+@comment{review ren2015faster
+  source: refs.bib, line 172
+  reasons: verdict:AMBIGUOUS
+  finding CP-INT-005 (warning): 'ren2015faster' matches more than one work equally well; add an identifier.
+  finding CP-SYN-004 (error): (at)article 'ren2015faster' lacks required field 'journal'.
+  finding CP-SYN-004 (error): (at)article 'ren2015faster' lacks required field 'year'.}
+@article{ren2015faster,
+  author = {Ren, Shaoqing and He, Kaiming and Girshick, Ross and Sun, Jian},
+  title  = {Faster {R-CNN}: Towards Real-Time Object Detection with Region Proposal Networks}
+}
+
+@comment{review fabricated2019doi
+  source: refs.bib, line 177
+  reasons: verdict:LIKELY_FABRICATED
+  finding CP-INT-001 (error): 'fabricated2019doi' could not be found and independent signals indicate it does not exist (LIKELY_FABRICATED).
+  finding CP-INT-011 (error): DOI '(10.1038/s41586-019-9999-z)' of 'fabricated2019doi' is not registered with any DOI registration agency.}
+@article{fabricated2019doi,
+  author  = {Halvorsen, Ingrid and Petrakis, Dimitri},
+  title   = {Quantum gradient folding for scalable protein lattice inference},
+  journal = {Nature},
+  year    = {2019},
+  volume  = {571},
+  pages   = {112--118},
+  doi     = {10.1038/s41586-019-9999-z}
+}
+
+@comment{review fabricated2024arxiv
+  source: refs.bib, line 187
+  reasons: verdict:LIKELY_FABRICATED
+  finding CP-INT-001 (error): 'fabricated2024arxiv' could not be found and independent signals indicate it does not exist (LIKELY_FABRICATED).
+  finding CP-INT-012 (error): An identifier of 'fabricated2024arxiv' does not exist at its registry.}
+@misc{fabricated2024arxiv,
+  author        = {Lindqvist, Maren and Oduya, Chinedu},
+  title         = {Recursive Tensor Lattices for Zero-Shot Cartographic Reasoning},
+  year          = {2024},
+  eprint        = {2401.99999},
+  archiveprefix = {arXiv}
+}
+
+@comment{review unverified2021
+  source: refs.bib, line 195
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'unverified2021' could not be confirmed in the reachable registries (not evidence of fabrication).}
+@article{unverified2021,
+  author  = {Thornbury, Alistair and Vasquez, Lucia},
+  title   = {Topological signatures of migratory songbird navigation in urban magnetic noise},
+  journal = {Journal of Avian Systems},
+  year    = {2021},
+  volume  = {14},
+  pages   = {201--219}
+}
+
+@comment{review unverified2010book
+  source: refs.bib, line 204
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'unverified2010book' could not be confirmed in the reachable registries (not evidence of fabrication).}
+@book{unverified2010book,
+  author    = {Pemberton, Hugh},
+  title     = {Clockwork Estuaries: A Social History of Tidal Mills in Northern Fenland},
+  publisher = {Marsh House Press},
+  year      = {2010}
+}
+
+@comment{review elsewhere2018pmid
+  source: refs.bib, line 211
+  reasons: verdict:ID_POINTS_ELSEWHERE
+  finding CP-INT-002 (error): The identifier of 'elsewhere2018pmid' resolves to a different work; best match by metadata: '(unknown)'.}
+@article{elsewhere2018pmid,
+  author  = {Kowalczyk, Anna and Brandt, Felix},
+  title   = {Serum ferritin oscillations in long-distance sled dog teams},
+  journal = {Veterinary Endurance Medicine},
+  year    = {2018},
+  pmid    = {29999991}
+}
+
+@comment{review notchecked
+  source: refs.bib, line 219
+  reasons: verdict:NOT_CHECKED
+  finding CP-INT-014 (info): 'notchecked' was not checked against any external source.}
+@misc{notchecked,
+  author = {Doe, Jane},
+  note   = {Personal communication},
+  year   = {2020}
+}
+
+@comment{review lancet2010retraction
+  source: refs.bib, line 225
+  reasons: correction:pending
+  finding CP-DUP-007 (info): 'lancet2010retraction' is related to the erratum/notice entry wakefield1998.
+  finding CP-DUP-007 (info): 'lancet2010retraction' is related to the erratum/notice entry wakefield1998noauthors.
+  finding CP-SYN-004 (error): (at)article 'lancet2010retraction' lacks required field 'author'.
+  pending correction a1fd862f7fab (suggest)
+  add author = ((The Editors of The Lancet))}
+@article{lancet2010retraction,
+  title   = {Retraction---Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children},
+  journal = {The Lancet},
+  year    = {2010},
+  volume  = {375},
+  number  = {9713},
+  pages   = {445},
+  doi     = {10.1016/S0140-6736(10)60175-4}
+}
+
+@comment{review he2016arxivform
+  source: refs.bib, line 235
+  reasons: correction:pending
+  finding CP-DUP-005 (info): Preprint 'he2016arxivform' and its published version he2016resnet are both in the bibliography.
+  finding CP-META-007 (info): 'he2016arxivform' has no DOI; the matched record has '10.48550/arxiv.1512.03385'.
+  finding CP-STAT-003 (info): Preprint 'he2016arxivform' has a published version (entry 'he2016resnet').
+  pending correction 224f11981a7f (suggest)
+  add doi = (10.48550/arxiv.1512.03385)}
+@article{he2016arxivform,
+  author  = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title   = {Deep Residual Learning for Image Recognition},
+  journal = {arXiv preprint arXiv:1512.03385},
+  year    = {2015}
+}
+
+@comment{review goodfellow2014gan
+  source: refs.bib, line 242
+  reasons: correction:pending
+  finding CP-META-013 (info): pages of 'goodfellow2014gan' are '(unknown)'; dblp has '2672-2680'.
+  pending correction 6b9c01eeeb2e (suggest)
+  add pages = (2672--2680)}
+@inproceedings{goodfellow2014gan,
+  author    = {Goodfellow, Ian and Pouget-Abadie, Jean and Mirza, Mehdi and Xu, Bing and Warde-Farley, David and Ozair, Sherjil and Courville, Aaron and Bengio, Yoshua},
+  title     = {Generative Adversarial Nets},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {27},
+  year      = {2014}
+}
+
+@comment{review shannon1948year
+  source: refs.bib, line 259
+  reasons: correction:pending; duplicate:confirmed
+  finding CP-META-004 (warning): year (1949) of 'shannon1948year' differs from crossref (1948).
+  finding CP-META-012 (info): number of 'shannon1948year' is '(unknown)'; crossref has issue '3'.
+  pending correction 37ff6038f68e (suggest)
+  change year: (1949) -> (1948)}
+@article{shannon1948year,
+  author  = {Shannon, C. E.},
+  title   = {A Mathematical Theory of Communication},
+  journal = {Bell System Technical Journal},
+  year    = {1949},
+  volume  = {27},
+  pages   = {379--423},
+  doi     = {10.1002/j.1538-7305.1948.tb01338.x}
+}
+
+@comment{review fabricated2020doi
+  source: refs.bib, line 269
+  reasons: verdict:LIKELY_FABRICATED
+  finding CP-INT-001 (error): 'fabricated2020doi' could not be found and independent signals indicate it does not exist (LIKELY_FABRICATED).
+  finding CP-INT-011 (error): DOI '(10.1016/j.cell.2020.99.999)' of 'fabricated2020doi' is not registered with any DOI registration agency.}
+@article{fabricated2020doi,
+  author  = {Marchetti, Lorenzo and Achterberg, Sanne},
+  title   = {Self-healing graphene membranes for passive desalination at room temperature},
+  journal = {Cell},
+  year    = {2020},
+  volume  = {180},
+  pages   = {77--90},
+  doi     = {10.1016/j.cell.2020.99.999}
+}
+
+@comment{review conflict2url
+  source: refs.bib, line 279
+  reasons: duplicate:probable; verdict:IDENTIFIER_CONFLICT
+  finding CP-DUP-009 (warning): 'conflict2url' shares an identifier with watson1953 but their titles and authors differ; one identifier is probably wrong.
+  finding CP-INT-003 (error): Identifiers of 'conflict2url' resolve to conflicting works.}
+@article{conflict2url,
+  author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation},
+  year    = {1997},
+  doi     = {10.1162/neco.1997.9.8.1735},
+  url     = {https://doi.org/10.1038/171737a0}
+}
+
+@comment{review thesis2005
+  source: refs.bib, line 288
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'thesis2005' could not be confirmed in the reachable registries (not evidence of fabrication).}
+@phdthesis{thesis2005,
+  author = {Abernathy, Corwin},
+  title  = {Grain boundary diffusion in polycrystalline cerium oxide films under cyclic strain},
+  school = {University of Nowhere},
+  year   = {2005}
+}
+
+@comment{review nocheck2
+  source: refs.bib, line 295
+  reasons: verdict:NOT_CHECKED
+  finding CP-INT-014 (info): 'nocheck2' was not checked against any external source.}
+@misc{nocheck2,
+  howpublished = {Lecture notes},
+  year         = {2019}
+}
+
+@comment{review unresolved2019notitle
+  source: refs.bib, line 311
+  reasons: verdict:UNRESOLVED
+  finding CP-INT-007 (info): 'unresolved2019notitle' is unresolved: too few relevant sources were reachable to decide.
+  finding CP-INT-011 (error): DOI '(10.1016/j.jtbi.2019.99.017)' of 'unresolved2019notitle' is not registered with any DOI registration agency.
+  finding CP-SYN-004 (error): (at)article 'unresolved2019notitle' lacks required field 'title'.}
+@article{unresolved2019notitle,
+  author  = {Ostrowski, Pawel},
+  journal = {Journal of Theoretical Biology},
+  year    = {2019},
+  doi     = {10.1016/j.jtbi.2019.99.017}
+}
+
+@comment{review wakefield1998noauthors
+  source: refs.bib, line 318
+  reasons: correction:pending; duplicate:confirmed; retraction:retracted
+  finding CP-DUP-007 (info): 'wakefield1998noauthors' is related to the erratum/notice entry lancet2010retraction.
+  finding CP-META-005 (info): Venue of 'wakefield1998noauthors' is written as '(Lancet)'; the registry form is 'The Lancet'.
+  finding CP-META-006 (info): volume of 'wakefield1998noauthors' is '(unknown)'; crossref has '351'.
+  finding CP-META-012 (info): number of 'wakefield1998noauthors' is '(unknown)'; crossref has issue '9103'.
+  finding CP-META-013 (info): pages of 'wakefield1998noauthors' are '(unknown)'; crossref has '637-641'.
+  finding CP-STAT-001 (error): 'wakefield1998noauthors' has been retracted.
+  finding CP-SYN-004 (error): (at)article 'wakefield1998noauthors' lacks required field 'author'.
+  pending correction 83f641b12a9b (suggest)
+  add pages = (637--641)
+  pending correction b21f68af3813 (suggest)
+  add author = (Wakefield, AJ and Murch, SH and Anthony, A and Linnell, J and Casson, DM and Malik, M and Berelowitz, M and Dhillon, AP and Thomson, MA and Harvey, P and Valentine, A and Davies, SE and Walker-Smith, JA)}
+@article{wakefield1998noauthors,
+  title   = {Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children},
+  journal = {Lancet},
+  year    = {1998},
+  doi     = {10.1016/S0140-6736(97)11096-0}
+}
+
+@comment{review hybrid2017attention
+  source: refs.bib, line 325
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'hybrid2017attention' could not be confirmed in the reachable registries (not evidence of fabrication).}
+@inproceedings{hybrid2017attention,
+  author    = {Novak, Petra and Lindgren, Erik and Haddad, Samir},
+  title     = {Attention is All you Need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2017},
+  pages     = {5998--6008}
+}
+
+@comment{review yearfuture
+  source: refs.bib, line 333
+  reasons: verdict:UNVERIFIED
+  finding CP-INT-006 (info): 'yearfuture' could not be confirmed in the reachable registries (not evidence of fabrication).
+  finding CP-META-009 (warning): year (2031) of 'yearfuture' is later than the reference date of this run.}
+@article{yearfuture,
+  author  = {Quill, Bartholomew},
+  title   = {Predictive maintenance of lunar regolith conveyors with sparse acoustic sensing},
+  journal = {Journal of Applied Lunar Engineering},
+  year    = {2031}
+}

@@ -1,0 +1,17 @@
+% Page geometry edge cases: a CropBox smaller than the MediaBox, so that the start of every
+% body line and the page number lie outside the visible box (page 1), and a page rotated by
+% 90 degrees that holds the reference list (page 2).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\pdfpageattr{/CropBox [150 150 520 700]}
+Body text cites~\cite{he2016deep} and~\cite{vaswani2017attention}. The crop box cuts off
+the left margin of this paragraph, so the first glyphs of each line lie outside the
+visible page box and keep negative coordinates.
+\clearpage
+\pdfpageattr{/Rotate 90}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

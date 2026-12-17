@@ -1,0 +1,21 @@
+% Chicago author-date style (chicago.bst) with natbib and hyperref.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\title{References in the Chicago Style}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+\citet{knuth1984literate} proposed literate programming, and \citet{lamport1994latex}
+described \LaTeX. \citet{goossens1994companion} wrote a companion. Information theory
+\citep{shannon1948mathematical} and record linkage \citep{fellegi1969theory} are older;
+neural networks \citep{hochreiter1997long,lecun2015deep} are newer.
+\lipsum[1-2]
+\bibliographystyle{chicago}
+\bibliography{refs}
+\end{document}

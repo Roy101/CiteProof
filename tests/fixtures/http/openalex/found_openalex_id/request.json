@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "select",
+      "id,doi,title,display_name,alternate_titles,publication_year,publication_date,type,authorships,primary_location,locations,biblio,ids,is_retracted,is_pulled,pull_notice_works"
+    ]
+  ],
+  "provider": "openalex",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "openalex",
+        "value": "W2626778328"
+      },
+      "mode": "identifier_lookup",
+      "provider": "openalex",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "943e7fdc2c0e874182ddd0895ef11bac5a288283a8c52b88c0df820e5e3e0a80",
+  "sanitized_url": "https://api.openalex.org/works/W2626778328?select=id%2Cdoi%2Ctitle%2Cdisplay_name%2Calternate_titles%2Cpublication_year%2Cpublication_date%2Ctype%2Cauthorships%2Cprimary_location%2Clocations%2Cbiblio%2Cids%2Cis_retracted%2Cis_pulled%2Cpull_notice_works",
+  "timeout_s": 20.0,
+  "url": "https://api.openalex.org/works/W2626778328"
+}

@@ -1,0 +1,168 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Belussi et~al\mbox{.}(1998)]%
+        {belussi1998xc4r}
+\bibfield{author}{\bibinfo{person}{A. Belussi}, \bibinfo{person}{E. Bertino}, {and} \bibinfo{person}{B. Catania}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{An extended algebra for constraint databases}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Knowledge and Data Engineering}} \bibinfo{volume}{10}, \bibinfo{number}{5} (\bibinfo{year}{1998}), \bibinfo{pages}{686--705}.
+\newblock
+\href{https://doi.org/10.1109/69.729722}{doi:\nolinkurl{10.1109/69.729722}}
+
+
+\bibitem[Binju(2024)]%
+        {binju2024xdar}
+\bibfield{author}{\bibinfo{person}{Gargi Binju}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Maps and the Burdens of Belonging: Identity and Resistance in Gurnah{\textquoteright}s By the Sea and Owuor{\textquoteright}s The Dragonfly Sea}.
+\newblock \bibinfo{journal}{\emph{Open Library of Humanities}} \bibinfo{volume}{10}, \bibinfo{number}{2} (\bibinfo{year}{2024}).
+\newblock
+\href{https://doi.org/10.16995/olh.16725}{doi:\nolinkurl{10.16995/olh.16725}}
+
+
+\bibitem[Bresler and Jiang(2023)]%
+        {bresler2023wrcx}
+\bibfield{author}{\bibinfo{person}{Guy Bresler} {and} \bibinfo{person}{Tianze Jiang}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Detection-Recovery and Detection-Refutation Gaps via Reductions from Planted Clique}. In \bibinfo{booktitle}{\emph{The Thirty Sixth Annual Conference on Learning Theory, COLT 2023, 12-15 July 2023, Bangalore, India}}. \bibinfo{pages}{5850--5889}.
+\newblock
+
+
+\bibitem[{Caldeira Balkest{\r{a}}hl}(2015)]%
+        {caldeirabalkestahl2015d2r3}
+\bibfield{author}{\bibinfo{person}{L. {Caldeira Balkest{\r{a}}hl}}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Study of the Dalitz Plot of the \$eta rightarrow pi \textasciicircum{}+ pi \textasciicircum{}- pi \textasciicircum{}0\$ Decay with the {KLOE} Detector}.
+\newblock \bibinfo{journal}{\emph{Acta Physica Polonica B}} \bibinfo{volume}{46}, \bibinfo{number}{1} (\bibinfo{year}{2015}), \bibinfo{pages}{31}.
+\newblock
+\href{https://doi.org/10.5506/aphyspolb.46.31}{doi:\nolinkurl{10.5506/aphyspolb.46.31}}
+
+
+\bibitem[Chung(2023)]%
+        {chung2023bqpj}
+\bibfield{author}{\bibinfo{person}{WooJin Chung}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Local context is calculated domain by domain, for each maximal projection}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{8}, \bibinfo{number}{1} (\bibinfo{year}{2023}).
+\newblock
+\href{https://doi.org/10.16995/glossa.5741}{doi:\nolinkurl{10.16995/glossa.5741}}
+
+
+\bibitem[Ciancarini et~al\mbox{.}(2023)]%
+        {ciancarini2023n2az}
+\bibfield{author}{\bibinfo{person}{Paolo Ciancarini}, \bibinfo{person}{Mirko Farina}, \bibinfo{person}{Artem Kruglov}, \bibinfo{person}{Giancarlo Succi}, {and} \bibinfo{person}{Ananga Thapaliya}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{A Reflection on the Use of Systemic Thinking in Software Development}. In \bibinfo{booktitle}{\emph{Proceedings of the 18th International Conference on Evaluation of Novel Approaches to Software Engineering}}. \bibinfo{publisher}{SCITEPRESS - Science and Technology Publications}, \bibinfo{pages}{521--529}.
+\newblock
+\href{https://doi.org/10.5220/0011963300003464}{doi:\nolinkurl{10.5220/0011963300003464}}
+
+
+\bibitem[Dietterich(1987)]%
+        {dietterich1987wr7r}
+\bibfield{author}{\bibinfo{person}{Thomas~G. Dietterich}.} \bibinfo{year}{1987}\natexlab{}.
+\newblock \showarticletitle{News and Notes}.
+\newblock \bibinfo{journal}{\emph{Mach. Learn.}} \bibinfo{volume}{2}, \bibinfo{number}{1} (\bibinfo{year}{1987}), \bibinfo{pages}{75--96}.
+\newblock
+
+
+\bibitem[Gamage et~al\mbox{.}(2013)]%
+        {gamage2013hxb6}
+\bibfield{author}{\bibinfo{person}{Sahan Gamage}, \bibinfo{person}{Ramana~Rao Kompella}, \bibinfo{person}{Dongyan Xu}, {and} \bibinfo{person}{Ardalan Kangarlou}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Protocol Responsibility Offloading to Improve {TCP} Throughput in Virtualized Environments}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Computer Systems}} \bibinfo{volume}{31}, \bibinfo{number}{3} (\bibinfo{year}{2013}), \bibinfo{pages}{1--34}.
+\newblock
+\href{https://doi.org/10.1145/2491463}{doi:\nolinkurl{10.1145/2491463}}
+
+
+\bibitem[Hamano et~al\mbox{.}(2015)]%
+        {hamano2015hmcg}
+\bibfield{author}{\bibinfo{person}{N. Hamano}, \bibinfo{person}{D. Fujimoto}, \bibinfo{person}{Y Aoki}, {and} \bibinfo{person}{H. Nakamura}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Nonlinear adaptive control of interior permanent magnet synchronous motor with dynamics copper loss minimization}. In \bibinfo{booktitle}{\emph{2015 IEEE Conference on Control Applications (CCA)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{1680--1685}.
+\newblock
+\href{https://doi.org/10.1109/cca.2015.7320851}{doi:\nolinkurl{10.1109/cca.2015.7320851}}
+
+
+\bibitem[{Hong Qin} et~al\mbox{.}(1998)]%
+        {hongqin1998jqxc}
+\bibfield{author}{\bibinfo{person}{{Hong Qin}}, \bibinfo{person}{C. Mandal}, {and} \bibinfo{person}{B.C. Vemuri}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Dynamic Catmull-Clark subdivision surfaces}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Visualization and Computer Graphics}} \bibinfo{volume}{4}, \bibinfo{number}{3} (\bibinfo{year}{1998}), \bibinfo{pages}{215--229}.
+\newblock
+\href{https://doi.org/10.1109/2945.722296}{doi:\nolinkurl{10.1109/2945.722296}}
+
+
+\bibitem[Hotz(1965)]%
+        {hotz1965zto5}
+\bibfield{author}{\bibinfo{person}{G{\"u}nter Hotz}.} \bibinfo{year}{1965}\natexlab{}.
+\newblock \showarticletitle{Eine Algebraisierung des Syntheseproblems von Schaltkreisen {II}}.
+\newblock \bibinfo{journal}{\emph{J. Inf. Process. Cybern.}} \bibinfo{volume}{1}, \bibinfo{number}{4} (\bibinfo{year}{1965}), \bibinfo{pages}{209--231}.
+\newblock
+
+
+\bibitem[Nambu and Nakatani(2023)]%
+        {nambu2023zrpb}
+\bibfield{author}{\bibinfo{person}{Satoshi Nambu} {and} \bibinfo{person}{Kentaro Nakatani}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{An experimental study of the adjacency constraint on the genitive subject in Japanese}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{8}, \bibinfo{number}{1} (\bibinfo{year}{2023}).
+\newblock
+\href{https://doi.org/10.16995/glossa.9509}{doi:\nolinkurl{10.16995/glossa.9509}}
+
+
+\bibitem[Puli et~al\mbox{.}(2022)]%
+        {puli2022pclu}
+\bibfield{author}{\bibinfo{person}{Aahlad~Manas Puli}, \bibinfo{person}{Lily~H. Zhang}, \bibinfo{person}{Eric~Karl Oermann}, {and} \bibinfo{person}{Rajesh Ranganath}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Out-of-distribution Generalization in the Presence of Nuisance-Induced Spurious Correlations}. In \bibinfo{booktitle}{\emph{The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022}}.
+\newblock
+
+
+\bibitem[Schoen et~al\mbox{.}(2017)]%
+        {schoen2017i6mb}
+\bibfield{author}{\bibinfo{person}{Martin A.~W. Schoen}, \bibinfo{person}{Juriaan Lucassen}, \bibinfo{person}{Hans~T. Nembach}, \bibinfo{person}{Bert Koopmans}, \bibinfo{person}{T.~J. Silva}, \bibinfo{person}{Christian~H. Back}, {and} \bibinfo{person}{Justin~M. Shaw}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Magnetic properties in ultrathin 3d transition-metal binary alloys. {II}. Experimental verification of quantitative theories of damping and spin pumping}.
+\newblock \bibinfo{journal}{\emph{Physical Review B}} \bibinfo{volume}{95}, \bibinfo{number}{13} (\bibinfo{year}{2017}), \bibinfo{pages}{134411}.
+\newblock
+\href{https://doi.org/10.1103/physrevb.95.134411}{doi:\nolinkurl{10.1103/physrevb.95.134411}}
+
+
+\bibitem[Shindler et~al\mbox{.}(2011)]%
+        {shindler2011j3bw}
+\bibfield{author}{\bibinfo{person}{Michael Shindler}, \bibinfo{person}{Alex Wong}, {and} \bibinfo{person}{Adam Meyerson}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Fast and Accurate k-means For Large Datasets}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems 24: 25th Annual Conference on Neural Information Processing Systems 2011. Proceedings of a meeting held 12-14 December 2011, Granada, Spain}}. \bibinfo{pages}{2375--2383}.
+\newblock
+
+
+\end{thebibliography}

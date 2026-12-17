@@ -1,0 +1,19 @@
+{
+  "body_file": "body.bin",
+  "headers": [
+    [
+      "x-concurrency-limit",
+      "1"
+    ],
+    [
+      "x-rate-limit-interval",
+      "1s"
+    ],
+    [
+      "x-rate-limit-limit",
+      "5"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:49:20Z",
+  "status": 429
+}

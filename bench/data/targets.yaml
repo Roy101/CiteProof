@@ -1,0 +1,307 @@
+# Acceptance targets (EVALUATION.md section 10). Fixed before the first test-split scoring.
+# Loosening a target needs a recorded owner decision (EVALUATION.md section 11).
+#
+# Each target is a list of checks on metric rows of the bench report. A check selects rows by
+# suite, split, stratum (or stratum_regex with an optional min_denominator: every selected row
+# must pass) and metric, reads `field` (value, numerator, ci_hi or ub95) and compares it with
+# the threshold. A check whose row is missing or whose value is null (0/0) is `undefined`.
+# A target passes when every check passes; it is `not_measured` when no check fails and at
+# least one is undefined; otherwise it is `miss`. `level: gate` targets that do not pass fail
+# `citeproof-bench gate --level release`. Checks marked `level: tracked` inside a gate target
+# are reported but do not block.
+#
+# `requires_accusations: true` marks a target that only asks for zero accusations. When no
+# reference of any class was accused in the split (metric `accusations_any_class` = 0), such a
+# target cannot fail and its pass carries no information; it is reported as `not_informative`
+# and does not pass the gate.
+#
+# `smoke` defines `gate --level smoke` (EVALUATION.md section 8): its own split, its partitions
+# (`citeproof-bench run --smoke`) and its own targets, which never use suite X (test only) or
+# the cross-machine leg (release only).
+#
+# Version history: version 2 (after the v1 pilot test scoring; each change tightens a check or
+# corrects its scope, none loosens a threshold): T1 bounds the FAR with the reference as the
+# unit; T3 stratifies by the DOI of the rendered input; T1-T3, T25 and T28 require at least one
+# accusation to be informative; T13-T16 use the test split and leave out the six documents the
+# extractor was developed on (research note 08); T4 also reports the FIER with the reference as
+# the unit (a reference flagged on any track; tracked, the gate keeps the pooled definition);
+# the smoke gate has its own checks.
+
+version: 2
+split: test
+
+targets:
+  - id: T1
+    title: FAR on GEN (zero over all track instances; bound with the reference as the unit)
+    level: gate
+    requires_accusations: true
+    checks:
+      - {suite: GFCWH, stratum: all, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: unit=reference, metric: far, field: ci_hi, op: "<=", threshold: "0.0025"}
+
+  - id: T2
+    title: Zero accusations on the bib track, W-TYPO-UNREG, W-PDFBREAK, genuine_unindexed and X verified
+    level: gate
+    requires_accusations: true
+    checks:
+      - {suite: GFCWH, stratum: track=bib, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: generator=W-TYPO-UNREG, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: generator=W-PDFBREAK, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: class=genuine_unindexed, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: X, stratum: verified, metric: far, field: numerator, op: "==", threshold: 0}
+
+  - id: T3
+    title: FAR per stratum (domain x DOI in the rendered input x track) with n >= 200
+    level: gate
+    requires_accusations: true
+    checks:
+      - {suite: GFCWH, stratum_regex: "^domain=[^|]+\\|doi_input=[^|]+\\|track=[^|]+$", min_denominator: 200, metric: far, field: value, op: "<=", threshold: "0.005"}
+
+  - id: T4
+    title: False integrity-error rate
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: all, metric: fier, field: value, op: "<=", threshold: "0.01"}
+      - {suite: GFCWH, stratum: unit=reference, metric: fier, field: value, op: "<=", threshold: "0.01", level: tracked}
+
+  - id: T5
+    title: False verification rate (fabricated and hybrid verified)
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: all, metric: fvr, field: value, op: "<=", threshold: "0.005"}
+
+  - id: T6
+    title: Identity resolution, strict, G and C
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: suite=G+C, metric: identity_precision_strict, field: value, op: ">=", threshold: "0.99"}
+      - {suite: GFCWH, stratum: suite=G+C, metric: identity_f05_strict, field: value, op: ">=", threshold: "0.97"}
+      - {suite: GFCWH, stratum: suite=G+C, metric: identity_recall_strict, field: value, op: ">=", threshold: "0.95"}
+
+  - id: T7
+    title: Fabricated detection
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: all, metric: fabricated_precision, field: value, op: ">=", threshold: "0.99"}
+      - {suite: GFCWH, stratum: all, metric: fabricated_recall_at_design, field: value, op: ">=", threshold: "0.90"}
+
+  - id: T8
+    title: Wrong DOI detected
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: all, metric: wrong_doi_recall, field: value, op: ">=", threshold: "0.95"}
+      - {suite: GFCWH, stratum: all, metric: id_points_elsewhere_precision, field: value, op: ">=", threshold: "0.98"}
+
+  - id: T9
+    title: Hybrids detected (excluding H-COAUTH)
+    level: tracked
+    checks:
+      - {suite: GFCWH, stratum: all, metric: hybrid_recall, field: value, op: ">=", threshold: "0.70"}
+      - {suite: GFCWH, stratum: all, metric: hybrid_precision, field: value, op: ">=", threshold: "0.90"}
+
+  - id: T10
+    title: Field corrections
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: all, metric: correction_precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: GFCWH, stratum: all, metric: correction_recall_given_link, field: value, op: ">=", threshold: "0.90"}
+      - {suite: GFCWH, stratum: all, metric: harmful_correction_rate, field: value, op: "<=", threshold: "0.005"}
+      - {suite: GFCWH, stratum: all, metric: incorrect_autofix_count, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: all, metric: wrong_work_substitutions, field: numerator, op: "==", threshold: 0}
+      - {suite: GFCWH, stratum: bib, metric: entry_integrity_violations, field: numerator, op: "==", threshold: 0}
+
+  - id: T11
+    title: Unresolved rate, genuine_clean with a DOI
+    level: gate
+    checks:
+      - {suite: GFCWH, stratum: genuine_clean|doi=present, metric: unresolved_rate, field: value, op: "<=", threshold: "0.02"}
+
+  - id: T12
+    title: Unresolved rate, genuine_clean without a DOI (reported per domain, no target in v1)
+    level: tracked
+    checks:
+      - {suite: GFCWH, stratum: genuine_clean|doi=absent, metric: unresolved_rate, field: value, op: report}
+
+  - id: T13
+    title: Extraction, blind, LaTeX and hyperref PDFs (arXiv; test split, development documents left out)
+    level: gate
+    checks:
+      - {suite: E, split: test, stratum: arxiv-heldout, variant: blind, metric: E2.strict.f1, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: arxiv-heldout, variant: blind, metric: E5.hyperref-links.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: arxiv-heldout, variant: blind, metric: E5.hyperref-links.recall, field: value, op: ">=", threshold: "0.95"}
+
+  - id: T14
+    title: Extraction, synthetic PDFs (repository fixtures and generated PDFs; test split)
+    level: gate
+    checks:
+      - {suite: E, split: test, stratum: synthetic, variant: blind, metric: E2.strict.f1, field: value, op: ">=", threshold: "0.99"}
+      - {suite: E, split: test, stratum: synthetic, variant: blind, metric: E4.conditional.title.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: synthetic, variant: blind, metric: E4.conditional.authors.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: synthetic, variant: blind, metric: E4.conditional.year.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: generated, variant: blind, metric: E2.strict.f1, field: value, op: ">=", threshold: "0.99"}
+      - {suite: E, split: test, stratum: generated, variant: blind, metric: E4.conditional.title.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: generated, variant: blind, metric: E4.conditional.authors.precision, field: value, op: ">=", threshold: "0.98"}
+      - {suite: E, split: test, stratum: generated, variant: blind, metric: E4.conditional.year.precision, field: value, op: ">=", threshold: "0.98"}
+
+  - id: T15
+    title: Extraction silent error rate, real PDFs (test split, development documents left out)
+    level: gate
+    checks:
+      - {suite: E, split: test, stratum: all-real-heldout, variant: blind, metric: E7.silent_error_rate, field: value, op: "<=", threshold: "0.01"}
+
+  - id: T16
+    title: Extraction, publisher-typeset and humanities PDFs (test split)
+    level: tracked
+    checks:
+      - {suite: E, split: test, stratum: publisher, variant: blind, metric: E2.lenient.f1, field: value, op: ">=", threshold: "0.90"}
+      - {suite: E, split: test, stratum: humanities, variant: blind, metric: E2.lenient.f1, field: value, op: ">=", threshold: "0.90"}
+
+  - id: T17
+    title: Style, .bst track (bbl input)
+    level: gate
+    checks:
+      - {suite: S, stratum: engine=bibtex, metric: style_precision, field: value, op: ">=", threshold: "0.95"}
+      - {suite: S, stratum: engine=bibtex, metric: style_recall, field: value, op: ">=", threshold: "0.90"}
+      - {suite: S, stratum: engine=bibtex, metric: benign_false_alarm_rate, field: value, op: "<=", threshold: "0.01"}
+
+  - id: T18
+    title: Style, CSL via pandoc
+    level: gate
+    checks:
+      - {suite: S, stratum: engine=pandoc, metric: style_precision, field: value, op: ">=", threshold: "0.95"}
+      - {suite: S, stratum: engine=pandoc, metric: style_recall, field: value, op: ">=", threshold: "0.85"}
+
+  - id: T19
+    title: Style, CSL via citeproc-py
+    level: tracked
+    checks:
+      - {suite: S, stratum: engine=citeproc-py, metric: style_precision, field: value, op: ">=", threshold: "0.90"}
+
+  - id: T20
+    title: Coverage rules CP-COV-001 and CP-COV-002 (tex input)
+    level: gate
+    checks:
+      - {suite: K, stratum: track=tex|rule=CP-COV-001, metric: issue_precision, field: value, op: "==", threshold: "1"}
+      - {suite: K, stratum: track=tex|rules=CP-COV-001, metric: issue_recall, field: value, op: "==", threshold: "1"}
+      - {suite: K, stratum: track=tex|rule=CP-COV-002, metric: issue_precision, field: value, op: "==", threshold: "1"}
+      - {suite: K, stratum: track=tex|rules=CP-COV-002, metric: issue_recall, field: value, op: "==", threshold: "1"}
+
+  - id: T21
+    title: Consistency CP-CONS-001 to 004 and CP-STYLE-002
+    level: gate
+    checks:
+      - {suite: K, stratum_regex: "^track=tex\\|rule=CP-(CONS-00[1-4]|STYLE-002)$", metric: issue_precision, field: value, op: ">=", threshold: "0.95"}
+      - {suite: K, stratum_regex: "^track=tex\\|rules=CP-(CONS-00[1-4]|STYLE-002)$", metric: issue_recall, field: value, op: ">=", threshold: "0.90", level: tracked}
+      - {suite: K, stratum: track=pdf|all, metric: page_accuracy, field: value, op: ">=", threshold: "0.98", level: tracked}
+
+  - id: T22
+    title: Duplicates
+    level: gate
+    checks:
+      - {suite: D, stratum: all, metric: confirmed_pair_precision, field: value, op: ">=", threshold: "0.99"}
+      - {suite: D, stratum: all, metric: confirmed_pair_recall, field: value, op: ">=", threshold: "0.98"}
+      - {suite: D, stratum: all, metric: probable_pair_precision, field: value, op: ">=", threshold: "0.95"}
+      - {suite: D, stratum: all, metric: bcubed_f1, field: value, op: ">=", threshold: "0.95"}
+      - {suite: D, stratum: all, metric: related_precision, field: value, op: ">=", threshold: "0.95"}
+      - {suite: D, stratum: all, metric: canonical_accuracy, field: value, op: "==", threshold: "1"}
+      - {suite: D, stratum: all, metric: migration_map_exact, field: value, op: "==", threshold: "1"}
+      - {suite: D, stratum: all, metric: key_migration_byte_preservation, field: value, op: "==", threshold: "1"}
+
+  - id: T23
+    title: Cannot-link violations, privacy policy violations, canary hits
+    level: gate
+    checks:
+      - {suite: D, stratum: all, metric: cannot_link_violations, field: numerator, op: "==", threshold: 0}
+      - {suite: privacy, split: all, stratum: all, metric: policy_violations, field: numerator, op: "==", threshold: 0}
+      - {suite: privacy, split: all, stratum: all, metric: canary_hits, field: numerator, op: "==", threshold: 0}
+
+  - id: T24
+    title: Reproducibility (5 hash seeds, export round trip, online = replay, cross-machine)
+    level: gate
+    checks:
+      - {suite: repro, split: all, stratum: all, metric: reproducibility_rate, field: value, op: "==", threshold: "1"}
+      - {suite: repro, split: all, stratum: all, metric: cross_machine_equal_rate, field: value, op: "==", threshold: "1"}
+
+  - id: T25
+    title: A5 outages, FAR not above the baseline FAR
+    level: gate
+    requires_accusations: true
+    checks:
+      - {suite: A5, split: all, stratum: all, metric: far_not_increase_failures, field: numerator, op: "==", threshold: 0}
+
+  - id: T26
+    title: Logical requests per reference (median)
+    level: tracked
+    checks:
+      - {suite: GFCWH, stratum: track=all|doi=present, metric: attributed_requests_median, field: value, op: "<=", threshold: "3"}
+      - {suite: GFCWH, stratum: track=all|doi=absent, metric: attributed_requests_median, field: value, op: "<=", threshold: "8"}
+
+  - id: T27
+    title: Runtime, replay (volatile; reported, never hashed)
+    level: tracked
+    volatile: true
+    checks:
+      - {scope: "all|bib", field: median_wall_s_per_100_references, op: "<=", threshold: "2"}
+      - {scope: "E|extract|blind", field: median_case_wall_s, op: "<=", threshold: "5"}
+      - {scope: "E|extract|blind", field: p95_case_wall_s, op: "<=", threshold: "15"}
+
+  - id: T28
+    title: Badalova and Mayr set (X)
+    level: gate
+    requires_accusations: true
+    checks:
+      - {suite: X, stratum: verified, metric: far, field: numerator, op: "==", threshold: 0}
+      - {suite: X, stratum: verified, metric: op_review_fp_rate, field: value, op: "<", threshold: "0.25", level: tracked}
+
+smoke:
+  split: dev
+  # About 300 references of every class (8 bib cases), 10 PDFs (5 cases on both pdf tracks) and
+  # the two duplicate files of dev (cannot-link). Replayed with `citeproof-bench run --smoke`.
+  partitions:
+    - R-dev-001.bib
+    - R-dev-002.bib
+    - R-dev-003.bib
+    - R-dev-004.bib
+    - R-dev-005.bib
+    - R-dev-006.bib
+    - R-dev-007.bib
+    - R-dev-008.bib
+    - R-dev-001.pdf-plainnat
+    - R-dev-002.pdf-plainnat
+    - R-dev-003.pdf-plainnat
+    - R-dev-004.pdf-plainnat
+    - R-dev-005.pdf-plainnat
+    - R-dev-001.pdf-ieeetran
+    - R-dev-002.pdf-ieeetran
+    - R-dev-003.pdf-ieeetran
+    - R-dev-004.pdf-ieeetran
+    - R-dev-005.pdf-ieeetran
+    - D-dev-005.bib
+    - D-dev-006.bib
+  targets:
+    - id: S1
+      title: No accusation of a genuine reference (smoke)
+      level: gate
+      checks:
+        - {suite: GFCWH, stratum: all, metric: far, field: numerator, op: "==", threshold: 0}
+    - id: S2
+      title: No unsafe verdict on the smoke gold
+      level: gate
+      checks:
+        - {suite: GFCWH, stratum: all, metric: unsafe_verdict_rate, field: numerator, op: "==", threshold: 0}
+    - id: S3
+      title: Cannot-link violations (smoke)
+      level: gate
+      checks:
+        - {suite: D, stratum: all, metric: cannot_link_violations, field: numerator, op: "==", threshold: 0}
+    - id: S4
+      title: Privacy policy violations and canary hits
+      level: gate
+      checks:
+        - {suite: privacy, split: all, stratum: all, metric: policy_violations, field: numerator, op: "==", threshold: 0}
+        - {suite: privacy, split: all, stratum: all, metric: canary_hits, field: numerator, op: "==", threshold: 0}
+    - id: S5
+      title: Reproducibility of the smoke replays (hash seeds, round trip, online = replay)
+      level: gate
+      checks:
+        - {suite: repro, split: all, stratum: all, metric: reproducibility_rate, field: value, op: "==", threshold: "1"}

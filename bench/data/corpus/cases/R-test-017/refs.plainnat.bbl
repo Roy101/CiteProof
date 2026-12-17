@@ -1,0 +1,292 @@
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ayeb(2023)]{ayeb20233agy}
+Safa~El Ayeb.
+\newblock \emph{Contribution {\`a} la d{\'e}tection de communaut{\'e}s chevauchantes pour l'analyse des r{\'e}seaux transactionnels complexes. (Contribution to overlapping communities detection for the analysis of complex transactional networks)}.
+\newblock PhD thesis, Normandy University, Caen, France, 2023.
+
+\bibitem[Benedek and Kaernbach(2010)]{benedek20103bgm}
+Mathias Benedek and Christian Kaernbach.
+\newblock Decomposition of skin conductance data by means of nonnegative deconvolution.
+\newblock \emph{Psychophysiology}, 2010.
+\newblock \doi{10.1111/j.1469-8986.2009-
+.00972.x}.
+
+\bibitem[Blondel(2016)]{blondel2016d7as}
+Emmanuel Blondel.
+\newblock rsdmx: Tools for reading {SDMX} data and metadata in r. version 0.5-3, 2016.
+
+\bibitem[Brunstr{\"o}m et~al.(2013)Brunstr{\"o}m, Olson, and Koopmans]{brunstrom2013vfzx}
+Bj{\"o}rn Brunstr{\"o}m, Arthur~J. Olson, and Marion Koopmans.
+\newblock Using skin conductance in psychiatry?
+\newblock \emph{Annual Review of Neuroscience}, 38\penalty0 (7):\penalty0 433--449, 2013.
+\newblock \doi{10.1146/ddfnnbe-bvovp-767177-849368}.
+
+\bibitem[Calinon et~al.(2012)Calinon, Alizadeh, and Caldwell]{calinon2012cm7i}
+Sylvain Calinon, Tohid Alizadeh, and Darwin~G. Caldwell.
+\newblock On improving the extrapolation capability of task-parameterized movement models.
+\newblock In \emph{2012 International Symposium on Communications and Information Technologies (ISCIT)}, pages 18--21. IEEE, 2012.
+\newblock \doi{10.1109/iscit.2012.6380888}.
+
+\bibitem[Carey(2016)]{carey2016orr7}
+Kristi Carey.
+\newblock On cleaning: Student activism in the corporate and imperial university.
+\newblock \emph{Open Library of Humanities}, 2\penalty0 (2), 2016.
+\newblock \doi{10.16995/olh.92}.
+
+\bibitem[Carrillo and Mayer(2017)]{carrillo2017hxss}
+T.~Q. Carrillo and M.~Mayer.
+\newblock Consensus protocols with contrastive representations.
+\newblock In \emph{Advances in Neural Information Processing Systems 23: 24th Annual Conference on Neural Information Processing Systems 2010. Proceedings of a meeting held 6-9 December 2010, Vancouver, British Columbia, Canada}, pages 2614--2630, 2017.
+
+\bibitem[Davies(2018)]{davies2018mrju}
+Eli Davies.
+\newblock Domestic space and memory: Remembering deirdre madden{\textquoteright}s one by one in the darkness and the belfast agreement.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.359}.
+
+\bibitem[Demba and Bsa{\i}{\ensuremath{\ddot{}}}es(2004)]{demba2004ts3o}
+M.~Demba and K.~Bsa{\i}{\ensuremath{\ddot{}}}es.
+\newblock Appropriate lemmae discovery.
+\newblock \emph{Information Sciences}, 163\penalty0 (4):\penalty0 221--238, 2004.
+\newblock \doi{10.1016/j.ins.2003.06.012}.
+
+\bibitem[Doerfel et~al.(2016)Doerfel, Zoller, Singer, Niebler, Hotho, and Strohmaier]{doerfel2016lrqt}
+Stephan Doerfel, Daniel Zoller, Philipp Singer, Thomas Niebler, Andreas Hotho, and Markus Strohmaier.
+\newblock What users actually do in a social tagging system: A study of user behavior in {BibSonomy}.
+\newblock \emph{ACM Transactions on the Web}, 10\penalty0 (2):\penalty0 1--32, 2016.
+\newblock \doi{10.1145/2896821}.
+
+\bibitem[Eve(2018)]{eve20184xyj}
+Martin~Paul Eve.
+\newblock Reading very well for our age: Hyperobject metadata and global warming in emily st. john mandel{\textquoteright}s station eleven.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.155}.
+
+\bibitem[Fisher et~al.(2009)Fisher, Konev, and Lisitsa]{fisher2009v2d2}
+Michael Fisher, Boris Konev, and Alexei Lisitsa.
+\newblock Temporal verification of fault-tolerant protocols.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 44--56. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783642008665.
+\newblock \doi{10.1007/978-3-642-00867-2_3}.
+
+\bibitem[Gfeller et~al.(2014)Gfeller, Grosdidier, Wirth, Daina, Michielin, and Zoete]{gfeller20143j4r}
+David Gfeller, Aur{\'e}lien Grosdidier, Matthias Wirth, Antoine Daina, Olivier Michielin, and Vincent Zoete.
+\newblock {SwissTargetPrediction}: a web server for target prediction of bioactive small molecules.
+\newblock \emph{Nucleic Acids Research}, 42:\penalty0 W32--W38, 2014.
+\newblock \doi{10.1093/nar/gku293}.
+
+\bibitem[Giannakidou(2009)]{giannakidou2009dt6k}
+Anastasia Giannakidou.
+\newblock The dependency of the subjunctive revisited: Temporal semantics and polarity.
+\newblock \emph{Lingua}, 119\penalty0 (12):\penalty0 1883--1908, 2009.
+\newblock \doi{10.1016/j.lingua.2008.11.007}.
+
+\bibitem[Hoch et~al.(1986)Hoch, Gfeller, and Ha]{hoch1986mcyk}
+Stephen~J. Hoch, David Gfeller, and Young-Won Ha.
+\newblock Consumer learning: Advertising and the ambiguity of product experience.
+\newblock \emph{Journal of Consumer Research}, 13\penalty0 (2):\penalty0 221, 1986.
+\newblock \doi{10.1086/209062}.
+
+\bibitem[Jones and Ellis(2008)]{jones2008rgwz}
+Graeme~A. Jones and Tim Ellis.
+\newblock 15th annual british machine vision conference ({BMVC} 2004).
+\newblock \emph{Image and Vision Computing}, 26\penalty0 (3):\penalty0 325, 2008.
+\newblock \doi{10.1016/j.imavis.2007.01.006}.
+
+\bibitem[King and Gao(2019)]{king20192e2n}
+William~R. King and Jiasi Gao.
+\newblock Framework for simulating the human behavior for intelligent virtual agents. part i: Leveraging one-sided operations in soft-{RDMA} to boost memcached.
+\newblock In \emph{2012 12th International Workshop on Variable Structure Systems}, pages 392--402. IEEE, 2019.
+\newblock \doi{10.1109/gxe.4426.1694220}.
+
+\bibitem[Kumar and Ruddell(2010)]{kumar2010wtnn}
+Praveen Kumar and Benjamin~L. Ruddell.
+\newblock Information driven ecohydrologic self-organization.
+\newblock \emph{Entropy}, 12\penalty0 (10):\penalty0 2085--2096, 2010.
+\newblock \doi{10.3390/e12102085}.
+
+\bibitem[Lastname(2016)]{lastname2016arak}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2016.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lastname(2017)]{lastname2017dnni}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2017.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lopman et~al.(2016)Lopman, Steele, Kirkwood, and Parashar]{lopman20166exr}
+Benjamin~A. Lopman, Duncan Steele, Carl~D. Kirkwood, and Umesh~D. Parashar.
+\newblock The vast and varied global burden of norovirus: Prospects for prevention and control.
+\newblock \emph{PLOS Medicine}, 13\penalty0 (4):\penalty0 e1001999, 2016.
+\newblock \doi{10.1007/978-3-031-40725-3_9}.
+
+\bibitem[Lyons-Ruth and Jacobvitz(2016)]{lyonsruth2016sfq7}
+K~Lyons-Ruth and D~Jacobvitz.
+\newblock \emph{Attachment disorganization from infancy to adulthood: neurobiological correlates, parenting contexts, and pathways to disorder}.
+\newblock Guilford, New York, NY, 2016.
+
+\bibitem[Madrid et~al.(2022)Madrid, Soriano, and Velasquez]{madrid2022grjf}
+J.~L. Madrid, X.~X. Soriano, and C.~Q. Velasquez.
+\newblock Reading chronicles after the plague: ethics and reform.
+\newblock \emph{Shofar: An Interdisciplinary Journal of Jewish Studies}, 22\penalty0 (10):\penalty0 73--78, 2022.
+\newblock \doi{10.1353/gbx.6652.5765}.
+
+\bibitem[Moussa et~al.(2010)Moussa, Gao, Yen, Bastani, and Jeng]{moussa2010zips}
+Hachem Moussa, Tong Gao, I-Ling Yen, Farokh Bastani, and Jun-Jang Jeng.
+\newblock Towards energy-aware anomaly detection via transformer encoders.
+\newblock \emph{Service Oriented Computing and Applications}, 4\penalty0 (1):\penalty0 17--31, 2010.
+
+\bibitem[Nguyen and Tran(2015)]{nguyen20155xkr}
+Manh~Hung Nguyen and Dinh~Que Tran.
+\newblock A trust model for new member in multiagent system.
+\newblock \emph{Vietnam Journal of Computer Science}, 2\penalty0 (3):\penalty0 181--190, 2015.
+\newblock \doi{10.1007/s40595-015-0043-z}.
+
+\bibitem[Ohta(2017)]{ohta20177y2m}
+Nobuyoshi Ohta.
+\newblock Background scale independence in quantum gravity, 2017.
+
+\bibitem[Para et~al.(2026)Para, Abou-Elmagdo, Aleem, and {Di Napoli}]{para2026p3yy}
+K~Para, T~Abou-Elmagdo, A~Aleem, and R~{Di Napoli}.
+\newblock Features, evaluation, and treatment of coronavirus (covid-19), 2026.
+
+\bibitem[Paus(2020)]{paus2020soyi}
+T~Paus.
+\newblock \emph{Population neuroscience in addiction research; In Cognition and addiction}.
+\newblock Elsevier, London, 2020.
+
+\bibitem[Pramanik and Majumdar(2013)]{pramanik2013u3zq}
+T.~Pramanik and A.S. Majumdar.
+\newblock Improving the fidelity of teleportation through noisy channels using weak measurement.
+\newblock \emph{Physics Letters A}, 377\penalty0 (44):\penalty0 3209--3215, 2013.
+\newblock \doi{10.1200/jco.2013.55.0491}.
+
+\bibitem[Richmond(2018)]{richmond20185mik}
+Andrew~Murray Richmond.
+\newblock Fluid boundaries in the awntyrs off arthure and sir isumbras.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.225}.
+
+\bibitem[Rothan and Byrareddy(2020)]{rothan2020igrw}
+Hussin~A. Rothan and Siddappa~N. Byrareddy.
+\newblock The epidemiology and pathogenesis of coronavirus disease ({COVID}-19) outbreak.
+\newblock \emph{Journal of Autoimmunity}, 109:\penalty0 102433, 2020.
+\newblock \doi{10.1016/j.jaut.2020.102433}.
+
+\bibitem[Ryoo and Park(2011)]{ryoo2011tdtq}
+Jung-Woo Ryoo and Eun-A Park.
+\newblock Internet security readiness: The influence of internet usage level and awareness on internet security readiness capital, skill, and actual uptake/use of infrastructure.
+\newblock \emph{Journal of Computing Science and Engineering}, 5\penalty0 (1):\penalty0 33--50, 2011.
+\newblock \doi{10.5626/jcse.2011.5.1.033}.
+
+\bibitem[Schierl and Wenger(2009)]{schierl2009kumu}
+T.~Schierl and S.~Wenger.
+\newblock Signaling media decoding dependency in the session description protocol ({SDP}).
+\newblock Technical report, RFC Editor, 2009.
+
+\bibitem[Schuck et~al.(2007)Schuck, Green, Andrienko, Andrienko, Fedorec, Requardt, Richards, Mills, Mikkola, P{\"a}ivinen, K{\"o}hl, and San-Miguel-Ayanz]{schuck2007ucl7}
+Andreas Schuck, Tim Green, Gennady~L. Andrienko, Natalia~V. Andrienko, Alexander~M. Fedorec, Aljoscha Requardt, Tim Richards, Roger Mills, Eero Mikkola, Risto P{\"a}ivinen, Michael K{\"o}hl, and Jes{\'u}s San-Miguel-Ayanz.
+\newblock \emph{Towards a European Forest Information System}, volume~20 of \emph{European Forest Institute Research Report}.
+\newblock VSP, 2007.
+\newblock ISBN 978-90-04-16150-4.
+
+\bibitem[Sonntag and Turin(2019)]{anon2019flwz}
+Selma~K. Sonntag and Mark Turin, editors.
+\newblock \emph{The Politics of Language Contact in the Himalaya}.
+\newblock Open Book Publishers, 2019.
+\newblock ISBN 9781783747047.
+\newblock \doi{10.11647/obp.0169}.
+
+\bibitem[Stone et~al.(2002)Stone, Khamashta, and Nelson-Piercy]{stone2002vhf2}
+Sophia Stone, Munther~A. Khamashta, and Catherine Nelson-Piercy.
+\newblock Nonsteroidal anti-inflammatory drugs and reversible female infertility.
+\newblock \emph{Drug Safety}, 25:\penalty0 545--551, 2002.
+\newblock \doi{10.2165/00002018-200225080-00001}.
+
+\bibitem[Stuedi et~al.(2009)Stuedi, Trivedi, and Metzler]{stuedi2009c3d2}
+Patrick Stuedi, Animesh Trivedi, and Bernard Metzler.
+\newblock Spectral rules and geostatistic features for characterizing olive groves in {QuickBird} images.
+\newblock In \emph{2009 IEEE International Geoscience and Remote Sensing Symposium}, pages IV--228--IV--231. IEEE, 2009.
+
+\bibitem[Tampakis et~al.(2020)Tampakis, Sideridis, Nikitopoulos, Pelekis, Doulkeridis, and Theodoridis]{tampakis2020vr3x}
+Panagiotis Tampakis, Stylianos Sideridis, Panagiotis Nikitopoulos, Nikos Pelekis, Christos Doulkeridis, and Yannis Theodoridis.
+\newblock Offline trajectory analytics.
+\newblock In \emph{Big Data Analytics for Time-Critical Mobility Forecasting}, pages 275--312. Springer International Publishing, 2020.
+\newblock ISBN 9783030451639.
+\newblock \doi{10.1007/978-3-030-45164-6_10}.
+
+\bibitem[TEUNIS et~al.(2014)TEUNIS, SUKHRIE, VENNEMA, BOGERMAN, BEERSMA, and KOOPMANS]{teunis20146m42}
+P.~F.~M. TEUNIS, F.~H.~A. SUKHRIE, H.~VENNEMA, J.~BOGERMAN, M.~F.~C. BEERSMA, and M.~P.~G. KOOPMANS.
+\newblock Shedding of norovirus in symptomatic and asymptomatic infections.
+\newblock \emph{Epidemiology and Infection}, 143\penalty0 (8):\penalty0 1710--1717, 2014.
+\newblock \doi{10.1017/s095026881400274x}.
+
+\bibitem[van~den Dries et~al.(2009)van~den Dries, Juffer, van IJzendoorn, and Bakermans-Kranenburg]{vandendries2009jyil}
+Linda van~den Dries, Femmie Juffer, Marinus~H. van IJzendoorn, and Marian~J. Bakermans-Kranenburg.
+\newblock Exploration of thoughts and methods in study on material base of traditional chinese medicinal herbs prescriptions.
+\newblock \emph{Children and Youth Services Review}, 31\penalty0 (3):\penalty0 410--421, 2009.
+
+\bibitem[{Van Hop}(2007)]{vanhop20077v7w}
+Nguyen {Van Hop}.
+\newblock Fuzzy stochastic goal programming problems.
+\newblock \emph{European Journal of Operational Research}, 176\penalty0 (1):\penalty0 77--86, 2007.
+\newblock \doi{10.1016/j.ejor.2005.09.023}.
+
+\bibitem[Verbeek(2013)]{verbeek20133m3e}
+Theo Verbeek.
+\newblock Une histoire n{\'e}erlandaise du cogito ?
+\newblock \emph{Cahiers de philosophie de l{\textquoteright}Universit{\'e} de Caen}, 50:\penalty0 45--54, 2013.
+\newblock \doi{10.4000/cpuc.687}.
+
+\bibitem[Wang and Delage(2025)]{wang2025ook6}
+Weikai Wang and Erick Delage.
+\newblock Planning and learning in average risk-aware {MDPs}.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Wang et~al.(2009)Wang, Liao, and Wang]{wang2009oksj}
+Yong Wang, YanYan Liao, and Zheng Wang.
+\newblock Effects of actuator and sensor bandwidths in intelligent cruise control of autonomous vehicles. part {II}: performance.
+\newblock \emph{International Journal of Control}, 82\penalty0 (7):\penalty0 1229--1236, 2009.
+\newblock \doi{10.1080/00207170802506370}.
+
+\bibitem[Wojtowytsch(2023)]{wojtowytsch20232rby}
+Stephan Wojtowytsch.
+\newblock Stochastic gradient descent with noise of machine learning type part i discrete time analysis.
+\newblock \emph{Journal of Nonlinear Science}, 33\penalty0 (3):\penalty0 45, 2023.
+\newblock \doi{10.1007/s00332-023-09903-3}.
+
+\bibitem[Xu et~al.(2020)Xu, Ritzhaupt, Umapathy, Ning, and Tsai]{xu2020acsf}
+Zhen Xu, Albert~D. Ritzhaupt, Karthikeyan Umapathy, Yang Ning, and Chin-Chung Tsai.
+\newblock Exploring college students{\textquoteright} conceptions of learning computer science: a draw-a-picture technique study.
+\newblock \emph{Computer Science Education}, 31\penalty0 (1):\penalty0 60--82, 2020.
+\newblock \doi{10.1080/08993408.2020.1783155}.
+
+\bibitem[Zhang and Scott(2025)]{zhang2025g4yk}
+Liangjun Zhang and Clayton Scott.
+\newblock Measuring size and shape of the hippocampus in wakatobi marine park, s.e. sulawesi, indonesia; implications for coral reef conservation{\textquotedblright}.
+\newblock In \emph{2022 18th International Conference on Mobility, Sensing and Networking (MSN)}, pages 898--920. IEEE, 2025.
+
+\bibitem[Zheng et~al.(2020)Zheng, Wu, Gu, Weng, Wang, Wang, et~al.]{zheng2020mltf}
+W.~Zheng, J.~Wu, J.~Gu, H.~Weng, J.~Wang, T.~Wang, et~al.
+\newblock Modular characteristics and mechanism of action of herbs for endometriosis treatment in chinese medicine: A data mining and network pharmacology{\textendash}based identification.
+\newblock \emph{Frontiers in Pharmacology}, 11:\penalty0 147, 2020.
+\newblock \doi{10.3389/fphar.2020.00147}.
+
+\bibitem[Zielasek and Gaebel(2015)]{zielasek2015m765}
+Jurgen Zielasek and Wolfgang Gaebel.
+\newblock Mental health law in germany.
+\newblock \emph{BJPsych. International}, 12\penalty0 (1):\penalty0 14--16, 2015.
+\newblock \doi{10.1192/s2056474000000088}.
+
+\end{thebibliography}

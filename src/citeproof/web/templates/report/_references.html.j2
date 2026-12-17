@@ -1,0 +1,51 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="references" aria-labelledby="references-title">
+<h2 id="references-title">References</h2>
+{% if view.publications %}
+<p class="section-intro"><strong>{{ view.publications | length }} {{ "publication" if view.publications | length == 1 else "publications" }}</strong> from {{ view.records | length }} {{ "record" if view.records | length == 1 else "records" }} ({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}). Each row is one publication: a bibliography entry together with the .bbl item and the PDF reference aligned with it. Open <em>Records</em> to see each one. The verdict is the most serious one among the records. Providers: registries that found the work / answered "not found" / could not be reached; unreachable registries are never counted as "not found".</p>
+<div class="table-wrap">
+<table class="publications">
+<thead>
+<tr>
+<th scope="col" class="num">#</th>
+<th scope="col">Publication</th>
+<th scope="col">Records</th>
+<th scope="col">Type</th>
+<th scope="col">Verdict</th>
+<th scope="col" class="num">Errors</th>
+<th scope="col" class="num">Warnings</th>
+<th scope="col" class="num">Info</th>
+<th scope="col" class="num">Providers</th>
+<th scope="col">Retraction</th>
+</tr>
+</thead>
+<tbody>
+{% for pub in view.publications %}
+{% set row = pub.primary %}
+<tr>
+<td class="num">{{ loop.index }}</td>
+<th scope="row">{{ ui.ref(pub.ref) }}</th>
+<td class="records-cell">{% if pub.members | length == 1 %}<span class="source-tag">{{ pub.members[0].tag }}</span> <span class="mono muted">{{ ui.text_or_none(row.location) }}</span>{% else %}<details class="records">
+<summary>{{ pub.members | length }} records <span class="muted">({{ pub.sources }})</span></summary>
+<ul class="record-list">
+{% for m in pub.members %}
+<li><span class="source-tag" title="{{ m.source }}">{{ m.tag }}</span> {{ ui.ref(m.row.ref) }}
+<div class="record-meta"><span class="mono muted">{{ ui.text_or_none(m.row.location) }}</span> {{ ui.verdict(m.row.verification.verdict if m.row.verification else none) }}</div>{% if m.shared_with %}
+<div class="muted">also aligned with {% for s in m.shared_with %}{% if not loop.first %}, {% endif %}{{ ui.ref(s) }}{% endfor %}</div>{% endif %}</li>
+{% endfor %}
+</ul>
+</details>{% endif %}</td>
+<td class="mono">{{ row.record.entry_type }}</td>
+<td>{{ ui.verdict(pub.verdict) }}{% if pub.verdicts_differ %} <span class="muted">records differ</span>{% endif %}</td>
+{% for n in pub.severity_counts %}{{ ui.num(n) }}{% endfor %}
+<td class="num">{% if row.verification %}{{ row.found }} / {{ row.not_found }} / {{ row.unavailable }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td>{% if pub.retraction %}{{ ui.badge(pub.retraction | retraction_tone, pub.retraction | retraction_label) }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No references were read from the inputs.") }}
+{% endif %}
+</section>

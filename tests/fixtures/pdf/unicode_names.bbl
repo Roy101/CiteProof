@@ -1,0 +1,36 @@
+\begin{thebibliography}{1}
+
+\bibitem{mueller2020robust}
+Jürgen Müller, Ana García, and Loïc Barrault.
+\newblock Robust alignment of multilingual citation records.
+\newblock {\em Journal of Reference Extraction Tests}, 4(2):101--119, 2020.
+
+\bibitem{papadopoulos2019greek}
+Γιώργος Παπαδόπουλος and Ελένη Οικονόμου.
+\newblock Μια μελέτη βιβλιογραφικών αναφορών.
+\newblock {\em Journal of Reference Extraction Tests}, 3:7--15, 2019.
+
+\bibitem{wang2021cjk}
+小明 王 and 华 李.
+\newblock 中文参考文献的抽取测试.
+\newblock {\em Journal of Reference Extraction Tests}, 5:33--40, 2021.
+
+\bibitem{oeztuerk2022diacritics}
+Şükrü Öztürk, Antonín Dvořák, and Øystein Ødegård.
+\newblock Diacritics survive the typesetting round trip.
+\newblock In {\em Proceedings of the Workshop on Document Engineering Tests},
+  pages 1--9, 2022.
+
+\bibitem{hochreiter1997long}
+Sepp Hochreiter and Jürgen Schmidhuber.
+\newblock Long short-term memory.
+\newblock {\em Neural Computation}, 9(8):1735--1780, 1997.
+
+\bibitem{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Łukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In {\em Advances in Neural Information Processing Systems 30}, pages
+  5998--6008, 2017.
+
+\end{thebibliography}

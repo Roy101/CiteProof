@@ -1,0 +1,16 @@
+# Unknown keys at several depths; the loader must report each with file:line.
+colour = "blue"
+
+[network]
+mode = "online"
+proxy = "http://proxy.invalid"
+
+[providers.crossref]
+enabled = true
+rows = 20
+
+[matching.weights]
+title = { exact = 10814, fuzzy = 1 }
+
+[providers.nosuchregistry]
+enabled = true

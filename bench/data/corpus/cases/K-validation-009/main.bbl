@@ -1,0 +1,108 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams et~al.(2014)Adams, Gray, Demaria, Goldstein, Perez, Shulman, Martino, Wang, Jones, Saphner, et~al.]{adams20147jow}
+S.~Adams, R.~J. Gray, S.~Demaria, L.~Goldstein, E.~A. Perez, L.~N. Shulman, S.~Martino, M.~Wang, V.~E. Jones, T.~J. Saphner, et~al.
+\newblock Prognostic value of tumor-infiltrating lymphocytes in triple-negative breast cancers from two phase {III} randomized adjuvant breast cancer trials: {ECOG} 2197 and {ECOG} 1199.
+\newblock \emph{Journal of Clinical Oncology}, 32\penalty0 (27):\penalty0 2959--2966, 2014.
+\newblock \doi{10.1200/jco.2013.55.0491}.
+
+\bibitem[{Asadi Pooya} et~al.(2005){Asadi Pooya}, Eslami, and Haghighat]{asadipooya2005x47n}
+A.~A. {Asadi Pooya}, N.~S. Eslami, and M.~Haghighat.
+\newblock Wilson disease in southern iran.
+\newblock \emph{The Turkish journal of gastroenterology : the official journal of Turkish Society of Gastroenterology}, 16\penalty0 (2):\penalty0 71--74, 2005.
+
+\bibitem[Chaudhary et~al.(2014)Chaudhary, Panwar, Prasad, and Sukavanam]{chaudhary2014zk46}
+H.~Chaudhary, V.~Panwar, R.~Prasad, and N.~Sukavanam.
+\newblock Adaptive neuro fuzzy based hybrid force/position control for an industrial robot manipulator.
+\newblock \emph{J Intell Manuf}, 27\penalty0 (6):\penalty0 1299--1308, 2014.
+\newblock \doi{10.1007/s10845-014-0952-1}.
+
+\bibitem[Curtis(2017)]{curtis2017se74}
+C.~P. Curtis.
+\newblock Standards of justice for human being and doing in kim stanley robinson{\textquoteright}s 2312 and c. s. friedman{\textquoteright}s this alien shore.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (2), 2017.
+\newblock \doi{10.16995/olh.114}.
+
+\bibitem[Dai et~al.(2021)Dai, Xu, Hofmann, and Williams]{dai2021liih}
+S.~Dai, W.~Xu, A.~Hofmann, and B.~Williams.
+\newblock An empowerment-based solution to robotic manipulation tasks with sparse rewards.
+\newblock In \emph{Robotics: Science and Systems XVII}. Robotics: Science and Systems Foundation, 2021.
+\newblock \doi{10.15607/rss.2021.xvii.001}.
+
+\bibitem[Fernando and Manning(2017)]{fernando2017ip5n}
+S.~Fernando and A.~Manning.
+\newblock Electromagnetic perturbations of a de sitter black hole in massive gravity.
+\newblock \emph{International Journal of Modern Physics D}, 26\penalty0 (09):\penalty0 1750100, 2017.
+\newblock \doi{10.1142/s0218271817501000}.
+
+\bibitem[Hossain and Savidis(2018)]{hossain2018rugw}
+S.~Hossain and I.~Savidis.
+\newblock Noise constrained optimum selection of supply voltage for {IoT} applications.
+\newblock In \emph{2018 IEEE International Symposium on Circuits and Systems (ISCAS)}, pages 1--5. IEEE, 2018.
+\newblock \doi{10.1109/iscas.2018.8351405}.
+
+\bibitem[Johnson et~al.(2018)Johnson, Nixon, Wang, Wang, Castellanos, Estrada, Ericsson-Gonzalez, Cote, Salgado, Sanchez, et~al.]{johnson2018gjqv}
+D.~B. Johnson, M.~J. Nixon, Y.~Wang, D.~Y. Wang, E.~Castellanos, M.~V. Estrada, P.~I. Ericsson-Gonzalez, C.~H. Cote, R.~Salgado, V.~Sanchez, et~al.
+\newblock Tumor-specific {MHC}-{II} expression drives a unique pattern of resistance to immunotherapy via {LAG}-3/{FCRL6} engagement.
+\newblock \emph{JCI Insight}, 3\penalty0 (24):\penalty0 e120360, 2018.
+\newblock \doi{10.1172/jci.insight.120360}.
+
+\bibitem[King(1978)]{king19783zce}
+W.~R. King.
+\newblock Strategic planning for management information systems.
+\newblock \emph{MIS Q.}, 2\penalty0 (1):\penalty0 27--37, 1978.
+
+\bibitem[Lemler(2010)]{lemler2010wvw6}
+D.~Lemler.
+\newblock Entre {\'e}ternit{\'e} et contingence : la loi chez ma{\"\i}monide: Une {\'e}tude compar{\'e}e du guide des {\'e}gar{\'e}s et du livre de la connaissance.
+\newblock \emph{Yod}, 15:\penalty0 57--91, 2010.
+\newblock \doi{10.4000/yod.671}.
+
+\bibitem[Liu et~al.(2022)Liu, Wang, and Ma]{liu2022lugx}
+T.~Liu, H.~Wang, and M.~Ma.
+\newblock Federated learning for heterogeneous mobile edge device: A client selection game.
+\newblock In \emph{2022 18th International Conference on Mobility, Sensing and Networking (MSN)}, pages 897--902. IEEE, 2022.
+\newblock \doi{10.1109/msn57253.2022.00145}.
+
+\bibitem[{Mu{\~n}oz P{\'e}rez}(2018)]{munozperez2018ctsn}
+C.~{Mu{\~n}oz P{\'e}rez}.
+\newblock Recognizing copies: On the definition of non-distinctiveness.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.271}.
+
+\bibitem[Navarro(2018)]{navarro2018mlvg}
+F.~Navarro.
+\newblock Preservation or conservation? two frameworks on the right to truth in the mexican drug war.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.338}.
+
+\bibitem[Oprisescu and Florea(2012)]{oprisescu20122noe}
+S.~Oprisescu and L.~Florea.
+\newblock Automatic 2d/3d {ToF} image fusion using the intrinsic dimension.
+\newblock In \emph{2012 9th International Conference on Communications (COMM)}, pages 99--102. IEEE, 2012.
+\newblock \doi{10.1109/iccomm.2012.6262563}.
+
+\bibitem[Sheridan and McLaughlin(2014)]{sheridan2014fakw}
+M.~A. Sheridan and K.~A. McLaughlin.
+\newblock Dimensions of early experience and neural development: deprivation and threat.
+\newblock \emph{Trends in Cognitive Sciences}, 18\penalty0 (11):\penalty0 580--585, 2014.
+\newblock \doi{10.1016/j.tics.2014.09.001}.
+
+\bibitem[Yanovsky et~al.(2023)Yanovsky, Tanner, and Akins]{yanovsky2023shkw}
+I.~Yanovsky, A.~Tanner, and A.~Akins.
+\newblock Reconstruction of {ICE} sheet temperature maps using a sparsity-based image deconvolution method.
+\newblock In \emph{IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium}, pages 5661--5664. IEEE, 2023.
+\newblock \doi{10.1109/igarss52108.2023.10283184}.
+
+\bibitem[Zhou et~al.(2017)Zhou, Zhen, Wang, Zhang, Qiu, Wang, Jiang, and Wang]{zhou2017ascw}
+H.-L. Zhou, S.-S. Zhen, J.-X. Wang, C.-J. Zhang, C.~Qiu, S.-M. Wang, X.~Jiang, and X.-Y. Wang.
+\newblock Burden of acute gastroenteritis caused by norovirus in china: A systematic review.
+\newblock \emph{Journal of Infection}, 75\penalty0 (3):\penalty0 216--224, 2017.
+\newblock \doi{10.1016/j.jinf.2017.06.004}.
+
+\end{thebibliography}

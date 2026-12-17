@@ -1,0 +1,9 @@
+\documentclass{article}
+\usepackage[backend=bibtex,style=numeric]{biblatex}
+\addbibresource{refs.bib}
+\begin{document}
+\supercite{alpha} \cite{beta,gamma} \parencite[p.~7]{delta}.
+\cites[see][]{epsilon}[and][3]{zeta} \footcite{eta}.
+\nocite{theta}
+\printbibliography
+\end{document}

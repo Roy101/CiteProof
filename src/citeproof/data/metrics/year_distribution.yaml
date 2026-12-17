@@ -1,0 +1,27 @@
+# Metric definition: docs/STATISTICS.md, metric `year_distribution`.
+key: year_distribution
+name: "Publication years"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per publication year. The bucket is issued.year as a 4-digit zero-padded
+  decimal string, taken from the date/year of the source, never from provider evidence.
+measurement_function: "X = A, breakdown[y] = subjects whose year is y"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts: subjects with a determinable year.
+denominator:
+  id: B
+  description: >-
+    Subjects with a determinable year (B = A, single-valued).
+applicability: >-
+  Always.
+missing_data_policy: >-
+  A subject whose issued view is absent or undetermined is counted in excluded_unknown; there is
+  no 'unknown' bucket. A year later than as_of_date is bucketed as written.
+evidence_dependency: "none"

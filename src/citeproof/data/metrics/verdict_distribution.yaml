@@ -1,0 +1,26 @@
+# Metric definition: docs/STATISTICS.md, metric `verdict_distribution`.
+key: verdict_distribution
+name: "Verification verdicts"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per graded verification verdict.
+measurement_function: "X = A, breakdown[v] = subjects whose verdict is v"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Subjects with a verification result (B = A).
+applicability: >-
+  Subjects with a verification result. Subjects without one (verification did not run) are not
+  applicable. NOT_CHECKED is a bucket.
+missing_data_policy: >-
+  None beyond applicability. UNRESOLVED is a bucket: outcomes are reported as they are.
+evidence_dependency: "provider evidence (through the verification results)"

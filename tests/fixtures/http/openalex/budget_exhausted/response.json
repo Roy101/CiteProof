@@ -1,0 +1,23 @@
+{
+  "body_file": "body.json",
+  "headers": [
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "retry-after",
+      "22570"
+    ],
+    [
+      "x-ratelimit-limit-usd",
+      "0.1"
+    ],
+    [
+      "x-ratelimit-remaining-usd",
+      "0"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:52:06Z",
+  "status": 429
+}

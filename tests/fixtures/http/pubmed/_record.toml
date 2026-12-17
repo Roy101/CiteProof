@@ -1,0 +1,106 @@
+# Recording spec for the PubMed E-utilities fixtures. Live cases are real ESummary
+# answers (keyless, no email, no tool, generic User-Agent). Failure cases are synthetic,
+# derived from the recorded "found" request; the 429 body and headers are a real NCBI answer
+# captured on 2026-12-12 (client IP replaced by the documentation address 192.0.2.1).
+# Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/pubmed/_record.toml --overwrite
+provider = "pubmed"
+output = "tests/fixtures/http/pubmed"
+min_interval_ms = 1000
+max_requests = 6
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "9500320" }
+expect = "found"
+note = "Wakefield 1998: pubtype 'Retracted Publication'; references[] with two 'Retraction in' links, one 'Expression of concern in' and many 'Comment in' links (note 07 section A.4)."
+
+[[case]]
+name = "found_notice"
+kind = "found_notice"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "15016483" }
+expect = "found"
+note = "The 2004 Lancet notice on Wakefield 1998 (PubMed labels it 'Retraction in' from the article; RW/Crossref call it a correction): the notice record itself."
+
+[[case]]
+name = "found_pmc"
+kind = "found_pmc"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "32450107" }
+expect = "found"
+note = "Surgisphere 2020 (retracted): articleids carry the DOI and a PMC id; erratum, expression of concern and retraction links."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "99999999" }
+expect = "not_found"
+not_found_rule = "pubmed.esummary_uid_error@1"
+note = "An unassigned PMID: HTTP 200 JSON with result['99999999'] = {uid, error: 'cannot get document summary'}."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+derive_from = "found"
+expect = "unavailable"
+reason = "rate_limited"
+answers = [{ status = 429, headers = [["content-type", "application/json"], ["retry-after", "2"], ["x-ratelimit-limit", "3"], ["x-ratelimit-remaining", "0"]], body_path = "tests/fixtures/http/pubmed/_bodies/rate_limited_429.json" }]
+note = "Real NCBI 429 (captured 2026-12-12 with 8 parallel keyless requests): JSON {error: 'API rate limit exceeded', api-key: <client IP>, count, limit}, Retry-After 2. The IP is replaced by 192.0.2.1."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+derive_from = "found"
+expect = "unavailable"
+reason = "server_error"
+answers = [{ status = 502, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html>\n<html lang=en>\n<title>Error 502 (Server Error)!!1</title>\n<p><b>502.</b> <ins>That's an error.</ins>\n<p>The server encountered a temporary error and could not complete your request.<p>Please try again in 30 seconds.  <ins>That's all we know.</ins>\n" }]
+note = "E-utilities answers through a Google front end (via: 1.1 google, observed live); a 502 from it is an HTML page. Never parsed."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+derive_from = "found"
+expect = "unavailable"
+reason = "timeout"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout: UNAVAILABLE(timeout), recorded as a transport error."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+derive_from = "found"
+expect = "unavailable"
+reason = "anti_bot"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html><html lang=\"en\"><head><title>Just a moment...</title></head><body><div id=\"challenge-platform\">Checking your browser before accessing ncbi.nlm.nih.gov.</div></body></html>" }]
+note = "NCBI documentation pages were seen behind a browser check (note 07 section A.4); a challenge page served with 200 instead of JSON is UNAVAILABLE(anti_bot) and never parsed."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=UTF-8"]], body_path = "tests/fixtures/http/pubmed/_bodies/drift_types.json" }]
+note = "A document summary whose field types changed (title a list, authors a string): UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "uid_error_unknown"
+kind = "uid_error_unknown"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=UTF-8"]], body_path = "tests/fixtures/http/pubmed/_bodies/uid_error_unknown.json" }]
+note = "A per-uid error other than the documented 'cannot get document summary' is never NOT_FOUND."
+
+[[case]]
+name = "esummaryresult_error"
+kind = "esummaryresult_error"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=UTF-8"]], body_path = "tests/fixtures/http/pubmed/_bodies/esummaryresult_error.json" }]
+note = "A whole-request error body (esummaryresult list instead of result) with HTTP 200: UNAVAILABLE(unexpected_response)."

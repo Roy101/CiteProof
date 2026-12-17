@@ -1,0 +1,26 @@
+This free text before the first entry is an implicit comment.
+
+@String{ acm   = "ACM" }
+@STRING{ jacm  = acm # " Journal" }
+@string(tpami = {IEEE Trans. Pattern Anal. Mach. Intell.})
+@string{ieee = "IEEE"}
+@string{IEEE = "Institute of Electrical and Electronics Engineers"}
+
+@Article{Knuth1974,
+  Author    = {Donald E. Knuth},
+  Title     = "Computer Programming as an Art",
+  Journal   = jacm # { 17} # ", " # "no. 12",
+  Year      = 1974,
+  Month     = dec,
+  Pages     = {667--673},
+  Publisher = acm
+}
+
+@article{He2016,
+  title={Deep Residual Learning for Image Recognition},
+  journal=tpami,
+  year={2016},
+  title={Deep residual learning},
+  url={https://example.org/a_b%20c},
+  doi={10.1000/a%b_c},
+}

@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/xml"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "dblp",
+        "value": "conf/nips/CiteProofDoesNotExist17"
+      },
+      "mode": "identifier_lookup",
+      "provider": "dblp",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "ebd64fc7bdac509e1940e27f8b0f0d770e8c6a2b2fcc035a6042008c79f56ddb",
+  "sanitized_url": "https://dblp.org/rec/conf/nips/CiteProofDoesNotExist17.xml?app=CiteProof_0.1",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/rec/conf/nips/CiteProofDoesNotExist17.xml"
+}

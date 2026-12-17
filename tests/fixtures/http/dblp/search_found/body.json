@@ -1,0 +1,31 @@
+{
+"result":{
+"query":"A Probabilistic* Algorithm* for* k SAT* Based* on Limited* Local* Search* and* Restart* Schöning*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"496.65"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"0"
+},
+"hits":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"@first":"0",
+"hit":[{
+"@score":"15",
+"@id":"7978115",
+"info":{"authors":{"author":{"@pid":"s/UweSchoning","text":"Uwe Schöning"}},"title":"A Probabilistic Algorithm for k -SAT Based on Limited Local Search and Restart.","venue":"Algorithmica","volume":"32","number":"4","pages":"615-623","year":"2002","type":"Journal Articles","access":"closed","key":"journals/algorithmica/Schoning02","doi":"10.1007/S00453-001-0094-7","ee":"https://doi.org/10.1007/s00453-001-0094-7","url":"https://dblp.org/rec/journals/algorithmica/Schoning02"},
+"url":"URL#7978115"
+}
+]
+}
+}
+}

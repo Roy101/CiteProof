@@ -1,0 +1,22 @@
+# Metric definition: docs/STATISTICS.md, metric `bibliography_size`.
+key: bibliography_size
+name: "Bibliography size"
+version: 1.0.0
+unit: entry
+kind: count
+populations:
+  - original_entries
+definition: >-
+  Number of original entries in the analysed bibliography: every record that is not a rendering of
+  another record (docs/STATISTICS.md section 2.1).
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    |E|, the number of original entries.
+applicability: >-
+  Always.
+missing_data_policy: >-
+  None needed: every record is counted, including records with fields of confidence UNKNOWN and
+  label-only PDF references.
+evidence_dependency: "none"

@@ -1,0 +1,301 @@
+\begin{thebibliography}{53}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Banks et~al.(2017)Banks, Weeks, Small, and Melendez]{banks2017s4x2}
+X.~T. Banks, Z.~Weeks, O.~Small, and T.~N. Melendez.
+\newblock On the sample complexity of incremental bloom filter cascades.
+\newblock \emph{Information Systems Frontiers}, 19\penalty0 (4):\penalty0 924--944, 2017.
+
+\bibitem[Bellemare et~al.(2012)Bellemare, Veness, and Bowling]{bellemare2012ijdu}
+Marc~G. Bellemare, Joel Veness, and Michael Bowling.
+\newblock {SKI}: Exposing kernel concurrency bugs through systematic schedule exploration.
+\newblock In \emph{Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States}, pages 2222--2230, 2012.
+
+\bibitem[Blake and Mullin(1975)]{blake1975wagd}
+Ian~F. Blake and Ronald~C. Mullin.
+\newblock \emph{The mathematical theory of coding}.
+\newblock Acad. Press, 1975.
+\newblock ISBN 0121035506.
+
+\bibitem[Bosu and Ofori-Adjei(2000)]{bosu2000hm6g}
+W~K Bosu and D~Ofori-Adjei.
+\newblock An audit of prescribing practices in health care facilities of the wassa west district of ghana.
+\newblock \emph{West African journal of medicine}, 19\penalty0 (4):\penalty0 298--303, 2000.
+
+\bibitem[Burgos-Blondelle et~al.(2021)Burgos-Blondelle, Lancel, and L{\'e}monon-Waxin]{burgosblondelle20212s2f}
+Val{\'e}rie Burgos-Blondelle, Juliette Lancel, and Isabelle L{\'e}monon-Waxin.
+\newblock Introduction - investir le genre en histoire des sciences et des savoirs. pour une histoire plus juste.
+\newblock \emph{Cahiers Fran{\c{c}}ois Vi{\`e}te}, III-11:\penalty0 5--19, 2021.
+\newblock \doi{10.4000/cahierscfv.292}.
+
+\bibitem[{Calabrese, Andrea}(2019)]{calabreseandrea2019baxe}
+{Calabrese, Andrea}.
+\newblock \emph{Morphophonological Investigations. A Theory of {PF}}.
+\newblock 2019.
+
+\bibitem[Cal{\'o} and Khutoryanskiy(2015)]{calo2015ob5r}
+Enrica Cal{\'o} and Vitaliy~V. Khutoryanskiy.
+\newblock Biomedical applications of hydrogels: A review of patents and commercial products.
+\newblock \emph{European Polymer Journal}, 65:\penalty0 252--267, 2015.
+\newblock \doi{10.1007/s10546-014-9987-2}.
+
+\bibitem[Chattopadhyay and Raines(2014)]{chattopadhyay2014d437}
+Sayani Chattopadhyay and Ronald~T. Raines.
+\newblock Review collagen-based biomaterials for wound healing.
+\newblock \emph{Biopolymers}, 101:\penalty0 821--833, 2014.
+\newblock \doi{10.1002/bip.22486}.
+
+\bibitem[Chen and Wen(2011)]{chen201122oa}
+Li~Chen and Yu{-}mei Wen.
+\newblock The role of bacterial biofilm in persistent infections and control strategies.
+\newblock \emph{International Journal of Oral Science}, 3:\penalty0 66--73, 2011.
+\newblock \doi{10.4248/ijos11022}.
+
+\bibitem[Chen et~al.(2015)Chen, Tang, Zhang, Hu, and Liu]{chen2015la7o}
+Shasha Chen, Zheng Tang, Haitao Zhang, Weixin Hu, and Zhihong Liu.
+\newblock Prediction of renal outcomes in patients with crescentic lupus nephritis.
+\newblock \emph{Gastroenterology Research and Practice}, 349\penalty0 (4):\penalty0 298--305, 2015.
+\newblock \doi{10.1097/maj.0000000000000399}.
+
+\bibitem[Danielsen et~al.(2004)Danielsen, Gulliver, and Parker]{danielsen20044iwh}
+Lars~Eirik Danielsen, T.~Aaron Gulliver, and Matthew~G. Parker.
+\newblock A novel link state routing protocol and {TCP} performance investigation in ad hoc networks.
+\newblock \emph{Computer Communications}, 27\penalty0 (2):\penalty0 187--196, 2004.
+
+\bibitem[de~Buyl(2012)]{debuyl20125sny}
+Pierre de~Buyl.
+\newblock Vlasov dynamics of 1d models with long-range interactions, 2012.
+
+\bibitem[Dodemaide et~al.(2019)Dodemaide, Joubert, Merolli, and Hill]{dodemaide2019neju}
+Paul Dodemaide, Lynette Joubert, Mark Merolli, and Nicole Hill.
+\newblock Exploring the therapeutic and nontherapeutic affordances of social media use by young adults with lived experience of self-harm or suicidal ideation: A scoping review.
+\newblock \emph{Cyberpsychology, Behavior, and Social Networking}, 22\penalty0 (10):\penalty0 622--633, 2019.
+\newblock \doi{10.1089/cyber.2018.0678}.
+
+\bibitem[Drago{\c{s}} and T{\u{a}}n{\u{a}}sescu(2010)]{dragos2010nzdu}
+D~Drago{\c{s}} and M~D T{\u{a}}n{\u{a}}sescu.
+\newblock The effect of stress on the defense systems.
+\newblock \emph{Journal of medicine and life}, 3:\penalty0 10--18, 2010.
+
+\bibitem[Dvornik et~al.(2021)Dvornik, Hadji, Derpanis, Garg, and Jepson]{dvornik202167qt}
+Nikita Dvornik, Isma Hadji, Konstantinos~G. Derpanis, Animesh Garg, and Allan~D. Jepson.
+\newblock Drop-{DTW}: Aligning common signal between sequences while dropping outliers, 2021.
+
+\bibitem[Efird et~al.(2025)Efird, Murphy, Zylberberg, and Fyshe]{efird2025lzd4}
+Cory~Daniel Efird, Alex Murphy, Joel Zylberberg, and Alona Fyshe.
+\newblock Finding shared decodable concepts and their negations in the brain.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Elgharably et~al.(2014)Elgharably, Ganesh, Dickerson, Khanna, Abas, Ghatak, Dixit, Bergdall, Roy, and Sen]{elgharably2014xzmf}
+Haytham Elgharably, Kasturi Ganesh, Jennifer Dickerson, Savita Khanna, Motaz Abas, Piya~Das Ghatak, Sriteja Dixit, Valerie Bergdall, Sashwati Roy, and Chandan~K. Sen.
+\newblock A modified collagen gel dressing promotes angiogenesis in a preclinical swine model of chronic ischemic wounds.
+\newblock \emph{Wound Repair and Regeneration}, 22\penalty0 (6):\penalty0 720--729, 2014.
+\newblock \doi{10.1111/wrr.72229}.
+
+\bibitem[Esparza et~al.(2023)Esparza, Mccormick, and Marsh]{esparza202375ha}
+F.~Esparza, N.~L. Mccormick, and H.~Marsh.
+\newblock Revisiting reinforcement learning for lightweight code search.
+\newblock In \emph{2023 14th International Conference on Computing Communication and Networking Technologies (ICCCNT)}, pages 1--25. IEEE, 2023.
+
+\bibitem[Fox et~al.(2010)Fox, Levitt, and Nelson]{fox2010fdki}
+Sharon~E Fox, Pat Levitt, and Charles~A Nelson.
+\newblock How the timing and quality of early experiences influence the development of brain architecture.
+\newblock \emph{Child Development}, 81:\penalty0 28--40, 2010.
+\newblock \doi{10.1111/j.1467-8624.2009.01380.x}.
+
+\bibitem[Ganesh et~al.(2024)Ganesh, Kuo, and Sloan]{ganesh2024xg3v}
+M.~Ganesh, Frances~Y. Kuo, and Ian~H. Sloan.
+\newblock Corrigendum: Quasi{\textendash}monte carlo finite element analysis for wave propagation in heterogeneous random media.
+\newblock \emph{SIAM/ASA Journal on Uncertainty Quantification}, 12\penalty0 (1):\penalty0 212--212, 2024.
+\newblock \doi{10.1137/2-
+3m1624609}.
+
+\bibitem[Haji-Ali and Tempone(2015)]{hajiali2015247n}
+Abdul-Lateef Haji-Ali and Ra{\'u}l Tempone.
+\newblock Multilevel and multi-index monte carlo methods for the {McKean}{\textendash}vlasov equation.
+\newblock \emph{International Journal of Cooperative Information Systems}, 24\penalty0 (04):\penalty0 1550007, 2015.
+\newblock \doi{10.1142/s0218843015500070}.
+
+\bibitem[Hatefi et~al.(2002)Hatefi, Golshani, and Seckin]{hatefi2002dmq3}
+Farid Hatefi, Forouzan Golshani, and Gamze Seckin.
+\newblock Prospects of secure real-time video transmission over {CDPD} networks.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 164--172. Springer Berlin Heidelberg, 2002.
+\newblock ISBN 9783540002895.
+\newblock \doi{10.1007/3-540-36257-6_15}.
+
+\bibitem[Hay et~al.(2006)Hay, Bendeck, Chen, Estrada, Haddix, McLeod, and Mah{\'e}]{hay2006whg3}
+R.~Hay, S.E. Bendeck, S.~Chen, R.~Estrada, A.~Haddix, T.~McLeod, and A.~Mah{\'e}.
+\newblock \emph{Skin Diseases}.
+\newblock The International Bank for Reconstruction and Development/The World Bank, Washington, DC, USA, 2nd ed. edition, 2006.
+
+\bibitem[Hehemann et~al.(2010)Hehemann, Correc, Barbeyron, Helbert, Czjzek, and Michel]{hehemann2010jvqm}
+Jan-Hendrik Hehemann, Ga{\"e}lle Correc, Tristan Barbeyron, William Helbert, Mirjam Czjzek, and Gurvan Michel.
+\newblock Transfer of carbohydrate-active enzymes from marine bacteria to japanese gut microbiota.
+\newblock \emph{Nature}, 464\penalty0 (7290):\penalty0 908--912, 2010.
+\newblock \doi{10.1038/nature-
+08937}.
+
+\bibitem[Hens(2023)]{hens2023w5ht}
+Kristien Hens.
+\newblock \emph{Toevallige ontmoetingen: Bio-ethiek voor een gehavende planeet}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781800648883.
+\newblock \doi{10.11647/obp.0370}.
+
+\bibitem[{Hint, Mati}(1998)]{hintmati1998757h}
+{Hint, Mati}.
+\newblock {WHY} {SYLLABIC} {QUANTITY}? {WHY} {NOT} {THE} {FOOT}?
+\newblock \emph{Linguistica Uralica}, 34:\penalty0 172, 1998.
+\newblock \doi{10.3176/lu.1998.3.03}.
+
+\bibitem[{Hong Qin} et~al.(2000){Hong Qin}, Mandal, and Vemuri]{hongqin2000plpv}
+{Hong Qin}, C.~Mandal, and B.C. Vemuri.
+\newblock Belief updating in multiply sectioned bayesian networks without repeated local propagations.
+\newblock \emph{International Journal of Approximate Reasoning}, 23\penalty0 (1):\penalty0 1--21, 2000.
+
+\bibitem[Hu et~al.(2023)Hu, Tan, Pan, Huang, and Huang]{hu2023abx3}
+Pihe Hu, Yiqin Tan, Ling Pan, Jiatai Huang, and Longbo Huang.
+\newblock {RLx2}.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Kettani(1989)]{kettani1989yu34}
+Omar Kettani.
+\newblock Machine du modele: a -> b, x a decalage maximum (suite).
+\newblock \emph{Bull. dInformatique Approfondie et Appl.}, 24:\penalty0 5--20, 1989.
+
+\bibitem[Koyama et~al.(2009)Koyama, Yamagata, Makino, Arimura, Wada, Nitta, Nihei, Muso, Taguma, Shigematsu, et~al.]{koyama2009vcah}
+A.~Koyama, K.~Yamagata, H.~Makino, Y.~Arimura, T.~Wada, K.~Nitta, H.~Nihei, E.~Muso, Y.~Taguma, H.~Shigematsu, et~al.
+\newblock A nationwide survey of rapidly progressive glomerulonephritis in japan: etiology, prognosis and treatment diversity.
+\newblock \emph{Clinical and Experimental Nephrology}, 13:\penalty0 633--650, 2009.
+\newblock \doi{10.1007/s10157-009-0201-7}.
+
+\bibitem[Lampitt et~al.(2001)Lampitt, Bett, Kiriakoulakis, Popova, Ragueneau, Vangriesheim, and Wolff]{lampitt20013qtd}
+Richard~Stephen Lampitt, Brian~J Bett, Konstadinos Kiriakoulakis, E~E Popova, Olivier Ragueneau, Annick Vangriesheim, and George~A Wolff.
+\newblock Particle flux from sediment trap {PAP}-{XV}, 2001.
+
+\bibitem[Li et~al.(2019)Li, Wang, Wang, Gao, Wei, Huang, Yu, Gan, Wang, Mei, Chen, Hu, Zhang, and Jin]{li2019x74u}
+Chong Li, Jiancheng Wang, Yiguang Wang, Huile Gao, Gang Wei, Yongzhuo Huang, Haijun Yu, Yong Gan, Yongjun Wang, Lin Mei, Huabing Chen, Haiyan Hu, Zhiping Zhang, and Yiguang Jin.
+\newblock Recent progress in drug delivery.
+\newblock \emph{Acta Pharmaceutica Sinica B}, 9\penalty0 (6):\penalty0 1145--1162, 2019.
+\newblock \doi{10.1016/j.apsb.2119.08.003}.
+
+\bibitem[Li et~al.(2018)Li, Deng, Wang, Lv, and Wu]{li2018rn2u}
+Xiali Li, Songting Deng, Song Wang, Zhengyu Lv, and Licheng Wu.
+\newblock Review of small data learning methods.
+\newblock In \emph{2018 IEEE 42nd Annual Computer Software and Applications Conference (COMPSAC)}, pages 106--109. IEEE, 2018.
+\newblock \doi{10.1109/compsac.2018.10212}.
+
+\bibitem[Liu and Nannarelli(2008)]{liu2008eob3}
+Wei Liu and Alberto Nannarelli.
+\newblock Power dissipation in division.
+\newblock In \emph{2008 42nd Asilomar Conference on Signals, Systems and Computers}, pages 1790--1794. IEEE, 2008.
+\newblock \doi{10.1109/acssc.2008.5974735}.
+
+\bibitem[Long et~al.(2011)Long, Castiglioni, Manchanda, and Webster]{long20113ifn}
+Jimin Long, Sara Castiglioni, Kajal Manchanda, and Nicholas J.~G. Webster.
+\newblock Early, transient depletion of plasmacytoid dendritic cells ameliorates autoimmunity in patients with crescentic lupus nephritis.
+\newblock \emph{Stress}, 12\penalty0 (12):\penalty0 38--55, 2011.
+
+\bibitem[Ma(2016)]{ma2016uevx}
+Zhiliang Ma.
+\newblock Introduction.
+\newblock \emph{Computer-Aided Civil and Infrastructure Engineering}, 31\penalty0 (1):\penalty0 3, 2016.
+\newblock \doi{10.1111/mice.12180}.
+
+\bibitem[Marinho et~al.(2012)Marinho, Maia, Andrade, Vidal, Costa, and Werner]{marinho20126sji}
+Fabiana~G. Marinho, Paulo H.~M. Maia, Rossana M.~C. Andrade, Vania M.~P. Vidal, Paulo A.~S. Costa, and Claudia Werner.
+\newblock Safe adaptation in context-aware feature models.
+\newblock In \emph{Proceedings of the 4th International Workshop on Feature-Oriented Software Development - FOSD '12}, pages 54--61. ACM Press, 2012.
+\newblock \doi{10.48550/arxiv.1701.02079}.
+
+\bibitem[Mendelzon et~al.(1997)Mendelzon, Mihaila, and Milo]{mendelzon1997333c}
+Alberto~O. Mendelzon, George~A. Mihaila, and Tova Milo.
+\newblock Querying the world wide web.
+\newblock \emph{International Journal on Digital Libraries}, 1\penalty0 (1):\penalty0 54--67, 1997.
+\newblock \doi{10.1007/s007990050004}.
+
+\bibitem[Nguyen et~al.(2021)Nguyen, Dai, Low, and Jaillet]{nguyen2021yh54}
+Quoc~Phong Nguyen, Zhongxiang Dai, Bryan Kian~Hsiang Low, and Patrick Jaillet.
+\newblock Value-at-risk optimization with gaussian processes, 2021.
+
+\bibitem[Pasandi et~al.(2019)Pasandi, Shafaei, and Pedram]{pasandi2019crfb}
+Ghasem Pasandi, Alireza Shafaei, and Massoud Pedram.
+\newblock {SFQmap}: A technology mapping tool for single flux quantum logic circuits, 2019.
+
+\bibitem[Reynolds et~al.(2023)Reynolds, Claro, Drury, Frank, Gaudio, Gould, Habjan, Huang, Kelbert, Kragh, et~al.]{reynolds2023imig}
+Matthew Reynolds, Andr{\'e}s Claro, Annmarie Drury, Mary Frank, Paola Gaudio, Rebecca~Ruth Gould, Jernej Habjan, Yunte Huang, Eugenia Kelbert, Ulrich~Timme Kragh, et~al.
+\newblock \emph{Prismatic Jane Eyre: Close-Reading a World Novel Across Languages}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781800648425.
+\newblock \doi{10.11647/obp.0319}.
+
+\bibitem[Shahan and {Sheeba Rani}(2020)]{shahan2020tvkw}
+K~A Shahan and J~{Sheeba Rani}.
+\newblock {FPGA} based convolution and memory architecture for convolutional neural network.
+\newblock In \emph{2020 33rd International Conference on VLSI Design and 2020 19th International Conference on Embedded Systems (VLSID)}, pages 183--188. IEEE, 2020.
+\newblock \doi{10.1109/vlsid49098.2020.00049}.
+
+\bibitem[Spathas and Alexiadou(2023)]{spathas2023wz6f}
+Giorgos Spathas and Artemis Alexiadou.
+\newblock On the source of proportionality in nominal measurement: evidence from greek.
+\newblock \emph{Glossa: a journal of general linguistics}, 43\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.5862}.
+
+\bibitem[Sunabacka(2009)]{sunabacka2009dsew}
+Karen Sunabacka.
+\newblock Electroacoustic music studies network 2008: Musique concr{\`e}te{\textemdash}60 years later.
+\newblock \emph{Computer Music Journal}, 33\penalty0 (1):\penalty0 70--73, 2009.
+\newblock \doi{10.1162/comj.2009.33.1.70}.
+
+\bibitem[Swanson et~al.(2020)Swanson, Ledesma, and Bright]{swanson2020fj4c}
+U.~Swanson, T.~Ledesma, and V.~C. Bright.
+\newblock The ethics of religious dissent: the periodical press in castile, 1815-1848.
+\newblock \emph{Memory \& Cognition}, 26\penalty0 (4):\penalty0 370--388, 2020.
+
+\bibitem[Uehara et~al.(2023)Uehara, Kato, and Yasui]{uehara2023urgd}
+Masatoshi Uehara, Masahiro Kato, and Shota Yasui.
+\newblock Off-policy evaluation and learning for external validity under a covariate shift.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2023.
+
+\bibitem[Verstraete et~al.(2017)Verstraete, {Van den Berghe}, and Vanhorebeek]{verstraete2017uaj4}
+S.~Verstraete, G.~{Van den Berghe}, and I.~Vanhorebeek.
+\newblock What{\textquoteright}s new in the long-term neurodevelopmental outcome of critically ill children.
+\newblock \emph{Intensive Care Medicine}, 44:\penalty0 649--651, 2017.
+\newblock \doi{10.1007/s00134-017-4968-9}.
+
+\bibitem[{Vijayalakshmi Pai} and Michel(2012)]{vijayalakshmipai2012edrq}
+G.A. {Vijayalakshmi Pai} and Thierry Michel.
+\newblock {INTEGRATED} {METAHEURISTIC} {OPTIMIZATION} {OF} 130{\textendash}30 {INVESTMENT}{-}{STRATEGY}{-}{BASED} {LONG}{\textendash}{SHORT} {PORTFOLIOS}.
+\newblock \emph{Intelligent Systems in Accounting, Finance and Management}, 19\penalty0 (1):\penalty0 43--74, 2012.
+\newblock \doi{10.1002/isaf.335}.
+
+\bibitem[Weimann et~al.(2022)Weimann, Schlieter, and Brendel]{weimann2022pzke}
+Thure~Georg Weimann, Hannes Schlieter, and Alfred~Benedikt Brendel.
+\newblock Virtual coaches: Background, theories, and future research directions.
+\newblock \emph{Business \& Information Systems Engineering}, 64\penalty0 (4):\penalty0 515--528, 2022.
+\newblock \doi{10.1007/s00204-014-1447-8}.
+
+\bibitem[{World Health Organization}(2018)]{worldhealthorganizat2018rfvn}
+{World Health Organization}.
+\newblock \emph{Noncommunicable Diseases Country Profiles 2018}.
+\newblock World Health Organization, Geneva, Switzerland, 2018.
+
+\bibitem[Xu et~al.(2025)Xu, Hu, Abousamra, Li, and Chen]{xu2025j37e}
+Meilong Xu, Xiaoling Hu, Shahira Abousamra, Chen Li, and Chao Chen.
+\newblock {MATCH}: Multi-faceted adaptive topo-consistency for semi-supervised histopathology segmentation, 2025.
+
+\bibitem[{Zhian N. Kamvar} et~al.(2024){Zhian N. Kamvar}, brookjon, {Javier F. Tabima}, {Jonah Brooks}, {Brian Knaus}, {Niklaus Grunwald}, {Zachary Foster}, {Dave Fol}, {Jim Hester}, {Fr{\'e}d{\'e}ric Chevalier}, {Dar{\'\i}o Here{\~n}{\'u}}, {Katrin Leinweber}, {Klaus Schliep}, and Robin]{zhiannkamvar2024d6n2}
+{Zhian N. Kamvar}, brookjon, {Javier F. Tabima}, {Jonah Brooks}, {Brian Knaus}, {Niklaus Grunwald}, {Zachary Foster}, {Dave Fol}, {Jim Hester}, {Fr{\'e}d{\'e}ric Chevalier}, {Dar{\'\i}o Here{\~n}{\'u}}, {Katrin Leinweber}, {Klaus Schliep}, and Robin.
+\newblock grunwaldlab/poppr: v.2.9.6, 2024.
+
+\bibitem[Zouboulis et~al.(2000)Zouboulis, Derumeaux, Decroix, Maciejewska-Udziela, Cambazard, and Stuhlert]{zouboulis2000vxlw}
+CH.C. Zouboulis, L.~Derumeaux, J.~Decroix, B.~Maciejewska-Udziela, F.~Cambazard, and A.~Stuhlert.
+\newblock A multicentre, single-blind, randomized comparison of a fixed clindamycin phosphate/tretinoin gel formulation (velac) applied once daily and a clindamycin lotion formulation (dalacin t) applied twice daily in the topical treatment of acne vulgaris.
+\newblock \emph{British Journal of Dermatology}, 143:\penalty0 498--505, 2000.
+\newblock \doi{10.1111/j.1365-2133.2000.03701.x}.
+
+\end{thebibliography}

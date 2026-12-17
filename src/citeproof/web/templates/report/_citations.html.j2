@@ -1,0 +1,49 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="citations" aria-labelledby="citations-title">
+<h2 id="citations-title">Citations</h2>
+{% if view.citations %}
+<div class="table-wrap">
+<table>
+<caption>Citations in the manuscript</caption>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Found by</th><th scope="col">Command</th><th scope="col">Keys or labels</th><th scope="col">Resolves to</th><th scope="col">Context</th></tr>
+</thead>
+<tbody>
+{% for row in view.citations %}
+{% set occ = row.citation %}
+<tr>
+<th scope="row" class="mono">{{ ui.text_or_none(row.location) }}</th>
+<td>{{ occ.via | humanize }}</td>
+<td>{{ ui.key(occ.command) }}</td>
+<td class="mono">{{ (occ.keys or occ.labels) | join(", ") }}</td>
+<td>{% for t in row.targets %}{% if not loop.first %}, {% endif %}{{ ui.ref(t) }}{% else %}<span class="muted">unresolved</span>{% endfor %}</td>
+<td>{{ occ.context }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No citations were read: the inputs contain no manuscript, or it cites nothing.") }}
+{% endif %}
+{% if view.links %}
+<div class="table-wrap">
+<table>
+<caption>Bibliography entries aligned with printed references</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Printed reference</th><th scope="col">Method</th><th scope="col">Confidence</th></tr>
+</thead>
+<tbody>
+{% for row in view.links %}
+<tr>
+<th scope="row">{{ ui.ref(row.left) }}</th>
+<td>{{ ui.ref(row.right) }}</td>
+<td>{{ row.link.method | humanize }}</td>
+<td>{{ row.link.uncertainty.confidence.value }}{% if row.link.uncertainty.reasons %} <span class="muted mono">({{ row.link.uncertainty.reasons | join(", ") }})</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</section>

@@ -1,0 +1,117 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[ANSCOMBE and KOENIGSMANN(2014)]{anscombe2014xyyz}
+W.~ANSCOMBE and J.~KOENIGSMANN.
+\newblock {AN} {EXISTENTIAL} {\ensuremath{\varnothing}}-{DEFINITION} {OF} {IN}.
+\newblock \emph{The Journal of Symbolic Logic}, 79\penalty0 (4):\penalty0 1336--1343, 2014.
+\newblock \doi{10.1017/jsl.2014.27}.
+
+\bibitem[Baker and Vinokurova(2010)]{baker201067kh}
+M.~C. Baker and N.~Vinokurova.
+\newblock Two modalities of case assignment: case in sakha.
+\newblock \emph{Natural Language \& Linguistic Theory}, 28\penalty0 (3):\penalty0 593--642, 2010.
+\newblock \doi{10.1007/s11049-010-9105-1}.
+
+\bibitem[Bellucci and Tiwari(2010)]{bellucci20103i2o}
+S.~Bellucci and B.~N. Tiwari.
+\newblock On the microscopic perspective of black branes thermodynamic geometry.
+\newblock \emph{Entropy}, 12\penalty0 (10):\penalty0 2097--2143, 2010.
+\newblock \doi{10.3390/e12102097}.
+
+\bibitem[Carston and Noh(1996)]{carston1996jber}
+R.~Carston and E.-J. Noh.
+\newblock A truth-functional account of metalinguistic negation, with evidence from korean.
+\newblock \emph{Language Sciences}, 18\penalty0 (1-2):\penalty0 485--504, 1996.
+\newblock \doi{10.1016/0388-0001(96)00031-9}.
+
+\bibitem[Daugherty et~al.(2008)Daugherty, Li, and Biocca]{daugherty2008rkr4}
+T.~Daugherty, H.~Li, and F.~Biocca.
+\newblock Consumer learning and the effects of virtual experience relative to indirect and direct product experience.
+\newblock \emph{Psychology \& Marketing}, 25\penalty0 (7):\penalty0 568--586, 2008.
+\newblock \doi{10.1002/mar.20225}.
+
+\bibitem[Golovnev and Smirnov(2017)]{golovnev2017xerc}
+A.~Golovnev and F.~Smirnov.
+\newblock Dealing with ghost-free massive gravity without explicit square roots of matrices.
+\newblock \emph{Physics Letters B}, 770:\penalty0 209--212, 2017.
+\newblock \doi{10.1016/j.physletb.2017.04.058}.
+
+\bibitem[Guo et~al.(2024)Guo, Yi, and Wang]{guo20246nlz}
+H.~Guo, G.~Y. Yi, and B.~Wang.
+\newblock Learning from noisy labels via conditional distributionally robust optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Jin et~al.(2025)Jin, Jin, Li, Zou, and Yu]{jin2025hkrt}
+X.~Jin, R.~Jin, B.~Li, D.~Zou, and W.~Yu.
+\newblock {PlanarGS}: High-fidelity indoor 3d gaussian splatting guided by vision-language planar priors.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Koyama et~al.(2016)Koyama, Kino, Giroletti, Doi, Giovannini, Orienti, Hada, Ros, Niinuma, Nagai, Savolainen, Krichbaum, and P{\'e}rez-Torres]{koyama2016zfmj}
+S.~Koyama, M.~Kino, M.~Giroletti, A.~Doi, G.~Giovannini, M.~Orienti, K.~Hada, E.~Ros, K.~Niinuma, H.~Nagai, T.~Savolainen, T.~P. Krichbaum, and M.~{\'A}. P{\'e}rez-Torres.
+\newblock Discovery of off-axis jet structure of tev blazar mrk 501 with mm-vlbi.
+\newblock \emph{Astronomy \& Astrophysics}, 586:\penalty0 A113, 2016.
+\newblock \doi{10.1051/0004-6361/201526541}.
+
+\bibitem[Liao et~al.(2005)Liao, Fox, and Kautz]{liao2005usil}
+L.~Liao, D.~Fox, and H.~A. Kautz.
+\newblock Location-based activity recognition.
+\newblock In \emph{Advances in Neural Information Processing Systems 18 [Neural Information Processing Systems, NIPS 2005, December 5-8, 2005, Vancouver, British Columbia, Canada]}, pages 787--794, 2005.
+
+\bibitem[Libera(2016)]{libera2016ff6o}
+A.~d. Libera.
+\newblock Histoire de la philosophie m{\'e}di{\'e}vale.
+\newblock \emph{L{\textquoteright}annuaire du Coll{\`e}ge de France}, 115:\penalty0 653--672, 2016.
+\newblock \doi{10.4000/annuaire-cdf.12580}.
+
+\bibitem[Morioka et~al.(2022)Morioka, Kwan, Okabe, and McLafferty]{morioka2022rhqu}
+W.~Morioka, M.~Kwan, A.~Okabe, and S.~L. McLafferty.
+\newblock A statistical method for analyzing agglomeration zones of co{-}location between diverse facilities on a street network.
+\newblock \emph{Transactions in GIS}, 26\penalty0 (6):\penalty0 2536--2557, 2022.
+\newblock \doi{10.1111/tgis.12969}.
+
+\bibitem[Palamidessi(2001)]{palamidessi20014vy6}
+C.~Palamidessi.
+\newblock Foreword.
+\newblock \emph{Theoretical Computer Science}, 253\penalty0 (2):\penalty0 153, 2001.
+\newblock \doi{10.1016/s0304-3975(00)00092-x}.
+
+\bibitem[Rupp et~al.(2017)Rupp, Sweetman, Sosa, Smither, and McConnell]{rupp2017wbqm}
+M.~A. Rupp, R.~Sweetman, A.~E. Sosa, J.~A. Smither, and D.~S. McConnell.
+\newblock Searching for affective and cognitive restoration: Examining the restorative effects of casual video game play.
+\newblock \emph{Human Factors: The Journal of the Human Factors and Ergonomics Society}, 59\penalty0 (7):\penalty0 1096--1107, 2017.
+\newblock \doi{10.1177/0018720817715360}.
+
+\bibitem[S{\ae}b{\o}(2015)]{saebo2015kjtt}
+K.~J. S{\ae}b{\o}.
+\newblock {\textquotedblleft}how{\textquotedblright} questions and the manner{\textendash}method distinction.
+\newblock \emph{Synthese}, 193\penalty0 (10):\penalty0 3169--3194, 2015.
+\newblock \doi{10.1007/s11229-015-0924-9}.
+
+\bibitem[Stuedi et~al.(2012)Stuedi, Trivedi, and Metzler]{stuedi2012vd3c}
+P.~Stuedi, A.~Trivedi, and B.~Metzler.
+\newblock Wimpy nodes with 10gbe: Leveraging one-sided operations in soft-{RDMA} to boost memcached.
+\newblock In \emph{Proceedings of the 2012 USENIX Annual Technical Conference, USENIX ATC 2012, Boston, MA, USA, June 13-15, 2012}, pages 347--353, 2012.
+
+\bibitem[Summers and Summers(1989)]{summers1989fnhu}
+J.~E. Summers and E.~G. Summers.
+\newblock The computerized cataloguing of historic watercraft: A case study in information retrieval in museology.
+\newblock \emph{JASIS}, 40\penalty0 (4):\penalty0 253--261, 1989.
+
+\bibitem[Vogiatzis et~al.(2008)Vogiatzis, Torr, Seitz, and Cipolla]{vogiatzis20084iit}
+G.~Vogiatzis, P.~H.~S. Torr, S.~M. Seitz, and R.~Cipolla.
+\newblock Reconstructing relief surfaces.
+\newblock \emph{Image and Vision Computing}, 26\penalty0 (3):\penalty0 397--404, 2008.
+\newblock \doi{10.1016/j.imavis.2007.01.006}.
+
+\bibitem[White et~al.(2009)White, Maude, Pongtavornpinyo, Saralamba, Aguas, {Van Effelterre}, Day, and White]{white2009duv3}
+L.~J. White, R.~J. Maude, W.~Pongtavornpinyo, S.~Saralamba, R.~Aguas, T.~{Van Effelterre}, N.~P. Day, and N.~J. White.
+\newblock The role of simple mathematical models in malaria elimination strategy design.
+\newblock \emph{Malar J}, 8\penalty0 (1):\penalty0 212, 2009.
+\newblock \doi{10.1186/1475-2875-8-212}.
+
+\end{thebibliography}

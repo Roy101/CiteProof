@@ -1,0 +1,155 @@
+{
+  "ACM-Reference-Format": [
+    {
+      "key": "goedel2020",
+      "label": "G{\\\"o}del et~al\\mbox{.}(2020)",
+      "text": "Kurt Gödel, José Müller, and Seán O'Brien. 2020. On Bayesian Inference for 𝒪(n log n) Sorting & Search. In Proceedings of the 12th International Conference on Learning Representations (ICLR). Springer, 101–115. doi:10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": "Knuth(1984)",
+      "text": "Donald E. Knuth. 1984. The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "Vaswani et~al\\mbox{.}(2017)",
+      "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention Is All You Need. Advances in Neural Information Processing Systems 30 (2017), 5998–6008."
+    }
+  ],
+  "IEEEtran": [
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in Neural Information Processing Systems, vol. 30, pp. 5998–6008, 2017."
+    },
+    {
+      "key": "goedel2020",
+      "label": null,
+      "text": "K. Gödel, J. Müller, and S. O'Brien, “On Bayesian inference for 𝒪(n log n) sorting & search,” in Proceedings of the 12th International Conference on Learning Representations (ICLR). Springer, 2020, pp. 101–115."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "text": "D. E. Knuth, The TeXbook. Reading, MA: Addison-Wesley, 1984."
+    }
+  ],
+  "apacite": [
+    {
+      "key": "goedel2020",
+      "label": "\\protect \\citeauthoryear {G{\\\"o}del, M{\\\"u}ller\\BCBL {}\\ \\BBA {} O'Brien}{G{\\\"o}del\\ \\protect \\BOthers {.}}{{\\protect \\APACyear {2020}}}",
+      "text": "Gödel, K., Müller, J., & O'Brien, S. (2020). On Bayesian inference for 𝒪(n log n) sorting & search. In Proceedings of the 12th international conference on learning representations (ICLR) (pp. 101–115). Springer. doi:10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": "\\protect \\citeauthoryear {Knuth}{Knuth}{{\\protect \\APACyear {1984}}}",
+      "text": "Knuth, D. E. (1984). The TeXbook. Reading, MA Addison-Wesley."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "\\protect \\citeauthoryear {Vaswani\\ \\protect \\BOthers {.}}{Vaswani\\ \\protect \\BOthers {.}}{{\\protect \\APACyear {2017}}}",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., … Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998–6008."
+    }
+  ],
+  "apalike": [
+    {
+      "key": "goedel2020",
+      "label": "G{\\\"o}del et~al., 2020",
+      "text": "Gödel, K., Müller, J., and O'Brien, S. (2020). On Bayesian inference for 𝒪(n log n) sorting & search. In Proceedings of the 12th International Conference on Learning Representations (ICLR), pages 101–115. Springer."
+    },
+    {
+      "key": "knuth1984",
+      "label": "Knuth, 1984",
+      "text": "Knuth, D. E. (1984). The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "Vaswani et~al., 2017",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., and Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008."
+    }
+  ],
+  "elsarticle-harv": [
+    {
+      "key": "goedel2020",
+      "label": "{G{\\\"o}del et~al.(2020)G{\\\"o}del, M{\\\"u}ller and O'Brien}",
+      "text": "Gödel, K., Müller, J., O'Brien, S., 2020. On Bayesian inference for 𝒪(n log n) sorting & search, in: Proceedings of the 12th International Conference on Learning Representations (ICLR), Springer. pp. 101–115. doi:10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": "{Knuth(1984)}",
+      "text": "Knuth, D.E., 1984. The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "{Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin}",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I., 2017. Attention is all you need. Advances in Neural Information Processing Systems 30, 5998–6008."
+    }
+  ],
+  "elsarticle-num": [
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, I. Polosukhin, Attention is all you need, Advances in Neural Information Processing Systems 30 (2017) 5998–6008."
+    },
+    {
+      "key": "goedel2020",
+      "label": null,
+      "text": "K. Gödel, J. Müller, S. O'Brien, On Bayesian inference for 𝒪(n log n) sorting & search, in: Proceedings of the 12th International Conference on Learning Representations (ICLR), Springer, 2020, pp. 101–115. doi:10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "text": "D. E. Knuth, The TeXbook, Addison-Wesley, Reading, MA, 1984."
+    }
+  ],
+  "plainnat": [
+    {
+      "key": "goedel2020",
+      "label": "G{\\\"o}del et~al.(2020)G{\\\"o}del, M{\\\"u}ller, and O'Brien",
+      "text": "Kurt Gödel, José Müller, and Seán O'Brien. On Bayesian inference for 𝒪(n log n) sorting & search. In Proceedings of the 12th International Conference on Learning Representations (ICLR), pages 101–115. Springer, 2020. doi:10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": "Knuth(1984)",
+      "text": "Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin",
+      "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30: 5998–6008, 2017."
+    }
+  ],
+  "splncs04": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "text": "Gödel, K., Müller, J., O'Brien, S.: On Bayesian inference for 𝒪(n log n) sorting & search. In: Proceedings of the 12th International Conference on Learning Representations (ICLR). pp. 101–115. Springer (2020). doi:10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "text": "Knuth, D.E.: The TeXbook. Addison-Wesley, Reading, MA (1984)"
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I.: Attention is all you need. Advances in Neural Information Processing Systems 30, 5998–6008 (2017)"
+    }
+  ],
+  "vancouver": [
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "text": "Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, et al. Attention Is All You Need. Advances in Neural Information Processing Systems. 2017;30:5998-6008."
+    },
+    {
+      "key": "goedel2020",
+      "label": null,
+      "text": "Gödel K, Müller J, O'Brien S. On Bayesian Inference for 𝒪(n log n) Sorting & Search. In: Proceedings of the 12th International Conference on Learning Representations (ICLR). Springer; 2020. p. 101-15."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "text": "Knuth DE. The TeXbook. Reading, MA: Addison-Wesley; 1984."
+    }
+  ]
+}

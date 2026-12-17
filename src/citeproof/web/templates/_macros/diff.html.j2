@@ -1,0 +1,47 @@
+{#- Field diffs and token diffs. Removed text is struck through and marked "-", added text is
+underlined and marked "+", so the change reads without colour. -#}
+
+{% macro field_change(before, after) -%}
+<div class="diff mono">
+{% if before is not none %}
+<span class="sign diff-del" aria-hidden="true">-</span><del><span class="visually-hidden">removed: </span>{{ before }}</del>
+{% endif %}
+{% if after is not none %}
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>{{ after }}</ins>
+{% endif %}
+</div>
+{%- endmacro %}
+
+{#- The value of an issue: a diff only when the issue proposes a value (expected); a value
+that is only reported (e.g. a field the style does not print) is shown as written, never as a
+deletion. -#}
+{#- A change of a BibTeX value, shown without the outer delimiting braces. -#}
+{% macro value_change(before, after) -%}
+{% set shown = before | field_texts(after) %}
+{{ field_change(shown[0], shown[1]) }}
+{%- endmacro %}
+
+{% macro issue_change(original, expected) -%}
+{% if expected is not none %}
+{{ value_change(original, expected) }}
+{% elif original is not none %}
+<div class="muted">As written: <span class="mono">{{ original | field_text }}</span></div>
+{% endif %}
+{%- endmacro %}
+
+{% macro token_ops(ops) -%}
+<span class="tokens mono">
+{%- for op in ops -%}
+{% if op.op == "equal" -%}
+{{ op.expected }}
+{%- elif op.op == "replace" -%}
+<del>{{ op.expected }}</del> <ins>{{ op.actual }}</ins>
+{%- elif op.op == "delete" -%}
+<del>{{ op.expected }}</del>
+{%- else -%}
+<ins>{{ op.actual }}</ins>
+{%- endif %}
+{%- if not loop.last %} {% endif -%}
+{%- endfor -%}
+</span>
+{%- endmacro %}

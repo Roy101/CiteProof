@@ -1,0 +1,31 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 2,
+ "queries": [
+  "https://export.arxiv.org/api/query?search_query=cat%3Ahep-ex%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.CO%20AND%20submittedDate%3A%5B201301010000%20TO%20201312312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.mtrl-sci%20AND%20submittedDate%3A%5B201701010000%20TO%20201712312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.NT%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.PR%20AND%20submittedDate%3A%5B201301010000%20TO%20201312312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.flu-dyn%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Anucl-ex%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.stat-mech%20AND%20submittedDate%3A%5B201201010000%20TO%20201212312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.SR%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aquant-ph%20AND%20submittedDate%3A%5B201901010000%20TO%20201912312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=au%3A%22CMS%20Collaboration%22%20AND%20submittedDate%3A%5B201701010000%20TO%20201712312359%5D&start=0&max_results=40&sortBy=submittedDate&sortOrder=ascending"
+ ],
+ "request_failures": [],
+ "requests_sent": 135,
+ "skipped": [
+  [
+   "doi:10.26421/qic19.15-16",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5445/ir/1000064004",
+   "no open registry record (DataCite)"
+  ]
+ ],
+ "source": "physics-arxiv",
+ "works": 166
+}

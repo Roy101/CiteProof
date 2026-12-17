@@ -1,0 +1,20 @@
+% Vancouver (medical) numeric style, one column, without hyperref.
+% The default OT1 font encoding is kept on purpose: accented letters are drawn as a base
+% glyph plus a separate accent glyph, which the char normalizer has to compose.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\title{References in the Vancouver Style}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+Research findings are often false~\cite{ioannidis2005why}, which motivates the FAIR
+principles~\cite{wilkinson2016fair}. Protein structure prediction~\cite{jumper2021highly}
+and deep learning~\cite{lecun2015deep} are examples. Older work~\cite{shannon1948mathematical,hochreiter1997long}
+and a book~\cite{goossens1994companion} are also cited, as is~\cite{mueller2020robust}.
+\lipsum[1-2]
+\bibliographystyle{vancouver}
+\bibliography{refs}
+\end{document}

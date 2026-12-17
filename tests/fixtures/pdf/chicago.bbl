@@ -1,0 +1,43 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{Fellegi and Sunter}{Fellegi and
+  Sunter}{1969}]{fellegi1969theory}
+Fellegi, I.~P. and A.~B. Sunter (1969).
+\newblock A theory for record linkage.
+\newblock {\em Journal of the American Statistical Association\/}~{\em
+  64\/}(328), 1183--1210.
+
+\bibitem[\protect\citeauthoryear{Goossens, Mittelbach, and Samarin}{Goossens
+  et~al.}{1994}]{goossens1994companion}
+Goossens, M., F.~Mittelbach, and A.~Samarin (1994).
+\newblock {\em The {\LaTeX} Companion}.
+\newblock Reading, MA: Addison-Wesley.
+
+\bibitem[\protect\citeauthoryear{Hochreiter and Schmidhuber}{Hochreiter and
+  Schmidhuber}{1997}]{hochreiter1997long}
+Hochreiter, S. and J.~Schmidhuber (1997).
+\newblock Long short-term memory.
+\newblock {\em Neural Computation\/}~{\em 9\/}(8), 1735--1780.
+
+\bibitem[\protect\citeauthoryear{Knuth}{Knuth}{1984}]{knuth1984literate}
+Knuth, D.~E. (1984).
+\newblock Literate programming.
+\newblock {\em The Computer Journal\/}~{\em 27\/}(2), 97--111.
+
+\bibitem[\protect\citeauthoryear{Lamport}{Lamport}{1994}]{lamport1994latex}
+Lamport, L. (1994).
+\newblock {\em {\LaTeX}: A Document Preparation System\/} (2nd ed.).
+\newblock Reading, MA: Addison-Wesley.
+
+\bibitem[\protect\citeauthoryear{LeCun, Bengio, and Hinton}{LeCun
+  et~al.}{2015}]{lecun2015deep}
+LeCun, Y., Y.~Bengio, and G.~Hinton (2015).
+\newblock Deep learning.
+\newblock {\em Nature\/}~{\em 521\/}(7553), 436--444.
+
+\bibitem[\protect\citeauthoryear{Shannon}{Shannon}{1948}]{shannon1948mathematical}
+Shannon, C.~E. (1948).
+\newblock A mathematical theory of communication.
+\newblock {\em Bell System Technical Journal\/}~{\em 27\/}(3), 379--423.
+
+\end{thebibliography}

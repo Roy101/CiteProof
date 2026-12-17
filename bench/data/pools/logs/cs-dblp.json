@@ -1,0 +1,29 @@
+{
+ "inputs_sha256": {
+  "dblp.dtd": "2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6",
+  "dblp.xml.gz": "31486f93f3b82f1373f4aa9cdfeb7b2bdb0ac2f9fc3875e5066e607724585400"
+ },
+ "queries": [],
+ "request_failures": [],
+ "requests_sent": 391,
+ "skipped": [
+  [
+   "dblp:conf/coco/DwivediM019",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:conf/esa/MandeW23",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2006-07273",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/ijinfoman/Hills04",
+   "no open registry record (Crossref)"
+  ]
+ ],
+ "source": "cs-dblp",
+ "works": 526
+}

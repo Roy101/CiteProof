@@ -1,0 +1,46 @@
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+<section class="section" id="issues" aria-labelledby="issues-title">
+<h2 id="issues-title">Issues</h2>
+{% if view.issues %}
+<p class="section-intro">Most serious first; suppressed issues are listed last.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Severity</th>
+<th scope="col">Rule</th>
+<th scope="col">Message</th>
+<th scope="col">Reference</th>
+<th scope="col">Field</th>
+<th scope="col">Location</th>
+<th scope="col">Baseline</th>
+<th scope="col">Suppression</th>
+</tr>
+</thead>
+<tbody>
+{% for row in view.issues %}
+{% set issue = row.issue %}
+<tr>
+<td>{{ ui.severity(issue.severity) }}</td>
+<th scope="row" class="mono nowrap">{{ issue.rule_id }}</th>
+<td class="wide">{{ issue.message }}
+{{ diff.issue_change(issue.original, issue.expected) -}}
+{% if issue.evidence %}<div class="muted">Evidence: {{ ui.evidence(issue.evidence, evidence_base) }}</div>{% endif %}
+</td>
+<td>{% if row.ref %}{{ ui.ref(row.ref) }}{% elif issue.key %}{{ ui.key(issue.key) }}{% else %}<span class="muted">document</span>{% endif %}</td>
+<td class="nowrap">{{ ui.key(issue.field) }}</td>
+<td class="mono nowrap">{{ ui.text_or_none(row.location) }}</td>
+<td>{% if issue.baseline_state %}{{ issue.baseline_state | baseline_label }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td>{% if row.suppressed %}Suppressed{% else %}<span class="muted">Active</span>{% endif %}{% for s in issue.suppressions or () %}<div class="muted">{{ s.kind.value }}, {{ s.status.value }}: {{ s.justification }}</div>{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% elif view.ran("rules") %}
+{{ ui.empty("No rule reported an issue.") }}
+{% else %}
+{{ ui.empty("The rule stage did not run for this command.") }}
+{% endif %}
+</section>

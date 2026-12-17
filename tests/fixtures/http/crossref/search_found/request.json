@@ -1,0 +1,47 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "query.bibliographic",
+      "Deep Residual Learning for Image Recognition He Zhang Ren 2016"
+    ],
+    [
+      "rows",
+      "10"
+    ],
+    [
+      "select",
+      "DOI,ISBN,ISSN,article-number,author,container-title,issue,issued,page,posted,published,published-online,published-print,publisher,relation,short-container-title,subtitle,title,type,update-to,updated-by,volume"
+    ]
+  ],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [
+        "He",
+        "Zhang",
+        "Ren"
+      ],
+      "identifier": null,
+      "mode": "search",
+      "provider": "crossref",
+      "title": "Deep Residual Learning for Image Recognition",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": 2016
+    }
+  ],
+  "request_fingerprint": "5fb405c4b4f5ee69e9f1d09bb98c58ae058c283e0d1f28d1a46136fc835c0e85",
+  "sanitized_url": "https://api.crossref.org/works?query.bibliographic=Deep+Residual+Learning+for+Image+Recognition+He+Zhang+Ren+2016&rows=10&select=DOI%2CISBN%2CISSN%2Carticle-number%2Cauthor%2Ccontainer-title%2Cissue%2Cissued%2Cpage%2Cposted%2Cpublished%2Cpublished-online%2Cpublished-print%2Cpublisher%2Crelation%2Cshort-container-title%2Csubtitle%2Ctitle%2Ctype%2Cupdate-to%2Cupdated-by%2Cvolume",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works"
+}

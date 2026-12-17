@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<dblp>
+<article key="journals/corr/VaswaniSPUJGKP17" publtype="informal" mdate="2026-10-01">
+<author>Ashish Vaswani</author>
+<author>Noam Shazeer</author>
+<author>Niki Parmar</author>
+<author>Jakob Uszkoreit</author>
+<author>Llion Jones</author>
+<author>Aidan N. Gomez</author>
+<author orcid="0000-0003-1092-6010">Lukasz Kaiser</author>
+<author>Illia Polosukhin</author>
+<title>Attention Is All You Need.</title>
+<year>2017</year>
+<volume>abs/1706.03762</volume>
+<journal>CoRR</journal>
+<ee type="oa">https://doi.org/10.48550/arXiv.1706.03762</ee>
+<url>db/journals/corr/corr1706.html#VaswaniSPUJGKP17</url>
+</article></dblp>

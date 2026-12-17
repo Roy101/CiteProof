@@ -1,0 +1,32 @@
+# Metric definition: docs/STATISTICS.md, metric `venue_distribution`.
+key: venue_distribution
+name: "Venues"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per normalized venue (journal, proceedings or e-print server). The venue key
+  folds the journal (journaltitle, else journal) of an article or the booktitle of an
+  inproceedings, incollection or inbook, and replaces a listed abbreviation by its folded full
+  title. Another type without a container field but with eprinttype/archiveprefix or an arXiv
+  identifier gets the bucket eprint:<server>.
+measurement_function: "X = A, breakdown[v] = subjects whose venue key is v"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Applicable subjects with a determinable venue (B = A).
+applicability: >-
+  The type has a container field (article, inproceedings, incollection, inbook), or it is an
+  e-print without a container. Other types are not applicable.
+missing_data_policy: >-
+  An applicable subject whose venue field is absent or undetermined, or whose entry type is
+  undetermined, is counted in excluded_unknown. Abbreviations that are not in the venue lists stay
+  separate buckets.
+evidence_dependency: "venue abbreviation lists (data/venues, hash in versions.data)"

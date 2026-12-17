@@ -1,0 +1,31 @@
+% Front matter numbered with roman page labels (i, ii) before arabic pages, plainnat
+% author-year citations and hyperref (which writes /PageLabels).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage[authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\title{Roman Front Matter}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\pagenumbering{roman}
+\maketitle
+\begin{abstract}
+The first two pages carry roman page labels. Front matter cites \citet{knuth1984literate}.
+\end{abstract}
+\lipsum[1-2]
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Introduction}
+\citet{vaswani2017attention} and \citet{he2016deep} are cited on the first arabic page,
+together with \citep{lecun2015deep,hochreiter1997long}.
+\lipsum[3-5]
+\section{More}
+\citet{shannon1948mathematical} and \citet{fellegi1969theory} are cited later.
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

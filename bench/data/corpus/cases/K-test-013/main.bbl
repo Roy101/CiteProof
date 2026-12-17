@@ -1,0 +1,93 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Beaumont(2018)]{beaumont20183fib}
+A.~Beaumont.
+\newblock Cosmopolitanism without a world? david mitchell{\textquoteright}s cloud atlas.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.349}.
+
+\bibitem[Cyvin et~al.(1994)Cyvin, Brunvoll, and Cyvin]{cyvin1994emq3}
+B.~N. Cyvin, J.~Brunvoll, and S.~J. Cyvin.
+\newblock Isomers of polycyclic conjugated hydrocarbons with arbitrary ring sizes{\textemdash}part {II}.
+\newblock \emph{Computers \& Chemistry}, 18\penalty0 (1):\penalty0 73--79, 1994.
+\newblock \doi{10.1016/0097-8485(94)80025-1}.
+
+\bibitem[Dinh et~al.(2007)Dinh, Hu, Sikka, Corke, Overs, and Brosnan]{dinh20072url}
+T.~L. Dinh, W.~Hu, P.~Sikka, P.~Corke, L.~Overs, and S.~Brosnan.
+\newblock Design and deployment of a remote robust sensor network: Experiences from an outdoor water quality monitoring network.
+\newblock In \emph{32nd IEEE Conference on Local Computer Networks (LCN 2007)}, pages 799--806. IEEE, 2007.
+\newblock \doi{10.1109/lcn.2007.39}.
+
+\bibitem[Gat et~al.(2024)Gat, Remez, Shaul, Kreuk, Chen, Synnaeve, Adi, and Lipman]{gat2024vfq5}
+I.~Gat, T.~Remez, N.~Shaul, F.~Kreuk, R.~T.~Q. Chen, G.~Synnaeve, Y.~Adi, and Y.~Lipman.
+\newblock Discrete flow matching.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Jeong et~al.(2021)Jeong, Lee, Park, Hyung, Baek, and Hwang]{jeong20217utt}
+W.~Jeong, H.~Lee, G.~Park, E.~Hyung, J.~Baek, and S.~J. Hwang.
+\newblock Task-adaptive neural network search with meta-contrastive learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 21310--21324, 2021.
+
+\bibitem[Kim and Ahn(2008)]{kim2008frhs}
+H.~Kim and S.~Ahn.
+\newblock {BPLRU}: A buffer management scheme for improving random writes in flash storage.
+\newblock In \emph{6th USENIX Conference on File and Storage Technologies, FAST 2008, February 26-29, 2008, San Jose, CA, USA}, pages 239--252, 2008.
+
+\bibitem[Levihn-Kutzler(2018)]{levihnkutzler2018eo4t}
+K.~Levihn-Kutzler.
+\newblock From global risk to private catastrophe: The domestic and the planetary in daniel kramb{\textquoteright}s from here and susannah waters{\textquoteright} cold comfort.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.378}.
+
+\bibitem[Liu and Sun(2012)]{liu2012dmoj}
+Z.~H. Liu and X.~B. Sun.
+\newblock [network pharmacology: new opportunity for the modernization of traditional chinese medicine].
+\newblock \emph{Yao Xue Xue Bao}, 47\penalty0 (6):\penalty0 696--703, 2012.
+
+\bibitem[Morimoto et~al.(2018)Morimoto, Tsue, da~Provid{\^e}ncia, Provid{\^e}ncia, and Yamamura]{morimoto2018rlti}
+M.~Morimoto, Y.~Tsue, J.~da~Provid{\^e}ncia, C.~Provid{\^e}ncia, and M.~Yamamura.
+\newblock Spontaneous magnetization under a pseudovector interaction between quarks in high density quark matter.
+\newblock \emph{International Journal of Modern Physics E}, 27\penalty0 (04):\penalty0 1850028, 2018.
+\newblock \doi{10.1142/s0218301318500283}.
+
+\bibitem[Ovadyahu(2015)]{ovadyahu2015wr6s}
+Z.~Ovadyahu.
+\newblock Coexistence of electron-glass phase and persistent photoconductivity in {GeSbTe} compounds.
+\newblock \emph{Physical Review B}, 91\penalty0 (9):\penalty0 094204, 2015.
+\newblock \doi{10.1103/physrevb.91.094204}.
+
+\bibitem[Rao and Ballard(1994)]{rao1994dmij}
+R.~P.~N. Rao and D.~H. Ballard.
+\newblock Learning saccadic eye movements using multiscale spatial filters.
+\newblock In \emph{Advances in Neural Information Processing Systems 7, [NIPS Conference, Denver, Colorado, USA, 1994]}, pages 893--900, 1994.
+
+\bibitem[Roychoudhury et~al.(2013)Roychoudhury, Roy, and Dube]{roychoudhury2013rrbt}
+R.~Roychoudhury, B.~Roy, and P.~P. Dube.
+\newblock Non-hermitian oscillator and \$cal r\$r-deformed heisenberg algebra.
+\newblock \emph{Journal of Mathematical Physics}, 54\penalty0 (1):\penalty0 012104, 2013.
+\newblock \doi{10.1063/1.4773097}.
+
+\bibitem[Stone et~al.(2002)Stone, Khamashta, and Nelson-Piercy]{stone2002oquu}
+S.~Stone, M.~A. Khamashta, and C.~Nelson-Piercy.
+\newblock Nonsteroidal anti-inflammatory drugs and reversible female infertility: Is there a link?
+\newblock \emph{Drug Safety}, 25\penalty0 (8):\penalty0 545--551, 2002.
+\newblock \doi{10.2165/00002018-200225080-00001}.
+
+\bibitem[Thomson(2018)]{thomson2018kbp2}
+M.~Thomson.
+\newblock A utopic method for english place-shaping visions.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.117}.
+
+\bibitem[Weichold et~al.(1997)Weichold, Jiang, Dunn, Bloom, Malkovska, Hensel, and Barrett]{weichold1997rdhs}
+F.~F. Weichold, Y.-z. Jiang, D.~E. Dunn, M.~Bloom, V.~Malkovska, N.~F. Hensel, and A.~J. Barrett.
+\newblock Regulation of a graft-versus-leukemia effect by major histocompatibility complex class {II} molecules on leukemia cells: {HLA}-{DR1} expression renders k562 cell tumors resistant to adoptively transferred lymphocytes in severe combined immunodeficiency mice/nonobese diabetic mice.
+\newblock \emph{Blood}, 90\penalty0 (11):\penalty0 4553--4558, 1997.
+\newblock \doi{10.1182/blood.v90.11.4553}.
+
+\end{thebibliography}

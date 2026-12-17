@@ -1,0 +1,210 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bardi and Priuli(2014)]{bardi2014rodz}
+Martino Bardi and Fabio~S. Priuli.
+\newblock Linear-quadratic \$n\$-person and mean-field games with ergodic cost, 2014.
+
+\bibitem[Barnett et~al.(1993)Barnett, Manly, and Cicchetti]{barnett1993wxx3}
+D~Barnett, JT~Manly, and D~Cicchetti.
+\newblock \emph{Defining child maltreatment: the interface between policy and research}.
+\newblock Ablex, New York, NY, 8th ed. edition, 1993.
+
+\bibitem[Baroni et~al.(2014)Baroni, Kuusi, and Urbano]{baroni20145r3j}
+Paolo Baroni, Tuomo Kuusi, and Jos{\'e}~Miguel Urbano.
+\newblock Monte carlo study of superconductivity near the strong-coupling limit.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 214\penalty0 (2):\penalty0 545--573, 2014.
+\newblock \doi{10.1007/x35262-421-7522-5}.
+
+\bibitem[Beck et~al.(2019)Beck, Flandoli, Gubinelli, and Maurelli]{beck20195kow}
+Lisa Beck, Franco Flandoli, Massimiliano Gubinelli, and Mario Maurelli.
+\newblock Stochastic {ODEs} and stochastic linear {PDEs} with critical drift: regularity, duality and uniqueness.
+\newblock \emph{Electronic Journal of Probability}, 24\penalty0 (none):\penalty0 1--72, 2019.
+\newblock \doi{10.48550/arxiv.1401.1530}.
+
+\bibitem[Bolya et~al.(2023)Bolya, Fu, Dai, Zhang, Feichtenhofer, and Hoffman]{bolya2023vywo}
+Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai, Peizhao Zhang, Christoph Feichtenhofer, and Judy Hoffman.
+\newblock Token merging: Your {ViT} but faster.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Cai et~al.(2012)Cai, He, and Li]{cai2012nnyl}
+Rong-Gen Cai, Song He, and Danning Li.
+\newblock A {hQCD} model and its phase diagram in einstein-maxwell-dilaton system.
+\newblock \emph{Journal of High Energy Physics}, 2012\penalty0 (3):\penalty0 33, 2012.
+\newblock \doi{10.1007/jhep03(-
+2012)033}.
+
+\bibitem[Comber et~al.(2018)Comber, Gardner, S{\"o}rme, Leverett, and Ellor]{comber2018h2ld}
+Sean Comber, Mike Gardner, Pernilla S{\"o}rme, Dean Leverett, and Brian Ellor.
+\newblock Active pharmaceutical ingredients entering the aquatic environment from waste-water treatment works: A cause for concern?
+\newblock \emph{Science of The Total Environment}, 613{\textendash}614:\penalty0 538--547, 2018.
+\newblock \doi{10.1016/j.scitotenv.2017.09.101}.
+
+\bibitem[Curran et~al.(2016)Curran, Allison, Whiting, Sadler, Combes, Pracy, Bignell, and Athreya]{curran2016bhq3}
+S.~J. Curran, J.~R. Allison, M.~T. Whiting, E.~M. Sadler, F.~Combes, M.~B. Pracy, C.~Bignell, and R.~Athreya.
+\newblock A search for {HI} and {OH} absorption in z > 3 {CO} emitters, 2016.
+
+\bibitem[Curtis et~al.(2013)Curtis, Pham, Mccray, and Geiger]{curtis2013brqy}
+Q.~I. Curtis, N.~Pham, Q.~F. Mccray, and O.~R. Geiger.
+\newblock Writing exile in the baltic during the interwar.
+\newblock \emph{Revista Brasileira de Literatura Comparada}, 22\penalty0 (7):\penalty0 149--168, 2013.
+\newblock \doi{10.1590/0306-279y50081800us}.
+
+\bibitem[Denert and F{\"o}rster(2019)]{denert20192how}
+Ernst Denert and Steffen F{\"o}rster.
+\newblock {GAZEploit}: Guarantees for non-conjugate models.
+\newblock In \emph{Proceedings 10th International Workshop on Program Comprehension}, pages 179--188. IEEE Comput. Soc, 2019.
+
+\bibitem[Dickens and James(2028)]{dickens2028kufk}
+K.~C. Dickens and Z.~James.
+\newblock Exact results for the thermal conductivity in kagome antiferromagnets.
+\newblock \emph{Astronomy \& Astrophysics}, 591\penalty0 (11), 2028.
+\newblock \doi{10.1051/9791-2298/663048561}.
+
+\bibitem[Dozier et~al.(2011)Dozier, Bick, and Bernard]{dozier2011f2c5}
+M~Dozier, J~Bick, and K~Bernard.
+\newblock Intervening with foster parents to enhance biobehavioral outcomes among infants and toddlers.
+\newblock \emph{Zero to three}, 31:\penalty0 17--22, 2011.
+
+\bibitem[Du et~al.(2024)Du, Chen, Zhang, Mumtaz, Li, and da~Costa]{du2024gbfw}
+Jianhe Du, Yuan Chen, Peng Zhang, Shahid Mumtaz, Xingwang Li, and Daniel~B. da~Costa.
+\newblock Inferring bias and uncertainty in camera calibration.
+\newblock \emph{IEEE Transactions on Wireless Communications}, 23\penalty0 (11):\penalty0 17054--17069, 2024.
+
+\bibitem[Duckham et~al.(2022)Duckham, Gabela, Kealy, Khan, Legg, Moran, Rumi, Salim, Sharmeen, Tao, Trentelman, and Vasardani]{duckham2022rjuz}
+Matt Duckham, Jelena Gabela, Allison Kealy, Mustafizur Khan, Jonathan Legg, Bill Moran, Shakila~Khan Rumi, Flora~D. Salim, Shaila Sharmeen, Yaguang Tao, Kerry Trentelman, and Maria Vasardani.
+\newblock Explainable spatiotemporal reasoning for geospatial intelligence applications.
+\newblock \emph{Transactions in GIS}, 26\penalty0 (6):\penalty0 2455--2479, 2022.
+\newblock \doi{10.1111/tgis.12939}.
+
+\bibitem[Gaulton et~al.(2016)Gaulton, Hersey, Nowotka, Bento, Chambers, and Mendez]{gaulton2016orhs}
+A.~Gaulton, A.~Hersey, M.~Nowotka, A.P. Bento, J.~Chambers, and D.~Mendez.
+\newblock The {ChEMBL} database in 2017.
+\newblock \emph{Nucleic Acids Research}, 45:\penalty0 D945--D954, 2016.
+\newblock \doi{10.1093/nar/gkw1074}.
+
+\bibitem[Jeffrey and Gupta(2007)]{jeffrey2007w5v3}
+Dennis Jeffrey and Neelam Gupta.
+\newblock Improving fault detection capability by selectively retaining test cases during test suite reduction.
+\newblock \emph{IEEE Transactions on Software Engineering}, 33\penalty0 (2):\penalty0 108--123, 2007.
+\newblock \doi{10.1109/tse.2007.18}.
+
+\bibitem[Kosba et~al.(2020)Kosba, Papadopoulos, Papamanthou, and Song]{kosba2020byew}
+Ahmed~E. Kosba, Dimitrios Papadopoulos, Charalampos Papamanthou, and Dawn Song.
+\newblock {MIRAGE}: Succinct arguments for randomized algorithms with applications to universal zk-{SNARKs}.
+\newblock In \emph{29th USENIX Security Symposium, USENIX Security 2020, August 12-14, 2020}, pages 2129--2146, 2020.
+
+\bibitem[Koskelainen et~al.(2006)Koskelainen, Ott, Schulzrinne, and Wu]{koskelainen20066pdl}
+P.~Koskelainen, J.~Ott, H.~Schulzrinne, and X.~Wu.
+\newblock Requirements for floor control protocols.
+\newblock Technical report, RFC Editor, 2006.
+
+\bibitem[Liu et~al.(2012)Liu, Yiu, and Siu]{liu20124bbd}
+Jingzhen Liu, Ka-Fai~Cedric Yiu, and Tak~Kuen Siu.
+\newblock A decomposition method for optimal portfolios with regime-switching and risk constraint.
+\newblock \emph{Risk and Decision Analysis}, 3\penalty0 (4):\penalty0 269--276, 2012.
+\newblock \doi{10.3233/rda-2012-0070}.
+
+\bibitem[Martinez et~al.(2022)Martinez, Varol, Shashidhar, and {Vung Pham}]{martinez2022fdws}
+Eduardo Martinez, Cihan Varol, Narasimha Shashidhar, and Van {Vung Pham}.
+\newblock Reinforcement learning with self-supervised policies.
+\newblock In \emph{2022 10th International Symposium on Digital Forensics and Security (ISDFS)}, pages 1--4. IEEE, 2022.
+\newblock \doi{10.1109/isdfs55398.2022.9800828}.
+
+\bibitem[Mayet et~al.(2011)Mayet, Andreo, Bedubourg, Victorion, Plantec, Soullie, Meynard, Dedieu, Polveche, and Migliani]{mayet20112jrc}
+A~Mayet, V~Andreo, G~Bedubourg, S~Victorion, J~Plantec, B~Soullie, J~Meynard, J~Dedieu, P~Polveche, and R~Migliani.
+\newblock Systems approaches and polypharmacology for drug discovery from herbal medicines: An example using licorice.
+\newblock \emph{Euro surveillance : bulletin Europeen sur les maladies transmissibles = European communicable disease bulletin}, 16\penalty0 (30), 2011.
+
+\bibitem[Parrott and Bennie(2009)]{parrott2009lrkm}
+J.~L. Parrott and D.~T. Bennie.
+\newblock Life-cycle exposure of fathead minnows to a mixture of six common pharmaceuticals and triclosan.
+\newblock \emph{Journal of Toxicology and Environmental Health, Part A}, 72:\penalty0 633--641, 2009.
+\newblock \doi{10.1080/15287390902769428}.
+
+\bibitem[Paulin(2016)]{paulin20167qdc}
+Roger Paulin.
+\newblock \emph{The Life of August Wilhelm Schlegel, Cosmopolitan of Art and Poetry}.
+\newblock Open Book Publishers, 2016.
+\newblock ISBN 9781909254954.
+\newblock \doi{10.11647/obp.0069}.
+
+\bibitem[Peschel et~al.(2020)Peschel, M{\"u}ller, von Mutius, Boulesteix, and Depner]{peschel20207gou}
+Stefanie Peschel, Christian~L M{\"u}ller, Erika von Mutius, Anne-Laure Boulesteix, and Martin Depner.
+\newblock {NetCoMi}: network construction and comparison for microbiome data in r.
+\newblock \emph{Briefings in Bioinformatics}, 22\penalty0 (4):\penalty0 bbaa290, 2020.
+\newblock \doi{10.1093/bib/bbaa490}.
+
+\bibitem[Petty(2012)]{petty2012444z}
+Eyvon~M Petty.
+\newblock {NIST} time and frequency bulletin, no. 658.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Price(1995)]{price1995wip2}
+D.~Price.
+\newblock Climbing the walls: a look at a cockroach-like robot.
+\newblock \emph{IEEE Expert}, 10\penalty0 (2):\penalty0 67--70, 1995.
+\newblock \doi{10.1109/64.395351}.
+
+\bibitem[Smart et~al.(2022)Smart, Kane, Milton, and Bailey]{smart2022zgme}
+H.~Smart, T.~H. Kane, D.~J. Milton, and D.~Bailey.
+\newblock Role of hepcidin in elevated type 2 diabetes.
+\newblock \emph{International Journal of Behavioral Development}, 22\penalty0 (10):\penalty0 682--701, 2022.
+\newblock \doi{10.1080/747043945955344}.
+
+\bibitem[Torres-Tamarit and Hermans(2017)]{torrestamarit2017ra2u}
+Francesc Torres-Tamarit and Ben Hermans.
+\newblock Branchingness constraints on heads and dependents in munster irish stress.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.465}.
+
+\bibitem[Vinj{\'e}(2015)]{vinje2015b6vo}
+Jan Vinj{\'e}.
+\newblock Advances in laboratory methods for detection and typing of norovirus.
+\newblock \emph{Journal of Clinical Microbiology}, 53\penalty0 (2):\penalty0 373--381, 2015.
+\newblock \doi{10.1128/jcm.01535-14}.
+
+\bibitem[Weyns and Iftikhar(2023)]{weyns2023rlbs}
+Danny Weyns and Usman~M. Iftikhar.
+\newblock {ActivFORMS}: A formally founded model-based approach to engineer self-adaptive systems.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology}, 32\penalty0 (1):\penalty0 1--48, 2023.
+\newblock \doi{10.1145/3522586}.
+
+\bibitem[Xin et~al.(2024)Xin, Yue, Zhang, and Wu]{xin20244d7x}
+Zhe Xin, Yufeng Yue, Liangjun Zhang, and Chenming Wu.
+\newblock {HERO}-{SLAM}: Hybrid enhanced robust optimization of neural {SLAM}.
+\newblock In \emph{2024 IEEE International Conference on Robotics and Automation (ICRA)}, pages 8610--8616. IEEE, 2024.
+\newblock \doi{10.1109/icra57147.2024.10610000}.
+
+\bibitem[Xu et~al.(2009)Xu, Liu, Tang, Zuo, Zhu, and Tang]{xu2009rtph}
+Kaikuo Xu, Yintian Liu, Rong Tang, Jie Zuo, Jun Zhu, and Changjie Tang.
+\newblock A novel method for real parameter optimization based on gene expression programming.
+\newblock \emph{Applied Soft Computing}, 9\penalty0 (2):\penalty0 725--737, 2009.
+\newblock \doi{10.1016/j.asoc.2008.09.007}.
+
+\bibitem[Xu et~al.(2015)Xu, Pyrgelis, Savidis, and Hong]{xu2015vnjo}
+Rui-Yue Xu, Apostolos Pyrgelis, Ioannis Savidis, and D.~Hong.
+\newblock A trust model for the computation of polynomial splines of odd degree.
+\newblock In \emph{2015 IEEE International Symposium on Circuits and Systems (ISCAS)}, pages 1295--1307. IEEE, 2015.
+\newblock \doi{10.1109/adtfp.9422.4294279}.
+
+\bibitem[Zammarano et~al.(2012)Zammarano, Kramer, Matko, Mehta, Gilman, and Davis]{zammarano2012rma6}
+Mauro Zammarano, Roland~H. Kramer, Szabolcs Matko, Shivani Mehta, Jeffrey~W. Gilman, and Rick~D. Davis.
+\newblock Factors influencing the smoldering performance of polyurethane foam.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Zhang et~al.(2021)Zhang, Wu, Liu, and Yanovsky]{zhang20215ahv}
+Claire~Jie Zhang, Chenming Wu, Rui Liu, and Igor Yanovsky.
+\newblock Online classification of dynamic multilayer-network time series in der elastizit{\"a}tstheorie.
+\newblock \emph{International Journal of Strategic Decision Sciences}, 8\penalty0 (10):\penalty0 61--66, 2021.
+
+\bibitem[Zhou et~al.(2015)Zhou, Jin, Croft, Caesar, and Godfrey]{zhou2015mrmw}
+Wenxuan Zhou, Dong~(Kevin) Jin, Jason Croft, Matthew Caesar, and Philip~Brighten Godfrey.
+\newblock Enforcing customizable consistency properties in software-defined networks.
+\newblock In \emph{12th USENIX Symposium on Networked Systems Design and Implementation, NSDI 15, Oakland, CA, USA, May 4-6, 2015}, pages 73--85, 2015.
+
+\end{thebibliography}

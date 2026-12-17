@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "arxiv",
+        "value": "1706.03762"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "8d23542c14714bb396936f51ad69a7913e794e6155937a5785b897ef32ea3c7d",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:1706.03762?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/ARXIV:1706.03762"
+}

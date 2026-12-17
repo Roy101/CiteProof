@@ -1,0 +1,25 @@
+# Metric definition: docs/STATISTICS.md, metric `duplicate_groups`.
+key: duplicate_groups
+name: "Duplicate groups"
+version: 1.0.0
+unit: cluster
+kind: count
+populations:
+  - original_entries
+definition: >-
+  Number of duplicate groups with at least two distinct members among the original entries after
+  projection.
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    Number of projected groups; per stratum, the number of groups of that class (confirmed,
+    probable).
+applicability: >-
+  Always. Related publications are related links, not groups (see related_link_count).
+missing_data_policy: >-
+  None needed.
+evidence_dependency: "none"
+stratified_by:
+  - duplicate_class
+emits_total: true

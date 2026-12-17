@@ -1,0 +1,83 @@
+\begin{thebibliography}{}
+
+\bibitem [\protect \citeauthoryear {%
+G{\"o}del%
+, M{\"u}ller%
+\BCBL {}\ \BBA {} O'Brien%
+}{%
+G{\"o}del%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+goedel2020}
+\APACinsertmetastar {%
+goedel2020}%
+\begin{APACrefauthors}%
+G{\"o}del, K.%
+, M{\"u}ller, J.%
+\BCBL {}\ \BBA {} O'Brien, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {On {B}ayesian Inference for $\mathcal{O}(n \log n)$ Sorting \& Search} {On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search}.{\BBCQ}
+\newblock
+\BIn{} \APACrefbtitle {Proceedings of the 12th International Conference on Learning Representations ({ICLR})} {Proceedings of the 12th international conference on learning representations ({ICLR})}\ (\BPGS\ 101--115).
+\newblock
+\APACaddressPublisher{}{Springer}.
+\newblock
+\begin{APACrefDOI} \doi{10.1007/978-3-030-00000-0_7} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Knuth%
+}{%
+Knuth%
+}{%
+{\protect \APACyear {1984}}%
+}]{%
+knuth1984}
+\APACinsertmetastar {%
+knuth1984}%
+\begin{APACrefauthors}%
+Knuth, D\BPBI E.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYear{1984}.
+\newblock
+\APACrefbtitle {The {\TeX}book} {The {\TeX}book}.
+\newblock
+\APACaddressPublisher{Reading, MA}{Addison-Wesley}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Vaswani%
+\ \protect \BOthers {.}}{%
+Vaswani%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2017}}%
+}]{%
+vaswani2017}
+\APACinsertmetastar {%
+vaswani2017}%
+\begin{APACrefauthors}%
+Vaswani, A.%
+, Shazeer, N.%
+, Parmar, N.%
+, Uszkoreit, J.%
+, Jones, L.%
+, Gomez, A\BPBI N.%
+\BDBL {}Polosukhin, I.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Attention Is All You Need} {Attention is all you need}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Advances in Neural Information Processing Systems}{30}{}{5998--6008}.
+\PrintBackRefs{\CurrentBib}
+
+\end{thebibliography}

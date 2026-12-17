@@ -1,0 +1,5 @@
+ablation: A8
+title: Privacy settings
+variants: {prefix: a8-}
+select: {splits: [test]}
+readouts: [identity_recall_strict, identity_precision_strict, unresolved_rate, not_checked_rate, far, logical_requests_per_reference]

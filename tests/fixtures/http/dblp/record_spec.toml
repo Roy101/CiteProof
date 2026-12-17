@@ -1,0 +1,131 @@
+# Recording spec for the DBLP provider fixtures.
+# Live cases are real DBLP answers (app=CiteProof_0.1, generic User-Agent, no email,
+# >= 1.5 s between requests). Failure cases are synthetic, derived from a recorded request:
+# the anti-bot body is a REAL Anubis page captured without app= (client IP replaced by a
+# documentation address), the 429 follows the DBLP crawling FAQ ("an empty document with
+# HTTP status 429" and a Retry-After header), see docs/research/04-dblp-arxiv-datacite.md.
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py \
+#       tests/fixtures/http/dblp/record_spec.toml --overwrite
+provider = "dblp"
+output = "tests/fixtures/http/dblp"
+min_interval_ms = 2000
+max_requests = 8
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "dblp", value = "conf/dac/ZhangYY21" }
+expect = "found"
+note = "/rec/{key}.xml: first author 'Xiaopeng Zhang 0009' carries a homonym suffix; the title ends with DBLP's period; the DOI is only in <ee>."
+
+[[case]]
+name = "found_corr"
+kind = "found_corr"
+call = "lookup_by_id"
+identifier = { type = "dblp", value = "journals/corr/VaswaniSPUJGKP17" }
+expect = "found"
+note = "CoRR record (publtype informal, journal CoRR, volume abs/1706.03762): a preprint with an arXiv DOI and one author ORCID."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "dblp", value = "conf/nips/CiteProofDoesNotExist17" }
+expect = "not_found"
+not_found_rule = "dblp.404_key@1"
+note = "Unknown record key: HTTP 404 with DBLP's own 'dblp: error 404' HTML page."
+
+[[case]]
+name = "search_found"
+kind = "search_found"
+call = "search"
+title = "A Probabilistic Algorithm for k-SAT Based on Limited Local Search and Restart"
+title_confidence = "high"
+author_surnames = ["Schöning"]
+expect = "found"
+note = "Publication search: string numbers, a single author as an object (not a list), upper-case DOI, trailing periods."
+
+[[case]]
+name = "search_found_suffix"
+kind = "search_found_suffix"
+call = "search"
+title = "Attentional Transfer is All You Need: Technology-aware Layout Pattern Generation"
+title_confidence = "high"
+author_surnames = ["Zhang", "Yang"]
+expect = "found"
+note = "Publication search whose hit has an author with the homonym suffix 0009; only the first surname is sent."
+
+[[case]]
+name = "search_not_found"
+kind = "search_not_found"
+call = "search"
+title = "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
+title_confidence = "high"
+author_surnames = ["Nobodyington"]
+expect = "not_found"
+not_found_rule = "dblp.search_no_hits@1"
+note = "Fabricated title: hits.@total is \"0\" and there is no hit key."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found"
+answers = [{ status = 202, headers = [["cache-control", "no-store"], ["content-type", "text/html; charset=utf-8"]], body_path = "tests/fixtures/http/dblp/_captured/anubis_202.html" }]
+note = "The real HTTP 202 Anubis challenge DBLP returns to a request without app= (captured 2026-12-12; the client IP in the challenge metadata was replaced by 203.0.113.7)."
+
+[[case]]
+name = "anti_bot_200"
+kind = "anti_bot_200"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "search_found"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=utf-8"]], body_path = "tests/fixtures/http/dblp/_captured/anubis_202.html" }]
+note = "The same challenge page served with status 200 (reported by other projects, note 04 section 1.1): still anti_bot, never parsed."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "search_found"
+answers = [{ status = 429, headers = [["retry-after", "60"]], body = "" }]
+note = "DBLP crawling FAQ: on overload an empty document with HTTP 429 and a Retry-After header."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [{ status = 503, headers = [["content-type", "text/html; charset=iso-8859-1"]], body = "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\"><html><head><title>503 Service Unavailable</title></head><body><h1>Service Unavailable</h1><p>The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p><hr><address>Apache/2.4.52 (Ubuntu) Server at dblp.org Port 443</address></body></html>" }]
+note = "Apache 503 page (DBLP runs Apache/2.4.52, observed live)."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "search_found"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "search_found"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=utf-8"]], body = "{\"result\":{\"query\":\"x\",\"status\":{\"@code\":\"200\",\"text\":\"OK\"},\"hits\":{\"@total\":2,\"hit\":\"none\"}}}" }]
+note = "Search answer whose hit list is a string and @total a JSON number: UNAVAILABLE(unexpected_response), never read as an empty search."
+
+[[case]]
+name = "xml_schema_drift"
+kind = "xml_schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/xml; charset=us-ascii"]], body = "<?xml version=\"1.0\" encoding=\"US-ASCII\"?>\n<records><inproceedings mdate=\"2023-05-03\"><title>x</title></inproceedings></records>" }]
+note = "Record export with an unknown root element and no key: UNAVAILABLE(unexpected_response)."

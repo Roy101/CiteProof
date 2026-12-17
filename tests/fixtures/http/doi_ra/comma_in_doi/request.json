@@ -1,0 +1,46 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "doi_ra",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1000/a,b"
+      },
+      "mode": "identifier_lookup",
+      "provider": "doi_ra",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    },
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1038/nature14539"
+      },
+      "mode": "identifier_lookup",
+      "provider": "doi_ra",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "e1e49c73e5fef693655e80cc254e1d35ab0480c1823d6db94214520f1aecbcc7",
+  "sanitized_url": "https://doi.org/ra/10.1000/a%2Cb,10.1038/nature14539",
+  "timeout_s": 20.0,
+  "url": "https://doi.org/ra/10.1000/a%2Cb,10.1038/nature14539"
+}

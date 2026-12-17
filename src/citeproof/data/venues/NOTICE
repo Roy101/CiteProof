@@ -1,0 +1,35 @@
+CiteProof venue data (citeproof/data/venues)
+============================================
+
+This directory vendors third-party venue abbreviation lists. Every file, its upstream URL,
+licence, retrieval date and SHA-256 is recorded in SOURCES.toml; a test recomputes the hashes.
+The files are redistributed unmodified.
+
+JabRef journal abbreviation lists (jabref/*.csv)
+------------------------------------------------
+Source: https://github.com/JabRef/abbrv.jabref.org (journals/), at the commit recorded in
+SOURCES.toml. Licence: CC0 1.0 Universal (public domain dedication), per the repository's
+LICENSE.md. Only the contributor-maintained lists are vendored. Lists that the repository's
+journals/README.md marks as generated from third-party sources (MathSciNet "mathematics", UBC
+Library "ubc", the AEA website "aea", Medline/Entrez "entrez" and "medicus", the external
+astronomy list) are not vendored, because CC0 from JabRef cannot waive third-party rights
+(research note 11 section 4). "ieee_strings" is not vendored because its second column holds
+BibTeX @string names, not abbreviations.
+
+NLM Catalog journal list (nlm/J_Medline.txt)
+--------------------------------------------
+Source: U.S. National Library of Medicine, https://ftp.ncbi.nlm.nih.gov/pubmed/J_Medline.txt.
+Courtesy of the U.S. National Library of Medicine. NLM data is a work of the U.S. Government
+and is not subject to copyright protection in the United States
+(https://www.nlm.nih.gov/web_policies.html). It may be subject to foreign copyright; NLM
+asks that it be attributed. This copy is not endorsed by NLM, and the list may have changed
+since the retrieval date in SOURCES.toml.
+
+CiteProof venue aliases (aliases.toml)
+--------------------------------------
+Written by the CiteProof contributors; MIT licence, like CiteProof itself.
+
+ISSN List of Title Word Abbreviations (LTWA)
+--------------------------------------------
+Not included. Its terms of use are unclear, so CiteProof never redistributes it. Users may
+download it into their own cache with `citeproof data fetch ltwa`.

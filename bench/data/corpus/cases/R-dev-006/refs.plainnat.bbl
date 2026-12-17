@@ -1,0 +1,164 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ao et~al.(2017)Ao, Wang, Ling, He, Dong, Wang, Peng, Zhang, Jin, and Duan]{ao2017drhc}
+Yuanyun Ao, Jinjin Wang, Hua Ling, Yaqing He, Xiaogeng Dong, Xuan Wang, Jingyao Peng, Hailong Zhang, Miao Jin, and Zhaojun Duan.
+\newblock Norovirus {GII}.p16/{GII}.2{\textendash}associated gastroenteritis, china, 2016.
+\newblock \emph{Emerging Infectious Diseases}, 23\penalty0 (7):\penalty0 1172--1175, 2017.
+\newblock \doi{10.3201/eid2307.170034}.
+
+\bibitem[Appan et~al.(2017)Appan, Bolton, and Madhavaram]{appan20174eaw}
+Radha Appan, Dorcia~E. Bolton, and Sreedhar Madhavaram.
+\newblock Preface.
+\newblock \emph{International Journal of Strategic Decision Sciences}, 8\penalty0 (3):\penalty0 78--98, 2017.
+
+\bibitem[{Atlas Collaboration} et~al.(2016){Atlas Collaboration}, Aad, Abbott, Abdallah, Abdinov, Abeloos, Aben, Abolins, AbouZeid, Abraham, et~al.]{atlascollaboration20164ag6}
+{Atlas Collaboration}, G.~Aad, B.~Abbott, J.~Abdallah, O.~Abdinov, B.~Abeloos, R.~Aben, M.~Abolins, O.~S. AbouZeid, N.~L. Abraham, et~al.
+\newblock Exact results for the hubble constant in ultracold fermi gases.
+\newblock \emph{The European Physical Journal C}, 76\penalty0 (6):\penalty0 322, 2016.
+
+\bibitem[Cheng et~al.(2016)Cheng, Miao, and Zhao]{cheng2016glzt}
+Xing Cheng, Changxing Miao, and Lifeng Zhao.
+\newblock Global well-posedness and scattering for nonlinear schr{\"o}dinger equations with combined nonlinearities in the radial case.
+\newblock \emph{Journal of Differential Equations}, 261\penalty0 (6):\penalty0 2881--2934, 2016.
+\newblock \doi{10.1016/j.jde.2016.04.031}.
+
+\bibitem[Choi and Franke(2013)]{choi2013wcdh}
+Sung-Soon Choi and Herbert~W. Franke.
+\newblock Polynomial time optimal query algorithms for finding graphs with arbitrary real weights.
+\newblock In \emph{COLT 2013 - The 26th Annual Conference on Learning Theory, June 12-14, 2013, Princeton University, NJ, USA}, pages 797--818, 2013.
+
+\bibitem[Dehghani et~al.(2012)Dehghani, Poorseidi, Sattari, et~al.]{dehghani2012nbuv}
+M~Dehghani, B~Poorseidi, H~Sattari, et~al.
+\newblock Two-year experience of orthotopic liver transplantation in afzalipoor hospital, kerman, southeastern iran.
+\newblock \emph{International journal of organ transplantation medicine}, 3:\penalty0 120--123, 2012.
+
+\bibitem[{DOS SANTOS} et~al.(2013){DOS SANTOS}, ONIGA, MCLEMAN, CALDWELL, and WANG]{dossantos2013b4yv}
+MARCILIO~M. {DOS SANTOS}, TEODORA ONIGA, ANDREW~S. MCLEMAN, MARTIN CALDWELL, and CHARLES H.-T. WANG.
+\newblock Toward quantum gravity measurement by cold atoms.
+\newblock \emph{Journal of Plasma Physics}, 79\penalty0 (4):\penalty0 437--442, 2013.
+\newblock \doi{10.1017/s0022377813000202}.
+
+\bibitem[Drezet et~al.(2020)Drezet, Cuche, Sonnefraud, Mollet, Berthel, and Huant]{drezet2020x32u}
+A.~Drezet, A.~Cuche, Y.~Sonnefraud, O.~Mollet, M.~Berthel, and S.~Huant.
+\newblock Near-field microscopy with a scanning nitrogen-vacancy color center in a diamond nanocrystal: A brief review.
+\newblock \emph{Micron}, 70:\penalty0 55--63, 2020.
+\newblock \doi{10.1016/j.micron.2014.12.004}.
+
+\bibitem[Dunn et~al.(2015)Dunn, Xiong, and Little]{dunn20152qkp}
+Z.~Dunn, J.~H. Xiong, and X.~Little.
+\newblock Log parsing with strict latency budgets: a fault-tolerant approach.
+\newblock In \emph{29th USENIX Security Symposium, USENIX Security 2020, August 12-14, 2020}, pages 2129--2141, 2015.
+
+\bibitem[Edwards et~al.(2012)Edwards, Alwi, and Menon]{edwards2012e3n4}
+Christopher Edwards, Halim Alwi, and Prathyush~P Menon.
+\newblock Applications of sliding observers for {FDI} in aerospace systems.
+\newblock In \emph{2012 12th International Workshop on Variable Structure Systems}, pages 391--396. IEEE, 2012.
+\newblock \doi{10.1109/vss.2012.6163534}.
+
+\bibitem[Forster(1997)]{forster1997ztqd}
+Steffen Forster.
+\newblock \emph{Steuerbarkeit behaviororientierter Systeme}.
+\newblock PhD thesis, Bielefeld University, 1997.
+
+\bibitem[Gomes et~al.(2011)Gomes, Winter, Prater, and Lloyd]{gomes2011zcl5}
+V.~O. Gomes, R.~Winter, Q.~Prater, and M.~Lloyd.
+\newblock Association of physical inactivity with cognitive decline among kidney transplant recipients.
+\newblock \emph{Children and Youth Services Review}, 31\penalty0 (12):\penalty0 411--416, 2011.
+\newblock \doi{10.1016/v.ekbxdtgigl.8113.30.843}.
+
+\bibitem[Jeffrey and Gupta(2004)]{jeffrey20047tzy}
+Dennis Jeffrey and Neelam Gupta.
+\newblock Improving fault detection capability by selectively retaining test cases during test suite reduction.
+\newblock \emph{Information Sciences}, 163\penalty0 (4):\penalty0 239--251, 2004.
+\newblock \doi{10.1016/j.ins.2003.06.010}.
+
+\bibitem[Kupfer et~al.(2020)Kupfer, Qian, Balkanski, and Singer]{kupfer2020yymk}
+Ron Kupfer, Sharon Qian, Eric Balkanski, and Yaron Singer.
+\newblock The adaptive complexity of maximizing a gross substitutes valuation.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\bibitem[Kwon et~al.(2025)Kwon, Ko, Kim, and Kim]{kwon2025umff}
+Minchan Kwon, Junwon Ko, Kangil Kim, and Junmo Kim.
+\newblock Preference distillation via value based reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Ma et~al.(2024)Ma, Feng, Gao, Chen, and Huang]{ma2024co4l}
+Bowen Ma, Zihan Feng, Yuzhou Gao, Ying Chen, and Jiwei Huang.
+\newblock Secure service-oriented contract based incentive mechanism design in federated learning via deep reinforcement learning.
+\newblock In \emph{2024 IEEE International Conference on Web Services (ICWS)}, pages 535--544. IEEE, 2024.
+\newblock \doi{10.1109/icws62655.2024.00074}.
+
+\bibitem[Matos and Robles(2016)]{matos2016xk5f}
+T.~Matos and Victor~H. Robles.
+\newblock Scalar field (wave) dark matter, 2016.
+
+\bibitem[Morrison and Taylor(2012)]{morrison2012e7ha}
+David Morrison and Washington Taylor.
+\newblock Classifying bases for 6d f-theory models.
+\newblock \emph{Open Physics}, 10\penalty0 (5):\penalty0 1072--1088, 2012.
+\newblock \doi{10.2478/s11534-012-0065-4}.
+
+\bibitem[Niu et~al.(2017)Niu, Xu, Liu, Titn, Wang, and Li]{niu2017km3s}
+Zhixiong Niu, Hong Xu, Libin Liu, Yongqiang Titn, Peng Wang, and Zhenhua Li.
+\newblock Unveiling performance of {NFV} dataplanes.
+\newblock In \emph{Proceedings of the 2nd Workshop on Cloud-Assisted Networking}, pages 13--18. ACM, 2017.
+\newblock \doi{10.1145/3155921.3158430}.
+
+\bibitem[Papacostas(2011)]{papacostas20117ei5}
+Antonis Papacostas.
+\newblock Eurobarometer 73.5 (2010), 2011.
+
+\bibitem[Servi and Garvey(2017)]{servi2017wkxk}
+L.~D. Servi and P.~R. Garvey.
+\newblock Deriving global criticality conditions from local dependencies using functional dependency network analysis ({FDNA}).
+\newblock \emph{Systems Engineering}, 20\penalty0 (4):\penalty0 297--306, 2017.
+\newblock \doi{10.1002/sys.21394}.
+
+\bibitem[Sheldon et~al.(2017)Sheldon, Glenn, Egan, Rock, and Alonso]{sheldon201752fm}
+J.~Sheldon, G.~Glenn, T.~Egan, T.~Rock, and L.~Alonso.
+\newblock On the expressiveness of hierarchical cache partitioning.
+\newblock In \emph{2006 International Conference of the IEEE Engineering in Medicine and Biology Society}, pages 5334--5347. IEEE, 2017.
+
+\bibitem[Songdechakraiwut et~al.(2021)Songdechakraiwut, Krause, Banks, Nourski, and {Van Veen}]{songdechakraiwut2021jsrk}
+Tananun Songdechakraiwut, Bryan~M. Krause, Matthew~I. Banks, Kirill~V. Nourski, and Barry~D. {Van Veen}.
+\newblock Fast topological clustering with wasserstein distance, 2021.
+
+\bibitem[Sur et~al.(2016)Sur, Scannapieco, and Ostriker]{sur2016mc4x}
+Sharanya Sur, Evan Scannapieco, and Eve~C. Ostriker.
+\newblock {GALAXY} {OUTFLOWS} {WITHOUT} {SUPERNOVAE}.
+\newblock \emph{The Astrophysical Journal}, 818\penalty0 (1):\penalty0 28, 2016.
+\newblock \doi{10.3847/0004-637x/818/1/28}.
+
+\bibitem[Thakare et~al.(2021)Thakare, Chaurasia, Rathod, Joshi, and Gudadhe]{thakare2021wlfv}
+Chinmay Thakare, Neetesh~Kumar Chaurasia, Darshan Rathod, Gargi Joshi, and Santwana Gudadhe.
+\newblock Gender aware {CNN} for speech emotion recognition.
+\newblock In \emph{Studies in Computational Intelligence}, pages 367--377. Springer Singapore, 2021.
+\newblock ISBN 9789811597343.
+\newblock \doi{10.1007/978-981-15-9735-0_18}.
+
+\bibitem[Wu et~al.(2003)Wu, Wang, and Yi]{wu2003vcxq}
+W.~Wu, W.~Wang, and X.~X. Yi.
+\newblock Dynamics of distillability.
+\newblock \emph{Quantum Information and Computation}, 3\penalty0 (1):\penalty0 38--47, 2003.
+\newblock \doi{10.26421/qic3.1-3}.
+
+\bibitem[Xiang et~al.(2023)Xiang, Zhu, Lei, Xu, and Zhang]{xiang2023x3uw}
+Yue Xiang, Dongyao Zhu, Bowen Lei, Dongkuan Xu, and Ruqi Zhang.
+\newblock Efficient informed proposals for discrete distributions via newton's series approximation, 2023.
+
+\bibitem[Yasui et~al.(2016)Yasui, Kobayashi, Hamano, Kondo, Izumi, Saito, and Tokunaga]{yasui20164yfx}
+Chikako Yasui, Naoto Kobayashi, Satoshi Hamano, Sohei Kondo, Natsuko Izumi, Masao Saito, and Alan~T. Tokunaga.
+\newblock A search for h i and {OH} absorption inz{\ensuremath{\gtrsim}} 3 {CO} emitters.
+\newblock \emph{The Astrophysical Journal}, 817\penalty0 (2):\penalty0 181, 2016.
+
+\bibitem[Ye et~al.(2021)Ye, Slavakis, Nakuci, Muldoon, and Medaglia]{ye2021r4dn}
+Cong Ye, Konstantinos Slavakis, Johan Nakuci, Sarah~F. Muldoon, and John Medaglia.
+\newblock Program synthesis: explainable scheduling at scale.
+\newblock In \emph{ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, pages 3815--3819. IEEE, 2021.
+
+\end{thebibliography}

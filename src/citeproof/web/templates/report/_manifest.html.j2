@@ -1,0 +1,94 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="manifest" aria-labelledby="manifest-title">
+<h2 id="manifest-title">Run manifest</h2>
+<p class="section-intro">Everything that determines the result. Equal inputs, configuration, rules, project state, software versions and evidence snapshot give an equal result hash.</p>
+<dl class="facts">
+<dt>Result hash</dt><dd class="mono hash">{{ manifest.result_hash }}</dd>
+<dt>Configuration hash</dt><dd class="mono hash">{{ manifest.config_hash }}</dd>
+<dt>Rules hash</dt><dd class="mono hash">{{ manifest.rules_hash }}</dd>
+<dt>Evidence snapshot</dt><dd class="mono hash">{{ manifest.snapshot_id }}</dd>
+<dt>Suppressions hash</dt><dd class="mono hash">{{ manifest.state.suppressions_sha256 }}</dd>
+<dt>Baseline hash</dt><dd class="mono hash">{{ manifest.state.baseline_sha256 }}</dd>
+<dt>Approvals hash</dt><dd class="mono hash">{{ manifest.state.approvals_sha256 }}</dd>
+<dt>Style</dt><dd>{% if manifest.style %}<span class="mono">{{ manifest.style.name }}</span> ({{ manifest.style.kind.value }}, {{ manifest.style.source }}) <span class="mono hash">{{ manifest.style.sha256 }}</span>{% else %}<span class="muted">none</span>{% endif %}</dd>
+<dt>Providers enabled</dt><dd>{% if manifest.providers_enabled %}<span class="mono">{{ manifest.providers_enabled | join(", ") }}</span>{% else %}<span class="muted">none</span>{% endif %}</dd>
+<dt>Manifest version</dt><dd>{{ manifest.manifest_version }}</dd>
+</dl>
+<div class="table-wrap">
+<table>
+<caption>Inputs</caption>
+<thead>
+<tr><th scope="col">Path</th><th scope="col">Format</th><th scope="col">Role</th><th scope="col" class="num">Bytes</th><th scope="col">Encoding</th><th scope="col">SHA-256</th></tr>
+</thead>
+<tbody>
+{% for a in manifest.inputs %}
+<tr>
+<th scope="row" class="mono">{{ a.path | display_path }}</th>
+<td>{{ a.format.value }}</td>
+<td>{{ a.role | humanize }}</td>
+<td class="num">{{ a.size }}</td>
+<td>{{ ui.text_or_none(a.encoding, "binary") }}</td>
+<td class="mono hash">{{ a.artifact_id }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No inputs.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<div class="grid">
+<div class="table-wrap">
+<table>
+<caption>Software</caption>
+<thead>
+<tr><th scope="col">Component</th><th scope="col">Version</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">citeproof</th><td class="mono">{{ manifest.versions.citeproof }}</td></tr>
+<tr><th scope="row">python</th><td class="mono">{{ manifest.versions.python }}</td></tr>
+<tr><th scope="row">unicodedata</th><td class="mono">{{ manifest.versions.unicodedata }}</td></tr>
+{% for name, version in view.packages %}
+<tr><th scope="row">{{ name }}</th><td class="mono">{{ version }}</td></tr>
+{% endfor %}
+{% for name, version in view.plugins %}
+<tr><th scope="row">{{ name }} <span class="muted">(plugin)</span></th><td class="mono">{{ version }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Engines</caption>
+<thead>
+<tr><th scope="col">Engine</th><th scope="col">Version</th><th scope="col">Isolation</th></tr>
+</thead>
+<tbody>
+{% for e in manifest.versions.engines %}
+<tr><th scope="row" class="mono">{{ e.name }}</th><td class="mono">{{ e.version }}</td><td>{{ ui.text_or_none(e.isolation, "n/a") }}{% if e.isolation and e.detail.get("sandbox_level") %} <span class="muted">({{ e.detail.get("sandbox_level") }})</span>{% endif %}</td></tr>
+{% else %}
+<tr><td colspan="3" class="muted">No engine was used.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Packaged data and datasets</caption>
+<thead>
+<tr><th scope="col">Item</th><th scope="col">Version or SHA-256</th></tr>
+</thead>
+<tbody>
+{% for name, digest in view.data_hashes %}
+<tr><th scope="row" class="mono">{{ name }}</th><td class="mono hash">{{ digest }}</td></tr>
+{% endfor %}
+{% for name, version in view.datasets %}
+<tr><th scope="row" class="mono">{{ name }} <span class="muted">(dataset)</span></th><td class="mono hash">{{ version }}</td></tr>
+{% endfor %}
+{% if not view.data_hashes and not view.datasets %}
+<tr><td colspan="2" class="muted">None recorded.</td></tr>
+{% endif %}
+</tbody>
+</table>
+</div>
+</section>

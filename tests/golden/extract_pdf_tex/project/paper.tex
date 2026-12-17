@@ -1,0 +1,26 @@
+% Golden scenario extract_pdf_tex: a short manuscript with a numbered reference list (plain.bst,
+% no hyperref), so the PDF references are aligned to refs.bib by metadata.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\title{A Short Note on Learned Representations}
+\author{Ada Lovelace}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+Deep networks learn layered representations of their input~\cite{lecun2015deep}. Residual
+connections make very deep networks trainable~\cite{he2016deep}, and attention replaces
+recurrence in sequence models~\cite{vaswani2017attention}. Information theory gives the
+vocabulary for all of them~\cite{shannon1948mathematical}.
+
+\section{Discussion}
+Both residual learning and attention~\cite{he2016deep,vaswani2017attention} are now standard
+building blocks.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

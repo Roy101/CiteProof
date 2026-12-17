@@ -1,0 +1,51 @@
+{#- Summary findings on the web pages: a row for each finding with something found, and the
+findings with a count of 0 folded into one grey "None:" line (findings that were only
+suppressed, or whose stage did not run, are said apart and never called "none"). Long lists of
+affected entries show the first 12 and keep the rest in a <details> element. -#}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% macro web_ref(item, run_id) -%}
+{% set href = item | web_href(run_id) %}
+{% if href and item.href and item.href.startswith("#dup-") and ", " in item.label -%}
+{#- a duplicate group names its keys: one link per key, the separators outside the links -#}
+{% for part in item.label.split(", ") %}{% if not loop.first %}, {% endif %}<a{% if item.mono %} class="mono"{% endif %} href="{{ href }}">{{ part }}</a>{% endfor %}
+{%- elif href -%}
+<a{% if item.mono %} class="mono"{% endif %} href="{{ href }}">{{ item.label }}</a>
+{%- else -%}
+<span{% if item.mono %} class="mono"{% endif %}>{{ item.label }}</span>
+{%- endif %}
+{%- if item.secondary %} <span class="mono muted secondary-key">{{ item.secondary }}</span>{% endif %}
+{%- endmacro %}
+
+{#- fold: web.overview.FindingsFold (the rows with something found, and the folded rest). -#}
+{% macro findings_table(table_id, caption, fold, run_id) -%}
+<div class="table-wrap">
+<table class="findings" id="{{ table_id }}">
+<caption>{{ caption }}</caption>
+{% if fold.shown %}
+<thead>
+<tr><th scope="col">Finding</th><th scope="col" class="num">Count</th><th scope="col">Affected</th></tr>
+</thead>
+{% endif %}
+<tbody>
+{% for f in fold.shown %}
+<tr data-finding="{{ f.code }}">
+<th scope="row">{{ ui.badge(f.tone, f.label) }}<div class="muted">{{ f.explanation }}</div></th>
+{{ ui.num(f.count) }}
+<td>{% for item in f.items[:12] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}{% if f.items | length > 12 %}
+<details class="more-items"><summary>and {{ f.items | length - 12 }} more</summary>{% for item in f.items[12:] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}</details>{% endif %}</td>
+</tr>
+{% endfor %}
+{% if fold.none_labels or fold.held_text or fold.unchecked_text %}
+<tr class="findings-none" data-findings-none="{{ fold.folded }}">
+<td colspan="3">
+{%- if fold.none_labels %}<span class="none-line"><strong>None:</strong> {% for label in fold.none_labels %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}{{ label }}{% endfor %}.</span>{% endif %}
+{%- if fold.held_text %}{% if fold.none_labels %} {% endif %}<span class="muted">{{ fold.held_text }}</span>{% endif %}
+{%- if fold.unchecked_text %}{% if fold.none_labels or fold.held_text %} {% endif %}<span class="muted">{{ fold.unchecked_text }}</span>{% endif -%}
+</td>
+</tr>
+{% endif %}
+</tbody>
+</table>
+</div>
+{%- endmacro %}

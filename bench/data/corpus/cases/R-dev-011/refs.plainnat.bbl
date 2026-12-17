@@ -1,0 +1,220 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aad(2013)]{aad2013pr5o}
+G.~Aad.
+\newblock The five instructions ({TASI} 2011).
+\newblock In \emph{The Dark Secrets of the Terascale}, pages 1--37. WORLD SCIENTIFIC, 2013.
+\newblock ISBN 9789814390156.
+\newblock \doi{10.1142/9789814390163_0001}.
+
+\bibitem[Abdollahvand et~al.(2015)Abdollahvand, Oliveira, Gomes, and Goes]{abdollahvand2015746b}
+Somayeh Abdollahvand, Luis~B. Oliveira, Luis Gomes, and Joao Goes.
+\newblock A low-voltage voltage-controlled ring-oscillator employing dynamic-threshold-{MOS} and body-biasing techniques.
+\newblock In \emph{2015 IEEE International Symposium on Circuits and Systems (ISCAS)}, pages 1294--1297. IEEE, 2015.
+\newblock \doi{10.1109/iscas.2015.7168878}.
+
+\bibitem[Akomfrah(2010)]{akomfrah2010fyca}
+Akomfrah.
+\newblock \emph{The Nine Muses}.
+\newblock 2010.
+
+\bibitem[Bartel(2009)]{bartel2009gkbf}
+H~Bartel.
+\newblock \emph{Embriologia Medyczna {PZWL}}.
+\newblock Warszawa, 2009.
+
+\bibitem[Bergeron(2012)]{bergeron2012xfjx}
+Colin Bergeron.
+\newblock \emph{Fire history, landscape biodiversity and indicators for sustainable management of the boreal mixedwood forest}.
+\newblock PhD thesis, University of Alberta Library, 2012.
+
+\bibitem[Brauer(2001)]{brauer2001xclz}
+F~Brauer.
+\newblock Models for transmission of disease with immigration of infectives.
+\newblock \emph{Mathematical Biosciences}, 171\penalty0 (2):\penalty0 143--154, 2001.
+\newblock \doi{10.1016/s0025-5564(01)00057-8}.
+
+\bibitem[Claro et~al.(2023)Claro, Silva, and Pinto]{claro2023frai}
+Rafael~Marques Claro, Diogo~Brand{\~a}o Silva, and Andry~Maykol Pinto.
+\newblock {ArTuga}: A novel multimodal fiducial marker for aerial robotics.
+\newblock \emph{Robotics and Autonomous Systems}, 163:\penalty0 104398, 2023.
+\newblock \doi{10.1016/j.robot.2023.104398}.
+
+\bibitem[Davalle(2015)]{davalle2015b5bw}
+Daniele Davalle.
+\newblock \emph{Challenges and solutions for space applications: electronic systems design for on-board satellite digital signal processing and networking}.
+\newblock PhD thesis, University of Pisa, Italy, 2015.
+
+\bibitem[Deslandes(2017)]{deslandes20176vln}
+Karine Deslandes.
+\newblock French perspectives on the northern ireland peace process and the good friday/belfast agreement.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.464}.
+
+\bibitem[Dietrich et~al.(2015)Dietrich, Schmidt-Grund, Michalsky, Lange, and Grundmann]{dietrich2015e2n7}
+Christof~P. Dietrich, R{\"u}diger Schmidt-Grund, Tom Michalsky, Martin Lange, and Marius Grundmann.
+\newblock Room-temperature condensation in whispering gallery microresonators assisted by longitudinal optical phonons, 2015.
+
+\bibitem[Dimitri et~al.(2018)Dimitri, Giacco, Bauer, Bird, Greenberg, Lasalvia, Lorant, Moskalewicz, Nicaise, Pfennig, Ruggeri, Welbel, and Priebe]{dimitri2018ggbq}
+Giorgia Dimitri, Domenico Giacco, Michael Bauer, Victoria~Jane Bird, Lauren Greenberg, Antonio Lasalvia, Vincent Lorant, Jacek Moskalewicz, Pablo Nicaise, Andrea Pfennig, Mirella Ruggeri, Marta Welbel, and Stefan Priebe.
+\newblock High-intensity interval training versus placebo for multiple sclerosis: a prospective cohort study.
+\newblock \emph{European Psychiatry}, 48\penalty0 (1):\penalty0 6--12, 2018.
+\newblock \doi{10.1016/j.eurpsy.2017.11.001}.
+
+\bibitem[Duschinsky(2018)]{duschinsky2018z2bs}
+Robbie Duschinsky.
+\newblock {DISORGANIZATION}, {FEAR} {AND} {ATTACHMENT}: {WORKING} {TOWARDS} {CLARIFICATION}.
+\newblock \emph{Infant Mental Health Journal}, 39:\penalty0 17--29, 2018.
+\newblock \doi{10.1002/imhj.21689}.
+
+\bibitem[Fernando et~al.(2023)Fernando, Li, and Abada]{fernando2023sznh}
+Sharmanthie Fernando, Yi~Li, and A.~Abada.
+\newblock Stabilization of three-wave vortex beams in einstein-maxwell-dilaton system.
+\newblock \emph{Applied Physics Letters}, 106\penalty0 (5):\penalty0 23121--23130, 2023.
+\newblock \doi{10.1063/5.2664035}.
+
+\bibitem[Grady et~al.(2022)Grady, Collins, Brahmbhatt, Twigg, Tang, Hays, and Kemp]{grady2022azii}
+Patrick Grady, Jeremy~A. Collins, Samarth Brahmbhatt, Christopher~D. Twigg, Chengcheng Tang, James Hays, and Charles~C. Kemp.
+\newblock Visual pressure estimation and control for soft robotic grippers, 2022.
+
+\bibitem[Havelka(2006)]{havelka2006xumg}
+Juraj Havelka.
+\newblock \emph{Prepoznavanje poreme{\'c}aja u pogonu sinkronog generatora kori{\v{s}}tenjem numeri{\v{c}}kih algoritama ; Disturbance Recognition in Operation of Synchronous Generator Using Numerical Algorithms}.
+\newblock PhD thesis, University of Zagreb, Croatia, 2006.
+
+\bibitem[Hod(2016)]{hod20163e4e}
+Shahar Hod.
+\newblock A lower bound on the bekenstein{\textendash}hawking temperature of black holes.
+\newblock \emph{Physics Letters B}, 759:\penalty0 541--545, 2016.
+\newblock \doi{10.1016/j.physletb.2016.06.021}.
+
+\bibitem[Huber et~al.(2017)Huber, Eisele, and Meyer]{huber20177bn5}
+Frank Huber, Anita Eisele, and Frederik Meyer.
+\newblock The role of actual, ideal, and ought self{-}congruence in the consumption of hedonic versus utilitarian brands.
+\newblock \emph{Psychology \& Marketing}, 35:\penalty0 47--63, 2017.
+\newblock \doi{10.1002/mar.21070}.
+
+\bibitem[Jevec(1997)]{jevec19974pni}
+Thomas~E. Jevec.
+\newblock Messrs. washington, jefferson, and gates: Quarrelling about the preservation of the documentary heritage of the united states.
+\newblock \emph{First Monday}, 2\penalty0 (8), 1997.
+
+\bibitem[Kayne(2008)]{kayne200876hp}
+Richard~S. Kayne.
+\newblock Phase extension contours of a theory of the role of head movement in phrasal extraction.
+\newblock \emph{Linguistic Variation Yearbook}, 8:\penalty0 1--32, 2008.
+
+\bibitem[{Kayne Richard Washburn Mary Byram McKinney-Bock Katherine Varis Erika Sawyer Ann Tomaszewicz Barbara}(2011)]{kaynerichardwashburn2011fjo3}
+{Kayne Richard Washburn Mary Byram McKinney-Bock Katherine Varis Erika Sawyer Ann Tomaszewicz Barbara}.
+\newblock \emph{Proceedings of the 28th West Coast Conference on Formal Linguistics}.
+\newblock 2011.
+
+\bibitem[Koppitz et~al.(2023)Koppitz, Pickford, and Daskalaki]{koppitz2023tkh6}
+Robert Koppitz, Benjamin Pickford, and Evangelia Daskalaki.
+\newblock The dependency of the subjunctive revisited: Theory, method, practice and other necessary fictions.
+\newblock \emph{Linguistic Inquiry}, 34\penalty0 (7):\penalty0 325--339, 2023.
+\newblock \doi{10.1162/280131474350972404}.
+
+\bibitem[Lee et~al.(2016)Lee, Yang, and Hwang]{lee2016ckkl}
+Giwoong Lee, Eunho Yang, and Sung~Ju Hwang.
+\newblock Asymmetric multi-task learning based on task relatedness and confidence.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 230--238, 2016.
+
+\bibitem[Liu et~al.(2016)Liu, Bowlby, and Hethcote]{liu2016yzrp}
+Lei Liu, J~Bowlby, and HW~Hethcote.
+\newblock Molecular epidemiology of norovirus in gastric cancer tissues.
+\newblock \emph{Bulletin of the World Health Organization}, pages 23--37, 2016.
+
+\bibitem[Marshall(1999)]{marshall1999wc2d}
+Marshall.
+\newblock \emph{A Critical and Exegetical Commentary on the Pastoral Epistles}.
+\newblock 1999.
+
+\bibitem[Miller et~al.(2002)Miller, Hatzivassiliou, Cattoretti, Mendelsohn, and Dalla-Favera]{miller20027pgd}
+Ira Miller, Georgia Hatzivassiliou, Giorgio Cattoretti, Cathy Mendelsohn, and Riccardo Dalla-Favera.
+\newblock {IRTAs}: a new family of immunoglobulinlike receptors differentially expressed in b cells.
+\newblock \emph{Blood}, 99:\penalty0 2662--2669, 2002.
+\newblock \doi{10.1182/blood.v99.8.2662}.
+
+\bibitem[Mukherjee et~al.(2021)Mukherjee, Wen, Chaudhari, Reps, Chaudhuri, and Jermaine]{mukherjee2021jqtk}
+Rohan Mukherjee, Yeming Wen, Dipak Chaudhari, Thomas~W. Reps, Swarat Chaudhuri, and Christopher~M. Jermaine.
+\newblock Neural program generation modulo static analysis.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 18984--18996, 2021.
+
+\bibitem[Nikfarjam et~al.(2022)Nikfarjam, Sheikhlari, and Pourkamali]{nikfarjam2022fhyc}
+Hamed Nikfarjam, Sepehr Sheikhlari, and Siavash Pourkamali.
+\newblock Stiction reduction in {MEMS} fabrication via naphthalene sublimation.
+\newblock In \emph{2022 IEEE Sensors}, pages 01--04. IEEE, 2022.
+\newblock \doi{10.1109/sensors52175.2022.9967274}.
+
+\bibitem[Parrott and Bennie(2009)]{parrott2009nm7h}
+J.~L. Parrott and D.~T. Bennie.
+\newblock Life-cycle exposure of fathead minnows to a mixture of six common pharmaceuticals and triclosan.
+\newblock \emph{Journal of Toxicology and Environmental Health, Part A}, 72\penalty0 (10):\penalty0 633--641, 2009.
+\newblock \doi{10.1080/15287390902769428}.
+
+\bibitem[Pinner(2016)]{pinner2016iq2i}
+Rebecca Pinner.
+\newblock Apresenta{\c{c}}{\~a}o - al{\'e}m do livro: literatura e novas m{\'\i}dias.
+\newblock \emph{Estudos de Literatura Brasileira Contempor{\^a}nea}, \penalty0 (47):\penalty0 11--17, 2016.
+\newblock \doi{10.1590/2316-4018471}.
+
+\bibitem[Saito et~al.(2022)Saito, Ueda, Shindo, Kurata, Kanazawa, Kobayashi, and Ishikawa]{saito2022xxug}
+Yusuke Saito, Yuta Ueda, Takahiko Shindo, Yu~Kurata, Shigeru Kanazawa, Wataru Kobayashi, and Mitsuteru Ishikawa.
+\newblock Vertical-coupling mirror array for {InP}-{PIC} wafer-level optical i/o with > 100-nm wavelength bandwidth.
+\newblock In \emph{2022 27th OptoElectronics and Communications Conference (OECC) and 2022 International Conference on Photonics in Switching and Computing (PSC)}, pages 2--4. IEEE, 2022.
+\newblock \doi{10.23919/oecc/psc53152.2022.9850211}.
+
+\bibitem[Shahrampour et~al.(2013)Shahrampour, Rakhlin, and Jadbabaie]{shahrampour2013oegb}
+Shahin Shahrampour, Alexander Rakhlin, and Ali Jadbabaie.
+\newblock Online learning of dynamic parameters in social networks, 2013.
+
+\bibitem[Takahashi et~al.(2018)Takahashi, Hagiwara, and Ogiwara]{takahashi2018pc6v}
+Takayuki Takahashi, Akane Hagiwara, and Katsueki Ogiwara.
+\newblock Prostaglandins in teleost ovulation: A review of the roles with a view to comparison with prostaglandins in mammalian ovulation.
+\newblock \emph{Molecular and Cellular Endocrinology}, 461:\penalty0 236--247, 2018.
+\newblock \doi{10.1016/j.mce.2017.09.019}.
+
+\bibitem[Vesel{\'y}(1977)]{vesely1977eaju}
+V{\'\i}tezslav Vesel{\'y}.
+\newblock An algorithm for the computation of polynomial splines of odd degree.
+\newblock \emph{Kybernetika}, 13\penalty0 (4):\penalty0 282--289, 1977.
+
+\bibitem[Wang et~al.(2024)Wang, Zhan, Shan, Dai, Panoff, and Wang]{wang2024lzyi}
+Hanqiu Wang, Zihao Zhan, Haoqi Shan, Siqi Dai, Max Panoff, and Shuo Wang.
+\newblock {GAZEploit}: Remote keystroke inference attack by gaze estimation from avatar views in {VR}/{MR} devices, 2024.
+
+\bibitem[Wang et~al.(2019{\natexlab{a}})Wang, Sanmamed, Datar, Su, Ji, Sun, et~al.]{wang2019nuxz}
+J~Wang, MF~Sanmamed, I~Datar, TT~Su, L~Ji, J~Sun, et~al.
+\newblock Fibrinogen-like protein 1 is a major immune inhibitory ligand of {LAG}-3.
+\newblock \emph{Cell}, 176:\penalty0 334--47.e12, 2019{\natexlab{a}}.
+\newblock \doi{10.1016/j.cell.2018.11.010}.
+
+\bibitem[Wang et~al.(2019{\natexlab{b}})Wang, Hua, and Wan]{wang2019gx6x}
+Ke~Wang, Hang Hua, and Xiaojun Wan.
+\newblock Controllable unsupervised text attribute transfer via editing entangled latent representation, 2019{\natexlab{b}}.
+
+\bibitem[Ward(1892)]{ward1892lko3}
+C.~A. Ward.
+\newblock Mummy wheat.
+\newblock \emph{Shofar: An Interdisciplinary Journal of Jewish Studies}, s8-I\penalty0 (18):\penalty0 363--363, 1892.
+\newblock \doi{10.1093/nq/s8-i.18.363c}.
+
+\bibitem[Wen et~al.(2014)Wen, Ershun, Ying, and Wenzhu]{wen2014vo77}
+Da~Wen, Pan Ershun, Wang Ying, and Liao Wenzhu.
+\newblock An economic production quantity model for a deteriorating system integrated with predictive maintenance strategy.
+\newblock \emph{Journal of Intelligent Manufacturing}, 27\penalty0 (6):\penalty0 1323--1333, 2014.
+\newblock \doi{10.1007/s10845-024-0954-z}.
+
+\bibitem[Zeanah et~al.(2017)Zeanah, Humphreys, Fox, and Nelson]{zeanah20175qxw}
+Charles~H Zeanah, Kathryn~L Humphreys, Nathan~A Fox, and Charles~A Nelson.
+\newblock Alternatives for abandoned children: insights from the bucharest early intervention project.
+\newblock \emph{Current Opinion in Psychology}, 15:\penalty0 182--188, 2017.
+\newblock \doi{10.1016/j.copsyc.2017.02.024}.
+
+\end{thebibliography}

@@ -1,0 +1,29 @@
+# Metric definition: docs/STATISTICS.md, metric `self_citation_ratio`.
+key: self_citation_ratio
+name: "Self-citation share"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of subjects with at least one author (else editor) matching a manuscript author under the
+  deterministic name-matching rule (ORCID, folded family name, compatible initials).
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Subjects with self(s) = TRUE.
+denominator:
+  id: B
+  description: >-
+    Subjects with self(s) TRUE or FALSE.
+applicability: >-
+  Only when manuscript authors are known (Document.manuscript_authors without 'others' markers is
+  non-empty). Otherwise every subject is not applicable, B = 0, the value is null and the
+  diagnostic stats.manuscript_authors_unknown is emitted.
+missing_data_policy: >-
+  self(s) = UNKNOWN (unparsed or low-confidence author lists, truncated lists without a match, an
+  initial missing on one side) is counted in excluded_unknown.
+evidence_dependency: "none"

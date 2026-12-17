@@ -1,0 +1,23 @@
+{
+  "body_file": "body.txt",
+  "headers": [
+    [
+      "content-type",
+      "text/plain"
+    ],
+    [
+      "x-concurrency-limit",
+      "1"
+    ],
+    [
+      "x-rate-limit-interval",
+      "1s"
+    ],
+    [
+      "x-rate-limit-limit",
+      "5"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:49:18Z",
+  "status": 404
+}

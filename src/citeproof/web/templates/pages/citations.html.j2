@@ -1,0 +1,111 @@
+{#- Citations of a run. Context: run (views.LoadedRun), rows (views_more.CitationRow), total,
+flt (views_more.CitationFilter), vias, via_label, statuses ((code, label, count)), status_tone,
+status_label, coverage (has_manuscript, listed, cited, uncited, missing), has_pages, has_lines. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% macro refs(items) -%}
+{% for t in items %}{% if not loop.first %}, {% endif %}{{ ui.ref(t) }}{% endfor %}
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Citations</h1>
+<p class="muted">Every citation read from the manuscript, in document order, with the reference it resolves to.</p>
+</div>
+<section class="section" aria-labelledby="coverage-title">
+<h2 id="coverage-title">Coverage</h2>
+{% if not coverage.has_manuscript %}
+{{ ui.empty("No manuscript was checked (only a bibliography), so citations and coverage cannot be judged. Add the .tex, .aux or PDF file to the project and run the check again.") }}
+{% else %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Coverage of the bibliography by the citations</caption>
+<tbody>
+<tr><th scope="row" class="nowrap">Citations read</th>{{ ui.num(total) }}<td class="muted">{% for code, label, n in statuses if n %}{% if not loop.first %}, {% endif %}{{ n }} {{ label | lower }}{% endfor %}</td></tr>
+<tr><th scope="row" class="nowrap">Entries cited at least once</th>{{ ui.num(coverage.cited) }}<td class="muted">of {{ coverage.listed | plural("bibliography entry", "bibliography entries") }}</td></tr>
+<tr><th scope="row" class="nowrap">Entries never cited</th>{{ ui.num(coverage.uncited | length) }}<td>{% if coverage.uncited %}{{ refs(coverage.uncited) }}{% else %}<span class="muted">none</span>{% endif %}</td></tr>
+<tr><th scope="row" class="nowrap">Cited keys without an entry</th>{{ ui.num(coverage.missing | length) }}<td>{% if coverage.missing %}{% for key, n in coverage.missing %}{% if not loop.first %}, {% endif %}<span class="mono">{{ key }}</span>{% if n > 1 %} <span class="muted">({{ n }} citations)</span>{% endif %}{% endfor %}{% else %}<span class="muted">none</span>{% endif %}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="help">Entries that are never cited are reported, never removed. Coverage counts only entries with a citation key.</p>
+{% endif %}
+</section>
+<section class="section" aria-labelledby="list-title">
+<h2 id="list-title">Citation list</h2>
+{% if total %}
+<form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/citations" role="search" aria-label="Filter citations">
+<div class="field">
+<label for="cit-q">Filter</label>
+<input id="cit-q" name="q" type="search" value="{{ flt.q }}" maxlength="200" placeholder="key, label, file or reference" data-filter-input="citations-table">
+</div>
+<div class="field">
+<label for="cit-status">Status</label>
+<select id="cit-status" name="status">
+<option value="">Any</option>
+{% for code, label, n in statuses %}
+<option value="{{ code }}"{% if flt.status == code %} selected{% endif %}>{{ label }} ({{ n }})</option>
+{% endfor %}
+</select>
+</div>
+{% if vias | length > 1 %}
+<div class="field">
+<label for="cit-via">Found in</label>
+<select id="cit-via" name="via">
+<option value="">Any</option>
+{% for v in vias %}
+<option value="{{ v }}"{% if flt.via == v %} selected{% endif %}>{{ via_label.get(v, v) }}</option>
+{% endfor %}
+</select>
+</div>
+{% endif %}
+<div class="actions">
+<button type="submit">Apply</button>
+{% if flt.active %}<a href="{{ run.run_id | run_url }}/citations">Clear</a>{% endif %}
+</div>
+</form>
+<p class="muted" aria-live="polite" data-filter-count="citations-table">{% if flt.active %}{{ rows | length }} of {{ total }} citations match.{% else %}{{ total | plural("citation") }}.{% endif %}</p>
+{% if rows %}
+<div class="table-wrap">
+<table class="data" id="citations-table" data-sortable data-keynav>
+<caption class="visually-hidden">Citations in document order</caption>
+<thead>
+<tr>
+<th scope="col" class="num">#</th>
+<th scope="col">File</th>
+{% if has_pages %}<th scope="col" class="num">Page</th>{% endif %}
+{% if has_lines %}<th scope="col">Line</th>{% endif %}
+<th scope="col" class="nowrap">Found in</th>
+<th scope="col">Cites</th>
+<th scope="col">Resolves to</th>
+<th scope="col">Status</th>
+<th scope="col">Context</th>
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+{% set c = row.citation %}
+<tr>
+<td class="num" data-sort="{{ row.number }}">{{ row.number }}</td>
+<th scope="row" class="mono nowrap" title="{{ row.file }}">{{ ui.text_or_none(row.file | display_path) }}</th>
+{% if has_pages %}<td class="num" data-sort="{{ c.location.pdf_page or 0 }}">{{ ui.text_or_none(row.page, "n/a") }}</td>{% endif %}
+{% if has_lines %}<td class="nowrap" data-sort="{{ c.location.line or 0 }}">{{ ui.text_or_none(row.position, "n/a") }}</td>{% endif %}
+<td class="nowrap">{{ via_label.get(c.via.value, c.via.value) }}{% if c.command %} <span class="mono muted">\{{ c.command }}</span>{% endif %}</td>
+<td{% if row.cites_keys %} class="mono"{% endif %}>{% for k in row.cited %}{% if not loop.first %}, {% endif %}{% if k in row.missing %}<span title="No entry has this key">{{ k }}</span>{% else %}{{ k }}{% endif %}{% endfor %}{% if c.prenote or c.postnote %} <span class="muted">[{% if c.prenote %}{{ c.prenote }}{% endif %}{% if c.prenote and c.postnote %}; {% endif %}{% if c.postnote %}{{ c.postnote }}{% endif %}]</span>{% endif %}</td>
+<td>{% if row.targets %}{{ refs(row.targets) }}{% else %}<span class="muted">no reference</span>{% endif %}{% if row.missing %}<div class="muted">No entry for: <span class="mono">{{ row.missing | join(", ") }}</span></div>{% endif %}</td>
+<td class="nowrap" data-sort="{{ row.status }}">{{ ui.badge(status_tone[row.status], status_label[row.status]) }}</td>
+<td>{{ c.context }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No citation matches the filter.") }}
+{% endif %}
+{% else %}
+{{ ui.empty("No citations were read from the inputs of this run.") }}
+{% endif %}
+</section>
+{% endblock %}

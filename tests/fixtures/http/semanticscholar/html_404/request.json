@@ -1,0 +1,38 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.9999/doesnotexist.xyz"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "3dac381b289542f4db14f15038f2d21e7912a5dc6b9a37ed34779cbded497cd4",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.9999/doesnotexist.xyz?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.9999/doesnotexist.xyz"
+}

@@ -1,0 +1,17 @@
+# A8: privacy settings (EVALUATION.md section 7.1). The non-DOI identifier level waits for the
+# owner decision of ADR-019 and has no recording.
+
+[[variant]]
+name = "a8-title-medium"
+ablation = "A8"
+profile = "a8-title-medium"
+strict = true
+description = "privacy.min_title_confidence = medium (dedicated recording)"
+factor = { key = "privacy.min_title_confidence", level = "medium", default = "high" }
+
+[[variant]]
+name = "a8-no-search"
+ablation = "A8"
+overrides = ["privacy.allow_search=false"]
+description = "privacy.allow_search = false (removes requests; lenient replay of the public snapshots)"
+factor = { key = "privacy.allow_search", level = false, default = true }

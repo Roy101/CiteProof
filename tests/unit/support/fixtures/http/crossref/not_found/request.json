@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1234/citeproof-does-not-exist-0001"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "86ca5ddd32414e4a442383ec13083e9d3fc65ab50a09db895d621f177d1f58ec",
+  "sanitized_url": "https://api.crossref.org/works/10.1234/citeproof-does-not-exist-0001",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1234/citeproof-does-not-exist-0001"
+}

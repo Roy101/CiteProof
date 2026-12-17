@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "vaswani2017",
+      "label": "[1]",
+      "markup": "<div class=\"csl-left-margin\">[1] </div><div class=\"csl-right-inline\">A. Vaswani <em>et al.</em>, <span>“Attention is all you need,”</span> in <em>Advances in Neural Information Processing Systems</em>, Red Hook, NY: Curran Associates, Inc., 2017, pp. 5998–6008.</div>",
+      "text": "A. Vaswani et al., “Attention is all you need,” in Advances in Neural Information Processing Systems, Red Hook, NY: Curran Associates, Inc., 2017, pp. 5998–6008."
+    },
+    {
+      "key": "goedel2020",
+      "label": "[2]",
+      "markup": "<div class=\"csl-left-margin\">[2] </div><div class=\"csl-right-inline\">K. Gödel, J. Müller, and S. O’Brien, <span>“On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search,”</span> <em>J. Mach. Learn. Res.</em>, vol. 21, no. 4, pp. 101–115, Mar. 2020, doi: 10.1007/978-3-030-00000-0_7.</div>",
+      "text": "K. Gödel, J. Müller, and S. O’Brien, “On Bayesian inference for sorting & search,” J. Mach. Learn. Res., vol. 21, no. 4, pp. 101–115, Mar. 2020, doi: 10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": "[3]",
+      "markup": "<div class=\"csl-left-margin\">[3] </div><div class=\"csl-right-inline\">D. E. Knuth, <em>The TeXbook</em>. Reading, MA: Addison-Wesley, 1984.</div>",
+      "text": "D. E. Knuth, The TeXbook. Reading, MA: Addison-Wesley, 1984."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "ieee",
+  "style_sha256": "c8f17757889a834a38165e791994e9f0b79e228fc909c797876b6ca6f6138737",
+  "suppressed_categories": []
+}

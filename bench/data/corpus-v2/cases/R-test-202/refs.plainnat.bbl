@@ -1,0 +1,230 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ajiferuke et~al.(2012)Ajiferuke, Tiamiyu, Longe, Nwagwu, Ogunsola, Opesade, and Olatokun]{ajiferuke20125tzs}
+Isola Ajiferuke, Mutawakilu Tiamiyu, Folake Longe, Williams Nwagwu, Kemi Ogunsola, Adeola Opesade, and Wole Olatokun.
+\newblock Towards an online bachelor of information science degree programme in a nigerian university: Part 1 {\textendash} lessons from the literature and existing curricula.
+\newblock \emph{Education for Information}, 29\penalty0 (2):\penalty0 89--119, 2012.
+\newblock \doi{10.3233/efi-2012-0926}.
+
+\bibitem[Bock(2008)]{bock2008s7eh}
+Christoph Bock.
+\newblock \emph{Computational epigenetics}.
+\newblock PhD thesis, Saarland University, Germany, 2008.
+
+\bibitem[Brisaboa et~al.(2021)Brisaboa, Fari{\~n}a, Otero-Gonz{\'a}lez, and Rodeiro]{brisaboa2021zdfi}
+Nieves Brisaboa, Antonio Fari{\~n}a, Diego Otero-Gonz{\'a}lez, and Tirso Rodeiro.
+\newblock An efficient representation of enriched temporal trajectories.
+\newblock In \emph{Proceedings of the 10th International Conference on Data Science, Technology and Applications}, pages 49--59. SCITEPRESS - Science and Technology Publications, 2021.
+\newblock \doi{10.5220/0010558700490059}.
+
+\bibitem[Chyzy et~al.(2020)Chyzy, Tomczykowa, and Plonska-Brzezinska]{chyzy20204jnm}
+Adam Chyzy, Monika Tomczykowa, and Marta~E. Plonska-Brzezinska.
+\newblock Hydrogels as potential nano-, micro- and macro-scale systems for controlled drug delivery.
+\newblock \emph{Materials}, \penalty0 (1):\penalty0 188, 2020.
+\newblock \doi{10.3390/ma13010188}.
+
+\bibitem[Ciancarini et~al.(2023)Ciancarini, Farina, Kruglov, Succi, and Thapaliya]{ciancarini2023etf2}
+Paolo Ciancarini, Mirko Farina, Artem Kruglov, Giancarlo Succi, and Ananga Thapaliya.
+\newblock A reflection on the use of systemic thinking in software development.
+\newblock In \emph{Proceedings of the 18th International Conference on Evaluation of Novel Approaches to Software Engineering}, pages 521--529. SCITEPRESS - Science and Technology Publications, 2023.
+\newblock \doi{10.5220/0011963300003464}.
+
+\bibitem[Conroy et~al.(2011)Conroy, Yang, and Tonkikh]{conroy20112unp}
+Kyle~E. Conroy, Wei-Shih Yang, and Alexander~A. Tonkikh.
+\newblock Rigorous theoretical constraint on constant negative {EoS} parameter \${\ensuremath{\omega}}\$ and its effect for the late universe.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0 (3):\penalty0 5847--5867, 2011.
+
+\bibitem[Gaudeni et~al.(2018)Gaudeni, Meli, and Prattichizzo]{gaudeni2018egpx}
+Chiara Gaudeni, Leonardo Meli, and Domenico Prattichizzo.
+\newblock A novel pneumatic force sensor for robot-assisted surgery.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 587--599. Springer International Publishing, 2018.
+\newblock ISBN 9783319933986.
+\newblock \doi{10.4000/criminocorpus.3300}.
+
+\bibitem[Hansen and Draper(2020)]{hansen2020cg4g}
+R.~J. Hansen and E.~S. Draper.
+\newblock Rethinking exile: travel writing and ethics in the late medieval.
+\newblock \emph{Memory \& Cognition}, 26\penalty0 (11):\penalty0 370--379, 2020.
+
+\bibitem[Hehemann et~al.(2010)Hehemann, Correc, Barbeyron, Helbert, Czjzek, and Michel]{hehemann2010pmws}
+Jan-Hendrik Hehemann, Ga{\"e}lle Correc, Tristan Barbeyron, William Helbert, Mirjam Czjzek, and Gurvan Michel.
+\newblock Transfer of carbohydrate-active enzymes from marine bacteria to japanese gut microbiota.
+\newblock \emph{Nature}, 464\penalty0 (7290), 2010.
+\newblock \doi{10.1038/nature08937}.
+
+\bibitem[{Hong Qin} et~al.(1998){Hong Qin}, Mandal, and Vemuri]{hongqin1998p7d4}
+{Hong Qin}, C.~Mandal, and B.C. Vemuri.
+\newblock Dynamic catmull-clark subdivision surfaces.
+\newblock \emph{IEEE Transactions on Visualization and Computer Graphics}, 4\penalty0 (3):\penalty0 215--229, 1998.
+\newblock \doi{10.1109/2945.722296}.
+
+\bibitem[Hutchison(2018)]{hutchison2018vdiv}
+Z.~Hutchison.
+\newblock Scalable program synthesis for test generation.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning, ICML 2018, Stockholmsm{\"a}ssan, Stockholm, Sweden, July 10-15, 2018}, pages 1758--1779, 2018.
+
+\bibitem[Kawai and Kunihiro(2013)]{kawai20134hq6}
+Yutaka Kawai and Noboru Kunihiro.
+\newblock Secret handshake scheme with request-based-revealing.
+\newblock \emph{Computers \& Mathematics with Applications}, 65\penalty0 (5):\penalty0 786--798, 2013.
+\newblock \doi{10.1016/j-
+.camwa.2012.07.007}.
+
+\bibitem[Lee(2023)]{lee2023hyfz}
+Jungmee Lee.
+\newblock Temporal constraints on (non-)epistemic readings: Further evidence from korean.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.9437}.
+
+\bibitem[Liao(2021)]{liao202122i7}
+Ruizhi Liao.
+\newblock \emph{Multimodal Representation Learning for Medical Image Analysis}.
+\newblock PhD thesis, Massachusetts Institute of Technology, USA, 2021.
+
+\bibitem[Lin et~al.(2011)Lin, See, Shen, Liang, Chang, and Lin]{lin2011qidw}
+T~Y Lin, L~C See, Y~M Shen, C~Y Liang, H~N Chang, and Y~K Lin.
+\newblock Quality of life in patients with psoriasis in northern taiwan.
+\newblock \emph{Chang Gung medical journal}, 34\penalty0 (2):\penalty0 186--196, 2011.
+
+\bibitem[Magin et~al.(2005)Magin, Pond, Smith, and Watson]{magin20053qda}
+P.~Magin, D.~Pond, W.~Smith, and A.~Watson.
+\newblock A systematic review of the evidence for 'myths and misconceptions' in acne management: diet, face-washing and sunlight.
+\newblock \emph{Family Practice}, 22:\penalty0 62--70, 2005.
+\newblock \doi{10.1093/fampra/cmh715}.
+
+\bibitem[Maoua et~al.(2015)Maoua, el~Maalel, Boughattas, et~al.]{maoua2015d2wp}
+M.~Maoua, O.~el~Maalel, W.~Boughattas, et~al.
+\newblock Qualit{\'e} de vie et activit{\'e} professionnelle des patients atteints de psoriasis au centre tunisien.
+\newblock \emph{Archives des Maladies Professionnelles et de l'Environnement}, 76\penalty0 (5):\penalty0 439--448, 2015.
+\newblock \doi{10.1016/j.admp.2015.02.005}.
+
+\bibitem[Mehta et~al.(2014)Mehta, Bechard, Cahill, Wang, Day, Duggan, and Heyland]{mehta20142lj7}
+Nilesh~M. Mehta, Lori~J. Bechard, Naomi Cahill, Miao Wang, Andrew Day, Christopher~P. Duggan, and Daren~K. Heyland.
+\newblock Hydrogels in a historical perspective: From simple networks to smart materials.
+\newblock \emph{Journal of Controlled Release}, 190:\penalty0 254--273, 2014.
+
+\bibitem[Muchnick(1997)]{muchnick1997p3c2}
+Steven~S. Muchnick.
+\newblock \emph{Advanced Compiler Design and Implementation}.
+\newblock Morgan Kaufmann, 1997.
+\newblock ISBN 1-55860-320-4.
+
+\bibitem[Murphy(2013)]{murphy2013cmh4}
+Taylor~S. Murphy.
+\newblock \emph{Cognitive Homology: Psychological Kinds as Biological Kinds in an Evolutionary Developmental Cognitive Science}.
+\newblock PhD thesis, University of Alberta Library, 2013.
+
+\bibitem[Orlando and Roy(2018)]{orlando2018ghbu}
+Isabel Orlando and Ipsita Roy.
+\newblock Cellulose-based hydrogels for wound healing.
+\newblock pages 1--18. Springer International Publishing, 2018.
+\newblock ISBN 9783319765730.
+\newblock \doi{10.1007/978-3-319-76573-0_38-1}.
+
+\bibitem[Padhi et~al.(2015)Padhi, Wagner, and Mohapatra]{padhi20155i3m}
+Sidhartha~S. Padhi, Stephan~M. Wagner, and Pratap K.~J. Mohapatra.
+\newblock Design of auction parameters to reduce the effect of collusion.
+\newblock \emph{Decision Sciences}, 47\penalty0 (6):\penalty0 1016--1047, 2015.
+\newblock \doi{10.1111/deci.12159}.
+
+\bibitem[Paparounas and Salzmann(2023)]{paparounas20234iz4}
+Lefteris Paparounas and Martin Salzmann.
+\newblock First conjunct clitic doubling, the person case constraint, and first conjunct agreement: Insights from modern greek.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8574}.
+
+\bibitem[{Portner, PaulFogal, DanielHarris, Daniel W.Moss, Matt}(2018)]{portnerpaulfogaldani20187naz}
+{Portner, PaulFogal, DanielHarris, Daniel W.Moss, Matt}.
+\newblock \emph{New work on speech acts}.
+\newblock 2018.
+
+\bibitem[Ravikumar and Ravikumar(2018)]{ravikumar2018jn7q}
+Ananya Ravikumar and C.~P. Ravikumar.
+\newblock Architectural optimization of hierarchically organized wireless sensor networks for energy, cost, and security.
+\newblock \emph{Journal of Low Power Electronics}, 14\penalty0 (1):\penalty0 8--17, 2018.
+\newblock \doi{10.1166/jolpe.2018.1532}.
+
+\bibitem[Saintyves et~al.(2016)Saintyves, Jules, Salez, and Mahadevan]{saintyves2016k7ya}
+Baudouin Saintyves, Theo Jules, Thomas Salez, and L.~Mahadevan.
+\newblock Self-sustained lift and low friction via soft lubrication.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0 (21):\penalty0 5847--5849, 2016.
+\newblock \doi{10.1073/pnas.1525462113}.
+
+\bibitem[Salter{-}Townshend et~al.(2012)Salter{-}Townshend, White, Gollini, and Murphy]{saltertownshend2012dkjv}
+M.~Salter{-}Townshend, A.~White, I.~Gollini, and T.~B. Murphy.
+\newblock Review of statistical network analysis: models, algorithms, and software.
+\newblock \emph{Statistical Analysis and Data Mining: The ASA Data Science Journal}, 5\penalty0 (4):\penalty0 243--264, 2012.
+\newblock \doi{10.1002/sam.11146}.
+
+\bibitem[{Schafer, Robinde Villiers, Jill GHowell, S. CatherineFish, Sarah A.Keith-Lucas, Thea}(2000)]{schaferrobindevillie20002g2k}
+{Schafer, Robinde Villiers, Jill GHowell, S. CatherineFish, Sarah A.Keith-Lucas, Thea}.
+\newblock \emph{{BUCLD} 24: Proceedings of the 24th annual Boston University Conference on Language Development}.
+\newblock 2000.
+
+\bibitem[Sprenger et~al.(2016)Sprenger, Mettler, and Winter]{sprenger2016gfeo}
+Michaela Sprenger, Tobias Mettler, and Robert Winter.
+\newblock Erratum to: A viability theory for digital businesses: Exploring the evolutionary changes of revenue mechanisms to support managerial decisions.
+\newblock \emph{Information Systems Frontiers}, 19\penalty0 (4):\penalty0 923--923, 2016.
+\newblock \doi{10.1007/s10796-016-9645-y}.
+
+\bibitem[Uluda{\u{g}} and Ayral(2015)]{uludag2015xsag}
+A.~Muhammed Uluda{\u{g}} and Hakan Ayral.
+\newblock Jimm, a fundamental involution, 2015.
+
+\bibitem[Wang et~al.(2017)Wang, Hu, and Shao]{wang2017hcz7}
+Linlin Wang, Chen Hu, and Longquan Shao.
+\newblock A comparative study of toxicity of {TiO2}, {ZnO}, and ag nanoparticles to human aortic smooth-muscle cells.
+\newblock \emph{International Journal of Nanomedicine}, Volume 12:\penalty0 1227--1249, 2017.
+
+\bibitem[Wang et~al.(2008)Wang, Kwon, and Choi]{wang20087jby}
+Xiaofei Wang, Taekyoung Kwon, and Yanghee Choi.
+\newblock Towards privacy-preserving anomaly detection via reinforcement learning.
+\newblock In \emph{Proceedings of the 2008 ACM CoNEXT Conference on - CONEXT '08}, pages 1--2. ACM Press, 2008.
+
+\bibitem[Ward et~al.(2001)Ward, Davies, and Wright]{ward20013jqg}
+Philippa Ward, Barry~J. Davies, and Helen Wright.
+\newblock The diffusion of interactive technology at the customer interface.
+\newblock \emph{International Journal of Services Technology and Management}, 1\penalty0 (1):\penalty0 58, 2001.
+\newblock \doi{10.1504/ijstm.2000.001567}.
+
+\bibitem[Wechsler(2012)]{wechsler2012zkdz}
+D.~Wechsler.
+\newblock {WAIS}-{III} nederlandstalige bewerking. afname en scoringshandleiding.
+\newblock Pearson, Amsterdam, 2012.
+
+\bibitem[Wei et~al.(2013)Wei, Wu, and Melia]{wei2013gp4f}
+Jun-Jie Wei, Xue-Feng Wu, and Fulvio Melia.
+\newblock {THE} {GAMMA}-{RAY} {BURST} {HUBBLE} {DIAGRAM} {AND} {ITS} {IMPLICATIONS} {FOR} {COSMOLOGY}.
+\newblock \emph{The Astrophysical Journal}, 772:\penalty0 43, 2013.
+\newblock \doi{10.1088/0004-637x/772/1/43}.
+
+\bibitem[{Young, J}(2014)]{youngj201456a2}
+{Young, J}.
+\newblock \emph{The Philosophies of Richard Wagner}.
+\newblock 2014.
+
+\bibitem[Zhao et~al.(2018)Zhao, Feng, Li, Zhao, Liu, Chen, et~al.]{zhao2018nrvz}
+F~Zhao, J~Feng, J~Li, L~Zhao, Y~Liu, H~Chen, et~al.
+\newblock Alterations of the gut microbiota in hashimoto's thyroiditis patients.
+\newblock \emph{Thyroid}, 28\penalty0 (2), 2018.
+\newblock \doi{10.1089/thy.2017.0395}.
+
+\bibitem[Zhou et~al.(2017)Zhou, Zeng, Yuan, Chen, and Choo]{zhou2017ympa}
+Guomin Zhou, Peng Zeng, Xiaohui Yuan, Siyuan Chen, and Kim-Kwang~Raymond Choo.
+\newblock Erratum to {\textquotedblleft}an efficient code-based threshold ring signature scheme with a leader-participant model{\textquotedblright}.
+\newblock \emph{Security and Communication Networks}, 2017:\penalty0 1--1, 2017.
+\newblock \doi{10.1155/2017/2041842}.
+
+\bibitem[Zirillo et~al.(2024)Zirillo, Aviza, Cruz, Lee, LaMalva, Galvez, Dragos, and Schmeelk]{zirillo2024etyd}
+Marc Zirillo, Shannon Aviza, Marlon Cruz, Halie Lee, Grace LaMalva, Amanda Galvez, Denise Dragos, and Suzanna Schmeelk.
+\newblock Examining the privacy and security of mobile refugee applications.
+\newblock In \emph{Lecture Notes in Networks and Systems}, pages 410--427. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031622724.
+\newblock \doi{10.1007/978-3-031-62273-1_26}.
+
+\end{thebibliography}

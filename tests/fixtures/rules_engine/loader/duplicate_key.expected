@@ -1,0 +1,1 @@
+duplicate_key.yaml:8:5: yaml: found duplicate key "severity" with value "error" (original value: "warning")

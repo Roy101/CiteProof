@@ -1,0 +1,4 @@
+rules:
+  - id: ACME-META-001
+    applicable_formats: [bibtex
+

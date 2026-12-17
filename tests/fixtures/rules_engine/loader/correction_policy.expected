@@ -1,0 +1,1 @@
+correction_policy.yaml:9:5: rules/0/correction_policy: Value error, autofix of identity field 'title' requires basis 'identifier_lookup' (else: suggest)

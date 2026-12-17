@@ -1,0 +1,37 @@
+% Two columns with a full-width table placed at the top of the page that holds the
+% references (the reading-order failure case of research note 08, section 6.3).
+\documentclass[twocolumn,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\title{A Full-Width Float on the Reference Page}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+We cite~\cite{vaswani2017attention}, \cite{he2016deep}, \cite{devlin2019bert},
+\cite{kingma2015adam}, \cite{bahdanau2015neural}, \cite{girshick2014rich},
+\cite{lecun2015deep}, \cite{jumper2021highly}, \cite{hochreiter1997long},
+\cite{knuth1984literate}, \cite{lamport1994latex}, \cite{goossens1994companion},
+\cite{shannon1948mathematical}, \cite{fellegi1969theory}, \cite{ioannidis2005why}
+and~\cite{wilkinson2016fair}.
+\lipsum[1-9]
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\hline
+Method & Precision & Recall & F1 & Entries & Pages & Time \\
+\hline
+Baseline A & 0.91 & 0.88 & 0.89 & 412 & 37 & 1.9 \\
+Baseline B & 0.93 & 0.90 & 0.91 & 398 & 35 & 2.4 \\
+Proposed & 0.99 & 0.98 & 0.98 & 405 & 36 & 2.1 \\
+\hline
+\end{tabular}
+\caption{A full-width table that floats onto the page holding the reference list.}
+\end{table*}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

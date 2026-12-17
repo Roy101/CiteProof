@@ -1,0 +1,26 @@
+# Metric definition: docs/STATISTICS.md, metric `cited_entry_ratio`.
+key: cited_entry_ratio
+name: "Cited share"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of subjects cited at least once in the manuscript.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Subjects with n(s) >= 1.
+denominator:
+  id: B
+  description: >-
+    Number of subjects.
+applicability: >-
+  Citation data is available. Otherwise B = 0, the value is null and every subject is not
+  applicable.
+missing_data_policy: >-
+  As for citation_frequency. An entry cited only through \nocite is not cited.
+evidence_dependency: "none"

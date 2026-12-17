@@ -1,0 +1,98 @@
+\documentclass[twoside]{article}
+
+\usepackage[accepted]{aistats2024}
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{rotating}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}
+\usepackage{bm}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\usepackage{cleveref}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+\setcitestyle{numbers,sort,round}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authoryear,open={(},close={)}, aysep={,}} 
+\usepackage{subcaption}
+
+\usepackage{amssymb}% http://ctan.org/pkg/amssymb
+\usepackage{pifont}% http://ctan.org/pkg/pifont
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\modelabbrev}{DISEE}
+\newcommand{\modelname}{{D}ynamic {I}mpact {S}ingle-{E}vent {E}mbedding Model}
+% https://aistats.org/aistats2024/camera.html
+% If your paper is accepted, change the options for the package
+% aistats2024 as follows:
+%
+%\usepackage[accepted]{aistats2024}
+%
+% This option will print headings for the title of your paper and
+% headings for the authors names, plus a copyright note at the end of
+% the first column of the first page.
+
+% If you set papersize explicitly, activate the following three lines:
+%\special{papersize = 8.5in, 11in}
+%\setlength{\pdfpageheight}{11in}
+%\setlength{\pdfpagewidth}{8.5in}
+
+% If you use natbib package, activate the following three lines:
+%\usepackage[round]{natbib}
+%\renewcommand{\bibname}{References}
+%\renewcommand{\bibsection}{\subsubsection*{\bibname}}
+
+% If you use BibTeX in apalike style, activate the following line:
+%\bibliographystyle{apalike}
+
+\begin{document}
+
+% If your paper is accepted and the title of your paper is very long,
+% the style will print as headings an error message. Use the following
+% command to supply a shorter title of your paper so that it can be
+% used as headings.
+%
+
+\runningtitle{Time to Cite: Modeling Citation Networks using the \textsc{\modelabbrev} Model}
+
+% If your paper is accepted and the number of authors is large, the
+% style will print as headings an error message. Use the following
+% command to supply a shorter version of the authors names so that
+% they can be used as headings (for example, use only the surnames)
+%
+\runningauthor{Nakis, \c{C}elikkanat, Boucherie, Lehmann, Mørup}
+
+\twocolumn[
+
+\aistatstitle{Time to Cite: Modeling Citation Networks using the Dynamic Impact Single-Event Embedding Model}
+
+\aistatsauthor{ 
+Nikolaos Nakis \And Abdulkadir \c{C}elikkanat \And  Louis Boucherie }
+\aistatsaddress{Technical University \\of Denmark \And Technical University \\of Denmark \And Technical University \\of Denmark}
+
+
+\aistatsauthor{ 
+Sune Lehmann \And Morten Mørup }
+\aistatsaddress{Technical University \\of Denmark \And Technical University \\of Denmark}]
+
+\begin{abstract}
+  Understanding the structure and dynamics of scientific research, i.e., the science of science (SciSci), has become an important area of research in order to address imminent questions including how scholars interact to advance science, how disciplines are related and evolve, and how research impact can be quantified and predicted. Central to the study of SciSci has been the analysis of citation networks. Here, two prominent modeling methodologies have been employed: one is to assess the citation impact dynamics of papers using parametric distributions, and the other is to embed the citation networks in a latent space optimal for characterizing the static relations between papers in terms of their citations. Interestingly, citation networks are a prominent example of single-event dynamic networks, i.e., networks for which each dyad only has a single event (i.e., the point in time of citation). We presently propose a novel likelihood function for the characterization of such single-event networks. Using this likelihood, we propose the \textsc{D}ynamic \textsc{I}mpact \textsc{S}ingle-\textsc{E}vent \textsc{E}mbedding model (\textsc{\modelabbrev}). The \textsc{\modelabbrev} model characterizes the scientific interactions in terms of a latent distance model in which random effects account for citation heterogeneity while the time-varying impact is characterized using existing parametric representations for assessment of dynamic impact. We highlight the proposed approach on several real citation networks finding that the \textsc{\modelabbrev} well reconciles static latent distance network embedding approaches with classical dynamic impact assessments.
+\end{abstract}
+
+\input{1-introduction.tex}
+%\input{2-related_work.tex}
+\input{3-methods.tex}
+\input{4-experiments}
+\input{5-conclusion.tex}
+\clearpage
+\section*{Acknowledgements}
+We would like to express sincere appreciation and thank the reviewers for their constructive feedback and their insightful comments. We thank the Independent Research Fund Denmark for supporting this work [grant number: 0136-00315B].
+\bibliography{reference.bib}
+%\appendix
+
+\end{document}

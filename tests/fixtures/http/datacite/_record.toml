@@ -1,0 +1,118 @@
+# Recording spec for the DataCite fixtures. Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/datacite/_record.toml --overwrite
+provider = "datacite"
+output = "tests/fixtures/http/datacite"
+min_interval_ms = 1500
+max_requests = 12
+
+[[case]]
+name = "found_arxiv_doi"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.48550/arxiv.1706.03762" }
+note = "arXiv DOI registered at DataCite: resourceTypeGeneral Preprint, version 7, one Submitted/Updated date pair per version (note 04 section 2.5)."
+
+[[case]]
+name = "found_arxiv_id"
+kind = "found_arxiv_id"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "hep-th/9711200" }
+note = "Old-style arXiv id looked up through its derived DataCite DOI 10.48550/arxiv.hep-th/9711200. resourceTypeGeneral Text (see research note 04) and an IsVersionOf relation to the journal DOI."
+
+[[case]]
+name = "found_zenodo_version"
+kind = "found_relations"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.5281/zenodo.25101382" }
+note = "Zenodo version DOI with an IsVersionOf relation to its concept DOI (note 04 section 3.3)."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.9999/doesnotexist.xyz" }
+note = "Unregistered DOI: HTTP 404 with a JSON:API errors body (datacite.404_json@1)."
+
+[[case]]
+name = "not_found_arxiv_id"
+kind = "not_found_arxiv_id"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "2412.99999" }
+note = "Well-formed but unassigned arXiv id: DataCite answers 404 for 10.48550/arxiv.2412.99999."
+
+[[case]]
+name = "search_found"
+kind = "search_found"
+call = "search"
+title = "Attention Is All You Need"
+note = "Title phrase search. Zenodo self-deposits with longer titles rank first; candidates are always scored by the matcher (note 04 section 3.4)."
+
+[[case]]
+name = "search_empty"
+kind = "search_empty"
+call = "search"
+title = "Zqxv nonexistent wobblefrotz quintessa"
+note = "A title nobody registered: data [] and meta.total 0 (datacite.search_empty@1). Not a non-existence fact by itself."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+derive_from = "found_arxiv_doi"
+expect = "unavailable"
+reason = "rate_limited"
+answers = [{ status = 429, headers = [["content-type", "application/json; charset=utf-8"]], body = '{"errors":[{"status":"429","title":"Too Many Requests"}]}' }]
+note = "DataCite rate limit (500 requests per 5 min unidentified, note 04 section 3.1): 429 without Retry-After."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+derive_from = "found_arxiv_doi"
+expect = "unavailable"
+reason = "server_error"
+answers = [{ status = 503, headers = [["content-type", "text/html"]], body = "<html><head><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>" }]
+note = "nginx 503 page."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+derive_from = "found_arxiv_doi"
+expect = "unavailable"
+reason = "timeout"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+derive_from = "found_arxiv_doi"
+expect = "unavailable"
+reason = "anti_bot"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body><div id=\"challenge-platform\">Checking your browser before accessing api.datacite.org.</div></body></html>" }]
+note = "A bot-challenge HTML page served with status 200 instead of JSON. Never parsed as a record."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+derive_from = "found_arxiv_doi"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=utf-8"]], body = '{"data":{"id":"10.48550/arxiv.1706.03762","type":"dois","meta":{}}}' }]
+note = "A data resource without attributes (schema drift)."
+
+[[case]]
+name = "html_404"
+kind = "html_404"
+derive_from = "not_found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 404, headers = [["content-type", "text/html"]], body = "<html><head><title>404 Not Found</title></head><body><center><h1>404 Not Found</h1></center><hr><center>nginx</center></body></html>" }]
+note = "A 404 that is not the documented JSON:API answer (for example a proxy page) is not a not-found fact."
+
+[[case]]
+name = "search_drift"
+kind = "search_drift"
+derive_from = "search_empty"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json; charset=utf-8"]], body = '{"data":[],"meta":{"total":5,"totalPages":1,"page":1}}' }]
+note = "An empty page that claims hits: inconsistent, never read as an empty search."

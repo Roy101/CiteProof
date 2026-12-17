@@ -1,0 +1,28 @@
+# Metric definition: docs/STATISTICS.md, metric `author_distribution`.
+key: author_distribution
+name: "Authors"
+version: 1.0.0
+unit: author
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per author bucket (folded family name with particles, '/', first initial). A
+  subject contributes once to each distinct bucket among its authors. Editors and 'others' markers
+  are not counted.
+measurement_function: "X = A, breakdown[k] = subjects with an author whose bucket key is k"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts (author incidences).
+denominator:
+  id: B
+  description: >-
+    Subjects with at least one keyed author (multi-valued: A >= B).
+applicability: >-
+  Always.
+missing_data_policy: >-
+  A subject whose authors view is empty or has confidence below MEDIUM is counted in
+  excluded_unknown. A truncated list contributes its listed authors only.
+evidence_dependency: "none"

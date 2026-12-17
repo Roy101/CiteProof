@@ -1,0 +1,18 @@
+\begin{thebibliography}{1}
+
+\bibitem{vaswani2017}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock {\em Advances in Neural Information Processing Systems}, 30:5998--6008, 2017.
+
+\bibitem{goedel2020}
+Kurt G{\"o}del, Jos{\'e} M{\"u}ller, and Se{\'a}n O'Brien.
+\newblock On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search.
+\newblock In {\em Proceedings of the 12th International Conference on Learning Representations ({ICLR})}, pages 101--115. Springer, 2020.
+
+\bibitem{knuth1984}
+Donald~E. Knuth.
+\newblock {\em The {\TeX}book}.
+\newblock Addison-Wesley, Reading, MA, 1984.
+
+\end{thebibliography}

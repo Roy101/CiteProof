@@ -1,0 +1,11 @@
+{
+  "body_file": "body.txt",
+  "headers": [
+    [
+      "content-type",
+      "text/plain"
+    ]
+  ],
+  "retrieved_at": "2026-12-11T09:30:00Z",
+  "status": 404
+}

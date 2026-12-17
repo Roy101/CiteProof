@@ -1,0 +1,60 @@
+# CiteProof built-in rules: category "coverage" (manuscript citation coverage), ids CP-COV-NNN.
+# Citations come from \cite-family commands, .aux/.bcf, hyperref cite.* links and PDF text
+# patterns. Coverage facts are null (rules not applicable) when no manuscript or .aux was
+# given. Entries are never removed automatically. Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-COV-001
+    name: cited-reference-missing
+    description: >-
+      A citation in the manuscript names a key (or printed label) that resolves to no entry
+      of the bibliography; one finding per unresolved key, with the manuscript page. In a
+      PDF a numeric label is unresolved only beyond the numbering of a list numbered 1..N;
+      a number inside the numbering that the extracted list lacks is a reference the
+      extractor did not separate, not a missing one.
+    category: coverage
+    severity: error
+    scope: citation
+    message: "Citation key '${cited_key}' does not exist in the bibliography."
+    conditions:
+      check: {name: coverage.unresolved_keys, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [latex, pdf]
+    version: "1.1.0"
+    tags: [coverage]
+    precision: very-high
+
+  - id: CP-COV-002
+    name: uncited-reference
+    description: >-
+      A bibliography entry (or printed reference) is never cited in the manuscript. In
+      LaTeX it does not appear unless \nocite'd; in a PDF it is a list item without a
+      citation. Not reported when no manuscript was given, nor for the references of an
+      unlabelled (author-year) PDF list, whose citations cannot all be detected.
+    category: coverage
+    severity: warning
+    message: "'${key}' is never cited in the manuscript."
+    preconditions:
+      check: {name: coverage.citations_detectable, params: {}}
+    conditions:
+      equals: {ref: entry.cited, value: false}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [coverage]
+    precision: high
+
+  - id: CP-COV-003
+    name: no-citations-detected
+    description: >-
+      A manuscript was given but no citation could be detected in it (e.g. an image-only
+      PDF or an unrecognized citation format); coverage rules could not be evaluated.
+    category: coverage
+    severity: warning
+    scope: document
+    message: "No citations were detected in the manuscript: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: coverage.no_citations}}
+    applicable_formats: [latex, pdf]
+    version: "1.0.0"
+    tags: [coverage, extraction]
+    precision: high

@@ -1,0 +1,111 @@
+# The example rule file of research note 10 section 7.1, translated to the 1.1.0 rule
+# schema (RULE_SPECIFICATION.md). Semantics are unchanged; only these edits were needed:
+#   * the list is wrapped in the top-level key 'rules';
+#   * ids use the plugin prefix NOTE- ('CP-' is reserved for the built-in packs) and keep
+#     their area and number (CP-META-001 -> NOTE-META-001, ...);
+#   * prototype categories map to RuleCategory values: format -> syntax;
+#   * message names map to the fixed names of section 2.3: ${value} -> ${original}; the
+#     prototype's ${score} is not a message name, the score is in the issue trace instead;
+#   * the year check reads ctx.as_of_year (the prototype's ctx.snapshot_year);
+#   * the deprecated rule replaced_by targets keep pointing at the translated id;
+#   * the two prototype checks are registered by the tests under the test-only namespace
+#     'note.' (note.page_range_valid, note.year_plausible), so they never collide with
+#     the built-in bibtex.* / common.* checks of the shipped check modules.
+rules:
+  - id: NOTE-META-001
+    name: missing-doi-journal-article
+    description: A journal article has no DOI although a registry record with a DOI was found.
+    category: metadata
+    severity: warning
+    field: doi
+    message: "Entry '${key}' (@article) has no doi field; registry evidence suggests '${expected}'."
+    preconditions:
+      equals: {ref: entry.type, value: article, normalize: casefold}
+    conditions:
+      all:
+        - not: {exists: entry.fields.doi}
+        - exists: evidence.crossref.doi
+    required_evidence:
+      - {source: crossref, fields: [doi]}
+    correction_policy: {mode: suggest, field: doi, from_ref: evidence.crossref.doi, requires_agreement: 1}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [doi, completeness]
+    help_uri: https://example.invalid/citeproof/rules/CP-META-001
+
+  - id: NOTE-META-002
+    name: title-mismatch-registry
+    description: Title differs substantially from the title recorded by the registry for the same DOI.
+    category: metadata
+    severity: error
+    field: title
+    message: "Title of '${key}' differs from Crossref (similarity < 0.90)."
+    preconditions:
+      all:
+        - exists: entry.fields.title
+        - exists: evidence.crossref.title
+    conditions:
+      similarity: {ref: entry.fields.title, other: evidence.crossref.title, metric: levenshtein_ratio, lt: 0.90}
+    required_evidence:
+      - {source: crossref, fields: [title]}
+    correction_policy: {mode: suggest, field: title, from_ref: evidence.crossref.title}
+    applicable_formats: [bibtex, biblatex, bbl]
+    version: "1.1.0"
+    tags: [title, accuracy]
+
+  - id: NOTE-FMT-003
+    name: invalid-page-range
+    description: The pages field is not a single page or an ascending numeric range.
+    category: syntax
+    severity: warning
+    field: pages
+    message: "pages '${original}' of '${key}' is not a valid range."
+    preconditions: {exists: entry.fields.pages}
+    conditions:
+      not:
+        check: {name: note.page_range_valid, params: {ref: entry.fields.pages}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+
+  - id: NOTE-META-004
+    name: implausible-year
+    description: Year is not a 4-digit year between 1450 and the reference year + 1.
+    category: consistency
+    severity: error
+    field: year
+    message: "year '${original}' of '${key}' is implausible."
+    preconditions: {exists: entry.fields.year}
+    conditions:
+      not:
+        check: {name: note.year_plausible, params: {ref: entry.fields.year}}
+    applicable_formats: [bibtex, biblatex, bbl, pdf]
+    version: "1.0.0"
+
+  - id: NOTE-STYLE-005
+    name: doi-in-url-field
+    description: A DOI resolver URL is placed in the url field instead of the doi field.
+    category: style
+    severity: info
+    field: url
+    message: "'${key}' stores a DOI resolver URL in url; use the doi field."
+    conditions:
+      all:
+        - matches: {ref: entry.fields.url, pattern: '^https?://(dx\.)?doi\.org/'}
+        - not: {exists: entry.fields.doi}
+    applicable_formats: [bibtex, biblatex]
+    applicable_styles: [ieee, acm, "*"]
+    version: "1.0.0"
+
+  - id: NOTE-META-099
+    name: doi-missing-legacy
+    description: Legacy rule kept only so old suppressions and baselines resolve.
+    category: metadata
+    severity: "off"
+    message: "legacy"
+    conditions: {not: {exists: entry.fields.doi}}
+    applicable_formats: [bibtex]
+    version: "0.9.0"
+    deprecated:
+      message: Superseded by NOTE-META-001 which requires registry evidence.
+      deprecated_since: "0.4.0"
+      replaced_by: [NOTE-META-001]

@@ -1,0 +1,1 @@
+re2_invalid.yaml:9:7: rules/0/conditions/matches: Value error, invalid RE2 pattern '(\\w+)\\s\\1': b'invalid escape sequence: \\1'

@@ -1,0 +1,234 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Albu(2011)]{albu2011bvyu}
+M.G. Albu.
+\newblock \emph{Collagen Gels and Matrices for Biomedical Applications}.
+\newblock Lambert Academic Publishing, Cambridge, MA, USA, 2011.
+
+\bibitem[Babusci et~al.(2012)Babusci, Tsamis, Walsh, Barlow, and Westmoquette]{babusci2012mzyq}
+D.~Babusci, Y.~G. Tsamis, J.~R. Walsh, M.~J. Barlow, and M.~S. Westmoquette.
+\newblock The lyman break analogue haro 11: spatially resolved chemodynamics with {VLT} {FLAMES}★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 430\penalty0 (3):\penalty0 2097--2112, 2012.
+\newblock \doi{10.1093/mnras/stt034}.
+
+\bibitem[Beery et~al.(2010)Beery, Buktenica, and Beery]{beery2010qj4a}
+K.E. Beery, N.A. Buktenica, and N.A. Beery.
+\newblock The beery-buktenica developmental test of visual-motor integration.
+\newblock BEERYTM VMI), Amsterdam, 6th ed. edition, 2010.
+
+\bibitem[Belkin et~al.(2013)Belkin, Rademacher, and Voss]{belkin2013l5mu}
+Mikhail Belkin, Luis Rademacher, and James~R. Voss.
+\newblock Blind signal separation in the presence of gaussian noise.
+\newblock In \emph{COLT 2013 - The 26th Annual Conference on Learning Theory, June 12-14, 2013, Princeton University, NJ, USA}, pages 270--287, 2013.
+
+\bibitem[B{\"o}hm et~al.(2012)B{\"o}hm, {Stock Gissendanner}, Bangemann, et~al.]{bohm2012u7df}
+D.~B{\"o}hm, S.~{Stock Gissendanner}, K.~Bangemann, et~al.
+\newblock Perceived relationships between severity of psoriasis symptoms, gender, stigmatization and quality of life.
+\newblock \emph{Journal of the European Academy of Dermatology and Venereology}, 27\penalty0 (2):\penalty0 220--226, 2012.
+\newblock \doi{10.1111/j.1468-3083.2012.04451.x}.
+
+\bibitem[Chang and Zhang(2011)]{chang20115adj}
+Chunyu Chang and Lina Zhang.
+\newblock Cellulose-based hydrogels: Present status and application prospects.
+\newblock \emph{Carbohydrate Polymers}, 84:\penalty0 40--53, 2011.
+\newblock \doi{10.1016/j.carbpol.2010.12.023}.
+
+\bibitem[Dagistanli(2023)]{dagistanli2023fsmk}
+{\"O}mer Dagistanli.
+\newblock \emph{Metin Madencili{\u{g}}i Y{\"o}ntemleri ile Holland Meslek Ki{\c{s}}ili{\u{g}}i Tipi Analizi (Holland Pofessional Personality Type Analysis With Text Mining Methods)}.
+\newblock PhD thesis, K{\i}r{\i}kkale University, Turkey, 2023.
+
+\bibitem[Dai et~al.(2025)Dai, Sun, and Qi]{dai20257rs3}
+Lijun Dai, Yunquan Sun, and Lizhe Qi.
+\newblock {RSNet}: Reflectance-guided and semantic-aware network for low-light image enhancement.
+\newblock In \emph{2025 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/ijcnn64981.2025.11228684}.
+
+\bibitem[Dupays et~al.(2013)Dupays, Lamine, and Blanchard]{dupays2013u2v4}
+A.~Dupays, B.~Lamine, and A.~Blanchard.
+\newblock Can dark energy emerge from quantum effects in a compact extra dimension?
+\newblock \emph{Astronomy \& Astrophysics}, 554:\penalty0 A60, 2013.
+\newblock \doi{10.1051/0004-6361/201321060}.
+
+\bibitem[Foroosh(2005)]{foroosh20052cia}
+H.~Foroosh.
+\newblock Pixelwise-adaptive blind optical flow assuming nonstationary statistics.
+\newblock \emph{IEEE Transactions on Image Processing}, 14\penalty0 (2):\penalty0 222--230, 2005.
+\newblock \doi{10.1109/tip.2004.840685}.
+
+\bibitem[Fourey et~al.(2004)Fourey, Kong, and Herman]{fourey2004veoo}
+S{\'e}bastien Fourey, T.~Yung Kong, and Gabor~T. Herman.
+\newblock Generic axiomatized digital surface-structures.
+\newblock \emph{International Journal of Intelligent Systems}, 19\penalty0 (4):\penalty0 367--383, 2004.
+\newblock \doi{10.1002/int.10169}.
+
+\bibitem[Gamble et~al.(2018)Gamble, Forrest, Martinez, and Gilbert]{gamble2018u37t}
+W.~Gamble, M.~Forrest, T.~Martinez, and Z.~Gilbert.
+\newblock Prevalence and determinants of hospital readmission in older adults.
+\newblock \emph{Journal of Cutaneous Pathology}, 42\penalty0 (7):\penalty0 32--41, 2018.
+\newblock \doi{10.1111/cup.80086}.
+
+\bibitem[Gao et~al.(2018)Gao, Zhao, Duffin, Duangthip, Lo, and Chu]{gao2018sucq}
+Sherry Gao, Irene Zhao, Steve Duffin, Duangporn Duangthip, Edward Lo, and Chun Chu.
+\newblock Revitalising silver nitrate for caries management.
+\newblock \emph{International Journal of Environmental Research and Public Health}, 15\penalty0 (1):\penalty0 80, 2018.
+\newblock \doi{10.14324/111.9781800085947}.
+
+\bibitem[Gibson and Gerber(2018)]{gibson20183yz3}
+Travis~E. Gibson and Georg~K. Gerber.
+\newblock Accelerating {MPI} collectives with {FPGAs} in the network and novel communicator support.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning, ICML 2018, Stockholmsm{\"a}ssan, Stockholm, Sweden, July 10-15, 2018}, pages 1758--1767. IEEE, 2018.
+
+\bibitem[Gonzalez(2023)]{gonzalez2023a7ye}
+Aurore Gonzalez.
+\newblock Interrogative particles in polar questions: the view from finnish and turkish.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.5741}.
+
+\bibitem[Gou et~al.(2016)Gou, Sethi, Yue, and Zhang]{gou2016ddr2}
+Qinglong Gou, Suresh Sethi, Jinfeng Yue, and Juan Zhang.
+\newblock Push and pull contracts in a local supply chain with an outside market*.
+\newblock \emph{Decision Sciences}, 47\penalty0 (6):\penalty0 1150--1177, 2016.
+\newblock \doi{10.1111/deci.12209}.
+
+\bibitem[Guba(1972)]{guba1972ou2f}
+Wolfgang Guba.
+\newblock Minimum penalty estimate.
+\newblock \emph{Kybernetika}, 8\penalty0 (5):\penalty0 367--383, 1972.
+
+\bibitem[Hamano et~al.(2015)Hamano, Fujimoto, Aoki, and Nakamura]{hamano2015ralk}
+N.~Hamano, D.~Fujimoto, Y~Aoki, and H.~Nakamura.
+\newblock Nonlinear adaptive control of interior permanent magnet synchronous motor with dynamics copper loss minimization.
+\newblock In \emph{2015 IEEE Conference on Control Applications (CCA)}, pages 1680--1685. IEEE, 2015.
+\newblock \doi{10.1109/cca.2015.7320851}.
+
+\bibitem[Hassan et~al.(2018)Hassan, Mostafa, Ismail, and Soliman]{hassan2018vxfh}
+Ali~H. Hassan, Hassan Mostafa, Yehea Ismail, and Ahmed~M. Soliman.
+\newblock A low-power high-efficiency inductive link power supply for neural recording and stimulation system-on-chip.
+\newblock \emph{Journal of Low Power Electronics}, 14\penalty0 (1):\penalty0 129--139, 2018.
+\newblock \doi{10.1166/jolpe.2018.1535}.
+
+\bibitem[He et~al.(2016)He, Bodenschatz, and Ahlers]{he2016enof}
+Xiaozhou He, Eberhard Bodenschatz, and Guenter Ahlers.
+\newblock Frustrated magnon condensation in trapped-ion chains.
+\newblock \emph{Journal of Fluid Mechanics}, 791:\penalty0 R3, 2016.
+
+\bibitem[Heier et~al.(2011)Heier, S{\o}yland, Krogstad, Rodr{\'\i}guez{-}Gallego, Nenseter, and Jahnsen]{heier201125ms}
+I.~Heier, E.~S{\o}yland, A.{-}L. Krogstad, C.~Rodr{\'\i}guez{-}Gallego, M.S. Nenseter, and F.L. Jahnsen.
+\newblock Sun exposure rapidly reduces plasmacytoid dendritic cells and inflammatory dermal dendritic cells in psoriatic skin.
+\newblock \emph{British Journal of Dermatology}, 165:\penalty0 792--801, 2011.
+\newblock \doi{10.1111/j.1365-2133.2011.10430.x}.
+
+\bibitem[Huizinga and Smidts(2012)]{huizinga2012k7e6}
+M.~Huizinga and D.~Smidts.
+\newblock {BRIEF} vragenlijst executieve functies voor 5- tot 18-jarigen: Handleiding.
+\newblock Hogrefe, Amsterdam, 2012.
+
+\bibitem[Joodaki(2013)]{joodaki2013kgrc}
+Mojtaba Joodaki.
+\newblock \emph{Selected Advances in Nanoelectronic Devices: Logic, Memory and {RF}}.
+\newblock Springer Berlin Heidelberg, 2013.
+\newblock ISBN 9783642313493.
+\newblock \doi{10.1007/978-3-642-31350-9}.
+
+\bibitem[Lahiri and Coondoo(2016)]{lahiri20162der}
+Koushik Lahiri and Arijit Coondoo.
+\newblock Topical steroid damaged/dependent face ({TSDF}): An entity of cutaneous pharmacodependence.
+\newblock \emph{Indian Journal of Dermatology}, 61\penalty0 (3):\penalty0 265--72, 2016.
+\newblock \doi{10.4103/0019-5154.182417}.
+
+\bibitem[Li et~al.(2010)Li, Lim, Huang, and Guo]{li2010jcxw}
+Gang Li, Yong~Ching Lim, Chaogeng Huang, and Shuqin Guo.
+\newblock Novel low complexity lattice filters with overflow property close to the normalized lattice.
+\newblock In \emph{Proceedings of 2010 IEEE International Symposium on Circuits and Systems}, pages 725--728. IEEE, 2010.
+\newblock \doi{10.1109/iscas.2010.5537477}.
+
+\bibitem[Manchanda et~al.(2017)Manchanda, Mohanty, and Rohatgi]{manchanda2017c7h5}
+Kajal Manchanda, Sandip Mohanty, and PallaviC Rohatgi.
+\newblock Misuse of topical corticosteroids over face: A clinical study.
+\newblock \emph{Indian Dermatology Online Journal}, 8\penalty0 (3):\penalty0 186, 2017.
+\newblock \doi{10.4103/idoj.idoj_539_15}.
+
+\bibitem[Nikolova and Tenekedjiev(2014)]{nikolova2014lnzl}
+N.~D. Nikolova and K.~Tenekedjiev.
+\newblock Fuzzy rationality implementation in financial decision making.
+\newblock In \emph{Studies in Computational Intelligence}, pages 345--362. Springer Berlin Heidelberg, 2014.
+\newblock ISBN 9783642537363.
+\newblock \doi{10.1007/978-3-642-53737-0_23}.
+
+\bibitem[{{\"O}zy{\i}ld{\i}z, Deniz}(2017)]{ozyildizdeniz2017ovjs}
+{{\"O}zy{\i}ld{\i}z, Deniz}.
+\newblock \emph{Semantics and linguistic theory}.
+\newblock 2017.
+
+\bibitem[Pikkarainen et~al.(2009)Pikkarainen, Conboy, Karlst{\"o}m, Still, and Kerievsky]{pikkarainen20093jtu}
+Minna Pikkarainen, Kieran Conboy, Daniel Karlst{\"o}m, Jari Still, and Joshua Kerievsky.
+\newblock What skills do we really need in agile software development? {\textendash} discussion of industrial impacts and challenges.
+\newblock In \emph{Lecture Notes in Business Information Processing}, pages 267--270. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783642018527.
+\newblock \doi{10.1007/978-3-6-
+42-01853-4_61}.
+
+\bibitem[Poulsen et~al.(2007)Poulsen, Pop, and Izosimov]{poulsen2007yi4v}
+Kare~Harbo Poulsen, Paul Pop, and Viacheslav Izosimov.
+\newblock A constraint logic programming framework for the synthesis of fault-tolerant schedules for distributed embedded systems.
+\newblock In \emph{2007 IEEE Conference on Emerging Technologies \& Factory Automation (EFTA 2007)}, pages 756--759. IEEE, 2007.
+\newblock \doi{10.1109/efta.2007.4416850}.
+
+\bibitem[Prokhorov et~al.(2005)Prokhorov, Dalta, Zakharenkov, Privalsky, Humpherys, Sapritsky, Parr, and Issaev]{prokhorov2005hj47}
+Alexander~V Prokhorov, Raju~U Dalta, Vitaly~P Zakharenkov, Victor Privalsky, Thomas~W Humpherys, Victor~I Sapritsky, Albert~C Parr, and Lev~K Issaev.
+\newblock Spaceborn optoelectronic sensors and their radiometric calibration. terms and definitions. part 1. calibration techniques.
+\newblock Technical report, National Institute of Standards and Technology, 2005.
+
+\bibitem[Saeed et~al.(2023)Saeed, {Sheikh Abdullah}, Che-Hamzah, {Abdul Ghani}, and Abu-ain]{saeed2023tzs2}
+Ali~Q. Saeed, Siti Norul~Huda {Sheikh Abdullah}, Jemaima Che-Hamzah, Ahmad~Tarmizi {Abdul Ghani}, and Waleed Abdel~karim Abu-ain.
+\newblock Correction to: Synthesizing retinal images using end-to-end {VAEs}-{GAN} pipeline-based sharpening and varying layer.
+\newblock \emph{Multimedia Tools and Applications}, 83\penalty0 (1):\penalty0 1309--1310, 2023.
+\newblock \doi{10.1007/s11042-023-17636-4}.
+
+\bibitem[Schoellhammer et~al.(2014)Schoellhammer, Blankschtein, and Langer]{schoellhammer2014jo35}
+Carl~M Schoellhammer, Daniel Blankschtein, and Robert Langer.
+\newblock Skin permeabilization for transdermal drug delivery: recent advances and future prospects.
+\newblock \emph{Expert Opinion on Drug Delivery}, 11:\penalty0 393--407, 2014.
+\newblock \doi{10.1517/17425247.2014.875528}.
+
+\bibitem[Sch{\"u}rholt et~al.(2022)Sch{\"u}rholt, Knyazev, Gir{\'o}-i Nieto, and Borth]{schurholt2022bbh6}
+Konstantin Sch{\"u}rholt, Boris Knyazev, Xavier Gir{\'o}-i Nieto, and Damian Borth.
+\newblock Hyper-representations as generative models: Sampling unseen neural network weights.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Scott(2016)]{scott2016oogw}
+Robert Colin~Butler Scott.
+\newblock \emph{Reducing Faulty Executions of Distributed Systems}.
+\newblock PhD thesis, University of California, Berkeley, USA, 2016.
+
+\bibitem[Selye(1978)]{selye1978sxo6}
+H.~Selye.
+\newblock \emph{The Stress of Life}.
+\newblock McGraw-Hill, New York, 2nd edition, 1978.
+
+\bibitem[Terada and Pinheiro(2001)]{terada2001mhly}
+Routo Terada and Paulo~G. Pinheiro.
+\newblock Quadratic relations for s-boxes: Their minimum representations and bounds.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 294--309. Springer Berlin Heidelberg, 2001.
+\newblock ISBN 9783540426622.
+\newblock \doi{10.1007/3-540-45439-x_20}.
+
+\bibitem[{Vijayalakshmi Pai} and Michel(2012)]{vijayalakshmipai2012xz23}
+G.A. {Vijayalakshmi Pai} and Thierry Michel.
+\newblock {INTEGRATED} {METAHEURISTIC} {OPTIMIZATION} {OF} 130{\textendash}30 {INVESTMENT}{-}{STRATEGY}{-}{BASED} {LONG}{\textendash}{SHORT} {PORTFOLIOS}.
+\newblock \emph{Intelligent Systems in Accounting, Finance and Management}, 19\penalty0 (1):\penalty0 43--74, 2012.
+\newblock \doi{10.1002/isaf.335}.
+
+\bibitem[Yvorel(2024)]{yvorel2024usi2}
+Jean-Jacques Yvorel.
+\newblock Pour une histoire du cannabis.
+\newblock \emph{Histoire, m{\'e}decine et sant{\'e}}, 26:\penalty0 149--159, 2024.
+\newblock \doi{10.4000/12rim}.
+
+\end{thebibliography}

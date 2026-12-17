@@ -1,0 +1,228 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbott et~al.(2018)Abbott, Abdalla, Allam, Amara, Annis, Asorey, Avila, Ballester, Banerji, Barkhouse, et~al.]{abbott20182mhk}
+T.~M.~C. Abbott, F.~B. Abdalla, S.~Allam, A.~Amara, J.~Annis, J.~Asorey, S.~Avila, O.~Ballester, M.~Banerji, W.~Barkhouse, et~al.
+\newblock The dark energy survey: Data release 1.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 239\penalty0 (2):\penalty0 18, 2018.
+\newblock \doi{10.3847/1538-4365/aae9f0}.
+
+\bibitem[Benton and Toney(2018)]{benton2018p3mu}
+U.~Benton and U.~T. Toney.
+\newblock On the expressiveness of incremental graph attention networks.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning, ICML 2018, Stockholmsm{\"a}ssan, Stockholm, Sweden, July 10-15, 2018}, pages 1758--1767, 2018.
+
+\bibitem[Blanton and Yeh(2016)]{blanton20167wwx}
+Shawn Blanton and David Yeh.
+\newblock Test: Wisdom from the giants, visions for the future{\textemdash}part 2.
+\newblock \emph{IEEE Design \& Test}, 33\penalty0 (1):\penalty0 77--84, 2016.
+\newblock \doi{10.1002/mrm.22147}.
+
+\bibitem[Bono et~al.(2012)Bono, Ku{\'s}mierek, and Mulatero]{bono20123drb}
+Viviana Bono, Jarek Ku{\'s}mierek, and Mauro Mulatero.
+\newblock Magda: A new language for modularity.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 560--588. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642310560.
+\newblock \doi{10.1007/978-3-642-31057-7_25}.
+
+\bibitem[Castiglioni(2014)]{castiglioni2014y5jy}
+Sara Castiglioni.
+\newblock Short- and long-term effects of silver nanoparticles on human microvascular endothelial cells.
+\newblock \emph{World Journal of Biological Chemistry}, 5:\penalty0 457, 2014.
+\newblock \doi{10.4331/wjbc.v5.i4.457}.
+
+\bibitem[Chyzy et~al.(2020)Chyzy, Tomczykowa, and Plonska-Brzezinska]{chyzy2020jqku}
+Adam Chyzy, Monika Tomczykowa, and Marta~E. Plonska-Brzezinska.
+\newblock Hydrogels as potential nano-, micro- and macro-scale systems for controlled drug delivery.
+\newblock \emph{Materials}, 13:\penalty0 188, 2020.
+\newblock \doi{10.3390/ma13010188}.
+
+\bibitem[Ciminiera and Valenzano(1987)]{ciminiera1987qzrw}
+Luigi Ciminiera and Adriano Valenzano.
+\newblock \emph{Voting microprocessor architectures}.
+\newblock Electronic systems engineering series. Addison-Wesley, 1987.
+\newblock ISBN 978-0-201-14550-2.
+
+\bibitem[Cipolla(1996)]{cipolla1996vkpr}
+Roberto Cipolla.
+\newblock \emph{Active Visual Inference of Surface Shape}.
+\newblock Springer Berlin Heidelberg, 1996.
+\newblock ISBN 9783540606420.
+\newblock \doi{10.1007/3-540-60642-4}.
+
+\bibitem[Conroy et~al.(2018)Conroy, Horvat, Pr{\v{s}}a, and Stassun]{conroy2018h3lx}
+Kyle~E. Conroy, Martin Horvat, Andrej Pr{\v{s}}a, and Keivan~G. Stassun.
+\newblock The effects of barycentric and asymmetric transverse velocities on eclipse and transit times.
+\newblock \emph{The Astrophysical Journal}, 854\penalty0 (2), 2018.
+\newblock \doi{10.3847/1538-4357/aaa3ea}.
+
+\bibitem[Fisch et~al.(2012)Fisch, J{\"a}nicke, Kalkowski, and Sick]{fisch2012u6lv}
+Dominik Fisch, Martin J{\"a}nicke, Edgar Kalkowski, and Bernhard Sick.
+\newblock Learning from others: Exchange of classification rules in intelligent distributed systems.
+\newblock \emph{Artificial Intelligence}, 187-188:\penalty0 90--114, 2012.
+\newblock \doi{10.1063/1.5139409}.
+
+\bibitem[Goodfellow et~al.(2016)Goodfellow, Bengio, and Courville]{goodfellow2016e22j}
+I~Goodfellow, Y~Bengio, and A~Courville.
+\newblock \emph{Deep Learning}.
+\newblock MIT Press, London, 2016.
+
+\bibitem[Haeeplidis et~al.(2011)Haeeplidis, Koufopavlou, and Denazis]{haeeplidis20117tbe}
+E.~Haeeplidis, O.~Koufopavlou, and S.~Denazis.
+\newblock Forwarding and control element separation ({ForCES}) implementation experience.
+\newblock Technical report, RFC Editor, 2011.
+
+\bibitem[Hafiza et~al.(2019)Hafiza, {Mufti Adriansyah}, and {Denny Setiawan}]{hafiza201965uq}
+Lia Hafiza, Nachwan {Mufti Adriansyah}, and Ir. {Denny Setiawan}.
+\newblock Techno-economics study of spectrum sharing for mobile network operator in rural area: Study case: Multi-operator core network ({MOCN}) band 1800 {MHz}.
+\newblock In \emph{2019 Asia Pacific Conference on Research in Industrial and Systems Engineering (APCoRISE)}, pages 1--6. IEEE, 2019.
+\newblock \doi{10.1109/apcorise46197.2019.9318809}.
+
+\bibitem[Holley et~al.(2027)Holley, Mcmillan, Crowe, and Swartz]{holley2027oq4c}
+W.~X. Holley, L.~Mcmillan, R.~M. Crowe, and P.~Swartz.
+\newblock Signatures of quantum criticality in pulsar timing arrays.
+\newblock \emph{Physical Review D}, 92\penalty0 (11):\penalty0 94003--94011, 2027.
+\newblock \doi{10.1103/physrevd.99.094928}.
+
+\bibitem[Houllemare(2022)]{houllemare2022e6fd}
+Marie Houllemare.
+\newblock Histoire des avocats: Pr{\'e}sentation du dossier.
+\newblock \emph{Criminocorpus, revue hyperm{\'e}dia}, 2022.
+\newblock \doi{10.4000/CRIMINOCORPUS.3300}.
+
+\bibitem[Huang et~al.(2019)Huang, Sun, Bu, Luo, Lin, Lin, Weng, Yang, and Wu]{huang2019dy25}
+Da~Huang, Mi~Sun, Yazhong Bu, Fang Luo, Cuiying Lin, Zhenyu Lin, Zuquan Weng, Fei Yang, and Decheng Wu.
+\newblock Microcapsule-embedded hydrogel patches for ultrasound responsive and enhanced transdermal delivery of diclofenac sodium.
+\newblock \emph{Journal of Materials Chemistry B}, 7:\penalty0 2330--2337, 2019.
+\newblock \doi{10.1039/c8tb02928h}.
+
+\bibitem[Ibrayim et~al.(2024)Ibrayim, Chen, Hamdulla, Kang, and Zhang]{ibrayim2024rgeu}
+Mayire Ibrayim, Mengmeng Chen, Askar Hamdulla, Jianjun Kang, and Chunhu Zhang.
+\newblock A real-time scene uyghur text detection network based on feature complementation.
+\newblock In \emph{Proceedings of the Lecture Notes in Computer Science}, pages 59--75. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031705489.
+\newblock \doi{10.1007/978-3-031-70549-6_4}.
+
+\bibitem[Ingram(2023)]{ingram2023zuzl}
+David Ingram.
+\newblock \emph{Health Care in the Information Society: Volume 1 - From Adventure of Ideas to Anarchy of Transition}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781800649521.
+\newblock \doi{10.11647/obp.0335}.
+
+\bibitem[Klari{\'c} et~al.(2010)Klari{\'c}, Fran{\v{c}}i{\v{s}}kovi{\'c}, Pernar, Moro, Mili{\'c}evi{\'c}, Obrdalj, and Satriano]{klaric2010zfiu}
+M~Klari{\'c}, T~Fran{\v{c}}i{\v{s}}kovi{\'c}, M~Pernar, IN~Moro, R~Mili{\'c}evi{\'c}, EC~Obrdalj, and AS. Satriano.
+\newblock Caregiver burden and burnout in partners of war veterans with post-traumatic stress disorder.
+\newblock \emph{Collegium antropologicum}, 34:\penalty0 15--21, 2010.
+
+\bibitem[Kunbour(2010)]{kunbour2010p5rr}
+B.~Kunbour.
+\newblock \emph{Standard Treatment Guidelines. Ghana National Drugs Programme}.
+\newblock Ministry of Health, Republic of Ghana, Accra, Ghana, 6th edition, 2010.
+
+\bibitem[Lastname(2013)]{lastname2013agaq}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2013.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lima et~al.(2017)Lima, Amaral, Leite, Gomes, and Machado]{lima20173s3u}
+Fernando Dione dos~Santos Lima, Gabriel Maia~Rocha Amaral, Lucas Goncalves de~Moura Leite, Joao Paulo~Pordeus Gomes, and Javam de~Castro Machado.
+\newblock Predicting failures in hard drives with {LSTM} networks.
+\newblock In \emph{2017 Brazilian Conference on Intelligent Systems (BRACIS)}, pages 222--227. IEEE, 2017.
+\newblock \doi{10.1109/bracis.2017.72}.
+
+\bibitem[Ljunggren(2004)]{ljunggren2004yvvv}
+G~Ljunggren.
+\newblock \emph{Needs assessment}.
+\newblock European Health Management Association, Dublin, 2004.
+
+\bibitem[London et~al.(2013)London, Huang, Taskar, and Getoor]{london2013lxti}
+Ben London, Bert Huang, Ben Taskar, and Lise Getoor.
+\newblock Collective stability in structured prediction: Generalization from one example.
+\newblock In \emph{Proceedings of the 30th International Conference on Machine Learning, ICML 2013, Atlanta, GA, USA, 16-21 June 2013}, pages 828--836, 2013.
+
+\bibitem[Losso(2022)]{losso2022oph7}
+Eduardo Guerreiro~Brito Losso.
+\newblock Pobreza e ousadia em gilka machado: uma poesia de corpo, alma e natureza.
+\newblock \emph{Cadernos Pagu}, \penalty0 (64), 2022.
+\newblock \doi{10.1590/18094449202200640005}.
+
+\bibitem[Marchand et~al.(2014)Marchand, Durand, Juster, and Lupien]{marchand2014otmn}
+Alain Marchand, Pierre Durand, Robert-Paul Juster, and Sonia~J Lupien.
+\newblock Workers{\textquoteright} psychological distress, depression, and burnout symptoms: associations with diurnal cortisol profiles.
+\newblock \emph{Scandinavian Journal of Work, Environment \& Health}, 40:\penalty0 305--314, 2014.
+\newblock \doi{10.5271/sjweh.3417}.
+
+\bibitem[Nambu and Nakatani(2023)]{nambu2023clct}
+S.~Nambu and K.~Nakatani.
+\newblock An experimental study of the adjacency constraint on.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.9509}.
+
+\bibitem[Pietraszko(2023)]{pietraszko2023h7ew}
+Asia Pietraszko.
+\newblock Timing-driven derivation of a {NOM}/{ACC} agreement pattern.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.5849}.
+
+\bibitem[Sacha et~al.(2006)Sacha, Fabula, Wyatt, and Vickery]{sacha2006txcv}
+Jarek Sacha, Angela Fabula, Peter Wyatt, and Sarah Vickery.
+\newblock Simulating realistic eyelash looks.
+\newblock In \emph{ACM SIGGRAPH 2006 Research posters on - SIGGRAPH '06}, page~29. ACM Press, 2006.
+\newblock \doi{10.1145/1179622.1179654}.
+
+\bibitem[Saller(1978)]{saller1978bv7q}
+Richard~Paul Saller.
+\newblock \emph{Patronage and social mobility in the aristocracies of the Principate}.
+\newblock PhD thesis, Apollo - University of Cambridge Repository, 1978.
+
+\bibitem[Schlessinger et~al.(2017)Schlessinger, Iyengar, Yanes, et~al.]{schlessinger2017cuuf}
+DI~Schlessinger, S~Iyengar, AF~Yanes, et~al.
+\newblock Development of a core outcome set for clinical trials in squamous cell carcinoma: study protocol for a systematic review of the literature and identification of a core outcome set using a delphi survey.
+\newblock \emph{Trials}, 18:\penalty0 321, 2017.
+\newblock \doi{10.1186/s13063-017-2069-2}.
+
+\bibitem[{Sheeba Rani} and Zhivotovskiy(2016)]{sheebarani2016jvkl}
+J~{Sheeba Rani} and Nikita Zhivotovskiy.
+\newblock Correction to: models, algorithms, and software.
+\newblock \emph{Information and Computation}, 204\penalty0 (3):\penalty0 742--749, 2016.
+\newblock \doi{10.1016/j.ic.2016.05.067}.
+
+\bibitem[Soltan et~al.(2015)Soltan, Lee, and Losso]{soltan2015hzoo}
+Usama Soltan, Jungmee Lee, and Eduardo Guerreiro~Brito Losso.
+\newblock First conjunct clitic doubling, the person case constraint, and first conjunct agreement: a poesia de cordel contempor{\^a}nea do maestro rafael brito.
+\newblock \emph{Revue d'histoire culturelle}, 4\penalty0 (4), 2015.
+
+\bibitem[Suppes(2014)]{suppes2014pbps}
+Patrick Suppes.
+\newblock The future role of computation in science and society.
+\newblock In \emph{New Directions in the Philosophy of Science}, pages 35--44. Springer International Publishing, 2014.
+\newblock ISBN 9783319043814.
+\newblock \doi{10.1007/978-3-319-04382-1_3}.
+
+\bibitem[Thurman(2022)]{thurman2022nedm}
+T.~Thurman.
+\newblock Exact results for the neutrino mass hierarchy in twisted bilayer graphene.
+\newblock \emph{Acta Physica Polonica B}, 46\penalty0 (5):\penalty0 38--53, 2022.
+
+\bibitem[Ursin and Eriksen(2004)]{ursin20046mws}
+Holger Ursin and Hege~R. Eriksen.
+\newblock The cognitive activation theory of stress.
+\newblock \emph{Psychoneuroendocrinology}, 29:\penalty0 567--592, 2004.
+\newblock \doi{10.1016/s0306-4530(03)00091-x}.
+
+\bibitem[Yu et~al.(2017)Yu, Ong, Li, Xu, Zhang, Zhang, Shi, and Wang]{yu2017zziv}
+Zhihao Yu, Zhun-Yong Ong, Songlin Li, Jian-Bin Xu, Gang Zhang, Yong-Wei Zhang, Yi~Shi, and Xinran Wang.
+\newblock Analyzing the carrier mobility in transition-metal dichalcogenide {MoS2} field-effect transistors, 2017.
+
+\bibitem[Yuan et~al.(2024)Yuan, Cui, Wang, Ding, Wang, Deng, Shan, Chen, Xie, Lin, Liu, Zhou, Peng, Liu, and Sun]{yuan2024enrw}
+Lifan Yuan, Ganqu Cui, Hanbin Wang, Ning Ding, Xingyao Wang, Jia Deng, Boji Shan, Huimin Chen, Ruobing Xie, Yankai Lin, Zhenghao Liu, Bowen Zhou, Hao Peng, Zhiyuan Liu, and Maosong Sun.
+\newblock Advancing {LLM} reasoning generalists with preference trees, 2024.
+
+\end{thebibliography}

@@ -1,0 +1,18 @@
+\begin{thebibliography}{1}
+
+\bibitem{vaswani2017}
+Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, et~al.
+\newblock Attention Is All You Need.
+\newblock Advances in Neural Information Processing Systems. 2017;30:5998-6008.
+
+\bibitem{goedel2020}
+G{\"o}del K, M{\"u}ller J, O'Brien S.
+\newblock On {B}ayesian Inference for $\mathcal{O}(n \log n)$ Sorting \& Search.
+\newblock In: Proceedings of the 12th International Conference on Learning Representations ({ICLR}). Springer; 2020. p. 101-15.
+
+\bibitem{knuth1984}
+Knuth DE.
+\newblock The {\TeX}book.
+\newblock Reading, MA: Addison-Wesley; 1984.
+
+\end{thebibliography}

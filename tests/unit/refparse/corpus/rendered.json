@@ -1,0 +1,1465 @@
+{
+ "ACM-Reference-Format": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "[1] Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. 2021. Reproducibility of Large Collaborative Studies. Scientific Data 8 (2021), 101. doi:10.1038/s41597-021-00001-2"
+   },
+   {
+    "key": "barrault2011",
+    "text": "[2] Loïc Barrault. 2011. Statistical Machine Translation: Methods and Evaluation. Ph. D. Dissertation. Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[3] Samuel R. Bowman and Gabor Angeli. 2015. Recursive Neural Networks Can Learn Logical Semantics. In Advances in Compositional Semantics, Anna Smith and Bernd Jones (Eds.). MIT Press, Cambridge, MA, 12–34."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[4] Ayşe Çetin, Jan Škoda, and Pedro Núñez. 2022. Unicode Names in Scholarly Metadata. In Proceedings of the Joint Conference on Digital Libraries. 55–64. https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] María de la Fuente and Jean-Pierre Dupont-Martin. 2019. Hyphenated Names and Particles in Bibliographic Records. Journal of Documentation 75, 3 (2019), 412–430. doi:10.1108/JD-01-2019-0001"
+   },
+   {
+    "key": "devlin2019",
+    "text": "[6] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics. Minneapolis, MN, 4171–4186. doi:10.18653/v1/N19-1423"
+   },
+   {
+    "key": "goedel2020",
+    "text": "[7] Kurt Gödel, José Müller, and Seán O'Brien. 2020. On Bayesian Inference for Sorting and Search. In Proceedings of the 12th International Conference on Learning Representations. Springer, 101–115. doi:10.1007/978-3-030-00000-0_7"
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[8] Mette Hansen and Lars Olsen. 2019a. Citation Practices in Danish Theses. Scandinavian Journal of Information Science 12 (2019), 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[9] Mette Hansen and Lars Olsen. 2019b. Reference Errors in Student Writing. Scandinavian Journal of Information Science 12 (2019), 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "[10] Martin Luther King, Jr. and Ralph Abernathy. 1963. Letters from the Field. The Atlantic Monthly 212, 2 (1963), 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[11] Donald E. Knuth. 1984. The TeXbook. Addison-Wesley, Reading, MA."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[12] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. 2015. Deep Learning. Nature 521, 7553 (2015), 436–444. doi:10.1038/nature14539"
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] Søren Møller and Pál Erdős. 2010. Sorting, Searching, and Hashing Revisited. Software: Practice and Experience 40, 7 (2010), 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[14] Peter Nielsen. 2018. Is Attention Really All You Need? Computational Linguistics 44, 4 (2018), 601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "[15] John Smith and Jane Doe. 2018. A Technical Report on Deterministic Parsing. Technical Report TR-2018-04. University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[16] J. R. R. Tolkien. 1954. The Fellowship of the Ring. George Allen & Unwin, London."
+   },
+   {
+    "key": "oord2016",
+    "text": "[17] Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. 2016. WaveNet: A Generative Model for Raw Audio. arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "[18] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention Is All You Need. Advances in Neural Information Processing Systems 30 (2017), 5998–6008."
+   }
+  ]
+ },
+ "IEEEtran": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in Neural Information Processing Systems, vol. 30, pp. 5998–6008, 2017."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[2] K. Gödel, J. Müller, and S. O'Brien, “On bayesian inference for sorting and search,” in Proceedings of the 12th International Conference on Learning Representations. Springer, 2020, pp. 101–115."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[3] D. E. Knuth, The TeXbook. Reading, MA: Addison-Wesley, 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "[4] A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu, “WaveNet: A generative model for raw audio,” arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] M. de la Fuente and J.-P. Dupont-Martin, “Hyphenated names and particles in bibliographic records,” Journal of Documentation, vol. 75, no. 3, pp. 412–430, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[6] M. L. King, Jr. and R. Abernathy, “Letters from the field,” The Atlantic Monthly, vol. 212, no. 2, pp. 78–88, 1963."
+   },
+   {
+    "key": "smith2018",
+    "text": "[7] J. Smith and J. Doe, “A technical report on deterministic parsing,” University of Copenhagen, Tech. Rep. TR-2018-04, 2018."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[8] L. Barrault, “Statistical machine translation: Methods and evaluation,” Ph.D. dissertation, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[9] S. R. Bowman and G. Angeli, “Recursive neural networks can learn logical semantics,” in Advances in Compositional Semantics, A. Smith and B. Jones, Eds. Cambridge, MA: MIT Press, 2015, pp. 12–34."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[10] Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” Nature, vol. 521, no. 7553, pp. 436–444, 2015."
+   },
+   {
+    "key": "many2021",
+    "text": "[11] A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen, “Reproducibility of large collaborative studies,” Scientific Data, vol. 8, p. 101, 2021."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[12] P. Nielsen, “Is attention really all you need?” Computational Linguistics, vol. 44, no. 4, pp. 601–630, 2018."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] S. Møller and P. Erdős, “Sorting, searching, and hashing revisited,” Software: Practice and Experience, vol. 40, no. 7, pp. 551–570, 2010."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[14] M. Hansen and L. Olsen, “Citation practices in danish theses,” Scandinavian Journal of Information Science, vol. 12, pp. 1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[15] ——, “Reference errors in student writing,” Scandinavian Journal of Information Science, vol. 12, pp. 20–41, 2019."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[16] A. Çetin, J. Škoda, and P. Núñez, “Unicode names in scholarly metadata,” in Proceedings of the Joint Conference on Digital Libraries, 2022, pp. 55–64. [Online]. Available: https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[17] J. R. R. Tolkien, The Fellowship of the Ring. London: George Allen & Unwin, 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[18] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training of deep bidirectional transformers for language understanding,” in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN, 2019, pp. 4171–4186."
+   }
+  ]
+ },
+ "abbrv": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "[1] A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen. Reproducibility of large collaborative studies. Scientific Data, 8:101, 2021."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[2] L. Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[3] S. R. Bowman and G. Angeli. Recursive neural networks can learn logical semantics. In A. Smith and B. Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[4] A. Çetin, J. Škoda, and P. Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] M. de la Fuente and J.-P. Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75(3):412–430, 2019."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[6] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[7] K. Gödel, J. Müller, and S. O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[8] M. Hansen and L. Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12:1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[9] M. Hansen and L. Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12:20–41, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[10] M. L. King, Jr. and R. Abernathy. Letters from the field. The Atlantic Monthly, 212(2):78–88, 1963."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[11] D. E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[12] Y. LeCun, Y. Bengio, and G. Hinton. Deep learning. Nature, 521(7553):436–444, 2015."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] S. Møller and P. Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40(7):551–570, 2010."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[14] P. Nielsen. Is attention really all you need? Computational Linguistics, 44(4):601–630, 2018."
+   },
+   {
+    "key": "smith2018",
+    "text": "[15] J. Smith and J. Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[16] J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "[17] A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "[18] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008, 2017."
+   }
+  ]
+ },
+ "abbrvnat": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen. Reproducibility of large collaborative studies. Scientific Data, 8: 101, 2021. doi:10.1038/s41597-021-00001-2."
+   },
+   {
+    "key": "barrault2011",
+    "text": "L. Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "S. R. Bowman and G. Angeli. Recursive neural networks can learn logical semantics. In A. Smith and B. Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "cetin2022",
+    "text": "A. Çetin, J. Škoda, and P. Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022. URL https://example.org/jcdl/2022/55."
+   },
+   {
+    "key": "fuente2019",
+    "text": "M. de la Fuente and J.-P. Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75 (3): 412–430, 2019. doi:10.1108/JD-01-2019-0001."
+   },
+   {
+    "key": "devlin2019",
+    "text": "J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019. doi:10.18653/v1/N19-1423."
+   },
+   {
+    "key": "goedel2020",
+    "text": "K. Gödel, J. Müller, and S. O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020. doi:10.1007/978-3-030-00000-0_7."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "M. Hansen and L. Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12: 1–19, 2019a."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "M. Hansen and L. Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12: 20–41, 2019b."
+   },
+   {
+    "key": "king1963",
+    "text": "M. L. King, Jr. and R. Abernathy. Letters from the field. The Atlantic Monthly, 212 (2): 78–88, 1963."
+   },
+   {
+    "key": "knuth1984",
+    "text": "D. E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "Y. LeCun, Y. Bengio, and G. Hinton. Deep learning. Nature, 521 (7553): 436–444, 2015. doi:10.1038/nature14539."
+   },
+   {
+    "key": "sorting2010",
+    "text": "S. Møller and P. Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40 (7): 551–570, 2010."
+   },
+   {
+    "key": "whatis2018",
+    "text": "P. Nielsen. Is attention really all you need? Computational Linguistics, 44 (4): 601–630, 2018."
+   },
+   {
+    "key": "smith2018",
+    "text": "J. Smith and J. Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30: 5998–6008, 2017."
+   }
+  ]
+ },
+ "agsm": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Alvarez, A., Becker, B., Costa, C., Dimitrov, D., Eriksson, E., Fischer, F., García, G., Hansen, H., Ivanova, I., Jensen, J., Kowalski, K. & Larsen, L. (2021), ‘Reproducibility of large collaborative studies', Scientific Data 8, 101."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Barrault, L. (2011), Statistical Machine Translation: Methods and Evaluation, PhD thesis, Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Bowman, S. R. & Angeli, G. (2015), Recursive neural networks can learn logical semantics, in A. Smith & B. Jones, eds, ‘Advances in Compositional Semantics', MIT Press, Cambridge, MA, pp. 12–34."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Çetin, A., Škoda, J. & Núñez, P. (2022), Unicode names in scholarly metadata, in ‘Proceedings of the Joint Conference on Digital Libraries', pp. 55–64. URL: https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "fuente2019",
+    "text": "de la Fuente, M. & Dupont-Martin, J.-P. (2019), ‘Hyphenated names and particles in bibliographic records', Journal of Documentation 75(3), 412–430."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Devlin, J., Chang, M.-W., Lee, K. & Toutanova, K. (2019), BERT: Pre-training of deep bidirectional transformers for language understanding, in ‘Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics', Minneapolis, MN, pp. 4171–4186."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Gödel, K., Müller, J. & O'Brien, S. (2020), On bayesian inference for sorting and search, in ‘Proceedings of the 12th International Conference on Learning Representations', Springer, pp. 101–115."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Hansen, M. & Olsen, L. (2019a), ‘Citation practices in danish theses', Scandinavian Journal of Information Science 12, 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Hansen, M. & Olsen, L. (2019b), ‘Reference errors in student writing', Scandinavian Journal of Information Science 12, 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "King, Jr., M. L. & Abernathy, R. (1963), ‘Letters from the field', The Atlantic Monthly 212(2), 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Knuth, D. E. (1984), The TeXbook, Addison-Wesley, Reading, MA."
+   },
+   {
+    "key": "lecun2015",
+    "text": "LeCun, Y., Bengio, Y. & Hinton, G. (2015), ‘Deep learning', Nature 521(7553), 436–444."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Møller, S. & Erdős, P. (2010), ‘Sorting, searching, and hashing revisited', Software: Practice and Experience 40(7), 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Nielsen, P. (2018), ‘Is attention really all you need?', Computational Linguistics 44(4), 601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "Smith, J. & Doe, J. (2018), A technical report on deterministic parsing, Technical Report TR-2018-04, University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "Tolkien, J. R. R. (1954), The Fellowship of the Ring, George Allen & Unwin, London."
+   },
+   {
+    "key": "oord2016",
+    "text": "van den Oord, A., Dieleman, S., Zen, H., Simonyan, K., Vinyals, O., Graves, A., Kalchbrenner, N., Senior, A. & Kavukcuoglu, K. (2016), ‘WaveNet: A generative model for raw audio', arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017), ‘Attention is all you need', Advances in Neural Information Processing Systems 30, 5998–6008."
+   }
+  ]
+ },
+ "alpha": {
+  "family": "alphabetic",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "[ABC+21] Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. Reproducibility of large collaborative studies. Scientific Data, 8:101, 2021."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[BA15] Samuel R. Bowman and Gabor Angeli. Recursive neural networks can learn logical semantics. In Anna Smith and Bernd Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[Bar11] Loïc Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[ÇŠN22] Ayşe Çetin, Jan Škoda, and Pedro Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[DCLT19] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[dlFDM19] María de la Fuente and Jean-Pierre Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75(3):412–430, 2019."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[GMO20] Kurt Gödel, José Müller, and Seán O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[HO19a] Mette Hansen and Lars Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12:1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[HO19b] Mette Hansen and Lars Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12:20–41, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[KA63] Martin Luther King, Jr. and Ralph Abernathy. Letters from the field. The Atlantic Monthly, 212(2):78–88, 1963."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[Knu84] Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[LBH15] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521(7553):436–444, 2015."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[ME10] Søren Møller and Pál Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40(7):551–570, 2010."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[Nie18] Peter Nielsen. Is attention really all you need? Computational Linguistics, 44(4):601–630, 2018."
+   },
+   {
+    "key": "smith2018",
+    "text": "[SD18] John Smith and Jane Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[Tol54] J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "[vdODZ+16] Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "[VSP+17] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008, 2017."
+   }
+  ]
+ },
+ "apalike": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Alvarez, A., Becker, B., Costa, C., Dimitrov, D., Eriksson, E., Fischer, F., García, G., Hansen, H., Ivanova, I., Jensen, J., Kowalski, K., and Larsen, L. (2021). Reproducibility of large collaborative studies. Scientific Data, 8:101."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Barrault, L. (2011). Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Bowman, S. R. and Angeli, G. (2015). Recursive neural networks can learn logical semantics. In Smith, A. and Jones, B., editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Çetin, A., Škoda, J., and Núñez, P. (2022). Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64."
+   },
+   {
+    "key": "fuente2019",
+    "text": "de la Fuente, M. and Dupont-Martin, J.-P. (2019). Hyphenated names and particles in bibliographic records. Journal of Documentation, 75(3):412–430."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Gödel, K., Müller, J., and O'Brien, S. (2020). On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Hansen, M. and Olsen, L. (2019a). Citation practices in danish theses. Scandinavian Journal of Information Science, 12:1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Hansen, M. and Olsen, L. (2019b). Reference errors in student writing. Scandinavian Journal of Information Science, 12:20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "King, Jr., M. L. and Abernathy, R. (1963). Letters from the field. The Atlantic Monthly, 212(2):78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Knuth, D. E. (1984). The TeXbook. Addison-Wesley, Reading, MA."
+   },
+   {
+    "key": "lecun2015",
+    "text": "LeCun, Y., Bengio, Y., and Hinton, G. (2015). Deep learning. Nature, 521(7553):436–444."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Møller, S. and Erdős, P. (2010). Sorting, searching, and hashing revisited. Software: Practice and Experience, 40(7):551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Nielsen, P. (2018). Is attention really all you need? Computational Linguistics, 44(4):601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "Smith, J. and Doe, J. (2018). A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "Tolkien, J. R. R. (1954). The Fellowship of the Ring. George Allen & Unwin, London."
+   },
+   {
+    "key": "oord2016",
+    "text": "van den Oord, A., Dieleman, S., Zen, H., Simonyan, K., Vinyals, O., Graves, A., Kalchbrenner, N., Senior, A., and Kavukcuoglu, K. (2016). WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., and Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008."
+   }
+  ]
+ },
+ "chicago": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Alvarez, A., B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen (2021). Reproducibility of large collaborative studies. Scientific Data 8, 101."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Barrault, L. (2011). Statistical Machine Translation: Methods and Evaluation. Ph. D. thesis, Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Bowman, S. R. and G. Angeli (2015). Recursive neural networks can learn logical semantics. In A. Smith and B. Jones (Eds.), Advances in Compositional Semantics, pp. 12–34. Cambridge, MA: MIT Press."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Çetin, A., J. Škoda, and P. Núñez (2022). Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pp. 55–64."
+   },
+   {
+    "key": "fuente2019",
+    "text": "de la Fuente, M. and J.-P. Dupont-Martin (2019). Hyphenated names and particles in bibliographic records. Journal of Documentation 75(3), 412–430."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Devlin, J., M.-W. Chang, K. Lee, and K. Toutanova (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN, pp. 4171–4186."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Gödel, K., J. Müller, and S. O'Brien (2020). On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pp. 101–115. Springer."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Hansen, M. and L. Olsen (2019a). Citation practices in danish theses. Scandinavian Journal of Information Science 12, 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Hansen, M. and L. Olsen (2019b). Reference errors in student writing. Scandinavian Journal of Information Science 12, 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "King, Jr., M. L. and R. Abernathy (1963). Letters from the field. The Atlantic Monthly 212(2), 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Knuth, D. E. (1984). The TeXbook. Reading, MA: Addison-Wesley."
+   },
+   {
+    "key": "lecun2015",
+    "text": "LeCun, Y., Y. Bengio, and G. Hinton (2015). Deep learning. Nature 521(7553), 436–444."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Møller, S. and P. Erdős (2010). Sorting, searching, and hashing revisited. Software: Practice and Experience 40(7), 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Nielsen, P. (2018). Is attention really all you need? Computational Linguistics 44(4), 601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "Smith, J. and J. Doe (2018). A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "Tolkien, J. R. R. (1954). The Fellowship of the Ring. London: George Allen & Unwin."
+   },
+   {
+    "key": "oord2016",
+    "text": "van den Oord, A., S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu (2016). WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Vaswani, A., N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin (2017). Attention is all you need. Advances in Neural Information Processing Systems 30, 5998–6008."
+   }
+  ]
+ },
+ "dcu": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Alvarez, A., Becker, B., Costa, C., Dimitrov, D., Eriksson, E., Fischer, F., García, G., Hansen, H., Ivanova, I., Jensen, J., Kowalski, K. & Larsen, L. (2021). Reproducibility of large collaborative studies, Scientific Data 8: 101."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Barrault, L. (2011). Statistical Machine Translation: Methods and Evaluation, PhD thesis, Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Bowman, S. R. & Angeli, G. (2015). Recursive neural networks can learn logical semantics, in A. Smith & B. Jones (eds), Advances in Compositional Semantics, MIT Press, Cambridge, MA, pp. 12–34."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Çetin, A., Škoda, J. & Núñez, P. (2022). Unicode names in scholarly metadata, Proceedings of the Joint Conference on Digital Libraries, pp. 55–64. URL: https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "fuente2019",
+    "text": "de la Fuente, M. & Dupont-Martin, J.-P. (2019). Hyphenated names and particles in bibliographic records, Journal of Documentation 75(3): 412–430."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Devlin, J., Chang, M.-W., Lee, K. & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding, Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN, pp. 4171–4186."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Gödel, K., Müller, J. & O'Brien, S. (2020). On bayesian inference for sorting and search, Proceedings of the 12th International Conference on Learning Representations, Springer, pp. 101–115."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Hansen, M. & Olsen, L. (2019a). Citation practices in danish theses, Scandinavian Journal of Information Science 12: 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Hansen, M. & Olsen, L. (2019b). Reference errors in student writing, Scandinavian Journal of Information Science 12: 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "King, Jr., M. L. & Abernathy, R. (1963). Letters from the field, The Atlantic Monthly 212(2): 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Knuth, D. E. (1984). The TeXbook, Addison-Wesley, Reading, MA."
+   },
+   {
+    "key": "lecun2015",
+    "text": "LeCun, Y., Bengio, Y. & Hinton, G. (2015). Deep learning, Nature 521(7553): 436–444."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Møller, S. & Erdős, P. (2010). Sorting, searching, and hashing revisited, Software: Practice and Experience 40(7): 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Nielsen, P. (2018). Is attention really all you need?, Computational Linguistics 44(4): 601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "Smith, J. & Doe, J. (2018). A technical report on deterministic parsing, Technical Report TR-2018-04, University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "Tolkien, J. R. R. (1954). The Fellowship of the Ring, George Allen & Unwin, London."
+   },
+   {
+    "key": "oord2016",
+    "text": "van den Oord, A., Dieleman, S., Zen, H., Simonyan, K., Vinyals, O., Graves, A., Kalchbrenner, N., Senior, A. & Kavukcuoglu, K. (2016). WaveNet: A generative model for raw audio, arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. & Polosukhin, I. (2017). Attention is all you need, Advances in Neural Information Processing Systems 30: 5998–6008."
+   }
+  ]
+ },
+ "elsarticle-harv": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Alvarez, A., Becker, B., Costa, C., Dimitrov, D., Eriksson, E., Fischer, F., García, G., Hansen, H., Ivanova, I., Jensen, J., Kowalski, K., Larsen, L., 2021. Reproducibility of large collaborative studies. Scientific Data 8, 101. doi:10.1038/s41597-021-00001-2."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Barrault, L., 2011. Statistical Machine Translation: Methods and Evaluation. Ph.D. thesis. Université du Maine."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Bowman, S.R., Angeli, G., 2015. Recursive neural networks can learn logical semantics, in: Smith, A., Jones, B. (Eds.), Advances in Compositional Semantics. MIT Press, Cambridge, MA, pp. 12–34."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Çetin, A., Škoda, J., Núñez, P., 2022. Unicode names in scholarly metadata, in: Proceedings of the Joint Conference on Digital Libraries, pp. 55–64. https://example.org/jcdl/2022/55."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Devlin, J., Chang, M.W., Lee, K., Toutanova, K., 2019. BERT: Pre-training of deep bidirectional transformers for language understanding, in: Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN. pp. 4171–4186. doi:10.18653/v1/N19-1423."
+   },
+   {
+    "key": "fuente2019",
+    "text": "de la Fuente, M., Dupont-Martin, J.P., 2019. Hyphenated names and particles in bibliographic records. Journal of Documentation 75, 412–430. doi:10.1108/JD-01-2019-0001."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Gödel, K., Müller, J., O'Brien, S., 2020. On bayesian inference for sorting and search, in: Proceedings of the 12th International Conference on Learning Representations, Springer. pp. 101–115. doi:10.1007/978-3-030-00000-0_7."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Hansen, M., Olsen, L., 2019a. Citation practices in danish theses. Scandinavian Journal of Information Science 12, 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Hansen, M., Olsen, L., 2019b. Reference errors in student writing. Scandinavian Journal of Information Science 12, 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "King, Jr., M.L., Abernathy, R., 1963. Letters from the field. The Atlantic Monthly 212, 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Knuth, D.E., 1984. The TeXbook. Addison-Wesley, Reading, MA."
+   },
+   {
+    "key": "lecun2015",
+    "text": "LeCun, Y., Bengio, Y., Hinton, G., 2015. Deep learning. Nature 521, 436–444. doi:10.1038/nature14539."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Møller, S., Erdős, P., 2010. Sorting, searching, and hashing revisited. Software: Practice and Experience 40, 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Nielsen, P., 2018. Is attention really all you need? Computational Linguistics 44, 601–630."
+   },
+   {
+    "key": "oord2016",
+    "text": "van den Oord, A., Dieleman, S., Zen, H., Simonyan, K., Vinyals, O., Graves, A., Kalchbrenner, N., Senior, A., Kavukcuoglu, K., 2016. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "smith2018",
+    "text": "Smith, J., Doe, J., 2018. A Technical Report on Deterministic Parsing. Technical Report TR-2018-04. University of Copenhagen."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "Tolkien, J.R.R., 1954. The Fellowship of the Ring. George Allen & Unwin, London."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I., 2017. Attention is all you need. Advances in Neural Information Processing Systems 30, 5998–6008."
+   }
+  ]
+ },
+ "elsarticle-num": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, I. Polosukhin, Attention is all you need, Advances in Neural Information Processing Systems 30 (2017) 5998–6008."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[2] K. Gödel, J. Müller, S. O'Brien, On bayesian inference for sorting and search, in: Proceedings of the 12th International Conference on Learning Representations, Springer, 2020, pp. 101–115. doi:10.1007/978-3-030-00000-0_7."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[3] D. E. Knuth, The TeXbook, Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "[4] A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, K. Kavukcuoglu, WaveNet: A generative model for raw audio, arXiv preprint arXiv:1609.03499 (2016)."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] M. de la Fuente, J.-P. Dupont-Martin, Hyphenated names and particles in bibliographic records, Journal of Documentation 75 (3) (2019) 412–430. doi:10.1108/JD-01-2019-0001."
+   },
+   {
+    "key": "king1963",
+    "text": "[6] M. L. King, Jr., R. Abernathy, Letters from the field, The Atlantic Monthly 212 (2) (1963) 78–88."
+   },
+   {
+    "key": "smith2018",
+    "text": "[7] J. Smith, J. Doe, A technical report on deterministic parsing, Tech. Rep. TR-2018-04, University of Copenhagen (2018)."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[8] L. Barrault, Statistical machine translation: Methods and evaluation, Ph.D. thesis, Université du Maine (2011)."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[9] S. R. Bowman, G. Angeli, Recursive neural networks can learn logical semantics, in: A. Smith, B. Jones (Eds.), Advances in Compositional Semantics, MIT Press, Cambridge, MA, 2015, pp. 12–34."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[10] Y. LeCun, Y. Bengio, G. Hinton, Deep learning, Nature 521 (7553) (2015) 436–444. doi:10.1038/nature14539."
+   },
+   {
+    "key": "many2021",
+    "text": "[11] A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, L. Larsen, Reproducibility of large collaborative studies, Scientific Data 8 (2021) 101. doi:10.1038/s41597-021-00001-2."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[12] P. Nielsen, Is attention really all you need?, Computational Linguistics 44 (4) (2018) 601–630."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] S. Møller, P. Erdős, Sorting, searching, and hashing revisited, Software: Practice and Experience 40 (7) (2010) 551–570."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[14] M. Hansen, L. Olsen, Citation practices in danish theses, Scandinavian Journal of Information Science 12 (2019) 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[15] M. Hansen, L. Olsen, Reference errors in student writing, Scandinavian Journal of Information Science 12 (2019) 20–41."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[16] A. Çetin, J. Škoda, P. Núñez, Unicode names in scholarly metadata, in: Proceedings of the Joint Conference on Digital Libraries, 2022, pp. 55–64. URL https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[17] J. R. R. Tolkien, The Fellowship of the Ring, George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[18] J. Devlin, M.-W. Chang, K. Lee, K. Toutanova, BERT: Pre-training of deep bidirectional transformers for language understanding, in: Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN, 2019, pp. 4171–4186. doi:10.18653/v1/N19-1423."
+   }
+  ]
+ },
+ "ieeetr": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in Neural Information Processing Systems, vol. 30, pp. 5998–6008, 2017."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[2] K. Gödel, J. Müller, and S. O'Brien, “On bayesian inference for sorting and search,” in Proceedings of the 12th International Conference on Learning Representations, pp. 101–115, Springer, 2020."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[3] D. E. Knuth, The TeXbook. Reading, MA: Addison-Wesley, 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "[4] A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu, “WaveNet: A generative model for raw audio.” arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] M. de la Fuente and J.-P. Dupont-Martin, “Hyphenated names and particles in bibliographic records,” Journal of Documentation, vol. 75, no. 3, pp. 412–430, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[6] M. L. King, Jr. and R. Abernathy, “Letters from the field,” The Atlantic Monthly, vol. 212, no. 2, pp. 78–88, 1963."
+   },
+   {
+    "key": "smith2018",
+    "text": "[7] J. Smith and J. Doe, “A technical report on deterministic parsing,” Tech. Rep. TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[8] L. Barrault, Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[9] S. R. Bowman and G. Angeli, “Recursive neural networks can learn logical semantics,” in Advances in Compositional Semantics (A. Smith and B. Jones, eds.), pp. 12–34, Cambridge, MA: MIT Press, 2015."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[10] Y. LeCun, Y. Bengio, and G. Hinton, “Deep learning,” Nature, vol. 521, no. 7553, pp. 436–444, 2015."
+   },
+   {
+    "key": "many2021",
+    "text": "[11] A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen, “Reproducibility of large collaborative studies,” Scientific Data, vol. 8, p. 101, 2021."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[12] P. Nielsen, “Is attention really all you need?,” Computational Linguistics, vol. 44, no. 4, pp. 601–630, 2018."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] S. Møller and P. Erdős, “Sorting, searching, and hashing revisited,” Software: Practice and Experience, vol. 40, no. 7, pp. 551–570, 2010."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[14] M. Hansen and L. Olsen, “Citation practices in danish theses,” Scandinavian Journal of Information Science, vol. 12, pp. 1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[15] M. Hansen and L. Olsen, “Reference errors in student writing,” Scandinavian Journal of Information Science, vol. 12, pp. 20–41, 2019."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[16] A. Çetin, J. Škoda, and P. Núñez, “Unicode names in scholarly metadata,” in Proceedings of the Joint Conference on Digital Libraries, pp. 55–64, 2022."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[17] J. R. R. Tolkien, The Fellowship of the Ring. London: George Allen & Unwin, 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[18] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training of deep bidirectional transformers for language understanding,” in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, (Minneapolis, MN), pp. 4171–4186, 2019."
+   }
+  ]
+ },
+ "plain": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "[1] Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. Reproducibility of large collaborative studies. Scientific Data, 8:101, 2021."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[2] Loïc Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[3] Samuel R. Bowman and Gabor Angeli. Recursive neural networks can learn logical semantics. In Anna Smith and Bernd Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[4] Ayşe Çetin, Jan Škoda, and Pedro Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] María de la Fuente and Jean-Pierre Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75(3):412–430, 2019."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[6] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[7] Kurt Gödel, José Müller, and Seán O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[8] Mette Hansen and Lars Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12:1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[9] Mette Hansen and Lars Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12:20–41, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[10] Martin Luther King, Jr. and Ralph Abernathy. Letters from the field. The Atlantic Monthly, 212(2):78–88, 1963."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[11] Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[12] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521(7553):436–444, 2015."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] Søren Møller and Pál Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40(7):551–570, 2010."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[14] Peter Nielsen. Is attention really all you need? Computational Linguistics, 44(4):601–630, 2018."
+   },
+   {
+    "key": "smith2018",
+    "text": "[15] John Smith and Jane Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[16] J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "[17] Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "[18] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008, 2017."
+   }
+  ]
+ },
+ "plainnat": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. Reproducibility of large collaborative studies. Scientific Data, 8: 101, 2021. doi:10.1038/s41597-021-00001-2."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Loïc Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Samuel R. Bowman and Gabor Angeli. Recursive neural networks can learn logical semantics. In Anna Smith and Bernd Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Ayşe Çetin, Jan Škoda, and Pedro Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022. URL https://example.org/jcdl/2022/55."
+   },
+   {
+    "key": "fuente2019",
+    "text": "María de la Fuente and Jean-Pierre Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75 (3): 412–430, 2019. doi:10.1108/JD-01-2019-0001."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019. doi:10.18653/v1/N19-1423."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Kurt Gödel, José Müller, and Seán O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020. doi:10.1007/978-3-030-00000-0_7."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Mette Hansen and Lars Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12: 1–19, 2019a."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Mette Hansen and Lars Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12: 20–41, 2019b."
+   },
+   {
+    "key": "king1963",
+    "text": "Martin Luther King, Jr. and Ralph Abernathy. Letters from the field. The Atlantic Monthly, 212 (2): 78–88, 1963."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521 (7553): 436–444, 2015. doi:10.1038/nature14539."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Søren Møller and Pál Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40 (7): 551–570, 2010."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Peter Nielsen. Is attention really all you need? Computational Linguistics, 44 (4): 601–630, 2018."
+   },
+   {
+    "key": "smith2018",
+    "text": "John Smith and Jane Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30: 5998–6008, 2017."
+   }
+  ]
+ },
+ "siam": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "[1] A. Alvarez, B. Becker, C. Costa, D. Dimitrov, E. Eriksson, F. Fischer, G. García, H. Hansen, I. Ivanova, J. Jensen, K. Kowalski, and L. Larsen, Reproducibility of large collaborative studies, Scientific Data, 8 (2021), p. 101."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[2] L. Barrault, Statistical Machine Translation: Methods and Evaluation, PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[3] S. R. Bowman and G. Angeli, Recursive neural networks can learn logical semantics, in Advances in Compositional Semantics, A. Smith and B. Jones, eds., MIT Press, Cambridge, MA, 2015, pp. 12–34."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[4] A. Çetin, J. Škoda, and P. Núñez, Unicode names in scholarly metadata, in Proceedings of the Joint Conference on Digital Libraries, 2022, pp. 55–64."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] M. de la Fuente and J.-P. Dupont-Martin, Hyphenated names and particles in bibliographic records, Journal of Documentation, 75 (2019), pp. 412–430."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[6] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, BERT: Pre-training of deep bidirectional transformers for language understanding, in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, Minneapolis, MN, 2019, pp. 4171–4186."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[7] K. Gödel, J. Müller, and S. O'Brien, On bayesian inference for sorting and search, in Proceedings of the 12th International Conference on Learning Representations, Springer, 2020, pp. 101–115."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[8] M. Hansen and L. Olsen, Citation practices in danish theses, Scandinavian Journal of Information Science, 12 (2019), pp. 1–19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[9] ———, Reference errors in student writing, Scandinavian Journal of Information Science, 12 (2019), pp. 20–41."
+   },
+   {
+    "key": "king1963",
+    "text": "[10] M. L. King, Jr. and R. Abernathy, Letters from the field, The Atlantic Monthly, 212 (1963), pp. 78–88."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[11] D. E. Knuth, The TeXbook, Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[12] Y. LeCun, Y. Bengio, and G. Hinton, Deep learning, Nature, 521 (2015), pp. 436–444."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] S. Møller and P. Erdős, Sorting, searching, and hashing revisited, Software: Practice and Experience, 40 (2010), pp. 551–570."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[14] P. Nielsen, Is attention really all you need?, Computational Linguistics, 44 (2018), pp. 601–630."
+   },
+   {
+    "key": "smith2018",
+    "text": "[15] J. Smith and J. Doe, A technical report on deterministic parsing, Tech. Rep. TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[16] J. R. R. Tolkien, The Fellowship of the Ring, George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "oord2016",
+    "text": "[17] A. van den Oord, S. Dieleman, H. Zen, K. Simonyan, O. Vinyals, A. Graves, N. Kalchbrenner, A. Senior, and K. Kavukcuoglu, WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "vaswani2017",
+    "text": "[18] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, Attention is all you need, Advances in Neural Information Processing Systems, 30 (2017), pp. 5998–6008."
+   }
+  ]
+ },
+ "splncs04": {
+  "family": "numeric-dot",
+  "items": [
+   {
+    "key": "many2021",
+    "text": "1. Alvarez, A., Becker, B., Costa, C., Dimitrov, D., Eriksson, E., Fischer, F., García, G., Hansen, H., Ivanova, I., Jensen, J., Kowalski, K., Larsen, L.: Reproducibility of large collaborative studies. Scientific Data 8, 101 (2021). doi:10.1038/s41597-021-00001-2"
+   },
+   {
+    "key": "barrault2011",
+    "text": "2. Barrault, L.: Statistical Machine Translation: Methods and Evaluation. Ph.D. thesis, Université du Maine (2011)"
+   },
+   {
+    "key": "bowman2015",
+    "text": "3. Bowman, S.R., Angeli, G.: Recursive neural networks can learn logical semantics. In: Smith, A., Jones, B. (eds.) Advances in Compositional Semantics, pp. 12–34. MIT Press, Cambridge, MA (2015)"
+   },
+   {
+    "key": "cetin2022",
+    "text": "4. Çetin, A., Škoda, J., Núñez, P.: Unicode names in scholarly metadata. In: Proceedings of the Joint Conference on Digital Libraries. pp. 55–64 (2022), https://example.org/jcdl/2022/55"
+   },
+   {
+    "key": "devlin2019",
+    "text": "5. Devlin, J., Chang, M.W., Lee, K., Toutanova, K.: BERT: Pre-training of deep bidirectional transformers for language understanding. In: Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics. pp. 4171–4186. Minneapolis, MN (2019). doi:10.18653/v1/N19-1423"
+   },
+   {
+    "key": "fuente2019",
+    "text": "6. de la Fuente, M., Dupont-Martin, J.P.: Hyphenated names and particles in bibliographic records. Journal of Documentation 75(3), 412–430 (2019). doi:10.1108/JD-01-2019-0001"
+   },
+   {
+    "key": "goedel2020",
+    "text": "7. Gödel, K., Müller, J., O'Brien, S.: On bayesian inference for sorting and search. In: Proceedings of the 12th International Conference on Learning Representations. pp. 101–115. Springer (2020). doi:10.1007/978-3-030-00000-0_7"
+   },
+   {
+    "key": "hansen2019a",
+    "text": "8. Hansen, M., Olsen, L.: Citation practices in danish theses. Scandinavian Journal of Information Science 12, 1–19 (2019)"
+   },
+   {
+    "key": "hansen2019b",
+    "text": "9. Hansen, M., Olsen, L.: Reference errors in student writing. Scandinavian Journal of Information Science 12, 20–41 (2019)"
+   },
+   {
+    "key": "king1963",
+    "text": "10. King, Jr., M.L., Abernathy, R.: Letters from the field. The Atlantic Monthly 212(2), 78–88 (1963)"
+   },
+   {
+    "key": "knuth1984",
+    "text": "11. Knuth, D.E.: The TeXbook. Addison-Wesley, Reading, MA (1984)"
+   },
+   {
+    "key": "lecun2015",
+    "text": "12. LeCun, Y., Bengio, Y., Hinton, G.: Deep learning. Nature 521(7553), 436–444 (2015). doi:10.1038/nature14539"
+   },
+   {
+    "key": "sorting2010",
+    "text": "13. Møller, S., Erdős, P.: Sorting, searching, and hashing revisited. Software: Practice and Experience 40(7), 551–570 (2010)"
+   },
+   {
+    "key": "whatis2018",
+    "text": "14. Nielsen, P.: Is attention really all you need? Computational Linguistics 44(4), 601–630 (2018)"
+   },
+   {
+    "key": "oord2016",
+    "text": "15. van den Oord, A., Dieleman, S., Zen, H., Simonyan, K., Vinyals, O., Graves, A., Kalchbrenner, N., Senior, A., Kavukcuoglu, K.: WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499 (2016)"
+   },
+   {
+    "key": "smith2018",
+    "text": "16. Smith, J., Doe, J.: A technical report on deterministic parsing. Tech. Rep. TR-2018-04, University of Copenhagen (2018)"
+   },
+   {
+    "key": "tolkien1954",
+    "text": "17. Tolkien, J.R.R.: The Fellowship of the Ring. George Allen & Unwin, London (1954)"
+   },
+   {
+    "key": "vaswani2017",
+    "text": "18. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I.: Attention is all you need. Advances in Neural Information Processing Systems 30, 5998–6008 (2017)"
+   }
+  ]
+ },
+ "unsrt": {
+  "family": "numeric-bracket",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "[1] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30:5998–6008, 2017."
+   },
+   {
+    "key": "goedel2020",
+    "text": "[2] Kurt Gödel, José Müller, and Seán O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020."
+   },
+   {
+    "key": "knuth1984",
+    "text": "[3] Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "[4] Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "fuente2019",
+    "text": "[5] María de la Fuente and Jean-Pierre Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75(3):412–430, 2019."
+   },
+   {
+    "key": "king1963",
+    "text": "[6] Martin Luther King, Jr. and Ralph Abernathy. Letters from the field. The Atlantic Monthly, 212(2):78–88, 1963."
+   },
+   {
+    "key": "smith2018",
+    "text": "[7] John Smith and Jane Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "barrault2011",
+    "text": "[8] Loïc Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "[9] Samuel R. Bowman and Gabor Angeli. Recursive neural networks can learn logical semantics. In Anna Smith and Bernd Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "lecun2015",
+    "text": "[10] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521(7553):436–444, 2015."
+   },
+   {
+    "key": "many2021",
+    "text": "[11] Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. Reproducibility of large collaborative studies. Scientific Data, 8:101, 2021."
+   },
+   {
+    "key": "whatis2018",
+    "text": "[12] Peter Nielsen. Is attention really all you need? Computational Linguistics, 44(4):601–630, 2018."
+   },
+   {
+    "key": "sorting2010",
+    "text": "[13] Søren Møller and Pál Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40(7):551–570, 2010."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "[14] Mette Hansen and Lars Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12:1–19, 2019."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "[15] Mette Hansen and Lars Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12:20–41, 2019."
+   },
+   {
+    "key": "cetin2022",
+    "text": "[16] Ayşe Çetin, Jan Škoda, and Pedro Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "[17] J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "[18] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019."
+   }
+  ]
+ },
+ "unsrtnat": {
+  "family": "author-year",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in Neural Information Processing Systems, 30: 5998–6008, 2017."
+   },
+   {
+    "key": "goedel2020",
+    "text": "Kurt Gödel, José Müller, and Seán O'Brien. On bayesian inference for sorting and search. In Proceedings of the 12th International Conference on Learning Representations, pages 101–115. Springer, 2020. doi:10.1007/978-3-030-00000-0_7."
+   },
+   {
+    "key": "knuth1984",
+    "text": "Donald E. Knuth. The TeXbook. Addison-Wesley, Reading, MA, 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "Aäron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior, and Koray Kavukcuoglu. WaveNet: A generative model for raw audio. arXiv preprint arXiv:1609.03499, 2016."
+   },
+   {
+    "key": "fuente2019",
+    "text": "María de la Fuente and Jean-Pierre Dupont-Martin. Hyphenated names and particles in bibliographic records. Journal of Documentation, 75 (3): 412–430, 2019. doi:10.1108/JD-01-2019-0001."
+   },
+   {
+    "key": "king1963",
+    "text": "Martin Luther King, Jr. and Ralph Abernathy. Letters from the field. The Atlantic Monthly, 212 (2): 78–88, 1963."
+   },
+   {
+    "key": "smith2018",
+    "text": "John Smith and Jane Doe. A technical report on deterministic parsing. Technical Report TR-2018-04, University of Copenhagen, 2018."
+   },
+   {
+    "key": "barrault2011",
+    "text": "Loïc Barrault. Statistical Machine Translation: Methods and Evaluation. PhD thesis, Université du Maine, 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "Samuel R. Bowman and Gabor Angeli. Recursive neural networks can learn logical semantics. In Anna Smith and Bernd Jones, editors, Advances in Compositional Semantics, pages 12–34. MIT Press, Cambridge, MA, 2015."
+   },
+   {
+    "key": "lecun2015",
+    "text": "Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521 (7553): 436–444, 2015. doi:10.1038/nature14539."
+   },
+   {
+    "key": "many2021",
+    "text": "Ana Alvarez, Bruno Becker, Clara Costa, Dimitar Dimitrov, Erik Eriksson, Frieda Fischer, Gonzalo García, Hanne Hansen, Irina Ivanova, Jens Jensen, Karol Kowalski, and Lene Larsen. Reproducibility of large collaborative studies. Scientific Data, 8: 101, 2021. doi:10.1038/s41597-021-00001-2."
+   },
+   {
+    "key": "whatis2018",
+    "text": "Peter Nielsen. Is attention really all you need? Computational Linguistics, 44 (4): 601–630, 2018."
+   },
+   {
+    "key": "sorting2010",
+    "text": "Søren Møller and Pál Erdős. Sorting, searching, and hashing revisited. Software: Practice and Experience, 40 (7): 551–570, 2010."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "Mette Hansen and Lars Olsen. Citation practices in danish theses. Scandinavian Journal of Information Science, 12: 1–19, 2019a."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "Mette Hansen and Lars Olsen. Reference errors in student writing. Scandinavian Journal of Information Science, 12: 20–41, 2019b."
+   },
+   {
+    "key": "cetin2022",
+    "text": "Ayşe Çetin, Jan Škoda, and Pedro Núñez. Unicode names in scholarly metadata. In Proceedings of the Joint Conference on Digital Libraries, pages 55–64, 2022. URL https://example.org/jcdl/2022/55."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "J. R. R. Tolkien. The Fellowship of the Ring. George Allen & Unwin, London, 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics, pages 4171–4186, Minneapolis, MN, 2019. doi:10.18653/v1/N19-1423."
+   }
+  ]
+ },
+ "vancouver": {
+  "family": "numeric-dot",
+  "items": [
+   {
+    "key": "vaswani2017",
+    "text": "1. Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, et al. Attention Is All You Need. Advances in Neural Information Processing Systems. 2017;30:5998-6008."
+   },
+   {
+    "key": "goedel2020",
+    "text": "2. Gödel K, Müller J, O'Brien S. On Bayesian Inference for Sorting and Search. In: Proceedings of the 12th International Conference on Learning Representations. Springer; 2020. p. 101-15."
+   },
+   {
+    "key": "knuth1984",
+    "text": "3. Knuth DE. The TeXbook. Reading, MA: Addison-Wesley; 1984."
+   },
+   {
+    "key": "oord2016",
+    "text": "4. van den Oord A, Dieleman S, Zen H, Simonyan K, Vinyals O, Graves A, et al.. WaveNet: A Generative Model for Raw Audio; 2016. arXiv preprint arXiv:1609.03499."
+   },
+   {
+    "key": "fuente2019",
+    "text": "5. de la Fuente M, Dupont-Martin JP. Hyphenated Names and Particles in Bibliographic Records. Journal of Documentation. 2019;75(3):412-30."
+   },
+   {
+    "key": "king1963",
+    "text": "6. King ML Jr, Abernathy R. Letters from the Field. The Atlantic Monthly. 1963;212(2):78-88."
+   },
+   {
+    "key": "smith2018",
+    "text": "7. Smith J, Doe J. A Technical Report on Deterministic Parsing. University of Copenhagen; 2018. TR-2018-04."
+   },
+   {
+    "key": "barrault2011",
+    "text": "8. Barrault L. Statistical Machine Translation: Methods and Evaluation. Université du Maine; 2011."
+   },
+   {
+    "key": "bowman2015",
+    "text": "9. Bowman SR, Angeli G. Recursive Neural Networks Can Learn Logical Semantics. In: Smith A, Jones B, editors. Advances in Compositional Semantics. Cambridge, MA: MIT Press; 2015. p. 12-34."
+   },
+   {
+    "key": "lecun2015",
+    "text": "10. LeCun Y, Bengio Y, Hinton G. Deep Learning. Nature. 2015;521(7553):436-44."
+   },
+   {
+    "key": "many2021",
+    "text": "11. Alvarez A, Becker B, Costa C, Dimitrov D, Eriksson E, Fischer F, et al. Reproducibility of Large Collaborative Studies. Scientific Data. 2021;8:101."
+   },
+   {
+    "key": "whatis2018",
+    "text": "12. Nielsen P. Is Attention Really All You Need? Computational Linguistics. 2018;44(4):601-30."
+   },
+   {
+    "key": "sorting2010",
+    "text": "13. Møller S, Erdős P. Sorting, Searching, and Hashing Revisited. Software: Practice and Experience. 2010;40(7):551-70."
+   },
+   {
+    "key": "hansen2019a",
+    "text": "14. Hansen M, Olsen L. Citation Practices in Danish Theses. Scandinavian Journal of Information Science. 2019;12:1-19."
+   },
+   {
+    "key": "hansen2019b",
+    "text": "15. Hansen M, Olsen L. Reference Errors in Student Writing. Scandinavian Journal of Information Science. 2019;12:20-41."
+   },
+   {
+    "key": "cetin2022",
+    "text": "16. Çetin A, Škoda J, Núñez P. Unicode Names in Scholarly Metadata. In: Proceedings of the Joint Conference on Digital Libraries; 2022. p. 55-64. Available from: https://example.org/jcdl/2022/55."
+   },
+   {
+    "key": "tolkien1954",
+    "text": "17. Tolkien JRR. The Fellowship of the Ring. London: George Allen & Unwin; 1954."
+   },
+   {
+    "key": "devlin2019",
+    "text": "18. Devlin J, Chang MW, Lee K, Toutanova K. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. In: Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics. Minneapolis, MN; 2019. p. 4171-86."
+   }
+  ]
+ }
+}

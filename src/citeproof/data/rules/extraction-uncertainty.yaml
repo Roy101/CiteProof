@@ -1,0 +1,50 @@
+# CiteProof built-in rules: category "extraction" (explicit extraction uncertainty), ids CP-EXT-NNN.
+# PDF/BBL extraction is deterministic (pdfplumber chars, pypdfium2 destinations, our own
+# layout and reference grammars); uncertainty is reported, never silently guessed.
+# Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-EXT-001
+    name: low-confidence-extraction
+    description: >-
+      The reference was extracted with confidence below HIGH; the reason codes
+      (core.refparse.reasons) say which split, join or field decision was uncertain.
+    category: extraction
+    severity: info
+    message: "Reference '${key}' was extracted with ${confidence} confidence (${reasons})."
+    conditions:
+      check: {name: extraction.low_confidence, params: {below: high}}
+    applicable_formats: [bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [extraction]
+    precision: very-high
+
+  - id: CP-EXT-002
+    name: label-only-identity
+    description: >-
+      The title of the extracted reference is unknown, so its identity (and fingerprints)
+      fall back to the printed label; renumbering will change its identity.
+    category: extraction
+    severity: info
+    message: "Reference '${key}' has no extractable title; it is identified by its printed label only."
+    conditions:
+      matches: {ref: entry.logical_key, pattern: '^label:'}
+    applicable_formats: [bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [extraction, identity]
+    precision: very-high
+
+  - id: CP-EXT-003
+    name: hyperref-anchor-disagreement
+    description: >-
+      hyperref cite.<key> destinations in the PDF disagree with the alignment derived from
+      printed labels or list order, so at least one of them is wrong.
+    category: extraction
+    severity: warning
+    scope: document
+    message: "hyperref anchors disagree with the extracted reference list: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: extract.anchor_mismatch}}
+    applicable_formats: [pdf]
+    version: "1.0.0"
+    tags: [extraction, hyperref]
+    precision: high

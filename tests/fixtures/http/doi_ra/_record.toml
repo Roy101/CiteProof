@@ -1,0 +1,96 @@
+# Recording spec for the doi.org/ra fixtures. Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/doi_ra/_record.toml --overwrite
+provider = "doi_ra"
+output = "tests/fixtures/http/doi_ra"
+min_interval_ms = 1000
+max_requests = 8
+
+[[case]]
+name = "found"
+kind = "found"
+dois = ["10.1038/nature14539"]
+note = "A Crossref DOI: [{\"DOI\": ..., \"RA\": \"Crossref\"}]."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+dois = ["10.9999/doesnotexist.xyz"]
+not_found_rule = "doi_ra.does_not_exist@1"
+note = "status 'DOI does not exist' (HTTP 200). Confirms doi_ra.does_not_exist@1."
+
+[[case]]
+name = "mixed_batch"
+kind = "batch"
+dois = ["10.1038/nature14539", "10.48550/arxiv.1706.03762", "10.9999/doesnotexist.xyz"]
+not_found_rule = "doi_ra.does_not_exist@1"
+note = "One comma-separated batch (sorted): Crossref, DataCite and 'DOI does not exist' in one answer. Listed in sorted (request) order; results come back in input order."
+
+[[case]]
+name = "comma_in_doi"
+kind = "comma_in_doi"
+dois = ["10.1000/a,b", "10.1038/nature14539"]
+not_found_rule = "doi_ra.does_not_exist@1"
+note = "A comma inside a DOI is sent as %2C and cannot split the list; doi.org echoes it decoded."
+
+[[case]]
+name = "batch_absence"
+kind = "batch_absence"
+expect = "found,found,not_found"
+not_found_rule = "doi_ra.does_not_exist@1"
+derive_from = "mixed_batch"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=UTF-8"]], body_path = "tests/fixtures/http/doi_ra/_bodies/batch_absence.json" }]
+note = "A well-formed answer that omits one sent DOI: batch absence means not found (batch_absence_means = not_found)."
+
+[[case]]
+name = "unknown_status"
+kind = "unknown_status"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=UTF-8"]], body_path = "tests/fixtures/http/doi_ra/_bodies/unknown_status.json" }]
+note = "A status other than 'DOI does not exist' (live doi.org answers 'Invalid DOI' for malformed values) is UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "found"
+answers = [{ status = 429, headers = [["content-type", "text/plain"], ["retry-after", "5"]], body = "Too Many Requests" }]
+note = "HTTP 429 (generic shape; doi.org pacing is 2 requests per second)."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [{ status = 503, headers = [["content-type", "text/html"]], body_path = "tests/fixtures/http/doi_ra/_bodies/server_error.html" }]
+note = "503 with an HTML error page."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "found"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body_path = "tests/fixtures/http/doi_ra/_bodies/challenge.html" }]
+note = "An HTML challenge page served with 200 (doi.org sits behind a CDN): UNAVAILABLE(anti_bot)."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=UTF-8"]], body_path = "tests/fixtures/http/doi_ra/_bodies/drift.json" }]
+note = "A JSON object instead of the documented list: UNAVAILABLE(unexpected_response) for every DOI of the batch."

@@ -1,0 +1,207 @@
+
+
+% Exising citation dynamics model (based on paratemtric biases)
+% Static Latent Distance Model
+% Gravity model
+% Proposed Latent Dynamic Gravity Model 
+\section{The Single-Event Poisson Process}\label{sec:SE-PP}
+%Many real networks continually change over time, with new nodes and connections emerging as the network evolves. Prominent examples of such networks include citation networks, user-item review and rating graphs, collaboration graphs, and contact networks. Contact networks and collaboration networks typically include multiple events between the dyads. However, for user-item review and rating networks, an individual's activity history forms new connections between the online profile and the reviewed/rated products. It can also be argued that the same link typically does not occur multiple times as a person once reviewing a product does not create additional reviews of the same product. Importantly, citation networks are characterized by node pairs (i.e., dyads) that can have only one event defined by the point in time at which a citing paper cites another paper. In this regard, we assume that the observed networks are composed maximally of single-event node pairs (dyads), which we call \textit{Singe-Event-Networks} (\textsc{SEN}s) and once an event between two nodes has occurred no more event are admissible between these two nodes, see also Figure \ref{fig:sen} \textit{Right panel}. 
+
+% \begin{definition}\label{def:graph_defn}
+% Let $\mathcal{G}=(\mathcal{V},\mathcal{E})$ be a \textit{weighted temporal directed} network where $\mathcal{V}=\{1,\ldots,N\}$ is the vertex set and $\mathcal{E}:\mathcal{V}^2\times [T] \rightarrow \mathsf{K}$ is a map showing the temporal connections among vertices over time for a weight set $\mathsf{K}\subset\mathbb{R}$. It is called \textit{Single-Event Poisson Process} graph if $\mathsf{X} = \{-1,1\}$, and each map, $\mathcal{E}(i,j,\cdot)$, is defined as a step function, $\mathcal{E}_{ij}(t) := s_{ij}\chi_{[t^{\prime},T]}(t)$ with a sign term $s_{ij}\in\mathsf{K}$ and a link time, $t_{ij}\in[T]\cup\{+\infty\}$, for all $(i,j)$ pairs.
+% \end{definition}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/intro/OVER____.pdf}
+\caption{\textsc{\modelabbrev} procedure overview. %Given a Single-Event Network (\textsc{SEN}) as an input, 
+The model defines for the SE-PP an intensity function introducing two sets of static embeddings distinguishing between source $\mathbf{w}_u$ and target $\mathbf{z}_v$ node embeddings. Furthermore, each node is assigned its own random effect, distinguishing again the source $\beta_u$ and target $\alpha_v$ roles. The random effects can be parameterized to represent source and target masses through the exponential function. Finally, for each target node of the network, the model defines an impact function $f_v(t)$ yielding a temporal impact characterization of the nodes' link dynamics, which controls the nodes' time-varying mass as $\exp{(\alpha_v)}f_v(t)$.}\label{fig:\modelabbrev}
+\end{figure*} 
+Before presenting our modeling strategy for the links of networks, we will first establish the notations used throughout the paper. We utilize the conventional symbol, $\mathcal{G}=(\mathcal{V},\mathcal{E})$, to denote a directed Single-Event-Network over the timeline $[0,T]$ where $\mathcal{V}=\{1,\ldots,N\}$ is the vertex and $\mathcal{E} \subseteq \mathcal{V}^2\times[0,T]$ is the edge set such that each node pair has at most one link. Hence, a tuple, $(i,j,t_{ij}) \in\mathcal{E}$, shows a directed event (i.e., instantaneous link) from source node $j$ to target $i$ at time $t_{ij}\in[T]$, and there can be at most one $(i,j,t_{ij})$ element for each $(i,j)\in\mathcal{V}^2$ and some $t_{ij}\in[0,T]$. 
+
+We always assume that the timeline starts at $0$ and the last time point is $T$, and we represent the interval by symbol, $[T]$. We employ $t_1\leq t_2\leq\cdots \leq t_N$  to indicate the appearance times of the corresponding nodes $1,2,\ldots,N\in\mathcal{V}$, and we suppose that node labels are sorted with respect to the minimum of their incoming edge times. In other words, if $i < j$, then we know that there exists $k\in\mathcal{V}$ such that $t_{ik} \leq t_{jl}$ $\forall (j,l,t_{jl}) \in \mathcal{E}$. 
+
+%--------
+% What would be done now (Poisson Process)
+% For event based graphs the Poisson Process is widely used for t...standard PP. 
+The Inhomogeneous Poisson Point (IPP) process is a widely employed approach for modeling the number of events exhibiting varying characteristics depending on the time they occur \citep{GONZALEZ2016505}. They are parametrized by an \textit{intensity} or \textit{rate function} representing the average event density, such that the probability of sampling $m$ event points on the interval $[T]$ is
+\begin{align}\label{eq:ipp_sampling_prob}
+p_{M}(M(T)=m) := \frac{ \left[\Lambda(T)\right]^m }{m!}\exp(-\Lambda(T)),
+\end{align}
+where $M(T)$ is the random variable showing the number of events occurring over the interval $[T]$, and $\Lambda(T)$ is defined as $\int_{0}^{T}\lambda(t^{\prime})\mathrm{d}t^{\prime}$ for the intensity function $\lambda:[T]\rightarrow\mathbb{R}^+$. We refer unfamiliar readers to the work \citep{streit2010poisson} for more details concerning the process. 
+
+
+
+%--------
+% What we propose as a solution - Single-Event Poisson Process + derivation + final likelihood expression.
+We employ a Poisson point process for characterizing the occurrence time of a link (i.e., a single event point indicating the publication or citation time), unlike their conventional practice in modeling the occurrence of an arbitrary number of events between a pair of nodes. 
+%The inhomogenous Poisson Process has been widely used for the modeling of dynamic networks but notably assumes the occurrence of arbitrary numbers of events between each dyad.
+Hence, we suppose that a pair can have at most one interaction (i.e., link), and we discretize the probability of sampling $m$ events given in Eq. \eqref{eq:ipp_sampling_prob} as having an event and no event cases. More formally, by applying Bayes' rule, we can write it as a conditional distribution of $M(t)$ being equal to $m \in \{0,1\}$ as follows:
+\begin{align}
+p_{M|M\leq 1} ( M(T) =  m ) = 
+ \frac{ p_M\left( M(T) = m \right) }{ \sum_{m^\prime=0}^1 p_M\left( M(T) = m^\prime \right)} 
+\nonumber\\
+= \frac{ \exp\left(-\Lambda(T)\right)\left[\Lambda(T)\right]^m }{ \exp(-\Lambda(T)) + \exp(-\Lambda(T))\Lambda(T) }.
+\end{align}
+Therefore, the conditional probability of an event for the proposed \textit{Single-Event Poisson Process} is equal to:
+\begin{equation}\label{eq:sepp_probability}
+p_{M|M\leq 1}\left( M(T) = 1 \right) = \frac{\Lambda(T)}{1 + \Lambda(T)}.
+\end{equation}
+It is also not difficult to derive the likelihood function of the process based on Eq \eqref{eq:sepp_probability}. Let $(Y,\Theta)$ be random variables where $Y$ shows whether a link exists and $\Theta$ indicates the time of the corresponding link (if it exists). Then, we can write the likelihood of $(Y,\Theta)$ evaluated at $(1, t^{*})$ as follows:
+\begin{align}\label{eq:prob_single_event}
+{p_{Y,\Theta}\left(1,t^{*}\right)} &= p_Y\left\{ {Y = 1} \right\} p_{\Theta|Y}\left\{ \Theta=t^{*} | Y=1  \right\} \nonumber\\
+&= \left(\frac{\Lambda(T)}{1+\Lambda(T)}\right) \left(\frac{ \lambda(t^{*}) }{ \Lambda(T) }\right)= \frac{ \lambda(t^{*}) }{1+\Lambda(T)}.
+\end{align}
+
+As a result, we can write the log-likelihood of the whole network by assuming that each dyad follows the Single-Event Poisson Process as follows:
+\begin{align}\label{eq:ipp_likelihood}
+&\mathcal{L}_{SE-PP}  (\Omega) := \log p( \mathcal{G} | \Omega )\nonumber \\ 
+&= \sum_{1\leq i,j\leq N}\Big( y_{ij}\log\lambda(t_{ij}) - \log\big( 1 + \Lambda_{ij}(t_i,T) \big) \Big),
+\end{align}
+
+where $\Omega$ is the model hyper-parameters and $\Lambda_{ij}(t_i,T) := \int_{t_i}^T\lambda_{ij}(t^{\prime})\mathrm{d}t^{\prime}$. Note that for a homogeneous Poisson process with constant intensity $\lambda_{ij}$ for each $(i,j)$ pair, the probability of having an event throughout the timeline is equal to $\Lambda_{ij}(T) / (1 + \Lambda_{ij}(T)) = T\lambda_{ij} / (1 + T\lambda_{ij})$ by Eq. \eqref{eq:sepp_probability}. In this regard, the objective function stated in Eq. \eqref{eq:ipp_likelihood} is equivalent to a static Bernoulli model \citep{Hoff}:
+\begin{align}\label{eq:bern_likelihood}
+\mathcal{L}_{Bern}(\Omega) &:= \log p(\mathcal{G}|\Omega)\nonumber \\
+&= \sum_{\substack{i,j\in\mathcal{V}}}\Big(y_{ij}\log{(\Tilde{\lambda}_{ij})}- \log\left(1+\!\Tilde{\lambda}_{ij}\right) \Big),
+\end{align}
+using the re-parameterization $\Tilde{\lambda}_{ij} := T\lambda_{ij}$.
+%--------
+% Section II of Methods
+% What has been done
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Comparison with a Bernoulli process DISEE:} The reason for not working with the Bernoulli Process, is its discrete nature, modeling independent trials indexed by a set and not a time variable \citep{grim}. The process is usually defined at discrete time points (e.g., coin tosses every minute). Contrary, the Poisson Process is a continuous counting process that models the number of events occurring over continuous intervals of time.
+
+
+
+
+\section{Dynamic Impact Characterization}\label{sec:DIC}
+
+In the realm of impact analysis and risk assessment, characterizing dynamic events is pivotal in understanding and managing potential consequences. We know that papers generally undergo the process of aging over time since novel works introduce more original concepts. we model the distribution of the impact of paper $i\in\mathcal{V}$ by the probability density function (pdf) of the \textsc{Log Normal} distribution:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{equation}
+f_i(t) = \frac{1}{t\sigma\sqrt{2\pi}}\exp\left( - \frac{ (\ln{t}-\mu)^2}{ 2\sigma^2 } \right)
+\end{equation}
+where $\mu$ and $\sigma$ are the parameters of the distribution. 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+In addition, as an alternative impact function, we consider the \textsc{Truncated} normal distribution:
+
+
+\begin{equation}
+f_i(t) = \frac{1}{\sigma}\frac{\phi(\frac{t-\mu}{\sigma})}{\Phi(\frac{\kappa-\mu}{\sigma})-\Phi(\frac{\rho-\mu}{\sigma})}
+\end{equation}
+
+
+where $\mu$ and $\sigma$ are the parameters of the distribution which lie in $(\rho,\kappa) \in \mathbb{R}$, $\phi(x)=\frac{1}{\sqrt{2\pi}}\exp{(-\frac{1}{2}x^2)}$, and $\Phi(\cdot)$ is the cumulative distribution function (cdf) $\Phi(x)=\frac{1}{2}\Big(1+ \text{erf}(\frac{x}{\sqrt{2}})\Big)$. Such distributions are particularly valuable for capturing the inherent variability and asymmetry in the life-cycle of a paper.
+
+
+
+As argued in the work of \cite{ts5} employing an impact function based solely on the pdf yields a successful characterization of the aging of a paper but does not account for the preferential attachment connecting to papers regarding their impact at a specific time moment. For that, we also consider the approach in \cite{ts5} as an impact function, which is the product of the pdf and the cumulative distribution function (cdf), as:
+\begin{equation}\label{eq:paag}
+f_i(t) = pdf_i(t)cdf_i(t),
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+We here note that Eq. \eqref{eq:ipp_likelihood} requires the calculation of the integral $\Lambda_{ij}(t_i,T) := \int_{t_i}^T\lambda_{ij}(t^{\prime})\mathrm{d}t^{\prime}$ which can be trivially calculated for an impact function based on Eq. \eqref{eq:paag}, by 
+applying the substitution rule for $u:=cdf_i(t)$. It is also important that the cdf is of analytical form which is the case for both the \textsc{Truncated} normal and \textsc{Log-Normal} distributions we consider.
+
+
+
+
+\section{Single-Event Network Embedding by the Latent Distance Model}\label{sec:DISEE}
+Our main purpose is to represent every node of a given single-event network in a low $D$-dimensional latent space ($D \ll N$) in which the pairwise distances in the embedding space should reflect various structural properties of the network, like homophily and transitivity \citep{nakis22hbdm,HMLDM}. For instance, in the \textit{Latent Distance Model} \citep{Hoff}, one of the pioneering works, the probability of a link between a pair of nodes depended on the log-odds expression, $\gamma_{ij}$, as $\alpha - \| \mathbf{z}_i -\mathbf{z}_j \|_2$ where $\{\mathbf{z}_i\}_{i\in\mathcal{V}}$ are the node embeddings, and $\alpha\in\mathbb{R}$ is the global bias term responsible for capturing the global information in the network. It has been proposed for undirected graphs but can be extended for directed networks as well by simply introducing another node representation vector $\{\mathbf{w}_i\}_{i\in\mathcal{V}}$ in order to differentiate the roles of the node as source (i.e., sender) and target (i.e., receiver). By the further inclusion of two sets of random effects $(\alpha_i,\beta_i)_{i\in\mathcal{V}}$ describing the in and out degree heterogeneity, respectively, we can define the log-odds (Bernoulli)  and log-rate (Poisson) \citep{nakis22hbdm}  expression as:
+\begin{equation}\label{eq:natural_param_defn}
+\gamma_{ij}=\alpha_i+\beta_j - \| \mathbf{z}_i - \mathbf{w}_j \|_2.
+\end{equation}
+We can now combine a dynamic impact characterization function with the \textit{Latent Distance Model}, to obtain an expression for the intensity function of the proposed \textit{Single-Event Poisson Process}, as:
+\begin{equation}
+\label{eq_ldm_in}
+    \lambda_{ij}(t_{ij})=\frac{f_i(t_{ij})\exp{(\alpha_i)}\exp{(\beta_j)}}{\exp{(\| \mathbf{z}_i - \mathbf{w}_j \|_2)}}.
+\end{equation}
+
+Combining the intensity function of Eq. \eqref{eq_ldm_in} with the log-likelihood expression of Eq. \eqref{eq:ipp_likelihood} yields the \textit{\modelname} (\textsc{\modelabbrev}). Under such a formulation, we exploit the time information data indicating when links occur through time, so we can grasp a more detailed understanding of the evolution of networks, generate enriched node representations, and quantify a node's temporal impact on the network.
+
+
+
+\textbf{Generative Model}: To generate Single-Event Networks defining accurate and powerful impact functions, we consider the following generative process:
+\begin{enumerate}
+    \item Input: $\alpha_{\lambda}, \theta_{\lambda}, \alpha_{\beta}, \theta_{\beta}, \mu_m, \sigma_m, \alpha_s, \theta_s, \sigma_{\mathbf{z}}, \sigma_{\mathbf{w}}$
+    \item For each node $i \in \mathcal{V}$
+    \begin{enumerate}
+        \item $t_i \sim Uniform(0,T)$, \hfill Paper appearance times
+        \item $\lambda_i \sim Gamma(\alpha_{\lambda}, \theta_{\lambda})$, \hfill Impact cited paper
+        \item $\beta_i \sim Gamma(\alpha_{\beta},\theta_{\beta})$, \hfill Degree citing paper
+        \item $\mathbf{z}_i \sim \mathcal{N}(\bm{0}, \sigma_{\mathbf{z}}^2\mathbf{I})$, \hfill Cited paper embedding
+        \item $\mathbf{w}_i \sim \mathcal{N}(\bm{0}, \sigma_{\mathbf{w}}^2\mathbf{I})$, \hfill Citing paper embedding
+        \item $\mu_i \sim \mathcal{N}(\mu_m, \sigma_m^2)$, \hfill Param. of log-normal %\hfill Mean of log-normal
+         \item $\sigma_i \sim Gamma(\alpha_s, \theta_s)$, \hfill Param. of log-normal %\hfill Std of log-normal
+        \item $f_i  \leftarrow \text{ pdf of } LogNormal(\mu_i, \sigma_i)$ 
+    \end{enumerate}
+    \item Relabel nodes $(1,\ldots,N)$ such that $t_1\leq \cdots \leq t_N$
+    \item For each node $i \in \mathcal{V}$ 
+    \begin{enumerate}
+        \item $\kappa_i \sim Poisson(\lambda_i)$, \hfill Number of citations
+        \item For each node $j > i$: \hfill $p_{ij} \leftarrow \frac{ \left(\kappa_if_i(t_j-t_i)\right) \beta_j }{ \exp{\left(\|\mathbf{z}_i - \mathbf{w}_j \|\right)} }$
+        \item $\mathbf{p} \leftarrow (p_{i(i+1)},\ldots,p_{ij},\ldots,p_{iN})/\sum_{k=i+1}^Np_{ik}$% \hfill Weights of Multi. distr.
+        \item $K \leftarrow \min(\kappa_i, N-i)$\\
+         $(j_1,\ldots,j_K) \sim Mult(\mathbf{p}, \text{sample }K\text{ w.o. repl.})$ 
+         \item Add links $(i, i+j_1),\ldots, (i,i+j_K)$                
+    \end{enumerate}
+\end{enumerate}
+We could, in Step 4, have generated the observed networks from the Single-Event Poisson Process (SE-PP); however, this would technically assign separate time points to be sampled for each citation. Instead, we draw the citations from fixed time points of publications using multinomial sampling without replacement.
+
+\textbf{Model ablations}: We define an Impact Function Model \textsc{(IFM)}, where only the impact function is fitted to the target nodes (cited papers) describing their link (citation) dynamics. Comparing with \textsc{IFM} will allow us to validate the quality of the impact characterization of \textsc{\modelabbrev}. We further contrast our model to a Preferential Attachment Model (\textsc{PAM}) setting where the embedding dimension is set as $D=0$, providing a quantification of the importance of including an impact function and an embedding space in \textsc{\modelabbrev}. In addition, we consider a combination of an Impact Function Model with a Preferential Attachment Model, defining a Temporal Preferential Attachment Model (\textsc{TPAM}). Compared with the \textsc{TPAM} we aim to verify the importance of introducing an embedding space characterization in citation networks. Finally, we systematically contrast the performance of \textsc{\modelabbrev} to conventional static latent distance modeling \textsc(LDM) \citep{Hoff} corresponding to setting the impact function to be constant $f_{i}(t)\propto 1$ in \textsc{\modelabbrev}. The \textsc{LDM} is a very powerful link predictor \citep{nakis2022a,HMLDM} and contrasting its performance against \textsc{\modelabbrev} will help us showcase the successful reconciliation of static latent space network embedding approaches with classical dynamic impact assessments of citation networks. In Table \ref{tab:abl}, we provide the rate formulation of each considered model ablations and the corresponding model characteristics in terms of impact characterization and definition of an embedding space.
+
+
+
+
+
+\begin{table*}
+    \centering
+    \begin{minipage}[b]{0.56\textwidth}
+        \centering
+        \caption{\textsc{\modelabbrev} model and considered model ablations.}
+        \label{tab:abl}
+        \resizebox{1.2\textwidth}{!}{%
+            \begin{tabular}{l|ccccc}
+                \toprule
+                \textbf{Model Name} & \textsc{IFM} & \textsc{PAM} & \textsc{TPAM} & \textsc{LDM} & \textsc{DISEE} \\
+                \midrule
+                \textbf{Rate formulation} & $\exp{(\alpha_i)}f_i(t)$ & $\exp{(\alpha_i)}\exp{(\beta_j)}$ & $f_i(t)\exp{(\alpha_i)}\exp{(\beta_j)}$ & $\frac{\exp{(\alpha_i)}\exp{(\beta_j)}}{\exp{(||\bm{z}_i-\bm{w}_j||_2)}}$ & $ \frac{f_i(t)\exp{(\alpha_i)}\exp{(\beta_j)}}{\exp{(||\bm{z}_i-\bm{w}_j||_2)}}$ \\
+                \textbf{Impact} & \cmark & \xmark & \cmark & \xmark & \cmark \\
+                \textbf{Embedding space} & \xmark & \xmark & \xmark & \cmark & \cmark \\
+                \bottomrule
+            \end{tabular}
+        }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.35\textwidth}
+        \centering
+        \caption{Statistics of networks.}
+        \label{tab:dataset_statistics}
+                \resizebox{0.8\textwidth}{!}{%
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+             & $\left|\mathcal{V}_1\right|$ & $\left|\mathcal{V}_2\right|$ & $\left|\mathcal{E}\right|$  \\ 
+             \midrule
+             \textsl{Artificial} (\textsl{Art}) & 4,001 & 4,979 & 160,039 \\
+            \textsl{Machine Learning} (\textsl{ML}) & 22,540 & 148,703 & 526,226 \\
+            \textsl{Physics} (\textsl{Phys}) & 20,012 & 51,996 & 573,378  \\
+            \textsl{Social Science} (\textsl{SoSci}) & 12,930 & 100,402 & 288,012  \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{minipage}
+\end{table*}
+
+

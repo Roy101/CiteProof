@@ -1,0 +1,26 @@
+% Unicode author names (German, French, Turkish, Czech, Danish, Greek and Chinese) with
+% unsrt and hyperref; long DOIs typeset with \url.
+\documentclass[11pt]{article}
+\usepackage[LGR,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textalpha}
+\usepackage{CJKutf8}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+\title{Unicode Names in References}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\begin{CJK}{UTF8}{gbsn}
+\maketitle
+\section{Introduction}
+Names such as those in~\cite{mueller2020robust}, \cite{papadopoulos2019greek},
+\cite{wang2021cjk} and~\cite{oeztuerk2022diacritics} must survive extraction. We also
+cite~\cite{hochreiter1997long} and~\cite{vaswani2017attention}.
+\bibliographystyle{unsrt}
+\bibliography{unicode}
+\end{CJK}
+\end{document}

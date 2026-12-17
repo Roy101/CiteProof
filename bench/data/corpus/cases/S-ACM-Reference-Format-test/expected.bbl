@@ -1,0 +1,174 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Backhouse et~al\mbox{.}(2005)]%
+        {backhouse2005lzyd}
+\bibfield{author}{\bibinfo{person}{James Backhouse}, \bibinfo{person}{Carol Hsu}, \bibinfo{person}{Jimmy~C. Tseng}, {and} \bibinfo{person}{John Baptista}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{A question of trust}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{48}, \bibinfo{number}{9} (\bibinfo{year}{2005}), \bibinfo{pages}{87--91}.
+\newblock
+\href{https://doi.org/10.1145/1081992.1081994}{doi:\nolinkurl{10.1145/1081992.1081994}}
+
+
+\bibitem[Belli and Linschulte(2010)]%
+        {belli2010efuo}
+\bibfield{author}{\bibinfo{person}{Fevzi Belli} {and} \bibinfo{person}{Michael Linschulte}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{Event-driven modeling and testing of real-time web services}.
+\newblock \bibinfo{journal}{\emph{Service Oriented Computing and Applications}} \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{2010}), \bibinfo{pages}{3--15}.
+\newblock
+\href{https://doi.org/10.1007/s11761-010-0056-5}{doi:\nolinkurl{10.1007/s11761-010-0056-5}}
+
+
+\bibitem[Cs{\"o}rg{\H{o}} and Kasza(2018)]%
+        {csorgo2018l4eq}
+\bibfield{author}{\bibinfo{person}{Tam{\'a}s Cs{\"o}rg{\H{o}}} {and} \bibinfo{person}{G{\'a}bor Kasza}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Scaling Properties of Spectra in New Exact Solutions of Rotating, Multi-Component Fireball Hydrodynamics}.
+\newblock \bibinfo{journal}{\emph{Universe}} \bibinfo{volume}{4}, \bibinfo{number}{4} (\bibinfo{year}{2018}), \bibinfo{pages}{58}.
+\newblock
+\href{https://doi.org/10.3390/universe4040058}{doi:\nolinkurl{10.3390/universe4040058}}
+
+
+\bibitem[Doyle(2017)]%
+        {doyle2017fzkf}
+\bibfield{author}{\bibinfo{person}{Tony Doyle}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy: , by Cathy O'Neil. New York, {NY}: Crown Publishers, 2016. 272 pp. \$26.00 hardcover. {ISBN} 9780553418811 (hardcover).}
+\newblock \bibinfo{journal}{\emph{The Information Society}} \bibinfo{volume}{33}, \bibinfo{number}{5} (\bibinfo{year}{2017}), \bibinfo{pages}{301--302}.
+\newblock
+\href{https://doi.org/10.1080/01972243.2017.1354593}{doi:\nolinkurl{10.1080/01972243.2017.1354593}}
+
+
+\bibitem[{Gamero Ram{\'\i}rez} et~al\mbox{.}(2024)]%
+        {gameroramirez2024flii}
+\bibfield{author}{\bibinfo{person}{Emmanuel~Isai {Gamero Ram{\'\i}rez}}, \bibinfo{person}{Jorge~Antonio {Torres Mu{\~n}oz}}, {and} \bibinfo{person}{Jes{\~n}s~Norberto {Guerrero Tavares}}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Adaptive Gains Sliding Mode Observer for the Estimation of Unknown Dynamics in a Heavy Metal Bioremediation Process}. In \bibinfo{booktitle}{\emph{2024 21st International Conference on Electrical Engineering, Computing Science and Automatic Control (CCE)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{1--6}.
+\newblock
+\href{https://doi.org/10.1109/cce62852.2024.10770943}{doi:\nolinkurl{10.1109/cce62852.2024.10770943}}
+
+
+\bibitem[Garc{\'\i}a-Rodr{\'\i}guez and Garc{\'\i}a-Chamizo(2011)]%
+        {garciarodriguez2011ynmr}
+\bibfield{author}{\bibinfo{person}{Jos{\'e} Garc{\'\i}a-Rodr{\'\i}guez} {and} \bibinfo{person}{Juan~Manuel Garc{\'\i}a-Chamizo}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Surveillance and human{\textendash}computer interaction applications of self-growing models}.
+\newblock \bibinfo{journal}{\emph{Applied Soft Computing}} \bibinfo{volume}{11}, \bibinfo{number}{7} (\bibinfo{year}{2011}), \bibinfo{pages}{4413--4431}.
+\newblock
+\href{https://doi.org/10.1016/j.asoc.2011.02.007}{doi:\nolinkurl{10.1016/j.asoc.2011.02.007}}
+
+
+\bibitem[Guti{\'e}rrez and Stachura(2015)]%
+        {gutierrez20156tmf}
+\bibfield{author}{\bibinfo{person}{Cristian~E. Guti{\'e}rrez} {and} \bibinfo{person}{Eric Stachura}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Uniform refraction in negative refractive index materials}.
+\newblock \bibinfo{journal}{\emph{Journal of the Optical Society of America A}} \bibinfo{volume}{32}, \bibinfo{number}{11} (\bibinfo{year}{2015}), \bibinfo{pages}{2110}.
+\newblock
+\href{https://doi.org/10.1364/josaa.32.002110}{doi:\nolinkurl{10.1364/josaa.32.002110}}
+
+
+\bibitem[Hernandez et~al\mbox{.}(2019)]%
+        {hernandez2019temm}
+\bibfield{author}{\bibinfo{person}{Alejandro Hernandez}, \bibinfo{person}{Jurgen Gall}, {and} \bibinfo{person}{Francesc Moreno}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Human Motion Prediction via Spatio-Temporal Inpainting}. In \bibinfo{booktitle}{\emph{2019 IEEE/CVF International Conference on Computer Vision (ICCV)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{7133--7142}.
+\newblock
+\href{https://doi.org/10.1109/iccv.2019.00723}{doi:\nolinkurl{10.1109/iccv.2019.00723}}
+
+
+\bibitem[Miller(2020)]%
+        {miller2020nfh7}
+\bibfield{author}{\bibinfo{person}{David~W. Miller}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Correction to: Some Restricted Lindenbaum Theorems Equivalent to the Axiom of Choice}.
+\newblock \bibinfo{journal}{\emph{Logica Universalis}} \bibinfo{volume}{14}, \bibinfo{number}{2} (\bibinfo{year}{2020}), \bibinfo{pages}{279--279}.
+\newblock
+\href{https://doi.org/10.1007/s11787-020-00250-5}{doi:\nolinkurl{10.1007/s11787-020-00250-5}}
+
+
+\bibitem[Pinner(2018)]%
+        {pinner2018e6p6}
+\bibfield{author}{\bibinfo{person}{Rebecca Pinner}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Thinking Wetly: Causeways and Communities in East Anglian Hagiography}.
+\newblock \bibinfo{journal}{\emph{Open Library of Humanities}} \bibinfo{volume}{4}, \bibinfo{number}{2} (\bibinfo{year}{2018}).
+\newblock
+\href{https://doi.org/10.16995/olh.229}{doi:\nolinkurl{10.16995/olh.229}}
+
+
+\bibitem[Tang et~al\mbox{.}(2025)]%
+        {tang2025xoxu}
+\bibfield{author}{\bibinfo{person}{Jiao Tang}, \bibinfo{person}{Wei Shao}, {and} \bibinfo{person}{Daoqiang Zhang}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Cancer Survival Analysis via Zero-shot Tumor Microenvironment Segmentation on Low-resolution Whole Slide Pathology Images}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}}.
+\newblock
+
+
+\bibitem[Tian et~al\mbox{.}(2013)]%
+        {tian20133aif}
+\bibfield{author}{\bibinfo{person}{Tian Tian}, \bibinfo{person}{Dazhi Xu}, \bibinfo{person}{Tai-Yu Zheng}, {and} \bibinfo{person}{Chang-Pu Sun}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Coherent control of single photons in the cross resonator arrays via the dark state mechanism}.
+\newblock \bibinfo{journal}{\emph{The European Physical Journal D}} \bibinfo{volume}{67}, \bibinfo{number}{3} (\bibinfo{year}{2013}), \bibinfo{pages}{69}.
+\newblock
+\href{https://doi.org/10.1140/epjd/e2013-30636-2}{doi:\nolinkurl{10.1140/epjd/e2013-30636-2}}
+
+
+\bibitem[van Loenen(2018)]%
+        {vanloenen2018c76r}
+\bibfield{author}{\bibinfo{person}{Eva van Loenen}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Marriage and Sexuality in Pearl Abraham{\textquoteright}s The Romance Reader and Hush by Judy Brown}.
+\newblock \bibinfo{journal}{\emph{Open Library of Humanities}} \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{2018}).
+\newblock
+\href{https://doi.org/10.16995/olh.260}{doi:\nolinkurl{10.16995/olh.260}}
+
+
+\bibitem[Zeman(2017)]%
+        {zeman20175nbv}
+\bibfield{author}{\bibinfo{person}{Sonja Zeman}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Confronting perspectives: Modeling perspectival complexity in language and cognition}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{2}, \bibinfo{number}{1} (\bibinfo{year}{2017}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.213}{doi:\nolinkurl{10.5334/gjgl.213}}
+
+
+\bibitem[Zhou et~al\mbox{.}(2018)]%
+        {zhou2018vfqy}
+\bibfield{author}{\bibinfo{person}{Menglei Zhou}, \bibinfo{person}{Zheng Cao}, \bibinfo{person}{Askar Abdikamalov}, \bibinfo{person}{Dimitry Ayzenberg}, \bibinfo{person}{Cosimo Bambi}, \bibinfo{person}{Leonardo Modesto}, {and} \bibinfo{person}{Sourabh Nampalliwar}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Testing conformal gravity with the supermassive black hole in 1H0707-495}.
+\newblock \bibinfo{journal}{\emph{Physical Review D}} \bibinfo{volume}{98}, \bibinfo{number}{2} (\bibinfo{year}{2018}), \bibinfo{pages}{024007}.
+\newblock
+\href{https://doi.org/10.1103/physrevd.98.024007}{doi:\nolinkurl{10.1103/physrevd.98.024007}}
+
+
+\end{thebibliography}

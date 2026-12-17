@@ -1,0 +1,66 @@
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+<section class="section" id="corrections" aria-labelledby="corrections-title">
+<h2 id="corrections-title">Corrections</h2>
+{% if view.corrections %}
+<p class="section-intro">Every proposed value comes from registry evidence or a deterministic rule. Suggestions need approval; entries are never deleted.</p>
+{% for row in view.corrections %}
+{% set c = row.correction %}
+<div class="panel" id="{{ row.anchor }}">
+<h3>{{ ui.ref(row.ref) }}
+<span class="badge tone-neutral">{{ c.mode.value }}</span>
+<span class="badge tone-neutral">{{ c.state.value }}</span></h3>
+{% if c.reason %}<p>{{ c.reason }}</p>{% endif %}
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Operation</th><th scope="col">Change</th><th scope="col">Basis</th><th scope="col">Rule</th><th scope="col">Evidence</th><th scope="col" class="num">Agreeing sources</th></tr>
+</thead>
+<tbody>
+{% for d in c.diffs %}
+<tr>
+<th scope="row" class="mono">{{ d.field }}</th>
+<td>{{ d.op.value }}</td>
+<td class="wide">{{ diff.value_change(d.before, d.after) }}</td>
+<td>{{ d.basis | humanize }}</td>
+<td>{{ ui.key(d.rule_id) }}</td>
+<td>{{ ui.evidence(d.evidence, evidence_base) }}</td>
+<td class="num">{{ d.agreeing_lineages | length }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="muted">Correction <span class="mono hash">{{ c.correction_id }}</span></p>
+</div>
+{% endfor %}
+{% elif view.ran("corrections") %}
+{{ ui.empty("No corrections were proposed.") }}
+{% else %}
+{{ ui.empty("Corrections were not planned for this command.") }}
+{% endif %}
+</section>
+<section class="section" id="review" aria-labelledby="review-title">
+<h2 id="review-title">Review required</h2>
+{% if view.review %}
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">Reasons</th></tr>
+</thead>
+<tbody>
+{% for row in view.review %}
+<tr>
+<th scope="row">{{ ui.ref(row.ref) }}</th>
+<td class="mono">{{ row.reasons | join(", ") }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% elif view.ran("corrections") %}
+{{ ui.empty("No reference needs manual review.") }}
+{% else %}
+{{ ui.empty("The review list is built with the corrections, which were not planned for this command.") }}
+{% endif %}
+</section>

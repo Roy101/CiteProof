@@ -1,0 +1,100 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Inproceedings
+\bibitem[{Belbute-Peres et~al.(2018)Belbute-Peres, Smith, Allen, Tenenbaum and Kolter}]{belbuteperes2018qanj}
+\bibinfo{author}{Belbute-Peres, F.d.A.}, \bibinfo{author}{Smith, K.A.}, \bibinfo{author}{Allen, K.R.}, \bibinfo{author}{Tenenbaum, J.}, \bibinfo{author}{Kolter, J.Z.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{End-to-end differentiable physics for learning and control}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montréal, Canada 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pp. \bibinfo{pages}{7178--7189}.
+%Type = Article
+\bibitem[{Clare(2018)}]{clare201857si}
+\bibinfo{author}{Clare, R.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Freedom and formlessness: Ben lerner{\textquoteright}s 10:04 and the affective historical present}.
+\newblock \bibinfo{journal}{Open Library of Humanities} \bibinfo{volume}{4}.
+\newblock \DOIprefix\doi{10.16995/olh.336}.
+%Type = Article
+\bibitem[{Cunning(1999)}]{cunning1999kqys}
+\bibinfo{author}{Cunning, D.}, \bibinfo{year}{1999}.
+\newblock \bibinfo{title}{Agency and consciousness}.
+\newblock \bibinfo{journal}{Synthese} \bibinfo{volume}{120}, \bibinfo{pages}{271--294}.
+\newblock \DOIprefix\doi{10.1023/a:1005192006642}.
+%Type = Article
+\bibitem[{Fekete and Varga(1977)}]{fekete1977x3ph}
+\bibinfo{author}{Fekete, I.}, \bibinfo{author}{Varga, L.}, \bibinfo{year}{1977}.
+\newblock \bibinfo{title}{``On the formal definition of {VDL}-objects}.''
+\newblock \bibinfo{journal}{Acta Cybern.} \bibinfo{volume}{3}, \bibinfo{pages}{239--248}.
+%Type = Article
+\bibitem[{Giannakidou(2009)}]{giannakidou2009wupx}
+\bibinfo{author}{Giannakidou, A.}, \bibinfo{year}{2009}.
+\newblock \bibinfo{title}{The Dependency of the Subjunctive Revisited: Temporal Semantics and Polarity}.
+\newblock \bibinfo{journal}{Lingua} \bibinfo{volume}{119}, \bibinfo{pages}{1883--1908}.
+\newblock \DOIprefix\doi{10.1016/j.lingua.2008.11.007}.
+%Type = Article
+\bibitem[{J{\"u}nger et~al.(2019)J{\"u}nger, Mutzel and Spisla}]{junger20197vde}
+\bibinfo{author}{J{\"u}nger et~al.
+\newblock \bibinfo{title}{A flow formulation for horizontal coordinate assignment with prescribed width}.
+\newblock \bibinfo{journal}{Journal of Graph Algorithms and Applications} \bibinfo{volume}{23}, \bibinfo{pages}{499--524}.
+\newblock \DOIprefix\doi{10.7155/jgaa.00500}.
+%Type = Article
+\bibitem[{Lin and Chembo(2015)}]{lin2015hxb5}
+\bibinfo{author}{Lin, G.}, \bibinfo{author}{Chembo, Y.K.}, \bibinfo{year}{}. (2015)
+\newblock \bibinfo{title}{On the dispersion management of fluorite whispering-gallery mode resonators for kerr optical frequency comb generation in the telecom and mid-infrared range}.
+\newblock \bibinfo{journal}{Optics Express} \bibinfo{volume}{23}, \bibinfo{pages}{1594}.
+\newblock \DOIprefix\doi{10.1364/oe.23.001594}.
+%Type = Article
+\bibitem[{Mascitti et~al.(2020)Mascitti, Cucinotta and Marinoni}]{mascitti20207bcb}
+\bibinfo{author}{Mascitti, A.}, \bibinfo{author}{Cucinotta, T.}, \bibinfo{author}{Marinoni, M.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{An adaptive, utilization-based approach to schedule real-time tasks for {ARM} big.{LITTLE} architectures}.
+\newblock \bibinfo{journal}{ACM SIGBED Review} \bibinfo{volume}{17}, \bibinfo{pages}{18--23}.
+\newblock \DOIprefix\doi{10.1145/3412821.3412824}.
+%Type = Article
+\bibitem[{Ohta(2017)}]{ohta2017gal4}
+\bibinfo{author}{Ohta, N.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{``Background scale independence in quantum gravity}.''
+\newblock \bibinfo{journal}{Progress of Theoretical and Experimental Physics} \bibinfo{volume}{2017}.
+\newblock \DOIprefix\doi{10.1093/ptep/ptx020}.
+%Type = Article
+\bibitem[{Ovadyahu(2015)}]{ovadyahu2015s67e}
+\bibinfo{author}{Ovadyahu, Z.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Coexistence of electron-glass phase and persistent photoconductivity in {GeSbTe} compounds}.
+\newblock \bibinfo{journal}{Physical Review B} \bibinfo{volume}{91}, \bibinfo{pages}{094204}.
+\newblock \DOIprefix\doi{10.1103/physrevb.91.094204}.
+%Type = Article
+\bibitem[{Rahmani et~al.(2018)Rahmani, Rietveld and Gussenhoven}]{rahmani20187tvy}
+\bibinfo{author}{Rahmani, H.}, \bibinfo{author}{Rietveld, T.}, \bibinfo{author}{Gussenhoven, C.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Post-focal and factive deaccentuation in persian}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{3}.
+\newblock \DOIprefix\doi{10.5334/gjgl.328}.
+%Type = Article
+\bibitem[{Russo(2013)}]{russo2013iwbx}
+\bibinfo{author}{Russo, F.}, \bibinfo{year}{}. (2013)
+\newblock \bibinfo{title}{L{\textquoteright}{\oe}uvre du p{\`e}re fran{\c{c}}ois russo en histoire et philosophie des sciences et des techniques}.
+\newblock \bibinfo{journal}{Bulletin de la Sabix} \bibinfo{volume}{53}, \bibinfo{pages}{65--68}.
+\newblock \DOIprefix\doi{10.4000/sabix.1078}.
+%Type = Article
+\bibitem[{Tamm(1987)}]{tamm1987xj7x}
+\bibinfo{author}{Tamm, E.}, \bibinfo{year}{1987}.
+\newblock \bibinfo{title}{``Approximation of a random solution in extremum problems}.''
+\newblock \bibinfo{journal}{Kybernetika} \bibinfo{volume}{23}, \bibinfo{pages}{483--488}.
+%Type = Article
+\bibitem[{Shenolikar(1981)}]{shenolikar19813x5u}
+\bibinfo{author}{Shenolikar, A.}, \bibinfo{year}{1981}.
+\newblock \bibinfo{title}{{SIM} competition paper: An approach to structured {MIS} development}.
+\newblock \bibinfo{journal}{MIS Q.} \bibinfo{volume}{5}, \bibinfo{pages}{19--33}.
+%Type = Article
+\bibitem[{Tian et~al.(2013)Tian, Xu, Zheng and Sun}]{tian2013im4a}
+\bibinfo{author}{Tian, T.}, \bibinfo{author}{Xu, D.}, \bibinfo{author}{Zheng, T.Y.}, \bibinfo{author}{Sun, C.P.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Coherent Control of Single Photons in the Cross Resonator Arrays via the Dark State Mechanism}.
+\newblock \bibinfo{journal}{The European Physical Journal D} \bibinfo{volume}{67}, \bibinfo{pages}{69}.
+\newblock \DOIprefix\doi{10.1140/epjd/e2013-30636-2}.
+
+\end{thebibliography}

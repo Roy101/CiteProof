@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{bi2023wly3}
+Bi, L., Liu, T., Liu, Z., Teo, J., Zhao, Y., Chai, Y.: Modeling heterogeneous behaviors with different strategies in a terrorist attack. Virtual Reality \& Intelligent Hardware  \textbf{5}(4),  351--365 (2023). \doi{10.1016/j.vrih.2022.08.015}
+
+\bibitem{biedl2019wldk}
+Biedl, T., Kerren, A.: Guest editors' foreword. Journal of Graph Algorithms and Applications  \textbf{23}(3),  459--461 (2019). \doi{10.7155/jgaa.00498}
+
+\bibitem{faina2013u3cc}
+Faina, G.: Preface. Electronic Notes in Discrete Mathematics  \textbf{40}, ~1--2 (2013). \doi{10.1016/j.endm.2013.05.001}
+
+\bibitem{gao202562nn}
+Gao, R., Liu, W.: Defying catastrophic forgetting via influence function. Artificial Intelligence  \textbf{339},  104261 (2025). \doi{10.1016/j.artint.2024.104261}
+
+\bibitem{huayang20082k7y}
+{Hua Yang}, {Fengji Ye}, Sikdar, B.: A swarm-intelligence-based protocol for data acquisition in networks with mobile sinks. IEEE Transactions on Mobile Computing  \textbf{7}(8),  931--945 (2008). \doi{10.1109/tmc.2007.70783}
+
+\bibitem{huckle2013l46r}
+Huckle, T.K., Waldherr, K., Schulte-Herbr{\"u}ggen, T.: Exploiting matrix symmetries and physical symmetries in matrix product states and tensor trains. Linear and Multilinear Algebra  \textbf{61}(1),  91--122 (2013). \doi{10.1080/03081087.2012.663371}
+
+\bibitem{kislat201765fl}
+Kislat, F., Krawczynski, H.: Planck-scale constraints on anisotropic lorentz and {CPT} invariance violations from optical polarization measurements. Physical Review D  \textbf{95}(8),  083013 (2017). \doi{10.1103/physrevd.95.083013}
+
+\bibitem{delibera2015vx7e}
+de~Libera, A.: Histoire de la philosophie m{\'e}di{\'e}vale. L{\textquoteright}annuaire du Coll{\`e}ge de France  \textbf{114},  737--756 (2015). \doi{10.4000/annuaire-cdf.11949}
+
+\bibitem{liu20223zjb}
+Liu, T., Wang, H., Ma, M.: Federated learning for heterogeneous mobile edge device: A client selection game. In: 2022 18th International Conference on Mobility, Sensing and Networking (MSN). pp. 897--902. IEEE (2022). \doi{10.1109/msn57253.2022.00145}
+
+\bibitem{priese1988gstb}
+Priese, L.: Fairness. Bull. EATCS  \textbf{35},  171--180 (1988)
+
+\bibitem{shukla2013cgeq}
+Shukla, C., Pathak, A.: Hierarchical quantum communication. Physics Letters A  \textbf{377}(19-20),  1337--1344 (2013). \doi{10.1016/j.physleta.2013.04.010}
+
+\bibitem{silva2015qz3o}
+Silva, M.C.d.: Literatura e inf{\^a}ncia: entre filosofia, hist{\'o}ria e "desprop{\'o}sitos". Estudos de Literatura Brasileira Contempor{\^a}nea (46),  197--210 (2015). \doi{10.1590/2316-40184611}
+
+\bibitem{wang2017ymky}
+Wang, D., Yan, Y.J., Meng, X.H.: A new pressure-parametrization unified dark fluid model. The European Physical Journal C  \textbf{77}(4), ~263 (2017). \doi{10.1140/epjc/s10052-017-4827-4}
+
+\bibitem{wang20155vrk}
+Wang, S., Zhang, X.Y., Yun, X., Wu, G.: Joint recovery and representation learning for robust correlation estimation based on partially observed data. In: 2015 IEEE International Conference on Data Mining Workshop (ICDMW). pp. 925--931. IEEE (2015). \doi{10.1109/icdmw.2015.36}
+
+\bibitem{westera2008x2c3}
+Westera, W., Nadolski, R., Hummel, H., Wopereis, I.: Serious games for higher education: a framework for reducing design complexity. Journal of Computer Assisted Learning  \textbf{24}(5),  420--432 (2008). \doi{10.1111/j.1365-2729.2008.00279.x}
+
+\end{thebibliography}

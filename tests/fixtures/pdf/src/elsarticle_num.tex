@@ -1,0 +1,24 @@
+% Elsevier preprint layout with elsarticle-num.bst (natbib numeric) and hyperref; DOIs printed.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage[hidelinks]{hyperref}
+\journal{Fixture Corpus}
+\begin{document}
+\begin{frontmatter}
+\title{Numeric References in the Elsevier Layout}
+\author{Fixture Corpus}
+\begin{abstract}
+A preprint whose reference list uses elsarticle-num.
+\end{abstract}
+\end{frontmatter}
+\section{Introduction}
+Deep learning~\cite{lecun2015deep} and residual networks~\cite{he2016deep} are cited first,
+then~\cite{jumper2021highly,hochreiter1997long,shannon1948mathematical}. Record
+linkage~\cite{fellegi1969theory}, reproducibility~\cite{ioannidis2005why} and data
+stewardship~\cite{wilkinson2016fair} follow, as do~\cite{devlin2019bert} and~\cite{knuth1984literate}.
+\lipsum[1-3]
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

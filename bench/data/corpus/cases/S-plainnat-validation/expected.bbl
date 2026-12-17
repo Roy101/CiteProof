@@ -1,0 +1,95 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Botta et~al.(2008)Botta, Pescap{\'e}, and Ventre]{botta2008bvpl}
+Alessio Botta, Antonio Pescap{\'e}, and Giorgio Ventre.
+\newblock Quality of service statistics over heterogeneous networks: Analysis and applications.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1075--1088, 2008.
+\newblock \doi{10.1016/j.ejor.2007.07.022}.
+
+\bibitem[Curtis(2017)]{curtis2017prz4}
+Claire~P. Curtis.
+\newblock Standards of justice for human being and doing in kim stanley robinson{\textquoteright}s 2312 and c. s. friedman{\textquoteright}s this alien shore.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (2), 2017.
+\newblock \doi{10.16995/olh.114}.
+
+\bibitem[Daskalaki and Mavrogiorgos(2016)]{daskalaki2016qjk2}
+Evangelia Daskalaki and Marios Mavrogiorgos.
+\newblock Two ways of encoding location in greek: Locative applicatives and prepositions.
+\newblock \emph{Glossa: a journal of general linguistics}, 1\penalty0 (1), 2016.
+\newblock \doi{10.5334/gjgl.74}.
+
+\bibitem[Fliedner and Boysen(2008)]{fliedner2008vpgl}
+Malte Fliedner and Nils Boysen.
+\newblock Solving the car sequencing problem via branch \& bound.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1023--1042, 2008.
+\newblock \doi{10.1016/j.ejor.2007.04.045}.
+
+\bibitem[Fukasawa et~al.(2018)Fukasawa, Poirrier, and Xavier]{fukasawa2018pwks}
+Ricardo Fukasawa, Laurent Poirrier, and {\'A}linson~S. Xavier.
+\newblock Intersection cuts for single row corner relaxations.
+\newblock \emph{Mathematical Programming Computation}, 10\penalty0 (3):\penalty0 423--455, 2018.
+\newblock \doi{10.1007/s12532-018-0132-y}.
+
+\bibitem[Huckle et~al.(2013)Huckle, Waldherr, and Schulte-Herbr{\"u}ggen]{huckle2013dsps}
+Thomas~K. Huckle, Konrad Waldherr, and Thomas Schulte-Herbr{\"u}ggen.
+\newblock Exploiting matrix symmetries and physical symmetries in matrix product states and tensor trains.
+\newblock \emph{Linear and Multilinear Algebra}, 61\penalty0 (1):\penalty0 91--122, 2013.
+\newblock \doi{10.1080/03081087.2012.663371}.
+
+\bibitem[Jan{\'e} et~al.(2003)Jan{\'e}, Vidal, D{\"u}r, Zoller, and Cirac]{jane2003oz24}
+E.~Jan{\'e}, G.~Vidal, W.~D{\"u}r, P.~Zoller, and J.I. Cirac.
+\newblock Simulation of quantum dynamics with quantum optical systems.
+\newblock \emph{Quantum Information and Computation}, 3\penalty0 (1):\penalty0 15--37, 2003.
+\newblock \doi{10.26421/qic3.1-2}.
+
+\bibitem[Lederer et~al.(2018)Lederer, Lehrenfeld, and Sch{\"o}berl]{lederer2018d4fo}
+Philip~L. Lederer, Christoph Lehrenfeld, and Joachim Sch{\"o}berl.
+\newblock Hybrid discontinuous galerkin methods with relaxed h(div)-conformity for incompressible flows. part i.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 56\penalty0 (4):\penalty0 2070--2094, 2018.
+\newblock \doi{10.1137/17m1138078}.
+
+\bibitem[Lee et~al.(2015)Lee, Lu, and Huang]{lee2015hwbw}
+Zne-Jung Lee, Tsung-Hui Lu, and Hsiang Huang.
+\newblock A novel algorithm applied to filter spam e-mails for iphone.
+\newblock \emph{Vietnam Journal of Computer Science}, 2\penalty0 (3):\penalty0 143--148, 2015.
+\newblock \doi{10.1007/s40595-015-0039-8}.
+
+\bibitem[Lin and Zhou(2025)]{lin2025qjdm}
+Qilong Lin and Jingya Zhou.
+\newblock {BotBR}: Social bot detection with balanced feature fusion and reliability-enhanced graph learning.
+\newblock In \emph{Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval}, pages 392--402. ACM, 2025.
+\newblock \doi{10.1145/3726302.3729908}.
+
+\bibitem[Papini et~al.(2020)Papini, Battistello, and Restelli]{papini2020o7hv}
+Matteo Papini, Andrea Battistello, and Marcello Restelli.
+\newblock Balancing learning speed and stability in policy gradient via adaptive exploration.
+\newblock In \emph{The 23rd International Conference on Artificial Intelligence and Statistics, AISTATS 2020, 26-28 August 2020, Online [Palermo, Sicily, Italy]}, pages 1188--1199, 2020.
+
+\bibitem[Priese(1988)]{priese1988t6y5}
+Lutz Priese.
+\newblock Fairness.
+\newblock \emph{Bull. EATCS}, 35:\penalty0 171--180, 1988.
+
+\bibitem[Vanderpooten et~al.(2016)Vanderpooten, Weerasena, and Wiecek]{vanderpooten2016yb6g}
+Daniel Vanderpooten, Lakmali Weerasena, and Margaret~M. Wiecek.
+\newblock Covers and approximations in multiobjective optimization.
+\newblock \emph{Journal of Global Optimization}, 67\penalty0 (3):\penalty0 601--619, 2016.
+\newblock \doi{10.1007/s10898-016-0426-4}.
+
+\bibitem[Wang et~al.(2017)Wang, Yan, and Meng]{wang2017qjsk}
+Deng Wang, Yang-Jie Yan, and Xin-He Meng.
+\newblock A new pressure-parametrization unified dark fluid model.
+\newblock \emph{The European Physical Journal C}, 77\penalty0 (4):\penalty0 263, 2017.
+\newblock \doi{10.1140/epjc/s10052-017-4827-4}.
+
+\bibitem[Zeng et~al.(2025)Zeng, Chang, Xie, Liu, Bai, Pan, Xu, and Wei]{zeng2025y5sk}
+Shuang Zeng, Xinyuan Chang, Mengwei Xie, Xinran Liu, Yifan Bai, Zheng Pan, Mu~Xu, and Xing Wei.
+\newblock {FutureSightDrive}: Thinking visually with spatio-temporal {CoT} for autonomous driving.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\end{thebibliography}

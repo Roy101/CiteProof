@@ -1,0 +1,25 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="diagnostics" aria-labelledby="diagnostics-title">
+<h2 id="diagnostics-title">Diagnostics</h2>
+{% if view.diagnostics %}
+<p class="section-intro">Messages from the readers, extractors and engines that are not rule findings.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Message</th><th scope="col">Location</th></tr>
+</thead>
+<tbody>
+{% for row in view.diagnostics %}
+<tr>
+<th scope="row" class="mono nowrap">{{ row.diagnostic.code }}</th>
+<td class="wide">{{ row.message }}</td>
+<td class="mono">{{ ui.text_or_none(row.location) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No diagnostics.") }}
+{% endif %}
+</section>

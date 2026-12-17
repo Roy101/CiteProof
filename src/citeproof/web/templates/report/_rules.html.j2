@@ -1,0 +1,45 @@
+{% import "_macros/ui.html.j2" as ui %}
+<section class="section" id="rules" aria-labelledby="rules-title">
+<h2 id="rules-title">Rules</h2>
+{% if view.rules %}
+<p class="section-intro">Evaluated: subjects in scope. Not evaluable: required evidence was missing or unavailable. Unknown: a condition could not be decided.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Severity</th><th scope="col">Version</th><th scope="col" class="num">Evaluated</th><th scope="col" class="num">Not applicable</th><th scope="col" class="num">Not evaluable</th><th scope="col" class="num">Unknown</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Findings</th><th scope="col" class="num">Issues</th></tr>
+</thead>
+<tbody>
+{% for row in view.rules %}
+{% set d = row.descriptor %}
+{% set a = row.applicability %}
+<tr>
+<th scope="row" class="mono nowrap">{{ row.rule_id }}</th>
+<td>{% if d %}<span class="mono">{{ d.name }}</span>{% if d.deprecated %} <span class="muted">(deprecated{% if d.replaced_by %}, replaced by <span class="mono">{{ d.replaced_by | join(", ") }}</span>{% endif %})</span>{% endif %}{% else %}<span class="muted">not loaded</span>{% endif %}</td>
+<td class="nowrap">{% if d %}{{ d.category | category_label }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td>{% if d %}{{ ui.severity(d.effective_severity) }}{% if d.effective_severity != d.default_severity %} <span class="muted">(default {{ d.default_severity | severity_label }})</span>{% endif %}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td class="mono">{% if d %}{{ d.version }}{% endif %}</td>
+{% if a %}
+{{ ui.num(a.evaluated) }}
+{{ ui.num(a.not_applicable) }}
+{{ ui.num(a.not_evaluable) }}
+{{ ui.num(a.unknown) }}
+{{ ui.num(a.passed) }}
+{{ ui.num(a.findings) }}
+{% else %}
+{{ ui.num(none) }}
+{{ ui.num(none) }}
+{{ ui.num(none) }}
+{{ ui.num(none) }}
+{{ ui.num(none) }}
+{{ ui.num(none) }}
+{% endif %}
+{{ ui.num(row.issues) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No rules were loaded for this run.") }}
+{% endif %}
+</section>

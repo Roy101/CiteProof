@@ -1,0 +1,172 @@
+# Recording spec for the Semantic Scholar fixtures. Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/semanticscholar/_record.toml --overwrite
+# Record WITHOUT CITEPROOF_SEMANTICSCHOLAR_API_KEY so the request shape is the keyless one the
+# tests rebuild (the x-api-key credential slot is not part of the fingerprint anyway). The keyless
+# pool answers 429 most of the time (research note 03 section 2.2): the live cases were recorded
+# through an httpx transport that re-sent a request after a 429 (only the final answer is kept).
+provider = "semanticscholar"
+output = "tests/fixtures/http/semanticscholar"
+min_interval_ms = 3000
+max_requests = 14
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1109/cvpr.2016.90" }
+note = "He et al., Deep Residual Learning (CVPR 2016): publicationTypes JournalArticle+Conference, publicationVenue.type conference, journal.name holds the proceedings title."
+
+[[case]]
+name = "found_arxiv"
+kind = "found_arxiv"
+call = "lookup_by_id"
+identifier = { type = "arxiv", value = "1706.03762" }
+note = "ARXIV:1706.03762 (Attention is All you Need): case-mangled title and abbreviated given names as reported (note 03 section 2.3)."
+
+[[case]]
+name = "found_pmid"
+kind = "found_pmid"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "19871971" }
+note = "PMID lookup; the record carries PubMed, PubMedCentral and DOI external ids."
+
+[[case]]
+name = "found_corpus_id"
+kind = "found_corpus_id"
+call = "lookup_by_id"
+identifier = { type = "s2_corpus", value = "13756489" }
+note = "CorpusId:13756489 lookup (same paper as found_arxiv)."
+
+[[case]]
+name = "pmcid_mismatch"
+kind = "identifier_mismatch"
+call = "lookup_by_id"
+identifier = { type = "pmcid", value = "PMC2323736" }
+note = "S2 answered PMCID:2323736 with the paper whose externalIds.PubMedCentral is 2140546 (observed live 2026-12-12). A record that reports a different value of the requested identifier is UNAVAILABLE(unexpected_response), never FOUND."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.9999/doesnotexist.xyz" }
+not_found_rule = "semanticscholar.404_paper@1"
+note = "404 JSON {\"error\": \"Paper with id DOI:... not found\"}. Confirms semanticscholar.404_paper@1 (a coverage fact for S2 only)."
+
+[[case]]
+name = "search_found"
+kind = "search_found"
+call = "search"
+title = "Attention Is All You Need"
+author_surnames = ["Vaswani"]
+year = 2017
+note = "/paper/search/match sends the title only; surnames and year are dropped from the sent query (search_fields = title)."
+
+[[case]]
+name = "search_not_found"
+kind = "search_empty"
+call = "search"
+title = "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
+not_found_rule = "semanticscholar.404_title_match@1"
+note = "404 JSON {\"error\": \"Title match not found\"} (note 03 section 2.4): NOT_FOUND under semanticscholar.404_title_match@1, an answered search without a candidate."
+
+[[case]]
+name = "batch_found_and_null"
+kind = "batch"
+call = "lookup_batch"
+identifiers = [
+  { type = "doi", value = "10.1109/cvpr.2016.90" },
+  { type = "doi", value = "10.1038/nature14539" },
+  { type = "arxiv", value = "1706.03762" },
+]
+note = "POST /paper/batch: an array aligned with the sorted ids, null for 10.1038/nature14539 (a real S2 coverage gap, see research note 03). The null is never NOT_FOUND by itself: the id is re-tried singly, and that singleton 404 is the documented NOT_FOUND."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "found"
+answers = [{ status = 429, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/rate_limited.json" }]
+note = "429 from the shared keyless pool: body captured live on 2026-12-12 (x-amzn-errortype TooManyRequestsException, no Retry-After, no rate-limit headers)."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [{ status = 504, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/gateway_timeout.json" }]
+note = "504 in the AWS API Gateway JSON error shape ({\"message\": ...}) that fronts S2; never parsed."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "found"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout (a transport error, recorded as evidence)."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found"
+answers = [{ status = 202, headers = [["content-type", "text/html; charset=UTF-8"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/waf_challenge.html" }]
+note = "A CloudFront/WAF challenge page (202 HTML) instead of JSON: UNAVAILABLE(anti_bot), never parsed."
+
+[[case]]
+name = "anti_bot_200"
+kind = "anti_bot_200"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "search_found"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/waf_challenge.html" }]
+note = "An HTML interception page served with 200: UNAVAILABLE(anti_bot)."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/drift.json" }]
+note = "A 200 paper answer without paperId (renamed fields): schema drift is UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "html_404"
+kind = "html_404"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "not_found"
+answers = [{ status = 404, headers = [["content-type", "text/html"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/cloudfront_404.html" }]
+note = "A 404 that is not the documented JSON error (a CloudFront HTML page): UNAVAILABLE(unexpected_response), never NOT_FOUND."
+
+[[case]]
+name = "bad_request"
+kind = "bad_request"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 400, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/bad_request.json" }]
+note = "400 {\"error\": ...} in the shape observed live for an unsupported field: UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "search_empty_data"
+kind = "search_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "search_found"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/match_empty.json" }]
+note = "A 200 match answer with an empty data list is not the documented no-match answer (that is a 404): UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "batch_misaligned"
+kind = "batch_drift"
+expect = "unavailable,unavailable,unavailable"
+reason = "unexpected_response,unexpected_response,unexpected_response"
+call = "lookup_batch"
+derive_from = "batch_found_and_null"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body_path = "tests/fixtures/http/semanticscholar/_bodies/batch_misaligned.json" }]
+note = "A batch array that is not aligned with the ids (2 entries for 3 ids): every id is UNAVAILABLE(unexpected_response); nothing is re-tried singly."

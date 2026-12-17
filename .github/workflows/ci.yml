@@ -1,0 +1,153 @@
+# Continuous integration: lint and type check, the offline test suite on Linux, macOS and
+# Windows with Python 3.12, 3.13 and 3.14, and an install test of the built packages.
+#
+# Only offline tests run here: tests that talk to real registries are opt-in
+# (CITEPROOF_LIVE=1) and never needed for CI. Tests that need TeX Live, bubblewrap or pandoc
+# skip themselves when the tool is missing, and tests that need POSIX file semantics are
+# skipped on Windows.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No colour codes in logs; never write .pyc files into the checkout.
+  NO_COLOR: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev --extra api --extra pandoc
+      - name: ruff check
+        run: uv run --no-sync ruff check src tests scripts hatch_build.py
+      - name: ruff format --check
+        run: uv run --no-sync ruff format --check src tests scripts hatch_build.py
+      - name: mypy (strict)
+        run: uv run --no-sync mypy src
+
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python ${{ matrix.python }}
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev --extra api --extra pandoc
+      - name: Run the offline test suite
+        shell: bash
+        run: uv run --no-sync pytest -p no:cacheprovider
+
+  browser:
+    name: Browser edition (headless Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev
+      - name: Install TeX Live (bibtex) for the command-line side of the parity tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-binaries texlive-base
+      - name: Build the browser edition
+        run: |
+          uv run --no-sync python scripts/build_browser_bundle.py --out "$RUNNER_TEMP/browser" \
+            --cache "$RUNNER_TEMP/browser-cache"
+      - name: Test the browser edition in headless Chrome
+        shell: bash
+        env:
+          CITEPROOF_REQUIRE_BROWSER: "1"
+        run: |
+          # Ubuntu 24.04 restricts unprivileged user namespaces, which Chrome's sandbox uses.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          CITEPROOF_BROWSER_BUNDLE="$RUNNER_TEMP/browser" uv run --no-sync pytest -p no:cacheprovider tests/browser
+
+  install:
+    name: Install test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Build the source distribution and the wheel
+        run: uv build --out-dir dist
+      - name: Install the wheel into a fresh virtual environment
+        shell: bash
+        run: |
+          uv venv --python 3.12 ../wheel-env
+          uv pip install --python ../wheel-env dist/*.whl
+      - name: Smoke test the wheel install (version, replayed check, serve)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=../wheel-env/Scripts/citeproof.exe; else exe=../wheel-env/bin/citeproof; fi
+          version=$(uv run --no-project python -c "import re,pathlib; print(re.search(r'__version__ = \"(.+)\"', pathlib.Path('src/citeproof/__init__.py').read_text(encoding='utf-8')).group(1))")
+          uv run --no-project python scripts/smoke_install.py "$exe" --expect-version "$version"
+      - name: Install the source distribution as a uv tool
+        shell: bash
+        env:
+          UV_TOOL_DIR: ${{ runner.temp }}/uv-tools
+          UV_TOOL_BIN_DIR: ${{ runner.temp }}/uv-tool-bin
+        run: uv tool install --python 3.12 dist/*.tar.gz
+      - name: Smoke test the tool install
+        shell: bash
+        env:
+          UV_TOOL_BIN_DIR: ${{ runner.temp }}/uv-tool-bin
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then exe="$UV_TOOL_BIN_DIR/citeproof.exe"; else exe="$UV_TOOL_BIN_DIR/citeproof"; fi
+          uv run --no-project python scripts/smoke_install.py "$exe" --skip-serve

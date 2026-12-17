@@ -1,0 +1,15 @@
+# rule_id	key	field
+CP-INT-008	smith2020	doi
+CP-SYN-006	smith2020	journal
+CP-SYN-008	smith2020	month
+CP-SYN-009	smith2020	pages
+CP-SYN-014	smith2020	author
+CP-SYN-015	smith2020	note
+CP-SYN-016	smith2020	title
+CP-INT-009	lonely	isbn
+CP-SYN-004	lonely	author
+CP-SYN-004	lonely	publisher
+CP-SYN-010	site	@type
+CP-INT-010	site	doi
+CP-INT-013	arx	eprint
+CP-SYN-003	arx	

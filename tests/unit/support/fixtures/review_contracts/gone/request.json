@@ -1,0 +1,28 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1234/gone"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "56734f2b7336e587b0a89b4132ce4c6c03ef03b98aa3eaccdb19ca0f0dd34cb8",
+  "sanitized_url": "https://api.crossref.org/works/10.1234/gone",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1234/gone"
+}

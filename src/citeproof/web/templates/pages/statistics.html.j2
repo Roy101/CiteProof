@@ -1,0 +1,148 @@
+{#- Statistics of a run. Context: run (views.LoadedRun), blocks (views_more.MetricBlock, one
+per metric definition, sorted by key), ran, computed, records, publications, values. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% macro value(m) -%}
+{% if m is none -%}
+<span class="muted">not computed</span>
+{%- elif m.value is not none and m.kind == "ratio" -%}
+<span title="{{ m.value }}">{{ m.value | percent }}</span>
+{%- elif m.value is not none -%}
+{{ m.value }}
+{%- elif m.kind == "distribution" -%}
+<span class="muted">{{ m.numerator }} in {{ m.breakdown | length | plural("bucket") }}</span>
+{%- else -%}
+<span class="muted">not applicable</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro terms(m) -%}
+{% if m is none -%}
+<span class="muted">n/a</span>
+{%- elif m.denominator is not none -%}
+{{ m.numerator }} / {{ m.denominator }}
+{%- else -%}
+{{ m.numerator }}
+{%- endif %}
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Statistics</h1>
+<p class="muted">Every value is an exact count or a ratio of two counts (A / B, shown as a percentage); there are no weighted scores.</p>
+</div>
+{% if not ran %}
+{{ ui.empty_next("Statistics were not computed for this command.", "Run the check again from the project", "/projects/" ~ (run.project_id | urlencode) ~ "#again-title") }}
+{% else %}
+<section class="section" aria-labelledby="populations-title">
+<h2 id="populations-title">Populations</h2>
+<dl class="facts">
+<dt>Original entries</dt><dd>{{ records | plural("entry", "entries") }}: every bibliography entry as written, duplicates included.</dd>
+<dt>Unique publications</dt><dd>{{ publications | plural("publication") }}: entries that describe the same publication counted once. {% if dup_groups %}The References page lists {{ listed | plural("publication") }} because it keeps duplicate entries apart, so that each can be corrected; {{ dup_groups | plural("duplicate group") }} merge them here.{% endif %}</dd>
+<dt>Unknown values</dt><dd>Left out of the denominator and counted separately; a ratio with a denominator of 0 is not applicable.</dd>
+</dl>
+</section>
+<section class="section" aria-labelledby="metrics-title">
+<h2 id="metrics-title">Metrics</h2>
+<p class="muted">{{ computed }} of {{ blocks | length | plural("metric") }} apply to these inputs ({{ values | plural("value") }} in total). A and B are the numerator and the denominator.</p>
+<div class="table-wrap">
+<table class="data" id="metrics-table" data-sortable data-keynav>
+<caption class="visually-hidden">Metric totals for the original entries and the unique publications</caption>
+<thead>
+<tr>
+<th scope="col">Metric</th>
+<th scope="col">Kind</th>
+<th scope="col" class="num">Original entries</th>
+<th scope="col" class="num">A / B</th>
+<th scope="col" class="num">Unique publications</th>
+<th scope="col" class="num">A / B</th>
+</tr>
+</thead>
+<tbody>
+{% for b in blocks %}
+{% set d = b.definition %}
+<tr>
+<th scope="row"><a href="#{{ b.anchor }}">{{ d.name }}</a> <span class="mono muted">{{ d.key }}</span></th>
+<td>{{ d.kind }}</td>
+{% if "original_entries" in b.populations %}<td class="num mono">{{ value(b.total_original) }}</td><td class="num mono">{{ terms(b.total_original) }}</td>{% else %}<td class="num"><span class="muted">not defined</span></td><td class="num"><span class="muted">n/a</span></td>{% endif %}
+{% if "unique_publications" in b.populations %}<td class="num mono">{{ value(b.total_unique) }}</td><td class="num mono">{{ terms(b.total_unique) }}</td>{% else %}<td class="num"><span class="muted">not defined</span></td><td class="num"><span class="muted">n/a</span></td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" aria-labelledby="definitions-title">
+<h2 id="definitions-title">Definitions and values</h2>
+{% for b in blocks %}
+{% set d = b.definition %}
+<section class="panel" id="{{ b.anchor }}" aria-labelledby="{{ b.anchor }}-title">
+<h3 id="{{ b.anchor }}-title">{{ d.name }} <span class="mono muted">{{ d.key }} {{ d.version }}</span></h3>
+<p>{{ d.definition | user_text }}</p>
+<dl class="facts">
+<dt>Measurement</dt><dd class="mono">{{ d.measurement_function }}</dd>
+<dt>{{ d.numerator.id }} (numerator)</dt><dd>{{ d.numerator.description }}</dd>
+{% if d.denominator %}<dt>{{ d.denominator.id }} (denominator)</dt><dd>{{ d.denominator.description }}</dd>{% endif %}
+<dt>Unit</dt><dd>{{ d.unit.value }}</dd>
+<dt>Populations</dt><dd>{{ d.populations | map("humanize") | join(", ") }}</dd>
+{% if d.stratified_by %}<dt>Broken down by</dt><dd>{{ d.stratified_by | map("humanize") | join(", ") }}</dd>{% endif %}
+<dt>Applies</dt><dd>{{ d.applicability | user_text }}</dd>
+<dt>Missing data</dt><dd>{{ d.missing_data_policy | user_text }}</dd>
+</dl>
+{% if not b.computed %}
+<p class="empty">Not computed for this run: the inputs do not provide what the metric needs.</p>
+{% else %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Values of {{ d.key }}</caption>
+<thead>
+<tr><th scope="col">Population</th><th scope="col" class="num">Value</th><th scope="col" class="num">{{ d.numerator.id }}</th><th scope="col" class="num">{% if d.denominator %}{{ d.denominator.id }}{% else %}Denominator{% endif %}</th><th scope="col" class="num">Excluded unknown</th><th scope="col" class="num">Not applicable</th></tr>
+</thead>
+<tbody>
+{% for label, m in (("Original entries", b.total_original), ("Unique publications", b.total_unique)) if m is not none %}
+<tr><th scope="row">{{ label }}</th><td class="num mono">{{ value(m) }}</td>{{ ui.num(m.numerator) }}{{ ui.num(m.denominator) }}{{ ui.num(m.excluded_unknown) }}{{ ui.num(m.not_applicable) }}</tr>
+{% else %}
+<tr><td colspan="6" class="muted">This metric has no overall value; its values are shown {% if b.strata %}per {{ d.stratified_by | map("humanize") | join(" and ") }}{% else %}per bucket{% endif %} below.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if b.buckets %}
+<details{% if b.buckets | length <= 12 %} open{% endif %}>
+<summary>{{ b.buckets | length | plural("bucket") }}</summary>
+<div class="table-wrap">
+<table class="data" data-sortable>
+<caption class="visually-hidden">Distribution of {{ d.key }}</caption>
+<thead><tr><th scope="col">Bucket</th><th scope="col" class="num">Original entries</th><th scope="col" class="num">Unique publications</th></tr></thead>
+<tbody>
+{% for row in b.buckets %}
+<tr><th scope="row" class="mono">{{ row.bucket }}</th>{{ ui.num(row.original) }}{{ ui.num(row.unique) }}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endif %}
+{% if b.strata %}
+<details>
+<summary>{{ b.strata | length | plural("stratum", "strata") }} by {{ d.stratified_by | map("humanize") | join(" and ") }}</summary>
+<div class="table-wrap">
+<table class="data" data-sortable>
+<caption class="visually-hidden">Values of {{ d.key }} per stratum</caption>
+<thead><tr><th scope="col">Stratum</th><th scope="col" class="num">Original entries</th><th scope="col" class="num">A / B</th><th scope="col" class="num">Unique publications</th><th scope="col" class="num">A / B</th></tr></thead>
+<tbody>
+{% for s in b.strata %}
+<tr><th scope="row" class="mono">{{ s.stratum }}</th><td class="num mono">{{ value(s.original) }}</td><td class="num mono">{{ terms(s.original) }}</td><td class="num mono">{{ value(s.unique) }}</td><td class="num mono">{{ terms(s.unique) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endif %}
+{% endif %}
+</section>
+{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

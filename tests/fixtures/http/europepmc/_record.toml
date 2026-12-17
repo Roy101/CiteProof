@@ -1,0 +1,106 @@
+# Recording spec for the Europe PMC REST fixtures. Live cases are real search
+# answers (no key, no email, generic User-Agent). Failure cases are synthetic, derived from
+# the recorded "found" request; the 503 page is a real Europe PMC (nginx) answer captured on
+# 2026-12-12 for the same DOI query.
+# Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/europepmc/_record.toml --overwrite
+provider = "europepmc"
+output = "tests/fixtures/http/europepmc"
+min_interval_ms = 1000
+max_requests = 6
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1016/s0140-6736(97)11096-0" }
+expect = "found"
+note = "Wakefield 1998 by DOI: one MED record, pubTypeList with 'Retracted Publication', commentCorrectionList with 'Retraction in' and 'Expression of concern in' links (note 07 section A.4)."
+
+[[case]]
+name = "found_pmid"
+kind = "found_pmid"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "9500320" }
+expect = "found"
+note = "The same record by PMID (EXT_ID:9500320 AND SRC:MED)."
+
+[[case]]
+name = "found_pmcid"
+kind = "found_pmcid"
+call = "lookup_by_id"
+identifier = { type = "pmcid", value = "PMC7255293" }
+expect = "found"
+note = "Surgisphere 2020 by PMCID: isOpenAccess 'Y' with no licence (not a reuse licence, note 07 section A.4); erratum, expression of concern and retraction links."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.9999/citeproof-does-not-exist-0001" }
+expect = "not_found"
+not_found_rule = "europepmc.hit_count_zero@1"
+note = "An unregistered DOI: HTTP 200 JSON, hitCount 0, empty resultList.result, request.queryString echoing the query."
+
+[[case]]
+name = "not_found_pmid"
+kind = "not_found_pmid"
+call = "lookup_by_id"
+identifier = { type = "pmid", value = "99999999" }
+expect = "not_found"
+not_found_rule = "europepmc.hit_count_zero@1"
+note = "An unassigned PMID: hitCount 0 with the query echoed."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+derive_from = "found"
+expect = "unavailable"
+reason = "server_error"
+answers = [{ status = 503, headers = [["content-type", "text/html"]], body_path = "tests/fixtures/http/europepmc/_bodies/server_error_503.html" }]
+note = "Real nginx '503 Service Temporarily Unavailable' page Europe PMC returned for this query on 2026-12-12 (captured with curl). Never parsed."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+derive_from = "found"
+expect = "unavailable"
+reason = "rate_limited"
+answers = [{ status = 429, headers = [["content-type", "text/html"]], body = "<html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n" }]
+note = "Europe PMC documents no limit; a 429 from its nginx front end (same page style as the observed 503) is UNAVAILABLE(rate_limited)."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+derive_from = "found"
+expect = "unavailable"
+reason = "timeout"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout: UNAVAILABLE(timeout), recorded as a transport error."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+derive_from = "found"
+expect = "unavailable"
+reason = "anti_bot"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html><html lang=\"en\"><head><title>Just a moment...</title></head><body><div id=\"challenge-platform\">Checking your browser before accessing www.ebi.ac.uk.</div></body></html>" }]
+note = "A bot-challenge page served with 200 instead of JSON: UNAVAILABLE(anti_bot), never parsed."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=UTF-8"]], body_path = "tests/fixtures/http/europepmc/_bodies/drift_shape.json" }]
+note = "hitCount as a string and 'results' instead of resultList.result: UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "echo_mismatch"
+kind = "echo_mismatch"
+derive_from = "found"
+expect = "unavailable"
+reason = "unexpected_response"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=UTF-8"]], body_path = "tests/fixtures/http/europepmc/_bodies/echo_mismatch.json" }]
+note = "hitCount 0 for a query other than the one sent (Europe PMC also answers hitCount 0 to malformed queries): never NOT_FOUND."

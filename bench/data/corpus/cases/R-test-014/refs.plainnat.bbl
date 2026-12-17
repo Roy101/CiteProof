@@ -1,0 +1,230 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aamand et~al.(2024)Aamand, Andoni, Chen, Indyk, Narayanan, Silwal, and Xu]{aamand2024ykxb}
+Anders Aamand, Alexandr Andoni, Justin~Y. Chen, Piotr Indyk, Shyam Narayanan, Sandeep Silwal, and Haike Xu.
+\newblock Statistical-computational trade-offs for density estimation.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Allan et~al.(1985)Allan, Crawford, Anderson, and Tynan]{allan1985ckln}
+L~D Allan, D~C Crawford, R~H Anderson, and M~Tynan.
+\newblock Spectrum of congenital heart disease detected echocardiographically in prenatal life.
+\newblock \emph{Heart}, 54\penalty0 (5):\penalty0 523--526, 1985.
+\newblock \doi{10.1136/hrt.54.5.523}.
+
+\bibitem[{Baker Mark C. Vinokurova Nadya}(2010)]{bakermarkcvinokurova20103x5x}
+{Baker Mark C. Vinokurova Nadya}.
+\newblock Two modalities of case assignment: case in sakha.
+\newblock \emph{Natural Language \& Linguistic Theory}, 28:\penalty0 593, 2010.
+\newblock \doi{10.1007/s11049-010-9105-1}.
+
+\bibitem[Brian et~al.(2005)Brian, Harris, Scholze, Backhaus, Booy, Lamoree, Pojana, Jonkers, Runnalls, Bonfa, Marcomini, and Sumpter]{brian2005bozl}
+Jayne~V. Brian, Catherine~A. Harris, Martin Scholze, Thomas Backhaus, Petra Booy, Marja Lamoree, Giulio Pojana, Niels Jonkers, Tamsin Runnalls, Angela Bonfa, Antonio Marcomini, and John~P. Sumpter.
+\newblock Accurate prediction of the response of freshwater fish to a mixture of estrogenic chemicals.
+\newblock \emph{Environmental Health Perspectives}, 113\penalty0 (6):\penalty0 721--728, 2005.
+\newblock \doi{10.1289/ehp.7598}.
+
+\bibitem[Chevalier(2007)]{chevalier2007xmlq}
+Fabrice Chevalier.
+\newblock \emph{Logiques pour les syst{\`e}mes temporis{\'e}s : contr{\^o}le et expressivit{\'e}. (Logics for timed systems : control and expressivity)}.
+\newblock PhD thesis, {\'E}cole normale sup{\'e}rieure de Cachan, France, 2007.
+
+\bibitem[Clough et~al.(2008)Clough, Jones, McAndrew, and Scanlon]{clough2008bcwk}
+G.~Clough, A.C. Jones, P.~McAndrew, and E.~Scanlon.
+\newblock Informal learning with {PDAs} and smartphones.
+\newblock \emph{Journal of Computer Assisted Learning}, 24\penalty0 (5):\penalty0 359--371, 2008.
+\newblock \doi{10.1111/j.1365-2729.2007.00268.x}.
+
+\bibitem[Cortez et~al.(2013)Cortez, Foster, and Silva]{cortez2013yaky}
+Q.~Cortez, M.~U. Foster, and L.~Silva.
+\newblock Effect of probiotic supplementation on insulin resistance: a systematic review.
+\newblock \emph{Digestive and Liver Disease}, 51\penalty0 (4):\penalty0 1308--1323, 2013.
+
+\bibitem[Demba and Bsa{\i}{\ensuremath{\ddot{}}}es(2004)]{demba2004y6nd}
+M.~Demba and K.~Bsa{\i}{\ensuremath{\ddot{}}}es.
+\newblock Appropriate lemmae discovery.
+\newblock \emph{Information Sciences}, 163\penalty0 (4):\penalty0 221--237, 2004.
+\newblock \doi{10.1016/j.ins.2003.06.012}.
+
+\bibitem[Emerson(2016)]{emerson2016midc}
+Ryan Emerson.
+\newblock \emph{Scalable coordination of distributed in-memory transactions}.
+\newblock PhD thesis, Newcastle University, Newcastle upon Tyne, UK, 2016.
+
+\bibitem[FitzGerald and Patrono(2001)]{fitzgerald2001rou7}
+Garret~A. FitzGerald and Carlo Patrono.
+\newblock The coxibs, selective inhibitors of cyclooxygenase-2.
+\newblock \emph{New England Journal of Medicine}, 345:\penalty0 433--442, 2001.
+\newblock \doi{10.1056/nejm200108093450607}.
+
+\bibitem[Folch et~al.(2024)Folch, Tsay, Lee, Shafei, Ormaniec, Krause, van~der Wilk, Misener, and Mutn{\'y}]{folch2024xqzw}
+Jose~Pablo Folch, Calvin Tsay, Robert~M Lee, Behrang Shafei, Weronika Ormaniec, Andreas Krause, Mark van~der Wilk, Ruth Misener, and Mojm{\'\i}r Mutn{\'y}.
+\newblock Transition constrained bayesian optimization via markov decision processes, 2024.
+
+\bibitem[Hein and Monk(2016)]{hein2016vbps}
+Tyler~C. Hein and Christopher~S. Monk.
+\newblock Research review: Neural response to threat in children, adolescents, and adults after child maltreatment {\textendash} a quantitative meta{-}analysis.
+\newblock \emph{Journal of Child Psychology and Psychiatry}, 58:\penalty0 222--230, 2016.
+\newblock \doi{10.1111/jcpp.12651}.
+
+\bibitem[Hu et~al.(2018)Hu, Yang, Salakhutdinov, Qin, Liang, Dong, and Xing]{hu20185c7n}
+Zhiting Hu, Zichao Yang, Ruslan Salakhutdinov, Lianhui Qin, Xiaodan Liang, Haoye Dong, and Eric~P. Xing.
+\newblock Deep generative models with learnable knowledge constraints.
+\newblock In \emph{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pages 10522--10533, 2018.
+
+\bibitem[Ilharco et~al.(2022)Ilharco, Wortsman, Gadre, Song, Hajishirzi, Kornblith, Farhadi, and Schmidt]{ilharco2022korq}
+Gabriel Ilharco, Mitchell Wortsman, Samir~Yitzhak Gadre, Shuran Song, Hannaneh Hajishirzi, Simon Kornblith, Ali Farhadi, and Ludwig Schmidt.
+\newblock Patching open-vocabulary models by interpolating weights, 2022.
+
+\bibitem[Infurna et~al.(2016)Infurna, Reichl, Parzer, Schimmenti, Bifulco, and Kaess]{infurna2016g5xm}
+Maria~Rita Infurna, Corinna Reichl, Peter Parzer, Adriano Schimmenti, Antonia Bifulco, and Michael Kaess.
+\newblock Associations between depression and specific childhood experiences of abuse and neglect: A meta-analysis.
+\newblock \emph{Journal of Affective Disorders}, 190:\penalty0 47--63, 2016.
+\newblock \doi{10.1016/j.jad.2015.09.006}.
+
+\bibitem[J{\"u}nger et~al.(2014)J{\"u}nger, Mutzel, and Spisla]{junger2014czwf}
+Michael J{\"u}nger, Petra Mutzel, and Christiane Spisla.
+\newblock A flow formulation for horizontal enough assignment with prescribed width.
+\newblock \emph{Journal of Graph Algorithms and Applications}, 23\penalty0 (3):\penalty0 499--524, 2014.
+\newblock \doi{10.7155/jgaa.00500}.
+
+\bibitem[{Khanh Quoc Dinh} et~al.(2012){Khanh Quoc Dinh}, Park, and Jeon]{khanhquocdinh2012pzg4}
+{Khanh Quoc Dinh}, Jongbin Park, and Byeungwoo Jeon.
+\newblock Reliability-based deblocking filter for distributed video coding.
+\newblock In \emph{2012 International Symposium on Communications and Information Technologies (ISCIT)}, pages 18--21. IEEE, 2012.
+\newblock \doi{10.1109/iscit.2012.6380888}.
+
+\bibitem[Kihlstrom(1992)]{kihlstrom1992o3vs}
+John~F Kihlstrom.
+\newblock Dissociation and dissociations: A comment on consciousness and cognition.
+\newblock \emph{Consciousness and Cognition}, 1:\penalty0 47--53, 1992.
+\newblock \doi{10.1016/1053-8100(92)90044-b}.
+
+\bibitem[Kinney and Ng(2027)]{kinney2027xl5z}
+K.~P. Kinney and V.~W. Ng.
+\newblock Privacy-preserving schedules in low-resource languages: provable federated optimization.
+\newblock \emph{Journal of Statistical Theory and Applications}, 14\penalty0 (7):\penalty0 192--214, 2027.
+
+\bibitem[LeMoult et~al.(2020)LeMoult, Humphreys, Tracy, Hoffmeister, Ip, and Gotlib]{lemoult20206hd6}
+Joelle LeMoult, Kathryn~L. Humphreys, Alison Tracy, Jennifer-Ashley Hoffmeister, Eunice Ip, and Ian~H. Gotlib.
+\newblock Meta-analysis: Exposure to early life stress and risk for depression in childhood and adolescence.
+\newblock \emph{Journal of the American Academy of Child \& Adolescent Psychiatry}, 59:\penalty0 842--855, 2020.
+\newblock \doi{10.1016/j.jaac.2019.10.011}.
+
+\bibitem[Ljunggren and K{\"a}rre(1990)]{ljunggren1990kltu}
+Hans-Gustaf Ljunggren and Klas K{\"a}rre.
+\newblock In search of the {\textquoteleft}missing self{\textquoteright}: {MHC} molecules and {NK} cell recognition.
+\newblock \emph{Immunology Today}, 11:\penalty0 237--244, 1990.
+\newblock \doi{10.1016/0167-5699(90)90097-s}.
+
+\bibitem[Luo et~al.(2013)Luo, Wu, Liu, Li, Xie, Wu, Li, Jiang, and Yang]{luo20137h3b}
+L~Luo, X~W Wu, Y~F Liu, Q~Y Li, H~P Xie, Y~J Wu, L~Li, L~Y Jiang, and X~Yang.
+\newblock [the molecular epidemiology characteristics of norovirus in environment and clinical samples in guangzhou from 2009 to 2011].
+\newblock \emph{Zhonghua yu fang yi xue za zhi [Chinese journal of preventive medicine]}, 47\penalty0 (1):\penalty0 40--43, 2013.
+
+\bibitem[Lyons-Ruth et~al.(2004)Lyons-Ruth, Melnick, Bronfman, Sherry, and Llanas]{lyonsruth2004nmq6}
+K~Lyons-Ruth, S~Melnick, E~Bronfman, S~Sherry, and L~Llanas.
+\newblock \emph{Hostile-helpless relational models and disorganized attachment patterns between parents and their young children: review of research and implications for clinical work}.
+\newblock Lawrence Erlbaum Associates Publishers, Mahwah, NJ, 2004.
+
+\bibitem[Morthorst et~al.(2018)Morthorst, Lund, Holbech, and Bjerregaard]{morthorst2018zno2}
+Jane~E. Morthorst, Birgit~F. Lund, Henrik Holbech, and Poul Bjerregaard.
+\newblock Two common mild analgesics have no effect on general endocrine mediated endpoints in zebrafish (danio rerio).
+\newblock \emph{Comparative Biochemistry and Physiology Part C: Toxicology \& Pharmacology}, 204:\penalty0 63--70, 2018.
+\newblock \doi{10.1016/j.cbpc.2017.11.009}.
+
+\bibitem[Moussa et~al.(2010)Moussa, Gao, Yen, Bastani, and Jeng]{moussa2010csof}
+Hachem Moussa, Tong Gao, I-Ling Yen, Farokh Bastani, and Jun-Jang Jeng.
+\newblock Toward effective service composition for real-time {SOA}-based systems.
+\newblock \emph{Service Oriented Computing and Applications}, 4\penalty0 (1):\penalty0 17--31, 2010.
+\newblock \doi{10.1007/s11761-010-0057-4}.
+
+\bibitem[Ohta(2017)]{ohta20176lxx}
+Nobuyoshi Ohta.
+\newblock Background scale independence in quantum gravity.
+\newblock \emph{Progress of Theoretical and Experimental Physics}, 2017\penalty0 (3), 2017.
+\newblock \doi{10.1093/ptep/ptx020}.
+
+\bibitem[Sass et~al.(2016)Sass, {Van Acker}, F{\"o}rstner, {Van Nieuwerburgh}, Deforce, Vogel, and Coenye]{sass2016bqkj}
+Andrea~M. Sass, Heleen {Van Acker}, Konrad~U. F{\"o}rstner, Filip {Van Nieuwerburgh}, Dieter Deforce, J{\"o}rg Vogel, and Tom Coenye.
+\newblock Burkholderia cenocepacia interaction {RNA}-seq analysis scripts for sass et al., 2016.
+
+\bibitem[Smith et~al.(2006)]{smith2006yukq}
+T~Smith et~al.
+\newblock Mathe-matical modeling of the impact of malaria vaccines on the clinical epidemiology and natural history of plasmodium falciparum malaria: Overview.
+\newblock \emph{The American Journal of Tropical Medicine and Hygiene}, 75\penalty0 (suppl 2):\penalty0 1--10, 2006.
+\newblock \doi{10.4269/ajtmh.2006.75.2_suppl.0750001}.
+
+\bibitem[Stovall-McClough and Cloitre(2006)]{stovallmcclough2006l6c5}
+K.~Chase Stovall-McClough and Marylene Cloitre.
+\newblock Unresolved attachment, {PTSD}, and dissociation in women with childhood abuse histories.
+\newblock \emph{Journal of Consulting and Clinical Psychology}, 74:\penalty0 219--228, 2006.
+\newblock \doi{10.1037/0022-006x.74.2.219}.
+
+\bibitem[Su et~al.(2020)Su, Huang, Yang, Jiang, Su, Chen, et~al.]{su20204col}
+T.~Su, C.~Huang, C.~Yang, T.~Jiang, J.~Su, M.~Chen, et~al.
+\newblock Apigenin inhibits {STAT3}/{CD36} signaling axis and reduces visceral obesity.
+\newblock \emph{Pharmacological Research}, 152:\penalty0 104586, 2020.
+\newblock \doi{10.1016/j.phrs.2019.104586}.
+
+\bibitem[{Van Hop}(2007)]{vanhop2007v2je}
+Nguyen {Van Hop}.
+\newblock Fuzzy stochastic goal programming problems.
+\newblock \emph{European Journal of Operational Research}, 176\penalty0 (1):\penalty0 77--86, 2007.
+\newblock \doi{10.1016/j.ejor.2005.09.024}.
+
+\bibitem[Velleman(2015)]{velleman20157ehr}
+J.~David Velleman.
+\newblock \emph{Beyond Price: Essays on Birth and Death}.
+\newblock Open Book Publishers, 2015.
+\newblock ISBN 9781783741670.
+\newblock \doi{10.11647/obp.0061}.
+
+\bibitem[Wang et~al.(2014)Wang, Yu, L{\"u}, and Xiao]{wang2014yfat}
+Wen-Fei Wang, Xin Yu, Cai-Dian L{\"u}, and Zhen-Jun Xiao.
+\newblock Topological paramagnetism in frustrated spin-1 mott insulators.
+\newblock \emph{Physical Review D}, 90\penalty0 (9):\penalty0 094018, 2014.
+
+\bibitem[Ward and Holbrook(2011)]{ward2011hpzq}
+S.~Ward and W.~Holbrook.
+\newblock Anomaly detection with label noise: a sparse approach.
+\newblock \emph{Studia Logica}, 69\penalty0 (12):\penalty0 4--15, 2011.
+\newblock \doi{10.1023/f:9867687739256}.
+
+\bibitem[Wende(2003)]{wende2003n26n}
+Moritz Wende.
+\newblock \emph{Kommunikationsmodell Eines Verteilten Virtuellen Speichers}.
+\newblock PhD thesis, University of Ulm, Germany, 2003.
+
+\bibitem[Wieland and Groth(2016)]{wieland20164aog}
+Ralf Wieland and Karin Groth.
+\newblock {SAMT2} v2.0, 2016.
+
+\bibitem[Yegenoglu(2023)]{yegenoglu2023fccs}
+Alper Yegenoglu.
+\newblock \emph{Gradient-free optimization of artificial and biological networks using learning to learn}.
+\newblock PhD thesis, RWTH Aachen University, Germany, 2023.
+
+\bibitem[Zhou et~al.(2018)Zhou, Cao, Abdikamalov, Ayzenberg, Bambi, Modesto, and Nampalliwar]{zhou2018hawi}
+Menglei Zhou, Zheng Cao, Askar Abdikamalov, Dimitry Ayzenberg, Cosimo Bambi, Leonardo Modesto, and Sourabh Nampalliwar.
+\newblock Testing conformal gravity with the supermassive black hole in 1h0707-495.
+\newblock \emph{Physical Review D}, 98\penalty0 (2):\penalty0 024007, 2018.
+\newblock \doi{10.1103/physrevd.98.024007}.
+
+\bibitem[Zilverstand et~al.(2017)Zilverstand, Parvaz, et~al.]{zilverstand2017hzrt}
+Anna Zilverstand, Muhammad~A. Parvaz, et~al.
+\newblock Neuroimaging cognitive reappraisal in clinical populations to define neural targets for enhancing emotion regulation. a systematic review.
+\newblock \emph{NeuroImage}, 151:\penalty0 105--116, 2017.
+\newblock \doi{10.1016/j.neuroimage.2016.06.009}.
+
+\bibitem[Zuo et~al.(2019)Zuo, Wen, Lin, and Zhang]{zuo20195gka}
+Chaoshun Zuo, Haohuang Wen, Zhiqiang Lin, and Yinqian Zhang.
+\newblock Automatic fingerprinting of vulnerable {BLE} {IoT} devices with static {UUIDs} from modeliser apps.
+\newblock In \emph{Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security}, pages 1469--1483. ACM, 2019.
+\newblock \doi{10.1145/3319535.3354240}.
+
+\end{thebibliography}

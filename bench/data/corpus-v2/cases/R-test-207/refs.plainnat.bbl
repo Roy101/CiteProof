@@ -1,0 +1,177 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[A'Beckett(2025)]{abeckett20254g3v}
+Ludmilla A'Beckett.
+\newblock Appreciation of black humour memes in the context of the russo-ukrainian war.
+\newblock \emph{Open Library of Humanities}, 13\penalty0 (1), 2025.
+\newblock \doi{10.16995/olh.16523}.
+
+\bibitem[{American Psychiatric Association}(2013)]{americanpsychiatrica2013l2we}
+{American Psychiatric Association}.
+\newblock \emph{Diagnostic and statistical manual of mental disorders ({DSM}-5{\textregistered})}.
+\newblock American Psychiatric Association Publishing, Arlington, 2013.
+
+\bibitem[Bartolomucci et~al.(2011)Bartolomucci, Possenti, Mahata, Fischer-Colbrie, Loh, and Salton]{bartolomucci2011wlga}
+Alessandro Bartolomucci, Roberta Possenti, Sushil~K. Mahata, Reiner Fischer-Colbrie, Y.~Peng Loh, and Stephen R.~J. Salton.
+\newblock The extended granin family: Structure, function, and biomedical implications.
+\newblock \emph{Endocrine Reviews}, 32:\penalty0 755--797, 2011.
+\newblock \doi{10.1210/er.2010-0027}.
+
+\bibitem[Belkin et~al.(2012)Belkin, Rademacher, and Voss]{belkin2012v36o}
+Mikhail Belkin, Luis Rademacher, and James Voss.
+\newblock Blind signal separation in the presence, 2012.
+
+\bibitem[Burdea and Zhuang(1991)]{burdea1991pnfb}
+Grigore Burdea and Jiachen Zhuang.
+\newblock Dextrous telerobotics with force feedback {\textemdash} an overview part 2: control and implementation.
+\newblock \emph{Robotica}, 9\penalty0 (3):\penalty0 291--299, 1991.
+\newblock \doi{10.1017/s0263574700006457}.
+
+\bibitem[Chang et~al.(2020)Chang, Yu, Chang, Yang, and Kumar]{chang2020nglp}
+Wei-Cheng Chang, Felix~X. Yu, Yin-Wen Chang, Yiming Yang, and Sanjiv Kumar.
+\newblock Pre-training tasks for embedding-based large-scale retrieval, 2020.
+
+\bibitem[Chukmol et~al.(2013)Chukmol, Benharkat, and Amghar]{chukmol2013ftdk}
+Uddam Chukmol, Aicha-Nabila Benharkat, and Youssef Amghar.
+\newblock Towards a supporting framework for public web service efficient reuse.
+\newblock In \emph{Information Systems Development}, pages 629--640. Springer New York, 2013.
+\newblock ISBN 9781461449508.
+\newblock \doi{10.1007/978-1-4614-4951-5_50}.
+
+\bibitem[Conroy et~al.(2018)Conroy, Pr{\v{s}}a, Horvat, and Stassun]{conroy20184uwg}
+Kyle~E. Conroy, Andrej Pr{\v{s}}a, Martin Horvat, and Keivan~G. Stassun.
+\newblock The effects of barycentric and asymmetric transverse velocities on eclipse and transit times.
+\newblock \emph{The Astrophysical Journal}, 854\penalty0 (2):\penalty0 163, 2018.
+\newblock \doi{10.3847/1538-4357/aaa4f7}.
+
+\bibitem[Defant(2015)]{defant2015rpeg}
+Colin Defant.
+\newblock An arithmetic function arising from the dedekind \${\ensuremath{\psi}}\$ function, 2015.
+
+\bibitem[Epel et~al.(2017)Epel, Pfannkuche, and Jungck]{epel2017diud}
+Elissa~S. Epel, Olaf Pfannkuche, and John~R. Jungck.
+\newblock The extended granin family: Original research report.
+\newblock \emph{Trials}, 18\penalty0 (6):\penalty0 321--344, 2017.
+
+\bibitem[Fisch et~al.(2012)Fisch, J{\"a}nicke, Kalkowski, and Sick]{fisch20122e3k}
+Dominik Fisch, Martin J{\"a}nicke, Edgar Kalkowski, and Bernhard Sick.
+\newblock Learning from others: Exchange of classification rules in intelligent distributed systems.
+\newblock \emph{Artificial Intelligence}, 187-188:\penalty0 90--114, 2012.
+\newblock \doi{10.1016/j.artint.2012.04.002}.
+
+\bibitem[Fox et~al.(2007)Fox, Levitt, and Nelson]{fox20073z5s}
+Sharon~E Fox, Pat Levitt, and Charles~A Nelson.
+\newblock Chi{-}squared and fisher{\textendash}irwin tests of two{-}by{-}two tables with small sample recommendations.
+\newblock \emph{Statistics in Medicine}, 26\penalty0 (19):\penalty0 3661--3675, 2007.
+
+\bibitem[Gaudeni et~al.(2018)Gaudeni, Meli, and Prattichizzo]{gaudeni2018hbqt}
+Chiara Gaudeni, Leonardo Meli, and Domenico Prattichizzo.
+\newblock A novel pneumatic force sensor for robot-assisted surgery.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 587--599. Springer International Publishing, 2018.
+\newblock ISBN 9783319933986.
+\newblock \doi{10.1007/978-3-319-93399-3_50}.
+
+\bibitem[Guba(1975)]{guba19752hpz}
+Wolfgang Guba.
+\newblock Ein maximaler lokaler algorithmus f{\"u}r aufgaben der ganzzahligen linearen optimierung.
+\newblock \emph{J. Inf. Process. Cybern.}, 11\penalty0 (10-12):\penalty0 594--599, 1975.
+
+\bibitem[Guerreiro(2015)]{guerreiro2015edhy}
+Jo{\~a}o Guerreiro.
+\newblock An orthogonality relation for a thin family of \${GL}(3)\$ maass forms, 2015.
+
+\bibitem[{Hong Qin} et~al.(2001){Hong Qin}, Mandal, and Vemuri]{hongqin20014buh}
+{Hong Qin}, C.~Mandal, and B.C. Vemuri.
+\newblock Dynamic catmull-clark subdivision surfaces.
+\newblock \emph{Electronic Notes in Theoretical Computer Science}, 46:\penalty0 73--92, 2001.
+\newblock \doi{10.1016/s1571-0661(04)80979-4}.
+
+\bibitem[Ibrayim et~al.(2024)Ibrayim, Chen, Hamdulla, Kang, and Zhang]{ibrayim2024lywy}
+Mayire Ibrayim, Mengmeng Chen, Askar Hamdulla, Jianjun Kang, and Chunhu Zhang.
+\newblock A real-time scene uyghur text detection network based on feature complementation.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 59--75. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031705489.
+\newblock \doi{10.1007/978-3-031-70549-6_4}.
+
+\bibitem[James et~al.(2013)James, Tsamis, Walsh, Barlow, and Westmoquette]{james2013zx7p}
+B.~L. James, Y.~G. Tsamis, J.~R. Walsh, M.~J. Barlow, and M.~S. Westmoquette.
+\newblock The lyman break analogue haro 11: spatially resolved chemodynamics with {VLT} {FLAMES}★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 430\penalty0 (3):\penalty0 2097--2112, 2013.
+\newblock \doi{10.1093/mnras/stt034}.
+
+\bibitem[Jennette et~al.(2012)Jennette, Falk, Bacon, Basu, Cid, Ferrario, Flores-Suarez, Gross, Guillevin, Hagen, et~al.]{jennette2012qyiw}
+J.C. Jennette, R.J. Falk, P.A. Bacon, N.~Basu, M.C. Cid, F.~Ferrario, L.F. Flores-Suarez, W.L. Gross, L.~Guillevin, E.C. Hagen, et~al.
+\newblock 2012 revised international chapel hill consensus conference nomenclature of vasculitides.
+\newblock \emph{Arthritis \& Rheumatism}, 65:\penalty0 1--11, 2012.
+\newblock \doi{10.1002/art.37715}.
+
+\bibitem[Johnson and Timofeyuk(2014)]{johnson2014r3mf}
+R.~C. Johnson and N.~K. Timofeyuk.
+\newblock Adiabatic model of(d,p)reactions with explicitly energy-dependent nonlocal potentials.
+\newblock \emph{Phys. Rev. C}, 89\penalty0 (2):\penalty0 024605, 2014.
+\newblock \doi{10.1103/physrevc.89.024605}.
+
+\bibitem[Kovanic et~al.(2010)Kovanic, Michel, Kangarlou, and Ward]{kovanic2010bjtj}
+Pavel Kovanic, Thierry Michel, Ardalan Kangarlou, and Philippa Ward.
+\newblock Transparency and access to source code in a new learning management system ({LMS}).
+\newblock In \emph{2010 International Conference on Broadband, Wireless Computing, Communication and Applications}, pages 789--800. IEEE, 2010.
+
+\bibitem[Lennartsson et~al.(2012)Lennartsson, Sabale, and Vora]{lennartsson2012mtf2}
+Anna-Karin Lennartsson, Vidya Sabale, and Sejal Vora.
+\newblock Formulation and evaluation of microemulsion-based hydrogel for topical delivery.
+\newblock \emph{International Journal of Pharmaceutical Investigation}, 2\penalty0 (3), 2012.
+\newblock \doi{10.4103/2230-973x.104397}.
+
+\bibitem[Li et~al.(2016)Li, Brandt, Becker, Gordon, and Cammack]{li2016ci6n}
+Chong Li, Nicole~Evangelista Brandt, Kimberly~D. Becker, Deb Gordon, and Nicole Cammack.
+\newblock Collaboration, empowerment, and advocacy: Consumer perspectives about treatment engagement.
+\newblock \emph{Journal of Child and Family Studies}, 25\penalty0 (12):\penalty0 3702--3715, 2016.
+\newblock \doi{10.1007/s10826-016-0507-5}.
+
+\bibitem[Lindstr{\"o}m et~al.(2010)Lindstr{\"o}m, {\r{A}}man, and Norberg]{lindstrom2010z4uv}
+C~Lindstr{\"o}m, J~{\r{A}}man, and AL~Norberg.
+\newblock Increased prevalence of burnout symptoms in parents of chronically ill children.
+\newblock \emph{Acta Paediatrica}, 99:\penalty0 427--432, 2010.
+\newblock \doi{10.1111/j.1651-2227.2009.01586.x}.
+
+\bibitem[Maurer and {Salman Khan}(2010)]{maurer2010lch4}
+Hermann Maurer and Muhammad {Salman Khan}.
+\newblock Research trends in the field of e{-}learning from 2003 to 2008: A scientometric and content analysis for selected journals and conferences using visualization.
+\newblock \emph{Interactive Technology and Smart Education}, 7\penalty0 (1):\penalty0 5--18, 2010.
+\newblock \doi{10.1108/17415651011031617}.
+
+\bibitem[Noguchi et~al.(2010)Noguchi, Suganuma, and Kinoshita]{noguchi2010e2xo}
+Hiroshi Noguchi, Takuo Suganuma, and Tetsuo Kinoshita.
+\newblock Perceptual integration of real-space and virtual-space based on symbiotic reality.
+\newblock In \emph{2010 International Conference on Broadband, Wireless Computing, Communication and Applications}, pages 788--793. IEEE, 2010.
+\newblock \doi{10.1109/bwcca.2010.173}.
+
+\bibitem[{Ronak Shah} et~al.(2024){Ronak Shah}, GowthamJ, and Ian]{ronakshah2024f6w3}
+{Ronak Shah}, GowthamJ, and Ian.
+\newblock rhshah/{iAnnotateSV}: 1.3.0, 2024.
+
+\bibitem[Shaffer et~al.(2024)Shaffer, Lott, Alonso, and Welsh]{shaffer2024gepd}
+T.~Shaffer, J.~Lott, O.~S. Alonso, and Q.~U. Welsh.
+\newblock Revisiting reinforcement learning for incremental test generation.
+\newblock In \emph{2024 16th International Conference on Computer and Automation Engineering (ICCAE)}, pages 448--471. IEEE, 2024.
+\newblock \doi{10.1109/iccae59995.2024.10564079}.
+
+\bibitem[Stankovi{\'c} and Jovanovi{\'c}(2009)]{stankovic2009xpk2}
+Milan Stankovi{\'c} and Jelena Jovanovi{\'c}.
+\newblock {TagFusion}: A system for integration and leveraging of collaborative tags.
+\newblock In \emph{Annals of Information Systems}, pages 3--23. Springer US, 2009.
+\newblock ISBN 9781441912183.
+\newblock \doi{10.1007/978-1-4419-1219-0_1}.
+
+\bibitem[Vavrek et~al.(2015)Vavrek, Viszlay, Kiktova, Lojka, Juhar, and Cizmar]{vavrek2015dgno}
+Jozef Vavrek, Peter Viszlay, Eva Kiktova, Martin Lojka, Jozef Juhar, and Anton Cizmar.
+\newblock Query-by-example retrieval via fast sequential dynamic time warping algorithm.
+\newblock In \emph{2015 38th International Conference on Telecommunications and Signal Processing (TSP)}, pages 1--5. IEEE, 2015.
+\newblock \doi{10.1109/tsp.2015.7296440}.
+
+\end{thebibliography}

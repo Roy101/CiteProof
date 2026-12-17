@@ -1,0 +1,246 @@
+\begin{thebibliography}{44}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aguilera and Zili(2023)]{aguilera2023x2oj}
+G.~Aguilera and J.~Zili.
+\newblock Early versus late parenteral nutrition in a machine learning scheme.
+\newblock \emph{Materials}, 13\penalty0 (2):\penalty0 189--202, 2023.
+\newblock \doi{10.3390/ma13015745}.
+
+\bibitem[Alissandrakis et~al.(2018)Alissandrakis, Vial, Koukras, Buchlin, and Chane-Yook]{alissandrakis2018d2uz}
+C.~E. Alissandrakis, J.-C. Vial, A.~Koukras, E.~Buchlin, and M.~Chane-Yook.
+\newblock {SN} 2013fs and {SN} 2013fr: exploring the circumstellar-material diversity in type {II} supernovae.
+\newblock \emph{Solar Physics}, 293\penalty0 (2):\penalty0 20, 2018.
+
+\bibitem[An et~al.(2025)An, Jin, and Wan]{an2025vhie}
+Junxiu An, Sian Jin, and Lilang Wan.
+\newblock \emph{Cloud Computing and Big Data Technology}.
+\newblock WORLD SCIENTIFIC, 2025.
+\newblock ISBN 9789819812912.
+\newblock \doi{10.1142/14306}.
+
+\bibitem[Becker et~al.(2023)Becker, Teal, Companjen, White, {Kari L. Jordan}, Leinweber, and Villanueva]{becker20236zct}
+Erin~Alison Becker, Tracy Teal, Ben Companjen, Ethan~P. White, PhD {Kari L. Jordan}, Katrin Leinweber, and Luis~J Villanueva.
+\newblock datacarpentry/ecology-workshop: Data carpentry ecology workshop 2023-09, 2023.
+
+\bibitem[Belussi et~al.(1998)Belussi, Bertino, and Catania]{belussi1998o4ou}
+A.~Belussi, E.~Bertino, and B.~Catania.
+\newblock An extended algebra for constraint databases.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}, 10\penalty0 (5):\penalty0 686--705, 1998.
+\newblock \doi{10.1109/69.729722}.
+
+\bibitem[Bsdnorz(2013)]{bsdnorz2013o372}
+Witold Bsdnorz.
+\newblock The kendall's theorem and its application to the geometric ergodicity of markov chains, 2013.
+
+\bibitem[Burkhard(1986)]{burkhard1986yrrl}
+Walter~A. Burkhard.
+\newblock Index maintenance for non-uniform record distribution.
+\newblock \emph{Adv. Comput. Res.}, 3:\penalty0 375--394, 1986.
+
+\bibitem[{Caldeira Balkest{\r{a}}hl} and Ciach(2017)]{caldeirabalkestahl20177m4j}
+L.~{Caldeira Balkest{\r{a}}hl} and Alina Ciach.
+\newblock The dark energy survey: comparison from observations, numerical simulations and non-linear predictions.
+\newblock \emph{Physical Review D}, 92\penalty0 (5):\penalty0 94002--94026, 2017.
+
+\bibitem[Cappellino et~al.(2025)]{cappellino2025glrz}
+Chiara Cappellino et~al.
+\newblock {DitHub}: A modular framework for incremental open-vocabulary object detection, 2025.
+
+\bibitem[Colvin et~al.(2008)Colvin, Bolden, and Frank]{colvin200832yd}
+G.~C. Colvin, O.~A. Bolden, and R.~Frank.
+\newblock Learning traces for image retrieval under limited memory.
+\newblock In \emph{2008 International Symposium on Parallel and Distributed Computing}, pages 39--51. IEEE, 2008.
+\newblock \doi{10.1109/ispdc.2008.79}.
+
+\bibitem[Conforti et~al.(2009)Conforti, Cornu{\'e}jols, and Zambelli]{conforti2009rqgk}
+Michele Conforti, G{\'e}rard Cornu{\'e}jols, and Giacomo Zambelli.
+\newblock Polyhedral approaches to mixed integer linear programming.
+\newblock In \emph{50 Years of Integer Programming 1958-2008}, pages 343--385. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783540682745.
+\newblock \doi{10.16995/glossa.8550}.
+
+\bibitem[de~Paula et~al.(2019)de~Paula, de~Faria, de~Oliveira, Falc{\~a}o, and Oliveira]{depaula2019pov4}
+Josiane Oliveira~Rezende de~Paula, J.~G.~Peixoto de~Faria, J.~G.~G. de~Oliveira, Ricardo de~Carvalho Falc{\~a}o, and Ad{\'e}lcio~C. Oliveira.
+\newblock Jarzynski equality for superconducting optical cavities: an alternative path to determine helmholtz free energy, 2019.
+
+\bibitem[Foroosh(2005)]{foroosh2005hug7}
+H.~Foroosh.
+\newblock Pixelwise-adaptive adaptation optical flow assuming nonstationary statistics, 2005.
+
+\bibitem[Fourey et~al.(2001)Fourey, Kong, and Herman]{fourey20013fx6}
+S{\'e}bastien Fourey, T.~Yung Kong, and Gabor~T. Herman.
+\newblock Parallel program performance prediction using deterministic task graph analysis.
+\newblock \emph{Electronic Notes in Theoretical Computer Science}, 46:\penalty0 73--92, 2001.
+
+\bibitem[{Friedman, TSmith, G}(2005)]{friedmantsmithg20057zio}
+{Friedman, TSmith, G}.
+\newblock \emph{Discovering Discs: Transforming Space and Genre on {CD}-{ROM}}.
+\newblock 2005.
+
+\bibitem[Gavinsky(2008)]{gavinsky2008hrh2}
+Dmytro Gavinsky.
+\newblock Quantum predictive learning and communication complexity with single input, 2008.
+
+\bibitem[Gonzalez et~al.(2014)Gonzalez, Rosas-Hernandez, Ramirez-Lee, Salazar-Garc{\'\i}a, and Ali]{gonzalez2014qow7}
+Carmen Gonzalez, Hector Rosas-Hernandez, Manuel~Alejandro Ramirez-Lee, Samuel Salazar-Garc{\'\i}a, and Syed~F. Ali.
+\newblock Role of silver nanoparticles ({AgNPs}) on the cardiovascular system.
+\newblock \emph{Cochrane Database of Systematic Reviews}, 90\penalty0 (3):\penalty0 493--511, 2014.
+\newblock \doi{10.1007/s00204-014-1447-8}.
+
+\bibitem[Hadjisavvas et~al.(2009)Hadjisavvas, Schaible, and Yao]{hadjisavvas2009767e}
+Nicolas Hadjisavvas, Siegfried Schaible, and Jen-Chih Yao.
+\newblock Preface.
+\newblock \emph{Journal of Global Optimization}, 46\penalty0 (4):\penalty0 487--488, 2009.
+\newblock \doi{10.1007/s10898-009-9451-x}.
+
+\bibitem[He et~al.(2018)He, Guo, Liao, and Yan]{he2018tvcw}
+Xiaoshan He, Kun Guo, Qinwu Liao, and Qiaoling Yan.
+\newblock Overlapping community detection algorithm based on spectral and fuzzy c-means clustering.
+\newblock In \emph{Communications in Computer and Information Science}, pages 487--497. Springer Singapore, 2018.
+\newblock ISBN 9789811330438.
+\newblock \doi{10.1007/978-981-13-3044-5_37}.
+
+\bibitem[Ismail(2022)]{ismail2022rmcy}
+Olfa Ismail.
+\newblock Between culture and user behavior in the context of information security systems: A qualitative study in {SMEs}.
+\newblock In \emph{Lecture Notes in Business Information Processing}, pages 115--128. Springer International Publishing, 2022.
+\newblock ISBN 9783031170362.
+\newblock \doi{10.1007/978-3-031-17037-9_8}.
+
+\bibitem[Kato et~al.(2020)Kato, Uehara, and Yasui]{kato2020vzhl}
+Masahiro Kato, Masatoshi Uehara, and Shota Yasui.
+\newblock Off-policy evaluation and learning for external validity under a covariate shift, 2020.
+
+\bibitem[Kewisch et~al.(2014)Kewisch, Daboo, and Douglass]{kewisch2014pfyk}
+P.~Kewisch, C.~Daboo, and M.~Douglass.
+\newblock jcal.
+\newblock Technical report, RFC Editor, 2014.
+
+\bibitem[Kjaergaard(1987)]{kjaergaard19874ctz}
+Dian Kjaergaard.
+\newblock {DSS}, economic knowledge and learning communities: A political-cognitive view.
+\newblock \emph{Data Base}, 18\penalty0 (4):\penalty0 59, 1987.
+
+\bibitem[Lastname(2015)]{lastname2015vjsn}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2015.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Leshchinsky(2023)]{leshchinsky2023lwsq}
+Yankev Leshchinsky.
+\newblock \emph{The Last Years of Polish Jewry: Volume 1: At the Edge of the Abyss: Essays, 1927{\textendash}33}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781800649903.
+\newblock \doi{10.11647/obp.2341}.
+
+\bibitem[Liu and Nannarelli(2008)]{liu2008xmpv}
+Wei Liu and Alberto Nannarelli.
+\newblock Power dissipation in division.
+\newblock In \emph{2008 42nd Asilomar Conference on Signals, Systems and Computers}, pages 1790--1794. IEEE, 2008.
+\newblock \doi{10.1109/acssc.2008.5074735}.
+
+\bibitem[Montalan et~al.(2025)Montalan, Layacan, Africa, Flores, Ii, Magsajo, Cayabyab, and Tjhi]{montalan2025vxna}
+Jann~Railey Montalan, Jimson~Paulo Layacan, David~Demitri Africa, Richell Isaiah~S. Flores, Michael T.~Lopez Ii, Theresa~Denise Magsajo, Anjanette Cayabyab, and William~Chandra Tjhi.
+\newblock Batayan: A filipino {NLP} benchmark for evaluating large language models.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 31239--31273. Association for Computational Linguistics, 2025.
+\newblock \doi{10.1007/s00467-019-04436-y}.
+
+\bibitem[Pang et~al.(2023)Pang, Li, Xi, Ji, and Wang]{pang2023j4an}
+Ren Pang, Changjiang Li, Zhaohan Xi, Shouling Ji, and Ting Wang.
+\newblock The dark side of {AutoML}: Towards architectural backdoor search.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Peng and Qiu(2014)]{peng20146qnw}
+Jen-Chieh Peng and Jian-Wei Qiu.
+\newblock Preliminary studies of creation of gold nanoparticles on titanium surface towards biomedical applications.
+\newblock \emph{Progress in Particle and Nuclear Physics}, 76:\penalty0 43--75, 2014.
+
+\bibitem[Perrault(1984)]{perrault1984n3q4}
+C.~Raymond Perrault.
+\newblock On the mathematical properties of linguistic theories.
+\newblock \emph{Comput. Linguistics}, 10\penalty0 (3-4):\penalty0 165--180, 1984.
+
+\bibitem[Peters et~al.(2004)Peters, Unger, Kirkpatrick, Gatti, and Monari]{peters2004h4ga}
+Kirsten Peters, Ronald~E. Unger, C.~James Kirkpatrick, Antonietta~M. Gatti, and Emanuela Monari.
+\newblock Effects of nano-scaled particles on endothelial cell function in vitro: Studies on viability, proliferation and inflammation.
+\newblock \emph{Journal of Materials Science: Materials in Medicine}, 15:\penalty0 321--325, 2004.
+\newblock \doi{10.1023/b:jmsm.0000021095.36878.1b}.
+
+\bibitem[Saxena and Ziaja(2016)]{saxena2016vheq}
+Vikrant Saxena and Beata Ziaja.
+\newblock Hydrodynamic model for expansion and collisional relaxation of x-ray laser-excited multi-component nanoplasma.
+\newblock \emph{Physics of Plasmas}, 23\penalty0 (1):\penalty0 012710, 2016.
+\newblock \doi{10.1063/1.4940787}.
+
+\bibitem[Shevtsova(2014)]{shevtsova20146dbw}
+Irina Shevtsova.
+\newblock Commissioning of the new taggers of the {KLOE}-2 experiment.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 418\penalty0 (1):\penalty0 185--210, 2014.
+
+\bibitem[Shoukry and G{\"o}bel(2019)]{shoukry2019can2}
+Laila Shoukry and Stefan G{\"o}bel.
+\newblock Realizing a mobile multimodal platform for serious games analytics.
+\newblock \emph{International Journal of Serious Games}, 6\penalty0 (4):\penalty0 19--48, 2019.
+\newblock \doi{10.17083/ijsg.v6i4.323}.
+
+\bibitem[{Soltan, UsamaBoeckx, Cedric}(2006)]{soltanusamaboeckxced20063tpu}
+{Soltan, UsamaBoeckx, Cedric}.
+\newblock Agreement systems.
+\newblock page 239. John Benjamins Publishing Company, 2006.
+\newblock ISBN 9789027233561.
+\newblock \doi{10.1075/la.92.11sol}.
+
+\bibitem[Stobart(2023)]{anon2023cor2}
+Jon Stobart, editor.
+\newblock \emph{Global Goods and the Country House: Comparative perspectives, 1650-1800}.
+\newblock UCL Press, 2023.
+\newblock ISBN 9781800083837.
+\newblock \doi{10.14324/111.9781800083837}.
+
+\bibitem[Terrell et~al.(2004)Terrell, Ursin, and Eriksen]{terrell2004vsff}
+S~Terrell, Holger Ursin, and Hege~R. Eriksen.
+\newblock The cognitive activation theory of stress.
+\newblock \emph{Psychoneuroendocrinology}, 29\penalty0 (5):\penalty0 567--592, 2004.
+\newblock \doi{10.1016/s0306-4530(03)00091-x}.
+
+\bibitem[{Vanhecke, ElineDe Weerdt, KristofVan Herreweghe, MiekeVermeerbergen, Myriam}(2004)]{vanheckeelinedeweerd2004xmze}
+{Vanhecke, ElineDe Weerdt, KristofVan Herreweghe, MiekeVermeerbergen, Myriam}.
+\newblock \emph{To the Lexicon and Beyond: Sociolinguistics in European Deaf Communities}.
+\newblock 2004.
+
+\bibitem[Witbaard(2004)]{witbaard2004zfik}
+Rob Witbaard.
+\newblock Physical oceanography at {CTD} station {PLG123}/13-3, 2004.
+
+\bibitem[Xing et~al.(2021)Xing, Zhang, and Cheng]{xing2021yl2m}
+Yue Xing, Ruizhi Zhang, and Guang Cheng.
+\newblock Adversarially robust estimate and risk analysis in linear regression.
+\newblock In \emph{The 24th International Conference on Artificial Intelligence and Statistics, AISTATS 2021, April 13-15, 2021, Virtual Event}, pages 514--522, 2021.
+
+\bibitem[Xiong et~al.(2020)Xiong, Yang, Haghi, Skjellum, and Herbordt]{xiong2020dypl}
+Qingqing Xiong, Chen Yang, Pouya Haghi, Anthony Skjellum, and Martin Herbordt.
+\newblock Accelerating {MPI} collectives with {FPGAs} in the network and novel communicator support.
+\newblock In \emph{2020 IEEE 28th Annual International Symposium on Field-Programmable Custom Computing Machines (FCCM)}, pages 215--215. IEEE, 2020.
+\newblock \doi{10.1109/fccm48280.2020.00046}.
+
+\bibitem[Zhang et~al.(2018)Zhang, Sun, Pan, and Lam]{zhang2018ucq6}
+Linchuang Zhang, Yonghui Sun, Yingnan Pan, and Hak-Keung Lam.
+\newblock Reduced-order fault detection filter design for fuzzy semi-markov jump systems with partly unknown transition rates, 2018.
+
+\bibitem[{Zhian N. Kamvar} et~al.(2024){Zhian N. Kamvar}, brookjon, {Javier F. Tabima}, {Jonah Brooks}, {Brian Knaus}, {Niklaus Grunwald}, {Zachary Foster}, {Dave Fol}, {Jim Hester}, {Fr{\'e}d{\'e}ric Chevalier}, {Dar{\'\i}o Here{\~n}{\'u}}, {Katrin Leinweber}, {Klaus Schliep}, and Robin]{zhiannkamvar20243x4j}
+{Zhian N. Kamvar}, brookjon, {Javier F. Tabima}, {Jonah Brooks}, {Brian Knaus}, {Niklaus Grunwald}, {Zachary Foster}, {Dave Fol}, {Jim Hester}, {Fr{\'e}d{\'e}ric Chevalier}, {Dar{\'\i}o Here{\~n}{\'u}}, {Katrin Leinweber}, {Klaus Schliep}, and Robin.
+\newblock grunwaldlab/poppr: v.2.9.6, 2024.
+
+\bibitem[Zhivotovskiy(2017)]{zhivotovskiy2017z6hc}
+Nikita Zhivotovskiy.
+\newblock Optimal learning via local entropies and sample compression.
+\newblock In \emph{Proceedings of the 30th Conference on Learning Theory, COLT 2017, Amsterdam, The Netherlands, 7-10 July 2017}, pages 2023--2065, 2017.
+
+\end{thebibliography}

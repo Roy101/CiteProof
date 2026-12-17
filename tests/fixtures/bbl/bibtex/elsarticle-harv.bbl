@@ -1,0 +1,30 @@
+\begin{thebibliography}{3}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Inproceedings
+\bibitem[{G{\"o}del et~al.(2020)G{\"o}del, M{\"u}ller and O'Brien}]{goedel2020}
+\bibinfo{author}{G{\"o}del, K.}, \bibinfo{author}{M{\"u}ller, J.}, \bibinfo{author}{O'Brien, S.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search}, in: \bibinfo{booktitle}{Proceedings of the 12th International Conference on Learning Representations ({ICLR})}, \bibinfo{publisher}{Springer}. pp. \bibinfo{pages}{101--115}.
+\newblock \DOIprefix\doi{10.1007/978-3-030-00000-0_7}.
+%Type = Book
+\bibitem[{Knuth(1984)}]{knuth1984}
+\bibinfo{author}{Knuth, D.E.}, \bibinfo{year}{1984}.
+\newblock \bibinfo{title}{The {\TeX}book}.
+\newblock \bibinfo{publisher}{Addison-Wesley}, \bibinfo{address}{Reading, MA}.
+%Type = Article
+\bibitem[{Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser and Polosukhin}]{vaswani2017}
+\bibinfo{author}{Vaswani, A.}, \bibinfo{author}{Shazeer, N.}, \bibinfo{author}{Parmar, N.}, \bibinfo{author}{Uszkoreit, J.}, \bibinfo{author}{Jones, L.}, \bibinfo{author}{Gomez, A.N.}, \bibinfo{author}{Kaiser, {\L}.}, \bibinfo{author}{Polosukhin, I.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Attention is all you need}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems} \bibinfo{volume}{30}, \bibinfo{pages}{5998--6008}.
+
+\end{thebibliography}

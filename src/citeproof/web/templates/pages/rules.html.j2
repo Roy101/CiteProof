@@ -1,0 +1,267 @@
+{#- The rule catalogue (detail is none) or one rule (detail is a views_more.RuleRow).
+Catalogue context: rows, total, active_count, configured_count, flt, categories, severities,
+projects ((id, name)), project_id, project_name, rules_hash, unavailable_packs, error, pack.
+Detail context: detail, rule, checks ((name, params JSON)), conditions, preconditions,
+required_evidence, correction_policy, severities, projects, project_id, project_name,
+rules_hash, rules_href, error. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% macro project_picker(action, label) -%}
+<form class="filter-bar" method="get" action="{{ action }}" aria-label="Choose a project">
+<div class="field">
+<label for="rules-project">{{ label }}</label>
+<select id="rules-project" name="project">
+<option value="">None: show the defaults</option>
+{% for pid, name in projects %}
+<option value="{{ pid }}"{% if pid == project_id %} selected{% endif %}>{{ name }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="actions"><button type="submit">Show</button></div>
+</form>
+{%- endmacro %}
+
+{% macro severity_select(id, name, current, default) -%}
+<select id="{{ id }}" name="{{ name }}" data-initial="{{ current }}">
+<option value=""{% if current == "" %} selected{% endif %}>Default ({{ default | severity_label | lower }})</option>
+{% for s in severities %}
+<option value="{{ s }}"{% if current == s %} selected{% endif %}>{{ s | capitalize }}</option>
+{% endfor %}
+</select>
+{%- endmacro %}
+
+{% block page %}
+{% if detail is none %}
+{# ------------------------------------------------------------------ catalogue #}
+<div class="page-title">
+<h1>Rules{% if project_name %} of {{ project_name }}{% endif %}</h1>
+<p class="muted">{{ total | plural("rule") }}, {{ active_count }} active{% if project_id %}, {{ configured_count }} configured for this project{% endif %}. Rules hash <span class="mono hash" title="{{ rules_hash }}">{{ rules_hash[:12] }}</span>.</p>
+</div>
+{{ project_picker("/rules", "Configure for project") }}
+{% if not project_id %}
+<p class="help section-gap">Choose a project to turn rules on or off and to change their severity for that project. The settings are kept with the project and apply to its next run.</p>
+{% endif %}
+{% for name, missing in unavailable_packs %}
+<p class="notice tone-warning" role="status">Rule pack <span class="mono">{{ name }}</span> is not loaded: it needs <span class="mono">{{ missing | join(", ") }}</span>, which this installation does not provide.</p>
+{% endfor %}
+<form class="filter-bar" method="get" action="/rules" role="search" aria-label="Search rules">
+{% if project_id %}<input type="hidden" name="project" value="{{ project_id }}">{% endif %}
+<div class="field">
+<label for="rules-q">Search</label>
+<input id="rules-q" name="q" type="search" value="{{ flt.q }}" maxlength="200" placeholder="id, name or description" data-filter-input="rules-table">
+</div>
+<div class="field">
+<label for="rules-category">Category</label>
+<select id="rules-category" name="category">
+<option value="">Any</option>
+{% for c in categories %}
+<option value="{{ c }}"{% if flt.category == c %} selected{% endif %}>{{ c | humanize | capitalize }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="rules-severity">Severity</label>
+<select id="rules-severity" name="severity">
+<option value="">Any</option>
+{% for s in severities %}
+<option value="{{ s }}"{% if flt.severity == s %} selected{% endif %}>{{ s | capitalize }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="rules-state">State</label>
+<select id="rules-state" name="state">
+<option value="">Any</option>
+<option value="on"{% if flt.state == "on" %} selected{% endif %}>Active</option>
+<option value="off"{% if flt.state == "off" %} selected{% endif %}>Off</option>
+{% if project_id %}<option value="configured"{% if flt.state == "configured" %} selected{% endif %}>Configured for this project</option>{% endif %}
+</select>
+</div>
+<div class="actions">
+<button type="submit">Apply</button>
+{% if flt.active %}<a href="/rules{% if project_id %}?project={{ project_id | urlencode }}{% endif %}">Clear</a>{% endif %}
+</div>
+</form>
+{% if error %}
+<div class="form-error" role="alert"><p><strong>The rule configuration was not saved:</strong> {{ error }}</p><p class="muted">The rows with a problem are marked below.</p></div>
+{% endif %}
+<p class="muted" aria-live="polite" data-filter-count="rules-table">{% if flt.active %}{{ rows | length }} of {{ total }} rules match.{% else %}{{ total | plural("rule") }}.{% endif %}</p>
+{% if rows %}
+{% if project_id %}<form method="post" action="/projects/{{ project_id | urlencode }}/rule-config" data-rule-config>
+{{ forms.csrf(csrf_token, csrf_field) }}{% endif %}
+<div class="table-wrap">
+<table class="data" id="rules-table" data-sortable data-keynav>
+<caption class="visually-hidden">Rules{% if project_id %} and their configuration in {{ project_name }}{% endif %}</caption>
+<thead>
+<tr>
+<th scope="col">Rule</th>
+<th scope="col">Name</th>
+<th scope="col">Category</th>
+<th scope="col">Scope</th>
+<th scope="col">Severity</th>
+{% if show_state %}<th scope="col">State</th>{% endif %}
+{% if project_id %}<th scope="col">Run this rule</th><th scope="col">Severity in this project</th>{% endif %}
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+{% set r = row.rule %}
+{% set e = row.entry %}
+<tr{% if row.error %} aria-invalid="true"{% endif %} data-rule-row>
+<th scope="row" class="mono nowrap"><a href="/rules/{{ r.id | urlencode }}{% if project_id %}?project={{ project_id | urlencode }}{% endif %}">{{ r.id }}</a></th>
+<td><span class="mono">{{ r.name }}</span><div class="muted">{{ r.description | rule_summary }}</div>{% if row.error %}<div role="alert">{{ ui.badge("error", "Not saved") }} {{ row.error }}</div>{% endif %}</td>
+<td class="nowrap">{{ r.category | category_label }}</td>
+<td>{{ r.scope }}</td>
+<td class="nowrap" data-sort="{{ e.effective_severity.value }}">{{ ui.severity(e.effective_severity) }}{% if e.effective_severity != r.severity %} <span class="muted">(rule: {{ r.severity | severity_label | lower }})</span>{% endif %}</td>
+{% if show_state %}<td class="nowrap">{% if r.deprecated %}<span class="muted">Deprecated</span>{% elif e.active %}Active{% else %}<span class="muted">Off</span>{% endif %}{% if row.configured %} <span class="muted">(configured)</span>{% endif %}<span class="muted" data-changed-mark></span></td>{% endif %}
+{% if project_id %}
+<td class="nowrap">
+<input type="hidden" name="rule" value="{{ r.id }}">
+<input id="on-{{ r.id }}" name="enabled-{{ r.id }}" type="checkbox" value="1"{% if row.enabled %} checked{% endif %} data-initial="{{ '1' if row.enabled else '0' }}">
+<label for="on-{{ r.id }}">On<span class="visually-hidden"> ({{ r.id }})</span></label>
+</td>
+<td><label class="visually-hidden" for="sev-{{ r.id }}">Severity of {{ r.id }} in this project</label>{{ severity_select("sev-" ~ r.id, "severity-" ~ r.id, row.stored_severity, row.file_severity) }}</td>
+{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if project_id %}
+<div class="actions">
+<button type="submit" class="primary">Save configuration</button>
+<button type="reset">Undo changes</button>
+<span class="muted" aria-live="polite" data-changed-count></span>
+</div>
+<p class="help">Only the rules listed above are changed. "Default" keeps the severity the rule or <span class="mono">citeproof.toml</span> gives. Settings made here are kept in the project state; to share them with continuous integration, copy them into <span class="mono">[rules]</span> of <span class="mono">citeproof.toml</span>.</p>
+</form>
+{% endif %}
+{% else %}
+{{ ui.empty_next("No rule matches the search.", "Show all rules", "/rules" ~ ("?project=" ~ (project_id | urlencode) if project_id else "")) }}
+{% endif %}
+<section class="section" aria-labelledby="pack-title">
+<h2 id="pack-title">Check a rule pack</h2>
+<p class="help">Paste a rule file of your own (YAML) or choose it. It is checked together with the built-in rules, exactly as a run would load it; nothing is stored. To change a parameter of a built-in rule, copy the rule into your own pack under a new id, check it here and list the pack in <span class="mono">rules.paths</span> of <span class="mono">citeproof.toml</span>.</p>
+{% if pack %}
+{% if pack.error %}
+<div class="form-error" role="alert"><p><strong>The rule pack was not checked:</strong> {{ pack.error }}</p></div>
+{% elif pack.ok %}
+<p class="notice tone-verified" role="status">{{ ui.badge("verified", "Valid") }} <span class="mono">{{ pack.name }}</span> loads without errors: {% for name, n in pack.counts %}{{ n | plural("rule") }}{% endfor %}.</p>
+{% else %}
+<div class="form-error" role="alert">
+<p><strong><span class="mono">{{ pack.name }}</span> has {{ pack.errors | length | plural("error") }}:</strong></p>
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Errors in the rule pack</caption>
+<thead><tr><th scope="col">Location</th><th scope="col">Problem</th></tr></thead>
+<tbody>
+{% for where, what in pack.errors %}
+<tr><th scope="row" class="mono nowrap">{{ ui.text_or_none(where) }}</th><td>{{ what }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+{% endif %}
+{% endif %}
+<form class="check-form" method="post" action="/rules/validate" enctype="multipart/form-data">
+{{ forms.csrf(csrf_token, csrf_field) }}
+{% if project_id %}<input type="hidden" name="project" value="{{ project_id }}">{% endif %}
+<div class="field">
+<label for="pack-name">File name</label>
+<input id="pack-name" name="pack_name" type="text" class="mono" maxlength="100" value="{{ pack.name if pack else 'my-rules.yaml' }}" aria-describedby="pack-name-help">
+<p class="help" id="pack-name-help">Used in the error locations.</p>
+</div>
+<div class="field">
+<label for="pack-text">Rule file (YAML)</label>
+<textarea id="pack-text" name="pack_text" class="mono" rows="10" cols="100" spellcheck="false">{{ pack.text if pack else "" }}</textarea>
+</div>
+<div class="field">
+<label for="pack-file">Or choose a file</label>
+<input id="pack-file" name="pack_file" type="file" accept=".yaml,.yml,text/yaml">
+</div>
+<div class="actions"><button type="submit">Check rule pack</button></div>
+</form>
+</section>
+{% else %}
+{# ------------------------------------------------------------------ one rule #}
+{% set e = detail.entry %}
+<div class="page-title">
+<h1><span class="mono">{{ rule.id }}</span> {{ rule.name }}</h1>
+<p class="muted">{{ ui.severity(e.effective_severity) }} {{ rule.category | category_label }}, {{ rule.scope }} scope, version <span class="mono">{{ rule.version }}</span>, from <span class="mono">{{ e.pack }}</span>{% if not e.builtin %} (your rule pack){% endif %}.</p>
+</div>
+{{ project_picker("/rules/" ~ (rule.id | urlencode), "Configuration of project") }}
+{% if error %}<div class="form-error" role="alert"><p><strong>The rule configuration was not saved:</strong> {{ error }}</p></div>{% endif %}
+<div class="page-grid">
+<section class="section" aria-labelledby="config-title">
+<h2 id="config-title">Configuration</h2>
+<dl class="facts">
+<dt>State</dt><dd>{% if rule.deprecated %}Deprecated{% elif e.active %}Active{% else %}Off{% endif %}</dd>
+<dt>Severity</dt><dd>{{ ui.severity(e.effective_severity) }}{% if e.effective_severity != rule.severity %} <span class="muted">(rule: {{ rule.severity | severity_label | lower }})</span>{% endif %}</dd>
+{% if detail.configured %}<dt>Project setting</dt><dd>Configured for {{ project_name }}</dd>{% endif %}
+</dl>
+{% if project_id %}
+<form class="check-form" method="post" action="/projects/{{ project_id | urlencode }}/rule-config" data-rule-config>
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="back" value="detail">
+<input type="hidden" name="rule" value="{{ rule.id }}">
+<div class="field check">
+<input id="on-{{ rule.id }}" name="enabled-{{ rule.id }}" type="checkbox" value="1"{% if detail.enabled %} checked{% endif %} data-initial="{{ '1' if detail.enabled else '0' }}">
+<label for="on-{{ rule.id }}">Run this rule in {{ project_name }}</label>
+</div>
+<div class="field">
+<label for="sev-{{ rule.id }}">Severity in this project</label>
+{{ severity_select("sev-" ~ rule.id, "severity-" ~ rule.id, detail.stored_severity, detail.file_severity) }}
+</div>
+<div class="actions"><button type="submit" class="primary">Save</button><span class="muted" aria-live="polite" data-changed-count></span></div>
+</form>
+{% else %}
+<p class="help">Choose a project above to turn this rule on or off or to change its severity there.</p>
+{% endif %}
+</section>
+<section class="section" aria-labelledby="about-title">
+<h2 id="about-title">What it checks</h2>
+<p>{{ rule.description }}</p>
+<dl class="facts">
+<dt>Message</dt><dd class="mono">{{ rule.message }}</dd>
+{% if rule.field %}<dt>Field</dt><dd class="mono">{{ rule.field }}</dd>{% endif %}
+<dt>Formats</dt><dd class="mono">{{ rule.applicable_formats | join(", ") }}</dd>
+<dt>Styles</dt><dd class="mono">{{ rule.applicable_styles | join(", ") }}</dd>
+<dt>Precision</dt><dd>{{ rule.precision }}</dd>
+{% if rule.tags %}<dt>Tags</dt><dd class="mono">{{ rule.tags | join(", ") }}</dd>{% endif %}
+{% if rule.deprecated and rule.deprecated is not sameas true %}<dt>Deprecated</dt><dd>{{ rule.deprecated.message }}{% if rule.deprecated.replaced_by %} Replaced by <span class="mono">{{ rule.deprecated.replaced_by | join(", ") }}</span>.{% endif %}</dd>{% endif %}
+</dl>
+</section>
+</div>
+<section class="section" aria-labelledby="params-title">
+<h2 id="params-title">Checks and parameters</h2>
+{% if checks %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Named checks this rule calls and their parameters</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Parameters</th></tr></thead>
+<tbody>
+{% for name, params in checks %}
+<tr><th scope="row" class="mono">{{ name }}</th><td class="mono">{{ ui.text_or_none(params, "none") }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">This rule uses only declarative conditions; it calls no named check.</p>
+{% endif %}
+<p class="help">Parameters belong to the rule's definition and its version, so every run that uses them can be reproduced. To use other values, copy the rule into a rule pack of your own under a new id, check the pack on the <a href="{{ rules_href }}#pack-title">rules page</a>, and list it in <span class="mono">rules.paths</span> of <span class="mono">citeproof.toml</span>.</p>
+</section>
+<section class="section" aria-labelledby="def-title">
+<h2 id="def-title">Definition</h2>
+{% if preconditions %}<h3>Preconditions</h3><pre class="mono">{{ preconditions }}</pre>{% endif %}
+<h3>Conditions</h3>
+<pre class="mono">{{ conditions }}</pre>
+{% if required_evidence %}<h3>Required evidence</h3><pre class="mono">{{ required_evidence }}</pre>{% endif %}
+<h3>Correction policy</h3>
+<pre class="mono">{{ correction_policy }}</pre>
+</section>
+{% endif %}
+{% endblock %}

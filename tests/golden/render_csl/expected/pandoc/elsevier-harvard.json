@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "markup": "Gödel, K., Müller, J., O’Brien, S., 2020. On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search. J. Mach. Learn. Res. 21, 101–115. https://doi.org/10.1007/978-3-030-00000-0_7",
+      "text": "Gödel, K., Müller, J., O’Brien, S., 2020. On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 101–115. https://doi.org/10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "markup": "Knuth, D.E., 1984. The TeXbook. Addison-Wesley, Reading, MA.",
+      "text": "Knuth, D.E., 1984. The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "markup": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I., 2017. Attention is all you need, in: Advances in Neural Information Processing Systems. Curran Associates, Inc., Red Hook, NY, pp. 5998–6008.",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., Polosukhin, I., 2017. Attention is all you need, in: Advances in Neural Information Processing Systems. Curran Associates, Inc., Red Hook, NY, pp. 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "elsevier-harvard",
+  "style_sha256": "71e5cbd5906f4c1a03f0772a3d8b014ac06fe3f87a848397b94c66139003568c",
+  "suppressed_categories": []
+}

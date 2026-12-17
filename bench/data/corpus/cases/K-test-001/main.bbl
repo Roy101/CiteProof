@@ -1,0 +1,121 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Daugherty et~al.(2008)Daugherty, Li, and Biocca]{daugherty2008duia}
+T.~Daugherty, H.~Li, and F.~Biocca.
+\newblock Consumer learning and the effects of virtual experience relative to indirect and direct product experience.
+\newblock \emph{Psychology \& Marketing}, 25\penalty0 (7):\penalty0 568--586, 2008.
+\newblock \doi{10.1002/mar.20225}.
+
+\bibitem[di~Bernardo et~al.(2007)di~Bernardo, Montanaro, and Santini]{dibernardo2007lc2x}
+M.~di~Bernardo, U.~Montanaro, and S.~Santini.
+\newblock On a novel hybrid lq-mcs control scheme.
+\newblock In \emph{2007 46th IEEE Conference on Decision and Control}, pages 3291--3296. IEEE, 2007.
+\newblock \doi{10.1109/cdc.2007.4434161}.
+
+\bibitem[Du et~al.(2020)Du, Tu, Zhu, Mu, Wang, Yang, Wang, Hu, Ping, Hu, et~al.]{du2020i6ea}
+Y.~Du, L.~Tu, P.~Zhu, M.~Mu, R.~Wang, P.~Yang, X.~Wang, C.~Hu, R.~Ping, P.~Hu, et~al.
+\newblock Clinical features of 85 fatal cases of {COVID}-19 from wuhan. a retrospective observational study.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine}, 201\penalty0 (11):\penalty0 1372--1379, 2020.
+\newblock \doi{10.1164/rccm.202003-0543oc}.
+
+\bibitem[FitzGerald and Patrono(2001)]{fitzgerald20015yts}
+G.~A. FitzGerald and C.~Patrono.
+\newblock The coxibs, selective inhibitors of cyclooxygenase-2.
+\newblock \emph{New England Journal of Medicine}, 345\penalty0 (6):\penalty0 433--442, 2001.
+\newblock \doi{10.1056/nejm200108093450607}.
+
+\bibitem[Grosser(2005)]{grosser2005qkvc}
+T.~Grosser.
+\newblock Biological basis for the cardiovascular consequences of {COX}-2 inhibition: therapeutic challenges and opportunities.
+\newblock \emph{Journal of Clinical Investigation}, 116\penalty0 (1):\penalty0 4--15, 2005.
+\newblock \doi{10.1172/jci27291}.
+
+\bibitem[Infurna et~al.(2016)Infurna, Reichl, Parzer, Schimmenti, Bifulco, and Kaess]{infurna20163ib2}
+M.~R. Infurna, C.~Reichl, P.~Parzer, A.~Schimmenti, A.~Bifulco, and M.~Kaess.
+\newblock Associations between depression and specific childhood experiences of abuse and neglect: A meta-analysis.
+\newblock \emph{Journal of Affective Disorders}, 190:\penalty0 47--55, 2016.
+\newblock \doi{10.1016/j.jad.2015.09.006}.
+
+\bibitem[Klai and Ochi(2015)]{klai20155brm}
+K.~Klai and H.~Ochi.
+\newblock A bottom-up approach to check the correctness of interorganisational workflows.
+\newblock In \emph{2015 International Symposium on Theoretical Aspects of Software Engineering}, pages 7--14. IEEE, 2015.
+\newblock \doi{10.1109/tase.2015.18}.
+
+\bibitem[Liu and Sun(2012)]{liu20122xet}
+Z.~H. Liu and X.~B. Sun.
+\newblock [network pharmacology: new opportunity for the modernization of traditional chinese medicine].
+\newblock \emph{Yao xue xue bao = Acta pharmaceutica Sinica}, 47\penalty0 (6):\penalty0 696--703, 2012.
+
+\bibitem[McLaughlin et~al.(2015)McLaughlin, Peverill, Gold, Alves, and Sheridan]{mclaughlin2015nryp}
+K.~A. McLaughlin, M.~Peverill, A.~L. Gold, S.~Alves, and M.~A. Sheridan.
+\newblock Child maltreatment and neural systems underlying emotion regulation.
+\newblock \emph{Journal of the American Academy of Child \& Adolescent Psychiatry}, 54\penalty0 (9):\penalty0 753--762, 2015.
+\newblock \doi{10.1016/j.jaac.2015.06.010}.
+
+\bibitem[Miller(2020)]{miller2020l7s4}
+D.~W. Miller.
+\newblock Correction to: Some restricted lindenbaum theorems equivalent to the axiom of choice.
+\newblock \emph{Log. Univers.}, 14\penalty0 (2):\penalty0 279--279, 2020.
+\newblock \doi{10.1007/s11787-020-00250-5}.
+
+\bibitem[Moult and Zhu(2018)]{moult2018wdor}
+I.~Moult and H.~X. Zhu.
+\newblock Simplicity from recoil: the three-loop soft function and factorization for the energy-energy correlation.
+\newblock \emph{Journal of High Energy Physics}, 2018\penalty0 (8):\penalty0 160, 2018.
+\newblock \doi{10.1007/jhep08(2018)160}.
+
+\bibitem[Oda et~al.(2016)Oda, Shirai, Akai, Nakajima, Tsuneyama, and Yokoi]{oda2016clxz}
+S.~Oda, Y.~Shirai, S.~Akai, A.~Nakajima, K.~Tsuneyama, and T.~Yokoi.
+\newblock Toxicological role of an acyl glucuronide metabolite in diclofenac{-}induced acute liver injury in mice.
+\newblock \emph{Journal of Applied Toxicology}, 37\penalty0 (5):\penalty0 545--553, 2016.
+\newblock \doi{10.1002/jat.3388}.
+
+\bibitem[Oeckl(2015)]{oeckl2015q4p7}
+Robert Oeckl.
+\newblock Schr{\"o}dinger-feynman quantization and composition of observables in general boundary quantum field theory.
+\newblock \emph{Advances in Theoretical and Mathematical Physics}, 19\penalty0 (2):\penalty0 451--506, 2015.
+\newblock \doi{10.4310/atmp.2015.v19.n2.a2}.
+
+\bibitem[Rahmani et~al.(2018)Rahmani, Rietveld, and Gussenhoven]{rahmani2018m5no}
+H.~Rahmani, T.~Rietveld, and C.~Gussenhoven.
+\newblock Post-focal and factive deaccentuation in persian.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.328}.
+
+\bibitem[R{\o}stvik and Fyfe(2018)]{rostvik2018a2ag}
+C.~M. R{\o}stvik and A.~Fyfe.
+\newblock Ladies, gentlemen, and scientific publication at the royal society, 1945{\textendash}1990.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.265}.
+
+\bibitem[Schlosser(2018)]{schlosser20184eg3}
+M.~Schlosser.
+\newblock Building capacity for academy-owned publishing through the library publishing coalition.
+\newblock \emph{Library Trends}, 67\penalty0 (2):\penalty0 359--375, 2018.
+\newblock \doi{10.1353/lib.2018.0041}.
+
+\bibitem[Segovia et~al.(2018)Segovia, Mezrag, Chang, and Roberts]{segovia2018h37g}
+J.~Segovia, C.~Mezrag, L.~Chang, and C.~D. Roberts.
+\newblock Nucleon viewed as a borromean bound-state.
+\newblock \emph{Few-Body Systems}, 59\penalty0 (3):\penalty0 26, 2018.
+\newblock \doi{10.1007/s00601-018-1341-7}.
+
+\bibitem[Verbeek(2013)]{verbeek2013mqxo}
+T.~Verbeek.
+\newblock Une histoire n{\'e}erlandaise du cogito ?
+\newblock \emph{Cahiers de philosophie de l{\textquoteright}Universit{\'e} de Caen}, 50:\penalty0 45--54, 2013.
+\newblock \doi{10.4000/cpuc.687}.
+
+\bibitem[Vuppala et~al.(2018)Vuppala, Tolossa, Kaddoum, and Abreu]{vuppala2018z44i}
+S.~Vuppala, Y.~J. Tolossa, G.~Kaddoum, and G.~Abreu.
+\newblock On the physical layer security analysis of hybrid millimeter wave networks.
+\newblock \emph{IEEE Transactions on Communications}, 66\penalty0 (3):\penalty0 1139--1152, 2018.
+\newblock \doi{10.1109/tcomm.2017.2776944}.
+
+\end{thebibliography}

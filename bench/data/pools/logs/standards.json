@@ -1,0 +1,12 @@
+{
+ "inputs_sha256": {},
+ "queries": [
+  "https://www.rfc-editor.org/rfc-index.xml",
+  "https://api.crossref.org/works?filter=prefix:10.6028,type:report,from-pub-date:2012,until-pub-date:2022&rows=100&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [],
+ "source": "standards",
+ "works": 25
+}

@@ -1,0 +1,12 @@
+[matching]
+upper = 3000
+lower = 4000
+
+[sandbox]
+cpu_s = 0
+
+[verdict]
+min_strong_signal_groups = 1
+
+[style]
+style = "custom.bst"

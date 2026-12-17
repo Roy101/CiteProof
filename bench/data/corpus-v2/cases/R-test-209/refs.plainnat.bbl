@@ -1,0 +1,217 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[A'Beckett(2025)]{abeckett2025zeww}
+Ludmilla A'Beckett.
+\newblock Appreciation of black humour memes in the context of the russo-ukrainian war.
+\newblock \emph{Open Library of Humanities}, 11\penalty0 (1), 2025.
+\newblock \doi{10.16995/olh.17997}.
+
+\bibitem[Arya et~al.(2022)Arya, Schauer, Sch{\"a}fer, and Rackauckas]{arya2022l32s}
+Gaurav Arya, Moritz Schauer, Frank Sch{\"a}fer, and Chris Rackauckas.
+\newblock Automatic differentiation of programs with discrete randomness, 2022.
+
+\bibitem[Babusci et~al.(2015)Babusci, Ciambrone, Mascolo, Messi, Moricciani, Fiore, and Gauzzi]{babusci2015hy37}
+D.~Babusci, P.~Ciambrone, M.~Mascolo, R.~Messi, D.~Moricciani, S.~Fiore, and P.~Gauzzi.
+\newblock Commissioning of the new taggers of the {KLOE}-2 experiment.
+\newblock \emph{Acta Physica Polonica B}, 46\penalty0 (1):\penalty0 81, 2015.
+\newblock \doi{10.5506/aphyspolb.46.81}.
+
+\bibitem[Berra(1976)]{berra1976sjho}
+P.~Bruce Berra.
+\newblock Chairman's message.
+\newblock \emph{SIGIR Forum}, 11\penalty0 (2):\penalty0 1, 1976.
+
+\bibitem[Burgazai et~al.(2013)Burgazai, Eingorn, and Zhuk]{burgazai20137ox2}
+Alvina Burgazai, Maxim Eingorn, and Alexander Zhuk.
+\newblock Rigorous theoretical constraint on constant negative {EoS} parameter \${\ensuremath{\omega}}\$ and its effect for the late universe, 2013.
+
+\bibitem[{Carter, Sam}(2021)]{cartersam2021mhwg}
+{Carter, Sam}.
+\newblock Force and choice.
+\newblock \emph{Linguistics and Philosophy}, 45:\penalty0 875, 2021.
+\newblock \doi{10.1007/s10988-021-09335-w}.
+
+\bibitem[Chen et~al.(2017)Chen, Yin, Zhou, Xia, Liu, and Zou]{chen2017n5i3}
+Zaiyu Chen, Minghui Yin, Lianjun Zhou, Yaping Xia, Jiankun Liu, and Yun Zou.
+\newblock Variable parameter nonlinear control for maximum power point tracking considering mitigation of drive-train load.
+\newblock \emph{IEEE/CAA Journal of Automatica Sinica}, 4\penalty0 (2):\penalty0 252--259, 2017.
+\newblock \doi{10.1109/jas.2017.7510520}.
+
+\bibitem[Chung(2023)]{chung2023roxm}
+WooJin Chung.
+\newblock Local context is calculated domain by domain, for each maximal projection.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.5741}.
+
+\bibitem[Ch{\"u}zho(2025)]{chuzho2025olh5}
+Nove Ch{\"u}zho.
+\newblock Customary law and customary practice: Changkija{\textquoteright}s criticism of the {\textquoteleft}customary{\textquoteright} against gendered experiences.
+\newblock \emph{Open Library of Humanities}, 11\penalty0 (2), 2025.
+\newblock \doi{10.16995/olh.17984}.
+
+\bibitem[Damevski and Dahlgren(2027)]{damevski2027aft7}
+Kostadin Damevski and Tamara Dahlgren.
+\newblock Parallel object contracts for high performance computing.
+\newblock In \emph{2011 IEEE International Symposium on Parallel and Distributed Processing Workshops and Phd Forum}, pages 1225--1232. IEEE, 2027.
+\newblock \doi{10.1109/ipdps.2011.263}.
+
+\bibitem[Damian et~al.(2024)Damian, Adam, Ben, and Yi]{damian2024zrf3}
+Betebenner Damian, Van~Iwaarden Adam, Domingue Ben, and Shang Yi.
+\newblock {SGP}: Student growth percentiles \& percentile growth trajectories, 2024.
+
+\bibitem[{De Los} and Ohannessian(2016)]{delos2016gdjb}
+RA~{De Los} and C~Ohannessian.
+\newblock Introduction to the special issue: Discrepancies in adolescent{\textendash}parent perceptions of the family and adolescent adjustment.
+\newblock \emph{Journal of Youth and Adolescence}, 45\penalty0 (10):\penalty0 1957--1972, 2016.
+\newblock \doi{10.1007/s10964-016-0533-z}.
+
+\bibitem[Dupays et~al.(2013)Dupays, Lamine, and Blanchard]{dupays2013lcgi}
+Arnaud Dupays, Brahim Lamine, and Alain Blanchard.
+\newblock Can dark energy emerge from quantum effects in compact extra dimension ?, 2013.
+
+\bibitem[Eld{\'e}n and Ahmadi{-}Asl(2018)]{elden2018u2cg}
+Lars Eld{\'e}n and Salman Ahmadi{-}Asl.
+\newblock Solving bilinear tensor least squares problems and application to hammerstein identification.
+\newblock \emph{Numerical Linear Algebra with Applications}, 26\penalty0 (2):\penalty0 e2226, 2018.
+\newblock \doi{10.1002/nla.2226}.
+
+\bibitem[Geng and Owens(2024)]{geng2024z5jk}
+Daniel Geng and Andrew Owens.
+\newblock Motion guidance: Diffusion-based image editing with differentiable motion estimators.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Guerreiro(2015)]{guerreiro2015rdar}
+Joao Guerreiro.
+\newblock An orthogonality relation for a thin family of {GL}(3) maass forms.
+\newblock \emph{International Journal of Number Theory}, 11\penalty0 (08):\penalty0 2277--2294, 2015.
+\newblock \doi{10.1142/s1793042115501031}.
+
+\bibitem[Hirai et~al.(2016)Hirai, Aar{\~a}o, Silva, de~Sousa, de~Souza, and Dias]{hirai2016k5rv}
+K.E. Hirai, T.L. Aar{\~a}o, L.M. Silva, J.R. de~Sousa, J.~de~Souza, and L.B. Dias.
+\newblock Langerhans cells ({CD1a} and {CD207}), dermal dendrocytes ({FXIIIa}) and plasmacytoid dendritic cells ({CD123}) in skin lesions of leprosy patients.
+\newblock \emph{Microbial Pathogenesis}, 91:\penalty0 18--25, 2016.
+\newblock \doi{10.1016/j.micpath.2015.11.013}.
+
+\bibitem[Jiang et~al.(2022)Jiang, Rutherford, Vuong, and Liu]{jiang2022xqo7}
+Wensen Jiang, Dana Rutherford, Tiffany Vuong, and Huinan Liu.
+\newblock Nanomaterials for treating cardiovascular diseases a review.
+\newblock \emph{Bioactive Materials}, 2\penalty0 (4):\penalty0 185--198, 2022.
+\newblock \doi{10.1016/j.bioactmat.2017.11.002}.
+
+\bibitem[Mlynski(2008)]{mlynski2008mdst}
+Maciej Mlynski.
+\newblock The analysis of influence of {IBM} pseries servers' virtualization mechanism on dynamic resources allocation in {AIX} 5l.
+\newblock In \emph{2008 International Symposium on Parallel and Distributed Computing}, pages 39--46. IEEE, 2008.
+\newblock \doi{10.1109/ispdc.2008.32}.
+
+\bibitem[Montalan et~al.(2025)Montalan, Layacan, Africa, Flores, Ii, Magsajo, Cayabyab, and Tjhi]{montalan2025a7gl}
+Jann~Railey Montalan, Jimson~Paulo Layacan, David~Demitri Africa, Richell Isaiah~S. Flores, Michael T.~Lopez Ii, Theresa~Denise Magsajo, Anjanette Cayabyab, and William~Chandra Tjhi.
+\newblock Batayan: A filipino {NLP} benchmark for evaluating large language models.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 31239--31273. Association for Computational Linguistics, 2025.
+\newblock \doi{10.18653/v1/2025.acl-long.1509}.
+
+\bibitem[Moraes(2025)]{moraes2025erhc}
+Marcelo Jacques~de Moraes.
+\newblock Entre a fran{\c{c}}a e o brasil, rela{\c{c}}{\~a}o e viol{\^e}ncia na poesia e na tradu{\c{c}}{\~a}o.
+\newblock \emph{Alea: Estudos Neolatinos}, 27\penalty0 (1), 2025.
+\newblock \doi{10.1590/1517-106x/2025e66721}.
+
+\bibitem[Moukarzel(2012)]{moukarzel2012qay7}
+C~F Moukarzel.
+\newblock Elastic collapse in disordered isostatic networks.
+\newblock \emph{Europhysics Letters}, 97\penalty0 (3):\penalty0 97\_36008, 2012.
+\newblock \doi{10.1209/0295-5075/97/36008}.
+
+\bibitem[Oviedo-Casado et~al.(2019)Oviedo-Casado, {\v{S}}anda, Hauer, and Prior]{oviedocasado2019on6s}
+Santiago Oviedo-Casado, Franti{\v{s}}ek {\v{S}}anda, J{\"u}rgen Hauer, and Javier Prior.
+\newblock Magnetic pulses enable multidimensional optical spectroscopy of dark states, 2019.
+
+\bibitem[Padhi et~al.(2015)Padhi, Wagner, and Mohapatra]{padhi2015oos5}
+Sidhartha~S. Padhi, Stephan~M. Wagner, and Pratap K.~J. Mohapatra.
+\newblock Design of auction parameters to reduce the effect of collusion.
+\newblock \emph{Decision Sciences}, 47\penalty0 (6):\penalty0 1016--1047, 2015.
+\newblock \doi{10.1111/deci.72159}.
+
+\bibitem[Rosen et~al.(2023)Rosen, Chase, Crafter, Glockner, and Mitra]{anon2023vlzf}
+Rachel Rosen, Elaine Chase, Sarah Crafter, Valentina Glockner, and Sayani Mitra, editors.
+\newblock \emph{Crisis for Whom?}
+\newblock UCL Press, 2023.
+\newblock ISBN 9781800080782.
+\newblock \doi{10.14324/111.9781800080782}.
+
+\bibitem[Sabale and Vora(2012)]{sabale2012sbpf}
+Vidya Sabale and Sejal Vora.
+\newblock Formulation and evaluation of microemulsion-based hydrogel for topical delivery.
+\newblock \emph{International Journal of Pharmaceutical Investigation}, 2:\penalty0 140--149, 2012.
+\newblock \doi{10.4103/2230-973x.104397}.
+
+\bibitem[Sarkar and Srivastava(2018)]{sarkar2018lfyv}
+Ranadeep Sarkar and Nandita Srivastava.
+\newblock A comparative study of the eruptive and non-eruptive flares produced by the largest active region of solar cycle 24.
+\newblock \emph{Solar Physics}, 293\penalty0 (2):\penalty0 16, 2018.
+\newblock \doi{10.1007/s11207-018-1242-4}.
+
+\bibitem[Schlessinger et~al.(2017)Schlessinger, Iyengar, Yanes, Chiren, Godinez-Puig, Chen, Kurta, Schmitt, Deckert, Furlan, Poon, Cartee, Maher, Alam, and Sobanko]{schlessinger2017d3fy}
+Daniel~I. Schlessinger, Sanjana Iyengar, Arianna~F. Yanes, Sarah~G. Chiren, Victoria Godinez-Puig, Brian~R. Chen, Anastasia~O. Kurta, Jochen Schmitt, Stefanie Deckert, Karina~C. Furlan, Emily Poon, Todd~V. Cartee, Ian~A. Maher, Murad Alam, and Joseph~F. Sobanko.
+\newblock Development of a core outcome set for clinical trials in squamous cell carcinoma: study protocol for a systematic review of the literature and identification of a core outcome set using a delphi survey.
+\newblock \emph{Trials}, 18\penalty0 (1):\penalty0 321, 2017.
+\newblock \doi{10.1186/s13063-017-2069-2}.
+
+\bibitem[Schmitt et~al.(2024)Schmitt, Pratz, K{\"o}the, B{\"u}rkner, and Radev]{schmitt2024wwe6}
+Marvin Schmitt, Valentin Pratz, Ullrich K{\"o}the, Paul-Christian B{\"u}rkner, and Stefan~T. Radev.
+\newblock Consistency models for scalable and fast simulation-based inference.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Sullivan(2024)]{sullivan2024gxcj}
+Emma Sullivan.
+\newblock Rethinking court ritual: travel writing and politics in the interwar.
+\newblock \emph{Open Library of Humanities}, 10\penalty0 (2), 2024.
+\newblock \doi{10.16995/olh.68272}.
+
+\bibitem[Tran et~al.(2024)Tran, Lu, and Kweh]{tran2024mahw}
+Thu~Huong Tran, Wen-Min Lu, and Qian~Long Kweh.
+\newblock Modifying language for a higher goal: Investigating quantitative features of apple{\textquoteright}s launch event speech from 2016 to 2022.
+\newblock \emph{Journal of Quantitative Linguistics}, 31\penalty0 (2):\penalty0 139--160, 2024.
+
+\bibitem[{Veljko Stankovic} and {Martin Haardt}()]{veljkostankovicndcihc}
+{Veljko Stankovic} and {Martin Haardt}.
+\newblock Successive optimization tomlinson-harashima precoding ({SO} {THP}) for multi-user {MIMO} systems.
+\newblock In \emph{Proceedings. (ICASSP '05). IEEE International Conference on Acoustics, Speech, and Signal Processing, 2005.}, volume~3, pages 1117--1120. IEEE.
+\newblock \doi{10.1109/icassp.2005.1915910}.
+
+\bibitem[Wei et~al.(2013)Wei, Wu, and Melia]{wei2013qghd}
+Jun-Jie Wei, Xue-Feng Wu, and Fulvio Melia.
+\newblock {THE} {GAMMA}-{RAY} {BURST} {HUBBLE} {DIAGRAM} {AND} {ITS} {IMPLICATIONS} {FOR} {COSMOLOGY}.
+\newblock \emph{The Astrophysical Journal}, 772\penalty0 (1):\penalty0 43, 2013.
+\newblock \doi{10.1088/2041-8205/763/2/l25}.
+
+\bibitem[Wenzel et~al.(2005)Wenzel, G{\"u}tgemann, Distelmaier, Uerlich, Mikus, and Bieber]{wenzel2005eo3d}
+J.~Wenzel, I.~G{\"u}tgemann, M.~Distelmaier, M.~Uerlich, S.~Mikus, and T.~Bieber.
+\newblock The role of cytotoxic skin-homing {CD8}+ lymphocytes in cutaneous cytotoxic t-cell lymphoma and pityriasis lichenoides.
+\newblock \emph{Journal of the American Academy of Dermatology}, 53:\penalty0 422--427, 2005.
+\newblock \doi{10.1016/j.jaad.2005.05.042}.
+
+\bibitem[Wollam et~al.(2017)Wollam, Mahata, Riopel, Hernandez-Carretero, Biswas, Bandyopadhyay, Chi, Eiden, Mahapatra, Corti, Webster, and Mahata]{wollam2017b2wq}
+Joshua Wollam, Sumana Mahata, Matthew Riopel, Angelina Hernandez-Carretero, Angshuman Biswas, Gautam~K. Bandyopadhyay, Nai-Wen Chi, Lee~E. Eiden, Nitish~R. Mahapatra, Angelo Corti, Nicholas J.~G. Webster, and Sushil~K. Mahata.
+\newblock Chromogranin a regulates vesicle storage and mitochondrial dynamics to influence insulin secretion.
+\newblock \emph{Cell and Tissue Research}, 368:\penalty0 487--501, 2017.
+\newblock \doi{10.1007/s00441-017-2580-5}.
+
+\bibitem[Yao et~al.(2021)Yao, Xu, Yin, Sun, and Neubig]{yao202147a7}
+Ziyu Yao, Frank~F. Xu, Pengcheng Yin, Huan Sun, and Graham Neubig.
+\newblock Learning structural edits via incremental tree transformations.
+\newblock In \emph{9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021}, 2021.
+
+\bibitem[Zellou(2024)]{zellou2024ijp6}
+Georgia Zellou.
+\newblock Struggles of indian stand-up comedians to find the line: Political, legal, religious, and ethical conundrums.
+\newblock In \emph{Palgrave Studies in Comedy}, pages 95--111. Springer International Publishing, 2024.
+\newblock ISBN 9783031394263.
+\newblock \doi{10.1007/978-3-031-39427-0_5}.
+
+\end{thebibliography}

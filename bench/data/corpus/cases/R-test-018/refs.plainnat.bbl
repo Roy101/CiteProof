@@ -1,0 +1,227 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acquaviva(2008)]{acquaviva2008d4zw}
+Paolo Acquaviva.
+\newblock \emph{Lexical Plurals: A Morphosemantic Approach}.
+\newblock Oxford University PressOxford, 2008.
+\newblock ISBN 9780199534210.
+\newblock \doi{10.1093/oso/9780199034210.001.0001}.
+
+\bibitem[Anzaldua(1987)]{anzaldua19872gyd}
+Anzaldua.
+\newblock \emph{Borderlands/La Frontera: The New Mestiza}.
+\newblock 1987.
+
+\bibitem[Beaumont(2018)]{beaumont2018cbrz}
+Alexander Beaumont.
+\newblock Cosmopolitanism without a world? david mitchell{\textquoteright}s cloud atlas.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.349}.
+
+\bibitem[Berthelot et~al.(2015)Berthelot, Ensink, Bernazzani, Normandin, Luyten, and Fonagy]{berthelot2015menx}
+Nicolas Berthelot, Karin Ensink, Odette Bernazzani, Lina Normandin, Patrick Luyten, and Peter Fonagy.
+\newblock Intergenerational transmission of attachment in abused and neglected mothers: the role of trauma-specific reflective functioning.
+\newblock \emph{Infant Mental Health Journal}, 36:\penalty0 200--212, 2015.
+\newblock \doi{10.1002/imhj.21499}.
+
+\bibitem[Bolya et~al.(2015)Bolya, Niu, and Sun]{bolya2015smyg}
+Daniel Bolya, Ruijia Niu, and Fangyuan Sun.
+\newblock Development of a forensic toolkit for software cost estimating using scope champions.
+\newblock \emph{Kybernetika}, 15\penalty0 (2):\penalty0 452--467, 2015.
+
+\bibitem[Buck(1993)]{buck1993xteg}
+Robert~J. Buck.
+\newblock \emph{The design and analysis of computer experiments}.
+\newblock PhD thesis, City University London, UK, 1993.
+
+\bibitem[Calinon et~al.(2013)Calinon, Alizadeh, and Caldwell]{calinon2013rquv}
+Sylvain Calinon, Tohid Alizadeh, and Darwin~G. Caldwell.
+\newblock On improving the extrapolation capability of task-parameterized movement models.
+\newblock In \emph{2013 IEEE/RSJ International Conference on Intelligent Robots and Systems}, pages 610--616. IEEE, 2013.
+\newblock \doi{10.1109/iros.2013.6696414}.
+
+\bibitem[Chan(2019)]{chan2019m4rt}
+J.~Chan.
+\newblock Reading travel writing after the plague: economy and spectacle.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1):\penalty0 2--21, 2019.
+\newblock \doi{10.16995/vsp.725}.
+
+\bibitem[Chen et~al.(2025)Chen, Wu, Lu, Yang, and Wang]{chen2025vjhr}
+Siyu Chen, Beining Wu, Miao Lu, Zhuoran Yang, and Tianhao Wang.
+\newblock Can neural networks achieve optimal computational-statistical tradeoff? an analysis on single-index model.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Frattolillo(2016)]{frattolillo2016n2hp}
+Franco Frattolillo.
+\newblock A buyer-friendly and mediated watermarking protocol for web context.
+\newblock \emph{ACM Transactions on the Web}, 10\penalty0 (2):\penalty0 1--28, 2016.
+\newblock \doi{10.1145/2856036}.
+
+\bibitem[Galliers and Jarvenpaa(2007)]{galliers2007xef2}
+Bob Galliers and Sirkka Jarvenpaa.
+\newblock Editorial.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 68\penalty0 (2):\penalty0 562--573, 2007.
+\newblock \doi{10.1137/06066641x}.
+
+\bibitem[{Gamero Ram{\'\i}rez} et~al.(2024){Gamero Ram{\'\i}rez}, {Torres Mu{\~n}oz}, and {Guerrero Tavares}]{gameroramirez2024is3f}
+Emmanuel~Isai {Gamero Ram{\'\i}rez}, Jorge~Antonio {Torres Mu{\~n}oz}, and Jes{\~n}s~Norberto {Guerrero Tavares}.
+\newblock Adaptive gains sliding mode observer for the estimation of unknown dynamics in a heavy metal bioremediation process.
+\newblock In \emph{2024 21st International Conference on Electrical Engineering, Computing Science and Automatic Control (CCE)}, pages 1--6. IEEE, 2024.
+\newblock \doi{10.1109/cce62852.2024.10770943}.
+
+\bibitem[Golovnev and Smirnov(2017)]{golovnev2017mqzt}
+Alexey Golovnev and Fedor Smirnov.
+\newblock Dealing with ghost-free massive gravity without explicit square roots of matrices.
+\newblock \emph{Physics Letters B}, 770:\penalty0 209--212, 2017.
+\newblock \doi{10.1016/j.physletb.2017.04.059}.
+
+\bibitem[Gossman(2013)]{gossman2013tvmz}
+Lionel Gossman.
+\newblock \emph{The Passion of Max von Oppenheim: Archaeology and Intrigue in the Middle East from Wilhelm {II} to Hitler}.
+\newblock Open Book Publishers, 2013.
+\newblock ISBN 9781909254206.
+\newblock \doi{10.11647/obp.0030}.
+
+\bibitem[Huang et~al.(2024)Huang, Guo, Luo, Qian, Li, and Zhang]{huang2024x3ej}
+Junqiang Huang, Zhaojun Guo, Ge~Luo, Zhenxing Qian, Sheng Li, and Xinpeng Zhang.
+\newblock Disentangled style domain for implicit z-watermark towards copyright protection.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[{International ethical guidelines for health-related research involving humans}(2016)]{internationalethical2016jdbu}
+{International ethical guidelines for health-related research involving humans}.
+\newblock Geneva.
+\newblock Technical report, Council for International Organizations of Medical Sciences (CIOMS), 2016.
+
+\bibitem[Jin et~al.(2026)Jin, Jin, Li, Zou, and Yu]{jin2026hcvb}
+Xirui Jin, Renbiao Jin, Boying Li, Danping Zou, and Wenxian Yu.
+\newblock {PlanarGS}, 2026.
+
+\bibitem[Jones and Mccall(2016)]{jones2016enij}
+C.~Jones and I.~Mccall.
+\newblock On the the entanglement entropy of strongly coupled neutron star mergers.
+\newblock \emph{Journal of High Energy Physics}, 2015\penalty0 (1):\penalty0 148--162, 2016.
+
+\bibitem[Kim et~al.(2024)Kim, Hooper, Gholami, Dong, Li, Shen, Mahoney, and Keutzer]{kim20245vkp}
+Sehoon Kim, Coleman Hooper, Amir Gholami, Zhen Dong, Xiuyu Li, Sheng Shen, Michael~W. Mahoney, and Kurt Keutzer.
+\newblock {SqueezeLLM}: Dense-and-sparse quantization.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 23901--23923, 2024.
+
+\bibitem[Kumar and Ruddell(2010)]{kumar20104yre}
+P.~Kumar and B.~L. Ruddell.
+\newblock Information driven ecohydrologic self-organization.
+\newblock \emph{Entropy}, 12\penalty0 (10):\penalty0 2085--2096, 2010.
+\newblock \doi{10.3390/e12102085}.
+
+\bibitem[Lee et~al.(2023)Lee, Omeroglu, Nwosu, and Li]{lee2023vir5}
+Kevin Lee, Fatih~Baha Omeroglu, Chukebuka Nwosu, and Yueqing Li.
+\newblock The impact exercise has on cognitive function.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 215--226. Springer Nature Switzerland, 2023.
+\newblock ISBN 9783031353918.
+\newblock \doi{10.1007/978-3-031-35392-5_17}.
+
+\bibitem[Lenhart(1995)]{lenhart1995tste}
+Christian Lenhart.
+\newblock \emph{Computer als Sozialisationsfaktor: der Einflu{\ss} des Computers auf die kindliche Sozialisation im familialen Kontext}.
+\newblock PhD thesis, University of Mainz, Germany, 1995.
+
+\bibitem[Marocco et~al.(2012)Marocco, Fusco, Rimac, and Gurbani]{marocco2012a2qd}
+E.~Marocco, A.~Fusco, I.~Rimac, and V.~Gurbani.
+\newblock Improving peer selection in peer-to-peer applications: Myths vs. reality.
+\newblock Technical report, RFC Editor, 2012.
+
+\bibitem[McLaughlin et~al.(2015)McLaughlin, Peverill, Gold, Alves, and Sheridan]{mclaughlin2015qxlc}
+Katie~A. McLaughlin, Matthew Peverill, Andrea~L. Gold, Sonia Alves, and Margaret~A. Sheridan.
+\newblock Child maltreatment and neural systems underlying emotion regulation.
+\newblock \emph{Journal of the American Academy of Child \& Adolescent Psychiatry}, 54:\penalty0 753--762, 2015.
+\newblock \doi{10.1016/j.jaac.2015.06.010}.
+
+\bibitem[Michelet(2013)]{michelet2013vla3}
+Jules Michelet.
+\newblock \emph{On History: Introduction to World History (1831); Opening Address at the Faculty of Letters, 9 January 1834; Preface to History of France(1869)}.
+\newblock Open Book Publishers, 2013.
+\newblock ISBN 9781909254701.
+\newblock \doi{10.11647/obp.0036}.
+
+\bibitem[Milan et~al.(2006)Milan, Jaramillo, and Srikant]{milan2006rfhl}
+Fabio Milan, Juan Jaramillo, and R.~Srikant.
+\newblock Performance analysis of reputation-based mechanisms for multi-hop wireless networks.
+\newblock In \emph{2006 40th Annual Conference on Information Sciences and Systems}, pages 12--17. IEEE, 2006.
+\newblock \doi{10.1109/ciss.2006.286423}.
+
+\bibitem[Minchev et~al.(2016)Minchev, Chiappini, and Martig]{minchev2016xgho}
+I.~Minchev, C.~Chiappini, and M.~Martig.
+\newblock Milky way chemo-dynamics in the era of gaia, 2016.
+
+\bibitem[Morimoto et~al.(2018)Morimoto, Tsue, da~Provid{\^e}ncia, Provid{\^e}ncia, and Yamamura]{morimoto2018eje4}
+Masatoshi Morimoto, Yasuhiko Tsue, Jo{\~a}o da~Provid{\^e}ncia, Constan{\c{c}}a Provid{\^e}ncia, and Masatoshi Yamamura.
+\newblock Spontaneous magnetization under a pseudovector interaction between quarks in high density quark matter.
+\newblock \emph{International Journal of Modern Physics E}, 27\penalty0 (04):\penalty0 1850028, 2018.
+\newblock \doi{10.1142/s0218301318500283}.
+
+\bibitem[Oeckl(2012)]{oeckl2012v4c2}
+Robert Oeckl.
+\newblock Schr{\"o}dinger-feynman quantization and composition of observables in general boundary quantum field theory.
+\newblock \emph{Journal of High Energy Physics}, 2012\penalty0 (2):\penalty0 39, 2012.
+\newblock \doi{10.1007/jhep02(2012)039}.
+
+\bibitem[P. et~al.(2021)P., Rol{\'\i}nek, and Martius]{p2021rrvl}
+Marin~Vlastelica P., Michal Rol{\'\i}nek, and Georg Martius.
+\newblock Neuro-algorithmic policies enable fast combinatorial generalization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning, ICML 2021, 18-24 July 2021, Virtual Event}, pages 10575--10585, 2021.
+
+\bibitem[Saravia(2017)]{saravia2017hu2j}
+Leonardo Saravia.
+\newblock Neutral: a stochastic spatial multispecies model, 2017.
+
+\bibitem[Schmidt et~al.(2018)Schmidt, Tseng, and Fox]{schmidt2018ssny}
+Rainer Schmidt, Jimmy~C. Tseng, and Dieter Fox.
+\newblock A statistical method for human{\textendash}robot collaboration.
+\newblock In \emph{2012 IEEE 12th International Conference on Bioinformatics \& Bioengineering (BIBE)}, pages 590--600. IEEE, 2018.
+\newblock \doi{10.1109/acaa.0140.8008838}.
+
+\bibitem[Seredy{\'n}ski et~al.(2003)Seredy{\'n}ski, Bouvry, and Zomaya]{seredynski2003jke2}
+Franciszek Seredy{\'n}ski, Pascal Bouvry, and Albert~Y. Zomaya.
+\newblock Cellular programming and symmetric key cryptography systems.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 1369--1381. Springer Berlin Heidelberg, 2003.
+\newblock ISBN 9783540406037.
+\newblock \doi{10.1007/3-540-45110-2_11}.
+
+\bibitem[Tang et~al.(2025)Tang, Shao, and Zhang]{tang2025ynrc}
+Jiao Tang, Wei Shao, and Daoqiang Zhang.
+\newblock Cancer survival analysis via zero-shot tumor microenvironment segmentation on low-resolution whole slide pathology images, 2025.
+
+\bibitem[Taylor and Master(2011)]{taylor20114nvh}
+SE~Taylor and SL~Master.
+\newblock \emph{Social responses to stress: the tend-and-befriend model}.
+\newblock Springer Publishing, New York, NY, 2011.
+
+\bibitem[Tessarolo and Bortolozzi(2015)]{tessarolo2015fi6x}
+Alberto Tessarolo and Mauro Bortolozzi.
+\newblock Stator inductance matrix diagonalization algorithms for different multi-phase winding schemes of round-rotor electric machines part i. theory.
+\newblock In \emph{IEEE EUROCON 2015 - International Conference on Computer as a Tool (EUROCON)}, pages 1--6. IEEE, 2015.
+\newblock \doi{10.1109/eurocon.2015.7313776}.
+
+\bibitem[Wang et~al.(2024)Wang, Zhan, Shan, Dai, Panoff, and Wang]{wang2024il4h}
+Hanqiu Wang, Zihao Zhan, Haoqi Shan, Siqi Dai, Maximilian Panoff, and Shuo Wang.
+\newblock {GAZEploit}: Remote keystroke inference attack by gaze estimation from avatar views in {VR}/{MR} devices.
+\newblock In \emph{Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security}, pages 1731--1745. ACM, 2024.
+\newblock \doi{10.1145/3658644.3690285}.
+
+\bibitem[Wurmbrand(2018)]{wurmbrand2018kwhq}
+Susanne Wurmbrand.
+\newblock The cost of raising quantifiers.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2018.
+\newblock \doi{10.5334/gjgl.329}.
+
+\bibitem[Zeman(2017)]{zeman20172j3z}
+Sonja Zeman.
+\newblock Confronting perspectives: Modeling perspectival complexity in language and cognition.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.213}.
+
+\end{thebibliography}

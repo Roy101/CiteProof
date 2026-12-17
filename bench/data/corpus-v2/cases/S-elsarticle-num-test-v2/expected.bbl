@@ -1,0 +1,62 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{hamano2015khxd}
+N.~Hamano, D.~Fujimoto, Y.~Aoki, H.~Nakamura, Nonlinear adaptive control of interior permanent magnet synchronous motor with dynamics copper loss minimization, in: 2015 IEEE Conference on Control Applications (CCA), IEEE, 2015, pp. 1680--1685.
+\newblock \href {https://doi.org/10.1109/cca.2015.7320851} {\path{doi:10.1109/cca.2015.7320851}}.
+
+\bibitem{dong2025snlb}
+G.~Dong, Y.~Hua, Y.~Zhang, Z.~Chen, M.~Chen, Understanding and detecting fail-slow hardware failure bugs in cloud systems, in: Proceedings of the 2025 USENIX Annual Technical Conference, USENIX ATC 2025, Boston, MA, USA, July 7-9, 2025, 2025, pp. 1127--1142.
+
+\bibitem{gavinsky2010xjhw}
+D.~Gavinsky, Quantum predictive learning and communication complexity with single input, in: COLT 2010 - The 23rd Conference on Learning Theory, Haifa, Israel, June 27-29, 2010, 2010, pp. 207--217.
+
+\bibitem{wu2020ngug}
+W.~Wu, J.~Yang, C.~Shen, Stochastic linear contextual bandits with diverse contexts, in: The 23rd International Conference on Artificial Intelligence and Statistics, AISTATS 2020, 26-28 August 2020, Online [Palermo, Sicily, Italy], 2020, pp. 2392--2401.
+
+\bibitem{elden2018rjfg}
+L.~Eld{\'e}n, S.~Ahmadi{-}Asl, Solving bilinear tensor least squares problems and application to hammerstein identification, Numerical Linear Algebra with Applications 26~(2) (2018) e2226.
+\newblock \href {https://doi.org/10.1002/nla.2226} {\path{doi:10.1002/nla.2226}}.
+
+\bibitem{schaible2011vwtg}
+S.~Schaible, J.~C. Yao, Preface, Journal of Global Optimization 53~(1) (2011) 1--3.
+\newblock \href {https://doi.org/10.1007/s10898-011-9802-2} {\path{doi:10.1007/s10898-011-9802-2}}.
+
+\bibitem{alissandrakis2018ymiv}
+C.~E. Alissandrakis, J.-C. Vial, A.~Koukras, E.~Buchlin, M.~Chane-Yook, {IRIS} observations of spicules and structures near the solar limb, Solar Physics 293~(2) (2018) 20.
+\newblock \href {https://doi.org/10.1007/s11207-018-1242-4} {\path{doi:10.1007/s11207-018-1242-4}}.
+
+\bibitem{patel2016fswv}
+A.~B. Patel, M.~T. Nguyen, R.~G. Baraniuk, A probabilistic framework for deep learning, in: Advances in Neural Information Processing Systems 29: Annual Conference on Neural Information Processing Systems 2016, December 5-10, 2016, Barcelona, Spain, 2016, pp. 2550--2558.
+
+\bibitem{schoen2017is4h}
+M.~A.~W. Schoen, J.~Lucassen, H.~T. Nembach, B.~Koopmans, T.~J. Silva, C.~H. Back, J.~M. Shaw, Magnetic properties in ultrathin 3d transition-metal binary alloys. {II}. experimental verification of quantitative theories of damping and spin pumping, Physical Review B 95~(13) (2017) 134411.
+\newblock \href {https://doi.org/10.1103/physrevb.95.134411} {\path{doi:10.1103/physrevb.95.134411}}.
+
+\bibitem{hall2006bcek}
+J.~L. Hall, Transparency and access to source code in electronic voting, in: 2006 USENIX/ACCURATE Electronic Voting Technology Workshop, EVT'06, Vancouver, BC, Canada, August 1, 2006, 2006.
+
+\bibitem{pessoa1995scm7}
+L.~Pessoa, W.~D. Ross, A neural network model of 3-d lightness perception, in: Advances in Neural Information Processing Systems 8, NIPS, Denver, CO, USA, November 27-30, 1995, 1995, pp. 844--850.
+
+\bibitem{wang2008jc4s}
+X.~Wang, T.~Kwon, Y.~Choi, {TCP} improvement in multi-radio multi-channel multi-hop networks, in: Proceedings of the 2008 ACM CoNEXT Conference on - CONEXT '08, ACM Press, 2008, pp. 1--2.
+\newblock \href {https://doi.org/10.1145/1544012.1544044} {\path{doi:10.1145/1544012.1544044}}.
+
+\bibitem{adve2004ycdo}
+V.~S. Adve, M.~K. Vernon, Parallel program performance prediction using deterministic task graph analysis, ACM Transactions on Computer Systems 22~(1) (2004) 94--136.
+\newblock \href {https://doi.org/10.1145/966785.966788} {\path{doi:10.1145/966785.966788}}.
+
+\bibitem{csarnovics2016db4b}
+I.~Csarnovics, P.~Hajdu, S.~Biri, C.~Heged{\'{u}}s, S.~K{\"o}k{\'e}nyesi, R.~R{\'a}cz, A.~Csik, Preliminary studies of creation of gold nanoparticles on titanium surface towards biomedical applications, Vacuum 126 (2016) 55--58.
+\newblock \href {https://doi.org/10.1016/j.vacuum.2016.01.013} {\path{doi:10.1016/j.vacuum.2016.01.013}}.
+
+\bibitem{ravikumar2018emcf}
+A.~Ravikumar, C.~P. Ravikumar, Architectural optimization of hierarchically organized wireless sensor networks for energy, cost, and security, Journal of Low Power Electronics 14~(1) (2018) 8--17.
+\newblock \href {https://doi.org/10.1166/jolpe.2018.1532} {\path{doi:10.1166/jolpe.2018.1532}}.
+
+\end{thebibliography}

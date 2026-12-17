@@ -1,0 +1,32 @@
+{#- Progress of a run that has not finished. Context: status (RunStatus), number, project,
+done, total, text, refresh (seconds, None when the run has stopped), progress_json, overview_href. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page_head %}
+{% if refresh %}
+<noscript><meta http-equiv="refresh" content="{{ refresh }}"></noscript>
+{% endif %}
+{% endblock %}
+
+{% block page %}
+<h1>Run {{ number }} of {{ project.name }}</h1>
+<section class="section progress-panel" aria-labelledby="progress-title" data-progress="{{ progress_json }}" data-status="{{ status.status }}">
+<h2 id="progress-title">{% if status.status == "running" %}Checking the references{% elif status.status == "failed" %}The check failed{% else %}Finished{% endif %}</h2>
+<p>{{ ui.badge(status.status | run_status_tone, status.status | run_status_label) }} <span class="muted">{{ status.command }}, {{ status.mode.value }}, as of <span class="mono">{{ status.as_of_date }}</span>, started {{ status.started_at | when }}</span></p>
+{% if status.status == "running" %}
+<progress id="run-progress" max="{{ total if total else 1 }}" value="{{ done if total else 0 }}" aria-labelledby="progress-title" aria-describedby="progress-text">{{ done }} of {{ total }}</progress>
+<p id="progress-text" role="status" aria-live="polite" data-progress-text>{{ text }}</p>
+<p class="muted">This page updates itself and opens the results when the check has finished. Registries are asked at a polite pace, so a long bibliography takes a few minutes.</p>
+<noscript><p class="muted">Without JavaScript the page reloads every {{ refresh }} seconds. <a href="{{ overview_href }}">Open the results</a> once the check has finished.</p></noscript>
+{% elif status.status == "failed" %}
+<div class="form-error" role="alert">
+<p><strong>The run stopped before it finished.</strong>{% if status.error_message %} {{ status.error_message }}{% endif %}</p>
+{% if status.error_code %}<p class="muted">Error code <span class="mono">{{ status.error_code }}</span></p>{% endif %}
+</div>
+<p><a href="/projects/{{ status.project_id | urlencode }}">Back to the project</a> to add files or run the check again.</p>
+{% else %}
+<p role="status"><a href="{{ overview_href }}">Open the results</a></p>
+{% endif %}
+</section>
+{% endblock %}

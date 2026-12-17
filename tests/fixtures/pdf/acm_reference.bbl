@@ -1,0 +1,177 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{11}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Bahdanau et~al\mbox{.}(2015)]%
+        {bahdanau2015neural}
+\bibfield{author}{\bibinfo{person}{Dzmitry Bahdanau},
+  \bibinfo{person}{Kyunghyun Cho}, {and} \bibinfo{person}{Yoshua Bengio}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Neural Machine Translation by Jointly Learning to
+  Align and Translate}. In \bibinfo{booktitle}{\emph{3rd International
+  Conference on Learning Representations (ICLR)}}.
+\newblock
+
+
+\bibitem[Devlin et~al\mbox{.}(2019)]%
+        {devlin2019bert}
+\bibfield{author}{\bibinfo{person}{Jacob Devlin}, \bibinfo{person}{Ming-Wei
+  Chang}, \bibinfo{person}{Kenton Lee}, {and} \bibinfo{person}{Kristina
+  Toutanova}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{{BERT}: Pre-training of Deep Bidirectional
+  Transformers for Language Understanding}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 Conference of the North
+  American Chapter of the Association for Computational Linguistics: Human
+  Language Technologies}}. \bibinfo{pages}{4171--4186}.
+\newblock
+\href{https://doi.org/10.18653/v1/N19-1423}{doi:\nolinkurl{10.18653/v1/N19-1423}}
+
+
+\bibitem[Fellegi and Sunter(1969)]%
+        {fellegi1969theory}
+\bibfield{author}{\bibinfo{person}{Ivan~P. Fellegi} {and}
+  \bibinfo{person}{Alan~B. Sunter}.} \bibinfo{year}{1969}\natexlab{}.
+\newblock \showarticletitle{A Theory for Record Linkage}.
+\newblock \bibinfo{journal}{\emph{J. Amer. Statist. Assoc.}}
+  \bibinfo{volume}{64}, \bibinfo{number}{328} (\bibinfo{year}{1969}),
+  \bibinfo{pages}{1183--1210}.
+\newblock
+\href{https://doi.org/10.1080/01621459.1969.10501049}{doi:\nolinkurl{10.1080/01621459.1969.10501049}}
+
+
+\bibitem[He et~al\mbox{.}(2016)]%
+        {he2016deep}
+\bibfield{author}{\bibinfo{person}{Kaiming He}, \bibinfo{person}{Xiangyu
+  Zhang}, \bibinfo{person}{Shaoqing Ren}, {and} \bibinfo{person}{Jian Sun}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Deep Residual Learning for Image Recognition}. In
+  \bibinfo{booktitle}{\emph{2016 IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}}. \bibinfo{pages}{770--778}.
+\newblock
+\href{https://doi.org/10.1109/CVPR.2016.90}{doi:\nolinkurl{10.1109/CVPR.2016.90}}
+
+
+\bibitem[Jumper et~al\mbox{.}(2021)]%
+        {jumper2021highly}
+\bibfield{author}{\bibinfo{person}{John Jumper}, \bibinfo{person}{Richard
+  Evans}, \bibinfo{person}{Alexander Pritzel}, \bibinfo{person}{Tim Green},
+  \bibinfo{person}{Michael Figurnov}, {et~al\mbox{.}}}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Highly accurate protein structure prediction with
+  {AlphaFold}}.
+\newblock \bibinfo{journal}{\emph{Nature}} \bibinfo{volume}{596},
+  \bibinfo{number}{7873} (\bibinfo{year}{2021}), \bibinfo{pages}{583--589}.
+\newblock
+\href{https://doi.org/10.1038/s41586-021-03819-2}{doi:\nolinkurl{10.1038/s41586-021-03819-2}}
+
+
+\bibitem[Kingma and Ba(2015)]%
+        {kingma2015adam}
+\bibfield{author}{\bibinfo{person}{Diederik~P. Kingma} {and}
+  \bibinfo{person}{Jimmy Ba}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Adam: A Method for Stochastic Optimization}. In
+  \bibinfo{booktitle}{\emph{3rd International Conference on Learning
+  Representations (ICLR)}}.
+\newblock
+\showeprint[arxiv]{1412.6980}
+
+
+\bibitem[Knuth(1984)]%
+        {knuth1984literate}
+\bibfield{author}{\bibinfo{person}{Donald~E. Knuth}.}
+  \bibinfo{year}{1984}\natexlab{}.
+\newblock \showarticletitle{Literate Programming}.
+\newblock \bibinfo{journal}{\emph{Comput. J.}} \bibinfo{volume}{27},
+  \bibinfo{number}{2} (\bibinfo{year}{1984}), \bibinfo{pages}{97--111}.
+\newblock
+\href{https://doi.org/10.1093/comjnl/27.2.97}{doi:\nolinkurl{10.1093/comjnl/27.2.97}}
+
+
+\bibitem[Lamport(1994)]%
+        {lamport1994latex}
+\bibfield{author}{\bibinfo{person}{Leslie Lamport}.}
+  \bibinfo{year}{1994}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{{\LaTeX}: A Document Preparation System}
+  (\bibinfo{edition}{2nd} ed.)}.
+\newblock \bibinfo{publisher}{Addison-Wesley}, \bibinfo{address}{Reading, MA}.
+\newblock
+\showISBNx{0-201-52983-1}
+
+
+\bibitem[LeCun et~al\mbox{.}(2015)]%
+        {lecun2015deep}
+\bibfield{author}{\bibinfo{person}{Yann LeCun}, \bibinfo{person}{Yoshua
+  Bengio}, {and} \bibinfo{person}{Geoffrey Hinton}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Deep learning}.
+\newblock \bibinfo{journal}{\emph{Nature}} \bibinfo{volume}{521},
+  \bibinfo{number}{7553} (\bibinfo{year}{2015}), \bibinfo{pages}{436--444}.
+\newblock
+\href{https://doi.org/10.1038/nature14539}{doi:\nolinkurl{10.1038/nature14539}}
+
+
+\bibitem[Shannon(1948)]%
+        {shannon1948mathematical}
+\bibfield{author}{\bibinfo{person}{Claude~E. Shannon}.}
+  \bibinfo{year}{1948}\natexlab{}.
+\newblock \showarticletitle{A Mathematical Theory of Communication}.
+\newblock \bibinfo{journal}{\emph{Bell System Technical Journal}}
+  \bibinfo{volume}{27}, \bibinfo{number}{3} (\bibinfo{year}{1948}),
+  \bibinfo{pages}{379--423}.
+\newblock
+\href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{doi:\nolinkurl{10.1002/j.1538-7305.1948.tb01338.x}}
+
+
+\bibitem[Vaswani et~al\mbox{.}(2017)]%
+        {vaswani2017attention}
+\bibfield{author}{\bibinfo{person}{Ashish Vaswani}, \bibinfo{person}{Noam
+  Shazeer}, \bibinfo{person}{Niki Parmar}, \bibinfo{person}{Jakob Uszkoreit},
+  \bibinfo{person}{Llion Jones}, \bibinfo{person}{Aidan~N. Gomez},
+  \bibinfo{person}{{\L}ukasz Kaiser}, {and} \bibinfo{person}{Illia
+  Polosukhin}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Attention is All you Need}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  30}}. \bibinfo{publisher}{Curran Associates, Inc.},
+  \bibinfo{pages}{5998--6008}.
+\newblock
+
+
+\end{thebibliography}

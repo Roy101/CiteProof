@@ -1,0 +1,118 @@
+{#- Style of a run. Context: run (views.LoadedRun), renders (RenderResult), rows
+(views_more.StyleRow), total, different, show, q, ran, style_issue_count, issues_href. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% macro side(tokens, kind) -%}
+<span class="tokens mono">
+{%- for t in tokens -%}
+{% if t.changed and kind == "del" %}<del>{{ t.text }}</del>{% elif t.changed %}<ins>{{ t.text }}</ins>{% else %}{{ t.text }}{% endif %}
+{%- if not loop.last %} {% endif -%}
+{%- endfor -%}
+</span>
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Style</h1>
+<p class="muted">The reference list rendered from the bibliography with the style, compared with the references printed in the manuscript.</p>
+</div>
+{% if not ran %}
+{{ ui.empty_next("Style rendering did not run for this command.", "Run the check again from the project", "/projects/" ~ (run.project_id | urlencode) ~ "#again-title") }}
+{% else %}
+<section class="section" aria-labelledby="renders-title">
+<h2 id="renders-title">Renderings</h2>
+{% if renders %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Style renderings of this run</caption>
+<thead>
+<tr><th scope="col">Style</th><th scope="col">Engine</th><th scope="col">Isolation</th><th scope="col">Status</th><th scope="col" class="num">Entries</th><th scope="col" class="num">Engine findings</th></tr>
+</thead>
+<tbody>
+{% for r in renders %}
+<tr>
+<th scope="row"><span class="mono">{{ r.style.name }}</span> <span class="muted">({{ r.style.kind.value }})</span></th>
+<td>{% if r.engine %}<span class="mono">{{ r.engine.name }} {{ r.engine.version }}</span>{% else %}<span class="muted">none</span>{% endif %}</td>
+<td>{% if r.engine and r.engine.isolation %}{{ r.engine.isolation }}{% if r.engine.detail.get("sandbox_level") %} <span class="muted">({{ r.engine.detail.get("sandbox_level") }})</span>{% endif %}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td>{% if r.status.value == "ok" %}{{ ui.badge("verified", "Rendered") }}{% elif r.status.value == "ok_with_warnings" %}{{ ui.badge("info", "Rendered with warnings") }}{% else %}{{ ui.badge("warning", r.status | humanize) }}{% endif %}{% if r.reason %} <span class="muted">{{ r.reason }}</span>{% endif %}</td>
+{{ ui.num(r.entries | length) }}
+{{ ui.num(r.findings | length) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% for r in renders if r.suppressed_categories %}
+<p class="help">Not checked with <span class="mono">{{ r.style.name }}</span> because of known limits of the engine: <span class="mono">{{ r.suppressed_categories | join(", ") }}</span>.</p>
+{% endfor %}
+{% for r in renders if r.findings %}
+<details>
+<summary>Engine findings for <span class="mono">{{ r.style.name }}</span> ({{ r.findings | length }})</summary>
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Engine findings</caption>
+<thead><tr><th scope="col">Code</th><th scope="col">Key</th><th scope="col">Field</th><th scope="col" class="num">Line</th></tr></thead>
+<tbody>
+{% for f in r.findings %}
+<tr><th scope="row" class="mono">{{ f.code }}</th><td>{{ ui.key(f.key) }}</td><td>{{ ui.key(f.field) }}</td>{{ ui.num(f.line) }}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endfor %}
+{% else %}
+{{ ui.empty_next("No style was configured or named by the manuscript, so nothing was rendered. Run the check again with a style chosen.", "Choose a style and run again", "/projects/" ~ (run.project_id | urlencode) ~ "#again-title") }}
+{% endif %}
+</section>
+<section class="section" aria-labelledby="compare-title">
+<h2 id="compare-title">Expected and printed references</h2>
+{% if total %}
+<p class="section-intro">Left: the text the style produces from the bibliography entry. Right: the text read from the manuscript. Tokens only in the expected text are struck through; tokens only in the manuscript are underlined.{% if style_issue_count %} Style rules reported {{ style_issue_count | plural("finding") }}{% if issues_href %} (see <a href="{{ issues_href }}?category=style">Issues</a>){% endif %}.{% endif %}</p>
+<form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/style" role="search" aria-label="Filter compared references">
+<div class="field">
+<label for="style-q">Filter</label>
+<input id="style-q" name="q" type="search" value="{{ q }}" maxlength="200" placeholder="key or text" data-filter-input="style-table">
+</div>
+<div class="field">
+<label for="style-show">Show</label>
+<select id="style-show" name="show">
+<option value="all"{% if show == "all" %} selected{% endif %}>All ({{ total }})</option>
+<option value="different"{% if show == "different" %} selected{% endif %}>With differences ({{ different }})</option>
+<option value="identical"{% if show == "identical" %} selected{% endif %}>Identical ({{ total - different }})</option>
+</select>
+</div>
+<div class="actions"><button type="submit">Apply</button>{% if q or show != "all" %} <a href="{{ run.run_id | run_url }}/style">Clear</a>{% endif %}</div>
+</form>
+<p class="muted" aria-live="polite" data-filter-count="style-table">{{ rows | length }} of {{ total | plural("compared reference") }} shown, in the order of the printed list; {{ different }} with differences.{% if rows %} Style <span class="mono">{{ rows[0].comparison.style.name }}</span>, {{ rows[0].comparison.level }} comparison.{% endif %}</p>
+{% if rows %}
+<div class="table-wrap">
+<table class="data comparison" id="style-table" data-keynav>
+<caption class="visually-hidden">Expected text and manuscript text of each reference, side by side</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Expected (rendered)</th><th scope="col">In the manuscript</th><th scope="col" class="num">Token ratio</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+{% for row in rows %}
+{% set c = row.comparison %}
+<tr>
+<th scope="row" title="{{ c.style.name }}, {{ c.level }}; aligned by {{ c.link_method | humanize }}">{{ ui.ref(row.expected_ref) }}{% if row.actual_ref and row.expected_ref and row.actual_ref.label != row.expected_ref.label %}<div class="muted">Printed as {{ ui.ref(row.actual_ref) }}</div>{% endif %}{% if row.actual_location %}<div class="mono muted">{{ row.actual_location | display_path }}</div>{% endif %}</th>
+<td class="wide">{{ side(row.expected_tokens, "del") }}</td>
+<td class="wide">{{ side(row.actual_tokens, "ins") }}</td>
+<td class="num mono">{{ c.token_ratio }}</td>
+<td class="wide">{% if row.identical %}{{ ui.badge("verified", "Identical") }}{% else %}{{ ui.badge("warning", row.changes | plural("difference")) }}{% endif %}{% for i in row.issues %}<div><span class="mono">{{ i.rule_id }}</span> {{ i.message }}</div>{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty_next("No compared reference matches the filter.", "Show all compared references", (run.run_id | run_url) ~ "/style") }}
+{% endif %}
+{% else %}
+{{ ui.empty("Nothing to compare: the manuscript has no printed reference list that was read (a PDF or .bbl file), or no style was rendered.") }}
+{% endif %}
+</section>
+{% endif %}
+{% endblock %}

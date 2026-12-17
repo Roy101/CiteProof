@@ -1,0 +1,37 @@
+\begin{thebibliography}{xx}
+
+\harvarditem{Fellegi \harvardand\ Sunter}{1969}{fellegi1969theory}
+Fellegi, I.~P. \harvardand\ Sunter, A.~B.  \harvardyearleft
+  1969\harvardyearright , `A theory for record linkage', {\em Journal of the
+  American Statistical Association} {\bf 64}(328),~1183--1210.
+
+\harvarditem[He et~al.]{He, Zhang, Ren \harvardand\ Sun}{2016}{he2016deep}
+He, K., Zhang, X., Ren, S. \harvardand\ Sun, J.  \harvardyearleft
+  2016\harvardyearright , Deep residual learning for image recognition, {\em
+  in} `2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)',
+  pp.~770--778.
+
+\harvarditem{Ioannidis}{2005}{ioannidis2005why}
+Ioannidis, J. P.~A.  \harvardyearleft 2005\harvardyearright , `Why most
+  published research findings are false', {\em PLoS Medicine} {\bf 2}(8),~e124.
+
+\harvarditem[Jumper et~al.]{Jumper, Evans, Pritzel, Green, Figurnov
+  et~al.}{2021}{jumper2021highly}
+Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M. et~al.
+  \harvardyearleft 2021\harvardyearright , `Highly accurate protein structure
+  prediction with {AlphaFold}', {\em Nature} {\bf 596}(7873),~583--589.
+
+\harvarditem[LeCun et~al.]{LeCun, Bengio \harvardand\
+  Hinton}{2015}{lecun2015deep}
+LeCun, Y., Bengio, Y. \harvardand\ Hinton, G.  \harvardyearleft
+  2015\harvardyearright , `Deep learning', {\em Nature} {\bf
+  521}(7553),~436--444.
+
+\harvarditem[Wilkinson et~al.]{Wilkinson, Dumontier, Aalbersberg, Appleton
+  et~al.}{2016}{wilkinson2016fair}
+Wilkinson, M.~D., Dumontier, M., Aalbersberg, I.~J., Appleton, G. et~al.
+  \harvardyearleft 2016\harvardyearright , `The {FAIR} guiding principles for
+  scientific data management and stewardship', {\em Scientific Data} {\bf
+  3},~160018.
+
+\end{thebibliography}

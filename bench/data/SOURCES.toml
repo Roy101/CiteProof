@@ -1,0 +1,141 @@
+# Sources of the CiteProof benchmark corpus (EVALUATION.md section 4).
+#
+# Every genuine pool record names one `[[source]]` id below in `source_id`, and every
+# gold reference names it in `provenance.source` (`generator` for items made by the
+# deterministic generators). `citeproof-bench verify` checks that every id used in the
+# corpus is listed here, that its licence is on the allow-list, and that the SHA-256 of
+# each listed pool file matches the file on disk.
+#
+# Licence values:
+#   CC0-1.0, CC-BY-3.0, CC-BY-4.0   the licence of the source record (per record for PMC OA,
+#                                   whose articles are restricted to CC BY or CC0 by the query)
+#   facts                           bibliographic facts from a registry that claims no
+#                                   ownership of individual metadata items (Crossref metadata,
+#                                   the RFC index); titles, names, years and identifiers only
+#   public-domain                   works of the US federal government (Census surname table)
+#
+# The suite E documents (published PDFs) are listed separately in sources_e.toml.
+# Raw downloads stay outside the repository; their SHA-256 values are recorded here and in
+# the pool logs (bench/data/pools/logs).
+
+[meta]
+version = 1
+allowed_licences = ["CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "facts", "public-domain"]
+
+[[source]]
+id = "dblp-dump"
+name = "dblp computer science bibliography, XML dump"
+url = "https://dblp.org/xml/dblp.xml.gz"
+licence = "CC0-1.0"
+attribution = "dblp computer science bibliography, Schloss Dagstuhl - Leibniz Center for Informatics"
+retrieved = "2026-12-15"
+dump_date = "2026-12-14"
+raw_sha256 = { "dblp.xml.gz" = "31486f93f3b82f1373f4aa9cdfeb7b2bdb0ac2f9fc3875e5066e607724585400", "dblp.dtd" = "2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6" }
+pool = "pools/genuine/cs-dblp.jsonl"
+note = "selection and relations from the dump; gold fields of DOI works from the Crossref or DataCite record of the DOI"
+redistribution = "allowed (CC0)"
+
+[[source]]
+id = "pmc-oa"
+name = "PubMed Central Open Access subset, JATS reference lists of CC BY / CC0 articles"
+url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+licence = "per-record CC-BY-3.0, CC-BY-4.0 or CC0-1.0"
+attribution = "the citing article named in each record's source_record (PMCID), under its licence"
+retrieved = "2026-12-15"
+pool = "pools/genuine/biomed-pmc.jsonl"
+note = "citing-side reference strings and structured fields from the JATS; gold fields from Crossref or PubMed"
+redistribution = "allowed with attribution (CC BY) per record"
+
+[[source]]
+id = "arxiv-api"
+name = "arXiv API metadata"
+url = "https://export.arxiv.org/api/query"
+licence = "CC0-1.0"
+attribution = "arXiv metadata (CC0 1.0)"
+retrieved = "2026-12-15"
+pool = "pools/genuine/physics-arxiv.jsonl"
+note = "arXiv metadata; journal versions from the Crossref record of the journal DOI"
+redistribution = "allowed (CC0)"
+
+[[source]]
+id = "crossref-humanities"
+name = "Crossref REST API: Glossa and Open Library of Humanities reference lists, open-access book prefixes, non-English journals"
+url = "https://api.crossref.org/"
+licence = "facts; reference lists deposited by CC-BY-4.0 journals"
+attribution = "Crossref metadata; Glossa (ISSN 2397-1835) and Open Library of Humanities (ISSN 2056-6700) articles under CC BY 4.0"
+retrieved = "2026-12-15"
+pool = "pools/genuine/humanities.jsonl"
+redistribution = "allowed (facts; CC BY with attribution for deposited reference strings)"
+
+[[source]]
+id = "datacite-api"
+name = "DataCite REST API (theses, software, datasets, reports)"
+url = "https://api.datacite.org/dois"
+licence = "CC0-1.0"
+attribution = "DataCite metadata (CC0 1.0)"
+retrieved = "2026-12-15"
+pool = "pools/genuine/datacite.jsonl"
+redistribution = "allowed (CC0)"
+
+[[source]]
+id = "rfc-index"
+name = "RFC Editor index and Crossref records of the 10.17487 prefix"
+url = "https://www.rfc-editor.org/rfc-index.xml"
+licence = "facts"
+attribution = "RFC Editor; Crossref metadata"
+retrieved = "2026-12-15"
+pool = "pools/genuine/standards.jsonl"
+redistribution = "allowed (facts)"
+
+[[source]]
+id = "nist-crossref"
+name = "Crossref records of NIST technical series (prefix 10.6028)"
+url = "https://api.crossref.org/prefixes/10.6028/works"
+licence = "facts"
+attribution = "National Institute of Standards and Technology; Crossref metadata"
+retrieved = "2026-12-15"
+pool = "pools/genuine/standards.jsonl"
+redistribution = "allowed (facts; US government works)"
+
+[[source]]
+id = "census-surnames"
+name = "US Census Bureau, frequently occurring surnames from the 2010 census"
+url = "https://www2.census.gov/topics/genealogy/2010surnames/names.zip"
+licence = "public-domain"
+attribution = "U.S. Census Bureau"
+retrieved = "2026-12-15"
+raw_sha256 = { "names.zip" = "117c41cb4668727b7627b2845b6df3f83eb2a22a1813f42c0ff4bdcab86de135" }
+pool = "pools/names/surnames.jsonl"
+note = "the 2000 most frequent surnames; used for synthetic author names of fabricated references"
+redistribution = "allowed (public domain)"
+
+[[source]]
+id = "doi-ra-probes"
+name = "doi.org registration agency answers for generated candidate DOIs"
+url = "https://doi.org/ra/"
+licence = "facts"
+attribution = "DOI Foundation"
+retrieved = "2026-12-15"
+pool = "pools/probes/doi-ra.jsonl"
+note = "decides whether a generated DOI is unregistered (F, W-TYPO-UNREG) or registered elsewhere (W-TYPO-OTHER)"
+redistribution = "allowed (facts)"
+
+[[source]]
+id = "title-vocabulary"
+name = "title templates and word lists for synthetic titles"
+url = "bench/data/pools/vocab/titles.json"
+licence = "CC0-1.0"
+attribution = "CiteProof benchmark authors"
+retrieved = "2026-12-15"
+pool = "pools/vocab/titles.json"
+redistribution = "allowed (CC0)"
+
+[[source]]
+id = "generator"
+name = "deterministic generators of citeproof-bench (fabricated, corrupted, wrong-DOI, hybrid, duplicate, style, manuscript, syntax)"
+url = "bench/src/citeproof_bench/generators"
+licence = "CC0-1.0"
+attribution = "CiteProof benchmark authors"
+retrieved = "2026-12-15"
+note = "generated items reuse real metadata from the pools above under their licences"
+redistribution = "allowed"

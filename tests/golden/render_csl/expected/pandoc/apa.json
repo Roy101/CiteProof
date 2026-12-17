@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "markup": "Gödel, K., Müller, J., &amp; O’Brien, S. (2020). On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search. <em>Journal of Machine Learning Research</em>, <em>21</em>(4), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7",
+      "text": "Gödel, K., Müller, J., & O’Brien, S. (2020). On Bayesian inference for sorting & search. Journal of Machine Learning Research, 21(4), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "markup": "Knuth, D. E. (1984). <em>The TeXbook</em>. Addison-Wesley.",
+      "text": "Knuth, D. E. (1984). The TeXbook. Addison-Wesley."
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "markup": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems</em>, <em>30</em>, 5998–6008.",
+      "text": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "apa",
+  "style_sha256": "3917def5fc951b104d64216c3373096042368b9704ba269ca83c14ebaba889fc",
+  "suppressed_categories": []
+}

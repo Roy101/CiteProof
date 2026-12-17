@@ -1,0 +1,21 @@
+% Author-year apalike.bst with plain \cite, one column, without hyperref.
+% The default OT1 font encoding is kept on purpose: accented letters are drawn as a base
+% glyph plus a separate accent glyph, which the char normalizer has to compose.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\title{Author-Year References Without Hyperlinks}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+Attention mechanisms \cite{bahdanau2015neural,vaswani2017attention} and pre-training
+\cite{devlin2019bert} changed language processing. Optimisation \cite{kingma2015adam}
+and deep residual networks \cite{he2016deep} are standard. Classic results include
+\cite{shannon1948mathematical} and \cite{fellegi1969theory}. Names with diacritics appear
+in \cite{mueller2020robust} and \cite{nguyen2018accent}. See also \cite{knuth1984literate}.
+\lipsum[1-3]
+\bibliographystyle{apalike}
+\bibliography{refs}
+\end{document}

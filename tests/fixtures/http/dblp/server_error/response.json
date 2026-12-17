@@ -1,0 +1,11 @@
+{
+  "body_file": "body.html",
+  "headers": [
+    [
+      "content-type",
+      "text/html; charset=iso-8859-1"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:51:04Z",
+  "status": 503
+}

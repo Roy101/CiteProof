@@ -1,0 +1,72 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{lecun2015deep}
+Y.~LeCun, Y.~Bengio, G.~Hinton, Deep learning, Nature 521~(7553) (2015)
+  436--444.
+\newblock \href {https://doi.org/10.1038/nature14539}
+  {\path{doi:10.1038/nature14539}}.
+
+\bibitem{he2016deep}
+K.~He, X.~Zhang, S.~Ren, J.~Sun, Deep residual learning for image recognition,
+  in: 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+  2016, pp. 770--778.
+\newblock \href {https://doi.org/10.1109/CVPR.2016.90}
+  {\path{doi:10.1109/CVPR.2016.90}}.
+
+\bibitem{jumper2021highly}
+J.~Jumper, R.~Evans, A.~Pritzel, T.~Green, M.~Figurnov, et~al., Highly accurate
+  protein structure prediction with {AlphaFold}, Nature 596~(7873) (2021)
+  583--589.
+\newblock \href {https://doi.org/10.1038/s41586-021-03819-2}
+  {\path{doi:10.1038/s41586-021-03819-2}}.
+
+\bibitem{hochreiter1997long}
+S.~Hochreiter, J.~Schmidhuber, Long short-term memory, Neural Computation 9~(8)
+  (1997) 1735--1780.
+\newblock \href {https://doi.org/10.1162/neco.1997.9.8.1735}
+  {\path{doi:10.1162/neco.1997.9.8.1735}}.
+
+\bibitem{shannon1948mathematical}
+C.~E. Shannon, A mathematical theory of communication, Bell System Technical
+  Journal 27~(3) (1948) 379--423.
+\newblock \href {https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+  {\path{doi:10.1002/j.1538-7305.1948.tb01338.x}}.
+
+\bibitem{fellegi1969theory}
+I.~P. Fellegi, A.~B. Sunter, A theory for record linkage, Journal of the
+  American Statistical Association 64~(328) (1969) 1183--1210.
+\newblock \href {https://doi.org/10.1080/01621459.1969.10501049}
+  {\path{doi:10.1080/01621459.1969.10501049}}.
+
+\bibitem{ioannidis2005why}
+J.~P.~A. Ioannidis, Why most published research findings are false, PLoS
+  Medicine 2~(8) (2005) e124.
+\newblock \href {https://doi.org/10.1371/journal.pmed.0020124}
+  {\path{doi:10.1371/journal.pmed.0020124}}.
+
+\bibitem{wilkinson2016fair}
+M.~D. Wilkinson, M.~Dumontier, I.~J. Aalbersberg, G.~Appleton, et~al., The
+  {FAIR} guiding principles for scientific data management and stewardship,
+  Scientific Data 3 (2016) 160018.
+\newblock \href {https://doi.org/10.1038/sdata.2016.18}
+  {\path{doi:10.1038/sdata.2016.18}}.
+
+\bibitem{devlin2019bert}
+J.~Devlin, M.-W. Chang, K.~Lee, K.~Toutanova, {BERT}: Pre-training of deep
+  bidirectional transformers for language understanding, in: Proceedings of the
+  2019 Conference of the North American Chapter of the Association for
+  Computational Linguistics: Human Language Technologies, 2019, pp. 4171--4186.
+\newblock \href {https://doi.org/10.18653/v1/N19-1423}
+  {\path{doi:10.18653/v1/N19-1423}}.
+
+\bibitem{knuth1984literate}
+D.~E. Knuth, Literate programming, The Computer Journal 27~(2) (1984) 97--111.
+\newblock \href {https://doi.org/10.1093/comjnl/27.2.97}
+  {\path{doi:10.1093/comjnl/27.2.97}}.
+
+\end{thebibliography}

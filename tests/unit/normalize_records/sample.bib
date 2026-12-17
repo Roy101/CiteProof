@@ -1,0 +1,33 @@
+% A small biblatex database exercising macros, crossref, xdata and xref.
+@string{acm = {ACM}}
+@string{procs = "Proceedings of the " # acm}
+
+@xdata{acmpub,
+  publisher = acm,
+  location  = {New York, NY, USA},
+}
+
+@inproceedings{He2016,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  pages     = {770--778},
+  crossref  = {cvpr2016},
+  doi       = {10.1109/CVPR.2016.90},
+}
+
+@proceedings{cvpr2016,
+  title     = procs # { Conference on Computer Vision},
+  year      = 2016,
+  month     = jun,
+  editor    = {Doe, Jane},
+  xdata     = {acmpub},
+  doi       = {10.1109/cvpr.2016},
+}
+
+@article{Knuth84,
+  author  = {Knuth, Donald E.},
+  title   = {Literate Programming},
+  journal = compj,
+  year    = {1984},
+  xref    = {missingkey},
+}

@@ -1,0 +1,43 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "query.bibliographic",
+      "Qxzjvwpq Fzzkrqlm Vbnqwz"
+    ],
+    [
+      "rows",
+      "10"
+    ],
+    [
+      "select",
+      "DOI,ISBN,ISSN,article-number,author,container-title,issue,issued,page,posted,published,published-online,published-print,publisher,relation,short-container-title,subtitle,title,type,update-to,updated-by,volume"
+    ]
+  ],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "crossref",
+      "title": "Qxzjvwpq Fzzkrqlm Vbnqwz",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "d8f0671c47b584b0b5a2c0ef55eca4c886ab4e43001a3f110da92f079329ade4",
+  "sanitized_url": "https://api.crossref.org/works?query.bibliographic=Qxzjvwpq+Fzzkrqlm+Vbnqwz&rows=10&select=DOI%2CISBN%2CISSN%2Carticle-number%2Cauthor%2Ccontainer-title%2Cissue%2Cissued%2Cpage%2Cposted%2Cpublished%2Cpublished-online%2Cpublished-print%2Cpublisher%2Crelation%2Cshort-container-title%2Csubtitle%2Ctitle%2Ctype%2Cupdate-to%2Cupdated-by%2Cvolume",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works"
+}

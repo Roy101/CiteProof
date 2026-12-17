@@ -1,0 +1,28 @@
+% biblatex authoryear style processed by biber (.bcf and biblatex .bbl), with hyperref and
+% Unicode names, including Greek and CJK.
+\documentclass[11pt]{article}
+\usepackage[LGR,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textalpha}
+\usepackage{CJKutf8}
+\usepackage{lipsum}
+\usepackage[style=authoryear,backend=biber,maxcitenames=2,maxbibnames=10]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\addbibresource{unicode.bib}
+\title{Author-Year References with biblatex}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\begin{CJK}{UTF8}{gbsn}
+\maketitle
+\section{Introduction}
+Multilingual records are discussed by \textcite{mueller2020robust} and \textcite{papadopoulos2019greek}.
+Chinese references \parencite{wang2021cjk} and diacritics \parencite{oeztuerk2022diacritics}
+also occur. Recurrent networks \parencite{hochreiter1997long} and attention
+\parencite{vaswani2017attention} are cited for comparison.
+\lipsum[1-3]
+\printbibliography
+\end{CJK}
+\end{document}

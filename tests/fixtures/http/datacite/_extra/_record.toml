@@ -1,0 +1,18 @@
+# Recording spec for DataCite fixtures outside the conformance directory:
+# search(..., arxiv_only=True), which the shared conformance suite cannot invoke.
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/datacite/_extra/_record.toml --overwrite
+provider = "datacite"
+output = "tests/fixtures/http/datacite/_extra"
+min_interval_ms = 1500
+max_requests = 2
+
+[[case]]
+name = "search_arxiv_only"
+kind = "search_found"
+expect = "found"
+note = "Preprint search restricted to arXiv (client-id=arxiv.content, note 04 section 3.4)."
+[case.request]
+url = "https://api.datacite.org/dois"
+params = [["query", "titles.title:\"Attention Is All You Need\""], ["page[size]", "10"], ["client-id", "arxiv.content"]]
+headers = [["accept", "application/json"]]
+queries = [{ title = "Attention Is All You Need" }]

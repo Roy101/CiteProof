@@ -1,0 +1,11 @@
+{
+  "body_file": "body.xml",
+  "headers": [
+    [
+      "content-type",
+      "application/atom+xml; charset=utf-8"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:48:58Z",
+  "status": 500
+}

@@ -1,0 +1,22 @@
+# Metric definition: docs/STATISTICS.md, metric `citation_occurrence_count`.
+key: citation_occurrence_count
+name: "Citation occurrences"
+version: 1.0.0
+unit: citation
+kind: count
+populations:
+  - original_entries
+definition: >-
+  Number of counted in-text citation occurrences: the occurrences of the counting source (the
+  first of latex_command, hyperref_link, pdf_text, aux, bcf with any occurrence), without \nocite.
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    |O_c|, the counted occurrences.
+applicability: >-
+  Citation data is available (a manuscript, .aux or .bcf input). Otherwise the count is omitted
+  and the diagnostic stats.no_citation_data is emitted.
+missing_data_policy: >-
+  Occurrences that resolve to no record are still counted here (CP-COV-001 reports them).
+evidence_dependency: "none"

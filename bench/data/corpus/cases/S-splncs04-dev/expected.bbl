@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{arnould2019zqmk}
+Arnould, G.: La sociologie est d{\'e}finitivement un sport de combat: {\`A} propos de : Marc joly, apr{\`e}s la philosophie. histoire et {\'e}pist{\'e}mologie de la sociologie europ{\'e}enne, paris, {CNRS}, coll. {\guillemotleft} interd{\'e}pendances {\guillemotright}, 2020. Lectures  (2019). \doi{10.4000/lectures.42523}
+
+\bibitem{cheng2016nvco}
+Cheng, X., Miao, C., Zhao, L.: Global well-posedness and scattering for nonlinear schr{\"o}dinger equations with combined nonlinearities in the radial case. Journal of Differential Equations  \textbf{261}(6),  2881--2934 (2016). \doi{10.1016/j.jde.2016.04.031}
+
+\bibitem{dang2018otox}
+Dang, Q., Coustaty, M., Luqman, M., Ogier, J., Tran, C.: {SSKSRIF}: Scale and rotation invariant features based on spatial space of keypoints for camera-based information spotting. In: 2018 International Conference on Content-Based Multimedia Indexing (CBMI). pp.~1--6. IEEE (2018). \doi{10.1109/cbmi.2018.8516532}
+
+\bibitem{hagemann2021c66b}
+Hagemann, A., Knorr, M., Janssen, H., Stiller, C.: Inferring bias and uncertainty in camera calibration. International Journal of Computer Vision  \textbf{130}(1),  17--32 (2021). \doi{10.1007/s11263-021-01528-x}
+
+\bibitem{kwon20257cpq}
+Kwon, M., Ko, J., Kim, K., Kim, J.: Preference distillation via value based reinforcement learning. In: Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025 (2025)
+
+\bibitem{monfared2020e5qr}
+Monfared, S.K., Hajihassani, O., Kiarostami, M.S., Zanjani, S.M., Rahmati, D., Gorgin, S.: {BSRNG}: A high throughput parallel {BitSliced} approach for random number generators. In: 49th International Conference on Parallel Processing - ICPP : Workshops. pp. 1--10. ACM (2020). \doi{10.1145/3409390.3409402}
+
+\bibitem{peschel2020tnot}
+Peschel, S., M{\"u}ller, C.L., von Mutius, E., Boulesteix, A.L., Depner, M.: {NetCoMi}: network construction and comparison for microbiome data in r. Briefings in Bioinformatics  \textbf{22}(4),  bbaa290 (2020). \doi{10.1093/bib/bbaa290}
+
+\bibitem{piresdeoliveira2017csxd}
+{Pires de Oliveira}, R., Martins, J.: Preliminary remarks on the nominal phrase in cape verdean: The semantics of bare nouns cross-linguistically. Glossa: a journal of general linguistics  \textbf{2}(1) (2017). \doi{10.5334/gjgl.157}
+
+\bibitem{saito2022cewm}
+Saito, Y., Ueda, Y., Shindo, T., Kurata, Y., Kanazawa, S., Kobayashi, W., Ishikawa, M.: Vertical-coupling mirror array for {InP}-{PIC} wafer-level optical i/o with > 100-nm wavelength bandwidth. In: 2022 27th OptoElectronics and Communications Conference (OECC) and 2022 International Conference on Photonics in Switching and Computing (PSC). pp.~1--4. IEEE (2022). \doi{10.23919/oecc/psc53152.2022.9850211}
+
+\bibitem{saran2015qzx7}
+Saran, J., Pushkarna, N., Tiwari, R.: Recurrence relations for single and product moments of dual generalized order statistics from a general class of distributions. Journal of Statistical Theory and Applications  \textbf{14}(2), ~123 (2015). \doi{10.2991/jsta.2015.14.2.2}
+
+\bibitem{sundar2016wx7d}
+Sundar, K., Rathinam, S.: Multiple depot ring star problem: a polyhedral study and an exact algorithm. Journal of Global Optimization  \textbf{67}(3),  527--551 (2016). \doi{10.1007/s10898-016-0431-7}
+
+\bibitem{vanhuy2017t252}
+{Van Huy}, L., Long, P., O'Connor, A., Tuyen, P.D.: The development and measurement of a customer satisfaction index (e-{CSI}) in electronic banking: An application to the central vietnam region. International Journal of Strategic Decision Sciences  \textbf{8}(3),  45--58 (2017). \doi{10.4018/ijsds.2017070102}
+
+\bibitem{wen2014l5t3}
+Wen, D., Ershun, P., Ying, W., Wenzhu, L.: An economic production quantity model for a deteriorating system integrated with predictive maintenance strategy. Journal of Intelligent Manufacturing  \textbf{27}(6),  1323--1333 (2014). \doi{10.1007/s10845-014-0954-z}
+
+\bibitem{willenbrock20146exg}
+Willenbrock, S., Zhang, C.: Effective field theory beyond the standard model. Annual Review of Nuclear and Particle Science  \textbf{64}(1),  83--100 (2014). \doi{10.1146/annurev-nucl-102313-025623}
+
+\bibitem{xu2009n3xn}
+Xu, K., Liu, Y., Tang, R., Zuo, J., Zhu, J., Tang, C.: A novel method for real parameter optimization based on gene expression programming. Applied Soft Computing  \textbf{9}(2),  725--737 (2009). \doi{10.1016/j.asoc.2008.09.007}
+
+\end{thebibliography}

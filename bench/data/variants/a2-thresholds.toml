@@ -1,0 +1,51 @@
+# A2: thresholds (EVALUATION.md section 7.1). One variant per non-default level; the curves
+# are read on the validation split only (section 7.2 rule 3).
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "matching.upper"
+levels = [8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000]
+default = 12000
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "matching.lower"
+levels = [2000, 3000, 4000, 5000, 6000, 7000, 8000]
+default = 4000
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "matching.ambiguity_margin"
+levels = [0, 1000, 2000, 4000]
+default = 2000
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "matching.title_similar"
+levels = [0.80, 0.85, 0.90]
+default = 0.85
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "verdict.min_reachable_providers_for_fabrication"
+levels = [2, 3]
+default = 2
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "verdict.min_strong_signal_groups"
+levels = [2, 3]
+default = 2
+
+[[grid]]
+kind = "set_levels"
+ablation = "A2"
+key = "verdict.allow_likely_fabricated"
+levels = [true, false]
+default = true

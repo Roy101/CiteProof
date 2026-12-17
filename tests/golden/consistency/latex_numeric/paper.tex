@@ -1,0 +1,23 @@
+% Planted list problems in a hand-written numeric thebibliography: a reference first cited
+% out of sequence, a skipped number and a label used twice.
+\documentclass{article}
+\begin{document}
+Residual learning \cite{he2016deep} improved on earlier deep networks \cite{lecun2015deep}.
+Attention models \cite{vaswani2017attention} and the Adam optimizer \cite{kingma2015adam}
+are discussed together with information theory \cite{shannon1948mathematical}.
+\bibliographystyle{unsrt}
+\begin{thebibliography}{9}
+\bibitem[1]{lecun2015deep} Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning.
+  \emph{Nature}, 521:436--444, 2015.
+\bibitem[2]{he2016deep} Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual
+  learning for image recognition. In \emph{Proceedings of the IEEE Conference on Computer Vision
+  and Pattern Recognition}, pages 770--778, 2016.
+\bibitem[4]{vaswani2017attention} Ashish Vaswani, Noam Shazeer, Niki Parmar, and Jakob
+  Uszkoreit. Attention is all you need. In \emph{Advances in Neural Information Processing
+  Systems}, pages 5998--6008, 2017.
+\bibitem[5]{kingma2015adam} Diederik P. Kingma and Jimmy Ba. Adam: A method for stochastic
+  optimization. In \emph{International Conference on Learning Representations}, 2015.
+\bibitem[5]{shannon1948mathematical} Claude E. Shannon. A mathematical theory of
+  communication. \emph{Bell System Technical Journal}, 27:379--423, 1948.
+\end{thebibliography}
+\end{document}

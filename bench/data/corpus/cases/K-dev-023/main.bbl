@@ -1,0 +1,107 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahmad et~al.(2015)Ahmad, Ibrahim, Jamil, Hanafi, Nasir, Rahman, Masdar, Sherwani, Hat, Shamsudin, and Ramin]{ahmad2015e4qc}
+M.~K.~I. Ahmad, B.~S. K.~K. Ibrahim, M.~M.~A. Jamil, D.~Hanafi, N.~H.~M. Nasir, K.~A.~A. Rahman, A.~Masdar, F.~Sherwani, M.~K. Hat, A.~U. Shamsudin, and N.~F. Ramin.
+\newblock Preliminary approach of {FES}-cycling framework model development for spinal cord injury application: Part 1.
+\newblock In \emph{2015 10th Asian Control Conference (ASCC)}, pages 1--5. IEEE, 2015.
+\newblock \doi{10.1109/ascc.2015.7244866}.
+
+\bibitem[Alhawari and Talet(2011)]{alhawari2011cubu}
+S.~Alhawari and A.~N. Talet.
+\newblock Ethical decision making with information systems students: An exploratory study.
+\newblock \emph{International Journal of Cyber Ethics in Education}, 1\penalty0 (2):\penalty0 41--53, 2011.
+\newblock \doi{10.4018/ijcee.2011040104}.
+
+\bibitem[Balkanski et~al.(2025)Balkanski, DeFilippis, Gkatzelis, and Tan]{balkanski2025533v}
+E.~Balkanski, N.~DeFilippis, V.~Gkatzelis, and X.~Tan.
+\newblock Procurement auctions with predictions: Improved frugality for facility location.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Brauer and van~den Driessche(2001)]{brauer2001vbro}
+F.~Brauer and P.~van~den Driessche.
+\newblock Models for transmission of disease with immigration of infectives.
+\newblock \emph{Mathematical Biosciences}, 171\penalty0 (2):\penalty0 143--154, 2001.
+\newblock \doi{10.1016/s0025-5564(01)00057-8}.
+
+\bibitem[Chaccour et~al.(2016)Chaccour, Aubin, Merghem, Oudar, Khadour, Chatellier, and Bouchoule]{chaccour2016wm2v}
+L.~Chaccour, G.~Aubin, K.~Merghem, J.-L. Oudar, A.~Khadour, P.~Chatellier, and S.~Bouchoule.
+\newblock Dual-frequency {VECSEL} at telecom wavelength for sensing applications.
+\newblock In \emph{Proceedings of the 13th International Joint Conference on e-Business and Telecommunications}, pages 53--58. SCITEPRESS - Science and Technology Publications, 2016.
+\newblock \doi{10.5220/0005965200530058}.
+
+\bibitem[Dowdle(1998)]{dowdle199835rk}
+W.~R. Dowdle.
+\newblock The principles of disease elimination and eradication.
+\newblock \emph{Bulletin of the World Health Organization}, 76 Suppl 2\penalty0 (Suppl 2):\penalty0 22--25, 1998.
+
+\bibitem[Hamdaoui and Shin(2008)]{hamdaoui2008gjgq}
+B.~Hamdaoui and K.~G. Shin.
+\newblock {OS}-{MAC}: An efficient {MAC} protocol for spectrum-agile wireless networks.
+\newblock \emph{IEEE Transactions on Mobile Computing}, 7\penalty0 (8):\penalty0 915--930, 2008.
+\newblock \doi{10.1109/tmc.2007.70758}.
+
+\bibitem[Johar and Sirgy(1991)]{johar1991vh6n}
+J.~S. Johar and M.~J. Sirgy.
+\newblock Value-expressive versus utilitarian advertising appeals: When and why to use which appeal.
+\newblock \emph{Journal of Advertising}, 20\penalty0 (3):\penalty0 23--33, 1991.
+\newblock \doi{10.1080/00913367.1991.10673345}.
+
+\bibitem[Liu et~al.(2023)Liu, Liu, and Sun]{liu2023fkxr}
+Z.~Liu, H.~Liu, and Y.~Sun.
+\newblock Detection and classification of malaria parasite based on improved {YOLOv5} model.
+\newblock In \emph{2023 16th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)}, pages 1--5. IEEE, 2023.
+\newblock \doi{10.1109/cisp-bmei60920.2023.10373282}.
+
+\bibitem[Malek-Hosseini et~al.(2018)Malek-Hosseini, Jafarian, Nikeghbalian, Poustchi, Lankarani, {Nasiri Toosi}, Salahi, Dehghani, Eshraghian, Sharafkhah, et~al.]{malekhosseini2018glfc}
+S.~A. Malek-Hosseini, A.~Jafarian, S.~Nikeghbalian, H.~Poustchi, K.~B. Lankarani, M.~{Nasiri Toosi}, H.~Salahi, M.~Dehghani, A.~Eshraghian, M.~Sharafkhah, et~al.
+\newblock Liver transplantation status in iran: A multi-center report on the main transplant indicators and survival rates.
+\newblock \emph{Archives of Iranian medicine}, 21\penalty0 (7):\penalty0 275--282, 2018.
+
+\bibitem[Servi and Garvey(2017)]{servi2017csf5}
+L.~D. Servi and P.~R. Garvey.
+\newblock Deriving global criticality conditions from local dependencies using functional dependency network analysis ({FDNA}).
+\newblock \emph{Systems Engineering}, 20\penalty0 (4):\penalty0 297--306, 2017.
+\newblock \doi{10.1002/sys.21394}.
+
+\bibitem[Simmons et~al.(2020)Simmons, Silva, Cotton, Sofotasios, Yoo, and Yacoub]{simmons2020iai5}
+N.~Simmons, C.~R. N.~D. Silva, S.~L. Cotton, P.~C. Sofotasios, S.~K. Yoo, and M.~D. Yacoub.
+\newblock On shadowing the {\ensuremath{\kappa}}-{\ensuremath{\mu}} fading model.
+\newblock \emph{IEEE Access}, 8:\penalty0 120513--120536, 2020.
+\newblock \doi{10.1109/access.2020.3005527}.
+
+\bibitem[Soliman and Leon-Garcia(2016)]{soliman2016y3sj}
+H.~M. Soliman and A.~Leon-Garcia.
+\newblock Qos-aware frequency-space network slicing and admission control for virtual wireless networks.
+\newblock In \emph{2016 IEEE Global Communications Conference (GLOBECOM)}, pages 1--6. IEEE, 2016.
+\newblock \doi{10.1109/glocom.2016.7842187}.
+
+\bibitem[van Duijsen and Zuidervliet(2022)]{vanduijsen20226ndm}
+P.~J. van Duijsen and D.~C. Zuidervliet.
+\newblock Structuring a switched mode power supply course, part i: Lectures.
+\newblock In \emph{2022 45th Jubilee International Convention on Information, Communication and Electronic Technology (MIPRO)}, pages 1319--1324. IEEE, 2022.
+\newblock \doi{10.23919/mipro55190.2022.9803707}.
+
+\bibitem[Vargas et~al.(2007)Vargas, Piccoli, Benfica, de~Alecrim~Jr., and Moraes]{vargas2007mabg}
+F.~Vargas, L.~Piccoli, J.~Benfica, A.~A. de~Alecrim~Jr., and M.~Moraes.
+\newblock Time-sensitive control-flow checking for multitask operating system-based {SoCs}.
+\newblock In \emph{13th IEEE International On-Line Testing Symposium (IOLTS 2007)}, pages 93--100. IEEE, 2007.
+\newblock \doi{10.1109/iolts.2007.66}.
+
+\bibitem[Venkatraman et~al.(2015)Venkatraman, Dimoka, Pavlou, Vo, Hampton, Bollinger, Hershfield, Ishihara, and Winer]{venkatraman2015rntd}
+Vinod Venkatraman, Angelika Dimoka, Paul~A. Pavlou, Khoi Vo, William Hampton, Bryan Bollinger, Hal~E. Hershfield, Masakazu Ishihara, and Russell~S. Winer.
+\newblock Predicting advertising success beyond traditional measures: New insights from neurophysiological methods and market response modeling.
+\newblock \emph{Journal of Marketing Research}, 52\penalty0 (4):\penalty0 436--452, 2015.
+\newblock \doi{10.1509/jmr.13.0593}.
+
+\bibitem[Yasui et~al.(2016)Yasui, Kobayashi, Hamano, Kondo, Izumi, Saito, and Tokunaga]{yasui201626v4}
+C.~Yasui, N.~Kobayashi, S.~Hamano, S.~Kondo, N.~Izumi, M.~Saito, and A.~T. Tokunaga.
+\newblock {HERBIG} ae/be {CANDIDATE} {STARS} {IN} {THE} {INNERMOST} {GALACTIC} {DISK}: {QUARTET} {CLUSTER}.
+\newblock \emph{The Astrophysical Journal}, 817\penalty0 (2):\penalty0 181, 2016.
+\newblock \doi{10.3847/0004-637x/817/2/181}.
+
+\end{thebibliography}

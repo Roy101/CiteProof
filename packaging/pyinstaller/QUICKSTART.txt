@@ -1,0 +1,112 @@
+CiteProof - quick start
+=======================
+
+CiteProof checks the references of a paper against the scholarly registries
+(Crossref, DataCite, OpenAlex, PubMed and others). This folder is the complete
+program: you do not need to install Python or anything else.
+
+
+Start CiteProof
+---------------
+
+Windows
+  1. Unzip the download (right-click it, then "Extract All").
+  2. Open the extracted folder, then the "citeproof-...-windows-x64" folder
+     inside it, and double-click "citeproof.exe".
+  Do not start citeproof.exe from inside the zip file without extracting it:
+  it needs the "_internal" folder next to it.
+
+macOS (15 or later)
+  1. Double-click the download to unzip it.
+  2. Open the folder and double-click "citeproof".
+  3. The first time, macOS says it cannot check the developer: see "The first
+     start" below (System Settings > Privacy & Security > Open Anyway).
+
+Linux
+  1. Unpack the download:  tar -xzf citeproof-*-linux-x64.tar.gz
+  2. In a terminal, run:   ./citeproof-*-linux-x64/citeproof
+
+A small window opens that shows the address of CiteProof, for example
+http://127.0.0.1:52817/, and CiteProof opens in your web browser. If the browser
+does not open by itself, copy that address into it.
+
+CiteProof runs on your own computer. Only this computer can reach that address,
+and your files stay here: the registries only receive what is needed to look up
+a reference (a DOI, or a title with author surnames and a year).
+
+
+Stop CiteProof
+--------------
+
+Close the window, or click into it and press Ctrl+C.
+
+
+The first start: security messages
+----------------------------------
+
+This program is not signed with a paid developer certificate, so the first
+time you open it your computer may ask you to confirm. This is normal for
+programs downloaded outside an app store. Check that you downloaded it from
+the project's release page and, if you like, compare its checksum with the
+SHA256SUMS file published next to it.
+
+Windows ("Windows protected your PC")
+  Click "More info", then "Run anyway". Windows remembers this choice.
+
+macOS ("Apple could not verify citeproof is free of malware")
+  1. Double-click "citeproof" once and choose "Done" in the message.
+  2. Open System Settings > Privacy & Security, scroll down to the message
+     about "citeproof" and click "Open Anyway", then confirm with your
+     password. macOS remembers this choice.
+  (Since macOS 15, right-click > "Open" no longer skips this check.)
+  If macOS asks again about other files in the folder, or you prefer a
+  terminal, this approves the whole folder at once (run it in Terminal, in
+  the folder that holds the unzipped download):
+      xattr -dr com.apple.quarantine citeproof-*-macos-*
+
+Linux
+  No confirmation is needed. If the program does not start, make it
+  executable once:  chmod +x citeproof-*-linux-x64/citeproof
+
+
+Use it from a terminal (optional)
+---------------------------------
+
+The same program is also the full command-line tool. It is not on your PATH,
+so start it from its own folder:
+
+  Linux and macOS: open a terminal in the folder (macOS: right-click the
+  folder in the Finder > Services > New Terminal at Folder), then run
+
+    ./citeproof --help
+    ./citeproof check /path/to/refs.bib
+    ./citeproof check /path/to/paper.tex --format html
+
+  Windows: open the folder in File Explorer, click the address bar, type
+  powershell and press Enter, then run
+
+    .\citeproof.exe --help
+    .\citeproof.exe check C:\path\to\refs.bib
+
+With no arguments it starts the web interface as described above. To start it
+without opening a browser (for example on a server without a desktop), set the
+environment variable CITEPROOF_NO_BROWSER=1; on Linux it never opens a browser
+when no desktop is running (no DISPLAY or WAYLAND_DISPLAY) and prints the
+address instead.
+
+
+What is not included
+--------------------
+
+Checking a bibliography against a BibTeX style (.bst) needs TeX Live. If TeX
+Live is installed, CiteProof uses it; otherwise those checks are reported as
+"unavailable" and everything else works. On Linux and macOS, style engines run
+in an operating-system sandbox where one is available.
+
+
+Licence
+-------
+
+CiteProof is free software under the MIT licence (LICENSE.txt). It includes
+third-party libraries and data under their own licences; their licence texts
+are in the _internal folder next to each library.

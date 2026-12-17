@@ -1,0 +1,25 @@
+% biblatex database with xdata and crossref inheritance
+@xdata{pubdata,
+  publisher = {Springer},
+  location  = {Berlin},
+}
+
+@proceedings{cvpr2016,
+  title     = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+  date      = {2016-06},
+  xdata     = {pubdata},
+}
+
+@inproceedings{he2016deep,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  crossref  = {cvpr2016},
+  pages     = {770--778},
+}
+
+@inproceedings{orphan2020,
+  author   = {Doe, Jane},
+  title    = {A Paper Whose Parent Is Missing},
+  crossref = {missing-parent},
+  xdata    = {pubdata, otherdata},
+}

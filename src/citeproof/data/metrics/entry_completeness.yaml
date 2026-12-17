@@ -1,0 +1,31 @@
+# Metric definition: docs/STATISTICS.md, metric `entry_completeness`.
+key: entry_completeness
+name: "Complete entries"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of applicable subjects whose required fields are all satisfied.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Subjects with every requirement satisfied.
+denominator:
+  id: B
+  description: >-
+    Applicable subjects without an undetermined requirement.
+applicability: >-
+  As for field_completeness.
+missing_data_policy: >-
+  A subject with an undetermined requirement and no unsatisfied one is counted in
+  excluded_unknown. A subject with an unsatisfied requirement is incomplete regardless of
+  undetermined ones.
+evidence_dependency: "required-field table of the bibtex.required_fields check (CP-SYN-004)"
+iso25012_characteristic: completeness
+stratified_by:
+  - entry_type
+emits_total: true

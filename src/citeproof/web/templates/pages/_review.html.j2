@@ -1,0 +1,35 @@
+{#- Building blocks of the review pages: links to references and to evidence inside the web UI. -#}
+{% import "pages/_findings.html.j2" as findings %}
+
+{#- A report reference (RecordRef) as a link to its web page, or plain text. -#}
+{% macro ref(item, run_id) -%}
+{% if item is none -%}
+<span class="muted">none</span>
+{%- else -%}
+{{ findings.web_ref(item, run_id) }}
+{%- endif %}
+{%- endmacro %}
+
+{#- Evidence references as links to the evidence page of this run (provider and short id). -#}
+{% macro evidence(refs, run_id, linked=true) -%}
+{% if not refs -%}
+<span class="muted">none</span>
+{%- else -%}
+{% for r in refs | unique(attribute="evidence_id") -%}
+{% if not loop.first %}, {% endif -%}
+{% if linked -%}
+<a class="mono" href="/evidence/{{ r.evidence_id }}?run={{ run_id | urlencode }}" title="Evidence {{ r.evidence_id }}">{{ r.provider }}:{{ r.evidence_id[:12] }}</a>
+{%- else -%}
+<span class="mono" title="{{ r.evidence_id }}">{{ r.provider }}:{{ r.evidence_id[:12] }}</span>
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+{%- endmacro %}
+
+{#- Counts written as a sentence; items with a count of 0 are named once at the end. pairs is a
+list of (label, count); zero_text starts the sentence of the empty ones ("No"). -#}
+{% macro counts_line(pairs, zero_text="None") -%}
+{% set nonzero = pairs | selectattr("1") | list %}
+{% set zero = pairs | rejectattr("1") | list %}
+{% for label, n in nonzero %}{% if not loop.first %}, {% endif %}<strong>{{ n }}</strong> {{ label }}{% endfor %}{% if nonzero and zero %}. {% endif %}{% if zero %}<span class="muted">{{ zero_text }}: {{ zero | map(attribute="0") | join(", ") }}</span>{% endif %}.
+{%- endmacro %}

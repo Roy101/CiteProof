@@ -1,0 +1,524 @@
+/* CiteProof website: additions to citeproof.css (the visual system of the report, the web
+ * interface and the browser edition) for the documentation pages.
+ *
+ * The same tokens and the same layout: a graphite bar with the current page underlined in
+ * blue, one strict left edge, a thick graphite rule above every section, dense tables with a
+ * graphite head rule. Blue (--accent) only marks links, the primary action, the focus ring and
+ * the current page. Every colour is a token of citeproof.css (no colour literals here), so
+ * scripts/check_contrast.py checks this file with the same values. Radius at most 4px, flat
+ * fills, no shadows, no motion. The fonts come from fonts.css (a separate file, so the page
+ * for a missing address can inline these rules and fall back to the system fonts).
+ */
+
+/* ---------------------------------------------------------------- header and navigation */
+.site-header {
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-header .product {
+  display: flex;
+  align-items: center;
+}
+
+.topnav {
+  display: flex;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the header is the graphite bar of citeproof.css: white links, the current page underlined */
+.site-header .topnav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 10px;
+  font-weight: 500;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  text-decoration: none;
+  border-top: var(--rule-strong) solid transparent;
+  border-bottom: var(--rule-strong) solid transparent;
+}
+
+.site-header .topnav a:hover {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-bottom-color: var(--bar-muted);
+}
+
+.site-header .topnav a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--bar-accent);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* the link to the browser edition in the bar: a white outline, so the landing page keeps a
+   single blue primary action */
+.site-header .button.primary {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-color: var(--bar-muted);
+}
+
+.site-header .button.primary:hover {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-color: var(--bar-text);
+}
+
+.site-footer p {
+  max-width: 880px;
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------- contents column */
+.toc-title {
+  margin: 0 0 6px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toc .count {
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------------- page column */
+.doc {
+  max-width: 880px;
+}
+
+.doc.wide {
+  max-width: 1280px;
+}
+
+.landing {
+  max-width: 1040px;
+}
+
+.doc h1 {
+  margin-bottom: 12px;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+/* every second-level heading of a page starts a section: the thick graphite rule */
+.doc h2 {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+  scroll-margin-top: 8px;
+}
+
+.doc .section > h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc .section {
+  margin-top: 40px;
+}
+
+.doc h3 {
+  margin-top: 24px;
+}
+
+.doc ul,
+.doc ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.doc li {
+  margin: 2px 0;
+}
+
+.doc li > p {
+  margin: 0 0 4px;
+}
+
+.doc pre {
+  margin: 0 0 12px;
+  white-space: pre;
+  overflow-wrap: normal;
+  border-left: var(--rule) solid var(--ink);
+}
+
+.doc li > pre {
+  margin-top: 4px;
+}
+
+.doc code {
+  padding: 0 4px;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 721px) {
+  .doc p code,
+  .doc li code,
+  .doc td code {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .doc code {
+    overflow-wrap: anywhere;
+  }
+}
+
+.doc pre code,
+.doc th code,
+.badge code {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.doc blockquote {
+  margin: 0 0 12px;
+  padding: 4px 0 4px 16px;
+  color: var(--ink);
+  border-left: var(--rule-strong) solid var(--hairline);
+}
+
+.center {
+  text-align: center;
+}
+
+.small {
+  font-size: var(--text-xs);
+}
+
+.lead {
+  max-width: 72ch;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.meta {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------- landing page */
+.intro {
+  margin: 16px 0 48px;
+  padding: 0;
+}
+
+/* the one display heading of the site: wide Archivo, held to the display width token */
+.intro h1 {
+  max-width: 24ch;
+  text-wrap: balance;
+  margin-bottom: 16px;
+  font-size: 44px;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.intro .lead {
+  max-width: 68ch;
+  margin-bottom: 24px;
+  font-size: 17px;
+}
+
+.checklist {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.checklist li {
+  margin: 4px 0;
+}
+
+/* a neutral notice: a slate band, the text stays graphite */
+.notice {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border-left: var(--rule-strong) solid var(--slate);
+  border-radius: 0;
+}
+
+/* the four promises: a graphite rule over each column, no boxes */
+.grid > .panel {
+  flex-basis: 220px;
+  min-width: 220px;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.panel > h3 {
+  margin-bottom: 6px;
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- link buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.button.small {
+  min-height: 28px;
+  padding: 2px 12px;
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- rule and metric tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* six columns stay readable on a phone: the table scrolls inside its wrapper instead */
+table.providers {
+  min-width: 640px;
+}
+
+table.editions th[scope="row"] {
+  font-weight: 700;
+}
+
+table.rules {
+  table-layout: fixed;
+}
+
+table.rules col.c-rule {
+  width: 210px;
+}
+
+table.rules col.c-severity {
+  width: 92px;
+}
+
+table.rules col.c-evidence {
+  width: 180px;
+}
+
+table.rules col.c-correction {
+  width: 220px;
+}
+
+table.rules th[scope="row"] {
+  min-width: 150px;
+  vertical-align: top;
+}
+
+table.rules td {
+  vertical-align: top;
+}
+
+table.rules tr:target > th,
+table.rules tr:target > td {
+  background-color: var(--surface-strong);
+}
+
+.metric dl.facts {
+  grid-template-columns: 180px 1fr;
+}
+
+/* ---------------------------------------------------------------- narrow windows */
+@media (max-width: 720px) {
+  .site-footer {
+    padding: 12px;
+  }
+
+  main {
+    padding: 12px 12px 32px;
+  }
+
+  .site-header {
+    padding: 0 12px;
+  }
+
+  /* the pages wrap onto a second row under the bar, so every page name stays visible */
+  .topnav {
+    order: 3;
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+  }
+
+  .topnav ul {
+    flex-wrap: wrap;
+    padding: 0 12px;
+  }
+
+  .site-header .topnav a {
+    min-height: 36px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .topnav li:first-child a {
+    padding-left: 0;
+  }
+
+  .header-meta {
+    margin-left: auto;
+  }
+
+  .toc {
+    padding: 8px 12px;
+  }
+
+  .doc h1 {
+    font-size: 24px;
+  }
+
+  .intro h1 {
+    font-size: 30px;
+  }
+
+  .intro .lead {
+    font-size: var(--text-md);
+  }
+
+  .metric dl.facts {
+    grid-template-columns: 1fr;
+  }
+
+  .metric dl.facts dd {
+    margin-bottom: 6px;
+  }
+
+  .actions .button {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .button.small {
+    flex: none;
+  }
+
+  /* each edition of the landing page becomes a block with labelled lines */
+  table.editions thead {
+    display: none;
+  }
+
+  table.editions tbody,
+  table.editions tr,
+  table.editions th[scope="row"],
+  table.editions td {
+    display: block;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  table.editions tr {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  table.editions tbody tr:first-child {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  table.editions tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  table.editions th[scope="row"],
+  table.editions td {
+    padding: 2px 0;
+  }
+
+  table.editions td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--slate);
+  }
+
+  /* each rule becomes a block: id and severity, description, evidence, correction */
+  table.rules {
+    table-layout: auto;
+  }
+
+  table.rules colgroup,
+  table.rules thead {
+    display: none;
+  }
+
+  table.rules tbody,
+  table.rules tr,
+  table.rules th[scope="row"],
+  table.rules td {
+    display: block;
+    height: auto;
+    min-width: 0;
+    border-bottom: 0;
+  }
+
+  table.rules tr {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  table.rules tbody tr:first-child {
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  table.rules tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  table.rules th[scope="row"],
+  table.rules td {
+    padding: 2px 0;
+  }
+
+  table.rules th[scope="row"] br {
+    display: none;
+  }
+
+  table.rules th[scope="row"] .small {
+    margin-left: 8px;
+  }
+
+  table.rules td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--slate);
+  }
+}
+
+/* ---------------------------------------------------------------- footer closing line */
+.site-footer .tagline {
+  margin-top: 4px;
+}

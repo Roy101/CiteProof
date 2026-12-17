@@ -1,0 +1,4 @@
+# Check out every file byte for byte on every operating system. Test fixtures and golden
+# files contain deliberate CRLF line endings (CSV per RFC 4180, CRLF LaTeX sources), and
+# results are hashed over exact bytes, so Git must never convert line endings.
+* -text

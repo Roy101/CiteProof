@@ -1,0 +1,96 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams et~al.(2014)Adams, Gray, Demaria, Goldstein, Perez, Shulman, Martino, Wang, Jones, Saphner, et~al.]{adams2014zvda}
+S.~Adams, R.~J. Gray, S.~Demaria, L.~Goldstein, E.~A. Perez, L.~N. Shulman, S.~Martino, M.~Wang, V.~E. Jones, T.~J. Saphner, et~al.
+\newblock Prognostic value of tumor-infiltrating lymphocytes in triple-negative breast cancers from two phase {III} randomized adjuvant breast cancer trials: {ECOG} 2197 and {ECOG} 1199.
+\newblock \emph{Journal of Clinical Oncology}, 32\penalty0 (27):\penalty0 2959--2966, 2014.
+\newblock \doi{10.1200/jco.2013.55.0491}.
+
+\bibitem[Arons et~al.(2020)Arons, Hatfield, Reddy, Kimball, James, Jacobs, Taylor, Spicer, Bardossy, Oakley, et~al.]{arons2020ppwj}
+M.~M. Arons, K.~M. Hatfield, S.~C. Reddy, A.~Kimball, A.~James, J.~R. Jacobs, J.~Taylor, K.~Spicer, A.~C. Bardossy, L.~P. Oakley, et~al.
+\newblock Presymptomatic {SARS}-{CoV}-2 infections and transmission in a skilled nursing facility.
+\newblock \emph{New England Journal of Medicine}, 382\penalty0 (22):\penalty0 2081--2090, 2020.
+\newblock \doi{10.1056/nejmoa2008457}.
+
+\bibitem[Bobichon(2010)]{bobichon2010dnul}
+P.~Bobichon.
+\newblock Pol{\'e}mique antichr{\'e}tienne et th{\'e}ologie dans le sefer ha-{\textquoteleft}iqqarim de yosef albo (xve si{\`e}cle).
+\newblock \emph{Yod}, 15:\penalty0 115--143, 2010.
+\newblock \doi{10.4000/yod.673}.
+
+\bibitem[Burns et~al.(2017)Burns, Forde, and Dockrell]{burns2017lbp3}
+J.~Burns, C.~Forde, and S.~Dockrell.
+\newblock Energy expenditure of standing compared to sitting while conducting office tasks.
+\newblock \emph{Human Factors: The Journal of the Human Factors and Ergonomics Society}, 59\penalty0 (7):\penalty0 1078--1087, 2017.
+\newblock \doi{10.1177/0018720817719167}.
+
+\bibitem[Fukasawa et~al.(2018)Fukasawa, Poirrier, and Xavier]{fukasawa2018yo2n}
+R.~Fukasawa, L.~Poirrier, and {\'A}.~S. Xavier.
+\newblock Intersection cuts for single row corner relaxations.
+\newblock \emph{Mathematical Programming Computation}, 10\penalty0 (3):\penalty0 423--455, 2018.
+\newblock \doi{10.1007/s12532-018-0132-y}.
+
+\bibitem[Han et~al.(2024)Han, Shan, Shen, Xu, Yang, Li, and Li]{han2024c7zg}
+X.~Han, C.~Shan, Y.~Shen, C.~Xu, H.~Yang, X.~Li, and D.~Li.
+\newblock Training-free multi-objective diffusion model for 3d molecule generation.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Kim and Kotz(2011)]{kim2011xmei}
+M.-K. Kim and D.~Kotz.
+\newblock Identifying unusual days.
+\newblock \emph{Journal of Computing Science and Engineering}, 5\penalty0 (1):\penalty0 71--84, 2011.
+\newblock \doi{10.5626/jcse.2011.5.1.071}.
+
+\bibitem[Lederer et~al.(2018)Lederer, Lehrenfeld, and Sch{\"o}berl]{lederer20187qek}
+P.~L. Lederer, C.~Lehrenfeld, and J.~Sch{\"o}berl.
+\newblock Hybrid discontinuous galerkin methods with relaxed h(div)-conformity for incompressible flows. part i.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 56\penalty0 (4):\penalty0 2070--2094, 2018.
+\newblock \doi{10.1137/17m1138078}.
+
+\bibitem[Legaz-Garc{\'\i}a et~al.(2015)Legaz-Garc{\'\i}a, Men{\'a}rguez-Tortosa, Fern{\'a}ndez-Breis, Chute, and Tao]{legazgarcia20152xnn}
+M.~d.~C. Legaz-Garc{\'\i}a, M.~Men{\'a}rguez-Tortosa, J.~T. Fern{\'a}ndez-Breis, C.~G. Chute, and C.~Tao.
+\newblock Transformation of standardized clinical models based on {OWL} technologies: from {CEM} to {OpenEHR} archetypes.
+\newblock \emph{Journal of the American Medical Informatics Association}, 22\penalty0 (3):\penalty0 536--544, 2015.
+\newblock \doi{10.1093/jamia/ocu027}.
+
+\bibitem[Li et~al.(2008)Li, Ding, Pan, Shakhmatov, Kashentseva, Wu, Li, Soong, Chiorazzi, and Davis]{li2008vlok}
+F.~J. Li, S.~Ding, J.~Pan, M.~A. Shakhmatov, E.~Kashentseva, J.~Wu, Y.~Li, S.-j. Soong, N.~Chiorazzi, and R.~S. Davis.
+\newblock {FCRL2} expression predicts {IGHV} mutation status and clinical progression in chronic lymphocytic leukemia.
+\newblock \emph{Blood}, 112\penalty0 (1):\penalty0 179--187, 2008.
+\newblock \doi{10.1182/blood-2008-01-131359}.
+
+\bibitem[Lin et~al.(2018)Lin, Bruning, and Swarna]{lin2018s2md}
+H.-C. Lin, P.~F. Bruning, and H.~Swarna.
+\newblock Using online opinion leaders to promote the hedonic and utilitarian value of products and services.
+\newblock \emph{Business Horizons}, 61\penalty0 (3):\penalty0 431--442, 2018.
+\newblock \doi{10.1016/j.bushor.2018.01.010}.
+
+\bibitem[Liu et~al.(2006)Liu, Yang, and Cai]{liu2006c7fe}
+Y.~Liu, J.~Yang, and Z.~Cai.
+\newblock Chemical investigation on sijunzi decoction and its two major herbs panax ginseng and glycyrrhiza uralensis by {LC}/{MS}/{MS}.
+\newblock \emph{Journal of Pharmaceutical and Biomedical Analysis}, 41\penalty0 (5):\penalty0 1642--1647, 2006.
+\newblock \doi{10.1016/j.jpba.2006.02.033}.
+
+\bibitem[Papoular(2016)]{papoular20162vos}
+R.~Papoular.
+\newblock On the dissipation of the rotation energy of dust grains in interstellar magnetic fields.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 457\penalty0 (2):\penalty0 1626--1635, 2016.
+\newblock \doi{10.1093/mnras/stw020}.
+
+\bibitem[Stancova et~al.(2015)Stancova, Plhalova, Tichy, Doubkova, Marsalek, Hostovsky, and Svobodova]{stancova2015nmen}
+V.~Stancova, L.~Plhalova, F.~Tichy, V.~Doubkova, P.~Marsalek, M.~Hostovsky, and Z.~Svobodova.
+\newblock Oxidative stress indices and histopathological effects of the nonsteroidal antiinflammatory drug naproxen in adult zebrafish (danio rerio).
+\newblock \emph{Neuro endocrinology letters}, 36 Suppl 1:\penalty0 73--78, 2015.
+
+\bibitem[Wang et~al.(2019)Wang, Guan, Wu, Lv, Shen, and Ye]{wang2019au4m}
+H.~Wang, Y.~Guan, R.~Wu, X.~Lv, X.~Shen, and G.~Ye.
+\newblock {UPLC}{\textendash}q{-}{TOF}/{MS} characterization of efficacy substances on osteoblasts differentiation and function in rat serum after administration of wang{-}bi tablet.
+\newblock \emph{Biomedical Chromatography}, 33\penalty0 (10):\penalty0 e4628, 2019.
+\newblock \doi{10.1002/bmc.4628}.
+
+\end{thebibliography}

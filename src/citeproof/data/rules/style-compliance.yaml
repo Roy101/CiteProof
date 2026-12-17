@@ -1,0 +1,194 @@
+# CiteProof built-in rules: category "style" (citation style compliance), ids CP-STYLE-NNN.
+# Rendering uses official .bst styles through a real sandboxed bibtex run, or CSL through
+# pandoc citeproc / citeproc-py; when an engine is missing the comparison is reported as
+# unavailable (CP-STYLE-004), never faked. Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-STYLE-001
+    name: rendered-reference-differs
+    description: >-
+      The reference printed in the manuscript (PDF or .bbl) differs from what the selected
+      style renders from the verified entry (strict token comparison after loose text
+      normalization); the token diff is in the evidence. A numeric label that differs only
+      because the entry stands at another position of the list is not a difference of the
+      entry (the list order is judged by CP-STYLE-002 and CP-STYLE-008).
+    category: style
+    severity: warning
+    message: "The printed reference '${key}' differs from the ${style} rendering (token similarity ${ratio})."
+    preconditions:
+      equals: {ref: entry.style_compared, value: true}
+    conditions:
+      check: {name: style.rendered_diff, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bbl, pdf]
+    version: "1.1.0"
+    tags: [rendering]
+    precision: medium
+
+  - id: CP-STYLE-002
+    name: citation-order-violation
+    description: >-
+      In a numeric style whose reference list is in order of first citation (IEEE,
+      Vancouver, unsrt), a reference is first cited before a lower-numbered one.
+    category: style
+    severity: warning
+    scope: citation
+    message: "Reference [${label}] is cited for the first time out of sequence."
+    preconditions:
+      all:
+        - equals: {ref: ctx.style_class, value: numeric}
+        - equals: {ref: ctx.reference_order, value: citation}
+    conditions:
+      check: {name: style.citation_order, params: {}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [latex, pdf]
+    version: "1.0.0"
+    tags: [ordering, numeric]
+    precision: high
+
+  - id: CP-STYLE-003
+    name: field-ignored-by-style
+    description: >-
+      The entry has a field that the selected .bst does not declare in its ENTRY block, so
+      it is silently dropped from the output (common non-printing fields are ignored).
+    category: style
+    severity: info
+    message: "Field '${field}' of '${key}' is not used by style ${style}."
+    preconditions:
+      exists: ctx.style_fields
+    conditions:
+      check: {name: style.unused_field, params: {ignore: [abstract, annote, file, keywords, mendeley-tags, timestamp, owner, langid, groups]}}
+    applicable_formats: [bibtex]
+    version: "1.0.0"
+    tags: [fields]
+    precision: high
+
+  - id: CP-STYLE-004
+    name: style-engine-unavailable
+    description: >-
+      The style engine or style file needed for rendering is unavailable (bibtex/bwrap/
+      pandoc missing, style not found, sandbox refused); no style comparison was made.
+    category: style
+    severity: info
+    scope: document
+    message: "No style comparison was made: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: render.unavailable}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [rendering, engine]
+    precision: very-high
+
+  - id: CP-STYLE-005
+    name: style-field-format
+    description: >-
+      A field is written in a form the style handles badly: a literal "et al." in a name
+      list instead of "and others", a DOI stored as a resolver URL in the doi field. A
+      single-hyphen page range ("1-5") is not reported: the standard bibtex styles
+      (n.dashify) and biber print it with an en dash, and a printed hyphen is a rendered
+      difference (CP-STYLE-001).
+    category: style
+    severity: info
+    message: "Field '${field}' of '${key}': ${problem}."
+    conditions:
+      check: {name: style.field_format, params: {aspects: [et_al_literal, doi_resolver_prefix]}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.1.0"
+    tags: [formatting]
+    precision: high
+
+  - id: CP-STYLE-006
+    name: reference-numbering-gap
+    description: The printed numeric reference list skips a number.
+    category: style
+    severity: warning
+    scope: document
+    message: "The reference list skips number(s): ${detail}."
+    preconditions:
+      equals: {ref: ctx.style_class, value: numeric}
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.numbering_gap}}
+    applicable_formats: [bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [numbering, numeric]
+    precision: high
+
+  - id: CP-STYLE-007
+    name: duplicate-reference-label
+    description: Two references in the printed list carry the same label (number or author-year label without a/b suffix).
+    category: style
+    severity: error
+    scope: document
+    message: "Label ${detail} is used by more than one reference."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.duplicate_label}}
+    applicable_formats: [bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [numbering, labels]
+    precision: high
+
+  - id: CP-STYLE-008
+    name: reference-list-not-sorted
+    description: >-
+      The style sorts the reference list alphabetically (by author, year, title), but the
+      printed list is not in that order.
+    category: style
+    severity: warning
+    scope: document
+    message: "The reference list is not in the style's alphabetical order: ${detail}."
+    preconditions:
+      equals: {ref: ctx.reference_order, value: alphabetical}
+    conditions:
+      check: {name: facts.stage_findings, params: {code: consistency.sort_order}}
+    applicable_formats: [bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [ordering]
+    precision: medium
+
+  - id: CP-STYLE-009
+    name: unsorted-citation-group
+    description: The numbers inside one numeric citation are not in ascending order (e.g. [7, 2, 5]).
+    category: style
+    severity: info
+    scope: citation
+    message: "Citation [${labels}] is not in ascending order."
+    preconditions:
+      equals: {ref: ctx.style_class, value: numeric}
+    conditions:
+      equals: {ref: citation.labels_sorted, value: false}
+    correction_policy: {mode: suggest}
+    applicable_formats: [latex, pdf]
+    version: "1.0.0"
+    tags: [ordering, numeric]
+    precision: high
+
+  - id: CP-STYLE-010
+    name: style-engine-warning
+    description: >-
+      The official style itself warned about the entry during the sandboxed bibtex run
+      (e.g. "empty journal", "can't use both author and editor fields").
+    category: style
+    severity: warning
+    message: "${style} warns about '${key}': ${warning}."
+    preconditions:
+      exists: entry.render_findings
+    conditions:
+      check: {name: style.engine_warnings, params: {}}
+    applicable_formats: [bibtex, biblatex]
+    version: "1.0.0"
+    tags: [rendering, engine]
+    precision: very-high
+
+  - id: CP-STYLE-011
+    name: style-render-failed
+    description: The style engine ran but failed (error status, timeout or resource limit); output is partial or absent.
+    category: style
+    severity: warning
+    scope: document
+    message: "Rendering with the selected style failed: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: render.error}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [rendering, engine]
+    precision: very-high

@@ -1,0 +1,13 @@
+# A3: rule sets (EVALUATION.md section 7.1): every built-in rule category disabled in turn,
+# and a severity override.
+
+[[grid]]
+kind = "rule_categories"
+ablation = "A3"
+
+[[variant]]
+name = "a3-severity-cons-error"
+ablation = "A3"
+overrides = ['rules.severity_overrides={"CP-CONS-001"="error","CP-CONS-002"="error","CP-CONS-003"="error","CP-CONS-004"="error"}']
+description = "consistency rules raised to error severity"
+factor = { severity_override = "CP-CONS-001..004=error" }

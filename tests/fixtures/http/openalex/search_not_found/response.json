@@ -1,0 +1,47 @@
+{
+  "body_file": "body.json",
+  "headers": [
+    [
+      "content-type",
+      "application/json"
+    ],
+    [
+      "x-ratelimit-cost-usd",
+      "0.001"
+    ],
+    [
+      "x-ratelimit-credits-used",
+      "10"
+    ],
+    [
+      "x-ratelimit-limit",
+      "1000"
+    ],
+    [
+      "x-ratelimit-limit-usd",
+      "0.1"
+    ],
+    [
+      "x-ratelimit-onetime-remaining",
+      "0"
+    ],
+    [
+      "x-ratelimit-prepaid-remaining-usd",
+      "0"
+    ],
+    [
+      "x-ratelimit-remaining",
+      "947"
+    ],
+    [
+      "x-ratelimit-remaining-usd",
+      "0.0947"
+    ],
+    [
+      "x-ratelimit-reset",
+      "22074"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:52:06Z",
+  "status": 200
+}

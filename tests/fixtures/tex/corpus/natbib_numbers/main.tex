@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[numbers,sort]{natbib}
+\usepackage{listings}
+\usepackage{verbatim}
+\newcommand{\mycite}[1]{\citep{#1}}
+\newcommand{\seminal}{\cite{iota}}
+\defcitealias{delta}{Paper~I}
+\title{A Test Manuscript}
+\author{Ada Writer\thanks{Test University} \and Ben Author\\ Second Institute}
+\begin{document}
+\maketitle
+% A commented citation: \cite{commented} must not count.
+\section{Introduction \cite{alpha}}
+Résumé — prior work \citep[see][p.~3]{beta, gamma} and \citet*{delta}.
+Text with a footnote\footnote{See also \citealp{epsilon}.} and
+\citeauthor{zeta} (\citeyear{zeta}) and \citenum{eta}.
+\Citet{theta} \citepalias{delta} \citetalias{delta}.
+\citep[see also \citealp{alpha}]{beta} \mycite{gamma} \seminal{}
+Inline \verb|\cite{verbatim}| stays out. 50\% done % trailing \cite{trailing}
+\begin{verbatim}
+\cite{inverbatim}
+\end{verbatim}
+\begin{lstlisting}
+\cite{inlisting}
+\end{lstlisting}
+\begin{comment}
+\cite{incomment}
+\end{comment}
+\iffalse
+\cite{disabled}
+\fi
+\cite{alpha,%
+      beta,
+      gamma}
+\begin{figure}
+\centering
+\caption{A figure \cite{delta}}
+\end{figure}
+\begin{table}
+\begin{tabular}{l}
+\cite{epsilon} \\
+\end{tabular}
+\end{table}
+\nocite{zeta,eta}
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

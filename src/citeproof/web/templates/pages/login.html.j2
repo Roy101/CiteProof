@@ -1,0 +1,24 @@
+{#- Sign-in page of a server started with a token or with accounts. Context: error, next, accounts. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% block page %}
+<div class="page-title">
+<h1>Sign in</h1>
+{% if accounts %}
+<p class="muted">This server has accounts. Enter your personal access code; you see only your own projects and runs. The browser keeps a session cookie until you sign out or the server restarts.</p>
+{% else %}
+<p class="muted">This server was started with a token. Enter it once; the browser keeps a session cookie for this server.</p>
+{% endif %}
+</div>
+{% if error %}<div class="form-error" role="alert"><p><strong>Not signed in:</strong> {{ error }}</p></div>{% endif %}
+<form class="check-form narrow" method="post" action="/login">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="next" value="{{ next }}">
+<div class="field">
+<label for="login-token">{% if accounts %}Access code{% else %}Token{% endif %}</label>
+<input id="login-token" name="token" type="password" class="mono" required autocomplete="current-password">
+</div>
+<div class="actions"><button type="submit" class="primary">Sign in</button></div>
+</form>
+{% endblock %}

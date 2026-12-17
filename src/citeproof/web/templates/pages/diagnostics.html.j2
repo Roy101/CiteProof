@@ -1,0 +1,40 @@
+{#- Diagnostics of a run. Context: run (views.LoadedRun), view (ReportView). -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title">
+<h1>Diagnostics</h1>
+<p class="muted">Messages from the readers, extractors and engines that are not rule findings. Parts of the inputs that could not be read are listed first: nothing in them was checked.</p>
+</div>
+{% if view.input_problems %}
+<section class="section" aria-labelledby="unreadable-title">
+<h2 id="unreadable-title">Could not read</h2>
+{{ ui.input_problems(view.input_problems, "diagnostics-input-problems") }}
+</section>
+{% endif %}
+<section class="section" aria-labelledby="all-title">
+<h2 id="all-title">All diagnostics</h2>
+{% if view.diagnostics %}
+<div class="table-wrap">
+<table class="data" id="diagnostics-table" data-keynav>
+<caption class="visually-hidden">Diagnostics of the run, in result order</caption>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Message</th><th scope="col">Code</th></tr>
+</thead>
+<tbody>
+{% for row in view.diagnostics %}
+<tr>
+<th scope="row" class="mono nowrap">{{ ui.text_or_none(row.location, "input") }}</th>
+<td class="wide">{{ row.message }}</td>
+<td class="mono nowrap muted">{{ row.diagnostic.code }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No diagnostics: every input was read completely.") }}
+{% endif %}
+</section>
+{% endblock %}

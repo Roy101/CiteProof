@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "datacite",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "arxiv",
+        "value": "hep-th/9711200"
+      },
+      "mode": "identifier_lookup",
+      "provider": "datacite",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "e0332ca4b1314df0389f693cf063ecf4f4f13c85fb98eb332d3ce1f9310ce4fd",
+  "sanitized_url": "https://api.datacite.org/dois/10.48550/arxiv.hep-th/9711200",
+  "timeout_s": 20.0,
+  "url": "https://api.datacite.org/dois/10.48550/arxiv.hep-th/9711200"
+}

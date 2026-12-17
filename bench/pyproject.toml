@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "citeproof-bench"
+version = "0.1.0.dev0"
+description = "Reproducible benchmark and evaluation harness for CiteProof (development only, never shipped)."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "CiteProof contributors" }]
+# The benchmark drives citeproof as a black box through its CLI. It imports citeproof only
+# for the bibliography writer, the models and the sandbox runner while building the corpus,
+# and for the documented matcher variants. No scientific or machine-learning packages.
+dependencies = [
+  "citeproof",
+  "pydantic>=2.14.4,<3",
+  "typer>=0.29,<0.30",
+  "httpx>=0.29.0,<0.30",
+  "lxml==6.2.1",
+]
+
+[project.scripts]
+citeproof-bench = "citeproof_bench.cli:main"
+
+[tool.uv.sources]
+citeproof = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citeproof_bench"]
+exclude = ["__pycache__", "*.py[cod]"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: talks to live services (skipped unless CITEPROOF_LIVE=1)",
+  "tex: needs TeX Live",
+  "sandbox: needs bubblewrap",
+  "benchmark: evaluation runs (skipped unless CITEPROOF_BENCH=1)",
+]

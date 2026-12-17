@@ -1,0 +1,67 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Doe and Roe(2021)]{doe2021whole}
+Alice Doe and Robert Roe.
+\newblock {A Wholly Protected Title for Testing}.
+\newblock \emph{Journal of Synthetic Fixtures}, 5:\penalty0 11--20, 2021.
+
+\bibitem[Girshick et~al.(2016)Girshick, Donahue, Darrell, and
+  Malik]{girshick2016region}
+Ross Girshick, Jeff Donahue, Trevor Darrell, and Jitendra Malik.
+\newblock Region-based convolutional networks for accurate object detection and
+  segmentation.
+\newblock \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, 38:\penalty0
+  142--158, 2016.
+
+\bibitem[He et~al.(2015)He, Zhang, Ren, and Sun]{he2015delving}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun.
+\newblock Delving deep into rectifiers: Surpassing human-level performance on
+  {ImageNet} classification.
+\newblock In \emph{Proc. IEEE Int. Conf. Comput. Vis.}, pages 1026--1034, 2015.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016deep}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 770--778, 2016.
+
+\bibitem[Kingma and Ba(2015)]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock {Adam}: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations}, 2015.
+
+\bibitem[LeCun et~al.(2015)LeCun, Bengio, and Hinton]{lecun2015deep}
+Yann LeCun, Yoshua Bengio, and Geoffrey Hinton.
+\newblock Deep learning.
+\newblock \emph{Nature}, 521:\penalty0 436--444, 2015.
+
+\bibitem[Ren et~al.(2017)Ren, He, Girshick, and Sun]{ren2017faster}
+Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun.
+\newblock Faster {R-CNN}: Towards real-time object detection with region
+  proposal networks.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 39:\penalty0 1137--1149, 2017.
+
+\bibitem[Shannon(1948)]{shannon1948mathematical}
+Claude~E. Shannon.
+\newblock A mathematical theory of communication.
+\newblock \emph{Bell System Technical Journal}, 27:\penalty0 379--423, 1948.
+
+\bibitem[Smith and Doe(2018)]{smith2019bayes}
+John Smith and Alice Doe.
+\newblock Bayesian inference for bert language models.
+\newblock \emph{Journal of Synthetic Fixtures}, 3:\penalty0 1--10, 2019.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, and
+  Uszkoreit]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, and Jakob Uszkoreit.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  5998--6008, 2017.
+
+\end{thebibliography}

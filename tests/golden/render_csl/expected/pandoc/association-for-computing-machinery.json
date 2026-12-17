@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": "[1]",
+      "markup": "<div class=\"csl-left-margin\">[1] </div><div class=\"csl-right-inline\">Kurt Gödel, José Müller, and Seán O’Brien. 2020. On <span class=\"nocase\">B</span>ayesian inference for sorting &amp; search. <em>J. Mach. Learn. Res.</em> 21, 4 (March 2020), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7</div>",
+      "text": "Kurt Gödel, José Müller, and Seán O’Brien. 2020. On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 4 (March 2020), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": "[2]",
+      "markup": "<div class=\"csl-left-margin\">[2] </div><div class=\"csl-right-inline\">Donald E. Knuth. 1984. <em>The TeXbook</em>. Addison-Wesley, Reading, MA.</div>",
+      "text": "Donald E. Knuth. 1984. The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "[3]",
+      "markup": "<div class=\"csl-left-margin\">[3] </div><div class=\"csl-right-inline\">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In <em>Advances in Neural Information Processing Systems</em>, 2017. Curran Associates, Inc., Red Hook, NY, 5998–6008.</div>",
+      "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In Advances in Neural Information Processing Systems, 2017. Curran Associates, Inc., Red Hook, NY, 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "association-for-computing-machinery",
+  "style_sha256": "085a33eac864b8a88cfcac2ff25929d038d82a5227b15bdd3b23309d1c418771",
+  "suppressed_categories": []
+}

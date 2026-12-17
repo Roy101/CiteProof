@@ -1,0 +1,199 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alexander(2010)]{alexander201023yw}
+Katharine Alexander.
+\newblock \emph{A typological and technological analysis of stone artefacts from the Magubike archaeological site, Iringa Region, southern Tanzania}.
+\newblock PhD thesis, University of Alberta Library, 2010.
+
+\bibitem[Amoruso et~al.(2009)Amoruso, Baraldi, Tarantino, and Blonda]{amoruso2009c4bj}
+N.~Amoruso, A.~Baraldi, C.~Tarantino, and P.~Blonda.
+\newblock Spectral rules and geostatistic features for characterizing olive groves in {QuickBird} images.
+\newblock In \emph{2009 IEEE International Geoscience and Remote Sensing Symposium}, pages IV--228--IV--231. IEEE, 2009.
+\newblock \doi{10.1109/igarss.2009.5417332}.
+
+\bibitem[Bastero-Gil et~al.(2014)Bastero-Gil, Berera, Moss, and Ramos]{basterogil20144nus}
+Mar Bastero-Gil, Arjun Berera, Ian~G. Moss, and Rudnei~O. Ramos.
+\newblock Cosmological fluctuations of a random field and radiation fluid.
+\newblock \emph{Journal of Cosmology and Astroparticle Physics}, 2014\penalty0 (05):\penalty0 004--004, 2014.
+\newblock \doi{10.1088/1475-7516/2014/05/004}.
+
+\bibitem[Benedek and Kaernbach(2010)]{benedek2010n7we}
+Mathias Benedek and Christian Kaernbach.
+\newblock Decomposition of skin conductance data by means of nonnegative deconvolution.
+\newblock \emph{Cortex}, 2010.
+\newblock \doi{10.1111/j.1469-8986.2009.00972.x}.
+
+\bibitem[Berridge and Winkielman(2003)]{berridge20033qug}
+Kent Berridge and Piotr Winkielman.
+\newblock What is an unconscious emotion?(the case for unconscious "liking").
+\newblock \emph{Cognition and Emotion}, 17:\penalty0 181--211, 2003.
+\newblock \doi{10.1080/02699930302289}.
+
+\bibitem[Buddhika et~al.(2021)Buddhika, Malensek, Pallickara, and Pallickara]{buddhika2021xynh}
+Thilina Buddhika, Matthew Malensek, Shrideep Pallickara, and Sangmi~Lee Pallickara.
+\newblock Living on the edge: Data transmission, storage, and analytics in continuous sensing environments.
+\newblock \emph{ACM Transactions on Internet of Things}, 2\penalty0 (3):\penalty0 1--31, 2021.
+\newblock \doi{10.1145/3450767}.
+
+\bibitem[Chau(2013)]{chau2013ovjs}
+H.~F. Chau.
+\newblock Quantum speed limit with forbidden speed intervals.
+\newblock \emph{Physical Review A}, 87\penalty0 (5):\penalty0 052142, 2013.
+\newblock \doi{10.1103/physreva.87.052142}.
+
+\bibitem[Chen and Hazan(2021)]{chen2021dx76}
+Xinyi Chen and Elad Hazan.
+\newblock Black-box control for linear dynamical systems.
+\newblock In \emph{Conference on Learning Theory, COLT 2021, 15-19 August 2021, Boulder, Colorado, USA}, pages 1114--1143, 2021.
+
+\bibitem[Collins et~al.(2024)Collins, Hassani, Soltanolkotabi, Mokhtari, and Shakkottai]{collins20245nsn}
+Liam Collins, Hamed Hassani, Mahdi Soltanolkotabi, Aryan Mokhtari, and Sanjay Shakkottai.
+\newblock Provable multi-task representation learning by two-layer {ReLU} neural networks.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 9292--9345, 2024.
+
+\bibitem[Coupette et~al.(2023)Coupette, Dalleiger, and Rieck]{coupette2023hxm2}
+Corinna Coupette, Sebastian Dalleiger, and Bastian Rieck.
+\newblock Ollivier-ricci curvature for hypergraphs: A unified framework.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Cs{\"o}rg{\H{o}} and Kasza(2018)]{csorgo2018l3uk}
+Tam{\'a}s Cs{\"o}rg{\H{o}} and G{\'a}bor Kasza.
+\newblock Scaling properties of spectra in new solutions of rotating, multi-component fireball hydrodynamics.
+\newblock \emph{Universe}, 4\penalty0 (4):\penalty0 58, 2018.
+\newblock \doi{https://doi.org/10.3390/universe4040058}.
+
+\bibitem[Feldman(2017)]{feldman20173e2f}
+Ruth Feldman.
+\newblock The neurobiology of human attachments.
+\newblock \emph{Trends in Cognitive Sciences}, 21:\penalty0 80--99, 2017.
+\newblock \doi{10.1016/j.tics.2016.11.007}.
+
+\bibitem[Fish(2011)]{fish20115lhz}
+X.~Fish.
+\newblock Tensor network study of neutrino oscillations near the strong-coupling limit.
+\newblock \emph{The Astrophysical Journal}, 823\penalty0 (4):\penalty0 61--81, 2011.
+
+\bibitem[Heinz et~al.(2019)Heinz, Kiefer, Smolka, Endrass, Beste, Beck, Liu, Genauck, Romund, and Banaschewski]{heinz2019tjn4}
+A~Heinz, F~Kiefer, MN~Smolka, T~Endrass, C~Beste, A~Beck, S~Liu, A~Genauck, L~Romund, and T~Banaschewski.
+\newblock Addiction research consortium: Losing and regaining control over drug intake ({ReCoDe}){\textemdash}from trajectories to mechanisms and interventions.
+\newblock \emph{Addiction Biology}, 1:\penalty0 e12866, 2019.
+\newblock \doi{10.1111/adb.12866}.
+
+\bibitem[Koyama et~al.(2016)Koyama, Kino, Giroletti, Doi, Giovannini, Orienti, Hada, Ros, Niinuma, Nagai, Savolainen, Krichbaum, and P{\'e}rez-Torres]{koyama2016lomb}
+S.~Koyama, M.~Kino, M.~Giroletti, A.~Doi, G.~Giovannini, M.~Orienti, K.~Hada, E.~Ros, K.~Niinuma, H.~Nagai, T.~Savolainen, T.~P. Krichbaum, and M.~{\'A}. P{\'e}rez-Torres.
+\newblock Discovery of off-axis jet structure of {TeV} blazar mrk 501 with mm-{VLBI}.
+\newblock \emph{Astronomy \& Astrophysics}, 586:\penalty0 A113, 2016.
+\newblock \doi{10.1051/0004-6361/201526541}.
+
+\bibitem[Li et~al.(2001)Li, Zeng, Liu, and Jin]{li2001qakv}
+Y~Li, J~Zeng, L~Liu, and X~Jin.
+\newblock [{GC}-{MS} analysis of supercritical carbon dioxide extract from seeds of zanthoxylum bungeanun maxim].
+\newblock \emph{Zhong yao cai = Zhongyaocai = Journal of Chinese medicinal materials}, 24:\penalty0 493--494, 2001.
+
+\bibitem[LIU and LIN(2005)]{liu2005lf7f}
+Jing LIU and Anning LIN.
+\newblock Role of {JNK} activation in apoptosis: A double-edged sword.
+\newblock \emph{Cell Research}, 15\penalty0 (1):\penalty0 36--42, 2005.
+\newblock \doi{10.1038/sj.cr.7290262}.
+
+\bibitem[Owicki(2018)]{owicki2018jdam}
+Eleanor Owicki.
+\newblock Politics as usual? theatre, the northern irish assembly, and the romanticization of normality.
+\newblock \emph{Open Library of Humanities}, 4\penalty0 (1), 2018.
+\newblock \doi{10.16995/olh.253}.
+
+\bibitem[Pan et~al.(2020)Pan, Cai, and Huang]{pan2020vhxq}
+Ling Pan, Qingpeng Cai, and Longbo Huang.
+\newblock Softmax deep double deterministic policy gradients, 2020.
+
+\bibitem[Pan et~al.(2023)Pan, Lu, Pei, Zhang, and Li]{pan20234r2y}
+Minxue Pan, Yifei Lu, Yu~Pei, Tian Zhang, and Xuandong Li.
+\newblock Preference-wise testing of android apps via test amplification.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology}, 32\penalty0 (1):\penalty0 1--37, 2023.
+\newblock \doi{10.1145/3511804}.
+
+\bibitem[Park et~al.(2023)Park, Zhang, and Ozdaglar]{park2023xii4}
+Chanwoo Park, Kaiqing Zhang, and Asuman Ozdaglar.
+\newblock Multi-player zero-sum markov games with networked separable interactions, 2023.
+
+\bibitem[Quinn and Grother(2012)]{quinn2012lqt7}
+G~W Quinn and P~Grother.
+\newblock {IREX} {III} :: spuulement i : failure analysis.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Ramesh and Rao(2008)]{ramesh2008mblk}
+R.~Ramesh and H.~R. Rao.
+\newblock Editorial.
+\newblock \emph{Information Systems Frontiers}, 10\penalty0 (1):\penalty0 1--2, 2008.
+\newblock \doi{10.1007/s10796-008-9071-x}.
+
+\bibitem[Raye et~al.(2002)Raye, Johnson, Mitchell, Reeder, and Greene]{raye20027dyd}
+Carol~L. Raye, Marcia~K. Johnson, Karen~J. Mitchell, John~A. Reeder, and Erich~J. Greene.
+\newblock Neuroimaging a single thought: Dorsolateral {PFC} activity associated with refreshing just-activated information.
+\newblock \emph{NeuroImage}, 15\penalty0 (2):\penalty0 447--453, 2002.
+\newblock \doi{10.1006/nimg.2001.0983}.
+
+\bibitem[Remuzzi and Remuzzi(2020)]{remuzzi20203nql}
+Andrea Remuzzi and Giuseppe Remuzzi.
+\newblock {COVID}-19 and italy: what next?
+\newblock \emph{The Lancet}, 395\penalty0 (10231):\penalty0 1225--1228, 2020.
+\newblock \doi{10.1016/s0140-6736(20)30627-9}.
+
+\bibitem[Rozo et~al.(2018)Rozo, Amor, Calinon, Dragan, and Lee]{rozo20183suh}
+Leonel Rozo, Heni~Ben Amor, Sylvain Calinon, Anca Dragan, and Dongheui Lee.
+\newblock Special issue on learning for human{\textendash}robot collaboration.
+\newblock \emph{Autonomous Robots}, 42\penalty0 (5):\penalty0 953--956, 2018.
+\newblock \doi{10.1007/s10514-018-9756-z}.
+
+\bibitem[Ruiz et~al.(2018)Ruiz, Gall, and Moreno-Noguer]{ruiz2018h2fw}
+Alejandro~Hernandez Ruiz, Juergen Gall, and Francesc Moreno-Noguer.
+\newblock Human motion prediction via spatio-temporal inpainting, 2018.
+
+\bibitem[Vilaplana(2015)]{vilaplana2015hcxl}
+Jordi Vilaplana.
+\newblock \emph{Management of Cloud Systems Applied to EHealth}.
+\newblock PhD thesis, University of Lleida, Spain, 2015.
+
+\bibitem[Vlastelica et~al.(2021)Vlastelica, Rol{\'\i}nek, and Martius]{vlastelica2021iff6}
+Marin Vlastelica, Michal Rol{\'\i}nek, and Georg Martius.
+\newblock Neuro-algorithmic policies enable fast combinatorial generalization, 2021.
+
+\bibitem[Vogiatzis et~al.(2009)Vogiatzis, Torr, Seitz, and Cipolla]{vogiatzis20097zb6}
+George Vogiatzis, Philip~H.S. Torr, Steven~M. Seitz, and Roberto Cipolla.
+\newblock A novel fuzzy linear regression model based on a non-equality possibility index and optimum uncertainty.
+\newblock \emph{Applied Soft Computing}, 9\penalty0 (2):\penalty0 590--598, 2009.
+
+\bibitem[Wang et~al.(2019)Wang, Xue, Sun, Zhu, Zhao, and Yang]{wang2019wsfz}
+Youfa Wang, Hong Xue, Mingxiao Sun, Xinya Zhu, Li~Zhao, and Yuexin Yang.
+\newblock Prevention and control of obesity in china.
+\newblock \emph{The Lancet Global Health}, 7:\penalty0 e1166--e1167, 2019.
+\newblock \doi{10.1016/s2214-109x(19)30276-1}.
+
+\bibitem[Wang and Scott(2022)]{wang2022euwh}
+Yutong Wang and Clayton Scott.
+\newblock Controllable unsupervised text attribute transfer via editing entangled latent representation.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Youn et~al.(2001)Youn, Sun, Wells, and Zhao]{youn2001kr6f}
+Seounmi Youn, Tao Sun, William~D. Wells, and Xinshu Zhao.
+\newblock Commercial liking and memory: Moderating effects of product categories.
+\newblock \emph{Journal of Advertising Research}, 41:\penalty0 7--13, 2001.
+\newblock \doi{10.2501/jar-41-3-7-13}.
+
+\bibitem[Zhou et~al.(2018)Zhou, Chen, Liu, Liu, and Zhu]{zhou2018pp4u}
+Qin-Song Zhou, Kan Chen, Xiang Liu, Yan-Rui Liu, and Shi-Lin Zhu.
+\newblock Testing conformal gravity with the supermassive black hole in 1h0707-495.
+\newblock \emph{Physical Review C}, 98\penalty0 (4):\penalty0 045204, 2018.
+
+\bibitem[Zilverstand et~al.(2017)Zilverstand, Parvaz, and Goldstein]{zilverstand20175icc}
+Anna Zilverstand, Muhammad~A. Parvaz, and Rita~Z. Goldstein.
+\newblock Neuroimaging cognitive reappraisal in clinical populations to define neural targets for enhancing emotion regulation. a systematic review.
+\newblock \emph{NeuroImage}, 151:\penalty0 105--116, 2017.
+\newblock \doi{10.1016/j.neuroimage.2016.06.009}.
+
+\end{thebibliography}

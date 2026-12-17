@@ -1,0 +1,97 @@
+# Hosting the website
+
+This website and the browser edition are one folder of static files. There is no server-side code, and every link between pages is relative, so the same folder works at `https://<user>.github.io/<repository>/`, at the root of a custom domain, and on any other static web host. When you publish it for the first time, the checklist in `docs/publishing.md` of the source code lists the steps for the domain, search engines and listings.
+
+## Building the site
+
+```bash
+uv sync --group docs
+uv run python scripts/build_site.py --out build/site
+```
+
+These settings change the build. A command-line option wins over the environment variable.
+
+- **Domain:** `--domain citeproof.example.org` or `SITE_DOMAIN`; by default `citeproof.palashroy.me`, the home of the official site. A `CNAME` file holding the domain is written at the root of the site, and the domain makes the absolute addresses search engines and link previews need: canonical links, Open Graph tags, `sitemap.xml` and the sitemap line of `robots.txt`. If you host your own copy, set your own domain; `--domain none` (or `SITE_DOMAIN=none`) builds a site without a domain for `https://<user>.github.io/<repository>/`, with no `CNAME`, no sitemap and no absolute addresses. The page for a missing address (`404.html`) is the one exception: GitHub Pages serves it at any depth, so it carries its styles inline and its links start with the site's own address (the domain, or `https://<owner>.github.io/<repository>/` when the repository is set). A build with neither a domain nor a repository gives it relative links, which work only for missing addresses at the top level.
+- **Public repository:** `--repository https://github.com/<owner>/<repo>` or `CITEPROOF_REPOSITORY_URL`. It adds the links to the source code, the Releases page and the container image. When absent, the value in `pyproject.toml` is used, and if that is empty too, the pages describe those places in words.
+- **Browser edition:** `--browser <folder>` or `SITE_BROWSER_DIR`, the folder of the built browser edition. It is copied into `browser/`, unchanged unless visit counting is on. When absent, the pages say that this build does not include the browser edition.
+- **Visit counting (optional):** `--goatcounter <code>` or `GOATCOUNTER_CODE`, the site code of a [GoatCounter](https://www.goatcounter.com/) account (`<code>.goatcounter.com`). Only then does the site count anonymous visits and finished online checks of the browser edition, as described on the [privacy page](privacy.html#counting-on-this-website), and the pages say so. Without it the site contains no counting script and makes no counting request.
+- **Search engine verification (optional):** `--google-verification <code>` or `SITE_GOOGLE_VERIFICATION`, and `--bing-verification <code>` or `SITE_BING_VERIFICATION`: the codes of the verification meta tags of Google Search Console and Bing Webmaster Tools, added to the home page.
+- **Usage numbers (optional):** `--fetch-usage` (or `SITE_FETCH_USAGE=1`) reads the public numbers for the [Usage page](usage.html) while building: GoatCounter totals with the API token in `GOATCOUNTER_API_TOKEN`, GitHub stars, forks and release downloads (with `GITHUB_TOKEN` if set), and PyPI downloads from pypistats.org. A source that cannot be read is shown as "not available yet". `--usage-file <file>` reads the numbers from a file written earlier with `--save-usage <file>`, so that a build can be repeated exactly.
+
+The build is deterministic: the same sources, settings and usage numbers give the same bytes. It finishes by checking every page: each internal link and anchor must resolve, nothing may be loaded from another site, and no URL may start with `/` (that would break the site below `/<repository>/`). `--check-only` runs the same check on an existing folder.
+
+To look at it locally:
+
+```bash
+python -m http.server --directory build/site 8000
+```
+
+and open <http://127.0.0.1:8000/>.
+
+## GitHub Pages
+
+The repository's `pages.yml` workflow builds the browser edition and the site and deploys them with GitHub's own Pages actions. To turn it on:
+
+1. In the repository, open **Settings**, then **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Run the **Pages** workflow. It also runs on every push to the main branch, and once a day to refresh the usage numbers.
+
+The site appears at `https://<user>.github.io/<repository>/`. GitHub Pages serves `.wasm` files with the right type, so nothing else is needed.
+
+## Custom domain
+
+You can serve the site from a subdomain you own, for example `citeproof.example.org`.
+
+1. **DNS.** At your DNS provider, add a `CNAME` record for the subdomain that points to `<user>.github.io` (your GitHub user or organisation name, without the repository):
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | `CNAME` | `citeproof` | `<user>.github.io.` |
+
+   Do not use a wildcard record (`*.example.org`). DNS changes can take up to a day to spread; `dig citeproof.example.org +short` (or `nslookup` on Windows) shows the answer.
+2. **Build setting.** Set the repository variable `SITE_DOMAIN` to the domain (**Settings**, **Secrets and variables**, **Actions**, **Variables**). The workflow passes it to the build, which writes a `CNAME` file with the domain at the root of the site. Without the variable the build uses `citeproof.palashroy.me`.
+3. **GitHub.** In **Settings**, **Pages**, enter the same domain under **Custom domain** and save. GitHub checks the DNS record; when it has, tick **Enforce HTTPS**.
+4. Optionally, verify the domain for your account or organisation (**Settings**, **Pages**, **Verified domains**), so nobody else can claim it.
+
+Sites deployed by a GitHub Actions workflow take the custom domain from the repository settings in step 3; the `CNAME` file keeps the domain with the files, which matters if you publish the folder from a branch or move to another host. To serve a copy at the `github.io` address only, set `SITE_DOMAIN` to `none`.
+
+## Other static hosts
+
+Upload the contents of the built folder to any static host (an institutional web server, Netlify, Cloudflare Pages, an S3 bucket and so on). Two things matter:
+
+- **WebAssembly type.** The browser edition loads `.wasm` files, which must be served with the type `application/wasm`; otherwise browsers refuse to start them quickly or at all. JavaScript modules (`.mjs`, `.js`) must be served as `text/javascript`.
+- **Same folder.** Keep the folder structure as it is; the site works in any subfolder.
+
+The folder contains an `.htaccess` file that sets these types on Apache servers that allow it. For nginx, add to the `types` block (recent versions already include it):
+
+```nginx
+types {
+    application/wasm wasm;
+    text/javascript  js mjs;
+}
+```
+
+For other servers, look for "MIME types" in their documentation. To check a deployed site:
+
+```bash
+curl -sI https://citeproof.example.org/browser/ | head -n 1
+curl -sI https://citeproof.example.org/<path to a .wasm file> | grep -i content-type
+```
+
+The second command must print `content-type: application/wasm`.
+
+## Security headers
+
+The documentation pages carry a strict Content Security Policy in the page itself: they load nothing from other sites, and they run no script unless visit counting is on (then only the site's own `assets/count.js`, whose one image request may go to GoatCounter). If your host lets you set response headers, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` are good additions. GitHub Pages does not allow custom headers, and none are required.
+
+## Publishing a release
+
+Pushing a tag `v<version>` (equal to the package version) runs the `release.yml` workflow. It builds and tests the desktop app for every system and the Python packages (the wheel and the source archive), attaches all of them with a `SHA256SUMS` file to a draft release, and uploads the Python packages to PyPI, so that `pipx install citeproof` and `uv tool install citeproof` install that version.
+
+The PyPI upload uses trusted publishing: no password or API token is stored in the repository. Set it up once, before the first release (and before the documentation goes live, so that nobody else can take the name):
+
+1. Sign in at <https://pypi.org/> and open **Your account**, **Publishing**.
+2. Add a pending publisher for the project name `citeproof` with your GitHub owner and repository, the workflow name `release.yml` and the environment name `pypi`. This reserves the name for this repository.
+3. In the repository, open **Settings**, **Environments**, create the environment `pypi`, and add yourself under **Required reviewers**. Every upload then waits until you approve it, after you have checked the draft release.
+
+Until the first upload, the install commands that use the name `citeproof` cannot work; the wheel attached to each release can be installed directly (`pipx install ./citeproof-<version>-py3-none-any.whl`).

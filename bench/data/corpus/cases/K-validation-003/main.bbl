@@ -1,0 +1,126 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ando(2022)]{ando2022tuad}
+B.~Ando.
+\newblock Editorial.
+\newblock \emph{IEEE Instrum. Meas. Mag.}, 25\penalty0 (4):\penalty0 2--2, 2022.
+\newblock \doi{10.1109/mim.2022.9777777}.
+
+\bibitem[Carroll et~al.(2017)Carroll, Ginty, Whittaker, Lovallo, and de~Rooij]{carroll2017mnda}
+D.~Carroll, A.~T. Ginty, A.~C. Whittaker, W.~R. Lovallo, and S.~R. de~Rooij.
+\newblock The behavioural, cognitive, and neural corollaries of blunted cardiovascular and cortisol reactions to acute psychological stress.
+\newblock \emph{Neuroscience \& Biobehavioral Reviews}, 77:\penalty0 74--86, 2017.
+\newblock \doi{10.1016/j.neubiorev.2017.02.025}.
+
+\bibitem[de~Libera(2015)]{delibera2015wqc4}
+A.~de~Libera.
+\newblock Histoire de la philosophie m{\'e}di{\'e}vale.
+\newblock \emph{L{\textquoteright}annuaire du Coll{\`e}ge de France}, 114:\penalty0 737--756, 2015.
+\newblock \doi{10.4000/annuaire-cdf.11949}.
+
+\bibitem[Du et~al.(2016)Du, Wang, Hu, Ho, Li, and Bai]{du2016v25w}
+P.~Du, J.-M. Wang, C.~Hu, L.~C. Ho, Y.-R. Li, and J.-M. Bai.
+\newblock {THE} {FUNDAMENTAL} {PLANE} {OF} {THE} {BROAD}-{LINE} {REGION} {IN} {ACTIVE} {GALACTIC} {NUCLEI}.
+\newblock \emph{The Astrophysical Journal Letters}, 818\penalty0 (1):\penalty0 L14, 2016.
+\newblock \doi{10.3847/2041-8205/818/1/l14}.
+
+\bibitem[Fernando and Manning(2017)]{fernando2017kgpx}
+S.~Fernando and A.~Manning.
+\newblock Electromagnetic perturbations of a de sitter black hole in massive gravity.
+\newblock \emph{International Journal of Modern Physics D}, 26\penalty0 (09):\penalty0 1750100, 2017.
+\newblock \doi{10.1142/s0218271817501000}.
+
+\bibitem[Hong et~al.(2021)Hong, Pan, Cai, and Liu]{hong2021u36g}
+F.~Hong, L.~Pan, Z.~Cai, and Z.~Liu.
+\newblock Garment4d: Garment reconstruction from point cloud sequences.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 27940--27951, 2021.
+
+\bibitem[Hossain and Savidis(2018)]{hossain2018u4ia}
+S.~Hossain and I.~Savidis.
+\newblock Noise constrained optimum selection of supply voltage for {IoT} applications.
+\newblock In \emph{2018 IEEE International Symposium on Circuits and Systems (ISCAS)}, pages 1--5. IEEE, 2018.
+\newblock \doi{10.1109/iscas.2018.8351405}.
+
+\bibitem[Huckle et~al.(2013)Huckle, Waldherr, and Schulte-Herbr{\"u}ggen]{huckle20134izg}
+T.~K. Huckle, K.~Waldherr, and T.~Schulte-Herbr{\"u}ggen.
+\newblock Exploiting matrix symmetries and physical symmetries in matrix product states and tensor trains.
+\newblock \emph{Linear and Multilinear Algebra}, 61\penalty0 (1):\penalty0 91--122, 2013.
+\newblock \doi{10.1080/03081087.2012.663371}.
+
+\bibitem[Jindani(2022)]{jindani2022mimh}
+S.~Jindani.
+\newblock Learning efficient equilibria in repeated games.
+\newblock \emph{Journal of Economic Theory}, 205:\penalty0 105551, 2022.
+\newblock \doi{10.1016/j.jet.2022.105551}.
+
+\bibitem[Kang et~al.(2014)Kang, Ma, Qiu, and Sterman]{kang2014zmd3}
+Z.-B. Kang, Y.-Q. Ma, J.-W. Qiu, and G.~Sterman.
+\newblock Heavy quarkonium production at collider energies: Factorization and evolution.
+\newblock \emph{Physical Review D}, 90\penalty0 (3):\penalty0 034006, 2014.
+\newblock \doi{10.1103/physrevd.90.034006}.
+
+\bibitem[Legaz-Garc{\'\i}a et~al.(2015)Legaz-Garc{\'\i}a, Men{\'a}rguez-Tortosa, Fern{\'a}ndez-Breis, Chute, and Tao]{legazgarcia20157jsw}
+M.~d.~C. Legaz-Garc{\'\i}a, M.~Men{\'a}rguez-Tortosa, J.~T. Fern{\'a}ndez-Breis, C.~G. Chute, and C.~Tao.
+\newblock Transformation of standardized clinical models based on {OWL} technologies: from {CEM} to {OpenEHR} archetypes.
+\newblock \emph{Journal of the American Medical Informatics Association}, 22\penalty0 (3):\penalty0 536--544, 2015.
+\newblock \doi{10.1093/jamia/ocu027}.
+
+\bibitem[Li et~al.(2008)Li, Ding, Pan, Shakhmatov, Kashentseva, Wu, Li, Soong, Chiorazzi, and Davis]{li2008elxg}
+F.~J. Li, S.~Ding, J.~Pan, M.~A. Shakhmatov, E.~Kashentseva, J.~Wu, Y.~Li, S.-j. Soong, N.~Chiorazzi, and R.~S. Davis.
+\newblock {FCRL2} expression predicts {IGHV} mutation status and clinical progression in chronic lymphocytic leukemia.
+\newblock \emph{Blood}, 112\penalty0 (1):\penalty0 179--187, 2008.
+\newblock \doi{10.1182/blood-2008-01-131359}.
+
+\bibitem[Massa(2014)]{massa2014brkh}
+F.~Massa.
+\newblock Philippe rousseau, rossella saetta cottone ({\'e}d.), diego lanza, lecteur des {\oe}uvres de l{\textquoteright}antiquit{\'e}. po{\'e}sie, philosophie, histoire de la philologie.
+\newblock \emph{Anabases}, 20:\penalty0 437--439, 2014.
+\newblock \doi{10.4000/anabases.5172}.
+
+\bibitem[Sheridan and McLaughlin(2014{\natexlab{a}})]{sheridan2014py62}
+M.~A. Sheridan and K.~A. McLaughlin.
+\newblock Dimensions of early experience and neural development: deprivation and threat.
+\newblock \emph{Trends in Cognitive Sciences}, 18\penalty0 (11):\penalty0 580--585, 2014{\natexlab{a}}.
+\newblock \doi{10.1016/j.tics.2014.09.001}.
+
+\bibitem[Sheridan and McLaughlin(2014{\natexlab{b}})]{sheridan2014w422}
+M.~A. Sheridan and K.~A. McLaughlin.
+\newblock Dimensions of early experience and neural development: deprivation and threat.
+\newblock \emph{Trends in Cognitive Sciences}, 18\penalty0 (11):\penalty0 580--585, 2014{\natexlab{b}}.
+\newblock \doi{10.1016/j.tics.2014.09.001}.
+
+\bibitem[Ts'o(1999)]{tso19996m6l}
+T.~Y. Ts'o.
+\newblock Standalone device drivers in linux.
+\newblock In \emph{Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference, June 6-11, 1999, Monterey, California, USA}, pages 27--40, 1999.
+
+\bibitem[Vaibhav(2023)]{vaibhav20237lkx}
+V.~Vaibhav.
+\newblock Corrigendum to {\textquotedblleft}discrete darboux transformation for ablowitz-ladik systems derived from numerical discretization of zakharov-shabat scattering problem{\textquotedblright} [commun nonlinear sci numer simulat 82 (2020) 105056].
+\newblock \emph{Communications in Nonlinear Science and Numerical Simulation}, 127:\penalty0 107580, 2023.
+\newblock \doi{10.1016/j.cnsns.2023.107580}.
+
+\bibitem[Vanderpooten et~al.(2016)Vanderpooten, Weerasena, and Wiecek]{vanderpooten20163qy7}
+D.~Vanderpooten, L.~Weerasena, and M.~M. Wiecek.
+\newblock Covers and approximations in multiobjective optimization.
+\newblock \emph{Journal of Global Optimization}, 67\penalty0 (3):\penalty0 601--619, 2016.
+\newblock \doi{10.1007/s10898-016-0426-4}.
+
+\bibitem[Walters and Murcko(2002)]{walters2002hpt6}
+W.~P. Walters and M.~A. Murcko.
+\newblock Prediction of {\textquoteleft}drug-likeness{\textquoteright}.
+\newblock \emph{Advanced Drug Delivery Reviews}, 54\penalty0 (3):\penalty0 255--271, 2002.
+\newblock \doi{10.1016/s0169-409x(02)00003-0}.
+
+\bibitem[Wood(2014)]{wood2014pugs}
+J.~Wood.
+\newblock Reflexive -st verbs in icelandic.
+\newblock \emph{Natural Language \& Linguistic Theory}, 32\penalty0 (4):\penalty0 1387--1425, 2014.
+\newblock \doi{10.1007/s11049-014-9243-y}.
+
+\end{thebibliography}

@@ -1,0 +1,18 @@
+\begin{thebibliography}{}
+
+\bibitem[G{\"o}del et~al., 2020]{goedel2020}
+G{\"o}del, K., M{\"u}ller, J., and O'Brien, S. (2020).
+\newblock On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search.
+\newblock In {\em Proceedings of the 12th International Conference on Learning Representations ({ICLR})}, pages 101--115. Springer.
+
+\bibitem[Knuth, 1984]{knuth1984}
+Knuth, D.~E. (1984).
+\newblock {\em The {\TeX}book}.
+\newblock Addison-Wesley, Reading, MA.
+
+\bibitem[Vaswani et~al., 2017]{vaswani2017}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.~N., Kaiser, {\L}., and Polosukhin, I. (2017).
+\newblock Attention is all you need.
+\newblock {\em Advances in Neural Information Processing Systems}, 30:5998--6008.
+
+\end{thebibliography}

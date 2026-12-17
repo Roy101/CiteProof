@@ -1,0 +1,222 @@
+{#- Duplicates of a run. Context: run (views.LoadedRun), view (ReportView), result (RunResult),
+summary ((label, count)), evidence_page. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+{% import "pages/_review.html.j2" as review %}
+
+{% block page %}
+<div class="page-title">
+<h1>Duplicates</h1>
+{% if view.ran("duplicates") %}
+<p class="muted">{{ review.counts_line(summary, "None found") }}</p>
+{% endif %}
+</div>
+{% if not view.ran("duplicates") %}
+{{ ui.empty("Duplicate detection did not run for this command.") }}
+{% else %}
+<section class="section" aria-labelledby="groups-title">
+<h2 id="groups-title">Duplicate groups</h2>
+{% if view.groups %}
+<div class="table-wrap">
+<table class="data" id="groups-table" data-sortable data-keynav>
+<caption class="visually-hidden">Duplicate groups</caption>
+<thead>
+<tr><th scope="col">Group</th><th scope="col">Class</th><th scope="col">Canonical entry</th><th scope="col" class="num">Members</th><th scope="col" class="num">Proposed changes</th></tr>
+</thead>
+<tbody>
+{% for g in view.groups %}
+<tr>
+<th scope="row"><a class="mono" href="#{{ g.anchor }}">{{ g.title }}</a></th>
+<td>{{ g.group.cls.value | capitalize }}</td>
+<td>{{ review.ref(g.canonical, run.run_id) }}</td>
+{{ ui.num(g.members | length) }}
+{{ ui.num(g.group.proposed_diffs | length) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="section-intro">Confirmed duplicates share an identifier; probable duplicates agree on the compared fields above the fixed threshold. Nothing is merged or deleted without your decision; the canonical entry keeps every citation through the key migration map.</p>
+{% for g in view.groups %}
+{% set group = g.group %}
+<article class="panel" id="{{ g.anchor }}" aria-labelledby="{{ g.anchor }}-title">
+<h3 id="{{ g.anchor }}-title">{{ ui.badge("warning" if group.cls.value == "confirmed" else "neutral", group.cls.value | capitalize) }} <span class="mono">{{ g.title }}</span></h3>
+<dl class="facts">
+<dt>Canonical entry</dt><dd>{{ review.ref(g.canonical, run.run_id) }}</dd>
+<dt>Why canonical</dt><dd>{% if group.canonical_reason %}{{ group.canonical_reason | join("; ") }}{% else %}<span class="muted">none recorded</span>{% endif %}</dd>
+<dt>Rules</dt><dd>{% if group.triggered_rule_ids %}<span class="mono">{{ group.triggered_rule_ids | join(", ") }}</span>{% else %}<span class="muted">none</span>{% endif %}</dd>
+</dl>
+<div class="table-wrap">
+<table class="data">
+<caption>Members</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Logical key</th><th scope="col" class="num">Citations</th><th scope="col">Role</th></tr>
+</thead>
+<tbody>
+{% for m in g.members %}
+<tr>
+<th scope="row">{{ review.ref(m.ref, run.run_id) }}</th>
+<td class="mono">{{ m.member.logical_key }}</td>
+{{ ui.num(m.member.citation_count) }}
+<td>{% if m.canonical %}Canonical{% else %}<span class="muted">Merge into the canonical entry</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if g.pairs %}
+<div class="table-wrap">
+<table class="data">
+<caption>Pair evidence</caption>
+<thead>
+<tr><th scope="col">Entry A</th><th scope="col">Entry B</th><th scope="col">Class</th><th scope="col">Rules</th><th scope="col" class="num">Weight (millibits)</th><th scope="col">Compared fields</th></tr>
+</thead>
+<tbody>
+{% for p in g.pairs %}
+<tr>
+<th scope="row">{{ review.ref(p.a, run.run_id) }}</th>
+<td>{{ review.ref(p.b, run.run_id) }}</td>
+<td>{{ p.decision.cls.value }}</td>
+<td class="mono nowrap">{{ p.decision.rule_ids | join(", ") }}</td>
+{{ ui.num(p.decision.fs_weight) }}
+<td>{% for fc in p.decision.comparisons %}{% if not loop.first %}, {% endif %}<span class="mono">{{ fc.field }}</span> {{ fc.level }}{% else %}<span class="muted">identifier rule</span>{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if group.consolidation %}
+<div class="table-wrap">
+<table class="data">
+<caption>Consolidated fields</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Taken from</th><th scope="col">Rule</th><th scope="col">Other values</th></tr>
+</thead>
+<tbody>
+{% for cf in group.consolidation %}
+<tr>
+<th scope="row" class="mono">{{ cf.field }}</th>
+<td class="mono">{{ ui.text_or_none(cf.value) }}</td>
+<td class="mono">{{ cf.source }}</td>
+<td class="mono">{{ cf.rule }}</td>
+<td class="mono">{% if cf.conflicts %}{{ cf.conflicts | join("; ") }}{% else %}<span class="muted">none</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if group.proposed_diffs %}
+<div class="table-wrap">
+<table class="data">
+<caption>Proposed changes to the canonical entry (need approval)</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Change</th><th scope="col">Rule</th></tr>
+</thead>
+<tbody>
+{% for d in group.proposed_diffs %}
+<tr>
+<th scope="row" class="mono">{{ d.field }}</th>
+<td class="wide">{{ diff.value_change(d.before, d.after) }}</td>
+<td class="mono">{{ ui.text_or_none(d.rule_id) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if group.refused_merges %}
+<h4>Merges refused</h4>
+<ul class="link-list mono">
+{% for reason in group.refused_merges %}
+<li>{{ reason }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</article>
+{% endfor %}
+{% else %}
+{{ ui.empty("No duplicate entries were found.") }}
+{% endif %}
+</section>
+
+<section class="section" aria-labelledby="migration-title">
+<h2 id="migration-title">Key migration map</h2>
+{% if view.migrations %}
+<p class="section-intro">Citation keys to replace in the manuscript when the duplicates are consolidated ({{ result.key_migration_map.key_comparison | humanize }} key comparison). <span class="mono">citeproof migrate</span> applies it as a dry run first.</p>
+<div class="table-wrap">
+<table class="data" id="migration-table" data-sortable data-keynav>
+<caption class="visually-hidden">Key migration map</caption>
+<thead>
+<tr><th scope="col">From key</th><th scope="col">To key</th><th scope="col">Class</th><th scope="col">Group</th></tr>
+</thead>
+<tbody>
+{% for row in view.migrations %}
+<tr>
+<th scope="row" class="mono">{{ row.migration.from_key }}</th>
+<td class="mono">{{ row.migration.to_key }}</td>
+<td>{{ row.migration.cls.value }}</td>
+<td>{{ review.ref(row.group, run.run_id) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No citation key needs to change.") }}
+{% endif %}
+</section>
+
+{% if view.related %}
+<section class="section" aria-labelledby="related-title">
+<h2 id="related-title">Related publications</h2>
+<p class="section-intro">Preprints, extended versions and errata of each other. They are different publications and are never merged.</p>
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Related publications</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Relation</th><th scope="col">Entry</th><th scope="col">Rules</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+{% for row in view.related %}
+{% if row.link.direction == "a_to_b" %}{% set first, second = row.a, row.b %}{% else %}{% set first, second = row.b, row.a %}{% endif %}
+<tr>
+<th scope="row">{{ review.ref(first, run.run_id) }}</th>
+<td>{{ row.link.kind | related_label }}</td>
+<td>{{ review.ref(second, run.run_id) }}</td>
+<td class="mono">{{ row.link.rule_ids | join(", ") }}</td>
+<td>{{ review.evidence(row.link.evidence, run.run_id, evidence_page) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endif %}
+
+{% if view.renames %}
+<section class="section" aria-labelledby="renames-title">
+<h2 id="renames-title">Identical keys on different publications</h2>
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Proposed key renames</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Current key</th><th scope="col">Proposed key</th></tr>
+</thead>
+<tbody>
+{% for row in view.renames %}
+<tr>
+<th scope="row">{{ review.ref(row.ref, run.run_id) }}</th>
+<td class="mono">{{ row.rename.from_key }}</td>
+<td class="mono">{{ row.rename.to_key }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

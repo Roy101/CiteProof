@@ -1,0 +1,96 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahmad et~al.(2015)Ahmad, Ibrahim, Jamil, Hanafi, Nasir, Rahman, Masdar, Sherwani, Hat, Shamsudin, and Ramin]{ahmad2015zogs}
+M.~K.~I. Ahmad, B.~S. K.~K. Ibrahim, M.~Mahadi~Abdul Jamil, D.~Hanafi, N.~H.~M. Nasir, K.~A.~A. Rahman, A.~Masdar, F.~Sherwani, M.~K. Hat, A.~U. Shamsudin, and N.~F. Ramin.
+\newblock Preliminary approach of {FES}-cycling framework model development for spinal cord injury application: Part 1.
+\newblock In \emph{2015 10th Asian Control Conference (ASCC)}, pages 1--5. IEEE, 2015.
+\newblock \doi{10.1109/ascc.2015.7244866}.
+
+\bibitem[Calafate et~al.(2009)Calafate, Manzoni, Cano, and Malumbres]{calafate2009tac2}
+Carlos~T. Calafate, P.~Manzoni, Juan-Carlos Cano, and M.P. Malumbres.
+\newblock Markovian-based traffic modeling for mobile ad hoc networks.
+\newblock \emph{Computer Networks}, 53\penalty0 (14):\penalty0 2586--2600, 2009.
+\newblock \doi{10.1016/j.comnet.2009.05.007}.
+
+\bibitem[Choi et~al.(2024)Choi, Ki, and Chung]{choi20242e7z}
+Hoyong Choi, Nohyun Ki, \& Hye~Won Chung.
+\newblock {BWS}: Best window selection based on sample scores for data pruning across broad ranges.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 8672--8701, 2024.
+
+\bibitem[Cooper(2017)]{cooper2017p4d7}
+Timothy Cooper.
+\newblock Waste and {\textquoteleft}everyday environmentalism{\textquoteright} in modern britain.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (2), 2017.
+\newblock \doi{10.16995/olh.128}.
+
+\bibitem[Gutow and Choset(2025)]{gutow2025vi75}
+Geordan Gutow \& Howie Choset.
+\newblock Efficient second-order cone programming for the close enough traveling salesman problem.
+\newblock In \emph{2025 IEEE International Conference on Robotics and Automation (ICRA)}, pages 12979--12985. IEEE, 2025.
+\newblock \doi{10.1109/icra55743.2025.11127623}.
+
+\bibitem[Ha et~al.(2005)Ha, {Pin-Han Ho}, and Shen]{ha2005rq53}
+R.W. Ha, {Pin-Han Ho}, and X.S. Shen.
+\newblock {SS}-trees: a cross-layer organizational approach for mesh-based wide-area wireless sensor networks.
+\newblock In \emph{2nd International Conference on Broadband Networks, 2005.}, pages 823--832 Vol. 2. IEEE, 2005.
+\newblock \doi{10.1109/icbn.2005.1589692}.
+
+\bibitem[KUDO(2011)]{kudo2011r6lq}
+Kazuhiro KUDO.
+\newblock {FOREWORD}.
+\newblock \emph{IEICE Transactions on Electronics}, E94-C\penalty0 (2):\penalty0 2011.
+\newblock \doi{10.1587/transele.e94.c.135}.
+
+\bibitem[Larson and Wild(2018)]{larson2018otd2}
+Jeffrey Larson \& Stefan~M. Wild.
+\newblock Asynchronously Parallel Optimization Solver for Finding Multiple Minima.
+\newblock \emph{Mathematical Programming Computation}, 10\penalty0 (3):\penalty0 303--332, 2018.
+\newblock \doi{10.1007/s12532-017-0131-4}.
+
+\bibitem[Lehnen(2016)]{lehnen2016eye7}
+Leila Lehnen.
+\newblock Literatura e direitos humanos na obra de sacolinha.
+\newblock \emph{Estudos de Literatura Brasileira Contempor{\^a}nea}, \penalty0 (49):\penalty0 79-104, 2016.
+\newblock \doi{10.1590/2316-4018495}.
+
+\bibitem[Monfared et~al.(2020)Monfared, Hajihassani, Kiarostami, Zanjani, Rahmati, and Gorgin]{monfared2020bm6w}
+Saleh~Khalaj Monfared, Omid Hajihassani, Mohammad~Sina Kiarostami, Soroush~Meghdadi Zanjani, Dara Rahmati, and Saeid Gorgin. (2020)
+\newblock {BSRNG}: A high throughput parallel {BitSliced} approach for random number generators.
+\newblock In \emph{49th International Conference on Parallel Processing - ICPP : Workshops}, pages 1--10. ACM
+\newblock \doi{10.1145/3409390.3409402}.
+
+\bibitem[Liu et~al.(2023)Liu, Liu, and Sun]{liu202322te}
+Zhiming Liu et~al.
+\newblock Detection and classification of malaria parasite based on improved {YOLOv5} model.
+\newblock In \emph{2023 16th International Congress on Image and Signal Processing, BioMedical Engineering and Informatics (CISP-BMEI)}, pages 1--5. IEEE, 2023.
+\newblock \doi{10.1109/cisp-bmei60920.2023.10373282}.
+
+\bibitem[Nikfarjam et~al.(2022)Nikfarjam, Sheikhlari, and Pourkamali]{nikfarjam20227ch2}
+Hamed Nikfarjam, Sepehr Sheikhlari, and Siavash Pourkamali.
+\newblock Stiction reduction in {MEMS} fabrication via naphthalene sublimation.
+\newblock In \emph{2022 IEEE Sensors}, pages 01--04. IEEE, 2022.
+\newblock \doi{10.1109/sensors52175.2022.9967274}.
+
+\bibitem[Niu et~al.(2017)Niu, Xu, Liu, Tian, Wang, and Li]{niu20177o2i}
+Zhixiong Niu, Hong Xu, Libin Liu, Yongqiang Tian, Peng Wang, and Zhenhua Li.
+\newblock Unveiling performance of {NFV} software dataplanes.
+\newblock In \emph{Proceedings of the 2nd Workshop on Cloud-Assisted Networking}, pages 13--18. ACM, 2017.
+\newblock \doi{10.1145/3155921.3158430}.
+
+\bibitem[Songdechakraiwut et~al.(2022)Songdechakraiwut, Krause, Banks, Nourski, and {Van Veen}]{songdechakraiwut2022phy7}
+Tananun Songdechakraiwut, Bryan~M. Krause, Matthew~I. Banks, Kirill~V. Nourski, and Barry~D. {Van Veen}.
+\newblock Fast topological clustering with wasserstein distance.
+\newblock In \emph{The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022}, 2022.
+
+\bibitem[Zavalina et~al.(2021)Zavalina, Wang, and Cheng]{zavalina2021xaec}
+Oksana Zavalina, Xiaoguang Wang, and Qikai Cheng.
+\newblock Guest editorial.
+\newblock \emph{EL}, 39\penalty0 (3):\penalty0 389--391, 2021.
+\newblock \doi{10.1108/el-06-2021-333}.
+
+\end{thebibliography}

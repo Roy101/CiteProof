@@ -1,0 +1,17 @@
+# The image is built from the package sources only: everything is excluded, then the files the
+# build needs are allowed back. Local state, environments and secrets never enter the context.
+*
+!pyproject.toml
+!uv.lock
+!hatch_build.py
+!README.md
+!LICENSE
+!src/
+!docker/entrypoint.sh
+!docker/healthcheck.py
+
+**/__pycache__
+**/*.py[cod]
+**/.citeproof
+**/.env
+**/.env.*

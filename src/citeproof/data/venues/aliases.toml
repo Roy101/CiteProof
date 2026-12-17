@@ -1,0 +1,188 @@
+# CiteProof venue alias list (VERIFICATION_PROTOCOL.md section 8.3, rule (b): "the packaged
+# venue alias list"). Hand-maintained by the CiteProof contributors, MIT licence.
+#
+# Each [[venue]] lists the full name first, followed by other names and acronyms under which the
+# same venue series is commonly cited. Names are compared by venue key (decoded, folded,
+# punctuation removed), never fuzzily. Two names are equivalent only when they appear in the same
+# entry, so an entry must never mix two different series. Years, ordinals and "Proceedings of"
+# are handled by the core-token rule and are not listed here.
+
+[[venue]]
+names = ["Advances in Neural Information Processing Systems", "Neural Information Processing Systems", "Conference on Neural Information Processing Systems", "NeurIPS", "NIPS"]
+
+[[venue]]
+names = ["International Conference on Machine Learning", "ICML"]
+
+[[venue]]
+names = ["International Conference on Learning Representations", "ICLR"]
+
+[[venue]]
+names = ["IEEE/CVF Conference on Computer Vision and Pattern Recognition", "IEEE Conference on Computer Vision and Pattern Recognition", "Conference on Computer Vision and Pattern Recognition", "CVPR"]
+
+[[venue]]
+names = ["IEEE/CVF International Conference on Computer Vision", "IEEE International Conference on Computer Vision", "International Conference on Computer Vision", "ICCV"]
+
+[[venue]]
+names = ["European Conference on Computer Vision", "ECCV"]
+
+[[venue]]
+names = ["IEEE/CVF Winter Conference on Applications of Computer Vision", "IEEE Winter Conference on Applications of Computer Vision", "WACV"]
+
+[[venue]]
+names = ["British Machine Vision Conference", "BMVC"]
+
+[[venue]]
+names = ["AAAI Conference on Artificial Intelligence", "AAAI"]
+
+[[venue]]
+names = ["International Joint Conference on Artificial Intelligence", "IJCAI"]
+
+[[venue]]
+names = ["International Conference on Artificial Intelligence and Statistics", "AISTATS"]
+
+[[venue]]
+names = ["Conference on Uncertainty in Artificial Intelligence", "UAI"]
+
+[[venue]]
+names = ["Conference on Learning Theory", "COLT"]
+
+[[venue]]
+names = ["Conference on Robot Learning", "CoRL"]
+
+[[venue]]
+names = ["Robotics: Science and Systems", "RSS"]
+
+[[venue]]
+names = ["IEEE International Conference on Robotics and Automation", "International Conference on Robotics and Automation", "ICRA"]
+
+[[venue]]
+names = ["IEEE/RSJ International Conference on Intelligent Robots and Systems", "IROS"]
+
+[[venue]]
+names = ["Annual Meeting of the Association for Computational Linguistics", "ACL"]
+
+[[venue]]
+names = ["Conference on Empirical Methods in Natural Language Processing", "Empirical Methods in Natural Language Processing", "EMNLP"]
+
+[[venue]]
+names = ["Conference of the North American Chapter of the Association for Computational Linguistics", "NAACL", "NAACL-HLT"]
+
+[[venue]]
+names = ["Conference of the European Chapter of the Association for Computational Linguistics", "EACL"]
+
+[[venue]]
+names = ["International Conference on Computational Linguistics", "COLING"]
+
+[[venue]]
+names = ["Conference on Computational Natural Language Learning", "CoNLL"]
+
+[[venue]]
+names = ["Transactions of the Association for Computational Linguistics", "TACL"]
+
+[[venue]]
+names = ["ACM SIGKDD International Conference on Knowledge Discovery and Data Mining", "ACM SIGKDD Conference on Knowledge Discovery and Data Mining", "Knowledge Discovery and Data Mining", "KDD", "SIGKDD"]
+
+[[venue]]
+names = ["International ACM SIGIR Conference on Research and Development in Information Retrieval", "SIGIR"]
+
+[[venue]]
+names = ["ACM International Conference on Web Search and Data Mining", "WSDM"]
+
+[[venue]]
+names = ["ACM International Conference on Information and Knowledge Management", "CIKM"]
+
+[[venue]]
+names = ["ACM Conference on Recommender Systems", "RecSys"]
+
+[[venue]]
+names = ["IEEE International Conference on Data Mining", "ICDM"]
+
+[[venue]]
+names = ["IEEE International Conference on Data Engineering", "ICDE"]
+
+[[venue]]
+names = ["ACM SIGMOD International Conference on Management of Data", "International Conference on Management of Data", "SIGMOD"]
+
+[[venue]]
+names = ["International Conference on Very Large Data Bases", "VLDB"]
+
+[[venue]]
+names = ["Proceedings of the VLDB Endowment", "PVLDB", "Proc. VLDB Endow."]
+
+[[venue]]
+names = ["The Web Conference", "International World Wide Web Conference", "WWW"]
+
+[[venue]]
+names = ["CHI Conference on Human Factors in Computing Systems", "Conference on Human Factors in Computing Systems", "CHI"]
+
+[[venue]]
+names = ["International Conference on Software Engineering", "ICSE"]
+
+[[venue]]
+names = ["ACM SIGPLAN Conference on Programming Language Design and Implementation", "PLDI"]
+
+[[venue]]
+names = ["ACM SIGPLAN Symposium on Principles of Programming Languages", "Symposium on Principles of Programming Languages", "POPL"]
+
+[[venue]]
+names = ["ACM Symposium on Operating Systems Principles", "SOSP"]
+
+[[venue]]
+names = ["USENIX Symposium on Operating Systems Design and Implementation", "Operating Systems Design and Implementation", "OSDI"]
+
+[[venue]]
+names = ["USENIX Symposium on Networked Systems Design and Implementation", "Networked Systems Design and Implementation", "NSDI"]
+
+[[venue]]
+names = ["European Conference on Computer Systems", "EuroSys"]
+
+[[venue]]
+names = ["International Symposium on Computer Architecture", "ISCA"]
+
+[[venue]]
+names = ["IEEE/ACM International Symposium on Microarchitecture", "MICRO"]
+
+[[venue]]
+names = ["ACM SIGCOMM Conference", "SIGCOMM"]
+
+[[venue]]
+names = ["IEEE Conference on Computer Communications", "IEEE INFOCOM", "INFOCOM"]
+
+[[venue]]
+names = ["ACM Symposium on Theory of Computing", "Symposium on Theory of Computing", "STOC"]
+
+[[venue]]
+names = ["IEEE Symposium on Foundations of Computer Science", "IEEE Annual Symposium on Foundations of Computer Science", "FOCS"]
+
+[[venue]]
+names = ["ACM-SIAM Symposium on Discrete Algorithms", "SODA"]
+
+[[venue]]
+names = ["ACM SIGSAC Conference on Computer and Communications Security", "ACM Conference on Computer and Communications Security", "CCS"]
+
+[[venue]]
+names = ["USENIX Security Symposium", "USENIX Security"]
+
+[[venue]]
+names = ["IEEE Symposium on Security and Privacy", "IEEE S&P"]
+
+[[venue]]
+names = ["IEEE International Conference on Acoustics, Speech and Signal Processing", "ICASSP"]
+
+[[venue]]
+names = ["International Conference on Medical Image Computing and Computer-Assisted Intervention", "MICCAI"]
+
+[[venue]]
+names = ["Journal of Machine Learning Research", "JMLR", "J. Mach. Learn. Res."]
+
+[[venue]]
+names = ["Transactions on Machine Learning Research", "TMLR"]
+
+[[venue]]
+names = ["Proceedings of Machine Learning Research", "PMLR"]
+
+[[venue]]
+names = ["IEEE Transactions on Pattern Analysis and Machine Intelligence", "TPAMI", "IEEE Trans. Pattern Anal. Mach. Intell."]
+
+[[venue]]
+names = ["Computing Research Repository", "CoRR"]

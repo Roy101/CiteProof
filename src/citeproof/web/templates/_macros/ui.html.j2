@@ -1,0 +1,252 @@
+{#- Small building blocks shared by the report and the web pages.
+Severity and verdict are always written as text; the tone class only adds colour.
+
+State chips (badge, verdict, severity): tone-error is the one solid chip; tone-warning is an
+amber tint, tone-verified a green outline, tone-corrected (and the Verified with corrections
+verdict) a green tinted outline, tone-info a slate outline, tone-neutral a grey outline. -#}
+
+{% macro badge(tone, text, state=none) -%}
+<span class="badge tone-{{ tone }}"{% if state %} data-state="{{ state }}"{% endif %}>{{ text }}</span>
+{%- endmacro %}
+
+{#- A state chip: the same as badge; the name says what it is for. -#}
+{% macro chip(tone, text, state=none) -%}
+{{ badge(tone, text, state) }}
+{%- endmacro %}
+
+{% macro verdict(value) -%}
+{% if value is none -%}
+<span class="badge tone-neutral">Not verified</span>
+{%- else -%}
+<span class="badge tone-{{ value | verdict_tone }}" data-verdict="{{ value.value }}">{{ value | verdict_label }}</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro severity(value) -%}
+<span class="badge tone-{{ value | severity_tone }}" data-severity="{{ value.value }}">{{ value | severity_label }}</span>
+{%- endmacro %}
+
+{% macro hash(value, length=12) -%}
+{% if value is none or value == "" -%}
+<span class="muted">none</span>
+{%- elif length is none or value | length <= length -%}
+<span class="mono hash">{{ value }}</span>
+{%- else -%}
+<span class="mono hash" title="{{ value }}">{{ value[:length] }}</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro key(text) -%}
+{% if text is none or text == "" -%}
+<span class="muted">none</span>
+{%- else -%}
+<span class="mono">{{ text }}</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro text_or_none(value, empty="none") -%}
+{% if value is none or value == "" -%}
+<span class="muted">{{ empty }}</span>
+{%- else -%}
+{{ value }}
+{%- endif %}
+{%- endmacro %}
+
+{% macro evidence(refs, base=none) -%}
+{% if not refs -%}
+<span class="muted">none</span>
+{%- else -%}
+{% for ref in refs | unique(attribute="evidence_id") -%}
+{% if not loop.first %}, {% endif -%}
+{% if base -%}
+<a class="mono" href="{{ base }}{{ ref.evidence_id }}">{{ ref.provider }}:{{ ref.evidence_id[:12] }}</a>
+{%- else -%}
+<span class="mono" title="{{ ref.evidence_id }}">{{ ref.provider }}:{{ ref.evidence_id[:12] }}</span>
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+{%- endmacro %}
+
+{% macro num(value) -%}
+{% if value is none -%}
+<td class="num"><span class="muted">n/a</span></td>
+{%- elif value == 0 -%}
+<td class="num zero">0</td>
+{%- else -%}
+<td class="num">{{ value }}</td>
+{%- endif %}
+{%- endmacro %}
+
+{% macro empty(text) -%}
+<p class="empty">{{ text }}</p>
+{%- endmacro %}
+
+{#- An empty state with a useful next step: the sentence, then a link to where the step is taken
+(a form further down the page, or another page). Without ``href`` it is the same as empty. -#}
+{% macro empty_next(text, next_text=none, href=none) -%}
+<p class="empty">{{ text }}{% if href and next_text %} <a class="empty-next" href="{{ href }}">{{ next_text }}</a>{% endif %}</p>
+{%- endmacro %}
+
+{#- A record or group reference. Keyed records show their key in monospace; records without a
+key show a readable label followed by their stable key as secondary monospace text. -#}
+{% macro ref(r) -%}
+{% if r is none -%}
+<span class="muted">none</span>
+{%- else -%}
+{% if r.href -%}
+<a{% if r.mono %} class="mono"{% endif %} href="{{ r.href }}">{{ r.label }}</a>
+{%- else -%}
+<span{% if r.mono %} class="mono"{% endif %}>{{ r.label }}</span>
+{%- endif %}
+{%- if r.secondary %} <span class="mono muted secondary-key">{{ r.secondary }}</span>{% endif %}
+{%- endif %}
+{%- endmacro %}
+
+{#- Parts of the inputs that could not be read (report view input_problems): an error-toned
+table at the top of a summary, so a run with unreadable entries never looks clean. -#}
+{% macro input_problems(rows, table_id="input-problems", more_href=none) -%}
+{% if rows %}
+<div class="table-wrap">
+<table class="findings input-problems" id="{{ table_id }}">
+<caption>{{ badge("error", "Could not read") }} {{ rows | length }} {{ "part" if rows | length == 1 else "parts" }} of the inputs could not be read. What they contain was not checked; fix them and run the check again.</caption>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Problem</th></tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr data-input-problem="{{ row.diagnostic.code }}">
+<th scope="row" class="mono nowrap">{{ text_or_none(row.location, "input") }}</th>
+<td>{{ row.message }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if more_href %}<p class="help"><a href="{{ more_href }}">All diagnostics of this run</a></p>{% endif %}
+{% endif %}
+{%- endmacro %}
+
+{#- Findings with nothing found, folded into one grey line: "None: a, b and c." ``labels`` is a
+sequence of texts in the order to show; nothing is rendered when it is empty. With ``colspan``
+the line is a table row (``tr.findings-none``) for the end of a findings table. -#}
+{% macro none_line(labels, colspan=none) -%}
+{% if labels %}
+{% set text -%}
+{% for label in labels %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}{{ label }}{% endfor %}.
+{%- endset %}
+{% if colspan %}
+<tr class="findings-none" data-none-count="{{ labels | length }}"><td colspan="{{ colspan }}"><span class="none-line"><strong>None:</strong> {{ text }}</span></td></tr>
+{% else %}
+<p class="none-line" data-none-count="{{ labels | length }}"><strong>None:</strong> {{ text }}</p>
+{% endif %}
+{% endif %}
+{%- endmacro %}
+
+{#- The numbers board: a title with the total and one row per state that has references.
+
+``rows``: most serious first; each has ``count`` (int), ``label``, ``kind`` (one of error,
+warning, fix, ok, neutral), and optionally ``href`` (the filtered list) and ``note`` (a
+secondary line). Rows with a count of 0 are left out. The caller computes the rows from the
+run, so that they add up to ``total``; ``data-total`` and ``data-count`` carry the figures
+for checks. The strip under the board is aria-hidden and repeats the labelled figures. -#}
+{% macro numbers_board(title, rows, total, title_id="board-title") -%}
+{% set shown = rows | selectattr("count") | list %}
+<section class="tally-col" aria-labelledby="{{ title_id }}" data-total="{{ total }}">
+<h2 id="{{ title_id }}" class="tally-title">{{ title }}</h2>
+{% if shown %}
+<ol class="tally">
+{% for row in shown %}
+{% set href = row.href if row.href is defined else none %}
+{% set note = row.note if row.note is defined else none %}
+<li class="tally-row is-{{ row.kind }}" data-count="{{ row.count }}">
+{%- if href %}<a href="{{ href }}">{% else %}<span>{% endif -%}
+<span class="tally-n">{{ row.count }}</span><span class="tally-label">{{ row.label }}{% if note %}<span class="tally-note">{{ note }}</span>{% endif %}</span>
+{%- if href %}</a>{% else %}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+{% set width = shown | sum(attribute="count") %}
+<svg class="strip" viewBox="0 0 {{ width }} 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+{%- set ns = namespace(x=0) %}
+{% for row in shown %}
+<rect class="s-{{ row.kind }}" x="{{ ns.x }}" y="0" width="{{ row.count }}" height="12"></rect>
+{%- set ns.x = ns.x + row.count %}
+{% endfor %}
+</svg>
+{% endif %}
+</section>
+{%- endmacro %}
+
+{#- The single primary action of a page, chosen by the worst finding present.
+
+``rows`` are numbers board rows (see numbers_board); a row may carry ``action``, the text of
+the button ("Review 2 likely fabricated references"), and ``href``. The first row with a count,
+an action and an href is taken in the order error, warning, fix; the order of ``rows`` does
+not matter. When none qualifies, ``fallback`` (an object with ``text`` and ``href``) is used if
+given, otherwise nothing is rendered. -#}
+{% macro primary_action(rows, fallback=none) -%}
+{% set ns = namespace(pick=none, text="", kind="") %}
+{% for kind in ["error", "warning", "fix"] %}
+{% for row in rows if ns.pick is none and row.kind == kind and row.count %}
+{% if row.action is defined and row.action and row.href is defined and row.href %}
+{% set ns.pick = row %}
+{% set ns.text = row.action %}
+{% set ns.kind = kind %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% if ns.pick is none and fallback %}
+{% set ns.pick = fallback %}
+{% set ns.text = fallback.text %}
+{% endif %}
+{% if ns.pick is not none %}
+<p class="primary-action"><a class="button primary" href="{{ ns.pick.href }}"{% if ns.kind %} data-kind="{{ ns.kind }}"{% endif %}>{{ ns.text }}</a></p>
+{% endif %}
+{%- endmacro %}
+
+{#- A link styled as a button (``primary`` for the one primary action of a page). -#}
+{% macro button_link(text, href, primary=false) -%}
+<a class="button{% if primary %} primary{% endif %}" href="{{ href }}">{{ text }}</a>
+{%- endmacro %}
+
+{#- Breadcrumbs: ``items`` have ``title`` and ``href``; the last one is the current page. -#}
+{% macro breadcrumbs(items) -%}
+{% if items %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<ol>
+{% for item in items %}
+<li>{% if loop.last %}<a href="{{ item.href }}" aria-current="page">{{ item.title }}</a>{% else %}<a href="{{ item.href }}">{{ item.title }}</a>{% endif %}</li>
+{% endfor %}
+</ol>
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{#- A row of tabs (the run sections): ``items`` have ``title``, ``href``, ``current`` and
+``count`` (none for no figure). -#}
+{% macro tabs(items, label) -%}
+{% if items %}
+<nav class="toc run-nav" aria-label="{{ label }}">
+<ul>
+{% for item in items %}
+<li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>{% if item.count is not none %}<span class="count">{{ item.count }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{#- A dense data table shell: caption (visually hidden when ``hide_caption``), header cells
+``columns`` (pairs of text and class, e.g. ("Count", "num")) and the body from ``caller()``. -#}
+{% macro data_table(caption, columns, table_id=none, hide_caption=false) -%}
+<div class="table-wrap">
+<table class="data"{% if table_id %} id="{{ table_id }}"{% endif %}>
+<caption{% if hide_caption %} class="visually-hidden"{% endif %}>{{ caption }}</caption>
+<thead>
+<tr>{% for text, cls in columns %}<th scope="col"{% if cls %} class="{{ cls }}"{% endif %}>{{ text }}</th>{% endfor %}</tr>
+</thead>
+<tbody>
+{{ caller() }}
+</tbody>
+</table>
+</div>
+{%- endmacro %}

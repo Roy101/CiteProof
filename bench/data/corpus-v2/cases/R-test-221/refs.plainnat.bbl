@@ -1,0 +1,278 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belkin et~al.(2012)Belkin, Rademacher, and Voss]{belkin2012eia4}
+Mikhail Belkin, Luis Rademacher, and James Voss.
+\newblock Blind signal separation in the presence of gaussian noise, 2012.
+
+\bibitem[Belussi et~al.(1997)Belussi, Bertino, and Catania]{belussi1997ouqm}
+A.~Belussi, E.~Bertino, and B.~Catania.
+\newblock An extended algebra for constraint databases.
+\newblock \emph{International Journal on Digital Libraries}, 1\penalty0 (1):\penalty0 54--67, 1997.
+\newblock \doi{10.1007/s007990050004}.
+
+\bibitem[Binju(2024)]{binju2024aphj}
+Gargi Binju.
+\newblock Maps and the burdens of belonging: Identity and resistance in gurnah{\textquoteright}s by the sea and owuor{\textquoteright}s the dragonfly sea.
+\newblock \emph{Open Library of Humanities}, 10\penalty0 (2), 2024.
+\newblock \doi{10.16995/olh.16725}.
+
+\bibitem[Burgazli et~al.(2013)Burgazli, Eingorn, and Zhuk]{burgazli2013zncz}
+Alvina Burgazli, Maxim Eingorn, and Alexander Zhuk.
+\newblock Rigorous theoretical constraint on constant negative {EoS} parameter \${\ensuremath{\omega}}\$ and its effect for the late universe, 2013.
+
+\bibitem[{Calum Chamberlain} et~al.(2025){Calum Chamberlain}, {Chet Hopp}, {Felix Halpaap}, {Chris Scott}, {Derrick Chambers}, {Iman Kahbasi}, {Snyk bot}, eQ, {Yiyuan Zhong}, xiansch, {Tyler Newton}, {Emily Warren-Smith}, {The Gitter Badger}, {Yvonne Fr{\"o}hlich}, and {Stickler Bot}]{calumchamberlain2025xey3}
+{Calum Chamberlain}, {Chet Hopp}, {Felix Halpaap}, {Chris Scott}, {Derrick Chambers}, {Iman Kahbasi}, {Snyk bot}, eQ, {Yiyuan Zhong}, xiansch, {Tyler Newton}, {Emily Warren-Smith}, {The Gitter Badger}, {Yvonne Fr{\"o}hlich}, and {Stickler Bot}.
+\newblock eqcorrscan/{EQcorrscan}: {EQcorrscan} 0.5.2, 2025.
+
+\bibitem[Carilli and Walter(2013)]{carilli2013ev6n}
+C.L. Carilli and F.~Walter.
+\newblock Cool gas in high-redshift galaxies.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 51\penalty0 (1):\penalty0 105--161, 2013.
+\newblock \doi{10.1146/annurev-astro-082812-140953}.
+
+\bibitem[Chung and Lee(2012)]{chung2012lzoz}
+E.~Chung and C.~S. Lee.
+\newblock A staggered discontinuous galerkin method for the convection{\textendash}diffusion equation.
+\newblock \emph{Journal of Numerical Mathematics}, 20\penalty0 (1):\penalty0 1--32, 2012.
+\newblock \doi{10.1515/jnum-2012-0001}.
+
+\bibitem[Church(2022)]{church2022vlvj}
+S.~D. Church.
+\newblock The {\textquotedblleft}angevin empire{\textquotedblright} (1150{\textendash}1204).
+\newblock In \emph{Unions and Divisions}, pages 68--82. Routledge, 2022.
+\newblock ISBN 9781003199007.
+\newblock \doi{10.4324/9781003199007-8}.
+
+\bibitem[Conroy et~al.(2018)Conroy, Pr{\v{s}}a, Horvat, and Stassun]{conroy2018iqsz}
+Kyle~E. Conroy, Andrej Pr{\v{s}}a, Martin Horvat, and Keivan~G. Stassun.
+\newblock The effects of barycentric and asymmetric transverse velocities on eclipse and transit times.
+\newblock \emph{The Astrophysical Journal}, 854\penalty0 (2):\penalty0 163, 2018.
+\newblock \doi{10.3847/1538-4357/aaa3ea}.
+
+\bibitem[Csarnovics et~al.(2018)Csarnovics, Wong, and Blanchard]{csarnovics2018wvcq}
+I.~Csarnovics, Willie Wong, and A.~Blanchard.
+\newblock Exact results for the spectral gap in kagome antiferromagnets.
+\newblock \emph{Physical Review B}, 91\penalty0 (5):\penalty0 95556--95575, 2018.
+\newblock \doi{10.1103/physrevb.72.134064}.
+
+\bibitem[{Di Bernardino} et~al.(2015){Di Bernardino}, Monti, Leuzzi, and Querzoli]{dibernardino201525ro}
+Annalisa {Di Bernardino}, Paolo Monti, Giovanni Leuzzi, and Giorgio Querzoli.
+\newblock Water-channel study of flow and turbulence past a two-dimensional array of obstacles.
+\newblock \emph{Boundary-Layer Meteorology}, 155\penalty0 (1):\penalty0 73--85, 2015.
+\newblock \doi{10.1007/s10546-014-9987-2}.
+
+\bibitem[Facchetti et~al.(1988)Facchetti, de~Wolf-Peeters, Mason, Pulford, van~den Oord, and Desmet]{facchetti1988flq5}
+F~Facchetti, C~de~Wolf-Peeters, D~Y Mason, K~Pulford, J~J van~den Oord, and V~J Desmet.
+\newblock Plasmacytoid t cells. immunohistochemical evidence for their monocyte/macrophage origin.
+\newblock \emph{The American journal of pathology}, 133:\penalty0 15--21, 1988.
+
+\bibitem[Gamage et~al.(2013)Gamage, Kompella, Xu, and Kangarlou]{gamage2013n5mm}
+Sahan Gamage, Ramana~Rao Kompella, Dongyan Xu, and Ardalan Kangarlou.
+\newblock Protocol responsibility offloading to improve {TCP} throughput in virtualized environments.
+\newblock \emph{ACM Transactions on Computer Systems}, 31\penalty0 (3):\penalty0 1--34, 2013.
+\newblock \doi{10.1145/2491463}.
+
+\bibitem[Gavinsky(2010)]{gavinsky2010ayj4}
+Dmitry Gavinsky.
+\newblock Quantum predictive learning and communication complexity with single input.
+\newblock In \emph{COLT 2010 - The 23rd Conference on Learning Theory, Haifa, Israel, June 27-29, 2010}, pages 207--217, 2010.
+
+\bibitem[Glass et~al.(2019)Glass, Mcmullen, Galindo, Grant, and Richard]{glass2019phuk}
+K.~T. Glass, O.~Mcmullen, D.~K. Galindo, S.~Grant, and R.~Richard.
+\newblock The politics of religious dissent: court drama in edo japan, 1700-1780.
+\newblock \emph{First Language}, 36\penalty0 (12):\penalty0 4--19, 2019.
+\newblock \doi{10.1177/0142723716705653}.
+
+\bibitem[Gunawardhana et~al.(2017)Gunawardhana, Bravo, and Rodrigues]{gunawardhana20174xbh}
+Chathuri Gunawardhana, Manuel Bravo, and Lu{\'\i}s Rodrigues.
+\newblock Unobtrusive deferred update stabilization for efficient geo-replication, 2017.
+
+\bibitem[Haji-Ali and Tempone(2017)]{hajiali2017dhwi}
+Abdul-Lateef Haji-Ali and Ra{\'u}l Tempone.
+\newblock Multilevel and multi-index monte carlo methods for the {McKean}{\textendash}vlasov equation.
+\newblock \emph{Statistics and Computing}, 28\penalty0 (4):\penalty0 923--935, 2017.
+\newblock \doi{10.1007/s11222-017-9771-5}.
+
+\bibitem[Hayses(2018)]{hayses2018tifk}
+T.~Hayses.
+\newblock Requirements for parallel {NFS} ({pNFS}) layout types.
+\newblock Technical report, RFC Editor, 2018.
+
+\bibitem[Itzfeldt(1983)]{itzfeldt1983iwpz}
+Wolf~D. Itzfeldt.
+\newblock Methodische anforderungen an software-kennzahlen.
+\newblock \emph{Angew. Inform.}, 25\penalty0 (2):\penalty0 55--61, 1983.
+
+\bibitem[Jiang et~al.(2002)Jiang, Hao, and Horiguchi]{jiang2002qs2p}
+Xiaohong Jiang, Yue Hao, and Susumu Horiguchi.
+\newblock Towards probabilistic compiler testing via symbolic execution.
+\newblock \emph{Journal of Systems Architecture}, 47\penalty0 (10):\penalty0 869--881, 2002.
+\newblock \doi{10.1016/s1383-7621(01)00037-6}.
+
+\bibitem[Lemke(1987)]{lemke1987pifm}
+Erhard Lemke.
+\newblock \emph{Analyse postalischer Systeme unter besonderer Beachtung der Entropie}.
+\newblock PhD thesis, Hochschule f{\"u}r Verkehrswesen, Dresden, Germany, 1987.
+
+\bibitem[Li et~al.(2020)Li, Freeman, and Wohn]{li2020fntu}
+Lingyuan Li, Guo Freeman, and Donghee~Yvette Wohn.
+\newblock Power in skin: The interplay of self-presentation, tactical play, and spending in fortnite.
+\newblock In \emph{Proceedings of the Annual Symposium on Computer-Human Interaction in Play}, pages 71--80. ACM, 2020.
+\newblock \doi{10.1145/3410404.3414262}.
+
+\bibitem[Lu et~al.(2019)Lu, Jiao, Zhang, Saif, and Jing]{lu2019jwve}
+Tian-Xiang Lu, Ya-Feng Jiao, Hui-Lai Zhang, Farhan Saif, and Hui Jing.
+\newblock Selective and switchable optical amplification with mechanical driven oscillators.
+\newblock \emph{Physical Review A}, 100\penalty0 (1):\penalty0 013813, 2019.
+\newblock \doi{10.1103/physreva.100.013813}.
+
+\bibitem[Menze et~al.(2014)]{menze2014qjta}
+BH~Menze et~al.
+\newblock The multimodal brain tumor image segmentation benchmark ({BRATS}).
+\newblock \emph{IEEE Transactions on Medical Imaging}, 34\penalty0 (10):\penalty0 1993--2024, 2014.
+\newblock \doi{10.1109/tmi.2014.2377694}.
+
+\bibitem[Nambu and Nakatani(2023)]{nambu2023ilpu}
+Satoshi Nambu and Kentaro Nakatani.
+\newblock An experimental study of the adjacency constraint on the genitive subject in japanese.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.9509}.
+
+\bibitem[Niizeki and Hashimoto(1999)]{niizeki1999rd5i}
+Kanji Niizeki and Ken Hashimoto.
+\newblock Treatment of molluscum contagiosum with silver nitrate paste.
+\newblock \emph{Pediatric Dermatology}, 16:\penalty0 395--397, 1999.
+\newblock \doi{10.1046/j.1525-1470.1999.00104.x}.
+
+\bibitem[Nikolova et~al.(2011)Nikolova, Tenekedjiev, and Mondal]{nikolova2011imm7}
+N.~D. Nikolova, K.~Tenekedjiev, and Manik Mondal.
+\newblock Fuzzy rationality implementation in financial decision making.
+\newblock In \emph{Studies in Computational Intelligence}, pages 345--362. Springer Berlin Heidelberg, 2011.
+\newblock ISBN 9783642537363.
+\newblock \doi{10.1007/978-3-642-53737-0_23}.
+
+\bibitem[O{\textquoteright}CONNOR et~al.(1983)O{\textquoteright}CONNOR, BURTON, and DEFTOS]{oconnor1983llja}
+DANIEL~T. O{\textquoteright}CONNOR, DOUGLAS BURTON, and LEONARD~J. DEFTOS.
+\newblock {IMMUNOREACTIVE} {HUMAN} {CHROMOGRANIN} a {IN} {DIVERSE} {POLYPEPTIDE} {HORMONE} {PRODUCING} {HUMAN} {TUMORS} {AND} {NORMAL} {ENDOCRINE} {TISSUES}.
+\newblock \emph{The Journal of Clinical Endocrinology \& Metabolism}, 57\penalty0 (5):\penalty0 1084--1086, 1983.
+\newblock \doi{10.1210/jcem-57-5-1-
+084}.
+
+\bibitem[{Ondrej Lexa}(2025)]{ondrejlexa2025z2b7}
+{Ondrej Lexa}.
+\newblock polylx - python package to visualize and analyze digitized 2d microstructures, 2025.
+
+\bibitem[Oviedo-Casado et~al.(2020)Oviedo-Casado, {\v{S}}anda, Hauer, and Prior]{oviedocasado2020clib}
+Santiago Oviedo-Casado, Franti{\v{s}}ek {\v{S}}anda, J{\"u}rgen Hauer, and Javier Prior.
+\newblock Magnetic pulses enable multidimensional optical spectroscopy of dark states.
+\newblock \emph{The Journal of Chemical Physics}, 152\penalty0 (8):\penalty0 084201, 2020.
+\newblock \doi{10.48550/arxiv.1901.00247}.
+
+\bibitem[Paukkunen(2014)]{paukkunen2014k2zd}
+Hannu Paukkunen.
+\newblock Nuclear {PDFs} in the beginning of the {LHC} era.
+\newblock \emph{Nuclear Physics A}, 926:\penalty0 24--33, 2014.
+\newblock \doi{10.1016/j.nuclphysa.2014.04.001}.
+
+\bibitem[Peng and Qiu(2014)]{peng20147tno}
+Jen-Chieh Peng and Jian-Wei Qiu.
+\newblock Novel phenomenology of parton distributions from the drell{\textendash}yan process.
+\newblock \emph{Progress in Particle and Nuclear Physics}, 76:\penalty0 43--75, 2014.
+\newblock \doi{10.1016/j.ppnp.2014.01.005}.
+
+\bibitem[Peyroles(2025)]{peyroles2025hsvu}
+Aurore Peyroles.
+\newblock Against political literature: What's next?
+\newblock \emph{Open Library of Humanities}, 11\penalty0 (1), 2025.
+\newblock \doi{10.16995/olh.17997}.
+
+\bibitem[Razavi et~al.(2019)Razavi, van~den Oord, Poole, and Vinyals]{razavi2019yuvd}
+Ali Razavi, A{\"a}ron van~den Oord, Ben Poole, and Oriol Vinyals.
+\newblock Preventing posterior collapse with delta-{VAEs}.
+\newblock In \emph{7th International Conference on Learning Representations, ICLR 2019, New Orleans, LA, USA, May 6-9, 2019}, 2019.
+
+\bibitem[Sch{\"u}rholt et~al.(2022)Sch{\"u}rholt, Knyazev, Gir{\'o}-i Nieto, Borth, and Burkhard]{schurholt2022bsrd}
+Konstantin Sch{\"u}rholt, Boris Knyazev, Xavier Gir{\'o}-i Nieto, Damian Borth, and Walter~A. Burkhard.
+\newblock Hyper-representations as generative models, 2022.
+
+\bibitem[Shoukry and G{\"o}bel(2019)]{shoukry2019fvew}
+Laila Shoukry and Stefan G{\"o}bel.
+\newblock Realizing a mobile multimodal platform for serious games analytics.
+\newblock \emph{International Journal of Serious Games}, 6\penalty0 (4):\penalty0 19--48, 2019.
+\newblock \doi{10.17083/i-
+jsg.v6i4.323}.
+
+\bibitem[Siegmund(1999)]{siegmund1999dwrn}
+Gerd Siegmund.
+\newblock \emph{Technik der Netze (4. Aufl.)}.
+\newblock H{\"u}thig, 1999.
+\newblock ISBN 978-3-7785-2637-8.
+
+\bibitem[{Silva Filho} et~al.(2015){Silva Filho}, McKenna, and McDevitt]{silvafilho2015btft}
+Roberto~Silveira {Silva Filho}, Monica McKenna, and Kevin McDevitt.
+\newblock {BlendingAd} hocand formal workflow models in support of different stakeholders needs.
+\newblock \emph{International Journal of Cooperative Information Systems}, 24\penalty0 (04):\penalty0 1550007, 2015.
+\newblock \doi{10.1142/s0218843015500070}.
+
+\bibitem[Singh(2024)]{singh20246uq6}
+Pankaj Singh.
+\newblock Struggles of indian stand-up comedians to find the line: Political, legal, religious, and ethical conundrums.
+\newblock In \emph{Palgrave Studies in Comedy}, pages 95--111. Springer International Publishing, 2024.
+\newblock ISBN 9783031394263.
+\newblock \doi{10.1007/978-3-031-39427-0_6}.
+
+\bibitem[{Smith, Kenny}(2018)]{smithkenny20183bzw}
+{Smith, Kenny}.
+\newblock The cognitive prerequisites for language: insights from iterated learning.
+\newblock \emph{Current Opinion in Behavioral Sciences}, 21:\penalty0 154, 2018.
+\newblock \doi{10.1016/j.cobeha.2018.05.003}.
+
+\bibitem[Speck et~al.(2016)Speck, Holzegel, Luk, and Wong]{speck2016tveu}
+Jared Speck, Gustav Holzegel, Jonathan Luk, and Willie Wong.
+\newblock Stable shock formation for nearly simple outgoing plane symmetric waves.
+\newblock \emph{Annals of PDE}, 2\penalty0 (2):\penalty0 10, 2016.
+\newblock \doi{10.1007/s40818-016-0014-4}.
+
+\bibitem[Tan et~al.(2023)Tan, Hu, Pan, Huang, and Huang]{tan2023gqyo}
+Yiqin Tan, Pihe Hu, Ling Pan, Jiatai Huang, and Longbo Huang.
+\newblock {RLx2}: Training a sparse deep reinforcement learning model from scratch.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Tonkikh and Werner(2017)]{tonkikh2017fcp4}
+Alexander~A. Tonkikh and Peter Werner.
+\newblock Separate magnetization switching of hexagonal co/{BN}/co junctions grown epitaxially on c-sapphire, 2017.
+
+\bibitem[Tran et~al.(2023)Tran, Lu, and Kweh]{tran2023xmci}
+Thu~Huong Tran, Wen-Min Lu, and Qian~Long Kweh.
+\newblock Sustainable investment initiatives and the performance of stakeholders involved in multinational technology companies' supply chains: linear or nonlinear effects?
+\newblock \emph{Kybernetes}, 53\penalty0 (11):\penalty0 3977--4005, 2023.
+\newblock \doi{10.1108/k-02-2023-0195}.
+
+\bibitem[Wang et~al.(2018)Wang, Yang, Long, Ding, Zou, Liao, and Cao]{wang20187m5c}
+Maolin Wang, Qianyu Yang, Jimin Long, Yanghuai Ding, Xiaoqing Zou, Guochao Liao, and Yi~Cao.
+\newblock The antimicrobial activity of nanoparticles: present situation and prospects for the future.
+\newblock \emph{International Journal of Nanomedicine}, Volume 13:\penalty0 8037--8049, 2018.
+
+\bibitem[Wu et~al.(2020)Wu, Yang, and Shen]{wu20205fev}
+Weiqiang Wu, Jing Yang, and Cong Shen.
+\newblock Stochastic linear contextual bandits with diverse contexts.
+\newblock In \emph{The 23rd International Conference on Artificial Intelligence and Statistics, AISTATS 2020, 26-28 August 2020, Online [Palermo, Sicily, Italy]}, pages 2392--2401, 2020.
+
+\bibitem[Xiong et~al.(2020)Xiong, Yang, Haghi, Skjellum, and Herbordt]{xiong2020nj66}
+Qingqing Xiong, Chen Yang, Pouya Haghi, Anthony Skjellum, and Martin Herbordt.
+\newblock Accelerating {MPI} collectives with {FPGAs} in the network and novel communicator support.
+\newblock In \emph{2020 IEEE 28th Annual International Symposium on Field-Programmable Custom Computing Machines (FCCM)}, pages 215--215. IEEE, 2020.
+\newblock \doi{10.1109/fccm48280.2020.00047}.
+
+\bibitem[{Zellou, GeorgiaDahan, Delphine}(2019)]{zellougeorgiadahande2019pfq5}
+{Zellou, GeorgiaDahan, Delphine}.
+\newblock Listeners maintain phonological uncertainty over time and across words: The case of vowel nasality in english.
+\newblock \emph{Journal of Phonetics}, 76:\penalty0 1, 2019.
+\newblock \doi{10.1016/j.wocn.2019.06.001}.
+
+\end{thebibliography}

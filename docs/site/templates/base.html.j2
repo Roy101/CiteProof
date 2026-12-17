@@ -1,0 +1,106 @@
+{#- Base layout of every documentation page.
+
+Variables: page_title (heading of the page), head_title (the <title>), description,
+canonical (absolute address or None), current (file name of this page), pages ((file, label)
+pairs of the navigation), csp, version, repository (or None), has_browser, browser_href,
+root (prefix of every site link: "" or the absolute home address), asset_root (prefix
+of the files the page loads: "" or the address of the site's own domain), noindex, social_image
+(absolute address or None), social_image_alt, social_image_size, site_verification
+((name, code) pairs), structured_data (JSON-LD text or None), counting, count_endpoint,
+count_script, inline_css (the stylesheets as text, for the page served at any address;
+its hash is in csp).
+Blocks: toc (left column, optional), content.
+-#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>{{ head_title }}</title>
+<meta name="description" content="{{ description }}">
+{% if noindex %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% if canonical %}
+<link rel="canonical" href="{{ canonical }}">
+{% endif %}
+{% for name, code in site_verification %}
+<meta name="{{ name }}" content="{{ code }}">
+{% endfor %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CiteProof">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ head_title }}">
+<meta property="og:description" content="{{ description }}">
+{% if canonical %}
+<meta property="og:url" content="{{ canonical }}">
+{% endif %}
+{% if social_image %}
+<meta property="og:image" content="{{ social_image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{{ social_image_size[0] }}">
+<meta property="og:image:height" content="{{ social_image_size[1] }}">
+<meta property="og:image:alt" content="{{ social_image_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ social_image }}">
+<meta name="twitter:image:alt" content="{{ social_image_alt }}">
+{% else %}
+<meta name="twitter:card" content="summary">
+{% endif %}
+<meta name="twitter:title" content="{{ head_title }}">
+<meta name="twitter:description" content="{{ description }}">
+<link rel="icon" href="{{ asset_root }}assets/favicon.svg" type="image/svg+xml">
+{% if inline_css %}
+<style>
+{{ inline_css | safe }}
+</style>
+{% else %}
+<link rel="stylesheet" href="{{ asset_root }}assets/citeproof.css">
+<link rel="stylesheet" href="{{ asset_root }}assets/fonts.css">
+<link rel="stylesheet" href="{{ asset_root }}assets/site.css">
+{% endif %}
+{% if count_endpoint %}
+<script src="{{ asset_root }}{{ count_script }}" data-endpoint="{{ count_endpoint }}" defer></script>
+{% endif %}
+{% if structured_data %}
+<script type="application/ld+json">{{ structured_data | safe }}</script>
+{% endif %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<a class="product" href="{{ root or './' }}">CiteProof</a>
+<nav class="topnav" aria-label="Site">
+<ul>
+{% for file, label in pages %}
+<li><a href="{% if file == 'index.html' %}{{ root or './' }}{% else %}{{ root }}{{ file }}{% endif %}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+<div class="header-meta">
+{% if has_browser %}
+<a class="button primary small" href="{{ root }}{{ browser_href }}">Open in browser</a>
+{% endif %}
+</div>
+</header>
+<div class="layout">
+{% block toc %}{% endblock %}
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+</div>
+<footer class="site-footer">
+<p>CiteProof{% if version %} {{ version }}{% endif %}. Deterministic and rule-based: no AI or machine learning at runtime. The command line, desktop app, Docker image and REST API never send usage data and need no sign-up.
+{% if counting %}
+This website counts anonymous visits{% if has_browser %} and finished checks in the browser edition{% endif %}, without cookies: <a href="{{ root }}privacy.html#counting-on-this-website">what is counted</a>.
+{% else %}
+This website counts nothing and sets no cookies.
+{% endif %}
+{% if repository %}<a href="{{ repository.url }}">Source code</a> (MIT licence).{% else %}MIT licence.{% endif %}</p>
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+</footer>
+</body>
+</html>

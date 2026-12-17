@@ -1,0 +1,1 @@
+required_evidence.yaml:10:9: rules/0/required_evidence/0: Value error, required_evidence.fields not in ProviderFacts: ['colour']

@@ -1,0 +1,39 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "query",
+      "titles.title:\"Zqxv nonexistent wobblefrotz quintessa\""
+    ],
+    [
+      "page[size]",
+      "10"
+    ]
+  ],
+  "provider": "datacite",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "datacite",
+      "title": "Zqxv nonexistent wobblefrotz quintessa",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "fa004c354b9a7c93c0a0ff88cabc0e9c1e7debfd5403a550ce2546573b98d904",
+  "sanitized_url": "https://api.datacite.org/dois?page%5Bsize%5D=10&query=titles.title%3A%22Zqxv+nonexistent+wobblefrotz+quintessa%22",
+  "timeout_s": 20.0,
+  "url": "https://api.datacite.org/dois"
+}

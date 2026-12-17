@@ -1,0 +1,325 @@
+# CiteProof built-in rules: category "metadata" (bibliographic metadata accuracy), ids CP-META-NNN.
+# Field comparisons run only against the overall best candidate when it is a MATCH
+# (precondition evidence.best.decision == match) and only when a provider actually returned
+# the compared attribute (required_evidence). Normative description: RULE_SPECIFICATION.md.
+rules:
+  - id: CP-META-001
+    name: metadata-mismatch
+    description: >-
+      Verdict METADATA_MISMATCH: the entry was identified (MATCH, or POSSIBLE reached by
+      identifier) but an identity-relevant field differs beyond the correctable-differences
+      predicate. The per-field rules below say which fields.
+    category: metadata
+    severity: warning
+    message: "'${key}' was identified, but identity-relevant metadata differs from the registry record."
+    conditions:
+      equals: {ref: entry.verdict, value: METADATA_MISMATCH}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [verdict]
+    precision: high
+
+  - id: CP-META-002
+    name: title-mismatch
+    description: >-
+      The title differs from the matched record after LaTeX decoding, case folding and
+      punctuation/whitespace normalization (capitalization alone is CP-CONS-003's business).
+    category: metadata
+    severity: warning
+    field: title
+    message: "Title of '${key}' differs from ${provider}: '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.title
+    conditions:
+      check: {name: metadata.field_differs, params: {field: title, attr: title, comparator: title}}
+    required_evidence:
+      - {source: any, fields: [title]}
+    correction_policy: {mode: suggest, field: title, from_ref: evidence.best.title}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [title]
+    precision: high
+
+  - id: CP-META-003
+    name: author-mismatch
+    description: >-
+      Author family names differ from the matched record (missing, extra, misspelled beyond
+      transliteration, or reordered); one finding per differing author.
+    category: metadata
+    severity: warning
+    field: author
+    message: "Author '${author}' of '${key}' does not agree with ${provider}."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.author
+    conditions:
+      not:
+        check: {name: metadata.author_families_match, params: {}}
+    required_evidence:
+      - {source: any, fields: [author_families]}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [authors]
+    precision: high
+
+  - id: CP-META-004
+    name: year-mismatch
+    description: >-
+      The year is none of the matched record's years (issued, print, online, posted). An
+      entry citing the print year of an article first published online is not reported; the
+      registry's issued year is the proposed value.
+    category: metadata
+    severity: warning
+    field: year
+    message: "year ${original} of '${key}' differs from ${provider} (${expected})."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.year
+    conditions:
+      check: {name: metadata.year_differs}
+    required_evidence:
+      - {source: any, fields: [year]}
+    correction_policy: {mode: suggest, field: year, from_ref: evidence.best.year}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [dates]
+    precision: high
+
+  - id: CP-META-005
+    name: venue-form-differs
+    description: >-
+      The venue is the same as the matched record's but written in another form
+      (abbreviated vs full, or a different abbreviation); informational.
+    category: metadata
+    severity: info
+    message: "Venue of '${key}' is written as '${original}'; the registry form is '${expected}'."
+    preconditions:
+      equals: {ref: evidence.best.decision, value: match}
+    conditions:
+      check: {name: metadata.venue_form_differs, params: {fields: [journal, booktitle]}}
+    required_evidence:
+      - {source: any, fields: [container_title]}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [venue, abbreviations]
+    precision: high
+
+  - id: CP-META-006
+    name: volume-mismatch
+    description: The volume is missing or differs from the matched record.
+    category: metadata
+    severity: info
+    field: volume
+    message: "volume of '${key}' is '${original}'; ${provider} has '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - in_list: {ref: entry.type, values: [article, periodical], normalize: casefold}
+    conditions:
+      check: {name: metadata.field_differs, params: {field: volume, attr: volume, comparator: number, missing_counts: true}}
+    required_evidence:
+      - {source: any, fields: [volume]}
+    correction_policy: {mode: autofix, field: volume, from_ref: evidence.best.volume, basis: identifier_lookup}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [volume]
+    precision: very-high
+
+  - id: CP-META-007
+    name: doi-missing
+    description: >-
+      The entry has no DOI although the matched record has one. An arXiv DOI
+      (10.48550/arXiv.*) is proposed only for a preprint: a registry that files a published
+      paper under its arXiv DOI would otherwise suggest another version's identifier.
+    category: metadata
+    severity: info
+    field: doi
+    message: "'${key}' has no DOI; the matched record has '${expected}'."
+    preconditions:
+      equals: {ref: evidence.best.decision, value: match}
+    conditions:
+      all:
+        - not: {exists: entry.doi}
+        - exists: evidence.best.doi
+        - any:
+            - not: {matches: {ref: evidence.best.doi, pattern: '(?i)^10\.48550/arxiv\.'}}
+            - equals: {ref: entry.work_kind, value: preprint}
+    required_evidence:
+      - {source: any, fields: [doi]}
+    correction_policy: {mode: suggest, field: doi, from_ref: evidence.best.doi}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.1.0"
+    tags: [doi, completeness]
+    precision: high
+
+  - id: CP-META-008
+    name: entry-type-mismatch
+    description: >-
+      The entry type is incompatible with the matched record's work kind (e.g. @misc or
+      @article for a proceedings paper, @inproceedings for a journal article).
+    category: metadata
+    severity: info
+    field: "@type"
+    message: "@${type} '${key}' is a ${work_kind} according to ${provider}."
+    preconditions:
+      equals: {ref: evidence.best.decision, value: match}
+    conditions:
+      not:
+        check: {name: metadata.type_compatible, params: {}}
+    required_evidence:
+      - {source: any, fields: [work_kind]}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [types]
+    precision: medium
+
+  - id: CP-META-009
+    name: year-after-reference-date
+    description: The year is later than the run's as-of date (never the wall clock).
+    category: metadata
+    severity: warning
+    field: year
+    message: "year ${original} of '${key}' is later than the reference date of this run."
+    conditions:
+      compare: {ref: entry.year, op: gt, other: ctx.as_of_year}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [dates]
+    precision: very-high
+
+  - id: CP-META-010
+    name: journal-mismatch
+    description: The journal is a different venue from the matched record's container (not merely another form of it).
+    category: metadata
+    severity: warning
+    field: journal
+    message: "journal of '${key}' is '${original}'; ${provider} has '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.journal
+    conditions:
+      check: {name: metadata.field_differs, params: {field: journal, attr: container_title, comparator: venue}}
+    required_evidence:
+      - {source: any, fields: [container_title]}
+    correction_policy: {mode: suggest, field: journal, from_ref: evidence.best.container_title}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [venue]
+    precision: high
+
+  - id: CP-META-011
+    name: booktitle-mismatch
+    description: The booktitle is a different venue from the matched record's proceedings/book title.
+    category: metadata
+    severity: warning
+    field: booktitle
+    message: "booktitle of '${key}' is '${original}'; ${provider} has '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.booktitle
+    conditions:
+      check: {name: metadata.field_differs, params: {field: booktitle, attr: container_title, comparator: venue}}
+    required_evidence:
+      - {source: any, fields: [container_title]}
+    correction_policy: {mode: suggest, field: booktitle, from_ref: evidence.best.container_title}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [venue]
+    precision: high
+
+  - id: CP-META-012
+    name: issue-mismatch
+    description: The issue (number) is missing or differs from the matched record.
+    category: metadata
+    severity: info
+    field: number
+    message: "number of '${key}' is '${original}'; ${provider} has issue '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - in_list: {ref: entry.type, values: [article, periodical], normalize: casefold}
+    conditions:
+      check: {name: metadata.field_differs, params: {field: number, attr: issue, comparator: number, missing_counts: true}}
+    required_evidence:
+      - {source: any, fields: [issue]}
+    correction_policy: {mode: autofix, field: number, from_ref: evidence.best.issue, basis: identifier_lookup}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [issue]
+    precision: very-high
+
+  - id: CP-META-013
+    name: pages-mismatch
+    description: >-
+      The pages are missing or differ from the matched record (dash style and
+      article-number vs page-range forms are normalized before comparing).
+    category: metadata
+    severity: info
+    field: pages
+    message: "pages of '${key}' are '${original}'; ${provider} has '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - in_list: {ref: entry.type, values: [article, inproceedings, conference, incollection, inbook], normalize: casefold}
+    conditions:
+      check: {name: metadata.field_differs, params: {field: pages, attr: pages, comparator: pages, missing_counts: true}}
+    required_evidence:
+      - {source: any, fields: [pages]}
+    correction_policy: {mode: autofix, field: pages, from_ref: evidence.best.pages, basis: identifier_lookup}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [pages]
+    precision: very-high
+
+  - id: CP-META-014
+    name: author-count-mismatch
+    description: >-
+      The entry lists a different number of authors than the matched record, not explained
+      by an explicit truncation ("and others").
+    category: metadata
+    severity: info
+    field: author
+    message: "'${key}' lists ${entry_count} author(s); ${provider} lists ${record_count}."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.author
+    conditions:
+      check: {name: metadata.author_count, params: {}}
+    required_evidence:
+      - {source: any, fields: [author_families]}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [authors]
+    precision: high
+
+  - id: CP-META-015
+    name: publisher-mismatch
+    description: The publisher differs from the matched record's publisher (after removing legal-form suffixes).
+    category: metadata
+    severity: info
+    field: publisher
+    message: "publisher of '${key}' is '${original}'; ${provider} has '${expected}'."
+    preconditions:
+      all:
+        - equals: {ref: evidence.best.decision, value: match}
+        - exists: entry.fields.publisher
+    conditions:
+      check: {name: metadata.field_differs, params: {field: publisher, attr: publisher, comparator: publisher}}
+    required_evidence:
+      - {source: any, fields: [publisher]}
+    correction_policy: {mode: suggest, field: publisher, from_ref: evidence.best.publisher}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [publisher]
+    precision: medium

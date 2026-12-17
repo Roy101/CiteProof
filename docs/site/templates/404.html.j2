@@ -1,0 +1,15 @@
+{#- The page served for an address that does not exist. Every link carries the root prefix,
+because the page may be served at any depth. -#}
+{% extends "templates/base.html.j2" %}
+{% block content %}
+<article class="doc">
+<h1>Page not found</h1>
+<p class="lead">There is no page at this address. It may have moved, or the address may be mistyped.</p>
+<ul>
+<li><a href="{{ root or 'index.html' }}">CiteProof home page</a>: what the reference checker does and how to start.</li>
+<li><a href="{{ root }}quick-start.html">Quick start</a>: the browser edition, the desktop app, Docker and the Python package.</li>
+<li><a href="{{ root }}rules.html">Rule reference</a>: every check CiteProof runs.</li>
+<li><a href="{{ root }}faq.html">Frequently asked questions</a>.</li>
+</ul>
+</article>
+{% endblock %}

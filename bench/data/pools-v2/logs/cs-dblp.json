@@ -1,0 +1,155 @@
+{
+ "inputs_sha256": {
+  "dblp.dtd": "2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6",
+  "dblp.xml.gz": "31486f93f3b82f1373f4aa9cdfeb7b2bdb0ac2f9fc3875e5066e607724585400"
+ },
+ "pool_generation": 2,
+ "queries": [],
+ "request_failures": [
+  [
+   "https://api.crossref.org/works/10.1007/978-3-319-40528-5_5",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1007/978-3-319-96550-5_3",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1007/978-3-540-79355-7_20",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1016/j.sysarc.2021.102117",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1109/78.661338",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1109/cvmi66673.2025.11337817",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1109/tsmcb.2011.2167966",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1142/s0129054114400127",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1142/s0218127406015489",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1504/ijads.2009.026553",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.1504/ijsn.2022.123294",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.25300/misq/2013/37.2.03",
+   "http 429"
+  ],
+  [
+   "https://api.crossref.org/works/10.3233/978-1-61499-495-4-224",
+   "http 429"
+  ]
+ ],
+ "requests_sent": 432,
+ "skipped": [
+  [
+   "dblp:books/sp/19/SivilsRAM19",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:conf/cvmi/SinghMGTBSRA25",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/corr/abs-1805-04591",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2006-02252",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2009-14600",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2212-07564",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2312-05440",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/eceasst/Saenz-PerezC15",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/eceasst/Saenz-PerezNSA15",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/ijads/TripathyRK09",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/ijbc/YalcinS06",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/ijfcs/Sutner14",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/ijsn/MeloSBNOR22",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/jsa/BockSBBG21",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/misq/LucasACSW13",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/tsmc/IslamDGRS12",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:journals/tsp/ArulampalamEL98",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:phd/basesearch/Gross13",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/us/Zhang23l",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:series/lncse/BalzaniGKLRS16",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/natosec/Pretschner15",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/sci/NegoroOAK08",
+   "no open registry record (Crossref)"
+  ]
+ ],
+ "source": "cs-dblp",
+ "works": 576
+}

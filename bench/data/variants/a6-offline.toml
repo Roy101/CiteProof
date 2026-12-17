@@ -1,0 +1,14 @@
+# A6: offline versus replay (EVALUATION.md section 7.1). (i) is the default replay; (iv), the
+# live re-run, belongs to the quarterly drift study.
+
+[[variant]]
+name = "a6-offline-warm"
+ablation = "A6"
+mode = "offline-warm"
+description = "(ii) --offline with a warm cache copied from the recording"
+
+[[variant]]
+name = "a6-offline-empty"
+ablation = "A6"
+mode = "offline-empty"
+description = "(iii) --offline with an empty cache"

@@ -1,0 +1,68 @@
+{#- Evidence snapshots of the local store. Context: snapshots (project_admin.SnapshotSummary,
+newest first), has_store, error, max_upload. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% block page %}
+<div class="page-title">
+<h1>Snapshots</h1>
+<p class="muted">Every check records what the registries answered and what the style engines rendered in a snapshot on {{ shell.where }}. An exported snapshot lets anyone repeat the check offline with the same result.</p>
+</div>
+{{ forms.error_box(error, none, "The snapshot was not imported:") }}
+<section class="section" aria-labelledby="list-title">
+<h2 id="list-title">Stored snapshots</h2>
+{% if not has_store %}
+<p class="empty">This server keeps no local evidence store, so there are no snapshots. To repeat a check from a bundle, run <span class="mono">citeproof replay SNAPSHOT FILES...</span>.</p>
+{% elif snapshots %}
+<div class="table-wrap">
+<table class="data" id="snapshots-table" data-sortable data-keynav>
+<caption class="visually-hidden">Snapshots in the local evidence store, newest first</caption>
+<thead>
+<tr><th scope="col">Snapshot</th><th scope="col">As of</th><th scope="col">Recorded</th><th scope="col" class="num">Entries</th><th scope="col">Contents</th><th scope="col">Kept</th><th scope="col">Export</th></tr>
+</thead>
+<tbody>
+{% for s in snapshots %}
+<tr>
+<th scope="row">{{ ui.hash(s.snapshot_id, 16) }}</th>
+<td class="mono nowrap">{{ s.as_of_date }}</td>
+<td class="nowrap" data-sort="{{ s.created_at }}">{{ s.created_at[:16] | replace("T", " ") }}</td>
+{{ ui.num(s.entries) }}
+{% if s.damaged %}
+<td>{{ ui.chip("error", "Damaged", "damaged") }} <span class="muted">The stored record fails its integrity checks and cannot be exported or replayed.</span></td>
+<td>{% if s.pinned %}Pinned{% else %}<span class="muted">Until the cache is pruned</span>{% endif %}</td>
+<td><form class="inline-form" method="post" action="/snapshots/{{ s.snapshot_id }}/remove">{{ forms.csrf(csrf_token, csrf_field) }}<button type="submit">Remove record<span class="visually-hidden"> of snapshot {{ s.snapshot_id[:16] }}</span></button></form></td>
+{% else %}
+<td>{% for kind, n in s.entries_by_kind %}{% if not loop.first %}, {% endif %}{{ n }} {{ kind | humanize }}{% else %}<span class="muted">none</span>{% endfor %}</td>
+<td>{% if s.pinned %}Pinned{% else %}<span class="muted">Until the cache is pruned</span>{% endif %}</td>
+<td><a href="/snapshots/{{ s.snapshot_id }}/export" download>Download .cpsnap<span class="visually-hidden"> of snapshot {{ s.snapshot_id[:16] }}</span></a></td>
+{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="help">To repeat a check from a snapshot, run <span class="mono">citeproof replay SNAPSHOT FILES...</span> with the same input files. A bundle is the same file every time it is exported.</p>
+{% else %}
+{{ ui.empty_next("No snapshots yet. Each check records one; you can also import a bundle below.", "Import a snapshot", "#import-title") }}
+{% endif %}
+</section>
+{% if has_store %}
+<section class="section" aria-labelledby="import-title">
+<h2 id="import-title">Import a snapshot</h2>
+<form class="check-form narrow" method="post" action="/snapshots/import" enctype="multipart/form-data">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<div class="field">
+<label for="bundle">Snapshot bundle (.cpsnap)</label>
+<input id="bundle" name="bundle" type="file" required accept=".cpsnap,application/zip" aria-describedby="bundle-help">
+<p class="help" id="bundle-help">Every file name, size and hash in the bundle is verified before anything is stored. Up to {{ max_upload | filesize }}.</p>
+</div>
+<div class="field check">
+<input id="pin" name="pin" type="checkbox" value="1">
+<label for="pin">Keep it when the cache is pruned (pin)</label>
+</div>
+<div class="actions"><button type="submit" class="primary">Import</button></div>
+</form>
+</section>
+{% endif %}
+{% endblock %}

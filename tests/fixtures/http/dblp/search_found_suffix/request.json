@@ -1,0 +1,53 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "q",
+      "Attentional Transfer is All You Need Technology aware Layout Pattern Generation Zhang"
+    ],
+    [
+      "format",
+      "json"
+    ],
+    [
+      "h",
+      "10"
+    ],
+    [
+      "c",
+      "0"
+    ],
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [
+        "Zhang"
+      ],
+      "identifier": null,
+      "mode": "search",
+      "provider": "dblp",
+      "title": "Attentional Transfer is All You Need: Technology-aware Layout Pattern Generation",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "b3f451a4df1ef21fc109563a66391eb8798790a4bec656fea97e046668099aec",
+  "sanitized_url": "https://dblp.org/search/publ/api?app=CiteProof_0.1&c=0&format=json&h=10&q=Attentional+Transfer+is+All+You+Need+Technology+aware+Layout+Pattern+Generation+Zhang",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/search/publ/api"
+}

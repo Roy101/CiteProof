@@ -1,0 +1,132 @@
+# Recording spec for the Crossref fixtures. Re-record with:
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/crossref/_record.toml --overwrite
+# Record WITHOUT CITEPROOF_CONTACT_EMAIL / CITEPROOF_CROSSREF_API_KEY so the request shape is the
+# keyless public-pool one the tests rebuild.
+provider = "crossref"
+output = "tests/fixtures/http/crossref"
+min_interval_ms = 1200
+max_requests = 12
+
+[[case]]
+name = "found_retracted"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1016/s0140-6736(97)11096-0" }
+note = "Wakefield 1998 (Lancet). updated-by: Retraction Watch correction (record 17269) and retraction (record 4036); research note 02 section 5.2."
+
+[[case]]
+name = "found_notice"
+kind = "found_notice"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1016/s0140-6736(10)60175-4" }
+note = "The retraction notice for Wakefield 1998: update-to points at 10.1016/s0140-6736(97)11096-0."
+
+[[case]]
+name = "found_preprint"
+kind = "found_preprint"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1364/opticaopen.29459153.v1" }
+note = "posted-content preprint with relation is-preprint-of -> 10.1364/OE.572415 (note 02 section 4)."
+
+[[case]]
+name = "found_proceedings"
+kind = "found_proceedings"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1109/cvpr.2016.90" }
+note = "He et al., Deep Residual Learning (CVPR 2016): proceedings-article."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.9999/doesnotexist.xyz" }
+not_found_rule = "crossref.404_text_plain@1"
+note = "404 text/plain 'Resource not found.' (research note 02 section 3.1). Confirms crossref.404_text_plain@1."
+
+[[case]]
+name = "not_found_datacite_doi"
+kind = "routing_404"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.48550/arxiv.1706.03762" }
+not_found_rule = "crossref.404_text_plain@1"
+note = "A DataCite (arXiv) DOI: Crossref answers the same 404. NOT_FOUND for Crossref only, a routing fact (VERIFICATION_PROTOCOL.md section 6); the pipeline never routes this DOI to Crossref."
+
+[[case]]
+name = "search_found"
+kind = "search_found"
+call = "search"
+title = "Deep Residual Learning for Image Recognition"
+author_surnames = ["He", "Zhang", "Ren"]
+year = 2016
+note = "query.bibliographic from title + surnames + year only, rows=10, fixed select list."
+
+[[case]]
+name = "search_no_items"
+kind = "search_empty"
+call = "search"
+title = "Qxzjvwpq Fzzkrqlm Vbnqwz"
+not_found_rule = "crossref.search_no_items@1"
+note = "An answered search with total-results 0 and no items: NOT_FOUND under crossref.search_no_items@1 (an empty search, never a non-existence signal by itself)."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "found_retracted"
+answers = [{ status = 429, headers = [["x-concurrency-limit", "1"], ["x-rate-limit-interval", "1s"], ["x-rate-limit-limit", "5"]], body = "" }]
+note = "HTTP 429 with an empty body, as observed after a burst (research note 02 section 2.2)."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found_retracted"
+answers = [{ status = 503, headers = [["content-type", "text/html"]], body_path = "tests/fixtures/http/crossref/_bodies/server_error.html" }]
+note = "503 with an HTML error page; the page is never parsed."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "found_retracted"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout (a transport error, recorded as evidence)."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found_retracted"
+answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body_path = "tests/fixtures/http/crossref/_bodies/challenge.html" }]
+note = "An HTML interception/challenge page served with 200 instead of JSON: UNAVAILABLE(anti_bot), never parsed."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found_retracted"
+answers = [{ status = 200, headers = [["content-type", "application/json;charset=utf-8"]], body_path = "tests/fixtures/http/crossref/_bodies/drift.json" }]
+note = "A 200 work answer without message.DOI (renamed fields): schema drift is UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "html_404"
+kind = "html_404"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "not_found"
+answers = [{ status = 404, headers = [["content-type", "text/html"]], body_path = "tests/fixtures/http/crossref/_bodies/not_found.html" }]
+note = "A 404 that is not the documented text/plain answer (an HTML page from a proxy): UNAVAILABLE(unexpected_response), never NOT_FOUND."
+
+[[case]]
+name = "search_validation_failure"
+kind = "validation_failure"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "search_found"
+answers = [{ status = 400, headers = [["content-type", "application/json;charset=utf-8"]], body_path = "tests/fixtures/http/crossref/_bodies/validation_failure.json" }]
+note = "400 validation-failure JSON (shape observed live, note 02 section 3.4): UNAVAILABLE(unexpected_response)."

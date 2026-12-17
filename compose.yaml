@@ -1,0 +1,56 @@
+# CiteProof web UI with Docker Compose.
+#
+#   docker compose up            then open http://localhost:8000
+#   docker compose down          stop it (settings, cache and projects stay in the volume)
+#
+# Add papers with "New check" in the web UI (the files are uploaded to the server on this
+# computer). Settings, the evidence cache and the projects created in the web UI are kept in
+# the named volume "citeproof-data". To serve a folder of papers instead, see the commented
+# lines under "volumes" below.
+#
+# The port is published on 127.0.0.1 only, so other computers cannot reach the server. To
+# require a token (always do this before publishing the port on another address), start with
+#   CITEPROOF_SERVE_TOKEN=your-secret docker compose up
+# or put CITEPROOF_SERVE_TOKEN=... into a file named .env next to this file.
+#
+# Set CITEPROOF_IMAGE to use a published image instead of building from this folder, e.g.
+#   CITEPROOF_IMAGE=ghcr.io/OWNER/citeproof:latest docker compose up --no-build
+# See docs/docker.md for the full sandbox and for running checks from the command line.
+#
+# The container keeps Docker's default confinement. The full style sandbox (bubblewrap inside
+# the container) needs that confinement loosened; to opt in, start with the override file:
+#   docker compose -f compose.yaml -f compose.sandbox.yaml up
+# Without it, official styles still render with resource limits only, and the report says so.
+name: citeproof
+
+services:
+  citeproof:
+    image: ${CITEPROOF_IMAGE:-citeproof:local}
+    build:
+      context: .
+    command: ["citeproof", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${CITEPROOF_PORT:-8000}:8000"
+    environment:
+      # Empty means no token (the server is reachable from this computer only).
+      CITEPROOF_SERVE_TOKEN: ${CITEPROOF_SERVE_TOKEN:-}
+      # Host names the server answers without a token (the names of this computer).
+      CITEPROOF_ALLOWED_HOSTS: ${CITEPROOF_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1]}
+    volumes:
+      - citeproof-data:/data
+      # A folder of papers, served as a project. On Linux the container must also run with
+      # your user id so that it can write reports there; then settings and cache are kept for
+      # one run only (the volume belongs to the image's user):
+      # - ./papers:/work
+    # user: "${CITEPROOF_UID:-1000}:${CITEPROOF_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    restart: unless-stopped
+
+volumes:
+  citeproof-data:

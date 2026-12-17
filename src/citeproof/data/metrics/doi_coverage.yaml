@@ -1,0 +1,29 @@
+# Metric definition: docs/STATISTICS.md, metric `doi_coverage`.
+key: doi_coverage
+name: "DOI coverage"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Share of applicable subjects that carry a syntactically valid DOI in their doi field. A DOI only
+  in url or note does not count.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    Applicable subjects with HAS_DOI.
+denominator:
+  id: B
+  description: >-
+    Applicable subjects, minus those whose doi field is undetermined.
+applicability: >-
+  Entry types that are normally DOI-registered: article, inproceedings, incollection, inbook,
+  book. Other types are not applicable.
+missing_data_policy: >-
+  An absent DOI counts as 'no DOI' (in B, not in A). An undetermined doi field, or an undetermined
+  entry type, is counted in excluded_unknown.
+evidence_dependency: "none"
+iso25012_characteristic: completeness

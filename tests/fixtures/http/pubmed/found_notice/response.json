@@ -1,0 +1,19 @@
+{
+  "body_file": "body.json",
+  "headers": [
+    [
+      "content-type",
+      "application/json; charset=UTF-8"
+    ],
+    [
+      "x-ratelimit-limit",
+      "3"
+    ],
+    [
+      "x-ratelimit-remaining",
+      "1"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T18:06:18Z",
+  "status": 200
+}

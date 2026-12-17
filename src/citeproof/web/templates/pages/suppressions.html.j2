@@ -1,0 +1,214 @@
+{#- Suppressions and baseline of a project. Context: project (ProjectInfo), entries
+(project_admin.SuppressionEntry), suppression_file, status_label, status_choices, values (form
+values), error, error_lead, overview (project_admin.BaselineOverview), runs
+(views_more.RunChoice, newest first), comparison (project_admin.Comparison or none),
+compare_error, compare_run, compare_baseline, groups (views_more.ComparedGroup), rule_ids,
+has_latest. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% macro baseline_label(info) -%}
+{% if info.run_id %}Run {{ info.run_id.rsplit("-", 1)[-1] }}{% else %}Imported{% endif %} <span class="mono muted">{{ info.baseline_id[:12] }}</span>
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Suppressions and baseline</h1>
+<p class="muted">Accepted findings of <a href="/projects/{{ project.project_id | urlencode }}">{{ project.name }}</a>. A suppressed finding stays in the reports, marked as suppressed with its justification; it never removes anything from the bibliography.</p>
+</div>
+{{ forms.error_box(error, none, error_lead) }}
+<section class="section" aria-labelledby="supp-title">
+<h2 id="supp-title">Suppressions</h2>
+<p class="help">{% if suppression_file %}New suppressions are written to <span class="mono">{{ suppression_file }}</span> (<span class="mono">rules.suppressions_file</span>), so they can be committed with the project.{% else %}New suppressions are kept in the project state (<span class="mono">.citeproof/project.sqlite</span>). To share them with continuous integration, set <span class="mono">rules.suppressions_file</span> in <span class="mono">citeproof.toml</span>.{% endif %}</p>
+{% if entries %}
+<div class="table-wrap">
+<table class="data" id="suppressions-table" data-sortable data-keynav>
+<caption class="visually-hidden">Suppressions of this project</caption>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Finding</th><th scope="col">Status</th><th scope="col">Justification</th><th scope="col">Author</th><th scope="col">Expires</th><th scope="col">Kept in</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+</thead>
+<tbody>
+{% for e in entries %}
+{% set r = e.record %}
+<tr>
+<th scope="row" class="mono nowrap"><a href="/rules/{{ r.rule_id | urlencode }}">{{ r.rule_id }}</a></th>
+<td>{{ ui.hash(r.identity, 12) }}{% if r.value %} <span class="muted">value</span> {{ ui.hash(r.value, 12) }}{% endif %}</td>
+<td class="nowrap">{% if r.status.value == "accepted" %}{{ ui.badge("neutral", status_label[r.status]) }}{% else %}{{ ui.badge("warning", status_label[r.status]) }}{% endif %}</td>
+<td>{{ r.justification }}</td>
+<td>{{ ui.text_or_none(r.author, "not given") }}</td>
+<td class="nowrap">{% if r.expires %}<span class="mono">{{ r.expires }}</span>{% if e.expired %} {{ ui.badge("warning", "Expired") }}{% endif %}{% else %}<span class="muted">never</span>{% endif %}</td>
+<td class="nowrap">{% if e.source == "file" %}<span class="mono">{{ e.file }}</span>{% else %}Project state{% endif %}</td>
+<td>
+<form method="post" action="/projects/{{ project.project_id | urlencode }}/suppressions/{{ e.suppression_id }}/remove">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<button type="submit" aria-label="Remove the suppression of {{ r.rule_id }} {{ r.identity[:12] }}">Remove</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty_next("No findings are suppressed in this project.", "Suppress a finding", "#add-title") }}
+{% endif %}
+<form class="check-form narrow" method="post" action="/projects/{{ project.project_id | urlencode }}/suppressions" id="add-suppression" aria-labelledby="add-title">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<h3 id="add-title">Suppress a finding</h3>
+<div class="field">
+<label for="supp-rule">Rule id</label>
+<input id="supp-rule" name="rule_id" type="text" class="mono" required maxlength="40" value="{{ values.get('rule_id', '') }}" placeholder="CP-SYN-004" list="supp-rule-ids" aria-describedby="supp-rule-help">
+{% if rule_ids %}<datalist id="supp-rule-ids">{% for rid in rule_ids %}<option value="{{ rid }}"></option>{% endfor %}</datalist>{% endif %}
+<p class="help" id="supp-rule-help">The rule that reported the finding, as shown on the issue.</p>
+</div>
+<div class="field">
+<label for="supp-key">Entry key</label>
+<input id="supp-key" name="key" type="text" class="mono" maxlength="300" value="{{ values.get('key', '') }}" aria-describedby="supp-key-help">
+<p class="help" id="supp-key-help">Suppresses every finding of the rule for this entry in the latest run{% if not has_latest %} (the project has no finished run yet){% endif %}. Or give the identity fingerprint instead.</p>
+</div>
+<div class="field">
+<label for="supp-identity">Identity fingerprint <span class="muted">(instead of the key)</span></label>
+<input id="supp-identity" name="identity" type="text" class="mono" maxlength="64" pattern="[0-9a-fA-F]{32}" value="{{ values.get('identity', '') }}">
+</div>
+<div class="field">
+<label for="supp-justification">Justification <span class="muted">(required)</span></label>
+<textarea id="supp-justification" name="justification" rows="3" cols="40" required maxlength="4000" aria-describedby="supp-justification-help">{{ values.get('justification', '') }}</textarea>
+<p class="help" id="supp-justification-help">Why the finding is acceptable. It is shown with the finding in every report.</p>
+</div>
+<div class="field">
+<label for="supp-status">Status</label>
+<select id="supp-status" name="status">
+{% for value, label in status_choices %}
+<option value="{{ value }}"{% if values.get('status', 'accepted') == value %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="supp-author">Author <span class="muted">(optional)</span></label>
+<input id="supp-author" name="author" type="text" maxlength="200" value="{{ values.get('author', '') }}">
+</div>
+<div class="field">
+<label for="supp-expires">Expires after <span class="muted">(optional)</span></label>
+<input id="supp-expires" name="expires" type="date" value="{{ values.get('expires', '') }}" aria-describedby="supp-expires-help">
+<p class="help" id="supp-expires-help">The last day the suppression applies, compared with the date of each run.</p>
+</div>
+<div class="actions"><button type="submit" class="primary">Add suppression</button></div>
+</form>
+</section>
+<section class="section" aria-labelledby="baseline-title">
+<h2 id="baseline-title">Baseline</h2>
+<p class="help">A baseline records the findings of one run as accepted. Later runs mark each finding as new, updated, unchanged or absent, and continuous integration fails only on new ones. The baseline file is <span class="mono">{{ overview.file }}</span>{% if overview.file_exists %}{% if overview.active and not overview.file_matches_active %}; it differs from the active baseline{% endif %}{% else %} (not written yet){% endif %}.</p>
+{% if overview.active %}
+<dl class="facts">
+<dt>Active baseline</dt><dd>{{ baseline_label(overview.active) }}, {{ overview.active.entries | plural("finding") }}{% for sev, n in overview.active.by_severity %}{% if loop.first %} ({% else %}, {% endif %}{{ n }} {{ sev }}{% if loop.last %}){% endif %}{% endfor %}</dd>
+<dt>Taken</dt><dd>{{ overview.active.created_at[:16] | replace("T", " ") }} UTC</dd>
+</dl>
+{% else %}
+<p class="empty">The project has no active baseline: every finding counts.</p>
+{% endif %}
+<div class="grid">
+<form class="check-form narrow" method="post" action="/projects/{{ project.project_id | urlencode }}/baseline">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<div class="field">
+<label for="baseline-run">Take the baseline from</label>
+<select id="baseline-run" name="run_id"{% if not runs %} disabled{% endif %}>
+{% for r in runs %}
+<option value="{{ r.run_id }}">{{ r.label }}</option>
+{% else %}
+<option value="">No finished run</option>
+{% endfor %}
+</select>
+</div>
+<div class="actions"><button type="submit"{% if not runs %} disabled{% endif %}>Take baseline</button></div>
+</form>
+{% if overview.active %}
+<form class="check-form narrow" method="post" action="/projects/{{ project.project_id | urlencode }}/baseline">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="action" value="clear">
+<p class="help">Stop comparing runs with a baseline. Stored baselines are kept.</p>
+<div class="actions"><button type="submit">Stop using the baseline</button></div>
+</form>
+{% endif %}
+</div>
+{% if overview.baselines | length > 1 or (overview.baselines and not overview.active) %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Baselines of this project, oldest first</caption>
+<thead><tr><th scope="col">Baseline</th><th scope="col">Taken</th><th scope="col" class="num">Findings</th><th scope="col">By severity</th><th scope="col">State</th></tr></thead>
+<tbody>
+{% for b in overview.baselines %}
+<tr><th scope="row">{{ baseline_label(b) }}</th><td class="nowrap">{{ b.created_at[:16] | replace("T", " ") }} UTC</td>{{ ui.num(b.entries) }}<td>{% for sev, n in b.by_severity %}{% if not loop.first %}, {% endif %}{{ n }} {{ sev }}{% else %}<span class="muted">none</span>{% endfor %}</td><td>{% if b.active %}Active{% else %}<span class="muted">Earlier</span>{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</section>
+<section class="section" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare a run with a baseline</h2>
+{% if runs %}
+<form class="filter-bar" method="get" action="/projects/{{ project.project_id | urlencode }}/suppressions#compare-title" aria-label="Compare a run with a baseline">
+<div class="field">
+<label for="compare-run">Run</label>
+<select id="compare-run" name="run">
+{% for r in runs %}
+<option value="{{ r.run_id }}"{% if r.run_id == compare_run %} selected{% endif %}>{{ r.label }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="compare-baseline">Baseline</label>
+<select id="compare-baseline" name="baseline">
+<option value=""{% if not compare_baseline %} selected{% endif %}>Active baseline</option>
+{% for b in overview.baselines %}
+<option value="{{ b.baseline_id }}"{% if compare_baseline == b.baseline_id %} selected{% endif %}>Baseline: {{ baseline_label(b) | striptags }}</option>
+{% endfor %}
+{% for r in runs %}
+<option value="{{ r.run_id }}"{% if compare_baseline == r.run_id %} selected{% endif %}>Findings of {{ r.label }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="actions"><button type="submit">Compare</button></div>
+</form>
+{% if compare_error %}
+<div class="form-error" role="alert"><p><strong>The comparison could not be made:</strong> {{ compare_error }}</p></div>
+{% endif %}
+{% if comparison %}
+<p class="lead">Run {{ comparison.run_id.rsplit("-", 1)[-1] }} against {% if comparison.baseline_source == "run" %}the findings of run {{ comparison.baseline_run_id.rsplit("-", 1)[-1] }}{% elif comparison.baseline_source == "active" %}the active baseline{% else %}baseline <span class="mono">{{ comparison.baseline_id[:12] }}</span>{% endif %}: {% for g in groups %}{% if not loop.first %}, {% endif %}{{ g.issues | length }} {{ g.label | lower }}{% endfor %}{% if comparison.regressions %}; {{ comparison.regressions | length | plural("regression") }}{% endif %}.</p>
+{% if comparison.regressions %}
+<div class="table-wrap">
+<table class="data">
+<caption>Findings that became more severe</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Finding</th><th scope="col">Baseline severity</th><th scope="col">Now</th></tr></thead>
+<tbody>
+{% for rule_id, identity, before, now in comparison.regressions %}
+<tr><th scope="row" class="mono">{{ rule_id }}</th><td>{{ ui.hash(identity, 12) }}</td><td>{{ ui.severity(before) }}</td><td>{{ ui.severity(now) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% for g in groups if g.issues %}
+<details{% if g.state.value in ("new", "updated") %} open{% endif %}>
+<summary>{{ ui.badge(g.tone, g.label) }} {{ g.issues | length | plural("finding") }}</summary>
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">{{ g.label }} findings</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Reference</th><th scope="col">Message</th><th scope="col">Finding</th></tr></thead>
+<tbody>
+{% for issue, ref in g.issues %}
+<tr><th scope="row" class="mono nowrap">{{ issue.rule_id }}</th><td class="nowrap">{{ ui.severity(issue.severity) }}</td><td>{% if ref %}{{ ui.ref(ref) }}{% else %}{{ ui.key(issue.key) }}{% endif %}</td><td>{{ issue.message }}</td><td>{{ ui.hash(issue.fingerprints.identity, 12) }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endfor %}
+{{ ui.none_line(groups | rejectattr("issues") | map(attribute="label") | map("lower") | list) }}
+{% endif %}
+{% else %}
+{{ ui.empty_next("The project has no finished run to compare.", "Start a check", "/projects/" ~ (project.project_id | urlencode) ~ "#again-title") }}
+{% endif %}
+</section>
+{% endblock %}

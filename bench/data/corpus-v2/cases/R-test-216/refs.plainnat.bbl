@@ -1,0 +1,197 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[ano(2005)]{anon2005axkk}
+\emph{An Integrated Approach to Software Engineering}.
+\newblock Springer-Verlag, 2005.
+\newblock ISBN 038720881X.
+\newblock \doi{10.1007/0-387-28132-0}.
+
+\bibitem[Aguilera(2012)]{aguilera2012p26p}
+G.~Aguilera.
+\newblock \emph{Chapter 8 {\textendash} The hypothalamic{\textendash}pituitary{\textendash}adrenal axis and neuroendocrine responses to stress}.
+\newblock Academic Press, San Diego, 2012.
+
+\bibitem[Annansingh and Bright(2010)]{annansingh2010mna2}
+Fenio Annansingh and Ali Bright.
+\newblock Exploring barriers to effective e{-}learning: case study of {DNPA}, 2010.
+
+\bibitem[Boloukat and Foroud(2018)]{boloukat2018fm7p}
+Mohammad Hadi~Shaban Boloukat and Asghar~Akbari Foroud.
+\newblock Multiperiod planning of distribution networks under competitive electricity market with penetration of several microgrids, part i: Modeling and solution methodology.
+\newblock \emph{IEEE Transactions on Industrial Informatics}, 14\penalty0 (11):\penalty0 4884--4894, 2018.
+\newblock \doi{10.1109/tii.2018.2807396}.
+
+\bibitem[Burdea and Zhuang(1991)]{burdea1991bulz}
+Grigore Burdea and Jiachen Zhuang.
+\newblock Dextrous telerobotics with force feedback {\textemdash} an overview part 2: control and implementation.
+\newblock \emph{Robotica}, 9\penalty0 (3):\penalty0 291--298, 1991.
+\newblock \doi{10.1017/s0263574700006457}.
+
+\bibitem[Chacon-Murguia et~al.(2009)Chacon-Murguia, Nevarez-Santana, and Sandoval-Rodriguez]{chaconmurguia2009si3j}
+M.I. Chacon-Murguia, J.I. Nevarez-Santana, and R.~Sandoval-Rodriguez.
+\newblock Multiblob cosmetic defect description/classification using a fuzzy hierarchical classifier.
+\newblock \emph{IEEE Transactions on Industrial Electronics}, 56\penalty0 (4):\penalty0 1292--1299, 2009.
+\newblock \doi{10.1109/tie.2008.2008788}.
+
+\bibitem[Chang and Zhang(2011)]{chang20114u66}
+Chunyu Chang and Lina Zhang.
+\newblock Cellulose-based hydrogels: Present status and application prospects.
+\newblock \emph{Carbohydrate Polymers}, 84\penalty0 (1):\penalty0 40--53, 2011.
+\newblock \doi{10.1109/tip.2004.840685}.
+
+\bibitem[Chattopadhyay and Raines(2017)]{chattopadhyay2017yvug}
+Sayani Chattopadhyay and Ronald~T. Raines.
+\newblock Collagen{-}based biomaterials for wound healing.
+\newblock \emph{Arthritis Research \& Therapy}, 19\penalty0 (1):\penalty0 188, 2017.
+\newblock \doi{10.1186/s13075-017-1398-6}.
+
+\bibitem[Ciach and Patsahan(2012)]{ciach2012yy4n}
+Alina Ciach and Oksana Patsahan.
+\newblock Effect of mesoscopic fluctuations on equation of state in cluster-forming systems, 2012.
+
+\bibitem[Danneels and Viaene(2022)]{danneels202255aa}
+Lieselot Danneels and Stijn Viaene.
+\newblock Identifying digital transformation paradoxes: A design perspective.
+\newblock \emph{Business \& Information Systems Engineering}, 64\penalty0 (4):\penalty0 483--500, 2022.
+\newblock \doi{10.1007/s12599-021-00735-7}.
+
+\bibitem[Dupays et~al.(2013)Dupays, Lamine, and Blanchard]{dupays2013ufer}
+A.~Dupays, B.~Lamine, and A.~Blanchard.
+\newblock Can dark energy emerge from quantum effects in a compact extra dimension?
+\newblock \emph{A\&A}, 554:\penalty0 A60, 2013.
+\newblock \doi{10.1051/0004-6361/201321060}.
+
+\bibitem[Grunkemeier et~al.(2006)Grunkemeier, Jin, and Starr]{grunkemeier2006m6ni}
+Gary~L. Grunkemeier, Ruyun Jin, and Albert Starr.
+\newblock Prosthetic heart valves: Objective performance criteria versus randomized clinical trial.
+\newblock \emph{The Annals of Thoracic Surgery}, 82\penalty0 (3):\penalty0 776--780, 2006.
+\newblock \doi{10.1016/j.athoracsur.2006.06.038}.
+
+\bibitem[Hall(2006)]{hall2006xn3n}
+Joseph~Lorenzo Hall.
+\newblock Transparency and access to source code in electronic voting.
+\newblock In \emph{Proceedings of the 2006 USENIX/ACCURATE Electronic Voting Technology Workshop, EVT'06, Vancouver, BC, Canada, August 1, 2006}, 2006.
+
+\bibitem[H{\"a}m{\"a}l{\"a}inen(2020)]{hamalainen2020k5p5}
+Mika H{\"a}m{\"a}l{\"a}inen.
+\newblock \emph{Generating Creative Language: Theories, Practice and Evaluation}.
+\newblock PhD thesis, University of Helsinki, Finland, 2020.
+
+\bibitem[Hassan et~al.(2018)Hassan, Mostafa, Ismail, and Soliman]{hassan2018ekkj}
+Ali~H. Hassan, Hassan Mostafa, Yehea Ismail, and Ahmed~M. Soliman.
+\newblock A low-power high-efficiency inductive link power supply for neural recording and stimulation system-on-chip.
+\newblock \emph{Journal of Low Power Electronics}, 14\penalty0 (1):\penalty0 129--139, 2018.
+\newblock \doi{10.1166/jolpe.2018.1532}.
+
+\bibitem[Kriss et~al.(2018)Kriss, Hazleton, Nusbacher, Martin, and Lozupone]{kriss2018t5tx}
+Michael Kriss, Keith~Z Hazleton, Nichole~M Nusbacher, Casey~G Martin, and Catherine~A Lozupone.
+\newblock Low diversity gut microbiota dysbiosis: drivers, functional implications and recovery.
+\newblock \emph{Current Opinion in Microbiology}, 44:\penalty0 34--40, 2018.
+\newblock \doi{10.1016/j.mib.2018.07.003}.
+
+\bibitem[Lagioia et~al.(2018)Lagioia, Milone, Marino, Cassisi, Aparicio, Piotto, Anderson, Barbuy, Bedin, Bellini, et~al.]{lagioia2018dbq6}
+E~P Lagioia, A~P Milone, A~F Marino, S~Cassisi, A~J Aparicio, G~Piotto, J~Anderson, B~Barbuy, L~R Bedin, A~Bellini, et~al.
+\newblock The hubble space telescope {UV} legacy survey of galactic globular clusters {\textendash} {XII}. the {RGB} bumps of multiple stellar populations.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 475\penalty0 (3):\penalty0 4088--4103, 2018.
+\newblock \doi{10.1093/mnras/sty045}.
+
+\bibitem[Lastname(2016)]{lastname2016uddi}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2016.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lee and Arriola(1999)]{lee1999knuz}
+N~P Lee and E~R Arriola.
+\newblock Topical corticosteroids: back to basics.
+\newblock \emph{The Western journal of medicine}, 171\penalty0 (5-6):\penalty0 351--353, 1999.
+
+\bibitem[Leonard(2016)]{leonard2016y4rz}
+Laurence~B. Leonard.
+\newblock Noun-related morphosyntactic difficulties in specific language impairment across languages.
+\newblock \emph{First Language}, 36\penalty0 (1):\penalty0 3--29, 2016.
+\newblock \doi{10.1177/0-
+142723715626070}.
+
+\bibitem[Magalh{\~a}es(2021)]{magalhaes2021s4ed}
+Danielle Magalh{\~a}es.
+\newblock Do segredo {\`a} fofoca: mulheres que reescrevem a hist{\'o}ria na poesia brasileira contempor{\^a}nea.
+\newblock \emph{Revista Estudos Feministas}, 29\penalty0 (2), 2021.
+\newblock \doi{10.1590/1806-9584-2021v29n27-
+0608}.
+
+\bibitem[Mondal et~al.(2023)Mondal, Dasgupta, and Bhattacharya]{mondal2023hxj5}
+Manik Mondal, Sudakshina Dasgupta, and Indrajit Bhattacharya.
+\newblock Comparative survey of various intelligent methods for breast cancer diagnosis and prognosis.
+\newblock In \emph{2023 14th International Conference on Computing Communication and Networking Technologies (ICCCNT)}, pages 1--7. IEEE, 2023.
+\newblock \doi{10.1109/icccnt56998.2023.10307593}.
+
+\bibitem[Niemann et~al.(2016)Niemann, B{\"o}hnert, Michel, B{\"a}{\ss}ler, Gotsmann, Neur{\'o}hr, T{\'o}th, P{\'e}ter, Bakonyi, Vega, Prida, Gooth, and Nielsch]{niemann2016lami}
+Anna~Corinna Niemann, Tim B{\"o}hnert, Ann{-}Kathrin Michel, Svenja B{\"a}{\ss}ler, Bernd Gotsmann, Katalin Neur{\'o}hr, Bence T{\'o}th, L{\'a}szl{\'o} P{\'e}ter, Imre Bakonyi, Victor Vega, Victor~M. Prida, Johannes Gooth, and Kornelius Nielsch.
+\newblock \emph{Thermoelectric Power Factor Enhancement by Spin{-}Polarized Currents{\textemdash}A Nanowire Case Study}, volume~2.
+\newblock 2016.
+\newblock \doi{10.1002/aelm.201600058}.
+
+\bibitem[Nishiyama(2012)]{nishiyama2012ebno}
+Yoshihiro Nishiyama.
+\newblock N{\'e}el-{VBS} phase boundary of the extendedj1-j2model with biquadratic interaction.
+\newblock \emph{Physical Review B}, 85\penalty0 (1):\penalty0 014403, 2012.
+\newblock \doi{10.1103/physrevb.85.014403}.
+
+\bibitem[Nordin et~al.(2018)Nordin, Aldering, Antilogus, Aragon, Bailey, Baltay, Barbary, Bongard, Boone, Brinnel, et~al.]{nordin2018hc27}
+J.~Nordin, G.~Aldering, P.~Antilogus, C.~Aragon, S.~Bailey, C.~Baltay, K.~Barbary, S.~Bongard, K.~Boone, V.~Brinnel, et~al.
+\newblock Understanding type ia supernovae through their u-band spectra.
+\newblock \emph{Astronomy \& Astrophysics}, 614:\penalty0 A71, 2018.
+\newblock \doi{10.1051/0004-6361/201732137}.
+
+\bibitem[Salem et~al.(2019)Salem, Bhattacharya, Backes, Fritz, and Zhang]{salem201927uu}
+Ahmed Salem, Apratim Bhattacharya, Michael Backes, Mario Fritz, and Yang Zhang.
+\newblock Updates-leak: Data set inference and reconstruction attacks in online learning, 2019.
+
+\bibitem[Sarkar and Srivastava(2018)]{sarkar20185z6x}
+Ranadeep Sarkar and Nandita Srivastava.
+\newblock A comparative study of the eruptive and non-eruptive flares produced by the largest active region of solar cycle 24.
+\newblock \emph{Solar Physics}, 293\penalty0 (2):\penalty0 16, 2018.
+\newblock \doi{10.1007/s11207-017-1235-8}.
+
+\bibitem[Schoen et~al.(2017)Schoen, Lucassen, Nembach, Koopmans, Silva, Back, and Shaw]{schoen2017erbd}
+Martin A.~W. Schoen, Juriaan Lucassen, Hans~T. Nembach, Bert Koopmans, T.~J. Silva, Christian~H. Back, and Justin~M. Shaw.
+\newblock An orthogonality relation for a thin family of {GL}(3) maass forms.
+\newblock \emph{Physical Review B}, 95\penalty0 (13):\penalty0 134411, 2017.
+
+\bibitem[Shoukry and G{\"o}bel(2019)]{shoukry2019gkbg}
+Laila Shoukry and Stefan G{\"o}bel.
+\newblock Realizing a mobile multimodal platform for serious games analytics.
+\newblock \emph{International Journal of Serious Games}, \penalty0 (4):\penalty0 19--48, 2019.
+\newblock \doi{10.17083/ijsg.v6i4.323}.
+
+\bibitem[van Puffelen et~al.(2018)van Puffelen, Vanhorebeek, Joosten, Wouters, {Van den Berghe}, and Verbruggen]{vanpuffelen2018h2ew}
+Esther van Puffelen, Ilse Vanhorebeek, Koen F~M Joosten, Pieter~J Wouters, Greet {Van den Berghe}, and Sascha C A~T Verbruggen.
+\newblock Early versus late parenteral nutrition in critically ill, term neonates: a preplanned secondary subgroup analysis of the {PEPaNIC} multicentre, randomised controlled trial.
+\newblock \emph{The Lancet Child \& Adolescent Health}, 2:\penalty0 505--515, 2018.
+\newblock \doi{10.1016/s2352-4642(18)30131-7}.
+
+\bibitem[Wahl et~al.(2006)Wahl, M{\o}rk, Lillehol, et~al.]{wahl2006e7mj}
+A.~K. Wahl, C.~M{\o}rk, B.~M. Lillehol, et~al.
+\newblock Changes in quality of life in persons with eczema and psoriasis after treatment in departments of dermatology.
+\newblock \emph{Acta Dermato-Venereologica}, 86\penalty0 (3):\penalty0 198--201, 2006.
+\newblock \doi{10.2340/00015555-0062}.
+
+\bibitem[Wei et~al.(2016)Wei, Zhao, Chen, Zhang, and Zhang]{wei2016yrih}
+Zhao Wei, Jingyi Zhao, Yong~Mei Chen, Pengbo Zhang, and Qiqing Zhang.
+\newblock Self-healing polysaccharide-based hydrogels as injectable carriersfor neural stem cells.
+\newblock \emph{Scientific Reports}, 6:\penalty0 37841, 2016.
+\newblock \doi{10.1038/srep37841}.
+
+\bibitem[Woods(1980)]{woods1980qxtw}
+Dolores. Woods.
+\newblock \emph{Language and existence}.
+\newblock PhD thesis, University of Alberta Library, 1980.
+
+\end{thebibliography}

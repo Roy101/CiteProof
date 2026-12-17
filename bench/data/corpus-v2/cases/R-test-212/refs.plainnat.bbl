@@ -1,0 +1,208 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bonnet et~al.(2019)Bonnet, Mazari, Cinnella, and Gallinari]{bonnet2019eztt}
+Florent Bonnet, Jocelyn~Ahmed Mazari, Paola Cinnella, and Patrick Gallinari.
+\newblock {AirfRANS}: High fidelity computational fluid dynamics dataset for approximating reynolds-averaged navier-stokes solutions.
+\newblock In \emph{2019 Asia Pacific Conference on Research in Industrial and Systems Engineering (APCoRISE)}, pages 1--6, 2019.
+\newblock \doi{10.1109/apcorise46197.2019.9318809}.
+
+\bibitem[Brett(2008)]{brett20087apj}
+D~Brett.
+\newblock ﻿﻿﻿a review of collagen and collagen-based wound dressings.
+\newblock \emph{Wounds : a compendium of clinical research and practice}, 20:\penalty0 347--356, 2008.
+
+\bibitem[Cerna et~al.(2021)Cerna, Grisot, Islind, Lindroth, Lundin, and Steineck]{cerna2021vmqr}
+Katerina Cerna, Miria Grisot, Anna~Sigridur Islind, Tomas Lindroth, Johan Lundin, and Gunnar Steineck.
+\newblock Correction to: Changing categorical work in healthcare: the use of patient-generated health data in cancer rehabilitation.
+\newblock \emph{Computer Supported Cooperative Work (CSCW)}, 33\penalty0 (4):\penalty0 1401--1402, 2021.
+\newblock \doi{10.1007/s10606-021-09414-3}.
+
+\bibitem[Chung(2023)]{chung2023nzew}
+WooJin Chung.
+\newblock Local context is calculated domain by domain, for each maximal projection.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.8417}.
+
+\bibitem[de~Juan and {Schafer, Robinde Villiers, Jill GHowell, S. CatherineFish, Sarah A.Keith-Lucas, Thea}(2018)]{dejuan2018fh5z}
+Paloma de~Juan and {Schafer, Robinde Villiers, Jill GHowell, S. CatherineFish, Sarah A.Keith-Lucas, Thea}.
+\newblock Readings in surface-optimizing phonology.
+\newblock \emph{Journal of Phonetics}, 76\penalty0 (10):\penalty0 100911--100932, 2018.
+
+\bibitem[Dupays et~al.(2013)Dupays, Lamine, and Blanchard]{dupays2013qobk}
+Arnaud Dupays, Brahim Lamine, and Alain Blanchard.
+\newblock Can dark energy emerge from quantum effects in compact extra dimension ?, 2013.
+
+\bibitem[Fransen et~al.(2019)Fransen, Tio, Prinsen, et~al.]{fransen2019wfjm}
+F~Fransen, DCKS Tio, CAC Prinsen, et~al.
+\newblock A systematic review of outcome reporting in laser treatments for dermatological diseases.
+\newblock \emph{Journal of the European Academy of Dermatology and Venereology}, 34:\penalty0 47--53, 2019.
+\newblock \doi{10.1111/jdv.15928}.
+
+\bibitem[Gunawardhana et~al.(2017)Gunawardhana, Bravo, and Rodrigues]{gunawardhana20172wep}
+Chathuri Gunawardhana, Manuel Bravo, and Lu{\'\i}s E.~T. Rodrigues.
+\newblock Unobtrusive deferred update stabilization for efficient geo-replication.
+\newblock In \emph{Proceedings of the 2017 USENIX Annual Technical Conference, USENIX ATC 2017, Santa Clara, CA, USA, July 12-14, 2017}, pages 83--95, 2017.
+
+\bibitem[Houllemare(2022)]{houllemare2022twvg}
+Marie Houllemare.
+\newblock Histoire des avocats: Pr{\'e}sentation du dossier.
+\newblock \emph{Criminocorpus, revue hyperm{\'e}dia}, 2022.
+\newblock \doi{10.4000/criminocorpus.3300}.
+
+\bibitem[James et~al.(2013)James, Tsamis, Walsh, Barlow, and Westmoquette]{james2013q6ut}
+B.~L. James, Y.~G. Tsamis, J.~R. Walsh, M.~J. Barlow, and M.~S. Westmoquette.
+\newblock The lyman break analogue haro 11: spatially resolved chemodynamics with {VLT} {FLAMES}★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 430\penalty0 (3):\penalty0 2097--2112, 2013.
+\newblock \doi{10.1093/mnras/stt464}.
+
+\bibitem[{Keqin Li}()]{keqinlindivdh}
+{Keqin Li}.
+\newblock Experimental performance evaluation of job scheduling and processor allocation algorithms for grid computing on metacomputers.
+\newblock In \emph{18th International Parallel and Distributed Processing Symposium, 2004. Proceedings.}, pages 170--177. IEEE.
+\newblock \doi{10.1109/ipdps.2004.1303170}.
+
+\bibitem[Kewisch et~al.(2014)Kewisch, Daboo, and Douglass]{kewisch20145ov7}
+P.~Kewisch, C.~Daboo, and M.~Douglass.
+\newblock jcal: The {JSON} format for icalendar.
+\newblock Technical report, RFC Editor, 2014.
+
+\bibitem[Korenblit(2017)]{korenblit20175yat}
+Mark Korenblit.
+\newblock On algebraic expressions of directed grid graphs.
+\newblock \emph{Electronic Notes in Discrete Mathematics}, 60:\penalty0 39--46, 2017.
+\newblock \doi{10.1016/j.endm.2017.06.007}.
+
+\bibitem[Kumabe and Maehara(2021)]{kumabe2021phld}
+Soh Kumabe and Takanori Maehara.
+\newblock r-gathering problems on spiders: Hardness, {FPT} algorithms, and {PTASes}.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 154--165. Springer International Publishing, 2021.
+\newblock ISBN 9783030682101.
+\newblock \doi{10.48550/arxiv.2012.02981}.
+
+\bibitem[Lahiri and Coondoo(2016)]{lahiri2016fw2c}
+Koushik Lahiri and Arijit Coondoo.
+\newblock Topical steroid damaged/dependent face ({TSDF}): An entity of cutaneous pharmacodependence.
+\newblock \emph{Indian Journal of Dermatology}, 61\penalty0 (3):\penalty0 265, 2016.
+\newblock \doi{10.4103/0019-5154.182417}.
+
+\bibitem[London et~al.(2027)London, Wang, Kwon, and Choi]{london2027a76t}
+Ben London, Xiaofei Wang, Taekyoung Kwon, and Yanghee Choi.
+\newblock {TCP} improvement in multi-radio multi-channel multi-hop networks.
+\newblock In \emph{Proceedings of the 2008 ACM CoNEXT Conference on - CONEXT '08}, pages 1--2. ACM Press, 2027.
+\newblock \doi{10.1145/1544012.1544044}.
+
+\bibitem[Magin(2004)]{magin2004anub}
+P.~Magin.
+\newblock Effects of nano-scaled particles on endothelial cell function in vitro: Studies on viability, proliferation and inflammation.
+\newblock \emph{Journal of Materials Science: Materials in Medicine}, 15\penalty0 (4):\penalty0 321--325, 2004.
+
+\bibitem[Mason et~al.(2013)Mason, Mason, Cork, Dooley, and Hancock]{mason2013op37}
+Anne~R Mason, James Mason, Michael Cork, Gordon Dooley, and Helen Hancock.
+\newblock Topical treatments for chronic plaque psoriasis.
+\newblock \emph{Cochrane Database of Systematic Reviews}, 2013.
+\newblock \doi{10.1002/14651858.cd005028.pub3}.
+
+\bibitem[Merrill et~al.(2028)Merrill, Reyes, Cuevas, and Mccauley]{merrill2028hcrn}
+G.~G. Merrill, H.~Reyes, K.~Cuevas, and L.~Mccauley.
+\newblock Transformer encoders: self-supervised query optimization at scale.
+\newblock In \emph{Proceedings of the 4th International Workshop on Feature-Oriented Software Development - FOSD '12}, pages 55--77. ACM Press, 2028.
+\newblock \doi{10.1145/2377216.2377653}.
+
+\bibitem[{Mir{\'o}, Elena}(2008)]{miroelena2008svoe}
+{Mir{\'o}, Elena}.
+\newblock \emph{Proceedings from the annual meeting of the chicago linguistic society}.
+\newblock 2008.
+
+\bibitem[Nambu and Nakatani(2023)]{nambu2023kfxy}
+Satoshi Nambu and Kentaro Nakatani.
+\newblock An experimental study of the adjacency constraint on the genitive subject in japanese.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.9508}.
+
+\bibitem[Ou et~al.(2006)Ou, Khoo, and Goh]{ou2006a7f5}
+Shiyan Ou, Christopher~S.G. Khoo, and Dion~H. Goh.
+\newblock Multi-document summarization of news articles using an event-based framework.
+\newblock \emph{Aslib Proceedings}, 58\penalty0 (3):\penalty0 197--217, 2006.
+\newblock \doi{10.1108/00012530610677237}.
+
+\bibitem[Paar and Horvat(2014)]{paar20147lnn}
+N.~Paar and A.~Horvat.
+\newblock Probing the neutron skin thickness in collective modes of excitation.
+\newblock \emph{EPJ Web of Conferences}, 66:\penalty0 02078, 2014.
+\newblock \doi{10.1051/epjconf/20146602079}.
+
+\bibitem[Pasandi et~al.(2019)Pasandi, Shafaei, and Pedram]{pasandi2019w4qg}
+Ghasem Pasandi, Alireza Shafaei, and Massoud Pedram.
+\newblock {SFQmap} a technology mapping tool for single flux quantum logic circuits, 2019.
+
+\bibitem[Reynolds et~al.(2023)Reynolds, Claro, Drury, Frank, Gaudio, Gould, Habjan, Huang, Kelbert, Kragh, et~al.]{reynolds2023z3nb}
+Matthew Reynolds, Andr{\'e}s Claro, Annmarie Drury, Mary Frank, Paola Gaudio, Rebecca~Ruth Gould, Jernej Habjan, Yunte Huang, Eugenia Kelbert, Ulrich~Timme Kragh, et~al.
+\newblock \emph{Prismatic Jane Eyre: Close-Reading a World Novel Across Languages}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781800648425.
+\newblock \doi{10.11647/obp-
+.0319}.
+
+\bibitem[{Ronak Shah} et~al.(2024){Ronak Shah}, GowthamJ, and Ian]{ronakshah2024xebi}
+{Ronak Shah}, GowthamJ, and Ian.
+\newblock rhshah/{iAnnotateSV}: 1.3.0, 2024.
+
+\bibitem[Salehi et~al.(2012)Salehi, Mohamed, Mazloomzadeh, and Mohammed]{salehi2012f4a6}
+Vahid Salehi, Ahmed Mohamed, Ali Mazloomzadeh, and Osama~A. Mohammed.
+\newblock Laboratory-based smart power system, part {II}: Control, monitoring, and protection.
+\newblock \emph{IEEE Transactions on Smart Grid}, 3\penalty0 (3):\penalty0 1405--1417, 2012.
+\newblock \doi{10.1109/tsg.2012.2194519}.
+
+\bibitem[Suppes(2014)]{suppes20145pgd}
+Patrick Suppes.
+\newblock The single role of computation in science and society.
+\newblock In \emph{New Directions in the Philosophy of Science}, pages 35--44. Springer International Publishing, 2014.
+\newblock ISBN 9783319043814.
+\newblock \doi{10.1007/978-3-319-04382-1_3}.
+
+\bibitem[Syrbe(1986)]{syrbe1986y7es}
+M.~Syrbe.
+\newblock Zum gedenken an professor karl heinz beckurts.
+\newblock \emph{Inform. Spektrum}, 9\penalty0 (5):\penalty0 267--268, 1986.
+
+\bibitem[Tan et~al.(2023)Tan, Hu, Pan, Huang, and Huang]{tan2023jbxw}
+Yiqin Tan, Pihe Hu, Ling Pan, Jiatai Huang, and Longbo Huang.
+\newblock Design and implementation of {GPIO} subsystem using external foundry i/o buffer.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}. IEEE, 2023.
+
+\bibitem[Uribe and Prater(2020)]{uribe2020zt5e}
+B.~Uribe and P.~Prater.
+\newblock Maternal statin use and preterm birth in older adults: a case-control study.
+\newblock \emph{Journal of the National Medical Association}, 98\penalty0 (11):\penalty0 934--945, 2020.
+
+\bibitem[Vonhof et~al.(2013)Vonhof, Bertele, and Bauknecht]{vonhof2013oqbu}
+Cornelia Vonhof, Maria Bertele, and Cornelius Bauknecht.
+\newblock Qualit{\"a}tsmanagement und organisationsentwicklung {\textendash} forschung f{\"u}r bibliotheken und hochschulen / quality management and organizational development {\textendash} research for libraries and institutions of higher education / gestion de la qualit{\'e} et d{\'e}veloppement organisationnel {\textendash} recherche destin{\'e}e aux biblioth{\`e}ques et aux {\'e}coles sup{\'e}rieures.
+\newblock \emph{Information - Wissenschaft \& Praxis}, 64\penalty0 (5), 2013.
+\newblock \doi{10.1515/iwp-2013-0040}.
+
+\bibitem[Weatherson(2024)]{weatherson2024jiru}
+Brian Weatherson.
+\newblock \emph{Knowledge: A Human Interest Story}.
+\newblock Open Book Publishers, 2024.
+\newblock ISBN 9781805113942.
+\newblock \doi{10.11647/obp.0425}.
+
+\bibitem[Workman et~al.(2018)Workman, Ledford, Copeland, and Knowles]{workman2018bmrh}
+O.~Workman, V.~Ledford, G.~C. Copeland, and K.~Knowles.
+\newblock Long-range entanglement growth and phase separation in heavy-ion collisions.
+\newblock \emph{Annals of PDE}, 2\penalty0 (11):\penalty0 11--30, 2018.
+
+\bibitem[Woryna(2012)]{woryna20125qmp}
+Adam Woryna.
+\newblock Automaton ranks of some self-similar groups.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 514--525. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642283314.
+\newblock \doi{10.5506/aphyspolb.46.31}.
+
+\end{thebibliography}

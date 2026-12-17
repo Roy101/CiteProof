@@ -1,0 +1,1 @@
+check_scope.yaml:9:7: rules/0/conditions/check: check 'facts.stage_findings' has scope 'document', the rule has 'entry'

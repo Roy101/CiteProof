@@ -1,0 +1,14 @@
+# User configuration: the right place for secrets.
+[network]
+contact_email = "fixture-user@example.invalid"
+
+[providers.dblp]
+search_rows = 3
+max_pages = 2
+
+[style]
+style = "plain"
+
+[cache]
+path = "/srv/citeproof-cache"
+ttl_days = 14

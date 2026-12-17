@@ -1,0 +1,36 @@
+{
+  "engine": "citeproc_py",
+  "engine_version": "0.13.1",
+  "entries": [
+    {
+      "key": "vaswani2017",
+      "label": "1.",
+      "markup": "1. Vaswani A, Shazeer N, Parmar N, et al (2017) Attention is all you need. In: Advances in Neural Information Processing Systems. Curran Associates, Inc., Red Hook, NY, pp 5998–6008",
+      "text": "Vaswani A, Shazeer N, Parmar N, et al (2017) Attention is all you need. In: Advances in Neural Information Processing Systems. Curran Associates, Inc., Red Hook, NY, pp 5998–6008"
+    },
+    {
+      "key": "goedel2020",
+      "label": "2.",
+      "markup": "2. Gödel K, Müller J, O'Brien S (2020) On Bayesian inference for sorting & search. J Mach Learn Res 21:101–115. https://doi.org/10.1007/978-3-030-00000-0_7",
+      "text": "Gödel K, Müller J, O'Brien S (2020) On Bayesian inference for sorting & search. J Mach Learn Res 21:101–115. https://doi.org/10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": "3.",
+      "markup": "3. Knuth DE (1984) The TeXbook. Addison-Wesley, Reading, MA",
+      "text": "Knuth DE (1984) The TeXbook. Addison-Wesley, Reading, MA"
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "springer-basic-brackets",
+  "style_sha256": "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82",
+  "suppressed_categories": [
+    "citation-number-collapsing",
+    "initialize-false",
+    "label-separator",
+    "nlm-month-spacing",
+    "punctuation-in-quote",
+    "raw-date"
+  ]
+}

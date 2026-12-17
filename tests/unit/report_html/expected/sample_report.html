@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-tb6G/WRHR9k5pW0ypolJx7lo7/XgV8+112pqiKO2tBA=&#39;; img-src &#39;none&#39;; font-src &#39;none&#39;; connect-src &#39;none&#39;; script-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta name="color-scheme" content="light">
+<meta name="generator-id" content="20195a013f1f0e06080d5e45144a00540f1f5e010b4d03104e7d1209115c1e113111400e0e03413b0154">
+<title>CiteProof report: check</title>
+<style>/* CiteProof visual system, shared by the static HTML report, the web interface (with app.css),
+ * the browser edition and the documentation site. ARCHITECTURE.md section 19 is the reference.
+ *
+ * Graphite ink on white with cool-grey surfaces and one blue accent. Blue (--accent) marks
+ * where something can be done: links, the primary action, the focus ring, the current tab.
+ * It never marks a state. State colours (error crimson, warning amber, verified green, info
+ * and neutral slate) always sit on or next to their words. Only error is a solid chip; every
+ * other state is an outline or a tint, and warning rows are a thin amber band.
+ *
+ * Every colour below is a custom property of :root; rules use the tokens only.
+ * Contrast (WCAG 2.x) is checked by scripts/check_contrast.py.
+ * Shapes: radius at most 4px, flat fills only, no shadows, no motion.
+ * This file refers to no other file: the report embeds it in a <style> element, so the font
+ * stacks fall back to the system fonts there; the web pages add fonts.css.
+ */
+
+:root {
+  /* neutrals */
+  --ink: #15171c; /* graphite: text, rules, the app bar; 17.93:1 on white */
+  --slate: #5a6070; /* secondary text, neutral chips; 6.28:1 on white, 5.65:1 on --surface-strong */
+  --slate-strong: #3d4350; /* info chips; 9.92:1 on white */
+  --hairline: #dfe2e7; /* 1px row lines; never text */
+  --surface: #f6f7f9; /* code, wells, table heads of the report sidebar */
+  --surface-strong: #f1f3f6; /* row hover, inputs area, dropzone */
+  --paper: #ffffff;
+
+  /* the app bar */
+  --bar: #15171c;
+  --bar-text: #ffffff; /* 17.93:1 */
+  --bar-muted: #a9afb9; /* 8.13:1 */
+  --bar-accent: #5c8dff; /* current page rule and focus ring on the bar, 5.73:1 */
+
+  /* the accent: links, primary action, focus, current tab */
+  --accent: #0057ff; /* 5.52:1 on white and with white text */
+  --accent-hover: #0044cc; /* 7.78:1 */
+  --accent-tint: #e8efff;
+
+  /* states */
+  --error: #c8102e; /* likely fabricated, error: the only solid chip (white text 5.88:1) */
+  --error-tint: #fdecee; /* likely fabricated rows */
+  --warning: #8a5300; /* warning as text, 6.33:1 on white, 5.74:1 on its tint */
+  --warning-band: #f2b200; /* the amber band; never text (ink on it 9.51:1) */
+  --warning-line: #d99a00; /* outline of warning chips */
+  --warning-tint: #fdf3dc;
+  --info: #3d4350; /* info is slate, never blue */
+  --verified: #0f7b4f; /* 5.29:1 on white, 4.72:1 on its tint */
+  --verified-tint: #e8f5ee; /* verified with corrections: a tinted outline */
+  --verified-fill: #8fceb0; /* the strip of the numbers board only */
+  --neutral: #5a6070; /* unverified, not checked: not a problem state */
+
+  /* diffs */
+  --del-text: #a50e26; /* 6.84:1 on --del-tint */
+  --del-tint: #fdecee;
+  --ins-text: #0b6540; /* 6.35:1 on --ins-tint */
+  --ins-tint: #e8f5ee;
+
+  /* type */
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --text-xs: 12px; /* chips, table heads */
+  --text-sm: 13px; /* help, mono, footer */
+  --text-base: 14px; /* body and table cells */
+  --text-md: 16px; /* h3, lead */
+  --text-lg: 20px; /* h2 */
+  --text-xl: 26px; /* h1 */
+  --text-2xl: 32px; /* the overview headline */
+  --text-figure: 48px; /* numbers board */
+  --text-figure-key: 60px; /* numbers board, the error row */
+  --stretch-text: 100%;
+  --stretch-heading: 104%;
+  --stretch-display: 110%; /* wordmark, headline and board figures */
+
+  /* shape and rhythm */
+  --row-height: 32px;
+  --rule-strong: 4px; /* the rule above every section */
+  --rule: 2px; /* table heads, fieldsets */
+  --band: 6px; /* the amber band of warning rows */
+  --radius: 2px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-stretch: var(--stretch-text);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+/* ---------------------------------------------------------------- accessibility */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 30;
+  padding: 8px 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------- app bar */
+.site-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  min-height: 48px;
+  padding: 0 var(--gutter);
+  color: var(--bar-text);
+  background-color: var(--bar);
+}
+
+.site-header .product {
+  font-size: 18px;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  letter-spacing: -0.01em;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  text-decoration: none;
+}
+
+.site-header .context,
+.site-header .muted {
+  font-size: var(--text-sm);
+  color: var(--bar-muted);
+  background-color: var(--bar);
+}
+
+.site-header a {
+  color: var(--bar-text);
+  background-color: var(--bar);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--bar-accent);
+}
+
+.site-header .badge.tone-neutral {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-color: var(--bar-muted);
+}
+
+/* ---------------------------------------------------------------- layout */
+/* The report: a contents list beside the page. The web interface puts the run sections in a
+   tab row instead (app.css). */
+.layout {
+  display: flex;
+  align-items: flex-start;
+}
+
+.toc {
+  position: sticky;
+  top: 0;
+  flex: 0 0 232px;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px 20px var(--gutter);
+  border-right: 1px solid var(--hairline);
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.toc a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.toc .count {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 24px var(--gutter) 48px;
+}
+
+.site-footer {
+  padding: 16px var(--gutter) 32px;
+  font-size: var(--text-sm);
+  color: var(--slate);
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.site-footer .tagline {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------- type */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-stretch: var(--stretch-heading);
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+h3 {
+  margin-top: 16px;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.muted {
+  color: var(--slate);
+}
+
+.mono,
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-ligatures: none;
+}
+
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+.hash {
+  overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.zero {
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------- sections */
+/* every section starts with a thick graphite rule on the page's strict left edge */
+.section {
+  margin: 0 0 40px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.section > h2 {
+  margin-bottom: 12px;
+}
+
+.section-intro {
+  max-width: 80ch;
+  color: var(--slate);
+}
+
+.lead {
+  margin: 0 0 16px;
+  font-size: var(--text-base);
+}
+
+.empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--slate);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+.panel {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline);
+  border-top: var(--rule) solid var(--ink);
+  border-radius: 0;
+}
+
+.panel > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 32px;
+}
+
+.grid > * {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+dl.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 16px;
+  margin: 0 0 16px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+dl.facts dt,
+dl.facts dd {
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+dl.facts dt {
+  font-weight: 600;
+  color: var(--slate);
+}
+
+dl.facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+details {
+  margin: 8px 0 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+details[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------- tables */
+/* dense rows, a graphite head rule, hairlines between rows, sticky heads, right-aligned figures */
+/* positioned, so text hidden for screen readers inside a cell stays within the scroll box and
+   never widens the page */
+.table-wrap {
+  position: relative;
+  max-width: 100%;
+  margin: 0 0 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding: 0 0 8px;
+  caption-side: top;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  font-stretch: var(--stretch-heading);
+  color: var(--ink);
+}
+
+th,
+td {
+  height: var(--row-height);
+  padding: 5px 12px 5px 0;
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: break-word;
+  border-bottom: 1px solid var(--hairline);
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  vertical-align: bottom;
+  color: var(--ink);
+  background-color: var(--paper);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+tbody tr:hover > th,
+tbody tr:hover > td {
+  background-color: var(--surface-strong);
+}
+
+/* likely fabricated references carry a pale red ground under their solid chip */
+tbody tr:has([data-verdict="LIKELY_FABRICATED"]) > * {
+  background-color: var(--error-tint);
+}
+
+tfoot th,
+tfoot td {
+  font-weight: 700;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th.num {
+  white-space: normal;
+}
+
+td.wide {
+  min-width: 240px;
+}
+
+/* ---------------------------------------------------------------- state chips */
+/* The word is the state; colour and form only repeat it. Error is the one solid chip. */
+.badge {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: var(--slate);
+  background-color: var(--paper);
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
+}
+
+.tone-error {
+  color: var(--paper);
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.tone-warning {
+  color: var(--warning);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-line);
+}
+
+.tone-info {
+  color: var(--info);
+  background-color: var(--paper);
+  border-color: var(--info);
+}
+
+.tone-verified {
+  color: var(--verified);
+  background-color: var(--paper);
+  border-color: var(--verified);
+}
+
+/* good news with a task attached: a tinted outline, never solid */
+.tone-corrected,
+.badge[data-verdict="VERIFIED_WITH_CORRECTIONS"] {
+  color: var(--verified);
+  background-color: var(--verified-tint);
+  border-color: var(--verified);
+}
+
+.tone-neutral {
+  color: var(--neutral);
+  background-color: var(--paper);
+  border-color: var(--neutral);
+}
+
+.badge-link {
+  text-decoration: none;
+}
+
+.badge-link:hover .badge {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- numbers board */
+/* The run in figures: one row per state that has references, most serious first; the figures
+   add up to the total in the board title. The sentence beside it says the same in words. */
+.board {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 0 40px;
+  align-items: start;
+}
+
+.board > * {
+  min-width: 0;
+}
+
+/* The sentence comes first in the source (reading and focus order); on a wide screen the board
+   is placed in the left column beside it and the findings tables under it. */
+.board {
+  grid-template-rows: auto 1fr;
+}
+
+.board > .tally-col {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.board > .summary {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0;
+}
+
+.board > .board-findings {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.tally-col {
+  grid-row: 1 / span 2;
+}
+
+.board > .board-findings {
+  grid-column: 2;
+}
+
+.tally-col {
+  margin: 0 0 40px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.tally-title {
+  margin-bottom: 8px;
+  font-size: var(--text-lg);
+}
+
+.tally {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tally-row {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tally-row > a,
+.tally-row > span {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 4px 12px 4px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tally-n {
+  font-size: var(--text-figure);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+
+.tally-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tally-note {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--slate);
+}
+
+.tally-row > a:hover .tally-label {
+  text-decoration: underline;
+}
+
+/* error: the one solid field on the page */
+.tally-row.is-error {
+  color: var(--paper);
+  background-color: var(--error);
+  border-bottom-color: var(--error);
+}
+
+.tally-row.is-error > a,
+.tally-row.is-error > span,
+.tally-row.is-error .tally-note {
+  color: var(--paper);
+  background-color: var(--error);
+}
+
+.tally-row.is-error .tally-n {
+  font-size: var(--text-figure-key);
+}
+
+.tally-row.is-error :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* warning: a thin amber band and graphite text, quieter than the error field */
+.tally-row.is-warning {
+  border-left: var(--band) solid var(--warning-band);
+}
+
+.tally-row.is-warning > a,
+.tally-row.is-warning > span {
+  padding-left: 0;
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.tally-row.is-fix .tally-label,
+.tally-row.is-ok .tally-label {
+  color: var(--verified);
+}
+
+.tally-row.is-neutral .tally-label {
+  color: var(--slate);
+}
+
+/* the proportional strip under the board repeats the labelled figures (aria-hidden) */
+.strip {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 12px;
+}
+
+.strip rect {
+  stroke: var(--paper);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.strip .s-error {
+  fill: var(--error);
+}
+
+.strip .s-warning {
+  fill: var(--warning-band);
+}
+
+.strip .s-fix {
+  fill: var(--verified);
+}
+
+.strip .s-ok {
+  fill: var(--verified-fill);
+}
+
+.strip .s-neutral {
+  fill: var(--hairline);
+}
+
+/* the sentence: the worst finding first, in words */
+.headline {
+  max-width: 34ch;
+  margin: 0 0 12px;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.headline-key {
+  color: var(--error);
+}
+
+.headline-calm {
+  color: var(--verified);
+}
+
+.headline-rest {
+  display: block;
+  max-width: 64ch;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+  font-stretch: var(--stretch-text);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* findings with nothing found are folded into one grey line */
+.none-line {
+  margin: 8px 0 16px;
+  color: var(--slate);
+}
+
+.none-line > strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.findings tbody th {
+  width: 45%;
+}
+
+.findings tbody th .muted {
+  margin-top: 2px;
+}
+
+.findings .num {
+  width: 72px;
+}
+
+.findings-none td {
+  color: var(--slate);
+  background-color: var(--paper);
+}
+
+/* ---------------------------------------------------------------- actions */
+/* one primary action per page: a flat blue field with white text */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--ink);
+  background-color: var(--surface-strong);
+}
+
+.button.primary,
+.button-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  font-size: var(--text-md);
+  color: var(--paper);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.button.primary:hover,
+.button-primary:hover {
+  color: var(--paper);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.primary-action {
+  margin: 16px 0 24px;
+}
+
+/* ---------------------------------------------------------------- diffs */
+.diff {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0 8px;
+  margin: 0;
+}
+
+.diff .sign {
+  font-weight: 700;
+}
+
+.diff-del,
+del {
+  color: var(--del-text);
+  background-color: var(--del-tint);
+  text-decoration: line-through;
+}
+
+.diff-ins,
+ins {
+  color: var(--ins-text);
+  background-color: var(--ins-tint);
+  text-decoration: underline;
+}
+
+.tokens {
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- publications */
+.secondary-key {
+  white-space: nowrap;
+}
+
+.source-tag {
+  display: inline-block;
+  min-width: 40px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+td details.records {
+  margin: 0;
+}
+
+td details.records > summary {
+  white-space: nowrap;
+}
+
+.record-list {
+  min-width: 200px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-list li {
+  padding: 4px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.record-list .secondary-key {
+  display: block;
+}
+
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+/* ---------------------------------------------------------------- form controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
+}
+
+button {
+  min-height: 32px;
+  padding: 4px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  border-color: var(--ink);
+}
+
+input,
+select,
+textarea {
+  padding: 4px 8px;
+}
+
+/* ---------------------------------------------------------------- narrow windows */
+/* on a narrow window (or at 400 % zoom) the contents list goes above the report instead of
+   squeezing it (WCAG 1.4.10, reflow) */
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toc {
+    position: static;
+    flex: none;
+    max-height: none;
+    padding: 8px var(--gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .toc li {
+    justify-content: flex-start;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .headline {
+    font-size: 24px;
+  }
+
+  .headline-rest {
+    font-size: var(--text-md);
+  }
+
+  .tally-row > a,
+  .tally-row > span {
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 48px;
+  }
+
+  .tally-row.is-warning > a,
+  .tally-row.is-warning > span {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .tally-n {
+    font-size: 36px;
+  }
+
+  .tally-row.is-error .tally-n {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 1099px) {
+  /* one column, in source order: the sentence, the board, the findings */
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .board > .tally-col,
+  .board > .summary,
+  .board > .board-findings {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .board > .summary {
+    margin-bottom: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------- print */
+@media print {
+  .toc,
+  .skip-link {
+    display: none;
+  }
+
+  thead th {
+    position: static;
+  }
+}
+
+/* ---------------------------------------------------------------- print (report) */
+/* Paper: no filled bar, graphite text on white, each section on a new page, rows never split.
+   Browsers drop backgrounds when printing, so nothing here relies on a fill: the error field
+   and the solid error chip become an outline with dark text, and the words carry the state. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    color: var(--ink);
+    background-color: var(--paper);
+    font-size: 10.5pt;
+  }
+
+  .site-header {
+    min-height: 0;
+    padding: 0 0 6px;
+    color: var(--ink);
+    background-color: var(--paper);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .site-header .product,
+  .site-header .context,
+  .site-header .muted,
+  .site-header a {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .toc,
+  .skip-link,
+  .primary-action {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  main {
+    padding: 12px 0 0;
+  }
+
+  a,
+  a:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .muted,
+  .section-intro,
+  .tally-note,
+  .none-line,
+  .findings-none td,
+  .site-footer {
+    color: var(--ink);
+  }
+
+  .board,
+  .grid {
+    display: block;
+  }
+
+  .tally-row.is-error,
+  .tally-row.is-error > a,
+  .tally-row.is-error > span,
+  .tally-row.is-error .tally-note {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .tally-row.is-error {
+    border-left: var(--band) solid var(--error);
+  }
+
+  .headline-key,
+  .headline-calm {
+    color: var(--ink);
+  }
+
+  .badge,
+  .tone-error,
+  .tone-warning,
+  .tone-corrected,
+  .badge[data-verdict="VERIFIED_WITH_CORRECTIONS"] {
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  .tone-error {
+    border-width: 2px;
+  }
+
+  tbody tr:has([data-verdict="LIKELY_FABRICATED"]) > *,
+  tbody tr:hover > th,
+  tbody tr:hover > td {
+    background-color: var(--paper);
+  }
+
+  /* every top-level section starts a new page; the summary beside the board does not */
+  main > .section {
+    break-before: page;
+  }
+
+  .table-wrap {
+    overflow: visible;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  thead th {
+    position: static;
+  }
+
+  tr,
+  .panel,
+  .tally-row,
+  dl.facts {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  caption {
+    break-after: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<span class="product">CiteProof</span>
+<span class="context">check report, as of 2026-12-11</span>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Report sections">
+<ul>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#verdicts">Verdicts and issues</a></li>
+<li><a href="#references">References</a><span class="count">5</span></li>
+<li><a href="#issues">Issues</a><span class="count">6</span></li>
+<li><a href="#corrections">Corrections</a><span class="count">1</span></li>
+<li><a href="#review">Review required</a><span class="count">1</span></li>
+<li><a href="#duplicates">Duplicates</a><span class="count">1</span></li>
+<li><a href="#citations">Citations</a><span class="count">2</span></li>
+<li><a href="#style">Style</a><span class="count">2</span></li>
+<li><a href="#statistics">Statistics</a><span class="count">3</span></li>
+<li><a href="#suggestions">Manuscript suggestions</a><span class="count">2</span></li>
+<li><a href="#rules">Rules</a><span class="count">7</span></li>
+<li><a href="#diagnostics">Diagnostics</a><span class="count">2</span></li>
+<li><a href="#details">Record details</a><span class="count">6</span></li>
+<li><a href="#manifest">Run manifest</a></li>
+</ul>
+</nav>
+<main id="main" tabindex="-1">
+<h1>CiteProof report: check</h1>
+<p class="muted">Result <span class="mono hash">6c3ecedba7c548d4cabfa7bfcc71308de8d8226c2c72446ae9cce4f5e5afb24f</span></p>
+<div class="board" id="summary">
+<section class="section summary" aria-labelledby="summary-title">
+<h2 id="summary-title" class="headline"><span class="headline-key">1 issue of error severity needs attention.</span></h2>
+<p class="headline-rest">1 can be corrected from registry evidence. 1 is verified; 1 could not be confirmed in the reachable registries, which is not evidence of fabrication; 1 got no answer from any registry; 1 was not verified by this command.</p><p class="lead"><strong>5 publications</strong> from 6 records (5 .bib entries, 1 PDF reference). Issues: 1 error, 1 warning, 2 info; 1 suppressed.</p>
+<p class="primary-action"><a class="button primary" href="#issues" data-kind="error">Review 1 issue of error severity</a></p>
+
+</section>
+<section class="tally-col" aria-labelledby="board-title" data-total="5">
+<h2 id="board-title" class="tally-title">5 publications</h2>
+<ol class="tally">
+<li class="tally-row is-fix" data-count="1"><a href="#corrections"><span class="tally-n">1</span><span class="tally-label">Verified with corrections<span class="tally-note">2 proposed field changes</span></span></a></li>
+<li class="tally-row is-ok" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Verified</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Unverified</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Not checked</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Not verified</span></a></li>
+</ol>
+<svg class="strip" viewBox="0 0 5 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s-fix" x="0" y="0" width="1" height="12"></rect><rect class="s-ok" x="1" y="0" width="1" height="12"></rect><rect class="s-neutral" x="2" y="0" width="1" height="12"></rect><rect class="s-neutral" x="3" y="0" width="1" height="12"></rect><rect class="s-neutral" x="4" y="0" width="1" height="12"></rect></svg>
+</section>
+<div class="board-findings">
+<div class="table-wrap">
+<table class="findings" id="key-findings">
+<caption>Findings that matter most</caption>
+<tbody>
+<tr class="findings-none" data-findings-none="likely_fabricated id_points_elsewhere retracted cited_missing uncited" data-none-count="5">
+<td colspan="3"><span class="none-line"><strong>None:</strong> likely fabricated references, identifiers that point elsewhere, retracted or withdrawn works, cited keys missing from the bibliography and uncited entries.</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table class="findings" id="other-findings">
+<caption>Other findings</caption>
+<thead>
+<tr><th scope="col">Finding</th><th scope="col" class="num">Count</th><th scope="col">Affected</th></tr>
+</thead>
+<tbody>
+<tr id="finding-duplicates" data-finding="duplicates">
+<th scope="row"><span class="badge tone-warning" data-state="duplicates">Duplicate entries</span><div class="muted">More than one entry describes the same publication.</div></th>
+<td class="num">1</td>
+<td><a class="mono" href="#dup-8c9e73b0b5e0001775a0f5226129db75fa32a175926a0768752d78291c5165d1">he2016deep, HeZRS16</a></td>
+</tr>
+<tr class="findings-none" data-findings-none="identifier_conflict hybrid_suspected ambiguous metadata_mismatch expression_of_concern" data-none-count="5">
+<td colspan="3"><span class="none-line"><strong>None:</strong> identifier conflicts, suspected hybrids, ambiguous matches, metadata mismatches and expressions of concern.</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section class="section" id="verdicts" aria-labelledby="verdicts-title">
+<h2 id="verdicts-title">Verdicts and issues</h2>
+<dl class="facts">
+<dt>Command</dt><dd class="mono">check</dd>
+<dt>Mode</dt><dd>replay</dd>
+<dt>As of</dt><dd class="mono">2026-12-11</dd>
+<dt>Inputs</dt><dd><span class="mono">paper.tex</span>, <span class="mono">refs.bib</span>, <span class="mono">paper.pdf</span></dd>
+<dt>Publications</dt><dd>5</dd>
+<dt>Records</dt><dd>6 <span class="muted">(5 .bib entries, 1 PDF reference)</span></dd>
+<dt>Stages</dt><dd>ingest, parse, normalize, align, retrieve, resolve, verdict, duplicates, consistency, render, rules, corrections, stats, report</dd>
+</dl>
+<div class="grid">
+<div>
+<div class="table-wrap">
+<table>
+<caption>Verdicts</caption>
+<thead>
+<tr><th scope="col">Verdict</th><th scope="col">Code</th><th scope="col" class="num">Publications</th><th scope="col" class="num">Records</th></tr>
+</thead>
+<tbody><tr><th scope="row"><span class="badge tone-verified" data-verdict="VERIFIED_WITH_CORRECTIONS">Verified with corrections</span></th><td class="mono">VERIFIED_WITH_CORRECTIONS</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><th scope="row"><span class="badge tone-verified" data-verdict="VERIFIED">Verified</span></th><td class="mono">VERIFIED</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral" data-verdict="UNVERIFIED">Unverified</span></th><td class="mono">UNVERIFIED</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral" data-verdict="NOT_CHECKED">Not checked</span></th><td class="mono">NOT_CHECKED</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral">Not verified</span></th><td class="muted">no verification result</td><td class="num">1</td><td class="num">2</td></tr>
+<tr class="findings-none" data-none-count="7"><td colspan="4"><span class="none-line"><strong>None:</strong> Likely fabricated, Identifier points elsewhere, Identifier conflict, Hybrid suspected, Ambiguous, Metadata mismatch and Unresolved.</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="table-wrap">
+<table>
+<caption>Issues by category</caption>
+<thead>
+<tr><th scope="col">Category</th><th scope="col" class="num"><span class="badge tone-error" data-severity="error">Error</span></th><th scope="col" class="num"><span class="badge tone-warning" data-severity="warning">Warning</span></th><th scope="col" class="num"><span class="badge tone-info" data-severity="info">Info</span></th><th scope="col" class="num">Suppressed</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">BibTeX syntax</th><td class="num">1</td><td class="num zero">0</td><td class="num zero">0</td><td class="num zero">0</td></tr>
+<tr><th scope="row">Reference integrity</th><td class="num zero">0</td><td class="num zero">0</td><td class="num zero">0</td><td class="num">1</td></tr>
+<tr><th scope="row">Metadata accuracy</th><td class="num zero">0</td><td class="num zero">0</td><td class="num">1</td><td class="num zero">0</td></tr>
+<tr><th scope="row">Duplicate publications</th><td class="num zero">0</td><td class="num">1</td><td class="num zero">0</td><td class="num zero">0</td></tr>
+<tr><th scope="row">Extraction uncertainty</th><td class="num zero">0</td><td class="num zero">0</td><td class="num">1</td><td class="num zero">0</td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Total</th><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
+</tfoot>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Compared with the baseline</caption>
+<thead>
+<tr><th scope="col">Baseline state</th><th scope="col" class="num">Issues</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">New</th><td class="num">3</td></tr>
+<tr><th scope="row">Updated</th><td class="num">1</td></tr>
+<tr><th scope="row">Unchanged</th><td class="num">1</td></tr>
+<tr><th scope="row">Absent (fixed since the baseline)</th><td class="num">1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<details>
+<summary>What the verdicts mean</summary>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Verdict</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><span class="badge tone-error" data-verdict="LIKELY_FABRICATED">Likely fabricated</span></th><td>No candidate anywhere, enough registries answered, and strong signals from at least two independent groups.</td></tr>
+<tr><th scope="row"><span class="badge tone-error" data-verdict="ID_POINTS_ELSEWHERE">Identifier points elsewhere</span></th><td>An identifier resolves, but to a work that fails the identity checks.</td></tr>
+<tr><th scope="row"><span class="badge tone-warning" data-verdict="IDENTIFIER_CONFLICT">Identifier conflict</span></th><td>Two identifiers of the entry resolve to conflicting works.</td></tr>
+<tr><th scope="row"><span class="badge tone-warning" data-verdict="HYBRID_SUSPECTED">Hybrid suspected</span></th><td>The fields match two different works.</td></tr>
+<tr><th scope="row"><span class="badge tone-warning" data-verdict="AMBIGUOUS">Ambiguous</span></th><td>Two different works match equally well.</td></tr>
+<tr><th scope="row"><span class="badge tone-warning" data-verdict="METADATA_MISMATCH">Metadata mismatch</span></th><td>The work was found, but an identity-relevant field differs.</td></tr>
+<tr><th scope="row"><span class="badge tone-verified" data-verdict="VERIFIED_WITH_CORRECTIONS">Verified with corrections</span></th><td>The work was found; some fields can be corrected from the evidence.</td></tr>
+<tr><th scope="row"><span class="badge tone-verified" data-verdict="VERIFIED">Verified</span></th><td>The work was found and every compared field agrees.</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral" data-verdict="UNVERIFIED">Unverified</span></th><td>Could not be confirmed in the reachable registries; this is not evidence of fabrication.</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral" data-verdict="UNRESOLVED">Unresolved</span></th><td>Not enough registries could be reached to decide.</td></tr>
+<tr><th scope="row"><span class="badge tone-neutral" data-verdict="NOT_CHECKED">Not checked</span></th><td>No registry answered.</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="section" id="references" aria-labelledby="references-title">
+<h2 id="references-title">References</h2>
+<p class="section-intro"><strong>5 publications</strong> from 6 records (5 .bib entries, 1 PDF reference). Each row is one publication: a bibliography entry together with the .bbl item and the PDF reference aligned with it. Open <em>Records</em> to see each one. The verdict is the most serious one among the records. Providers: registries that found the work / answered "not found" / could not be reached; unreachable registries are never counted as "not found".</p>
+<div class="table-wrap">
+<table class="publications">
+<thead>
+<tr>
+<th scope="col" class="num">#</th>
+<th scope="col">Publication</th>
+<th scope="col">Records</th>
+<th scope="col">Type</th>
+<th scope="col">Verdict</th>
+<th scope="col" class="num">Errors</th>
+<th scope="col" class="num">Warnings</th>
+<th scope="col" class="num">Info</th>
+<th scope="col" class="num">Providers</th>
+<th scope="col">Retraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a></th>
+<td class="records-cell"><span class="source-tag">.bib</span> <span class="mono muted">refs.bib:1:1</span></td>
+<td class="mono">article</td>
+<td><span class="badge tone-verified" data-verdict="VERIFIED_WITH_CORRECTIONS">Verified with corrections</span></td>
+<td class="num zero">0</td><td class="num zero">0</td><td class="num">1</td><td class="num">2 / 0 / 1</td>
+<td><span class="badge tone-info">Corrected</span></td>
+</tr>
+<tr>
+<td class="num">2</td>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></th>
+<td class="records-cell"><details class="records">
+<summary>2 records <span class="muted">(.bib, PDF)</span></summary>
+<ul class="record-list">
+<li><span class="source-tag" title=".bib entry">.bib</span> <a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a>
+<div class="record-meta"><span class="mono muted">refs.bib:8:1</span> <span class="badge tone-verified" data-verdict="VERIFIED">Verified</span></div></li>
+<li><span class="source-tag" title="PDF reference">PDF</span> <a href="#ref-ff60397249f9f32a-0">[1] He et al. 2016, Deep residual learning for image recognition</a> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span>
+<div class="record-meta"><span class="mono muted">paper.pdf, p. 9</span> <span class="badge tone-neutral">Not verified</span></div></li>
+</ul>
+</details></td>
+<td class="mono">article</td>
+<td><span class="badge tone-verified" data-verdict="VERIFIED">Verified</span></td>
+<td class="num zero">0</td><td class="num">1</td><td class="num">1</td><td class="num">2 / 0 / 1</td>
+<td><span class="badge tone-neutral">None found</span></td>
+</tr>
+<tr>
+<td class="num">3</td>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-2">ghost2021</a></th>
+<td class="records-cell"><span class="source-tag">.bib</span> <span class="mono muted">refs.bib:15:1</span></td>
+<td class="mono">article</td>
+<td><span class="badge tone-neutral" data-verdict="UNVERIFIED">Unverified</span></td>
+<td class="num zero">0</td><td class="num zero">0</td><td class="num zero">0</td><td class="num">0 / 2 / 1</td>
+<td><span class="badge tone-neutral">Not checked</span></td>
+</tr>
+<tr>
+<td class="num">4</td>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-3">offline2020</a></th>
+<td class="records-cell"><span class="source-tag">.bib</span> <span class="mono muted">refs.bib:22:1</span></td>
+<td class="mono">article</td>
+<td><span class="badge tone-neutral" data-verdict="NOT_CHECKED">Not checked</span></td>
+<td class="num">1</td><td class="num zero">0</td><td class="num zero">0</td><td class="num">0 / 0 / 1</td>
+<td><span class="badge tone-neutral">Not checked</span></td>
+</tr>
+<tr>
+<td class="num">5</td>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-4">he2015arxiv</a></th>
+<td class="records-cell"><span class="source-tag">.bib</span> <span class="mono muted">refs.bib:29:1</span></td>
+<td class="mono">article</td>
+<td><span class="badge tone-neutral">Not verified</span></td>
+<td class="num zero">0</td><td class="num zero">0</td><td class="num zero">0</td><td class="num"><span class="muted">n/a</span></td>
+<td><span class="muted">n/a</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="issues" aria-labelledby="issues-title">
+<h2 id="issues-title">Issues</h2>
+<p class="section-intro">Most serious first; suppressed issues are listed last.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Severity</th>
+<th scope="col">Rule</th>
+<th scope="col">Message</th>
+<th scope="col">Reference</th>
+<th scope="col">Field</th>
+<th scope="col">Location</th>
+<th scope="col">Baseline</th>
+<th scope="col">Suppression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-error" data-severity="error">Error</span></td>
+<th scope="row" class="mono nowrap">CP-SYN-004</th>
+<td class="wide">@article &#39;offline2020&#39; lacks required field &#39;journal&#39;.
+</td>
+<td><a class="mono" href="#ref-d13ec92744b11a23-3">offline2020</a></td>
+<td class="nowrap"><span class="mono">journal</span></td>
+<td class="mono nowrap">refs.bib:22:1</td>
+<td>New</td>
+<td><span class="muted">Active</span></td>
+</tr>
+<tr>
+<td><span class="badge tone-warning" data-severity="warning">Warning</span></td>
+<th scope="row" class="mono nowrap">CP-DUP-001</th>
+<td class="wide">&#39;he2016deep&#39; and &#39;HeZRS16&#39; are the same publication.
+</td>
+<td><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></td>
+<td class="nowrap"><span class="muted">none</span></td>
+<td class="mono nowrap">refs.bib:8:1</td>
+<td>New</td>
+<td><span class="muted">Active</span></td>
+</tr>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<th scope="row" class="mono nowrap">CP-EXT-001</th>
+<td class="wide">Reference [1] was extracted with medium confidence.
+</td>
+<td><a href="#ref-ff60397249f9f32a-0">[1] He et al. 2016, Deep residual learning for image recognition</a> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span></td>
+<td class="nowrap"><span class="muted">none</span></td>
+<td class="mono nowrap">paper.pdf, p. 9</td>
+<td>Updated</td>
+<td><span class="muted">Active</span><div class="muted">inSource, underReview: Checking the layout.</div></td>
+</tr>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<th scope="row" class="mono nowrap">CP-META-013</th>
+<td class="wide">pages of &#39;he2016deep&#39; are missing; crossref has &#39;770--778&#39;.
+<div class="diff mono">
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>770--778</ins>
+</div>
+<div class="muted">Evidence: <span class="mono" title="aa3758846e5417703169393be5bf87c2943553b880dbd30e6a0770e5d5b9d5c1">crossref:aa3758846e54</span></div></td>
+<td><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a></td>
+<td class="nowrap"><span class="mono">pages</span></td>
+<td class="mono nowrap">refs.bib:1:1</td>
+<td>Unchanged</td>
+<td><span class="muted">Active</span></td>
+</tr>
+<tr>
+<td><span class="badge tone-neutral" data-severity="off">Off</span></td>
+<th scope="row" class="mono nowrap">CP-COV-003</th>
+<td class="wide">Fixed since the baseline.
+</td>
+<td><span class="muted">document</span></td>
+<td class="nowrap"><span class="muted">none</span></td>
+<td class="mono nowrap"><span class="muted">none</span></td>
+<td>Absent (fixed since the baseline)</td>
+<td><span class="muted">Active</span></td>
+</tr>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<th scope="row" class="mono nowrap">CP-INT-006</th>
+<td class="wide">&#39;ghost2021&#39; could not be confirmed: &lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt; &amp; &#34;quoted&#34;
+</td>
+<td><a class="mono" href="#ref-d13ec92744b11a23-2">ghost2021</a></td>
+<td class="nowrap"><span class="muted">none</span></td>
+<td class="mono nowrap">refs.bib:15:1</td>
+<td>New</td>
+<td>Suppressed<div class="muted">external, accepted: Internal report, not indexed.</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="corrections" aria-labelledby="corrections-title">
+<h2 id="corrections-title">Corrections</h2>
+<p class="section-intro">Every proposed value comes from registry evidence or a deterministic rule. Suggestions need approval; entries are never deleted.</p>
+<div class="panel" id="fix-5bbca466965d676144840e8545a7acc9974d3a0d7b729b560f88fca46d9018bf">
+<h3><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a>
+<span class="badge tone-neutral">suggest</span>
+<span class="badge tone-neutral">proposed</span></h3>
+<p>Values confirmed by two independent registries.</p><div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Operation</th><th scope="col">Change</th><th scope="col">Basis</th><th scope="col">Rule</th><th scope="col">Evidence</th><th scope="col" class="num">Agreeing sources</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">pages</th>
+<td>add</td>
+<td class="wide"><div class="diff mono">
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>770--778</ins>
+</div></td>
+<td>identifier lookup</td>
+<td><span class="muted">none</span></td>
+<td><span class="mono" title="aa3758846e5417703169393be5bf87c2943553b880dbd30e6a0770e5d5b9d5c1">crossref:aa3758846e54</span></td>
+<td class="num">2</td>
+</tr>
+<tr>
+<th scope="row" class="mono">doi</th>
+<td>change</td>
+<td class="wide"><div class="diff mono">
+<span class="sign diff-del" aria-hidden="true">-</span><del><span class="visually-hidden">removed: </span>10.1109/CVPR.2016.90</del>
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>10.1109/cvpr.2016.90</ins>
+</div></td>
+<td>rule</td>
+<td><span class="mono">CP-INT-008</span></td>
+<td><span class="muted">none</span></td>
+<td class="num">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Correction <span class="mono hash">5bbca466965d676144840e8545a7acc9974d3a0d7b729b560f88fca46d9018bf</span></p>
+</div>
+</section>
+<section class="section" id="review" aria-labelledby="review-title">
+<h2 id="review-title">Review required</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-2">ghost2021</a></th>
+<td class="mono">verdict:UNVERIFIED</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="duplicates" aria-labelledby="duplicates-title">
+<h2 id="duplicates-title">Duplicates</h2>
+<p class="section-intro">Confirmed duplicates share an identifier; probable duplicates agree on the compared fields above the fixed threshold. Related publications (preprints, extended versions, errata) are listed separately and never merged.</p>
+<div class="panel" id="dup-8c9e73b0b5e0001775a0f5226129db75fa32a175926a0768752d78291c5165d1">
+<h3><span class="badge tone-neutral">confirmed</span> <span class="mono">he2016deep, HeZRS16</span></h3>
+<dl class="facts">
+<dt>Canonical entry</dt><dd><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></dd>
+<dt>Why canonical</dt><dd>most cited (2 &gt; 1)</dd>
+<dt>Rules</dt><dd><span class="mono">CP-DUP-001, CP-DUP-003</span></dd>
+</dl>
+<div class="table-wrap">
+<table>
+<caption>Members</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Logical key</th><th scope="col" class="num">Citations</th><th scope="col">Role</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a></th>
+<td class="mono">key:he2016deep</td>
+<td class="num">1</td>
+<td><span class="muted">merge into canonical</span></td>
+</tr>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></th>
+<td class="mono">key:hezrs16</td>
+<td class="num">2</td>
+<td>canonical</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Pair evidence</caption>
+<thead>
+<tr><th scope="col">Entry A</th><th scope="col">Entry B</th><th scope="col">Class</th><th scope="col">Rules</th><th scope="col" class="num">Weight (millibits)</th><th scope="col">Compared fields</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a></th>
+<td><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></td>
+<td>confirmed</td>
+<td class="mono">CP-DUP-001</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td><span class="muted">identifier rule</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Consolidated fields</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Rule</th><th scope="col">Other values</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">title</th>
+<td class="mono">Deep residual learning for image recognition</td>
+<td class="mono">entry:HeZRS16</td>
+<td class="mono">canonical@1</td>
+<td class="mono">Deep Residual Learning for Image Recognition</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4>Merges refused</h4>
+<ul>
+<li class="mono">sparseX: different DOI (cannot-link doi.conflict)</li>
+</ul>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Key migration map (bibtex casefold)</caption>
+<thead>
+<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Class</th><th scope="col">Group</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">he2016deep</th>
+<td class="mono">HeZRS16</td>
+<td>confirmed</td>
+<td><a class="mono" href="#dup-8c9e73b0b5e0001775a0f5226129db75fa32a175926a0768752d78291c5165d1">group of HeZRS16</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Related publications (not merged)</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Relation</th><th scope="col">Entry</th><th scope="col">Rules</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-4">he2015arxiv</a></th>
+<td>is a preprint of</td>
+<td><a class="mono" href="#dup-8c9e73b0b5e0001775a0f5226129db75fa32a175926a0768752d78291c5165d1">group of HeZRS16</a></td>
+<td class="mono">CP-DUP-005</td>
+<td><span class="mono" title="2dcfb8f61f0f66d734fd374b317be7265e31d14ff2b0c2ad92eed8d6188431cf">arxiv:2dcfb8f61f0f</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Identical keys on different publications: proposed renames</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Current key</th><th scope="col">Proposed key</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-2">ghost2021</a></th>
+<td class="mono">ghost2021</td>
+<td class="mono">ghost2021_2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="citations" aria-labelledby="citations-title">
+<h2 id="citations-title">Citations</h2>
+<div class="table-wrap">
+<table>
+<caption>Citations in the manuscript</caption>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Found by</th><th scope="col">Command</th><th scope="col">Keys or labels</th><th scope="col">Resolves to</th><th scope="col">Context</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">paper.tex:12:5, p. 1</th>
+<td>latex command</td>
+<td><span class="mono">citep</span></td>
+<td class="mono">he2016deep, HeZRS16</td>
+<td><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a>, <a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></td>
+<td>body</td>
+</tr>
+<tr>
+<th scope="row" class="mono">paper.pdf, p. 2 (printed ii)</th>
+<td>pdf text</td>
+<td><span class="muted">none</span></td>
+<td class="mono">1</td>
+<td><a href="#ref-ff60397249f9f32a-0">[1] He et al. 2016, Deep residual learning for image recognition</a> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span></td>
+<td>body</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Bibliography entries aligned with printed references</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Printed reference</th><th scope="col">Method</th><th scope="col">Confidence</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></th>
+<td><a href="#ref-ff60397249f9f32a-0">[1] He et al. 2016, Deep residual learning for image recognition</a> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span></td>
+<td>metadata</td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="style" aria-labelledby="style-title">
+<h2 id="style-title">Style</h2>
+<div class="table-wrap">
+<table>
+<caption>Renderings</caption>
+<thead>
+<tr><th scope="col">Style</th><th scope="col">Engine</th><th scope="col">Isolation</th><th scope="col">Status</th><th scope="col" class="num">Entries</th><th scope="col" class="num">Engine findings</th><th scope="col">Not checked</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="mono">plain</span> <span class="muted">(bst, kpsewhich)</span></th>
+<td><span class="mono">bibtex 0.99e</span></td>
+<td>bwrap</td>
+<td>ok with warnings</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="mono"></td>
+</tr>
+<tr>
+<th scope="row"><span class="mono">apa</span> <span class="muted">(csl, csl-snapshot@abc)</span></th>
+<td><span class="muted">none</span></td>
+<td><span class="muted">n/a</span></td>
+<td>unavailable: pandoc is not installed</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="mono"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Engine findings: <span class="mono">plain</span></caption>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Key</th><th scope="col">Field</th><th scope="col" class="num">Line</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">bibtex.warning.empty_field</th>
+<td><span class="mono">offline2020</span></td>
+<td><span class="mono">journal</span></td>
+<td class="num">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="section-intro">Expected text is rendered from the bibliography entry; actual text is read from the manuscript. Struck-through tokens appear only in the expected text, underlined tokens only in the manuscript.</p>
+<div class="table-wrap">
+<table>
+<caption>Rendered compared with printed references</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Printed</th><th scope="col">Level</th><th scope="col" class="num">Token ratio</th><th scope="col">Differences</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a class="mono" href="#ref-d13ec92744b11a23-1">HeZRS16</a></th>
+<td><a href="#ref-ff60397249f9f32a-0">[1] He et al. 2016, Deep residual learning for image recognition</a> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span> <span class="muted">(metadata)</span></td>
+<td>strict</td>
+<td class="num">0.875</td>
+<td class="wide"><span class="tokens mono">K. He, X. Zhang, S. Ren, <del>and</del> J. Sun. Deep residual learning. <del>In CVPR,</del> <ins>CVPR,</ins> <ins>&lt;b&gt;</ins> 2016.</span><details>
+<summary>Full text</summary>
+<dl class="facts">
+<dt>Expected</dt><dd class="mono">K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning. In CVPR, 2016.</dd>
+<dt>Actual</dt><dd class="mono">K. He, X. Zhang, S. Ren, J. Sun. Deep residual learning. CVPR, 2016.</dd>
+</dl>
+</details>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="statistics" aria-labelledby="statistics-title">
+<h2 id="statistics-title">Statistics</h2>
+<p class="section-intro">Values are exact ratios rounded half-to-even to 6 decimals. Unknown values are excluded from the denominator and counted separately. Counts that do not apply are omitted and listed as diagnostics; ratios and distributions that do not apply are shown as not applicable (denominator 0).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Metric</th><th scope="col">Population</th><th scope="col">Stratum</th><th scope="col" class="num">Value</th><th scope="col" class="num">Numerator</th><th scope="col" class="num">Denominator</th><th scope="col" class="num">Excluded unknown</th><th scope="col" class="num">Not applicable</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="mono">duplicate_cluster_count</span></th>
+<td>unique publications</td>
+<td class="mono">article</td>
+<td class="num mono">1</td>
+<td class="num">1</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+</tr>
+<tr>
+<th scope="row"><span class="mono">entry_verified_rate</span></th>
+<td>original entries</td>
+<td class="mono"><span class="muted">total</span></td>
+<td class="num mono">0.666667</td>
+<td class="num">2</td>
+<td class="num">3</td>
+<td class="num">1</td>
+<td class="num zero">0</td>
+</tr>
+<tr>
+<th scope="row"><span class="mono">verdict_distribution</span></th>
+<td>original entries</td>
+<td class="mono"><span class="muted">total</span></td>
+<td class="num mono"><div>NOT_CHECKED: 1</div><div>UNVERIFIED: 1</div><div>VERIFIED: 1</div><div>VERIFIED_WITH_CORRECTIONS: 1</div></td>
+<td class="num">4</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="suggestions" aria-labelledby="suggestions-title">
+<h2 id="suggestions-title">Manuscript suggestions</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Reference</th><th scope="col">Rules</th><th scope="col">Change</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">paper.tex:12:5, p. 1</th>
+<td><a class="mono" href="#ref-d13ec92744b11a23-0">he2016deep</a></td>
+<td class="mono">CP-DUP-003</td>
+<td class="wide"><div class="diff mono">
+<span class="sign diff-del" aria-hidden="true">-</span><del><span class="visually-hidden">removed: </span>\citep{he2016deep,HeZRS16}</del>
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>\citep{HeZRS16}</ins>
+</div></td>
+<td><span class="muted">none</span></td>
+</tr>
+<tr>
+<th scope="row" class="mono">paper.tex:30<div class="muted">page unknown: location not mapped</div></th>
+<td><span class="mono">ghost2021</span></td>
+<td class="mono">CP-COV-001</td>
+<td class="wide"><div class="mono">\cite{ghost2021}</div><div class="muted">Needs a manual change; no deterministic proposal.</div></td>
+<td><span class="muted">none</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="rules" aria-labelledby="rules-title">
+<h2 id="rules-title">Rules</h2>
+<p class="section-intro">Evaluated: subjects in scope. Not evaluable: required evidence was missing or unavailable. Unknown: a condition could not be decided.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Severity</th><th scope="col">Version</th><th scope="col" class="num">Evaluated</th><th scope="col" class="num">Not applicable</th><th scope="col" class="num">Not evaluable</th><th scope="col" class="num">Unknown</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Findings</th><th scope="col" class="num">Issues</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono nowrap">CP-COV-003</th>
+<td><span class="mono">no-citations-detected</span></td>
+<td class="nowrap">Manuscript coverage</td>
+<td><span class="badge tone-warning" data-severity="warning">Warning</span></td>
+<td class="mono">1.0.0</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-DUP-001</th>
+<td><span class="mono">confirmed-duplicate</span></td>
+<td class="nowrap">Duplicate publications</td>
+<td><span class="badge tone-warning" data-severity="warning">Warning</span></td>
+<td class="mono">1.0.0</td>
+<td class="num">6</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="num">5</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-EXT-001</th>
+<td><span class="mono">low-confidence-extraction</span></td>
+<td class="nowrap">Extraction uncertainty</td>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<td class="mono">1.0.0</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-INT-006</th>
+<td><span class="mono">unverified-reference</span></td>
+<td class="nowrap">Reference integrity</td>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<td class="mono">1.0.0</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-META-013</th>
+<td><span class="mono">pages-mismatch</span> <span class="muted">(deprecated, replaced by <span class="mono">CP-META-099</span>)</span></td>
+<td class="nowrap">Metadata accuracy</td>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<td class="mono">1.0.0</td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num"><span class="muted">n/a</span></td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-SYN-004</th>
+<td><span class="mono">missing-required-field</span></td>
+<td class="nowrap">BibTeX syntax</td>
+<td><span class="badge tone-warning" data-severity="warning">Warning</span> <span class="muted">(default Error)</span></td>
+<td class="mono">1.0.0</td>
+<td class="num">6</td>
+<td class="num">1</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="num">4</td>
+<td class="num">1</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">CP-ZZZ-999</th>
+<td><span class="muted">not loaded</span></td>
+<td class="nowrap"><span class="muted">n/a</span></td>
+<td><span class="muted">n/a</span></td>
+<td class="mono"></td>
+<td class="num">1</td>
+<td class="num zero">0</td>
+<td class="num">1</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+<td class="num zero">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="diagnostics" aria-labelledby="diagnostics-title">
+<h2 id="diagnostics-title">Diagnostics</h2>
+<p class="section-intro">Messages from the readers, extractors and engines that are not rule findings.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Message</th><th scope="col">Location</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono nowrap">bib.crossref_missing</th>
+<td class="wide">Cross-reference &#39;proc2016&#39; of &#39;he2016deep&#39; does not exist.</td>
+<td class="mono">refs.bib:1:1</td>
+</tr>
+<tr>
+<th scope="row" class="mono nowrap">bbl.backend_unknown</th>
+<td class="wide">The .bbl file could not be attributed to bibtex or biber.</td>
+<td class="mono"><span class="muted">none</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="details" aria-labelledby="details-title">
+<h2 id="details-title">Record details</h2>
+<p class="section-intro">Every record read from the inputs, one panel each: .bib entries, .bbl items and references printed in a PDF.</p>
+<article class="panel" id="ref-ff60397249f9f32a-0" aria-labelledby="ref-ff60397249f9f32a-0-title">
+<h3 id="ref-ff60397249f9f32a-0-title"><span>[1] He et al. 2016, Deep residual learning for image recognition</span> <span class="mono muted secondary-key">pdf:dda3af6e69b6a757</span> <span class="badge tone-neutral">Not verified</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">paper.pdf, p. 9</dd>
+<dt>Entry type</dt><dd class="mono">misc</dd>
+<dt>Logical key</dt><dd class="mono">pdf:dda3af6e69b6a757</dd><dt>Printed label</dt><dd class="mono">[1]</dd><dt>Cited</dt><dd>1 time</dd><dt>Extraction confidence</dt><dd>medium <span class="mono muted">(dehyphenation_ambiguous)</span></dd></dl>
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<th scope="row" class="mono nowrap">CP-EXT-001</th>
+<td><span class="muted">none</span></td>
+<td class="wide">Reference [1] was extracted with medium confidence.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>Entry as written</summary>
+<pre>[1] K. He, X. Zhang, S. Ren, J. Sun. Deep residual learning for image recognition. CVPR, 2016.</pre>
+</details>
+</article>
+<article class="panel" id="ref-d13ec92744b11a23-0" aria-labelledby="ref-d13ec92744b11a23-0-title">
+<h3 id="ref-d13ec92744b11a23-0-title"><span class="mono">he2016deep</span> <span class="badge tone-verified" data-verdict="VERIFIED_WITH_CORRECTIONS">Verified with corrections</span> <span class="badge tone-info">Corrected</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">refs.bib:1:1</dd>
+<dt>Entry type</dt><dd class="mono">Article</dd>
+<dt>Logical key</dt><dd class="mono">key:he2016deep</dd><dt>Work kind</dt><dd>proceedings article</dd><dt>Cited</dt><dd>1 time</dd><dt>Update notices</dt><dd><div>erratum from publisher: <span class="mono">10.1109/erratum.1</span> (<span class="mono" title="aa3758846e5417703169393be5bf87c2943553b880dbd30e6a0770e5d5b9d5c1">crossref:aa3758846e54</span>)</div></dd><dt>Retraction sources</dt><dd>checked: <span class="mono">crossref, openalex</span>; unavailable: <span class="mono">retraction_watch</span></dd></dl>
+<div class="table-wrap">
+<table>
+<caption>Best match <span class="mono">crossref:10.1109/cvpr.2016.90</span>: match, weight 14901 (thresholds 4000 / 12000 millibits)</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Entry</th><th scope="col">Registry</th><th scope="col">Agreement</th><th scope="col" class="num">Weight</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">title</th>
+<td class="mono">deep residual learning for image recognition</td>
+<td class="mono">deep residual learning for image recognition</td>
+<td>exact <span class="muted">(1.0)</span></td>
+<td class="num">10814</td>
+</tr>
+<tr>
+<th scope="row" class="mono">year</th>
+<td class="mono">2016</td>
+<td class="mono">2016</td>
+<td>exact</td>
+<td class="num">4087</td>
+</tr>
+<tr>
+<th scope="row" class="mono">pages</th>
+<td class="mono"><span class="muted">absent</span></td>
+<td class="mono">770--778</td>
+<td>missing</td>
+<td class="num">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Identity constraints</caption>
+<thead>
+<tr><th scope="col">Constraint</th><th scope="col">Satisfied</th><th scope="col">Detail</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">year.tolerance@1</th>
+<td>true</td>
+<td>distance=0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Field differences</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Change</th><th scope="col">Basis</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">pages</th>
+<td class="wide"><div class="diff mono">
+<span class="sign diff-ins" aria-hidden="true">+</span><ins><span class="visually-hidden">added: </span>770--778</ins>
+</div></td>
+<td>identifier lookup</td>
+<td><span class="mono" title="aa3758846e5417703169393be5bf87c2943553b880dbd30e6a0770e5d5b9d5c1">crossref:aa3758846e54</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Registries consulted</caption>
+<thead>
+<tr><th scope="col">Provider</th><th scope="col">Role</th><th scope="col">Relevant</th><th scope="col">Outcome</th><th scope="col" class="num">Requests</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">crossref</th>
+<td>search registry</td>
+<td>yes</td>
+<td>found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">openalex</th>
+<td>search registry</td>
+<td>yes</td>
+<td>found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">semanticscholar</th>
+<td>search registry</td>
+<td>no</td>
+<td>unavailable (rate limited)</td>
+<td class="num">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span></td>
+<th scope="row" class="mono nowrap">CP-META-013</th>
+<td><span class="mono">pages</span></td>
+<td class="wide">pages of &#39;he2016deep&#39; are missing; crossref has &#39;770--778&#39;.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Proposed corrections: <a href="#fix-5bbca466965d676144840e8545a7acc9974d3a0d7b729b560f88fca46d9018bf">2 fields (suggest, proposed)</a></p>
+<details>
+<summary>Entry as written</summary>
+<pre>@Article{he2016deep,
+  doi = {10.1109/CVPR.2016.90},
+  title = {Deep Residual Learning for Image Recognition},
+  year = {2016},
+}</pre>
+</details>
+<details>
+<summary>Decision trace (2 steps, policy <span class="mono">1.0.0</span>)</summary>
+<ol>
+<li><span class="mono">identifier.doi.resolve</span> [<span class="mono">verdict.row@1</span>]: found</li>
+<li><span class="mono">decision</span> [<span class="mono">verdict.row7@1</span>]: VERIFIED_WITH_CORRECTIONS <span class="muted">row 7</span></li>
+</ol>
+</details>
+</article>
+<article class="panel" id="ref-d13ec92744b11a23-1" aria-labelledby="ref-d13ec92744b11a23-1-title">
+<h3 id="ref-d13ec92744b11a23-1-title"><span class="mono">HeZRS16</span> <span class="badge tone-verified" data-verdict="VERIFIED">Verified</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">refs.bib:8:1</dd>
+<dt>Entry type</dt><dd class="mono">Article</dd>
+<dt>Logical key</dt><dd class="mono">key:hezrs16</dd><dt>Work kind</dt><dd>proceedings article</dd><dt>Cited</dt><dd>1 time</dd><dt>Retraction sources</dt><dd>checked: <span class="mono">crossref</span></dd></dl>
+<div class="table-wrap">
+<table>
+<caption>Best match <span class="mono">crossref:10.1109/cvpr.2016.90</span>: match, weight 14901 (thresholds 4000 / 12000 millibits)</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Entry</th><th scope="col">Registry</th><th scope="col">Agreement</th><th scope="col" class="num">Weight</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">title</th>
+<td class="mono">deep residual learning for image recognition</td>
+<td class="mono">deep residual learning for image recognition</td>
+<td>exact <span class="muted">(1.0)</span></td>
+<td class="num">10814</td>
+</tr>
+<tr>
+<th scope="row" class="mono">year</th>
+<td class="mono">2016</td>
+<td class="mono">2016</td>
+<td>exact</td>
+<td class="num">4087</td>
+</tr>
+<tr>
+<th scope="row" class="mono">pages</th>
+<td class="mono"><span class="muted">absent</span></td>
+<td class="mono">770--778</td>
+<td>missing</td>
+<td class="num">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Identity constraints</caption>
+<thead>
+<tr><th scope="col">Constraint</th><th scope="col">Satisfied</th><th scope="col">Detail</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">year.tolerance@1</th>
+<td>true</td>
+<td>distance=0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Registries consulted</caption>
+<thead>
+<tr><th scope="col">Provider</th><th scope="col">Role</th><th scope="col">Relevant</th><th scope="col">Outcome</th><th scope="col" class="num">Requests</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">crossref</th>
+<td>search registry</td>
+<td>yes</td>
+<td>found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">openalex</th>
+<td>search registry</td>
+<td>yes</td>
+<td>found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">semanticscholar</th>
+<td>search registry</td>
+<td>no</td>
+<td>unavailable (rate limited)</td>
+<td class="num">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-warning" data-severity="warning">Warning</span></td>
+<th scope="row" class="mono nowrap">CP-DUP-001</th>
+<td><span class="muted">none</span></td>
+<td class="wide">&#39;he2016deep&#39; and &#39;HeZRS16&#39; are the same publication.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>Entry as written</summary>
+<pre>@Article{HeZRS16,
+  doi = {10.1109/cvpr.2016.90},
+  title = {Deep residual learning for image recognition},
+  year = {2016},
+}</pre>
+</details>
+</article>
+<article class="panel" id="ref-d13ec92744b11a23-2" aria-labelledby="ref-d13ec92744b11a23-2-title">
+<h3 id="ref-d13ec92744b11a23-2-title"><span class="mono">ghost2021</span> <span class="badge tone-neutral" data-verdict="UNVERIFIED">Unverified</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">refs.bib:15:1</dd>
+<dt>Entry type</dt><dd class="mono">Article</dd>
+<dt>Logical key</dt><dd class="mono">key:ghost2021</dd><dt>Work kind</dt><dd>journal article</dd><dt>Cited</dt><dd>0 times</dd><dt>Review required</dt><dd class="mono">verdict:UNVERIFIED</dd></dl>
+<div class="table-wrap">
+<table>
+<caption>Registries consulted</caption>
+<thead>
+<tr><th scope="col">Provider</th><th scope="col">Role</th><th scope="col">Relevant</th><th scope="col">Outcome</th><th scope="col" class="num">Requests</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">crossref</th>
+<td>search registry</td>
+<td>yes</td>
+<td>not found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">openalex</th>
+<td>search registry</td>
+<td>yes</td>
+<td>not found</td>
+<td class="num">1</td>
+</tr>
+<tr>
+<th scope="row" class="mono">semanticscholar</th>
+<td>search registry</td>
+<td>no</td>
+<td>unavailable (rate limited)</td>
+<td class="num">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Signals</caption>
+<thead>
+<tr><th scope="col">Signal</th><th scope="col">Strength</th><th scope="col">Group</th><th scope="col">Basis</th><th scope="col">Detail</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">internal.page_range_implausible</th>
+<td>weak</td>
+<td class="mono">internal</td>
+<td>exact</td>
+<td>&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt; &amp; &#34;quoted&#34;</td>
+<td><span class="muted">none</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-info" data-severity="info">Info</span> <span class="muted">suppressed</span></td>
+<th scope="row" class="mono nowrap">CP-INT-006</th>
+<td><span class="muted">none</span></td>
+<td class="wide">&#39;ghost2021&#39; could not be confirmed: &lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt; &amp; &#34;quoted&#34;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>Entry as written</summary>
+<pre>@Article{ghost2021,
+  title = {&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt; &amp; &#34;quoted&#34;},
+  year = {2021},
+}</pre>
+</details>
+</article>
+<article class="panel" id="ref-d13ec92744b11a23-3" aria-labelledby="ref-d13ec92744b11a23-3-title">
+<h3 id="ref-d13ec92744b11a23-3-title"><span class="mono">offline2020</span> <span class="badge tone-neutral" data-verdict="NOT_CHECKED">Not checked</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">refs.bib:22:1</dd>
+<dt>Entry type</dt><dd class="mono">Article</dd>
+<dt>Logical key</dt><dd class="mono">key:offline2020</dd><dt>Work kind</dt><dd>unknown</dd><dt>Cited</dt><dd>0 times</dd></dl>
+<div class="table-wrap">
+<table>
+<caption>Registries consulted</caption>
+<thead>
+<tr><th scope="col">Provider</th><th scope="col">Role</th><th scope="col">Relevant</th><th scope="col">Outcome</th><th scope="col" class="num">Requests</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">crossref</th>
+<td>search registry</td>
+<td>yes</td>
+<td>unavailable (offline)</td>
+<td class="num zero">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="badge tone-error" data-severity="error">Error</span></td>
+<th scope="row" class="mono nowrap">CP-SYN-004</th>
+<td><span class="mono">journal</span></td>
+<td class="wide">@article &#39;offline2020&#39; lacks required field &#39;journal&#39;.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>Entry as written</summary>
+<pre>@Article{offline2020,
+  title = {A Work Nobody Could Check},
+  year = {2020},
+}</pre>
+</details>
+</article>
+<article class="panel" id="ref-d13ec92744b11a23-4" aria-labelledby="ref-d13ec92744b11a23-4-title">
+<h3 id="ref-d13ec92744b11a23-4-title"><span class="mono">he2015arxiv</span> <span class="badge tone-neutral">Not verified</span></h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">refs.bib:29:1</dd>
+<dt>Entry type</dt><dd class="mono">Article</dd>
+<dt>Logical key</dt><dd class="mono">key:he2015arxiv</dd><dt>Cited</dt><dd>0 times</dd></dl>
+<details>
+<summary>Entry as written</summary>
+<pre>@Article{he2015arxiv,
+  eprint = {1512.03385},
+  title = {Deep Residual Learning for Image Recognition},
+}</pre>
+</details>
+</article>
+</section>
+<section class="section" id="manifest" aria-labelledby="manifest-title">
+<h2 id="manifest-title">Run manifest</h2>
+<p class="section-intro">Everything that determines the result. Equal inputs, configuration, rules, project state, software versions and evidence snapshot give an equal result hash.</p>
+<dl class="facts">
+<dt>Result hash</dt><dd class="mono hash">6c3ecedba7c548d4cabfa7bfcc71308de8d8226c2c72446ae9cce4f5e5afb24f</dd>
+<dt>Configuration hash</dt><dd class="mono hash">b79606fb3afea5bd1609ed40b622142f1c98125abcfe89a76a661b0e8e343910</dd>
+<dt>Rules hash</dt><dd class="mono hash">6c621d1a05138a7888d37d9269a9da8e2e11e4aced2f6cfd24b05ab1b9e61bb0</dd>
+<dt>Evidence snapshot</dt><dd class="mono hash">16a0eeb0791b6c92451fd284dd9f599e0a7dbe7f6ebea6e2d2d06c7f74aec112</dd>
+<dt>Suppressions hash</dt><dd class="mono hash">1cb3ae874ac1ee3dc8a7d8ddd854aadce0b165481b6ef785591e3a9d97c3902a</dd>
+<dt>Baseline hash</dt><dd class="mono hash">8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24</dd>
+<dt>Approvals hash</dt><dd class="mono hash">4481c86dedce107c35e02434b9b0bbcf75b6e9dd531f770f26ce66ae7d6dcfd2</dd>
+<dt>Style</dt><dd><span class="mono">plain</span> (bst, kpsewhich) <span class="mono hash">5c3bde87ad41c14d27452589055ec76578f77d0527111246041dbbbadf5fe1a0</span></dd>
+<dt>Providers enabled</dt><dd><span class="mono">crossref, openalex</span></dd>
+<dt>Manifest version</dt><dd>2</dd>
+</dl>
+<div class="table-wrap">
+<table>
+<caption>Inputs</caption>
+<thead>
+<tr><th scope="col">Path</th><th scope="col">Format</th><th scope="col">Role</th><th scope="col" class="num">Bytes</th><th scope="col">Encoding</th><th scope="col">SHA-256</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="mono">paper.tex</th>
+<td>latex</td>
+<td>manuscript</td>
+<td class="num">4321</td>
+<td>utf-8</td>
+<td class="mono hash">0ae5cb9bd7a0acb9d02d6df8ad2d4956226ea2589bfaad045b93c08f19a285d0</td>
+</tr>
+<tr>
+<th scope="row" class="mono">refs.bib</th>
+<td>bibtex</td>
+<td>bibliography</td>
+<td class="num">1234</td>
+<td>utf-8</td>
+<td class="mono hash">d13ec92744b11a23d80ca5b6f99556722e37a366cf814fed4fb6d924455e14b3</td>
+</tr>
+<tr>
+<th scope="row" class="mono">paper.pdf</th>
+<td>pdf</td>
+<td>manuscript</td>
+<td class="num">56789</td>
+<td><span class="muted">binary</span></td>
+<td class="mono hash">ff60397249f9f32a44e3c9034cafca3a0f7c7a5539b69449a213f24bd1055f54</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid">
+<div class="table-wrap">
+<table>
+<caption>Software</caption>
+<thead>
+<tr><th scope="col">Component</th><th scope="col">Version</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">citeproof</th><td class="mono">0.1.0</td></tr>
+<tr><th scope="row">python</th><td class="mono">3.12.15</td></tr>
+<tr><th scope="row">unicodedata</th><td class="mono">15.0.0</td></tr>
+<tr><th scope="row">bibtexparser</th><td class="mono">2.1.0</td></tr>
+<tr><th scope="row">pybtex</th><td class="mono">0.26.1</td></tr>
+<tr><th scope="row">citeproof-extra <span class="muted">(plugin)</span></th><td class="mono">1.2.3</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Engines</caption>
+<thead>
+<tr><th scope="col">Engine</th><th scope="col">Version</th><th scope="col">Isolation</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" class="mono">bibtex</th><td class="mono">0.99e</td><td>bwrap</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<caption>Packaged data and datasets</caption>
+<thead>
+<tr><th scope="col">Item</th><th scope="col">Version or SHA-256</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" class="mono">metrics</th><td class="mono hash">75257c40f60b195113f15174d3ef6c0a383ce6ed64982c3f94c357d47d9a0069</td></tr>
+<tr><th scope="row" class="mono">rules</th><td class="mono hash">d26efb035e4b488675ad699d9870cf84f766763c8b0901036b0c5d97b8dac59c</td></tr>
+<tr><th scope="row" class="mono">retraction_watch <span class="muted">(dataset)</span></th><td class="mono hash">2026-12-01@55e1ebd3ebe4f1b46a5ccc9866df4d74e99fe240397e155d04664e5ce2d8e5dc</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+CiteProof 0.1.0. Deterministic report: the same inputs, configuration, software versions and evidence snapshot give the same result hash (<span class="mono">6c3ecedba7c5</span>).
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+rules:
+  - id: CP-META-901
+    name: acme-rule
+    description: A rule.
+    category: metadata
+    severity: warning
+    message: x
+    conditions: {exists: entry.fields.doi}
+    applicable_formats: [bibtex]
+    version: "1.0.0"

@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "crossref",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1145/362384.362685"
+      },
+      "mode": "identifier_lookup",
+      "provider": "crossref",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "df03597c5b7467e7c382b907d31af208532c4ff7715f73986e897b77a4dd7386",
+  "sanitized_url": "https://api.crossref.org/works/10.1145/362384.362685",
+  "timeout_s": 20.0,
+  "url": "https://api.crossref.org/works/10.1145/362384.362685"
+}

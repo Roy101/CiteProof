@@ -1,0 +1,73 @@
+{
+ "inputs_sha256": {},
+ "queries": [
+  "pmc esearch: cardiology",
+  "pmc esearch: oncology",
+  "pmc esearch: infectious disease",
+  "pmc esearch: neuroscience",
+  "pmc esearch: epidemiology",
+  "pmc esearch: genetics",
+  "pmc esearch: public health",
+  "pmc esearch: immunology",
+  "pmc esearch: pharmacology",
+  "pmc esearch: pediatrics"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [
+  [
+   "doi:10.14670/hh-21.541",
+   "no open registry record (mEDRA)"
+  ],
+  [
+   "doi:10.23750/abm.v91i1.9397",
+   "no open registry record (mEDRA)"
+  ],
+  [
+   "pmc:PMC11475679",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7649163",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7693876",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7737777",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7740020",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7751735",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7877864",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7897958",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8042644",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8386987",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC9620873",
+   "fewer than 20 structured references"
+  ]
+ ],
+ "source": "biomed-pmc",
+ "works": 262
+}

@@ -1,0 +1,21 @@
+{
+ "inputs_sha256": {},
+ "queries": [
+  "https://export.arxiv.org/api/query?search_query=cat%3Ahep-ph%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Ahep-th%20AND%20submittedDate%3A%5B201201010000%20TO%20201212312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.str-el%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.GA%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aquant-ph%20AND%20submittedDate%3A%5B201301010000%20TO%20201312312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Agr-qc%20AND%20submittedDate%3A%5B201701010000%20TO%20201712312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.AP%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.CO%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.optics%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Anucl-th%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=au%3A%22ATLAS%20Collaboration%22%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=40&sortBy=submittedDate&sortOrder=ascending"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [],
+ "source": "physics-arxiv",
+ "works": 144
+}

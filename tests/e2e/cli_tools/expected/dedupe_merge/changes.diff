@@ -1,0 +1,50 @@
+--- a/paper.tex
++++ b/paper.tex
+@@ -1,6 +1,6 @@
+ \documentclass{article}
+ \begin{document}
+-ResNets \cite{he2016deep} and \citep{HeZRS16}. Again \cite{HeZRS16}.
++ResNets \cite{HeZRS16} and \citep{HeZRS16}. Again \cite{HeZRS16}.
+ Symphony \cite{vanbeethoven}. Graphs \cite{doe2020a,doe2020b}. Sparse \cite{sparseY}.
+ \bibliographystyle{plain}
+ \bibliography{refs}
+--- a/refs.bib
++++ b/refs.bib
+@@ -1,4 +1,4 @@
+-@inproceedings{he2016deep,
++@comment{he2016deep,
+   title = {Deep Residual Learning for Image Recognition},
+   author = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+   booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition},
+@@ -42,19 +42,25 @@
+   journal = {Communications of the ACM}, year = {2017}, doi = {10.1145/3065386.erratum}
+ }
+ @book{vanbeethoven, title = {Symphonie Nr. 9 in d-Moll}, author = {van Beethoven, Ludwig},
+-  publisher = {Schott}, year = {1826}}
+-@book{beethovenL, title = {Symphonie {N}r. 9 in d-moll}, author = {Ludwig van Beethoven},
++  publisher = {Schott}, year = {1826},
++  address = {Mainz}
++}
++@comment{beethovenL, title = {Symphonie {N}r. 9 in d-moll}, author = {Ludwig van Beethoven},
+   publisher = {Schott}, year = {1826}, address = {Mainz}}
+ 
+ @article{doe2020a, title = {A Study of Citation Graphs}, author = {Doe, Jane and Roe, Richard},
+-  journal = {Journal of Informetrics}, year = {2020}, volume = {14}, pages = {101--120}}
+-@article{doe2020b, title = {A study of citation graphs}, author = {J. Doe and R. Roe},
++  journal = {Journal of Informetrics}, year = {2020}, volume = {14}, pages = {101--120},
++  x-reading-group = {week 3}
++}
++@comment{doe2020b, title = {A study of citation graphs}, author = {J. Doe and R. Roe},
+   journal = {J. Informetr.}, year = {2020}, x-reading-group = {week 3}}
+ @article{doe2020b, title = {Citation Graphs Revisited}, author = {Doe, Jane}, journal = {Scientometrics},
+   year = {2023}, doi = {10.1007/s11192-023-1}}
+ @article{sparseX, title = {Sparse Attention for Long Documents}, author = {Doe, Jane and Roe, Richard},
+   journal = {Transactions of the ACL}, year = {2021}, doi = {10.1000/aaa}}
+ @article{sparseY, title = {Sparse attention for long documents}, author = {Doe, J. and Roe, R.},
+-  journal = {Transactions of the ACL}, year = {2021}, pages = {11--29}}
+-@article{sparseZ, title = {Sparse Attention for Long Documents}, author = {Jane Doe and Richard Roe},
++  journal = {Transactions of the ACL}, year = {2021}, pages = {11--29},
++  doi = {10.1000/bbb}
++}
++@comment{sparseZ, title = {Sparse Attention for Long Documents}, author = {Jane Doe and Richard Roe},
+   journal = {Transactions of the ACL}, year = {2021}, pages = {11--29}, doi = {10.1000/bbb}}

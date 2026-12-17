@@ -1,0 +1,119 @@
+{#- One evidence record. Context: ev (Evidence), exchange (Exchange or None), sent
+(views_review.SentRequest or None), body (views_review.BodyView or None), body_missing,
+outcome_tone, outcome_label, run (LoadedRun or None), uses (EvidenceUse), body_href, json_href,
+preview_limit. The response body is text inside <pre>: autoescaping keeps any markup inert. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title">
+<h1>Evidence from <span class="mono">{{ ev.provider }}</span></h1>
+<p class="muted">{{ ui.badge(outcome_tone, outcome_label) }} {{ ev.kind.value | upper }} evidence <span class="mono hash" title="{{ ev.evidence_id }}">{{ ev.evidence_id[:16] }}</span>, retrieved {{ ev.retrieved_at | when }}{% if ev.from_cache %} (from the local cache){% endif %}.</p>
+</div>
+
+<section class="section" aria-labelledby="sent-title">
+<h2 id="sent-title">What was sent</h2>
+{% if sent %}
+<p class="section-intro">Only an identifier, or a title with author surnames and a year, ever leaves this computer. The address is shown without credentials.</p>
+<dl class="facts">
+<dt>Request</dt><dd class="mono">{{ sent.method }} {{ sent.address }}</dd>
+</dl>
+{% if sent.parameters %}
+<div class="table-wrap">
+<table class="data">
+<caption>Query parameters</caption>
+<thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+<tbody>
+{% for name, value in sent.parameters %}
+<tr><th scope="row" class="mono">{{ name }}</th><td class="mono">{{ ui.text_or_none(value, "empty") }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No query parameters: the identifier is part of the address.</p>
+{% endif %}
+{% elif ev.kind.value == "dataset" %}
+{{ ui.empty("Nothing was sent: this is a lookup in a local dataset.") }}
+{% elif ev.kind.value == "render" %}
+{{ ui.empty("Nothing was sent: this is a run of a style engine on " ~ shell.where ~ ".") }}
+{% else %}
+{{ ui.empty("Nothing was sent for this evidence.") }}
+{% endif %}
+</section>
+
+<section class="section" aria-labelledby="result-title">
+<h2 id="result-title">Result</h2>
+<dl class="facts">
+<dt>Outcome</dt><dd>{{ ui.badge(outcome_tone, outcome_label) }}{% if ev.unavailable_reason %} <span class="muted">({{ ev.unavailable_reason | humanize }})</span>{% endif %}</dd>
+<dt>HTTP status</dt><dd class="mono">{{ ui.text_or_none(ev.http_status, "none") }}</dd>
+{% if ev.not_found_rule %}<dt>Not-found rule</dt><dd class="mono">{{ ev.not_found_rule }}</dd>{% endif %}
+<dt>Provider adapter</dt><dd class="mono">{{ ev.adapter_version }}</dd>
+{% if ev.query_interpretation %}<dt>Query interpretation</dt><dd class="mono">{{ ev.query_interpretation }}</dd>{% endif %}
+{% if ev.engine %}<dt>Engine</dt><dd class="mono">{{ ev.engine.name }} {{ ev.engine.version }}{% if ev.engine.isolation %} ({{ ev.engine.isolation }}){% endif %}</dd>{% endif %}
+{% if ev.dataset_version %}<dt>Dataset version</dt><dd class="mono">{{ ev.dataset_version }}</dd>{% endif %}
+<dt>Attempts</dt><dd>{{ ev.attempts }}{% if ev.elapsed_ms is not none %}, {{ ev.elapsed_ms }} ms{% endif %}</dd>
+</dl>
+<h3>Hashes</h3>
+<dl class="facts">
+<dt>Evidence</dt><dd>{{ ui.hash(ev.evidence_id, none) }}</dd>
+<dt>Request fingerprint</dt><dd>{{ ui.hash(ev.request_fingerprint, none) }}</dd>
+{% if ev.exchange_id %}<dt>Exchange</dt><dd>{{ ui.hash(ev.exchange_id, none) }}</dd>{% endif %}
+{% if ev.dataset_lookup_id %}<dt>Dataset lookup</dt><dd>{{ ui.hash(ev.dataset_lookup_id, none) }}</dd>{% endif %}
+{% if ev.render_run_id %}<dt>Render run</dt><dd>{{ ui.hash(ev.render_run_id, none) }}</dd>{% endif %}
+<dt>Response body</dt><dd>{{ ui.hash(ev.response_sha256, none) }}</dd>
+</dl>
+</section>
+
+<section class="section" aria-labelledby="paths-title">
+<h2 id="paths-title">Fields read from the response</h2>
+{% if ev.json_paths_used %}
+<p class="section-intro">CiteProof compared only these parts of the response with the bibliography entry.</p>
+<ul class="link-list mono">
+{% for path in ev.json_paths_used %}
+<li>{{ path }}</li>
+{% endfor %}
+</ul>
+{% else %}
+{{ ui.empty("No field of the response was used.") }}
+{% endif %}
+</section>
+
+{% if run %}
+<section class="section" aria-labelledby="uses-title">
+<h2 id="uses-title">Used in run {{ run.number }}</h2>
+{% if uses %}
+<ul class="uses-list">
+{% for u in uses %}
+<li>{{ u.what }} {% if u.href %}<a{% if u.mono %} class="mono"{% endif %} href="{{ u.href }}">{{ u.label }}</a>{% else %}<span{% if u.mono %} class="mono"{% endif %}>{{ u.label }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+{{ ui.empty("Nothing in this run cites the evidence directly; it may support a registry lookup that found no match.") }}
+{% endif %}
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="body-title">
+<h2 id="body-title">Response body</h2>
+{% if body %}
+<p class="muted">{{ ev.response_media_type or "Unknown media type" }}, {{ body.total_bytes | filesize }}. Shown as plain text; nothing in it is run or rendered.{% if body.truncated %} The first {{ preview_limit | filesize }} are shown.{% endif %}{% if body_href %} <a href="{{ body_href }}">Download the raw body</a>.{% endif %}{% if json_href %} <a href="{{ json_href }}">Evidence record as JSON</a>.{% endif %}</p>
+{% if body.formatted is not none %}
+<details open>
+<summary>Formatted JSON</summary>
+<pre class="raw-body" tabindex="0" role="region" aria-label="Formatted response body">{{ body.formatted }}</pre>
+</details>
+<details>
+<summary>Raw text</summary>
+<pre class="raw-body" tabindex="0" role="region" aria-label="Raw response body">{{ body.text }}</pre>
+</details>
+{% else %}
+<pre class="raw-body" tabindex="0" role="region" aria-label="Raw response body">{{ body.text }}</pre>
+{% endif %}
+{% elif body_missing %}
+{{ ui.empty("The response body is no longer in the local store (it was pruned with the cache).") }}
+{% else %}
+{{ ui.empty("No response body was received" ~ ((": " ~ (ev.unavailable_reason | humanize)) if ev.unavailable_reason else "") ~ ".") }}
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,184 @@
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+<section class="section" id="details" aria-labelledby="details-title">
+<h2 id="details-title">Record details</h2>
+<p class="section-intro">Every record read from the inputs, one panel each: .bib entries, .bbl items and references printed in a PDF.</p>
+{% for row in view.records %}
+{% set rec = row.record %}
+{% set v = row.verification %}
+<article class="panel" id="{{ row.anchor }}" aria-labelledby="{{ row.anchor }}-title">
+<h3 id="{{ row.anchor }}-title"><span{% if row.ref.mono %} class="mono"{% endif %}>{{ row.ref.label }}</span>{% if row.ref.secondary %} <span class="mono muted secondary-key">{{ row.ref.secondary }}</span>{% endif %} {{ ui.verdict(v.verdict if v else none) }}{% if v and v.retraction.status.value not in ("none_found", "not_checked") %} {{ ui.badge(v.retraction.status | retraction_tone, v.retraction.status | retraction_label) }}{% endif %}</h3>
+<dl class="facts">
+<dt>Location</dt><dd class="mono">{{ ui.text_or_none(row.location) }}</dd>
+<dt>Entry type</dt><dd class="mono">{{ rec.original_entry_type }}</dd>
+{% if rec.logical_key %}<dt>Logical key</dt><dd class="mono">{{ rec.logical_key }}</dd>{% endif %}
+{% if rec.label %}<dt>Printed label</dt><dd class="mono">{{ rec.label }}</dd>{% endif %}
+{% if v %}<dt>Work kind</dt><dd>{{ v.work_kind | humanize }}</dd>{% endif %}
+{% if result.citations %}<dt>Cited</dt><dd>{{ row.citation_count }} {{ "time" if row.citation_count == 1 else "times" }}</dd>{% endif %}
+{% if rec.uncertainty.confidence.value != "exact" %}<dt>Extraction confidence</dt><dd>{{ rec.uncertainty.confidence.value }}{% if rec.uncertainty.reasons %} <span class="mono muted">({{ rec.uncertainty.reasons | join(", ") }})</span>{% endif %}</dd>{% endif %}
+{% if row.review_reasons %}<dt>Review required</dt><dd class="mono">{{ row.review_reasons | join(", ") }}</dd>{% endif %}
+{% if v and v.retraction.notices %}<dt>Update notices</dt><dd>{% for n in v.retraction.notices %}<div>{{ n.type | humanize }} from {{ n.source }}{% if n.notice_doi %}: <span class="mono">{{ n.notice_doi }}</span>{% endif %} ({{ ui.evidence([n.evidence], evidence_base) }})</div>{% endfor %}</dd>{% endif %}
+{% if v and (v.retraction.sources_checked or v.retraction.sources_unavailable) %}<dt>Retraction sources</dt><dd>checked: <span class="mono">{{ v.retraction.sources_checked | join(", ") or "none" }}</span>{% if v.retraction.sources_unavailable %}; unavailable: <span class="mono">{{ v.retraction.sources_unavailable | join(", ") }}</span>{% endif %}</dd>{% endif %}
+</dl>
+{% if v and v.best_match %}
+{% set m = v.best_match %}
+<div class="table-wrap">
+<table>
+<caption>Best match <span class="mono">{{ m.candidate_id }}</span>: {{ m.decision | humanize }}, weight {{ m.total_weight }} (thresholds {{ m.lower_threshold }} / {{ m.upper_threshold }} millibits)</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Entry</th><th scope="col">Registry</th><th scope="col">Agreement</th><th scope="col" class="num">Weight</th></tr>
+</thead>
+<tbody>
+{% for fc in m.comparisons %}
+<tr>
+<th scope="row" class="mono">{{ fc.field }}</th>
+<td class="mono">{{ ui.text_or_none(fc.left, "absent") }}</td>
+<td class="mono">{{ ui.text_or_none(fc.right, "absent") }}</td>
+<td>{{ fc.level }}{% if fc.score is not none %} <span class="muted">({{ fc.score }})</span>{% endif %}</td>
+<td class="num">{{ fc.weight }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if m.constraints %}
+<div class="table-wrap">
+<table>
+<caption>Identity constraints</caption>
+<thead>
+<tr><th scope="col">Constraint</th><th scope="col">Satisfied</th><th scope="col">Detail</th></tr>
+</thead>
+<tbody>
+{% for co in m.constraints %}
+<tr>
+<th scope="row" class="mono">{{ co.constraint_id }}</th>
+<td>{{ co.result.value }}</td>
+<td>{{ co.detail }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if v.alternatives %}<p class="muted">{{ v.alternatives | length }} other candidate{{ "" if v.alternatives | length == 1 else "s" }} considered.</p>{% endif %}
+{% endif %}
+{% if v and v.field_differences %}
+<div class="table-wrap">
+<table>
+<caption>Field differences</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Change</th><th scope="col">Basis</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+{% for d in v.field_differences %}
+<tr>
+<th scope="row" class="mono">{{ d.field }}</th>
+<td class="wide">{{ diff.value_change(d.before, d.after) }}</td>
+<td>{{ d.basis | humanize }}</td>
+<td>{{ ui.evidence(d.evidence, evidence_base) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if v and v.coverage %}
+<div class="table-wrap">
+<table>
+<caption>Registries consulted</caption>
+<thead>
+<tr><th scope="col">Provider</th><th scope="col">Role</th><th scope="col">Relevant</th><th scope="col">Outcome</th><th scope="col" class="num">Requests</th></tr>
+</thead>
+<tbody>
+{% for c in v.coverage %}
+<tr>
+<th scope="row" class="mono">{{ c.provider }}</th>
+<td>{{ c.role | humanize }}</td>
+<td>{{ "yes" if c.relevant_to_work_kind else "no" }}</td>
+<td>{{ c.outcome | humanize }}{% if c.unavailable_reason %} ({{ c.unavailable_reason | humanize }}){% endif %}</td>
+{{ ui.num(c.requests) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if v and v.signals %}
+<div class="table-wrap">
+<table>
+<caption>Signals</caption>
+<thead>
+<tr><th scope="col">Signal</th><th scope="col">Strength</th><th scope="col">Group</th><th scope="col">Basis</th><th scope="col">Detail</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+{% for s in v.signals %}
+<tr>
+<th scope="row" class="mono">{{ s.code }}</th>
+<td>{{ s.strength.value }}</td>
+<td class="mono">{{ s.independence_group.value }}</td>
+<td>{{ s.basis_confidence.value }}</td>
+<td>{{ s.detail }}</td>
+<td>{{ ui.evidence(s.evidence, evidence_base) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if row.issues %}
+<div class="table-wrap">
+<table>
+<caption>Issues</caption>
+<thead>
+<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th></tr>
+</thead>
+<tbody>
+{% for ir in row.issues %}
+<tr>
+<td>{{ ui.severity(ir.issue.severity) }}{% if ir.suppressed %} <span class="muted">suppressed</span>{% endif %}</td>
+<th scope="row" class="mono nowrap">{{ ir.issue.rule_id }}</th>
+<td>{{ ui.key(ir.issue.field) }}</td>
+<td class="wide">{{ ir.issue.message }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% if row.corrections %}
+<p>Proposed corrections: {% for c in row.corrections %}{% if not loop.first %}, {% endif %}<a href="#{{ c.correction_id | anchor("fix") }}">{{ c.diffs | length }} field{{ "" if c.diffs | length == 1 else "s" }} ({{ c.mode.value }}, {{ c.state.value }})</a>{% endfor %}</p>
+{% endif %}
+<details>
+<summary>Entry as written</summary>
+<pre>{{ rec.raw_text }}</pre>
+{% if row.inherited %}
+<div class="table-wrap">
+<table>
+<caption>Inherited fields</caption>
+<thead>
+<tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+</thead>
+<tbody>
+{% for name, value in row.inherited %}
+<tr><th scope="row" class="mono">{{ name }}</th><td class="mono">{{ value }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</details>
+{% if v and v.trace %}
+<details>
+<summary>Decision trace ({{ v.trace | length }} steps, policy <span class="mono">{{ v.policy_version }}</span>)</summary>
+<ol>
+{% for t in v.trace %}
+<li><span class="mono">{{ t.step }}</span> [<span class="mono">{{ t.rule }}</span>]: {{ t.result }}{% if t.detail %} <span class="muted">{{ t.detail }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</details>
+{% endif %}
+</article>
+{% else %}
+{{ ui.empty("No references.") }}
+{% endfor %}
+</section>

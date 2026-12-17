@@ -1,0 +1,1 @@
+check_params.yaml:11:18: rules/0/conditions/check/params/below: invalid params for 'extraction.low_confidence': Input should be 'exact', 'high', 'medium', 'low' or 'unknown'

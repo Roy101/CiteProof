@@ -1,0 +1,115 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Binju(2024)]{binju2024wtea}
+G.~Binju.
+\newblock Maps and the burdens of belonging: Identity and resistance in gurnah{\textquoteright}s by the sea and owuor{\textquoteright}s the dragonfly sea.
+\newblock \emph{Open Library of Humanities}, 10\penalty0 (2), 2024.
+\newblock \doi{10.16995/olh.16725}.
+
+\bibitem[Ciach and Patsahan(2012)]{ciach2012yqfn}
+Ciach and Patsahan.
+\newblock Effect of mesoscopic fluctuations on equation of state in cluster-forming systems.
+\newblock \emph{Condens. Matter Phys.}, 15\penalty0 (2):\penalty0 23604, 2012.
+\newblock \doi{10.5488/cmp.15.23604}.
+
+\bibitem[Conroy et~al.(2018)Conroy, Pr{\v{s}}a, Horvat, and Stassun]{conroy2018j2hy}
+K.~E. Conroy, A.~Pr{\v{s}}a, M.~Horvat, and K.~G. Stassun.
+\newblock The effects of barycentric and asymmetric transverse velocities on eclipse and transit times.
+\newblock \emph{The Astrophysical Journal}, 854\penalty0 (2):\penalty0 163, 2018.
+\newblock \doi{10.3847/1538-4357/aaa3ea}.
+
+\bibitem[Degala et~al.(2024)Degala, Tewari, Kamra, Kasiviswanathan, and Pandey]{degala2024ic7e}
+S.~K.~B. Degala, R.~P. Tewari, P.~Kamra, U.~Kasiviswanathan, and R.~Pandey.
+\newblock Segmentation and estimation of fetal biometric parameters using an attention gate double u-net with guided decoder architecture.
+\newblock \emph{Computers in Biology and Medicine}, 180:\penalty0 109000, 2024.
+\newblock \doi{10.1016/j.compbiomed.2024.109000}.
+
+\bibitem[Fonseca(2021)]{fonseca2021fgk6}
+M.~G.~C. Fonseca.
+\newblock O presente como tempo da tradi{\c{c}}{\~a}o: a poesia de cordel contempor{\^a}nea do maestro rafael brito.
+\newblock \emph{Intercom: Revista Brasileira de Ci{\^e}ncias da Comunica{\c{c}}{\~a}o}, 44\penalty0 (1):\penalty0 191--207, 2021.
+\newblock \doi{10.1590/1809-5844202119}.
+
+\bibitem[Hamlaoui and Szendr{\H{o}}i(2017)]{hamlaoui2017dv2s}
+F.~Hamlaoui and K.~Szendr{\H{o}}i.
+\newblock The syntax-phonology mapping of intonational phrases in complex sentences: A flexible approach.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.215}.
+
+\bibitem[Kaufmann(2020)]{kaufmann2020wumi}
+M.~Kaufmann.
+\newblock Hacking surveillance.
+\newblock \emph{First Monday}, 2020.
+\newblock \doi{10.5210/fm.v25i5.10006}.
+
+\bibitem[Kettani(1989)]{kettani1989tg35}
+O.~Kettani.
+\newblock Machine du modele: a -> b, x a decalage maximum (suite).
+\newblock \emph{Bull. dInformatique Approfondie et Appl.}, 24:\penalty0 5--20, 1989.
+
+\bibitem[Khachatryan et~al.(2017)Khachatryan, Sirunyan, Tumasyan, Adam, Asilar, Bergauer, Brandstetter, Brondolin, Dragicevic, Er{\"o}, et~al.]{khachatryan2017gnes}
+V.~Khachatryan, A.~M. Sirunyan, A.~Tumasyan, W.~Adam, E.~Asilar, T.~Bergauer, J.~Brandstetter, E.~Brondolin, M.~Dragicevic, J.~Er{\"o}, et~al.
+\newblock Search for leptophobic z{'} bosons decaying into four-lepton final states in proton{\textendash}proton collisions at s=8tev.
+\newblock \emph{Physics Letters B}, 773:\penalty0 563--584, 2017.
+\newblock \doi{10.1016/j.physletb.2017.08.069}.
+
+\bibitem[Lv et~al.(2013)Lv, Yang, Zhang, Chen, Pan, Guo, Wang, Li, Zhang, Zhang, et~al.]{lv20136hfp}
+J.~Lv, Y.~Yang, H.~Zhang, W.~Chen, X.~Pan, Z.~Guo, C.~Wang, S.~Li, J.~Zhang, J.~Zhang, et~al.
+\newblock Prediction of outcomes in crescentic {IgA} nephropathy in a multicenter cohort study.
+\newblock \emph{Journal of the American Society of Nephrology}, 24\penalty0 (12):\penalty0 2118--2125, 2013.
+\newblock \doi{10.1681/asn.2012101017}.
+
+\bibitem[Mackey et~al.(2013)Mackey, Tyran-Kami{\'n}ska, and Yvinec]{mackey2013dspr}
+M.~C. Mackey, M.~Tyran-Kami{\'n}ska, and R.~Yvinec.
+\newblock Dynamic behavior of stochastic gene expression models in the presence of bursting.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 73\penalty0 (5):\penalty0 1830--1852, 2013.
+\newblock \doi{10.1137/12090229x}.
+
+\bibitem[Mlynski(2008)]{mlynski2008f2d4}
+M.~Mlynski.
+\newblock The analysis of influence of {IBM} pseries servers' virtualization mechanism on dynamic resources allocation in {AIX} 5l.
+\newblock In \emph{2008 International Symposium on Parallel and Distributed Computing}, pages 39--46. IEEE, 2008.
+\newblock \doi{10.1109/ispdc.2008.32}.
+
+\bibitem[Oprica and Nord(2005)]{oprica20053mfv}
+C.~Oprica and C.~E. Nord.
+\newblock European surveillance study on the antibiotic susceptibility of propionibacterium acnes.
+\newblock \emph{Clinical Microbiology and Infection}, 11\penalty0 (3):\penalty0 204--213, 2005.
+\newblock \doi{10.1111/j.1469-0691.2004.01055.x}.
+
+\bibitem[Smith(2018)]{smith20185ljm}
+K.~Smith.
+\newblock The cognitive prerequisites for language: insights from iterated learning.
+\newblock \emph{Current Opinion in Behavioral Sciences}, 21:\penalty0 154--160, 2018.
+\newblock \doi{10.1016/j.cobeha.2018.05.003}.
+
+\bibitem[Spathas and Alexiadou(2023)]{spathas2023chhm}
+G.~Spathas and A.~Alexiadou.
+\newblock On the source of proportionality in nominal measurement: evidence from greek.
+\newblock \emph{Glossa: a journal of general linguistics}, 43\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.5862}.
+
+\bibitem[Weimann et~al.(2022)Weimann, Schlieter, and Brendel]{weimann2022mw4y}
+T.~G. Weimann, H.~Schlieter, and A.~B. Brendel.
+\newblock Virtual coaches: Background, theories, and future research directions.
+\newblock \emph{Business \& Information Systems Engineering}, 64\penalty0 (4):\penalty0 515--528, 2022.
+\newblock \doi{10.1007/s12599-022-00757-9}.
+
+\bibitem[Yan et~al.(2018)Yan, Yang, Xue, Mei, Kong, Wang, and Li]{yan2018kt4d}
+X.~L. Yan, L.~H. Yang, Z.~K. Xue, Z.~X. Mei, D.~F. Kong, J.~C. Wang, and Q.~L. Li.
+\newblock Simultaneous observation of a flux rope eruption and magnetic reconnection during an x-class solar flare.
+\newblock \emph{The Astrophysical Journal Letters}, 853\penalty0 (1):\penalty0 L18, 2018.
+\newblock \doi{10.3847/2041-8213/aaa6c2}.
+
+\bibitem[Yatawatta et~al.(2013)Yatawatta, de~Bruyn, Brentjens, Labropoulos, Pandey, Kazemi, Zaroubi, Koopmans, Offringa, Jeli{\'c}, et~al.]{yatawatta2013fmlw}
+S.~Yatawatta, A.~G. de~Bruyn, M.~A. Brentjens, P.~Labropoulos, V.~N. Pandey, S.~Kazemi, S.~Zaroubi, L.~V.~E. Koopmans, A.~R. Offringa, V.~Jeli{\'c}, et~al.
+\newblock Initial deep {LOFAR} observations of epoch of reionization windows: I. the north celestial pole.
+\newblock \emph{Astronomy \& Astrophysics}, 550:\penalty0 A136, 2013.
+\newblock \doi{10.1051/0004-6361/201220874}.
+
+\end{thebibliography}

@@ -1,0 +1,61 @@
+{#- Form parts shared by the check forms. -#}
+
+{% macro csrf(token, field) -%}
+<input type="hidden" name="{{ field }}" value="{{ token }}">
+{%- endmacro %}
+
+{% macro error_box(error, hint, lead="The check was not started:") -%}
+{% if error %}
+<div class="form-error" role="alert">
+<p><strong>{{ lead }}</strong> {{ error }}</p>
+{% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{#- Style and network options. prefix makes the ids unique when a page has several forms. -#}
+{% macro check_options(prefix, style_choices, chosen_style, other_style, offline_chosen, server_offline) -%}
+<fieldset class="options">
+<legend>Options</legend>
+<div class="field">
+<label for="{{ prefix }}-style">Citation style</label>
+<select id="{{ prefix }}-style" name="style" aria-describedby="{{ prefix }}-style-help">
+{% for value, label in style_choices %}
+<option value="{{ value }}"{% if value == chosen_style %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+<p class="help" id="{{ prefix }}-style-help">The rendered reference list is compared with this style. "From the manuscript" uses the style named by <span class="mono">\bibliographystyle</span>.</p>
+</div>
+<details class="more-options"{% if other_style %} open{% endif %}>
+<summary>More options</summary>
+<div class="field">
+<label for="{{ prefix }}-style-other">Other style name <span class="muted">(optional)</span></label>
+<input id="{{ prefix }}-style-other" name="style_other" class="mono" type="text" value="{{ other_style }}" maxlength="128" pattern="(csl:)?[A-Za-z0-9_][A-Za-z0-9_.\-]*" placeholder="e.g. IEEEtran or csl:apa" aria-describedby="{{ prefix }}-style-other-help">
+<p class="help" id="{{ prefix }}-style-other-help">A .bst name known to TeX, or <span class="mono">csl:</span> and a bundled CSL style. Overrides the list.</p>
+</div>
+</details>
+<div class="field check">
+{% if server_offline %}
+<input id="{{ prefix }}-offline" name="offline" type="checkbox" value="1" checked disabled aria-describedby="{{ prefix }}-offline-help">
+<label for="{{ prefix }}-offline">Offline: do not contact registries</label>
+<p class="help" id="{{ prefix }}-offline-help">This server was started with <span class="mono">--offline</span>, so every check runs offline.</p>
+{% else %}
+<input id="{{ prefix }}-offline" name="offline" type="checkbox" value="1"{% if offline_chosen %} checked{% endif %} aria-describedby="{{ prefix }}-offline-help">
+<label for="{{ prefix }}-offline">Offline: do not contact registries</label>
+<p class="help" id="{{ prefix }}-offline-help">Without registry lookups the references are parsed and checked for consistency, but not verified.</p>
+{% endif %}
+</div>
+</fieldset>
+{%- endmacro %}
+
+{#- The file picker that also accepts dropped files (upload.js adds the drop area behaviour). -#}
+{% macro file_drop(prefix, max_upload) -%}
+<div class="dropzone" data-dropzone>
+<label for="{{ prefix }}-files" class="dropzone-label">
+<span class="dropzone-title">Drop files here or choose them</span>
+<span class="help" id="{{ prefix }}-files-help">.bib, .tex, .bbl, .aux or PDF files, or a .zip of the LaTeX project folder. Up to {{ max_upload | filesize }} in total.</span>
+</label>
+<input id="{{ prefix }}-files" name="files" type="file" multiple required accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,application/pdf,application/zip" aria-describedby="{{ prefix }}-files-help">
+<ul class="dropzone-list mono" data-dropzone-list aria-live="polite"></ul>
+</div>
+{%- endmacro %}

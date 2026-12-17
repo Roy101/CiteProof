@@ -1,0 +1,26 @@
+# Provider relevance by work kind (VERIFICATION_PROTOCOL.md section 5).
+# Which SEARCH registries are expected to index a work of this kind. Only these count
+# towards "enough reachable providers" for search coverage and LIKELY_FABRICATED.
+# Work kinds with fewer than 2 relevant registries can never be LIKELY_FABRICATED.
+# Domain-specific registries (dblp: computer science) never count: their silence
+# outside their domain is expected, not evidence. Unknown work kinds are not
+# accused at all.
+# Validated by citeproof.model.verdict.ProviderRelevanceTable; SHA-256 recorded in
+# SoftwareVersions.data["verification/provider_relevance.yaml"].
+version: "1.0.0"
+relevant:
+  journal_article: [crossref, openalex]
+  proceedings_article: [crossref, openalex]
+  preprint: [datacite, openalex]
+  book_chapter: [crossref, openalex]
+  edited_book: [crossref, openalex]
+  book: [crossref]
+  thesis: []
+  report: []
+  dataset: [datacite]
+  software: [datacite]
+  standard: []
+  webpage: []
+  notice: [crossref, openalex]
+  other: []
+  unknown: []

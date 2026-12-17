@@ -1,0 +1,162 @@
+# Vendored venue data. One [[file]] per file in this directory, except this
+# manifest and NOTICE. tests/unit/normalize_fields/test_venue_data.py recomputes every sha256 and
+# byte count and fails on unlisted or missing files. Update the hash whenever a file is refreshed.
+# Formats: jabref-csv, nlm-medline, aliases-toml (citeproof.core.normalize.venues.SOURCE_FORMATS).
+
+[meta]
+schema = 1
+
+[[file]]
+path = "aliases.toml"
+format = "aliases-toml"
+source = "CiteProof contributors"
+url = "https://github.com/citeproof/citeproof"
+license = "MIT"
+retrieved = "2026-12-17"
+bytes = 6821
+sha256 = "8101e600f5e9c92705a21b26dc3b9b19bd1442e9be610566b378229e8e217719"
+note = "hand-maintained venue alias list"
+
+[[file]]
+path = "jabref/journal_abbreviations_acs.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_acs.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 99154
+sha256 = "f62b6df695802cfaad9c1d3f6762a73631b0c3775a8526c394defa9c6b8d30b6"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_ams.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_ams.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 166462
+sha256 = "127b4a7da970706f29c9b7a9bce5e6a68bfd9d915a1d032d66366f633d17855c"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_annee-philologique.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_annee-philologique.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 49125
+sha256 = "449e27913edf17d7268b2691ff1ab8804ff610ac747391d909be0ac7a0def8d5"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_dainst.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_dainst.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 102605
+sha256 = "392222f3d6b79f72fd248fdb81b32eb290d344f5d2af9836b0e50f50f51e62d3"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_general.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_general.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 133638
+sha256 = "5f4e152dd5475319562bcc526a7b08e088ca9c7bc2b12874a5fdd85fb04f51c3"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_geology_physics.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_geology_physics.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 77516
+sha256 = "a90f40909603565c096d8bc6f6ccc8b9112cd138753d490e0e316d9a26a5d0be"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_geology_physics_variations.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_geology_physics_variations.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 10967
+sha256 = "39ef538dbc2a2eaa2521f5658b320581c0524a45c6a337e06de4fcd122a4e095"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_ieee.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_ieee.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 21348
+sha256 = "48493781ad1f4499da401ebfa27534811472a9ec6b5f994684b608779df08e82"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_lifescience.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_lifescience.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 572044
+sha256 = "733761fb0e72186e6ba5ddc1beefa133b0e8a802f970e740ab2a9be72415e764"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_mechanical.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_mechanical.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 305476
+sha256 = "97441946c1c89bcb78b7098533483c74029f918950011637f58900ab26e161ec"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_meteorology.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_meteorology.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 6275
+sha256 = "d1250d9bf678511ed772cf00c7eb1c19f281a8489007fde8c7a35014cede564c"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "jabref/journal_abbreviations_sociology.csv"
+format = "jabref-csv"
+source = "JabRef abbrv.jabref.org (journals/)"
+url = "https://raw.githubusercontent.com/JabRef/abbrv.jabref.org/49328907c09ce2620dded6ef21f5cf5ab0c4d73b/journals/journal_abbreviations_sociology.csv"
+license = "CC0-1.0"
+retrieved = "2026-12-12"
+bytes = 4698
+sha256 = "9bf7eaa87bad11ff79e86e590d2707583201679f62223446bd0294d78408feca"
+upstream_revision = "49328907c09ce2620dded6ef21f5cf5ab0c4d73b"
+
+[[file]]
+path = "nlm/J_Medline.txt"
+format = "nlm-medline"
+source = "U.S. National Library of Medicine, NLM Catalog"
+url = "https://ftp.ncbi.nlm.nih.gov/pubmed/J_Medline.txt"
+license = "US-Government-Work"
+retrieved = "2026-12-12"
+bytes = 9116547
+sha256 = "55890fbdcb00957b4a79f72aba01d366440cc45379cac25215074283fe56c0fb"
+upstream_revision = "Last-Modified: Sat, 12 Dec 2026 11:00:47 GMT"
+note = "Courtesy of the U.S. National Library of Medicine; not subject to copyright in the United States"

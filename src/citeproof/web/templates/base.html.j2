@@ -1,0 +1,53 @@
+{#- Base page shared by the static HTML report and the web UI.
+
+Variables (all optional except page_title):
+  page_title       text of <title>
+  inline_css       stylesheet text embedded in a <style> element (static report)
+  css_href         URL of the stylesheet (web UI); used when inline_css is not given
+  csp              Content-Security-Policy for a <meta> element (static report)
+  header_context   short text next to the product name
+  generator_id     build identifier for the generator <meta> element
+Blocks: head, header, nav, content, footer.
+-#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if csp is defined and csp %}
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+{% endif %}
+<meta name="color-scheme" content="light">
+{% if generator_id is defined and generator_id %}
+<meta name="generator-id" content="{{ generator_id }}">
+{% endif %}
+<title>{{ page_title }}</title>
+{% if inline_css is defined and inline_css %}
+<style>{{ inline_css }}</style>
+{% elif css_href is defined and css_href %}
+<link rel="stylesheet" href="{{ css_href }}">
+{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+{% block header %}
+<span class="product">CiteProof</span>
+{% if header_context is defined and header_context %}
+<span class="context">{{ header_context }}</span>
+{% endif %}
+{% endblock %}
+</header>
+<div class="layout">
+{% block nav %}{% endblock %}
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+</div>
+<footer class="site-footer">
+{% block footer %}{% endblock %}
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+</footer>
+</body>
+</html>

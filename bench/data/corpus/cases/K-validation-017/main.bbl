@@ -1,0 +1,114 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abdullah et~al.(2014)Abdullah, Albin, DiFranzo, Frate, Pitcher, Shimmin, Upadhyay, Walker, Weatherly, Fox, and Whiteson]{abdullah2014dcxw}
+M.~Abdullah, E.~Albin, A.~DiFranzo, M.~Frate, C.~Pitcher, C.~Shimmin, S.~Upadhyay, J.~Walker, P.~Weatherly, P.~J. Fox, and D.~Whiteson.
+\newblock Systematically searching for new resonances at the energy frontier using topological models.
+\newblock \emph{Physical Review D}, 89\penalty0 (9):\penalty0 095002, 2014.
+\newblock \doi{10.1103/physrevd.89.095002}.
+
+\bibitem[Ando(2022)]{ando2022j6gg}
+B.~Ando.
+\newblock Editorial.
+\newblock \emph{IEEE Instrumentation \& Measurement Magazine}, 25\penalty0 (4):\penalty0 2--2, 2022.
+\newblock \doi{10.1109/mim.2022.9777777}.
+
+\bibitem[Burns et~al.(2017)Burns, Forde, and Dockrell]{burns2017stdq}
+J.~Burns, C.~Forde, and S.~Dockrell.
+\newblock Energy expenditure of standing compared to sitting while conducting office tasks.
+\newblock \emph{Human Factors: The Journal of the Human Factors and Ergonomics Society}, 59\penalty0 (7):\penalty0 1078--1087, 2017.
+\newblock \doi{10.1177/0018720817719167}.
+
+\bibitem[Damaskinos et~al.(2022)Damaskinos, Guerraoui, Kermarrec, Nitu, Patra, and Taiani]{damaskinos2022kz55}
+G.~Damaskinos, R.~Guerraoui, A.-M. Kermarrec, V.~Nitu, R.~Patra, and F.~Taiani.
+\newblock {FLeet}: Online federated learning via staleness awareness and performance prediction.
+\newblock \emph{ACM Transactions on Intelligent Systems and Technology}, 13\penalty0 (5):\penalty0 1--30, 2022.
+\newblock \doi{10.1145/3527621}.
+
+\bibitem[Faina(2013)]{faina2013koht}
+G.~Faina.
+\newblock Preface.
+\newblock \emph{Electronic Notes in Discrete Mathematics}, 40:\penalty0 1--2, 2013.
+\newblock \doi{10.1016/j.endm.2013.05.001}.
+
+\bibitem[Fernando and Manning(2017)]{fernando2017kigq}
+S.~Fernando and A.~Manning.
+\newblock Electromagnetic perturbations of a de sitter black hole in massive gravity.
+\newblock \emph{International Journal of Modern Physics D}, 26\penalty0 (09):\penalty0 1750100, 2017.
+\newblock \doi{10.1142/s0218271817501000}.
+
+\bibitem[Fliedner and Boysen(2008)]{fliedner2008ud2u}
+M.~Fliedner and N.~Boysen.
+\newblock Solving the car sequencing problem via branch \& bound.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1023--1042, 2008.
+\newblock \doi{10.1016/j.ejor.2007.04.045}.
+
+\bibitem[Flippin et~al.(2007)Flippin, Huggett, and Foran]{flippin2007cxny}
+J.~L. Flippin, D.~Huggett, and C.~M. Foran.
+\newblock Changes in the timing of reproduction following chronic exposure to ibuprofen in japanese medaka, oryzias latipes.
+\newblock \emph{Aquatic Toxicology}, 81\penalty0 (1):\penalty0 73--78, 2007.
+\newblock \doi{10.1016/j.aquatox.2006.11.002}.
+
+\bibitem[Han et~al.(2024)Han, Shan, Shen, Xu, Yang, Li, and Li]{han2024aqrf}
+X.~Han, C.~Shan, Y.~Shen, C.~Xu, H.~Yang, X.~Li, and D.~Li.
+\newblock Training-free multi-objective diffusion model for 3d molecule generation.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Lee et~al.(2015)Lee, Lu, and Huang]{lee2015t5wy}
+Z.-J. Lee, T.-H. Lu, and H.~Huang.
+\newblock A novel algorithm applied to filter spam e-mails for iphone.
+\newblock \emph{Vietnam Journal of Computer Science}, 2\penalty0 (3):\penalty0 143--148, 2015.
+\newblock \doi{10.1007/s40595-015-0039-8}.
+
+\bibitem[Li(2015)]{li20157hgp}
+Y.~Li.
+\newblock Exact results for itinerant ferromagnetism in at2g-orbital system on cubic and square lattices.
+\newblock \emph{Physical Review B}, 91\penalty0 (11):\penalty0 115122, 2015.
+\newblock \doi{10.1103/physrevb.91.115122}.
+
+\bibitem[O{\textquoteright}Brien(2010)]{obrien20106cmb}
+H.~L. O{\textquoteright}Brien.
+\newblock The influence of hedonic and utilitarian motivations on user engagement: The case of online shopping experiences.
+\newblock \emph{Interacting with Computers}, 22\penalty0 (5):\penalty0 344--352, 2010.
+\newblock \doi{10.1016/j.intcom.2010.04.001}.
+
+\bibitem[Rinne-Albers et~al.(2013)Rinne-Albers, van~der Wee, Lamers-Winkelman, and Vermeiren]{rinnealbers2013uvsq}
+M.~A.~W. Rinne-Albers, N.~J.~A. van~der Wee, F.~Lamers-Winkelman, and R.~R. J.~M. Vermeiren.
+\newblock Neuroimaging in children, adolescents and young adults with psychological trauma.
+\newblock \emph{European Child \& Adolescent Psychiatry}, 22\penalty0 (12):\penalty0 745--755, 2013.
+\newblock \doi{10.1007/s00787-013-0410-1}.
+
+\bibitem[Robert et~al.(2015)Robert, Long, Brady, Dutriaux, Maio, Mortier, Hassel, Rutkowski, McNeil, Kalinka-Warzocha, et~al.]{robert2015zpcm}
+C.~Robert, G.~V. Long, B.~Brady, C.~Dutriaux, M.~Maio, L.~Mortier, J.~C. Hassel, P.~Rutkowski, C.~McNeil, E.~Kalinka-Warzocha, et~al.
+\newblock Nivolumab in previously untreated melanoma without braf mutation.
+\newblock \emph{New England Journal of Medicine}, 372\penalty0 (4):\penalty0 320--330, 2015.
+\newblock \doi{10.1056/nejmoa1412082}.
+
+\bibitem[Rogdakis et~al.(2015)Rogdakis, Viskadourakis, Petrovi{\'c}, Choi, Lee, and Panagopoulos]{rogdakis201566kj}
+K.~Rogdakis, Z.~Viskadourakis, A.~P. Petrovi{\'c}, E.~Choi, J.~Lee, and C.~Panagopoulos.
+\newblock Geometric tuning of charge and spin correlations in manganite superlattices.
+\newblock \emph{Applied Physics Letters}, 106\penalty0 (2):\penalty0 023120, 2015.
+\newblock \doi{10.1063/1.4906347}.
+
+\bibitem[{VAN IJZENDOORN} et~al.(1999){VAN IJZENDOORN}, SCHUENGEL, and BAKERMANS{\textendash}KRANENBURG]{vanijzendoorn1999mpny}
+M.~H. {VAN IJZENDOORN}, C.~SCHUENGEL, and M.~J. BAKERMANS{\textendash}KRANENBURG.
+\newblock Disorganized attachment in early childhood: Meta-analysis of precursors, concomitants, and sequelae.
+\newblock \emph{Dev Psychopathol}, 11\penalty0 (2):\penalty0 225--250, 1999.
+\newblock \doi{10.1017/s0954579499002035}.
+
+\bibitem[Xia et~al.(2024)Xia, Yu, Jiang, and Ding]{xia2024fy47}
+S.~Xia, Y.~Yu, X.~Jiang, and H.~Ding.
+\newblock Mitigating the curse of dimensionality for certified robustness via dual randomized smoothing.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Zeanah and Gleason(2014)]{zeanah2014krtv}
+C.~H. Zeanah and M.~M. Gleason.
+\newblock Annual research review: Attachment disorders in early childhood {\textendash} clinical presentation, causes, correlates, and treatment.
+\newblock \emph{Journal of Child Psychology and Psychiatry}, 56\penalty0 (3):\penalty0 207--222, 2014.
+\newblock \doi{10.1111/jcpp.12347}.
+
+\end{thebibliography}

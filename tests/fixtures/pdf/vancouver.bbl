@@ -1,0 +1,44 @@
+\begin{thebibliography}{1}
+
+\bibitem{ioannidis2005why}
+Ioannidis JPA.
+\newblock Why Most Published Research Findings Are False.
+\newblock PLoS Medicine. 2005;2(8):e124.
+
+\bibitem{wilkinson2016fair}
+Wilkinson MD, Dumontier M, Aalbersberg IJ, Appleton G, et~al.
+\newblock The {FAIR} Guiding Principles for scientific data management and
+  stewardship.
+\newblock Scientific Data. 2016;3:160018.
+
+\bibitem{jumper2021highly}
+Jumper J, Evans R, Pritzel A, Green T, Figurnov M, et~al.
+\newblock Highly accurate protein structure prediction with {AlphaFold}.
+\newblock Nature. 2021;596(7873):583-9.
+
+\bibitem{lecun2015deep}
+LeCun Y, Bengio Y, Hinton G.
+\newblock Deep learning.
+\newblock Nature. 2015;521(7553):436-44.
+
+\bibitem{shannon1948mathematical}
+Shannon CE.
+\newblock A Mathematical Theory of Communication.
+\newblock Bell System Technical Journal. 1948;27(3):379-423.
+
+\bibitem{hochreiter1997long}
+Hochreiter S, Schmidhuber J.
+\newblock Long Short-Term Memory.
+\newblock Neural Computation. 1997;9(8):1735-80.
+
+\bibitem{goossens1994companion}
+Goossens M, Mittelbach F, Samarin A.
+\newblock The {\LaTeX} Companion.
+\newblock Reading, MA: Addison-Wesley; 1994.
+
+\bibitem{mueller2020robust}
+M{\"u}ller J, Garc{\'\i}a A, Barrault L.
+\newblock Robust Alignment of Multilingual Citation Records.
+\newblock Journal of Reference Extraction Tests. 2020;4(2):101-19.
+
+\end{thebibliography}

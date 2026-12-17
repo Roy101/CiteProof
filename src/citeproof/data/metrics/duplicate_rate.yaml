@@ -1,0 +1,25 @@
+# Metric definition: docs/STATISTICS.md, metric `duplicate_rate`.
+key: duplicate_rate
+name: "Duplicate rate"
+version: 1.0.0
+unit: entry
+kind: ratio
+populations:
+  - original_entries
+definition: >-
+  Share of original entries that are redundant copies of another entry, i.e. entries that
+  disappear when duplicates are collapsed.
+measurement_function: "X = A / B"
+numerator:
+  id: A
+  description: >-
+    |E| - |U|, the sum over projected groups of (group size - 1).
+denominator:
+  id: B
+  description: >-
+    |E|, the number of original entries.
+applicability: >-
+  Always. With B = 0 the value is null.
+missing_data_policy: >-
+  As for unique_publications: undecided pairs stay separate publications.
+evidence_dependency: "none"

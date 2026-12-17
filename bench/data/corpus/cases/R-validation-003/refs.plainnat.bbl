@@ -1,0 +1,150 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ando(2022)]{ando2022kepm}
+Bruno Ando.
+\newblock Editorial.
+\newblock \emph{IEEE Instrumentation \& Measurement Magazine}, 25\penalty0 (4):\penalty0 2--2, 2022.
+\newblock \doi{10.1109/mim.2022.9777777}.
+
+\bibitem[Arroyo et~al.(2020)Arroyo, Graham, and Finch]{arroyo2020u3kg}
+H.~Arroyo, L.~H. Graham, and J.~Finch.
+\newblock Relativistic quantum criticality in trapped-ion chains.
+\newblock \emph{Physics Letters B}, 741\penalty0 (8):\penalty0 143--159, 2020.
+
+\bibitem[Bi et~al.(2023)Bi, Liu, Liu, Teo, Zhao, and Chai]{bi2023wz4t}
+Le~Bi, Tingting Liu, Zhen Liu, Jason Teo, Yumeng Zhao, and Yanjie Chai.
+\newblock Modeling heterogeneous behaviors with different strategies in a terrorist attack.
+\newblock \emph{Virtual Reality \& Intelligent Hardware}, 5\penalty0 (4):\penalty0 351--365, 2023.
+\newblock \doi{10.1016/j.vrih.2022.08.015}.
+
+\bibitem[Carroll et~al.(2017)Carroll, Ginty, Whittaker, Lovallo, and de~Rooij]{carroll2017cbkp}
+Douglas Carroll, Annie~T. Ginty, Anna~C. Whittaker, William~R. Lovallo, and Susanne~R. de~Rooij.
+\newblock The behavioural, cognitive, and neural corollaries of blunted cardiovascular and cortisol reactions to acute psychological stress.
+\newblock \emph{Neuroscience \& Biobehavioral Reviews}, 77:\penalty0 74--86, 2017.
+\newblock \doi{10.1016/j.neubiorev.2017.02.025}.
+
+\bibitem[Choi et~al.(2023)Choi, Xin, Dadkhahi, Gilmer, Garg, Firat, Yeh, Dai, and Ghorbani]{choi2023ofin}
+Dami Choi, Derrick Xin, Hamid Dadkhahi, Justin Gilmer, Ankush Garg, Orhan Firat, Chih-Kuan Yeh, Andrew~M. Dai, and Behrooz Ghorbani.
+\newblock Order matters in the presence of dataset imbalance for multilingual learning, 2023.
+
+\bibitem[{De Luca} et~al.(2018){De Luca}, Mitridate, Redi, Smirnov, and Strumia]{deluca2018y2zv}
+Valerio {De Luca}, Andrea Mitridate, Michele Redi, Juri Smirnov, and Alessandro Strumia.
+\newblock Colored dark matter, 2018.
+
+\bibitem[Du et~al.(2016)Du, Wang, Hu, Ho, Li, and Bai]{du2016ri3m}
+Pu~Du, Jian-Min Wang, Chen Hu, Luis~C. Ho, Yan-Rong Li, and Jin-Ming Bai.
+\newblock {THE} {FUNDAMENTAL} {PLANE} {OF} {THE} {BROAD}-{LINE} {REGION} {IN} {ACTIVE} {GALACTIC} {NUCLEI}.
+\newblock \emph{The Astrophysical Journal Letters}, 818\penalty0 (1):\penalty0 L14, 2016.
+\newblock \doi{10.3847/2041-8205/818/1/l14.}
+
+\bibitem[Gold et~al.(2011)Gold, Vo, Vickers, and Horn]{gold2011iyxl}
+N.~Gold, J.~Vo, G.~K. Vickers, and D.~Horn.
+\newblock Prevalence and determinants of postoperative delirium in rural communities.
+\newblock \emph{European Child \& Adolescent Psychiatry}, 22\penalty0 (6):\penalty0 745--761, 2011.
+\newblock \doi{10.1007/p44659-387-2823-0}.
+
+\bibitem[Imreh(1981)]{imreh1981ezbv}
+Bal{\'a}zs Imreh.
+\newblock On finite nilpotent automata.
+\newblock \emph{Acta Cybern.}, 5\penalty0 (3):\penalty0 281--293, 1981.
+
+\bibitem[Janakova(2011)]{janakova2011gopp}
+Milena Janakova.
+\newblock Visualization and simulation for the analysis of business intelligence products.
+\newblock \emph{International Journal of E-Entrepreneurship and Innovation}, 2\penalty0 (4):\penalty0 20--31, 2011.
+\newblock \doi{10.4018/jeei.2011100102}.
+
+\bibitem[Johnson et~al.(2018)Johnson, Nixon, Wang, Wang, Castellanos, Estrada, et~al.]{johnson2018wc4v}
+DB~Johnson, MJ~Nixon, Y~Wang, DY~Wang, E~Castellanos, MV~Estrada, et~al.
+\newblock Tumor-specific {MHC}-{II} expression drives a unique pattern of resistance to immunotherapy via {LAG}-3/{FCRL6} engagement.
+\newblock \emph{JCI Insight}, 3:\penalty0 e120360, 2018.
+\newblock \doi{10.1172/jci.insight.120360}.
+
+\bibitem[Kn{\"o}pfle et~al.(2012)Kn{\"o}pfle, CORREA, and Tan]{knopfle2012m7md}
+G~Kn{\"o}pfle, P~CORREA, and Hui~Min Tan.
+\newblock Two common mild analgesics have no effect on general endocrine mediated endpoints in diclofenac{-}induced acute liver injury in mice.
+\newblock \emph{Viruses}, 11\penalty0 (8):\penalty0 343--355, 2012.
+\newblock \doi{10.3390/w70476832}.
+
+\bibitem[{Legate, Julie Anne}(2011)]{legatejulieanne2011pc4i}
+{Legate, Julie Anne}.
+\newblock \emph{Handout of a presentation at the 42th annual meeting of the North East Linguistic Society}.
+\newblock 2011.
+
+\bibitem[Lemler(2010)]{lemler2010rwar}
+David Lemler.
+\newblock Entre {\'e}ternit{\'e} et contingence : la loi chez ma{\"\i}monide: Une {\'e}tude compar{\'e}e du guide des {\'e}gar{\'e}s et du livre de la connaissance.
+\newblock \emph{Yod}, 15:\penalty0 57--91, 2010.
+\newblock \doi{10.4000/y-
+od.671}.
+
+\bibitem[Liu et~al.(2018)Liu, Cheng, Fan, Zhang, Bian, and Tao]{liu2018fd46}
+Yun Liu, Ming-Ming Cheng, Deng-Ping Fan, Le~Zhang, JiaWang Bian, and Dacheng Tao.
+\newblock Semantic edge detection with diverse deep supervision, 2018.
+
+\bibitem[L{\"u} et~al.(2014)L{\"u}, Matos, Ghosh, and Hod]{lu2014envl}
+Cai-Dian L{\"u}, T.~Matos, Sabyasachi Ghosh, and Shahar Hod.
+\newblock Schr{\"o}dinger-feynman quantization and composition of observables in cold nuclear matter.
+\newblock \emph{Physica D: Nonlinear Phenomena}, pages 47--60, 2014.
+\newblock \doi{10.1016/c.hdikr.1076.44.002}.
+
+\bibitem[{Marantz Alec}(1984)]{marantzalec1984gvgn}
+{Marantz Alec}.
+\newblock \emph{On the nature of grammatical relations}.
+\newblock 1984.
+
+\bibitem[Meade and Hogan(2023)]{meade2023ef5t}
+U.~G. Meade and K.~Hogan.
+\newblock The ethics of print culture: travel writing in venice, 1815-1848.
+\newblock \emph{Theoretical Linguistics}, 33\penalty0 (11):\penalty0 1--17, 2023.
+\newblock \doi{10.1515/zl.8980.416}.
+
+\bibitem[{Partee, Barbara H.Jeroen GroenendijkDick de JongMartin Stokhof}(1987)]{parteebarbarahjeroen1987ds6k}
+{Partee, Barbara H.Jeroen GroenendijkDick de JongMartin Stokhof}.
+\newblock \emph{Studies in discourse representation theory and the theory of generalized quantifiers, 115{\textendash}143}.
+\newblock 1987.
+
+\bibitem[Schaff(1988)]{schaff1988qh6k}
+Schaff.
+\newblock \emph{A Select Library of Nicene and Post-Nicene Fathers, Second Series}.
+\newblock 1988.
+
+\bibitem[Walters and Murcko(2002)]{walters2002ttzn}
+W.Patrick Walters and Mark~A Murcko.
+\newblock Prediction of {\textquoteleft}drug-likeness{\textquoteright}.
+\newblock \emph{Advanced Drug Delivery Reviews}, 54:\penalty0 255--271, 2002.
+\newblock \doi{10.1016/s0169-409x(02)00003-0}.
+
+\bibitem[Wang et~al.(2019)Wang, Guan, Wu, Lv, Shen, and Ye]{wang2019pwzw}
+Huijun Wang, Yunyun Guan, Ruoming Wu, Xing Lv, Xiaoyan Shen, and Guan Ye.
+\newblock {UPLC}{\textendash}q{-}{TOF}/{MS} characterization of efficacy substances on osteoblasts differentiation and function in rat serum after administration of wang{-}bi tablet.
+\newblock \emph{Biomedical Chromatography}, 33\penalty0 (10):\penalty0 e4628, 2019.
+\newblock \doi{10.1002/bmc.4628}.
+
+\bibitem[Yao et~al.(2024)Yao, Wang, Zhu, Lin, Li, Li, and Hu]{yao20247v5h}
+Xinjie Yao, Yu~Wang, Pengfei Zhu, Wanyu Lin, Jialu Li, Weihao Li, and Qinghua Hu.
+\newblock Socialized learning: Making each other better through multi-agent collaboration.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 56927--56945, 2024.
+
+\bibitem[Yu et~al.(2015)Yu, Lai, Wang, Liao, Feng, Ran, Xu, Qiu, Zhang, Li, et~al.]{yu2015f6g4}
+J~Yu, S~Lai, X~Wang, Q~Liao, L~Feng, L~Ran, W~Xu, Y~Qiu, Z~Zhang, M~Li, et~al.
+\newblock [analysis of epidemiology characteristics of norovirus among diarrheal outpatients in 27 provinces in china, 2009-2013].
+\newblock \emph{Zhonghua liu xing bing xue za zhi = Zhonghua liuxingbingxue zazhi}, 36\penalty0 (3):\penalty0 199--204, 2015.
+
+\bibitem[Yuen et~al.(2020)Yuen, Ye, Fung, Chan, and Jin]{yuen20202tri}
+Kit-San Yuen, Zi~Wei Ye, Sin-Yee Fung, Chi-Ping Chan, and Dong-Yan Jin.
+\newblock {SARS}-{CoV}-2 and {COVID}-19: The most important research questions.
+\newblock \emph{Cell \& Bioscience}, 10\penalty0 (1), 2020.
+\newblock \doi{10.1186/s13578-020-00404-4}.
+
+\bibitem[Zhang et~al.(2010)Zhang, Zhang, Greenberg, Hu, Mahajan, and Christian]{zhang2010ie7v}
+Zheng Zhang, Ming Zhang, Albert~G. Greenberg, Y.~Charlie Hu, Ratul Mahajan, and Blaine Christian.
+\newblock Optimizing cost and performance in online service provider networks.
+\newblock In \emph{Proceedings of the 7th USENIX Symposium on Networked Systems Design and Implementation, NSDI 2010, April 28-30, 2010, San Jose, CA, USA}, pages 33--48, 2010.
+
+\end{thebibliography}

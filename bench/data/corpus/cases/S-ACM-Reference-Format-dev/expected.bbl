@@ -1,0 +1,170 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Abdollahvand et~al\mbox{.}(2015)]%
+        {abdollahvand2015rwqb}
+\bibfield{author}{\bibinfo{person}{Somayeh Abdollahvand}, \bibinfo{person}{Luis~B. Oliveira}, \bibinfo{person}{Luis Gomes}, {and} \bibinfo{person}{Joao Goes}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{A low-voltage voltage-controlled ring-oscillator employing dynamic-threshold-{MOS} and body-biasing techniques}. In \bibinfo{booktitle}{\emph{2015 IEEE International Symposium on Circuits and Systems (ISCAS)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{1294--1297}.
+\newblock
+\href{https://doi.org/10.1109/iscas.2015.7168878}{doi:\nolinkurl{10.1109/iscas.2015.7168878}}
+
+
+\bibitem[Alhawari and Talet(2011)]%
+        {alhawari2011po4c}
+\bibfield{author}{\bibinfo{person}{Samer Alhawari} {and} \bibinfo{person}{Amine~Nehari Talet}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Ethical Decision Making with Information Systems Students: An Exploratory Study}.
+\newblock \bibinfo{journal}{\emph{International Journal of Cyber Ethics in Education}} \bibinfo{volume}{1}, \bibinfo{number}{2} (\bibinfo{year}{2011}), \bibinfo{pages}{41--53}.
+\newblock
+\href{https://doi.org/10.4018/ijcee.2011040104}{doi:\nolinkurl{10.4018/ijcee.2011040104}}
+
+
+\bibitem[Bach et~al\mbox{.}(2013)]%
+        {bach2013xzhj}
+\bibfield{author}{\bibinfo{person}{Silvia Bach}, \bibinfo{person}{Ulla Richardson}, \bibinfo{person}{Daniel Brandeis}, \bibinfo{person}{Ernst Martin}, {and} \bibinfo{person}{Silvia Brem}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Print-specific multimodal brain activation in kindergarten improves prediction of reading skills in second grade}.
+\newblock \bibinfo{journal}{\emph{NeuroImage}}  \bibinfo{volume}{82} (\bibinfo{year}{2013}), \bibinfo{pages}{605--615}.
+\newblock
+\href{https://doi.org/10.1016/j.neuroimage.2013.05.062}{doi:\nolinkurl{10.1016/j.neuroimage.2013.05.062}}
+
+
+\bibitem[Baroni et~al\mbox{.}(2014)]%
+        {baroni2014s7lw}
+\bibfield{author}{\bibinfo{person}{Paolo Baroni}, \bibinfo{person}{Tuomo Kuusi}, {and} \bibinfo{person}{Jos{\'e}~Miguel Urbano}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{A Quantitative Modulus of Continuity for the Two-Phase Stefan Problem}.
+\newblock \bibinfo{journal}{\emph{Archive for Rational Mechanics and Analysis}} \bibinfo{volume}{214}, \bibinfo{number}{2} (\bibinfo{year}{2014}), \bibinfo{pages}{545--573}.
+\newblock
+\href{https://doi.org/10.1007/s00205-014-0762-9}{doi:\nolinkurl{10.1007/s00205-014-0762-9}}
+
+
+\bibitem[Dong et~al\mbox{.}(2012)]%
+        {dong2012yfca}
+\bibfield{author}{\bibinfo{person}{Xi Dong}, \bibinfo{person}{Sarah Harrison}, \bibinfo{person}{Shamit Kachru}, \bibinfo{person}{Gonzalo Torroba}, {and} \bibinfo{person}{Huajia Wang}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Aspects of holography for theories with hyperscaling violation}.
+\newblock \bibinfo{journal}{\emph{Journal of High Energy Physics}} \bibinfo{volume}{2012}, \bibinfo{number}{6} (\bibinfo{year}{2012}), \bibinfo{pages}{41}.
+\newblock
+\href{https://doi.org/10.1007/jhep06(2012)041}{doi:\nolinkurl{10.1007/jhep06(2012)041}}
+
+
+\bibitem[Faria et~al\mbox{.}(2024)]%
+        {faria20246m3u}
+\bibfield{author}{\bibinfo{person}{Gon{\c{c}}alo Rui~Alves Faria}, \bibinfo{person}{Sweta Agrawal}, \bibinfo{person}{Ant{\'o}nio Farinhas}, \bibinfo{person}{Ricardo Rei}, \bibinfo{person}{Jos{\'e} Guilherme~Camargo de Souza}, {and} \bibinfo{person}{Andr{\'e} F.~T. Martins}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{QUEST}: Quality-Aware Metropolis-Hastings Sampling for Machine Translation}. In \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}}.
+\newblock
+
+
+\bibitem[KUDO(2011)]%
+        {kudo2011vhun}
+\bibfield{author}{\bibinfo{person}{Kazuhiro KUDO}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{{FOREWORD}}.
+\newblock \bibinfo{journal}{\emph{IEICE Transactions on Electronics}} \bibinfo{volume}{E94-C}, \bibinfo{number}{2} (\bibinfo{year}{2011}), \bibinfo{pages}{135--135}.
+\newblock
+\href{https://doi.org/10.1587/transele.e94.c.135}{doi:\nolinkurl{10.1587/transele.e94.c.135}}
+
+
+\bibitem[Paetz(2017)]%
+        {paetz2017qik3}
+\bibfield{author}{\bibinfo{person}{Tim-Torben Paetz}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Algorithmic characterization results for the Kerr-{NUT}-(A)dS space-time. I. A space-time approach}.
+\newblock \bibinfo{journal}{\emph{J. Math. Phys.}} \bibinfo{volume}{58}, \bibinfo{number}{4} (\bibinfo{year}{2017}), \bibinfo{pages}{042501}.
+\newblock
+\href{https://doi.org/10.1063/1.4980067}{doi:\nolinkurl{10.1063/1.4980067}}
+
+
+\bibitem[Price(1995)]%
+        {price1995nimv}
+\bibfield{author}{\bibinfo{person}{D. Price}.} \bibinfo{year}{1995}\natexlab{}.
+\newblock \showarticletitle{Climbing the walls: a look at a cockroach-like robot}.
+\newblock \bibinfo{journal}{\emph{IEEE Expert}} \bibinfo{volume}{10}, \bibinfo{number}{2} (\bibinfo{year}{1995}), \bibinfo{pages}{67--70}.
+\newblock
+\href{https://doi.org/10.1109/64.395351}{doi:\nolinkurl{10.1109/64.395351}}
+
+
+\bibitem[Schabron et~al\mbox{.}(2019)]%
+        {schabron201942ln}
+\bibfield{author}{\bibinfo{person}{Bridget Schabron}, \bibinfo{person}{Zaid Alashqar}, \bibinfo{person}{Nicole Fuhrman}, \bibinfo{person}{Khaled Jibbe}, {and} \bibinfo{person}{Jaydip Desai}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Artificial Neural Network to Detect Human Hand Gestures for a Robotic Arm Control}. In \bibinfo{booktitle}{\emph{2019 41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{1662--1665}.
+\newblock
+\href{https://doi.org/10.1109/embc.2019.8857264}{doi:\nolinkurl{10.1109/embc.2019.8857264}}
+
+
+\bibitem[Servi and Garvey(2017)]%
+        {servi2017pr4o}
+\bibfield{author}{\bibinfo{person}{L.~D. Servi} {and} \bibinfo{person}{P.~R. Garvey}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Deriving Global Criticality Conditions from Local Dependencies Using Functional Dependency Network Analysis ({FDNA})}.
+\newblock \bibinfo{journal}{\emph{Systems Engineering}} \bibinfo{volume}{20}, \bibinfo{number}{4} (\bibinfo{year}{2017}), \bibinfo{pages}{297--306}.
+\newblock
+\href{https://doi.org/10.1002/sys.21394}{doi:\nolinkurl{10.1002/sys.21394}}
+
+
+\bibitem[Vesel{\'y}(1977)]%
+        {vesely1977s3zh}
+\bibfield{author}{\bibinfo{person}{V{\'\i}tezslav Vesel{\'y}}.} \bibinfo{year}{1977}\natexlab{}.
+\newblock \showarticletitle{An algorithm for the computation of polynomial splines of odd degree}.
+\newblock \bibinfo{journal}{\emph{Kybernetika}} \bibinfo{volume}{13}, \bibinfo{number}{4} (\bibinfo{year}{1977}), \bibinfo{pages}{282--289}.
+\newblock
+
+
+\bibitem[Vidhate et~al\mbox{.}(2010)]%
+        {vidhate20102xex}
+\bibfield{author}{\bibinfo{person}{D.~A. Vidhate}, \bibinfo{person}{A.~K. Patil}, {and} \bibinfo{person}{S.~S. Pophale}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{Performance evaluation of low energy adaptive clustering hierarchy protocol for wireless sensor networks}. In \bibinfo{booktitle}{\emph{Proceedings of the International Conference and Workshop on Emerging Trends in Technology}}. \bibinfo{publisher}{ACM}, \bibinfo{pages}{59--63}.
+\newblock
+\href{https://doi.org/10.1145/1741906.1741917}{doi:\nolinkurl{10.1145/1741906.1741917}}
+
+
+\bibitem[Weyns and Iftikhar(2023)]%
+        {weyns2023hpko}
+\bibfield{author}{\bibinfo{person}{Danny Weyns} {and} \bibinfo{person}{Usman~M. Iftikhar}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{ActivFORMS}: A Formally Founded Model-based Approach to Engineer Self-adaptive Systems}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and Methodology}} \bibinfo{volume}{32}, \bibinfo{number}{1} (\bibinfo{year}{2023}), \bibinfo{pages}{1--48}.
+\newblock
+\href{https://doi.org/10.1145/3522585}{doi:\nolinkurl{10.1145/3522585}}
+
+
+\bibitem[Wu et~al\mbox{.}(2023)]%
+        {wu2023tgzk}
+\bibfield{author}{\bibinfo{person}{Dongxia Wu}, \bibinfo{person}{Ruijia Niu}, \bibinfo{person}{Matteo Chinazzi}, \bibinfo{person}{Yi-An Ma}, {and} \bibinfo{person}{Rose Yu}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Disentangled Multi-Fidelity Deep Bayesian Active Learning}. In \bibinfo{booktitle}{\emph{International Conference on Machine Learning, ICML 2023, 23-29 July 2023, Honolulu, Hawaii, USA}}. \bibinfo{pages}{37624--37634}.
+\newblock
+
+
+\end{thebibliography}

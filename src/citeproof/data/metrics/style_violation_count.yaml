@@ -1,0 +1,27 @@
+# Metric definition: docs/STATISTICS.md, metric `style_violation_count`.
+key: style_violation_count
+name: "Style violations"
+version: 1.0.0
+unit: issue
+kind: count
+populations:
+  - original_entries
+definition: >-
+  Number of open issues (severity not off, baseline state not absent; suppressed issues included)
+  raised by rules of category style, per rule. CP-STYLE-004 (style engine unavailable) is not a
+  violation and is excluded.
+measurement_function: "X = A"
+numerator:
+  id: A
+  description: >-
+    Open style issues other than CP-STYLE-004; per stratum, those of the rule.
+applicability: >-
+  A style was resolved and its rendering was evaluated. Otherwise the count is omitted and the
+  diagnostic stats.style_not_evaluated is emitted. Rules evaluated without issues are emitted with
+  0.
+missing_data_policy: >-
+  Counts are not normalized; use style_violation_rate to compare bibliographies.
+evidence_dependency: "render evidence (through the style issues)"
+stratified_by:
+  - rule_id
+emits_total: true

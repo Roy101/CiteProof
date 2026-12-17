@@ -1,0 +1,7 @@
+# A5: provider outages (EVALUATION.md section 7.1): the derived fault snapshot sets listed in
+# release.json, replayed strictly.
+
+[[grid]]
+kind = "derived_faults"
+ablation = "A5"
+strict = true

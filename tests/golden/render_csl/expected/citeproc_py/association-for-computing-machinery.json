@@ -1,0 +1,36 @@
+{
+  "engine": "citeproc_py",
+  "engine_version": "0.13.1",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": "[1]",
+      "markup": "[1]Kurt Gödel, José Müller, and Seán O'Brien. 2020. On Bayesian inference for sorting & search. <i>J. Mach. Learn. Res.</i> 21, 4 (March 2020), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7",
+      "text": "Kurt Gödel, José Müller, and Seán O'Brien. 2020. On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 4 (March 2020), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7"
+    },
+    {
+      "key": "knuth1984",
+      "label": "[2]",
+      "markup": "[2]Donald E. Knuth. 1984. <i>The TeXbook</i>. Addison-Wesley, Reading, MA.",
+      "text": "Donald E. Knuth. 1984. The TeXbook. Addison-Wesley, Reading, MA."
+    },
+    {
+      "key": "vaswani2017",
+      "label": "[3]",
+      "markup": "[3]Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In <i>Advances in Neural Information Processing Systems</i>, 2017. Curran Associates, Inc., Red Hook, NY, 5998–6008.",
+      "text": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and Illia Polosukhin. 2017. Attention is all you need. In Advances in Neural Information Processing Systems, 2017. Curran Associates, Inc., Red Hook, NY, 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "association-for-computing-machinery",
+  "style_sha256": "085a33eac864b8a88cfcac2ff25929d038d82a5227b15bdd3b23309d1c418771",
+  "suppressed_categories": [
+    "citation-number-collapsing",
+    "initialize-false",
+    "label-separator",
+    "nlm-month-spacing",
+    "punctuation-in-quote",
+    "raw-date"
+  ]
+}

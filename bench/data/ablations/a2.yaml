@@ -1,0 +1,6 @@
+ablation: A2
+title: Thresholds (validation split only)
+variants: {prefix: a2-}
+select: {splits: [validation], tracks: [bib]}
+curves: true
+readouts: [identity_precision_strict, identity_recall_strict, identity_f05_strict, far, fier, fvr, fabricated_recall, fabricated_recall_at_design, unresolved_rate]

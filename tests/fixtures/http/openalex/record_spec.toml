@@ -1,0 +1,139 @@
+# Recording spec for the OpenAlex provider fixtures.
+# Live cases are real OpenAlex answers (keyless, no email, generic User-Agent); the failure
+# cases are synthetic, derived from a recorded request, in the shapes documented in
+# docs/research/03-openalex-semanticscholar.md section 1.1 (429 bodies carry "reason",
+# Retry-After header; budget headers x-ratelimit-*).
+#   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py \
+#       tests/fixtures/http/openalex/record_spec.toml --overwrite
+provider = "openalex"
+output = "tests/fixtures/http/openalex"
+min_interval_ms = 1000
+max_requests = 12
+
+[[case]]
+name = "found"
+kind = "found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.1016/s0140-6736(97)11096-0" }
+expect = "found"
+note = "Singleton /works/doi: for Wakefield 1998: is_retracted and is_pulled true, one pull_notice_works entry (link_type retraction). Singletons are free."
+
+[[case]]
+name = "found_openalex_id"
+kind = "found_openalex_id"
+call = "lookup_by_id"
+identifier = { type = "openalex", value = "W2626778328" }
+expect = "found"
+note = "Singleton /works/W2626778328 ('Attention Is All You Need'): one work merging the arXiv preprint and the NeurIPS paper; locations without a source carry spurious 10.65215 DOIs."
+
+[[case]]
+name = "not_found"
+kind = "not_found"
+call = "lookup_by_id"
+identifier = { type = "doi", value = "10.9999/citeproof-does-not-exist-0001" }
+expect = "not_found"
+not_found_rule = "openalex.404_singleton@1"
+note = "Singleton for an unregistered DOI: HTTP 404 application/json {\"error\": \"Not Found\", ...}."
+
+[[case]]
+name = "batch_found_and_absent"
+kind = "batch_found_and_absent"
+call = "lookup_batch"
+identifiers = [
+  { type = "doi", value = "10.1038/nature14539" },
+  { type = "doi", value = "10.9999/citeproof-does-not-exist-0002" },
+]
+expect = "found,not_found"
+not_found_rule = "openalex.404_singleton@1"
+note = "filter=doi:a|b batch: the unregistered DOI is simply absent from the answer, which is never NOT_FOUND; the provider re-tries it singly and the singleton 404 decides."
+
+[[case]]
+name = "search_found"
+kind = "search_found"
+call = "search"
+title = "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+title_confidence = "high"
+expect = "found"
+note = "title.search with include_pulled=true: the retracted work itself is among the hits only because pulled works are included (note 03 section 1.5). Commas become spaces in the filter value."
+
+[[case]]
+name = "search_not_found"
+kind = "search_not_found"
+call = "search"
+title = "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
+title_confidence = "high"
+expect = "not_found"
+not_found_rule = "openalex.search_no_results@1"
+note = "Fabricated title: meta.count 0 and an empty results list (note 03 section 1.4)."
+
+[[case]]
+name = "rate_limited"
+kind = "rate_limited"
+expect = "unavailable"
+reason = "rate_limited"
+derive_from = "found"
+answers = [{ status = 429, headers = [["content-type", "application/json"], ["retry-after", "1"], ["x-ratelimit-remaining-usd", "0.0917"]], body = "{\"error\": \"Rate limit exceeded\", \"reason\": \"requests_per_second\", \"message\": \"Too many requests per second.\"}" }]
+note = "Per-second 429 with a JSON body naming the reason and a Retry-After header (docs: help.openalex.org/api/authentication)."
+
+[[case]]
+name = "budget_exhausted"
+kind = "budget_exhausted"
+expect = "unavailable"
+reason = "budget_exhausted"
+derive_from = "search_found"
+answers = [{ status = 429, headers = [["content-type", "application/json"], ["retry-after", "22570"], ["x-ratelimit-limit-usd", "0.1"], ["x-ratelimit-remaining-usd", "0"]], body = "{\"error\": \"Rate limit exceeded\", \"reason\": \"daily_budget\", \"message\": \"Daily budget exhausted.\"}" }]
+note = "Keyless daily budget spent: 429 whose body reason is daily_budget and whose x-ratelimit-remaining-usd is 0. Maps to budget_exhausted, not rate_limited."
+
+[[case]]
+name = "server_error"
+kind = "server_error"
+expect = "unavailable"
+reason = "server_error"
+derive_from = "found"
+answers = [{ status = 503, headers = [["content-type", "text/html; charset=utf-8"]], body = "<!DOCTYPE html><html><head><title>Application Error</title></head><body><iframe src=\"//www.herokucdn.com/error-pages/application-error.html\"></iframe></body></html>" }]
+note = "503 error page of the Heroku router that serves the API (via: 2.0 heroku-router observed live)."
+
+[[case]]
+name = "timeout"
+kind = "timeout"
+expect = "unavailable"
+reason = "timeout"
+derive_from = "found"
+answers = [{ transport_error = "timeout" }]
+note = "No response within the timeout."
+
+[[case]]
+name = "anti_bot"
+kind = "anti_bot"
+expect = "unavailable"
+reason = "anti_bot"
+derive_from = "found"
+answers = [{ status = 202, headers = [["content-type", "text/html; charset=utf-8"]], body = "<!doctype html><html><head><title>Making sure you&#39;re not a bot!</title></head><body><p>Please wait a moment while we ensure the security of your connection.</p></body></html>" }]
+note = "HTTP 202 challenge page in the shape observed for DBLP (note 04 section 1.1); OpenAlex has not been seen to send one, but any 202 challenge must be UNAVAILABLE(anti_bot) and never parsed."
+
+[[case]]
+name = "schema_drift"
+kind = "schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "found"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body = "{\"work_id\": \"W2117847125\", \"display_name\": \"Ileal-lymphoid-nodular hyperplasia\", \"publication_year\": \"1998\"}" }]
+note = "A singleton whose shape changed (no id, the year as a string): UNAVAILABLE(unexpected_response)."
+
+[[case]]
+name = "search_schema_drift"
+kind = "search_schema_drift"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "search_not_found"
+answers = [{ status = 200, headers = [["content-type", "application/json"]], body = "{\"meta\": {\"count\": 0}, \"works\": []}" }]
+note = "A list answer without the results array: never read as an empty search."
+
+[[case]]
+name = "html_404"
+kind = "html_404"
+expect = "unavailable"
+reason = "unexpected_response"
+derive_from = "not_found"
+answers = [{ status = 404, headers = [["content-type", "text/html"]], body = "<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1></body></html>" }]
+note = "A 404 that is not OpenAlex's JSON not-found answer (proxy/CDN page) is not covered by openalex.404_singleton@1."

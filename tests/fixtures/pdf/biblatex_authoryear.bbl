@@ -1,0 +1,295 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{hochreiter1997long}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=41b31e29fb2bdbf9f5c9c1b0d5b3e815}{%
+           family={Hochreiter},
+           familyi={H\bibinitperiod},
+           given={Sepp},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=288bdbcfe1b91ad7484d7a24f74f99ed}{%
+           family={Schmidhuber},
+           familyi={S\bibinitperiod},
+           given={Jürgen},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{fullhash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{fullhashraw}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{bibnamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorbibnamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authornamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorfullhash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorfullhashraw}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neural Computation}
+      \field{number}{8}
+      \field{title}{Long Short-Term Memory}
+      \field{volume}{9}
+      \field{year}{1997}
+      \field{pages}{1735\bibrangedash 1780}
+      \range{pages}{46}
+      \verb{doi}
+      \verb 10.1162/neco.1997.9.8.1735
+      \endverb
+    \endentry
+    \entry{mueller2020robust}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=00162bed44b55cdf8ac11fb4b8242f4c}{%
+           family={Müller},
+           familyi={M\bibinitperiod},
+           given={Jürgen},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=37d77e61a0b7af40993ccd2f942246c2}{%
+           family={García},
+           familyi={G\bibinitperiod},
+           given={Ana},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3adbae05d6e67192177e498c1d59a6f9}{%
+           family={Barrault},
+           familyi={B\bibinitperiod},
+           given={Loïc},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{75f389f51c9d8de14a4169ad4dd28f90}
+      \strng{fullhash}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \strng{fullhashraw}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \strng{bibnamehash}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \strng{authorbibnamehash}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \strng{authornamehash}{75f389f51c9d8de14a4169ad4dd28f90}
+      \strng{authorfullhash}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \strng{authorfullhashraw}{ef84fb4bd32b052ccc54754bdc006cbc}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Reference Extraction Tests}
+      \field{number}{2}
+      \field{title}{Robust Alignment of Multilingual Citation Records}
+      \field{volume}{4}
+      \field{year}{2020}
+      \field{pages}{101\bibrangedash 119}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.5555/jret.2020.004.0101
+      \endverb
+    \endentry
+    \entry{oeztuerk2022diacritics}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c8645f94dd2af7e6219fee61158f4a84}{%
+           family={Öztürk},
+           familyi={Ö\bibinitperiod},
+           given={Şükrü},
+           giveni={Ş\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0219cc57c25b34274ca8d3d127cccc0a}{%
+           family={Dvořák},
+           familyi={D\bibinitperiod},
+           given={Antonín},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c637b4c6c8e3dc62113410f5b68c081b}{%
+           family={Ødegård},
+           familyi={Ø\bibinitperiod},
+           given={Øystein},
+           giveni={Ø\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{98fdf8e5e514078050bef776e95be2c4}
+      \strng{fullhash}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \strng{fullhashraw}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \strng{bibnamehash}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \strng{authorbibnamehash}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \strng{authornamehash}{98fdf8e5e514078050bef776e95be2c4}
+      \strng{authorfullhash}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \strng{authorfullhashraw}{5d35ba14e9b299bffc35b58b9271cbbd}
+      \field{sortinit}{Ö}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the Workshop on Document Engineering Tests}
+      \field{title}{Diacritics Survive the Typesetting Round Trip}
+      \field{year}{2022}
+      \field{pages}{1\bibrangedash 9}
+      \range{pages}{9}
+    \endentry
+    \entry{vaswani2017attention}{inproceedings}{}{}
+      \name{author}{8}{}{%
+        {{un=0,uniquepart=base,hash=7f28e84700536646dd6620a0db07ad09}{%
+           family={Vaswani},
+           familyi={V\bibinitperiod},
+           given={Ashish},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=62efade83d70f0323fe248755e6c90c5}{%
+           family={Shazeer},
+           familyi={S\bibinitperiod},
+           given={Noam},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=06649ebab1ea5cac0250746a19764975}{%
+           family={Parmar},
+           familyi={P\bibinitperiod},
+           given={Niki},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=831027ee0ebf22375e2a86afc1881909}{%
+           family={Uszkoreit},
+           familyi={U\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2fd2982e30ebcec93ec1cf76e0d797fd}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={Llion},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=27b07e4eacbf4ef7a1438e3badb7dd8d}{%
+           family={Gomez},
+           familyi={G\bibinitperiod},
+           given={Aidan\bibnamedelima N.},
+           giveni={A\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=540fcd72e1fa4bbed46604f4e6cff817}{%
+           family={Kaiser},
+           familyi={K\bibinitperiod},
+           given={Łukasz},
+           giveni={Ł\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=95595a0fefb86187cbc36e551017d332}{%
+           family={Polosukhin},
+           familyi={P\bibinitperiod},
+           given={Illia},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ee273ab30cfb889666f8c4d806eb9ce7}
+      \strng{fullhash}{cb26e47f6b8133865271fc8483132297}
+      \strng{fullhashraw}{cb26e47f6b8133865271fc8483132297}
+      \strng{bibnamehash}{cb26e47f6b8133865271fc8483132297}
+      \strng{authorbibnamehash}{cb26e47f6b8133865271fc8483132297}
+      \strng{authornamehash}{ee273ab30cfb889666f8c4d806eb9ce7}
+      \strng{authorfullhash}{cb26e47f6b8133865271fc8483132297}
+      \strng{authorfullhashraw}{cb26e47f6b8133865271fc8483132297}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems 30}
+      \field{title}{Attention is All you Need}
+      \field{year}{2017}
+      \field{pages}{5998\bibrangedash 6008}
+      \range{pages}{11}
+    \endentry
+    \entry{papadopoulos2019greek}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f99b04b62b707e06cec7918079e8a3aa}{%
+           family={Παπαδόπουλος},
+           familyi={Π\bibinitperiod},
+           given={Γιώργος},
+           giveni={Γ\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7d066687ecaf770f1276a5b3ef3fe096}{%
+           family={Οικονόμου},
+           familyi={Ο\bibinitperiod},
+           given={Ελένη},
+           giveni={Ε\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{fullhash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{fullhashraw}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{bibnamehash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{authorbibnamehash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{authornamehash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{authorfullhash}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \strng{authorfullhashraw}{eb6cbb59bb4ced08a5d10ec25ae1baee}
+      \field{sortinit}{Π}
+      \field{sortinithash}{0a474cded9b2a4c61e8a89e889dbcdbd}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Reference Extraction Tests}
+      \field{title}{Μια μελέτη βιβλιογραφικών αναφορών}
+      \field{volume}{3}
+      \field{year}{2019}
+      \field{pages}{7\bibrangedash 15}
+      \range{pages}{9}
+    \endentry
+    \entry{wang2021cjk}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=252654e29e5656218f9b24e528dc0bf3}{%
+           family={王},
+           familyi={王\bibinitperiod},
+           given={小明},
+           giveni={小\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b0c3ed747b190099522032fc0e361090}{%
+           family={李},
+           familyi={李\bibinitperiod},
+           given={华},
+           giveni={华\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{fullhash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{fullhashraw}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{bibnamehash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{authorbibnamehash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{authornamehash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{authorfullhash}{68869fb24996bdc70558632dc12a5f2b}
+      \strng{authorfullhashraw}{68869fb24996bdc70558632dc12a5f2b}
+      \field{sortinit}{王}
+      \field{sortinithash}{a5fc2a92fb09729180a9a8525cb1db30}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Reference Extraction Tests}
+      \field{title}{中文参考文献的抽取测试}
+      \field{volume}{5}
+      \field{year}{2021}
+      \field{pages}{33\bibrangedash 40}
+      \range{pages}{8}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

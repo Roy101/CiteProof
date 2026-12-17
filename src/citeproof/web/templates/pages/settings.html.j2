@@ -1,0 +1,153 @@
+{#- Settings. Context: s (project_admin.UserSettings), identifier_choices
+(views_more.IdentifierChoice), identifier_label, field_label, problems (form field -> message),
+error, server_offline. Secret values are never part of the context. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% macro problem(name) -%}
+{% if problems.get(name) %}<p class="help" id="{{ name }}-problem" role="alert">{{ ui.badge("error", "Not saved") }} {{ problems[name] }}</p>{% endif %}
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Settings</h1>
+<p class="muted">These settings apply to every check on {{ shell.where }}, from this page and from the command line. They are stored in {% if s.path %}<span class="mono">{{ s.path }}</span>{% else %}the user configuration file{% endif %}{% if not s.exists %} (created when you save){% endif %}. A project's <span class="mono">citeproof.toml</span> can override them for that project.</p>
+</div>
+{% if s.error %}
+<div class="form-error" role="alert"><p><strong>The configuration file cannot be used:</strong> {{ s.error }}</p><p class="muted">Correct the file by hand; until then the defaults below apply and saving is not possible.</p></div>
+{% endif %}
+{{ forms.error_box(error, none, "The settings were not saved:") }}
+<section class="section" aria-labelledby="sent-title">
+<h2 id="sent-title">What leaves this computer</h2>
+<p>Your files never leave this computer. For each reference, CiteProof sends a registry only:</p>
+<ul>
+<li>a persistent identifier written in the entry (for example a DOI), of the types allowed below, or</li>
+<li>a search made of the title, up to 10 author surnames and the year.</li>
+</ul>
+<p>Manuscript text, abstracts, venues, file names and the raw reference text are never sent. A contact email and API keys are sent only to the registries listed for them below, and only when you set them. In offline mode nothing is sent at all. There is no telemetry and no update check.</p>
+{% if server_offline %}<p class="notice tone-neutral" role="status">This server was started with <span class="mono">--offline</span>: every check it runs stays offline, whatever is set here.</p>{% endif %}
+</section>
+<form method="post" action="/settings" autocomplete="off" aria-label="Settings">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<div class="page-grid">
+<section class="section" aria-labelledby="network-title">
+<h2 id="network-title">Network</h2>
+<div class="field check">
+<input id="offline" name="offline" type="checkbox" value="1"{% if s.offline_default %} checked{% endif %} aria-describedby="offline-help">
+<label for="offline">Offline by default</label>
+<p class="help" id="offline-help">New checks do not contact any registry unless you choose otherwise for one check. References are then parsed and checked for consistency, but not verified.</p>
+</div>
+<div class="field">
+<label for="contact-email">Contact email</label>
+<input id="contact-email" name="contact_email" type="text" inputmode="email" maxlength="320" autocomplete="off" spellcheck="false" placeholder="{% if s.contact_email_in_file %}An address is set; type a new one to replace it{% else %}you@example.org{% endif %}" aria-describedby="contact-email-help{% if problems.get('contact_email') %} contact_email-problem{% endif %}"{% if problems.get('contact_email') %} aria-invalid="true"{% endif %}>
+<p class="help" id="contact-email-help">{% if s.contact_email_in_file %}{{ ui.badge("verified", "Set") }} An address is stored; it is not shown.{% else %}Not set.{% endif %}{% if s.contact_email_from_env %} The environment variable <span class="mono">CITEPROOF_CONTACT_EMAIL</span> is set and takes precedence.{% endif %} Registries that ask for one ({{ s.providers | selectattr("sends_contact_email") | map(attribute="name") | join(", ") }}) answer faster with it.</p>
+{{ problem("contact_email") }}
+</div>
+{% if s.contact_email_in_file %}
+<div class="field check">
+<input id="clear-email" name="clear_contact_email" type="checkbox" value="1">
+<label for="clear-email">Remove the stored address</label>
+</div>
+{% endif %}
+</section>
+<section class="section" aria-labelledby="privacy-title">
+<h2 id="privacy-title">Privacy</h2>
+<fieldset class="options" aria-describedby="types-help{% if problems.get('identifier_types') %} identifier_types-problem{% endif %}">
+<legend>Identifiers that may be sent</legend>
+<p class="help" id="types-help">An identifier of an unchecked type stays on this computer; the reference can still be found by a search.</p>
+<div class="table-wrap">
+<table class="data" id="identifier-types-table">
+<caption class="visually-hidden">Identifier types that may be sent, and the registries that look them up</caption>
+<thead><tr><th scope="col">Send</th><th scope="col">Identifier</th><th scope="col">Looked up at</th></tr></thead>
+<tbody>
+{% for c in identifier_choices if c.used_by %}
+<tr>
+<td><input id="type-{{ c.value }}" name="identifier_types" type="checkbox" value="{{ c.value }}"{% if c.chosen %} checked{% endif %}></td>
+<th scope="row"><label for="type-{{ c.value }}">{{ c.label }}</label></th>
+<td>{{ c.used_by | join(", ") }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% set unused = identifier_choices | rejectattr("used_by") | list %}
+{% if unused %}
+{% for c in unused if c.chosen %}<input type="hidden" name="identifier_types" value="{{ c.value }}">{% endfor %}
+<p class="help">{{ unused | map(attribute="label") | join(", ") }}: no registry looks {% if unused | length == 1 %}this identifier{% else %}these identifiers{% endif %} up, so {% if unused | length == 1 %}it is{% else %}they are{% endif %} never sent.</p>
+{% endif %}
+{{ problem("identifier_types") }}
+</fieldset>
+<div class="field check">
+<input id="allow-search" name="allow_search" type="checkbox" value="1"{% if s.allow_search %} checked{% endif %} aria-describedby="allow-search-help">
+<label for="allow-search">Allow searches by title, author surnames and year</label>
+<p class="help" id="allow-search-help">Without searches, only references with an allowed identifier can be verified.</p>
+</div>
+</section>
+</div>
+<section class="section" aria-labelledby="providers-title">
+<h2 id="providers-title">Registries and data sources</h2>
+<p class="help">API keys are write-only: a stored key is never shown or sent back to this page. Keys are sent only to the registry they belong to.</p>
+<div class="table-wrap">
+<table class="data" id="providers-table">
+<caption class="visually-hidden">Registries, what is sent to each, and their keys</caption>
+<thead>
+<tr><th scope="col">Registry</th><th scope="col">Use</th><th scope="col">What is sent</th><th scope="col">API key</th><th scope="col">Terms</th></tr>
+</thead>
+<tbody>
+{% for p in s.providers %}
+<tr>
+<th scope="row"><span class="mono">{{ p.name }}</span><div class="muted">{{ p.role | humanize }}</div></th>
+<td class="nowrap">
+{% if p.configurable %}
+<input type="hidden" name="provider" value="{{ p.name }}">
+<input id="enabled-{{ p.name }}" name="enabled-{{ p.name }}" type="checkbox" value="1"{% if p.enabled %} checked{% endif %}>
+<label for="enabled-{{ p.name }}">On<span class="visually-hidden"> ({{ p.name }})</span></label>
+{% elif p.dataset_installed is false %}
+<span class="muted">Not downloaded</span>
+{% else %}
+<span class="muted">{% if p.enabled %}On{% else %}Off{% endif %}</span>
+{% endif %}
+</td>
+<td>
+{% if p.role.value == "dataset" %}
+Nothing: a local file you download yourself.{% if p.dataset_installed is false %} It has not been downloaded yet, so retractions are not checked. To download it, run <span class="mono">citeproof data fetch {{ p.name | replace("_", "-") }}</span> once.{% endif %}
+{% else %}
+{% if p.lookup_id_types %}Looks up: {% for t in p.lookup_id_types %}{% if not loop.first %}, {% endif %}{{ identifier_label.get(t, t) }}{% endfor %}.{% endif %}
+{% if p.search_fields %} Searches with: {% for f in p.search_fields %}{% if not loop.first %}, {% endif %}{{ field_label.get(f, f) }}{% endfor %}.{% endif %}
+{% if p.sends_contact_email %} Your contact email, if set.{% endif %}
+{% if p.accepts_key %} Your API key, if set.{% endif %}
+{% endif %}
+{% if p.capabilities_unavailable %}<div class="muted">{{ p.capabilities_unavailable }}</div>{% endif %}
+</td>
+<td>
+{% if p.accepts_key %}
+<div class="field">
+<label for="key-{{ p.name }}"><span class="visually-hidden">API key for {{ p.name }}: </span>{% if p.key_in_file %}{{ ui.badge("verified", "Set") }}{% else %}<span class="muted">Not set</span>{% endif %}{% if p.key_requirement == "effectively_required" or p.key_requirement == "required" %} <span class="muted">(needed)</span>{% else %} <span class="muted">(optional)</span>{% endif %}</label>
+<input id="key-{{ p.name }}" name="key-{{ p.name }}" type="password" maxlength="600" autocomplete="new-password" spellcheck="false" placeholder="{% if p.key_in_file %}Type a new key to replace it{% else %}Paste a key{% endif %}"{% if problems.get('key-' ~ p.name) %} aria-invalid="true" aria-describedby="key-{{ p.name }}-problem"{% endif %}>
+{{ problem("key-" ~ p.name) }}
+{% if p.key_from_env %}<p class="help">The environment variable <span class="mono">{{ p.key_from_env }}</span> is set and takes precedence.</p>{% endif %}
+</div>
+{% if p.key_in_file %}
+<div class="field check">
+<input id="clear-key-{{ p.name }}" name="clear-key-{{ p.name }}" type="checkbox" value="1">
+<label for="clear-key-{{ p.name }}">Remove the stored key</label>
+</div>
+{% endif %}
+{% else %}
+<span class="muted">No key used</span>
+{% endif %}
+</td>
+<td>{% if p.terms_url %}<a href="{{ p.terms_url }}" rel="noopener noreferrer">Terms of use</a>{% endif %}{% if p.role.value == "dataset" %}<div class="muted">You download it from its publisher; CiteProof never redistributes it.</div>{% elif p.data_license %}<div class="muted">{{ p.data_license }}</div>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+<div class="actions">
+<button type="submit" class="primary"{% if s.error %} disabled{% endif %}>Save settings</button>
+<a href="/settings">Discard changes</a>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://api.crossref.org https://api.datacite.org https://api.openalex.org https://api.semanticscholar.org https://dblp.org https://doi.org https://eutils.ncbi.nlm.nih.gov https://www.ebi.ac.uk; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Check BibTeX, LaTeX and PDF references against Crossref, DataCite and OpenAlex in your browser. Free and rule-based; your files stay on your computer.">
+<title>Check references in your browser: BibTeX, PDF | CiteProof</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/citeproof.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="browser.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-state="loading">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<a class="product" href="../">CiteProof</a>
+<span class="context">Browser edition</span>
+<span class="header-meta muted" id="engine-status" aria-live="polite">Starting...</span>
+</header>
+<div class="layout">
+<main id="main" tabindex="-1">
+<div class="page-title">
+<h1>Check a bibliography in your browser</h1>
+<p>CiteProof runs inside this page. Your files stay on this computer: nothing from them leaves it except the lookups you start (a DOI, or a title with up to ten author surnames and a year), sent straight to the scholarly registries. Nothing to install, no account.</p>
+</div>
+
+<noscript>
+<div class="notice" role="alert">
+<p><strong>This page needs JavaScript</strong>: it runs CiteProof itself inside the page. Without JavaScript, install CiteProof on your computer instead (<span class="mono">pipx install citeproof</span>, the downloadable app, or the Docker image) and run <span class="mono">citeproof serve</span>.</p>
+</div>
+</noscript>
+
+<section class="section" aria-labelledby="loading-title" id="loading-panel">
+<h2 id="loading-title" class="visually-hidden">Loading</h2>
+<p id="loading-text" role="status" aria-live="polite">Loading CiteProof. The first visit downloads about 40 MB; later visits use the browser's copy.</p>
+<progress id="loading-progress" max="100" value="0" aria-labelledby="loading-text"></progress>
+<div class="form-error" role="alert" id="loading-error" hidden></div>
+</section>
+
+<form id="run-form" class="check-form" novalidate>
+<h2>1. Your files</h2>
+<div class="dropzone" id="dropzone">
+<label for="files" class="dropzone-label">
+<span class="dropzone-title">Drop files or a folder here, or choose them</span>
+<span class="help" id="files-help">.bib, .tex, .bbl, .aux, .bcf or PDF files, or a .zip of the paper's folder.</span>
+</label>
+<input id="files" name="files" type="file" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,application/pdf,application/zip" aria-describedby="files-help">
+<p class="help"><label for="folder">Or choose a whole folder:</label> <input id="folder" name="folder" type="file" webkitdirectory multiple></p>
+<ul class="dropzone-list mono" id="file-list" aria-live="polite"></ul>
+<p><button type="button" id="clear-files" class="link-button" hidden>Remove all files</button></p>
+</div>
+
+<h2>2. What to check</h2>
+<fieldset class="options">
+<legend>Analysis</legend>
+<div class="field check">
+<input id="command-check" name="command" type="radio" value="check" checked aria-describedby="command-check-help">
+<label for="command-check">Full check</label>
+<p class="help" id="command-check-help">References, citations in the manuscript, duplicates, consistency and corrections.</p>
+</div>
+<div class="field check">
+<input id="command-verify" name="command" type="radio" value="verify" aria-describedby="command-verify-help">
+<label for="command-verify">References only</label>
+<p class="help" id="command-verify-help">Verify each reference against the registries; nothing else.</p>
+</div>
+</fieldset>
+
+<fieldset class="options">
+<legend>Registries</legend>
+<div class="field check">
+<input id="mode-online" name="mode" type="radio" value="online" checked aria-describedby="mode-online-help">
+<label for="mode-online">Online</label>
+<p class="help" id="mode-online-help">Look references up in Crossref, DataCite, OpenAlex, DBLP, PubMed, Europe PMC and Semantic Scholar.</p>
+</div>
+<div class="field check">
+<input id="mode-offline" name="mode" type="radio" value="offline" aria-describedby="mode-offline-help">
+<label for="mode-offline">Offline</label>
+<p class="help" id="mode-offline-help">Contact nothing; use only the answers this browser stored from earlier online checks.</p>
+</div>
+<div class="field check">
+<input id="mode-replay" name="mode" type="radio" value="replay" aria-describedby="mode-replay-help">
+<label for="mode-replay">Replay a snapshot</label>
+<p class="help" id="mode-replay-help">Answer every lookup from a <span class="mono">.cpsnap</span> evidence snapshot, exported here or by the CiteProof app. Same files and snapshot give the same result hash everywhere.</p>
+</div>
+<div class="field" id="snapshot-field" hidden>
+<label for="snapshot">Snapshot file</label>
+<input id="snapshot" name="snapshot" type="file" accept=".cpsnap,application/zip">
+<div class="field check">
+<input id="strict" name="strict" type="checkbox" checked aria-describedby="strict-help">
+<label for="strict">Strict</label>
+<p class="help" id="strict-help">Stop when a lookup is missing from the snapshot.</p>
+</div>
+</div>
+</fieldset>
+
+<details class="more-options">
+<summary>More options</summary>
+<div class="field">
+<label for="as-of">Reference date <span class="muted">(optional)</span></label>
+<input id="as-of" name="as_of" type="date" aria-describedby="as-of-help">
+<p class="help" id="as-of-help">The date the check is made "as of" (default: today). A replay uses the snapshot's date.</p>
+</div>
+<div class="field">
+<label for="email">Contact email for the registries <span class="muted">(optional)</span></label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-help">
+<p class="help" id="email-help">Crossref and others answer faster when a request names a contact. It is sent to them only, never stored.</p>
+</div>
+<div class="field check">
+<input id="use-store" name="use_store" type="checkbox" checked aria-describedby="use-store-help">
+<label for="use-store">Keep registry answers in this browser</label>
+<p class="help" id="use-store-help">Later checks reuse them and offline checks need them. <span id="store-size"></span> <button type="button" id="clear-store" class="link-button">Clear stored answers</button></p>
+</div>
+</details>
+
+<div class="form-error" role="alert" id="form-error" hidden></div>
+<p><button type="submit" class="primary" id="run-button" disabled>Check</button> <span class="muted" id="run-hint">Loading CiteProof...</span></p>
+</form>
+
+<section class="section" id="progress-panel" aria-labelledby="progress-title" hidden>
+<h2 id="progress-title">Checking</h2>
+<p id="progress-text" role="status" aria-live="polite"></p>
+<progress id="progress-bar" max="100" aria-labelledby="progress-text"></progress>
+<p><span class="muted" id="progress-elapsed"></span> <button type="button" id="cancel-run">Cancel</button></p>
+</section>
+
+<section class="section" id="results" aria-labelledby="results-title" hidden>
+<h2 id="results-title">Results</h2>
+<div class="form-error" role="alert" id="run-error" hidden></div>
+<div id="result-body" hidden>
+<div class="attention" id="attention" aria-live="polite" hidden></div>
+<dl class="facts" id="summary"></dl>
+<ul class="notes" id="notes"></ul>
+<h3>Downloads</h3>
+<ul class="link-list download-list" id="downloads"></ul>
+<details class="more-options" id="downloads-more-box" hidden>
+<summary>All report files (<span id="downloads-more-count">0</span>)</summary>
+<ul class="link-list download-list" id="downloads-more"></ul>
+<p class="help">The JSON, SARIF and CSV files are the machine-readable report, for spreadsheets and other programs.</p>
+</details>
+<p class="help">The corrected <span class="mono">.bib</span> applies only corrections backed by registry evidence. The snapshot lets anyone replay this check and get the same result hash.</p>
+<h3>Report</h3>
+<iframe id="report-frame" title="CiteProof report" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+</section>
+
+<section class="section" aria-labelledby="limits-title">
+<h2 id="limits-title">What the browser edition cannot do</h2>
+<ul>
+<li>Citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded.</li>
+<li>The arXiv API does not accept requests from web pages, so arXiv papers are looked up through their DataCite DOIs (10.48550).</li>
+<li>The Retraction Watch dataset is not installed here; retractions are still found through Crossref's retraction notices.</li>
+<li>API keys are not sent from the browser; Semantic Scholar is used without a key, so it is slower.</li>
+</ul>
+<p>For all features, install CiteProof (<span class="mono">pipx install citeproof</span>), download the app, or use the Docker image.</p>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<span id="versions" class="muted">CiteProof browser edition</span>
+<span class="sep" aria-hidden="true">|</span>
+<span class="muted" id="usage-statement">Deterministic, rule-based checks. No cookies, no usage counting.</span>
+<span class="sep" aria-hidden="true">|</span>
+<a href="NOTICE.txt">Third-party software</a>
+<span class="sep" aria-hidden="true">|</span>
+<a href="../">CiteProof website</a>
+<span class="sep" aria-hidden="true">|</span>
+<a href="../quick-start.html">Quick start</a>
+<p class="tagline muted">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+</footer>
+</body>
+</html>

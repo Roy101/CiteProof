@@ -1,0 +1,28 @@
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+<section class="section" id="suggestions" aria-labelledby="suggestions-title">
+<h2 id="suggestions-title">Manuscript suggestions</h2>
+{% if view.suggestions %}
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Location</th><th scope="col">Reference</th><th scope="col">Rules</th><th scope="col">Change</th><th scope="col">Evidence</th></tr>
+</thead>
+<tbody>
+{% for row in view.suggestions %}
+{% set s = row.suggestion %}
+<tr>
+<th scope="row" class="mono">{{ ui.text_or_none(row.location) }}{% if s.page_unavailable_reason %}<div class="muted">page unknown: {{ s.page_unavailable_reason | humanize }}</div>{% endif %}</th>
+<td>{% if row.ref %}{{ ui.ref(row.ref) }}{% else %}{{ ui.key(s.key) }}{% endif %}</td>
+<td class="mono">{{ s.rule_ids | join(", ") }}</td>
+<td class="wide">{% if s.proposed_text is none %}<div class="mono">{{ s.original_text }}</div><div class="muted">Needs a manual change; no deterministic proposal.</div>{% else %}{{ diff.field_change(s.original_text, s.proposed_text) }}{% endif %}</td>
+<td>{{ ui.evidence(s.evidence, evidence_base) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No change to the manuscript text is suggested.") }}
+{% endif %}
+</section>

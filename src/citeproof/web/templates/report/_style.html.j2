@@ -1,0 +1,86 @@
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+<section class="section" id="style" aria-labelledby="style-title">
+<h2 id="style-title">Style</h2>
+{% if not view.ran("render") %}
+{{ ui.empty("Style rendering did not run for this command.") }}
+{% else %}
+{% if view.renders %}
+<div class="table-wrap">
+<table>
+<caption>Renderings</caption>
+<thead>
+<tr><th scope="col">Style</th><th scope="col">Engine</th><th scope="col">Isolation</th><th scope="col">Status</th><th scope="col" class="num">Entries</th><th scope="col" class="num">Engine findings</th><th scope="col">Not checked</th></tr>
+</thead>
+<tbody>
+{% for row in view.renders %}
+{% set r = row.render %}
+<tr>
+<th scope="row"><span class="mono">{{ r.style.name }}</span> <span class="muted">({{ r.style.kind.value }}, {{ r.style.source }})</span></th>
+<td>{% if r.engine %}<span class="mono">{{ r.engine.name }} {{ r.engine.version }}</span>{% else %}<span class="muted">none</span>{% endif %}</td>
+<td>{% if r.engine and r.engine.isolation %}{{ r.engine.isolation }}{% if r.engine.detail.get("sandbox_level") %} <span class="muted">({{ r.engine.detail.get("sandbox_level") }})</span>{% endif %}{% else %}<span class="muted">n/a</span>{% endif %}</td>
+<td>{{ r.status | humanize }}{% if r.reason %}: {{ r.reason }}{% endif %}</td>
+{{ ui.num(row.entries) }}
+{{ ui.num(row.findings) }}
+<td class="mono">{{ r.suppressed_categories | join(", ") }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% for row in view.renders if row.render.findings %}
+<div class="table-wrap">
+<table>
+<caption>Engine findings: <span class="mono">{{ row.render.style.name }}</span></caption>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Key</th><th scope="col">Field</th><th scope="col" class="num">Line</th></tr>
+</thead>
+<tbody>
+{% for f in row.render.findings %}
+<tr>
+<th scope="row" class="mono">{{ f.code }}</th>
+<td>{{ ui.key(f.key) }}</td>
+<td>{{ ui.key(f.field) }}</td>
+{{ ui.num(f.line) }}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endfor %}
+{% else %}
+{{ ui.empty("No style was configured or detected, so nothing was rendered.") }}
+{% endif %}
+{% if view.comparisons %}
+<p class="section-intro">Expected text is rendered from the bibliography entry; actual text is read from the manuscript. Struck-through tokens appear only in the expected text, underlined tokens only in the manuscript.</p>
+<div class="table-wrap">
+<table>
+<caption>Rendered compared with printed references</caption>
+<thead>
+<tr><th scope="col">Entry</th><th scope="col">Printed</th><th scope="col">Level</th><th scope="col" class="num">Token ratio</th><th scope="col">Differences</th></tr>
+</thead>
+<tbody>
+{% for row in view.comparisons %}
+{% set c = row.comparison %}
+<tr>
+<th scope="row">{{ ui.ref(row.expected) }}</th>
+<td>{{ ui.ref(row.actual) }} <span class="muted">({{ c.link_method | humanize }})</span></td>
+<td>{{ c.level }}</td>
+<td class="num">{{ c.token_ratio }}</td>
+<td class="wide">{% if c.ops %}{{ diff.token_ops(c.ops) }}{% else %}<span class="muted">identical</span>{% endif %}
+<details>
+<summary>Full text</summary>
+<dl class="facts">
+<dt>Expected</dt><dd class="mono">{{ c.expected }}</dd>
+<dt>Actual</dt><dd class="mono">{{ c.actual }}</dd>
+</dl>
+</details>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+{% endif %}
+</section>

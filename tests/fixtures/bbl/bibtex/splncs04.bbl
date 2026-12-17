@@ -1,0 +1,15 @@
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{goedel2020}
+G{\"o}del, K., M{\"u}ller, J., O'Brien, S.: On {B}ayesian inference for $\mathcal{O}(n \log n)$ sorting \& search. In: Proceedings of the 12th International Conference on Learning Representations ({ICLR}). pp. 101--115. Springer (2020). \doi{10.1007/978-3-030-00000-0_7}
+
+\bibitem{knuth1984}
+Knuth, D.E.: The {\TeX}book. Addison-Wesley, Reading, MA (1984)
+
+\bibitem{vaswani2017}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, {\L}., Polosukhin, I.: Attention is all you need. Advances in Neural Information Processing Systems  \textbf{30},  5998--6008 (2017)
+
+\end{thebibliography}

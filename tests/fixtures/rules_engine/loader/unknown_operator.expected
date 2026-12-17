@@ -1,0 +1,1 @@
+unknown_operator.yaml:11:11: rules/0/conditions/all/1: condition node must have exactly one whitelisted operator: all, any, check, compare, equals, exists, in_list, matches, not, similarity

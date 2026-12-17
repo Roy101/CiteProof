@@ -1,0 +1,43 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "query",
+      "titles.title:\"Attention Is All You Need\""
+    ],
+    [
+      "page[size]",
+      "10"
+    ],
+    [
+      "client-id",
+      "arxiv.content"
+    ]
+  ],
+  "provider": "datacite",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": null,
+      "mode": "search",
+      "provider": "datacite",
+      "title": "Attention Is All You Need",
+      "title_confidence": "exact",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "ba9a7ba3c8eade01fce91452eff9408bbacfc4de1f8b87429a9281762c770e4f",
+  "sanitized_url": "https://api.datacite.org/dois?client-id=arxiv.content&page%5Bsize%5D=10&query=titles.title%3A%22Attention+Is+All+You+Need%22",
+  "timeout_s": 20.0,
+  "url": "https://api.datacite.org/dois"
+}

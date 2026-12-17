@@ -1,0 +1,50 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "format",
+      "json"
+    ],
+    [
+      "pageSize",
+      "10"
+    ],
+    [
+      "query",
+      "DOI:\"10.9999/citeproof-does-not-exist-0001\""
+    ],
+    [
+      "resultType",
+      "core"
+    ]
+  ],
+  "provider": "europepmc",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.9999/citeproof-does-not-exist-0001"
+      },
+      "mode": "identifier_lookup",
+      "provider": "europepmc",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "df6454f9370903384e9ad12320fc7dc5a72ded31a101a37935749d433fd49f63",
+  "sanitized_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=10&query=DOI%3A%2210.9999%2Fciteproof-does-not-exist-0001%22&resultType=core",
+  "timeout_s": 20.0,
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+}

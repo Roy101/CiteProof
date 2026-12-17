@@ -1,0 +1,280 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams et~al.(2014)Adams, Gray, Demaria, Goldstein, Perez, Shulman, et~al.]{adams20142isk}
+S~Adams, RJ~Gray, S~Demaria, L~Goldstein, EA~Perez, LN~Shulman, et~al.
+\newblock Prognostic value of tumor-infiltrating lymphocytes in triple-negative breast cancers from two phase {III} randomized adjuvant breast cancer trials: {ECOG} 2197 and {ECOG} 1199.
+\newblock \emph{Journal of Clinical Oncology}, 32:\penalty0 2959--2966, 2014.
+\newblock \doi{10.1200/jco.2013.55.0491}.
+
+\bibitem[Alemi et~al.(1996)Alemi, Rom, and Eisenstein]{alemi1996kqtv}
+Farrokh Alemi, Walter Rom, and Eric Eisenstein.
+\newblock Risk-adjusted control charts for health care assessment.
+\newblock \emph{Annals of Operations Research}, 67\penalty0 (1):\penalty0 45--60, 1996.
+\newblock \doi{10.1007/bf02187023}.
+
+\bibitem[Ando(2022)]{ando2022goc4}
+Bruno Ando.
+\newblock Editorial.
+\newblock \emph{IEEE Instrumentation \& Measurement Magazine}, 25\penalty0 (4):\penalty0 2--2, 2022.
+\newblock \doi{10.1001/jamaoncol.2018.4224}.
+
+\bibitem[Azreg-A{\"\i}nou et~al.(2021)Azreg-A{\"\i}nou, Huant, Matos, and Ariki]{azregainou2021juah}
+Mustapha Azreg-A{\"\i}nou, S.~Huant, T.~Matos, and Taketo Ariki.
+\newblock {BioCTS} 2012: Advanced conformance test architectures and test suites for theories with hyperscaling violation.
+\newblock \emph{Physical Review B}, 91\penalty0 (4):\penalty0 98671--98678, 2021.
+\newblock \doi{10.1103/ewvxjvsl.35.548015}.
+
+\bibitem[Becerikli and Karan(2005)]{becerikli2005rxzd}
+Yasar Becerikli and Tayfun~M. Karan.
+\newblock A new fuzzy approach for edge detection.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 943--951. Springer Berlin Heidelberg, 2005.
+\newblock ISBN 9783540262084.
+\newblock \doi{10.1007/11494669_116}.
+
+\bibitem[Botta et~al.(2008)Botta, Pescap{\'e}, and Ventre]{botta20087b3y}
+Alessio Botta, Antonio Pescap{\'e}, and Giorgio Ventre.
+\newblock Quality of service statistics over heterogeneous networks: Analysis and applications.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1075--1088, 2008.
+\newblock \doi{10.1016/j.ejor.2007.07.022}.
+
+\bibitem[{CDC C}(2020)]{cdcc2020mv4p}
+{CDC C}.
+\newblock \emph{Method Study Design}.
+\newblock 2020.
+
+\bibitem[Chaudhary et~al.(2014)Chaudhary, Panwar, Prasad, and Sukavanam]{chaudhary201455ct}
+Himanshu Chaudhary, Vikas Panwar, Rajendra Prasad, and N.~Sukavanam.
+\newblock Adaptive neuro fuzzy based hybrid force/position control for an industrial robot manipulator.
+\newblock \emph{Journal of Intelligent Manufacturing}, 27\penalty0 (6):\penalty0 1307--1308, 2014.
+\newblock \doi{10.1007/s10845-014-0952-1}.
+
+\bibitem[Chen et~al.(2026)Chen, Wu, Lu, Yang, and Wang]{chen2026aw6c}
+Siyu Chen, Beining Wu, Miao Lu, Zhuoran Yang, and Tianhao Wang.
+\newblock Can neural networks achieve optimal computational-statistical tradeoff? an analysis on single-index model, 2026.
+
+\bibitem[Chen and Hazan(2020)]{chen20205f4o}
+Xinyi Chen and Elad Hazan.
+\newblock Black-box control for linear dynamical systems, 2020.
+
+\bibitem[{De Stefano} et~al.(2018){De Stefano}, Fontanella, Marcelli, Parziale, and {Scotto di Freca}]{destefano2018qapn}
+Claudio {De Stefano}, Francesco Fontanella, Angelo Marcelli, Antonio Parziale, and Alessandra {Scotto di Freca}.
+\newblock Recovering segmentation errors in handwriting recognition systems.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 631--642. Springer International Publishing, 2018.
+\newblock ISBN 9783319959320.
+\newblock \doi{10.1007/978-3-319-95933-7_72}.
+
+\bibitem[Dirnberger et~al.(2012)Dirnberger, Gattringer, and Maas]{dirnberger2012dmap}
+Michael Dirnberger, Christof Gattringer, and Axel Maas.
+\newblock No coincidence of center percolation and deconfinement in {SU4} lattice gauge theory.
+\newblock \emph{Physics Letters B}, 716\penalty0 (3-5):\penalty0 465--469, 2012.
+\newblock \doi{10.1016/j.physletb.2012.09.001}.
+
+\bibitem[Dupuis et~al.(2017)Dupuis, Freidel, and Girelli]{dupuis2017radm}
+Ma{\"\i}t{\'e} Dupuis, Laurent Freidel, and Florian Girelli.
+\newblock Discretization of 3d gravity in different polarizations.
+\newblock \emph{Physical Review D}, 96\penalty0 (8):\penalty0 086017, 2017.
+\newblock \doi{10.1103/physrevd.96.086017}.
+
+\bibitem[Ehrhardt et~al.(2003)Ehrhardt, Davis, Hsu, Leu, Ehrhardt, and Cooper]{ehrhardt2003uxnp}
+G{\"o}tz R.~A. Ehrhardt, Randall~S. Davis, Joyce~T. Hsu, Chuen-Miin Leu, Annette Ehrhardt, and Max~D. Cooper.
+\newblock The inhibitory potential of fc receptor homolog 4 on memory b cells.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 100:\penalty0 13489--13494, 2003.
+\newblock \doi{10.1073/pnas.1935944100}.
+
+\bibitem[Fadili and Starck(2009)]{fadili2009rksy}
+M.J. Fadili and J.-L. Starck.
+\newblock Monotone operator splitting for optimization problems in sparse recovery.
+\newblock In \emph{2009 16th IEEE International Conference on Image Processing (ICIP)}. IEEE, 2009.
+\newblock \doi{10.1109/icip.2009.5414555}.
+
+\bibitem[Fliedner and Boysen(2008)]{fliedner2008cpvp}
+Malte Fliedner and Nils Boysen.
+\newblock Solving the car sequencing problem via branch \& bound.
+\newblock \emph{European Journal of Operational Research}, 191\penalty0 (3):\penalty0 1023--1042, 2008.
+\newblock \doi{10.1016/j.ejor.2007.04.045}.
+
+\bibitem[Flippin et~al.(2007)Flippin, Huggett, and Foran]{flippin2007y2bk}
+Jennifer~L. Flippin, Duane Huggett, and Christy~M. Foran.
+\newblock Changes in the timing of reproduction following chronic exposure to ibuprofen in japanese medaka.
+\newblock \emph{Aquatic Toxicology}, 81:\penalty0 73--78, 2007.
+\newblock \doi{10.1016/j.aquatox.2006.11.002}.
+
+\bibitem[Forero et~al.(2016)Forero, Li, Chen, Grizzle, Updike, Merz, et~al.]{forero2016m5sk}
+A~Forero, Y~Li, D~Chen, WE~Grizzle, KL~Updike, ND~Merz, et~al.
+\newblock Expression of the {MHC} class {II} pathway in triple-negative breast cancer tumor cells is associated with a good prognosis and infiltrating lymphocytes.
+\newblock \emph{Cancer Immunology Research}, 4:\penalty0 390--399, 2016.
+\newblock \doi{10.1158/2326-6066.cir-15-0243}.
+
+\bibitem[Gammal and Malomed(2015)]{gammal2015wvpc}
+Arnaldo Gammal and Boris~A Malomed.
+\newblock On the the neutrino mass hierarchy of anomalous dwarf galaxies.
+\newblock \emph{Journal of Optics}, 17\penalty0 (4):\penalty0 045503, 2015.
+\newblock \doi{10.1088/2040-8978/17/4/045503}.
+
+\bibitem[Gao and Liu(2025)]{gao2025jijv}
+Rui Gao and Weiwei Liu.
+\newblock Defying catastrophic forgetting via influence function.
+\newblock \emph{Artificial Intelligence}, 339:\penalty0 104261, 2025.
+\newblock \doi{10.1016/j.artint.2024.104261}.
+
+\bibitem[Grupen et~al.(1995)Grupen, Huber, Coelho, and Souccar]{grupen1995gtts}
+R.A. Grupen, M.~Huber, J.A. Coelho, and K.~Souccar.
+\newblock Distributed control representation for manipulation tasks.
+\newblock \emph{IEEE Expert}, 10\penalty0 (2):\penalty0 9--14, 1995.
+\newblock \doi{10.1109/64.395351}.
+
+\bibitem[Hall et~al.(2015)Hall, Li, and Ginty]{hall2015biiq}
+Aron~J. Hall, Hao Li, and Annie~T. Ginty.
+\newblock Exploration of thoughts and methods in triple-negative breast cancer tumor cells is associated with a good prognosis and infiltrating lymphocytes.
+\newblock \emph{Psychoanalytic Inquiry}, 19\penalty0 (3):\penalty0 481--488, 2015.
+
+\bibitem[Han et~al.(2024)Han, Shan, Shen, Xu, Yang, Li, and Li]{han2024pp7p}
+Xu~Han, Caihua Shan, Yifei Shen, Can Xu, Han Yang, Xiang Li, and Dongsheng Li.
+\newblock Training-free multi-objective diffusion model for 3d molecule generation.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Huckle et~al.(2013)Huckle, Waldherr, and Schulte-Herbr{\"u}ggen]{huckle2013hlra}
+Thomas~K. Huckle, Konrad Waldherr, and Thomas Schulte-Herbr{\"u}ggen.
+\newblock Exploiting matrix symmetries and physical symmetries in matrix product states and tensor trains.
+\newblock \emph{Linear and Multilinear Algebra}, 61\penalty0 (1):\penalty0 91--122, 2013.
+\newblock \doi{10.1080/03081087.2012.663371}.
+
+\bibitem[Jan{\'e} et~al.(2003)Jan{\'e}, Vidal, D{\"u}r, Zoller, and Cirac]{jane2003bphv}
+E.~Jan{\'e}, G.~Vidal, W.~D{\"u}r, P.~Zoller, and J.I. Cirac.
+\newblock Simulation of quantum dynamics with quantum optical systems.
+\newblock \emph{Quantum Information and Computation}, 3\penalty0 (1):\penalty0 15--37, 2003.
+\newblock \doi{10.26421/qic3.1-2}.
+
+\bibitem[Jensen et~al.(2006)Jensen, Beitzel, Chowdhury, and Frieder]{jensen2006tatx}
+Eric~C. Jensen, Steven~M. Beitzel, Abdur Chowdhury, and Ophir Frieder.
+\newblock Query phrase suggestion from topically tagged session logs.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 185--196. Springer Berlin Heidelberg, 2006.
+\newblock ISBN 9783540346388.
+\newblock \doi{10.1007/11766254_16}.
+
+\bibitem[Kang et~al.(2014)Kang, Ma, Qiu, and Sterman]{kang2014o75l}
+Zhong-Bo Kang, Yan-Qing Ma, Jian-Wei Qiu, and George Sterman.
+\newblock Heavy quarkonium production at collider energies: Factorization and evolution.
+\newblock \emph{Physical Review D}, 90\penalty0 (3):\penalty0 034006, 2014.
+\newblock \doi{10.1103/physrevd.90.034006}.
+
+\bibitem[Kislat and Krawczynski(2017)]{kislat2017ibl6}
+Fabian Kislat and Henric Krawczynski.
+\newblock Planck-scale constraints on anisotropic lorentz and {CPT} invariance violations from optical polarization measurements.
+\newblock \emph{Phys. Rev. D}, 95\penalty0 (8):\penalty0 083013, 2017.
+\newblock \doi{10.1103/physrevd.95.083013}.
+
+\bibitem[Koenig and Gaines(2012)]{koenig2012p5ep}
+E.~Koenig and P.~Gaines.
+\newblock Constraints on the neutrino mass hierarchy from collider data.
+\newblock \emph{Linear Algebra and its Applications}, 518\penalty0 (3):\penalty0 15--27, 2012.
+
+\bibitem[Lee et~al.(2015)Lee, Lu, and Huang]{lee2015xnhv}
+Zne-Jung Lee, Tsung-Hui Lu, and Hsiang Huang.
+\newblock A novel algorithm applied to filter spam e-mails for iphone.
+\newblock \emph{Vietnam Journal of Computer Science}, 2\penalty0 (3):\penalty0 143--148, 2015.
+\newblock \doi{10.1007/s40595-015-0039-8}.
+
+\bibitem[Lin and Zhou(2025)]{lin2025pqxy}
+Qilong Lin and Jingya Zhou.
+\newblock {BotBR}: Social bot detection with balanced feature fusion and reliability-enhanced graph learning.
+\newblock In \emph{Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval}, pages 392--402. ACM, 2025.
+\newblock \doi{10.1145/3726302.3729908}.
+
+\bibitem[Luengo and Iglesias(2004)]{luengo2004yngr}
+F.~Luengo and A.~Iglesias.
+\newblock Framework for simulating the human behavior for intelligent virtual agents. part i: Framework architecture.
+\newblock In \emph{Proceedings of the Lecture Notes in Computer Science}, pages 229--236. Springer Berlin Heidelberg, 2004.
+\newblock ISBN 9783540221296.
+\newblock \doi{10.1007/978-3-540-25944-2_29}.
+
+\bibitem[Menon(2015)]{menon20154qep}
+V~Menon.
+\newblock \emph{Salience network}.
+\newblock Academic Press, Elsevier, London, 2015.
+
+\bibitem[Navarro(2018)]{navarro2018qvf3}
+Fabiola Navarro.
+\newblock Preservation or conservation? two frameworks on the right to truth in the mexican drug war.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (2), 2018.
+\newblock \doi{10.16995/olh.338}.
+
+\bibitem[Papoular(2016)]{papoular2016o5rt}
+R.~Papoular.
+\newblock Signatures of many-body localization in collider data.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 457\penalty0 (2):\penalty0 1626--1635, 2016.
+\newblock \doi{10.1093/mnras/stw020}.
+
+\bibitem[Petty(2012)]{petty201223wg}
+Eyvon~M Petty.
+\newblock {NIST} time and baryon bulletin, no. 652.
+\newblock Technical report, National Institute of Standards and Technology, 2012.
+
+\bibitem[Raine et~al.(2016)Raine, {AndyMenzies}, Jones, and {Jwhsanger}]{raine2016pfqu}
+Keiran Raine, {AndyMenzies}, David Jones, and {Jwhsanger}.
+\newblock cgpvcf: Bugfix release - v1.2.5, 2016.
+
+\bibitem[Ren et~al.(2023)Ren, Yu, Chen, Ma, Pan, and Liu]{ren2023iij2}
+Jiawei Ren, Cunjun Yu, Siwei Chen, Xiao Ma, Liang Pan, and Ziwei Liu.
+\newblock {DiffMimic}: Efficient motion mimicking with differentiable physics.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Richmond et~al.(2014)Richmond, Lehnen, Ramchand, and de~Cuba]{richmond2014tecb}
+Andrew~Murray Richmond, Leila Lehnen, Gillian Ramchand, and Carlos de~Cuba.
+\newblock Antonio canova a napoli: Temporal semantics and polarity.
+\newblock \emph{Linguistic Variation Yearbook}, 8\penalty0 (7):\penalty0 1--25, 2014.
+
+\bibitem[Ruhe et~al.(2023)Ruhe, Brandstetter, and Forr{\'e}]{ruhe2023pjdg}
+David Ruhe, Johannes Brandstetter, and Patrick Forr{\'e}.
+\newblock Clifford group equivariant neural networks, 2023.
+
+\bibitem[Schubert(2005)]{schubert2005eqlp}
+Frank Schubert.
+\newblock \emph{"War came to our place": Eine Sozialgeschichte des Krieges im Luwero-Dreieck, Uganda 1981-1986}.
+\newblock PhD thesis, on-line Ver{\"o}ffentlichung TIB/UB Hannover, 2005.
+
+\bibitem[Shukla and Pathak(2013)]{shukla20132na7}
+Chitra Shukla and Anirban Pathak.
+\newblock Hierarchical quantum communication.
+\newblock \emph{Physics Letters A}, 377\penalty0 (19-20):\penalty0 1337--1344, 2013.
+\newblock \doi{10.1016/j.physleta.2013.04.010}.
+
+\bibitem[Stornaiuolo et~al.(2020)Stornaiuolo, Carloni, Pressiani, Natale, Santambrogio, and Sciuto]{stornaiuolo2020qjn7}
+Luca Stornaiuolo, Filippo Carloni, Riccardo Pressiani, Giuseppe Natale, Marco Santambrogio, and Donatella Sciuto.
+\newblock Enabling transparent hardware acceleration on zynq {SoC} for scientific computing.
+\newblock \emph{ACM SIGBED Review}, 17\penalty0 (1):\penalty0 30--35, 2020.
+\newblock \doi{10.1145/3412821.3412826}.
+
+\bibitem[van Hasselt(2010)]{vanhasselt2010gwjo}
+Hado van Hasselt.
+\newblock Double q-learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 23: 24th Annual Conference on Neural Information Processing Systems 2010. Proceedings of a meeting held 6-9 December 2010, Vancouver, British Columbia, Canada}, pages 2613--2621, 2010.
+
+\bibitem[Wang et~al.(2017)Wang, Yan, and Meng]{wang2017jtl4}
+Deng Wang, Yang-Jie Yan, and Xin-He Meng.
+\newblock A new pressure-parametrization unified dark fluid model.
+\newblock \emph{The European Physical Journal C}, 77\penalty0 (4):\penalty0 263, 2017.
+\newblock \doi{10.1140/epjc/s10052-017-4827-4}.
+
+\bibitem[Yanovsky et~al.(2024)Yanovsky, Tanner, and Akins]{yanovsky2024kizw}
+Igor Yanovsky, Alan Tanner, and Alex Akins.
+\newblock Mitigating the curse of dimensionality for certified robustness via dual randomized smoothing.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Zeng et~al.(2025)Zeng, Chang, Xie, Liu, Bai, Pan, Xu, and Wei]{zeng2025i6cg}
+Shuang Zeng, Xinyuan Chang, Mengwei Xie, Xinran Liu, Yifan Bai, Zheng Pan, Mu~Xu, and Xing Wei.
+\newblock {FutureSightDrive}: Thinking visually with spatio-temporal {CoT} for autonomous driving.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Zhou et~al.(2017)Zhou, Zhen, Wang, Zhang, Qiu, Wang, Jiang, and Wang]{zhou2017p6h3}
+Hong-Lu Zhou, Shan-Shan Zhen, Jin-Xia Wang, Can-Jing Zhang, Chao Qiu, Song-Mei Wang, Xi~Jiang, and Xuan-Yi Wang.
+\newblock Burden of acute gastroenteritis caused by norovirus in china: A systematic review.
+\newblock \emph{Journal of Infection}, 75\penalty0 (3):\penalty0 216--224, 2017.
+\newblock \doi{10.1016/j.jinf.2017.06.004}.
+
+\end{thebibliography}

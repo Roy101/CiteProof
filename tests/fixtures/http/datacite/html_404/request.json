@@ -1,0 +1,33 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [],
+  "provider": "datacite",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.9999/doesnotexist.xyz"
+      },
+      "mode": "identifier_lookup",
+      "provider": "datacite",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "6ecc7f220a1a85b3c3d3e156a8b5bb71209164811a0dc0f8727dad44dbb32f6b",
+  "sanitized_url": "https://api.datacite.org/dois/10.9999/doesnotexist.xyz",
+  "timeout_s": 20.0,
+  "url": "https://api.datacite.org/dois/10.9999/doesnotexist.xyz"
+}

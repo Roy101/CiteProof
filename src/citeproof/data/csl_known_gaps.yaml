@@ -1,0 +1,73 @@
+# Known gaps of the citeproc-py CSL engine (the fallback when pandoc is not installed).
+#
+# When citeproc-py renders a style, style findings in these categories are not raised: they
+# are listed in RenderResult.suppressed_categories and reported as "not checked (engine
+# limitation)". pandoc renders these features correctly, so a pandoc rendering suppresses
+# nothing.
+#
+# Each category was confirmed by rendering the same CSL-JSON items with citeproc-py 0.13.1 and
+# pandoc 3.9 (research note 09, section 5.3). `canonical` names the normalization that
+# citeproof.render.citeproc_py.explained_by_gaps applies to both sides of a comparison, so a
+# difference that only these normalizations remove is attributed to the engine, not to the
+# manuscript. `post_fix` says what CiteProof already corrects in citeproc-py output.
+schema: 1
+engine: citeproc_py
+engine_version: "0.13.1"
+categories:
+  - id: punctuation-in-quote
+    summary: >-
+      citeproc-py ignores the locale option punctuation-in-quote, so a comma or period after a
+      quoted title stays outside the closing quote.
+    example:
+      pandoc: "“Attention is all you need,” in"
+      citeproc_py: "“Attention is all you need”, in"
+    canonical: move a comma or period that follows a closing quote inside the quote
+    post_fix: none
+  - id: label-separator
+    summary: >-
+      citeproc-py does not implement second-field-align, so the citation-number label is glued
+      to the entry text ("[1]A. Vaswani", "1.Vaswani A").
+    example:
+      pandoc: "1. Vaswani A, Shazeer N"
+      citeproc_py: "1.Vaswani A, Shazeer N"
+    canonical: drop a leading citation-number label and the space after it
+    post_fix: the label of a second-field-align style is split off into RenderedEntry.label
+  - id: initialize-false
+    summary: >-
+      citeproc-py initializes given names even when the style sets initialize="false"
+      (Chicago author-date prints full given names).
+    example:
+      pandoc: "Gödel, Kurt, José Müller, and Seán O’Brien. 2020."
+      citeproc_py: "Gödel, K., J. Müller, and S. O'Brien. 2020."
+    canonical: replace the given names of the rendered records by their initials
+    post_fix: none
+  - id: nlm-month-spacing
+    summary: >-
+      citeproc-py drops the delimiter between date parts in the NLM/Vancouver styles, so the
+      year and the month abbreviation run together.
+    example:
+      pandoc: "2020 Mar;21(4):101–15."
+      citeproc_py: "2020Mar;21(4):101–15."
+    canonical: remove the space between a four-digit year and a following month name
+    post_fix: a space is inserted between a year and a month term of the pinned locale
+  - id: raw-date
+    summary: >-
+      citeproc-py silently drops CSL-JSON "raw" dates. CiteProof never sends raw dates (dates
+      become date-parts, an unparseable year becomes a literal date), but a date that could
+      not be read is still not checked against the style.
+    example:
+      pandoc: "Doe, J. (in press). T."
+      citeproc_py: "Doe, J. T."
+    canonical: >-
+      remove the text of dates that could not be parsed into date parts, with the brackets and
+      the punctuation mark around it
+    post_fix: dates are converted to date-parts before rendering
+  - id: citation-number-collapsing
+    summary: >-
+      citeproc-py does not collapse citation-number ranges, so a citation of items 1, 2 and 3
+      prints "[1], [2], [3]" where the style asks for "[1]–[3]".
+    example:
+      pandoc: "[1]–[3]"
+      citeproc_py: "[1], [2], [3]"
+    canonical: expand numeric citation ranges into the list of their numbers
+    post_fix: none

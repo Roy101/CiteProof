@@ -1,0 +1,139 @@
+{#- Issues of a run, in the style of a code scanning list. Context: run (views.LoadedRun), view
+(ReportView), rows (IssueRow, filtered), printed_rows (filtered issues of printed copies of
+.bib entries, shown apart), total, flt (views_review.IssueFilter), rules,
+categories, states, severity_counts, suppressed_count, rules_href, suppress_href,
+evidence_page, sarif_href. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "_macros/diff.html.j2" as diff %}
+{% import "pages/_review.html.j2" as review %}
+
+{% macro issues_table(table_id, table_rows, filterable, run, states, rules_href, suppress_href, evidence_page) -%}
+<div class="table-wrap">
+<table class="data issues" id="{{ table_id }}" data-sortable data-keynav{% if filterable %} data-filterable{% endif %}>
+<caption class="visually-hidden">Issues, one row per finding</caption>
+<thead>
+<tr>
+<th scope="col">Severity</th>
+<th scope="col">Rule</th>
+<th scope="col">Finding</th>
+<th scope="col">Reference</th>
+<th scope="col">Location</th>
+{% if states %}<th scope="col">Baseline</th>{% endif %}
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for row in table_rows %}
+{% set issue = row.issue %}
+<tr data-severity="{{ issue.severity.value }}" data-rule="{{ issue.rule_id }}">
+<td class="nowrap" data-sort="{{ loop.index0 }}">{{ ui.severity(issue.severity) }}</td>
+<th scope="row" class="nowrap">{% if rules_href %}<a class="mono" href="{{ rules_href }}{{ issue.rule_id }}">{{ issue.rule_id }}</a>{% else %}<span class="mono">{{ issue.rule_id }}</span>{% endif %}<div class="muted">{{ issue.category | category_label }}</div></th>
+<td class="wide">{{ issue.message }}
+{% if issue.field %}<div class="muted">Field <span class="mono">{{ issue.field }}</span></div>{% endif %}
+{{ diff.issue_change(issue.original, issue.expected) -}}
+{% if issue.evidence %}<div class="muted">Evidence: {{ review.evidence(issue.evidence, run.run_id, evidence_page) }}</div>{% endif %}
+</td>
+<td>{% if row.ref %}{{ review.ref(row.ref, run.run_id) }}{% elif issue.key %}{{ ui.key(issue.key) }}{% else %}<span class="muted">document</span>{% endif %}</td>
+<td class="mono nowrap"{% if row.location %} title="{{ row.location }}"{% endif %}>{{ ui.text_or_none(row.location | display_path) }}</td>
+{% if states %}<td class="nowrap">{% if issue.baseline_state %}{{ issue.baseline_state | baseline_label }}{% else %}<span class="muted">n/a</span>{% endif %}</td>{% endif %}
+<td>{% if row.suppressed %}{{ ui.badge("neutral", "Suppressed") }}{% for s in issue.suppressions or () %}<div class="muted">{{ s.justification }}</div>{% endfor %}{% else %}Active{% if suppress_href %} <a class="nowrap" href="{{ suppress_href }}?{{ {'rule': issue.rule_id, 'identity': issue.fingerprints.identity} | urlencode }}#add-suppression" aria-label="Suppress {{ issue.rule_id }} for {{ row.ref.label if row.ref else (issue.key or 'the document') }}">Suppress</a>{% endif %}{% endif %}
+<div class="mono muted" title="Identity fingerprint">{{ issue.fingerprints.identity[:12] }}</div></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{%- endmacro %}
+
+{% block page %}
+<div class="page-title">
+<h1>Issues</h1>
+<p class="muted">
+{%- set nonzero = severity_counts | selectattr("count") | list -%}
+{%- set zero = severity_counts | rejectattr("count") | list -%}
+{% for c in nonzero %}{% if not loop.first %}, {% endif %}{{ ui.severity(c.severity) }} <strong>{{ c.count }}</strong>{% endfor %}
+{%- if nonzero and zero %}. {% endif %}
+{%- if zero %}No {{ zero | map(attribute="severity") | map("severity_label") | map("lower") | join(" or ") }} issues{% endif %}.
+{%- if suppressed_count %} {{ suppressed_count | plural("issue") }} suppressed.{% endif %}
+{%- if sarif_href %} <a href="{{ sarif_href }}">Download as SARIF</a> for code scanning tools.{% endif %}</p>
+</div>
+{% if total %}
+<form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/issues" role="search" aria-label="Filter issues">
+<div class="field">
+<label for="iss-q">Filter</label>
+<input id="iss-q" name="q" type="search" value="{{ flt.q }}" maxlength="200" placeholder="rule, message, key or file" data-filter-input="issues-table">
+</div>
+<div class="field">
+<label for="iss-severity">Severity</label>
+<select id="iss-severity" name="severity">
+<option value="">Any</option>
+{% for c in severity_counts %}
+<option value="{{ c.severity.value }}"{% if flt.severity == c.severity.value %} selected{% endif %}>{{ c.severity | severity_label }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="iss-rule">Rule</label>
+<select id="iss-rule" name="rule">
+<option value="">Any</option>
+{% for r in rules %}
+<option value="{{ r }}"{% if flt.rule == r %} selected{% endif %}>{{ r }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="field">
+<label for="iss-category">Category</label>
+<select id="iss-category" name="category">
+<option value="">Any</option>
+{% for c in categories %}
+<option value="{{ c.value }}"{% if flt.category == c.value %} selected{% endif %}>{{ c | category_label }}</option>
+{% endfor %}
+</select>
+</div>
+{% if states %}
+<div class="field">
+<label for="iss-baseline">Baseline</label>
+<select id="iss-baseline" name="baseline">
+<option value="">Any</option>
+{% for b in states %}
+<option value="{{ b.value }}"{% if flt.baseline == b.value %} selected{% endif %}>{{ b | baseline_label }}</option>
+{% endfor %}
+</select>
+</div>
+{% endif %}
+<div class="field">
+<label for="iss-suppressed">Suppression</label>
+<select id="iss-suppressed" name="suppressed">
+<option value="">Any</option>
+<option value="no"{% if flt.suppressed == "no" %} selected{% endif %}>Active only</option>
+<option value="yes"{% if flt.suppressed == "yes" %} selected{% endif %}>Suppressed only</option>
+</select>
+</div>
+<div class="actions">
+<button type="submit">Apply</button>
+{% if flt.active %}<a href="{{ run.run_id | run_url }}/issues">Clear</a>{% endif %}
+</div>
+</form>
+<p class="muted" id="issues-count" aria-live="polite" data-filter-count="issues-table">{% if flt.active %}{{ rows | length + printed_rows | length }} of {{ total }} issues match.{% else %}{{ total | plural("issue") }}, most serious first; suppressed issues last.{% endif %}{% if printed_rows %} {{ printed_rows | length }} of them, on printed copies of .bib entries, are grouped at the end.{% endif %}</p>
+{% endif %}
+{% if rows or printed_rows %}
+{% if rows %}{{ issues_table("issues-table", rows, true, run, states, rules_href, suppress_href, evidence_page) }}{% else %}{{ ui.empty("No issue of a .bib entry or of the manuscript matches.") }}{% endif %}
+{% if printed_rows %}
+<section class="section" aria-labelledby="printed-issues-title">
+<h2 id="printed-issues-title">On the printed copies of these entries</h2>
+<details class="printed-issues">
+<summary>{{ printed_rows | length | plural("finding") }} on .bbl items or PDF references that belong to a .bib entry</summary>
+<p class="help">The printed list is generated from the .bib file, so these findings usually repeat a finding of the entry, or concern a field the style does not print (a .bbl item has no DOI, for instance). Fix the .bib entry; nothing here needs a change of its own.</p>
+{{ issues_table("printed-issues-table", printed_rows, false, run, states, rules_href, suppress_href, evidence_page) }}
+</details>
+</section>
+{% endif %}
+{% elif flt.active %}
+{{ ui.empty("No issue matches the filter.") }}
+{% elif view.ran("rules") %}
+{{ ui.empty("No rule reported an issue.") }}
+{% else %}
+{{ ui.empty("The rule stage did not run for this command, so there are no issues.") }}
+{% endif %}
+{% endblock %}

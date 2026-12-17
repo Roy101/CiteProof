@@ -1,0 +1,138 @@
+{#- Run overview. Context: run (views.LoadedRun), view (ReportView), overview (web.overview.Overview:
+the numbers board, its sentence and the primary action), key_fold and other_fold (the findings
+tables), manifest, exports ((href, label) pairs). Counts are publications throughout, like the
+References page and the report. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_findings.html.j2" as findings %}
+
+{% block page %}
+<div class="page-title">
+<h1>Run {{ run.number }} of {{ run.project_name }}</h1>
+<p class="muted">{{ ui.badge(run.status.status | run_status_tone, run.status.status | run_status_label) }} {{ "Full check" if manifest.command == "check" else manifest.command }}, {{ "online" if manifest.mode.value == "online" else manifest.mode.value }}, as of <span class="mono">{{ manifest.as_of_date }}</span>, started {{ run.status.started_at | when }}.{% if not run.is_latest %} <strong>A newer run of this project exists.</strong>{% endif %}</p>
+</div>
+{% set lead %}
+<p class="lead"><strong>{{ view.publications | length | plural("publication") }}</strong> from {{ view.records | length | plural("record") }}{% if view.record_sources %} ({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for s in view.severities %}{% set n = view.severity_totals[loop.index0] %}{% if not loop.first %}, {% endif %}{{ n }} {{ s | severity_label | lower }}{{ "s" if n != 1 and s.value != "info" else "" }}{% endfor %}{% if view.suppressed_total %}; {{ view.suppressed_total }} suppressed{% endif %}.{% if view.input_problems %} <strong>{{ view.input_problems | length }} {{ "part" if view.input_problems | length == 1 else "parts" }} of the inputs could not be read.</strong>{% endif %}</p>
+{{ ui.input_problems(view.input_problems, "input-problems", (run.run_id | run_url) ~ "/diagnostics") -}}
+{% endset %}
+{% set findings_tables %}
+{{ findings.findings_table("key-findings", "Findings that matter most", key_fold, run.run_id) }}
+{{ findings.findings_table("other-findings", "Other findings", other_fold, run.run_id) }}
+{% endset %}
+{% if overview.verified %}
+{#- The run at a glance: the same figures in words (the sentence, then the counts line and the
+one primary action), the numbers board (publications by verdict, adding up to the total) and the
+findings tables. The sentence comes first in the source, so reading and focus order follow it on
+every screen; on a wide screen the board is placed in the left column. -#}
+{% set hl = overview.headline %}
+<div class="board">
+<section class="section summary" aria-labelledby="summary-title">
+{% set key_class = {"error": "headline-key", "calm": "headline-calm"}.get(hl.tone) %}
+<h2 id="summary-title" class="headline"><span{% if key_class %} class="{{ key_class }}"{% endif %}>{{ hl.key }}</span></h2>
+{% if hl.rest %}<p class="headline-rest">{{ hl.rest }}</p>{% endif %}
+{{ lead }}
+{% if overview.action %}{{ ui.primary_action([overview.action]) }}{% endif %}
+</section>
+{{ ui.numbers_board(overview.title, overview.rows, overview.total) }}
+<div class="board-findings">
+{{ findings_tables }}
+</div>
+</div>
+{% else %}
+<section class="section" aria-labelledby="summary-title">
+<h2 id="summary-title">Summary</h2>
+{{ lead }}
+{% if overview.action %}{{ ui.primary_action([overview.action]) }}{% endif %}
+{{ findings_tables }}
+</section>
+{% endif %}
+<div class="grid">
+<section class="section" aria-labelledby="verdicts-title">
+<h2 id="verdicts-title">Verdicts</h2>
+{% if view.ran("verdict") %}
+{% set nonzero = view.verdict_rows | selectattr("publications") | list %}
+{% set zero = view.verdict_rows | rejectattr("publications") | list %}
+{% set unverified_publications = view.publications | selectattr("verdict", "none") | list | length %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Publications by verdict (the most serious verdict among each publication's records)</caption>
+<thead>
+<tr><th scope="col">Verdict</th><th scope="col" class="hide-narrow">Meaning</th><th scope="col" class="num">Publications</th></tr>
+</thead>
+<tbody>
+{% for row in nonzero %}
+<tr><th scope="row"><a class="badge-link" href="{{ run.run_id | run_url }}/references?verdict={{ row.code }}">{{ ui.badge("corrected" if row.code == "VERIFIED_WITH_CORRECTIONS" else row.tone, row.label) }}</a></th><td class="muted hide-narrow">{{ row.code | verdict_meaning_code }}</td>{{ ui.num(row.publications) }}</tr>
+{% endfor %}
+{% if unverified_publications %}
+<tr><th scope="row">{{ ui.badge("neutral", "Not verified") }}</th><td class="muted hide-narrow">No verification result for this publication.</td>{{ ui.num(unverified_publications) }}</tr>
+{% endif %}
+{{ ui.none_line(zero | map(attribute="label") | list, colspan=3) }}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ ui.empty("Verification did not run for this command, so there are no verdicts.") }}
+{% endif %}
+</section>
+<section class="section" aria-labelledby="issues-title">
+<h2 id="issues-title">Issues by category</h2>
+{% if view.category_rows %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Issues by category and severity</caption>
+<thead>
+<tr><th scope="col">Category</th>{% for s in view.severities %}<th scope="col" class="num">{{ ui.severity(s) }}</th>{% endfor %}<th scope="col" class="num">Suppressed</th></tr>
+</thead>
+<tbody>
+{% for row in view.category_rows %}
+<tr><th scope="row">{{ row.category | category_label }}</th>{% for n in row.counts %}{{ ui.num(n) }}{% endfor %}{{ ui.num(row.suppressed) }}</tr>
+{% endfor %}
+</tbody>
+<tfoot>
+<tr><th scope="row">Total</th>{% for n in view.severity_totals %}{{ ui.num(n) }}{% endfor %}{{ ui.num(view.suppressed_total) }}</tr>
+</tfoot>
+</table>
+</div>
+{% else %}
+{{ ui.empty("No issues.") }}
+{% endif %}
+<h3>Compared with the baseline</h3>
+{% set suppressions_href = "/projects/" ~ (run.project_id | urlencode) ~ "/suppressions" %}
+{% if view.baseline_rows %}
+<div class="table-wrap">
+<table class="data">
+<caption class="visually-hidden">Issues by baseline state</caption>
+<thead>
+<tr><th scope="col">Baseline state</th><th scope="col" class="num">Issues</th></tr>
+</thead>
+<tbody>
+{% for row in view.baseline_rows %}
+<tr><th scope="row">{{ row.label }}</th>{{ ui.num(row.count) }}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No baseline was used for this run.</p>
+{% endif %}
+<p class="help"><a href="{{ suppressions_href }}">Suppressions and baseline</a> of this project: hide accepted findings, or take this run as the baseline.</p>
+</section>
+</div>
+{% if exports %}
+<section class="section" aria-labelledby="downloads-title">
+<h2 id="downloads-title">Downloads</h2>
+<ul class="link-list">
+{% for href, label in exports %}
+<li><a href="{{ href }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+<section class="section" aria-labelledby="run-details-title">
+<h2 id="run-details-title">Run details</h2>
+<details class="run-details">
+<summary>Show the run manifest: result hash <span class="mono">{{ manifest.result_hash[:12] }}</span>, inputs, configuration, software and data versions</summary>
+{% include "report/_manifest.html.j2" %}
+</details>
+</section>
+{% endblock %}

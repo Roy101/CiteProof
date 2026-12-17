@@ -1,0 +1,147 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alissandrakis et~al.(2018)Alissandrakis, Vial, Koukras, Buchlin, and Chane-Yook]{alissandrakis20187mst}
+C.~E. Alissandrakis, J.-C. Vial, A.~Koukras, E.~Buchlin, and M.~Chane-Yook.
+\newblock {IRIS} observations of spicules and structures near the solar limb.
+\newblock \emph{Solar Physics}, 293\penalty0 (2):\penalty0 20, 2018.
+\newblock \doi{10.1007/s11207-018-1242-4}.
+
+\bibitem[Bresler and Jiang(2023)]{bresler2023prsp}
+Guy Bresler and Tianze Jiang.
+\newblock Detection-recovery and detection-refutation gaps via reductions from planted clique, 2023.
+
+\bibitem[Burgazli et~al.(2015)Burgazli, Eingorn, and Zhuk]{burgazli2015rr37}
+Alvina Burgazli, Maxim Eingorn, and Alexander Zhuk.
+\newblock Rigorous theoretical constraint on constant negative {EoS} parameter \$\$omega \$\$ {\ensuremath{\omega}} and its effect for the late universe.
+\newblock \emph{The European Physical Journal C}, 75\penalty0 (3):\penalty0 118, 2015.
+\newblock \doi{10.1140/epjc/s-
+10052-015-3335-7}.
+
+\bibitem[Carilli and Walter(2013)]{carilli2013xgk2}
+C.L. Carilli and F.~Walter.
+\newblock Cool gas in high-redshift galaxies.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 51\penalty0 (1):\penalty0 105--161, 2013.
+\newblock \doi{10.1146/annurev-astro-082812-140951}.
+
+\bibitem[Efendiev et~al.(2013)Efendiev, Kronsbein, and Legoll]{efendiev20133ahb}
+Yalchin Efendiev, Cornelia Kronsbein, and Frederic Legoll.
+\newblock Multi-level monte carlo approaches for barycentric homogenization, 2013.
+
+\bibitem[{Ginzburg, JonathanMiller, Philipvan Craenenbroeck, JeroenTemmerman, Tanja}(2019)]{ginzburgjonathanmill2019fab6}
+{Ginzburg, JonathanMiller, Philipvan Craenenbroeck, JeroenTemmerman, Tanja}.
+\newblock \emph{The oxford handbook of ellipsis}.
+\newblock 2019.
+
+\bibitem[Gonzalez(2023)]{gonzalez20234b2c}
+Aurore Gonzalez.
+\newblock Interrogative particles in polar questions: the view from finnish and turkish.
+\newblock \emph{Glossa: a journal of general linguistics}, 8\penalty0 (1), 2023.
+\newblock \doi{10.16995/glossa.6487}.
+
+\bibitem[Haji-Ali and Tempone(2017)]{hajiali2017i4wt}
+Abdul-Lateef Haji-Ali and Ra{\'u}l Tempone.
+\newblock Multilevel and multi-index monte carlo methods for the {McKean}{\textendash}vlasov equation.
+\newblock \emph{Statistics and Computing}, 28\penalty0 (4):\penalty0 923--935, 2017.
+\newblock \doi{10.1007/s11222-017-9771-5}.
+
+\bibitem[Huang et~al.(2020)Huang, Sun, Bu, Luo, Lin, Lin, Weng, Yang, and Wu]{huang202057hm}
+Da~Huang, Mi~Sun, Yazhong Bu, Fang Luo, Cuiying Lin, Zhenyu Lin, Zuquan Weng, Fei Yang, and Decheng Wu.
+\newblock Microcapsule-embedded hydrogel patches for ultrasound responsive and enhanced transdermal delivery of diclofenac sodium.
+\newblock \emph{Journal of Materials Chemistry B}, 7\penalty0 (14):\penalty0 2330--2337, 2020.
+\newblock \doi{10.1039/c8tb02928h}.
+
+\bibitem[Lemny(2022)]{lemny202274wa}
+Stefan Lemny.
+\newblock Anouchka vasak, 1797. pour une histoire m{\'e}t{\'e}ore: Paris, anamosa, 2022.
+\newblock \emph{Revue d'histoire culturelle}, 5, 2022.
+\newblock \doi{10.4000/rhc.2183}.
+
+\bibitem[Lindoso et~al.(2018)Lindoso, Mondal, Venkateswaran, Somineni, Ballengee, Walters, et~al.]{lindoso2018kp6i}
+L~Lindoso, K~Mondal, S~Venkateswaran, HK~Somineni, C~Ballengee, TD~Walters, et~al.
+\newblock The effect of early-life environmental exposures on disease phenotype and clinical course of crohn's disease in children.
+\newblock \emph{American Journal of Gastroenterology}, 113, 2018.
+\newblock \doi{10.1038/s41395-018-0239-9}.
+
+\bibitem[Lopez-Paz and Ranzato(2017)]{lopezpaz2017zinx}
+David Lopez-Paz and Marc'Aurelio Ranzato.
+\newblock Gradient episodic memory for continual learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 30: Annual Conference on Neural Information Processing Systems 2017, December 4-9, 2017, Long Beach, CA, USA}, pages 6467--6476, 2017.
+
+\bibitem[Mackey et~al.(2013)Mackey, Tyran-Kami{\'n}ska, and Yvinec]{mackey2013y2is}
+M.~C. Mackey, M.~Tyran-Kami{\'n}ska, and R.~Yvinec.
+\newblock Dynamic behavior of stochastic gene expression models in the presence of bursting.
+\newblock \emph{SIAM Journal on Applied Mathematics}, 73\penalty0 (5):\penalty0 1830--1852, 2013.
+\newblock \doi{10.1016/s2352-4642(18)30131-7}.
+
+\bibitem[Melamed et~al.(1999)Melamed, Ugarten, Shirom, Kahana, Lerman, and Froom]{melamed1999zulf}
+Samuel Melamed, Ursula Ugarten, Arie Shirom, Luna Kahana, Yehuda Lerman, and Paul Froom.
+\newblock Chronic burnout, somatic arousal and elevated salivary cortisol levels.
+\newblock \emph{Journal of Psychosomatic Research}, 46:\penalty0 591--598, 1999.
+\newblock \doi{10.1016/s0022-3999(99)00007-0}.
+
+\bibitem[Natarajan and Short(2023)]{anon2023xqcn}
+Lucy Natarajan and Michael Short, editors.
+\newblock \emph{Engaged Urban Pedagogy}.
+\newblock UCL Press, 2023.
+\newblock ISBN 9781800081239.
+\newblock \doi{10.14324/111.9781800081239}.
+
+\bibitem[Peeters et~al.(2013)Peeters, Crosbie, Doble, and {Van Dijk}]{peeters2013jhtc}
+L.J.M. Peeters, R.S. Crosbie, R.C. Doble, and A.I.J.M. {Van Dijk}.
+\newblock Conceptual evaluation of continental land-surface model behaviour.
+\newblock \emph{Environmental Modelling \& Software}, 43:\penalty0 49--59, 2013.
+\newblock \doi{10.1016/j.envsoft.2013.01.008}.
+
+\bibitem[Ross and Robar(2023)]{anon2023kh2x}
+William~A. Ross and Elizabeth Robar, editors.
+\newblock \emph{Linguistic Theory and the Biblical Text}.
+\newblock Open Book Publishers, 2023.
+\newblock ISBN 9781805111085.
+\newblock \doi{10.11647/obp.0358}.
+
+\bibitem[Schaible and Yao(2011)]{schaible2011qmsr}
+S.~Schaible and J.~C. Yao.
+\newblock Preface.
+\newblock \emph{Journal of Global Optimization}, 53\penalty0 (1):\penalty0 1--3, 2011.
+\newblock \doi{10.1007/s10898-011-9802-2}.
+
+\bibitem[Schoen et~al.(2017)Schoen, Lucassen, Nembach, Koopmans, Silva, Back, and Shaw]{schoen2017o7pv}
+Martin A.~W. Schoen, Juriaan Lucassen, Hans~T. Nembach, Bert Koopmans, T.~J. Silva, Christian~H. Back, and Justin~M. Shaw.
+\newblock Magnetic properties in ultrathin 3d transition-metal binary alloys. {II}. experimental verification of quantitative theories of damping and spin pumping.
+\newblock \emph{Physical Review B}, 95\penalty0 (13):\penalty0 134411, 2017.
+\newblock \doi{10.1103/physrevb.95.134411}.
+
+\bibitem[{Shih, Stephanie S.Inkelas, Sharon}(2019)]{shihstephaniesinkela20195zvq}
+{Shih, Stephanie S.Inkelas, Sharon}.
+\newblock Autosegmental aims in surface-optimizing phonology.
+\newblock \emph{Linguistic Inquiry}, 50:\penalty0 137, 2019.
+\newblock \doi{10.1162/ling_a_00304}.
+
+\bibitem[Singh et~al.(2024)Singh, Adams-Tew, Johnson, Odeen, Shea, Johnson, Day, Pessin, Payne, and Joshi]{singh2024336p}
+Amanpreet Singh, Samuel Adams-Tew, Sara Johnson, Henrik Odeen, Jill Shea, Audrey Johnson, Lorena Day, Alissa Pessin, Allison Payne, and Sarang Joshi.
+\newblock Treatment efficacy prediction of focused ultrasound therapies using multi-parametric magnetic resonance imaging.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 190--199. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031733758.
+\newblock \doi{10.1007/978-3-031-73376-5_18}.
+
+\bibitem[Tierney and Nelson(2009)]{tierney2009gcbx}
+A.L. Tierney and C.A. Nelson.
+\newblock Brain development and the role of experience in the early years.
+\newblock \emph{Zero to three}, 30:\penalty0 9--13, 2009.
+
+\bibitem[Wu et~al.(2020)Wu, Yang, and Shen]{wu2020a4j5}
+Weiqiang Wu, Jing Yang, and Cong Shen.
+\newblock Stochastic linear contextual bandits with diverse contexts, 2020.
+
+\bibitem[Zhou et~al.(2024)Zhou, Jiang, and Liu]{zhou2024nw2p}
+Yikai Zhou, Jingyang Jiang, and Haitao Liu.
+\newblock Modifying language for a higher goal: Investigating quantitative features of apple{\textquoteright}s launch event speech from 2016 to 2022.
+\newblock \emph{Journal of Quantitative Linguistics}, 31\penalty0 (2):\penalty0 139--160, 2024.
+\newblock \doi{10.1080/09296177.2024.2345969}.
+
+\end{thebibliography}

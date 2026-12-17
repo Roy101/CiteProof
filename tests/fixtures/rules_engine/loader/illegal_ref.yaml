@@ -1,0 +1,11 @@
+rules:
+  - id: ACME-META-001
+    name: acme-rule
+    description: A rule.
+    category: metadata
+    severity: warning
+    message: "Entry ${key}."
+    conditions:
+      exists: entry.nosuchfield
+    applicable_formats: [bibtex]
+    version: "1.0.0"

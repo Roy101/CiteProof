@@ -1,0 +1,159 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Banerjee et~al.(2017)Banerjee, Char, and Mondal]{banerjee2017qbsg}
+Anirban Banerjee, Arnab Char, and Bibhash Mondal.
+\newblock Spectra of general hypergraphs.
+\newblock \emph{Linear Algebra and its Applications}, 518:\penalty0 14--30, 2017.
+\newblock \doi{10.48550/arxiv.1601.02136}.
+
+\bibitem[Brown et~al.(2007)Brown, Pax{\'e}us, F{\"o}rlin, and Larsson]{brown2007m3yu}
+Jeffrey~N. Brown, Nicklas Pax{\'e}us, Lars F{\"o}rlin, and D.G.~Joakim Larsson.
+\newblock Variations in bioconcentration of human pharmaceuticals from sewage effluents into fish blood plasma.
+\newblock \emph{Environmental Toxicology and Pharmacology}, 24\penalty0 (3):\penalty0 267--274, 2007.
+\newblock \doi{10.1016/j.etap.2007.06.005}.
+
+\bibitem[Caselle et~al.(2018)Caselle, Nada, and Panero]{caselle2018clzq}
+Michele Caselle, Alessandro Nada, and Marco Panero.
+\newblock {QCD} thermodynamics from lattice calculations with nonequilibrium methods: The {SU}(3) equation of state.
+\newblock \emph{Physical Review D}, 98\penalty0 (5):\penalty0 054513, 2018.
+\newblock \doi{10.1103/physrevd.98.054513}.
+
+\bibitem[{Churchward C. Maxwell}(1953)]{churchwardcmaxwell1953hnzw}
+{Churchward C. Maxwell}.
+\newblock \emph{Tongan grammar}.
+\newblock 1953.
+
+\bibitem[Dai et~al.(2021)Dai, Xu, Hofmann, and Williams]{dai20216bh7}
+Siyu Dai, Wei Xu, Andreas Hofmann, and Brian Williams.
+\newblock An empowerment-based solution to robotic manipulation tasks with sparse rewards.
+\newblock In \emph{Robotics: Science and Systems XVII}. Robotics: Science and Systems Foundation, 2021.
+\newblock \doi{10.15607/rss.2021.xvii.001}.
+
+\bibitem[{De Luca} et~al.(2018){De Luca}, Mitridate, Redi, Smirnov, and Strumia]{deluca2018jm6g}
+Valerio {De Luca}, Andrea Mitridate, Michele Redi, Juri Smirnov, and Alessandro Strumia.
+\newblock Colored dark matter, 2018.
+
+\bibitem[Dupuis et~al.(2014)Dupuis, Freidel, and Girelli]{dupuis2014wdbt}
+Ma{\"\i}t{\'e} Dupuis, Laurent Freidel, and Florian Girelli.
+\newblock Discretization of 3d gravity in different polarizations.
+\newblock \emph{Physical Review D}, 89\penalty0 (9):\penalty0 095002, 2014.
+\newblock \doi{10.1103/physrevd.89.095002}.
+
+\bibitem[Fadili and Starck(2009)]{fadili2009dvqw}
+M.J. Fadili and J.-L. Starck.
+\newblock Automatic 2d/3d {ToF} image fusion using the intrinsic dimension.
+\newblock In \emph{2009 16th IEEE International Conference on Image Processing (ICIP)}, pages 1461--1464. IEEE, 2009.
+
+\bibitem[Faina(2013)]{faina2013zj4k}
+Giorgio Faina.
+\newblock Preface.
+\newblock \emph{Electronic Notes in Discrete Mathematics}, 40:\penalty0 1--2, 2013.
+\newblock \doi{10.1016/j.endm.2013.05.001}.
+
+\bibitem[Granger et~al.(2015)Granger, Kollias, and Lisitsa]{granger2015ot6y}
+Robert Granger, John~G. Kollias, and Alexei Lisitsa.
+\newblock An economic production quantity model for web context.
+\newblock \emph{International Journal of E-Entrepreneurship and Innovation}, 2\penalty0 (12):\penalty0 3--25, 2015.
+
+\bibitem[Grolleau(1999)]{grolleau1999ibt6}
+Emmanuel Grolleau.
+\newblock \emph{Ordonnancement temps reel hors-ligne optimal a laide de reseaux de Petri en environnement monoprocesseur et multiprocesseur Optimal off-line exhaustive scheduling using Petri nets in uniprocessor and multiprocessor architectures}.
+\newblock PhD thesis, University of Poitiers, France, 1999.
+
+\bibitem[Haroldson and Ballard(2020)]{haroldson2020fvxh}
+Rachelle Haroldson and Dave Ballard.
+\newblock Alignment and representation in computer science: an analysis of picture books and graphic novels for k-8 students.
+\newblock \emph{Computer Science Education}, 31\penalty0 (1):\penalty0 4--29, 2020.
+\newblock \doi{10.1080/08993408.2020.1779520}.
+
+\bibitem[Huang et~al.(2019)Huang, Wang, and Kneip]{huang20196a7i}
+Kun Huang, Yifu Wang, and Laurent Kneip.
+\newblock Motion estimation of non-holonomic ground vehicles from a single feature correspondence measured over n views.
+\newblock In \emph{2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 12698--12707. IEEE, 2019.
+\newblock \doi{10.1109/cvpr.2019.01299}.
+
+\bibitem[Kriebel(1969)]{kriebel19695v6e}
+Charles~H. Kriebel.
+\newblock Book reviews.
+\newblock \emph{Data Base}, 1\penalty0 (4):\penalty0 15--16, 1969.
+
+\bibitem[K{\"u}rk{\c{c}}{\"u}o{\u{g}}lu(2012)]{kurkcuoglu20122ly7}
+Se{\c{c}}kin K{\"u}rk{\c{c}}{\"u}o{\u{g}}lu.
+\newblock Equivariant reduction ofu(4)gauge theory {overSF2}{\texttimes}{SF2and} the emergent vortices.
+\newblock \emph{Physical Review D}, 85\penalty0 (10):\penalty0 105004, 2012.
+\newblock \doi{10.1103/physrevd.85.105004}.
+
+\bibitem[Li(2015)]{li2015kqxk}
+Yi~Li.
+\newblock Exact results for itinerant ferromagnetism in at2g-orbital system on cubic and square lattices.
+\newblock \emph{Physical Review B}, 91\penalty0 (11):\penalty0 115122, 2015.
+\newblock \doi{10.1103/physrevb.91.115122}.
+
+\bibitem[Lian et~al.(2019)Lian, Wu, Luo, Lv, Liao, Li, Rainey, Hall, and Ran]{lian2019osw5}
+Yiyao Lian, Shuyu Wu, Li~Luo, Bin Lv, Qiaohong Liao, Zhongjie Li, Jeanette~J. Rainey, Aron~J. Hall, and Lu~Ran.
+\newblock Epidemiology of norovirus outbreaks reported to the public health emergency event surveillance system, china, 2014{\textendash}2017.
+\newblock \emph{Viruses}, 11\penalty0 (4):\penalty0 E342, 2019.
+\newblock \doi{10.3390/v11040342}.
+
+\bibitem[Massa(2014)]{massa2014wjcl}
+Francesco Massa.
+\newblock Philippe rousseau, rossella saetta cottone ({\'e}d.), diego lanza, lecteur des {\oe}uvres de l{\textquoteright}antiquit{\'e}. po{\'e}sie, philosophie, histoire de la philologie.
+\newblock \emph{Anabases}, 20:\penalty0 437--439, 2014.
+\newblock \doi{10.4000/anabases.5172}.
+
+\bibitem[Pyrgelis et~al.(2016)Pyrgelis, {De Cristofaro}, and Ross]{pyrgelis2016lhqk}
+Apostolos Pyrgelis, Emiliano {De Cristofaro}, and Gordon~J. Ross.
+\newblock Privacy-friendly mobility analytics using aggregate location data.
+\newblock In \emph{Proceedings of the 24th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems}, pages 1--10. ACM, 2016.
+\newblock \doi{10.48550/arxiv.1609.06582}.
+
+\bibitem[Reisz et~al.(2021)Reisz, Siegel, and Duschinsky]{reisz2021xxc7}
+Samantha Reisz, Daniel~J Siegel, and Robbie Duschinsky.
+\newblock Disorganized attachment and defense: exploring john bowlby{\textquoteright}s reflections.
+\newblock \emph{Attachment \& Human Development}, 20\penalty0 (2):\penalty0 107--134, 2021.
+\newblock \doi{10.1080/14616734.2017.1380055}.
+
+\bibitem[Vaibhav(2023)]{vaibhav2023357v}
+Vishal Vaibhav.
+\newblock Corrigendum to {\textquotedblleft}discrete darboux transformation for ablowitz-ladik systems derived from numerical discretization of zakharov-shabat scattering problem{\textquotedblright} [commun nonlinear sci numer simulat 82 (2020) 105056].
+\newblock \emph{Communications in Nonlinear Science and Numerical Simulation}, 127:\penalty0 107580, 2023.
+\newblock \doi{10.1016/j.cnsns.2023.107580}.
+
+\bibitem[Viaggiu(2017)]{viaggiu20172f7p}
+Stefano Viaggiu.
+\newblock Axial and polar gravitational wave equations in a de sitter expanding universe by laplace transform.
+\newblock \emph{Classical and Quantum Gravity}, 34\penalty0 (3):\penalty0 035018, 2017.
+\newblock \doi{10.1088/1361-6382/aa5570}.
+
+\bibitem[{Voeltz F. K. Erhard Kilian-Hatz Christa}(2017)]{voeltzfkerhardkilian2017j7cb}
+{Voeltz F. K. Erhard Kilian-Hatz Christa}.
+\newblock \emph{Wallenstein: A Dramatic Poem}.
+\newblock Hogarth, 2017.
+\newblock ISBN 9781783742639.
+\newblock \doi{10.11647/obp.0101}.
+
+\bibitem[Wang et~al.(2017)Wang, Yan, and Meng]{wang2017iwkc}
+Deng Wang, Yang-Jie Yan, and Xin-He Meng.
+\newblock Heavy quarkonium production at collider energies: Factorization and evolution.
+\newblock \emph{The European Physical Journal C}, 77\penalty0 (4):\penalty0 263, 2017.
+
+\bibitem[Wang and Scott(2022)]{wang2022xfst}
+Yutong Wang and Clayton~D. Scott.
+\newblock Consistent interpolating ensembles via the manifold-hilbert kernel, 2022.
+
+\bibitem[Yang et~al.(2025)Yang, Zhang, Liang, Lu, Chen, and Li]{yang20255z26}
+Yuxuan Yang, Dalin Zhang, Yuxuan Liang, Hua Lu, Gang Chen, and Huan Li.
+\newblock Not all data are good labels: On the self-supervised labeling for time series forecasting, 2025.
+
+\bibitem[Yanovsky et~al.(2023)Yanovsky, Tanner, and Akins]{yanovsky2023cqcf}
+Igor Yanovsky, Alan Tanner, and Alex Akins.
+\newblock Reconstruction of {ICE} sheet temperature maps using a sparsity-based image deconvolution method.
+\newblock In \emph{IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium}, pages 5661--5664. IEEE, 2023.
+\newblock \doi{10.1109/igarss52108.2023.10283184}.
+
+\end{thebibliography}

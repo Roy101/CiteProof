@@ -1,0 +1,29 @@
+{
+  "engine": "pandoc",
+  "engine_version": "3.9",
+  "entries": [
+    {
+      "key": "goedel2020",
+      "label": null,
+      "markup": "Gödel, Kurt, José Müller, and Seán O’Brien. <span>“On <span class=\"nocase\">B</span>ayesian Inference for Sorting &amp; Search.”</span> <em>Journal of Machine Learning Research</em> 21, no. 4 (2020): 101–15. https://doi.org/10.1007/978-3-030-00000-0_7.",
+      "text": "Gödel, Kurt, José Müller, and Seán O’Brien. “On Bayesian Inference for Sorting & Search.” Journal of Machine Learning Research 21, no. 4 (2020): 101–15. https://doi.org/10.1007/978-3-030-00000-0_7."
+    },
+    {
+      "key": "knuth1984",
+      "label": null,
+      "markup": "Knuth, Donald E. <em>The TeXbook</em>. Addison-Wesley, 1984.",
+      "text": "Knuth, Donald E. The TeXbook. Addison-Wesley, 1984."
+    },
+    {
+      "key": "vaswani2017",
+      "label": null,
+      "markup": "Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. <span>“Attention Is All You Need.”</span> <em>Advances in Neural Information Processing Systems</em> (Red Hook, NY) 30 (2017): 5998–6008.",
+      "text": "Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. “Attention Is All You Need.” Advances in Neural Information Processing Systems (Red Hook, NY) 30 (2017): 5998–6008."
+    }
+  ],
+  "findings": [],
+  "status": "ok",
+  "style": "chicago-notes-bibliography",
+  "style_sha256": "4b6be4bceaf8f3c31b49331c9f9e38c977f666d6ab80e19a2ac8482c7511abeb",
+  "suppressed_categories": []
+}

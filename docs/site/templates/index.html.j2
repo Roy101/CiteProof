@@ -1,0 +1,110 @@
+{#- Landing page. -#}
+{% extends "templates/base.html.j2" %}
+{% block content %}
+<div class="landing">
+<section class="intro" aria-labelledby="intro-title">
+<h1 id="intro-title">Free reference checker for BibTeX, LaTeX and PDF</h1>
+<p class="lead">Check every reference in your paper before you submit it. CiteProof reads your bibliography (<code>.bib</code>), your LaTeX source (<code>.tex</code>, <code>.aux</code>, <code>.bcf</code>, <code>.bbl</code>) or the PDF of your paper, and checks each reference against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction Watch. It is free and open source (MIT licence), rule-based with no AI, and private: CiteProof never sends your manuscript to a registry or to us.</p>
+<div class="actions" role="group" aria-label="Ways to use CiteProof">
+{% if has_browser %}
+<a class="button primary" href="{{ browser_href }}">Open in browser</a>
+{% endif %}
+<a class="button" href="quick-start.html#desktop-app">Download the desktop app</a>
+<a class="button" href="quick-start.html#docker">Run with Docker</a>
+<a class="button" href="quick-start.html#python-package">Install with pip, pipx or uv</a>
+</div>
+{% if not has_browser %}
+<p class="notice">The browser edition is not part of this build of the website. Use the desktop app, Docker or the Python package; all of them give the same results.</p>
+{% endif %}
+</section>
+
+<section class="section" aria-labelledby="what-title">
+<h2 id="what-title">What it tells you</h2>
+<ul class="checklist">
+<li>which references are <strong>verified</strong>, which have <strong>wrong or missing details</strong> (authors, year, title, venue, pages, DOI), and which <strong>could not be found</strong> and need a closer look;</li>
+<li>which cited works have been <strong>retracted</strong> or corrected;</li>
+<li><strong>duplicates</strong> in your bibliography, and <strong>citations</strong> that point nowhere or are never used;</li>
+<li>whether your reference list matches the <strong>citation style</strong> you chose;</li>
+<li>the exact <strong>BibTeX corrections</strong>, each backed by the registry record it came from.</li>
+</ul>
+<p>Results come as an HTML report you can open in any browser, plus JSON, CSV, SARIF and corrected BibTeX files. CiteProof never changes your files: corrections are written to copies, and you decide what to apply.</p>
+</section>
+
+<section class="section" aria-labelledby="fake-title">
+<h2 id="fake-title">Fake or hallucinated citations</h2>
+<p>Automatic text generators can invent references that look right but do not exist (often called hallucinated citations), and copied entries can mix the authors of one paper with the title of another. CiteProof looks each reference up by its DOI and by its title, authors and year, and reports what the registries say: a DOI that belongs to a different work, details taken from two different papers, or a work that no registry knows.</p>
+<p>It is careful in the other direction too. Many real works (books, theses, reports, software, older papers) are missing from the registries, so a reference that was not found is reported as <em>unverified</em>, not as fake. Only strong evidence from at least two independent kinds of check leads to <em>likely fabricated</em>, and the report shows that evidence. A human makes the final call; CiteProof tells you where to look. <a href="faq.html#why-is-a-reference-unverified-but-not-called-fabricated">How the verdicts are decided</a>.</p>
+</section>
+
+<section class="section" aria-labelledby="promise-title">
+<h2 id="promise-title">What CiteProof promises</h2>
+<div class="grid">
+<div class="panel">
+<h3>No AI, no guessing</h3>
+<p>Fixed, documented rules only. There is no machine learning, no language model and no generated text anywhere in CiteProof. Every correction comes from a registry record; nothing is invented. <a href="rules.html">Every rule</a> is published.</p>
+</div>
+<div class="panel">
+<h3>Same input, same answer</h3>
+<p>The same files, settings and recorded evidence give the same result, byte for byte, on Windows, macOS and Linux, in Docker and in the browser. Each run carries a <code>result_hash</code> that proves it.</p>
+</div>
+<div class="panel">
+<h3>Fair to your references</h3>
+<p>A reference that a search did not find is never called fake. A registry that is down or slow counts as unavailable, not as "not found". <a href="faq.html#why-is-a-reference-unverified-but-not-called-fabricated">Why unverified is not fabricated</a>.</p>
+</div>
+<div class="panel">
+<h3>Private</h3>
+<p>Your manuscript stays on your computer. Only a DOI or other public identifier, or a title with author surnames and a year, is sent to a registry. The command line, desktop app, Docker image and REST API never send usage data and need no sign-up. <a href="privacy.html">What is sent, and to whom</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="ways-title">
+<h2 id="ways-title">Four ways to use it</h2>
+<p>Pick whichever suits you; they give the same results for the same files, settings and evidence.</p>
+<div class="table-wrap">
+<table class="editions">
+<thead>
+<tr>
+<th scope="col">Edition</th>
+<th scope="col">Install</th>
+<th scope="col">Systems</th>
+<th scope="col">BibTeX <code>.bst</code> rendering</th>
+<th scope="col">Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Browser edition</th>
+<td data-label="Install">nothing; runs inside your browser, files never leave it</td>
+<td data-label="Systems">any up-to-date browser</td>
+<td data-label="BibTeX .bst rendering">unavailable (needs TeX)</td>
+<td data-label="Start here">{% if has_browser %}<a href="{{ browser_href }}">Open in browser</a>{% else %}<a href="quick-start.html#browser-edition">Browser edition</a>{% endif %}</td>
+</tr>
+<tr>
+<th scope="row">Desktop app</th>
+<td data-label="Install">download, unpack and double-click; no Python needed</td>
+<td data-label="Systems">Windows, macOS, Linux</td>
+<td data-label="BibTeX .bst rendering">with a TeX installation</td>
+<td data-label="Start here"><a href="quick-start.html#desktop-app">Desktop app</a></td>
+</tr>
+<tr>
+<th scope="row">Docker</th>
+<td data-label="Install">one command; TeX Live, sandbox and pandoc included</td>
+<td data-label="Systems">anywhere Docker runs</td>
+<td data-label="BibTeX .bst rendering">included</td>
+<td data-label="Start here"><a href="quick-start.html#docker">Docker</a></td>
+</tr>
+<tr>
+<th scope="row">Python package</th>
+<td data-label="Install"><code>pipx install citeproof</code> or <code>uv tool install citeproof</code></td>
+<td data-label="Systems">Windows, macOS, Linux (Python 3.12 or newer)</td>
+<td data-label="BibTeX .bst rendering">with a TeX installation</td>
+<td data-label="Start here"><a href="quick-start.html#python-package">Python package</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Continuous integration: <a href="ci.html">upload SARIF results to GitHub code scanning and fail a build on new errors</a>.</p>
+</section>
+</div>
+{% endblock %}

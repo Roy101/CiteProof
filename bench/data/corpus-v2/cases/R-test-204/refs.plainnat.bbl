@@ -1,0 +1,192 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bentley et~al.(2014)Bentley, Hoyt, Velazquez, and Orellana]{bentley20146qyo}
+R.~K. Bentley, B.~Hoyt, X.~A. Velazquez, and M.~W. Orellana.
+\newblock Association of dietary fibre intake with postoperative delirium among adolescents.
+\newblock \emph{World Journal of Biological Chemistry}, 5\penalty0 (9):\penalty0 457--480, 2014.
+\newblock \doi{10.4331/wjbc.v5.i4.489}.
+
+\bibitem[Bonde(2008)]{bonde2008dt2e}
+J~P~E Bonde.
+\newblock Psychosocial factors at work and risk of depression: a systematic review of the epidemiological evidence.
+\newblock \emph{Occupational and Environmental Medicine}, 65:\penalty0 438--445, 2008.
+\newblock \doi{10.1136/oem.2007.038430}.
+
+\bibitem[B{\"u}ttner(2015)]{buttner2015cawt}
+Kai~M B{\"u}ttner.
+\newblock \emph{Die Notwendigkeit der Mathematik und die Autonomie der Sprache: zu Wittgensteins Philosophie der Mathematik}.
+\newblock PhD thesis, University of Zurich, 2015.
+
+\bibitem[Buwalda et~al.(2014)Buwalda, Boere, Dijkstra, Feijen, Vermonden, and Hennink]{buwalda2014g4ps}
+Sytze~J. Buwalda, Kristel~W.M. Boere, Pieter~J. Dijkstra, Jan Feijen, Tina Vermonden, and Wim~E. Hennink.
+\newblock Hydrogels in a historical perspective: From simple networks to smart materials.
+\newblock \emph{Journal of Controlled Release}, 190:\penalty0 254--273, 2014.
+\newblock \doi{10.1016/j.jconrel.2014.03.052}.
+
+\bibitem[Chen et~al.(2015)Chen, Tang, Zhang, Hu, and Liu]{chen2015hfph}
+Shasha Chen, Zheng Tang, Haitao Zhang, Weixin Hu, and Zhihong Liu.
+\newblock Prediction of renal outcomes in patients with crescentic lupus nephritis.
+\newblock \emph{The American Journal of the Medical Sciences}, 349:\penalty0 298--305, 2015.
+\newblock \doi{10.1097/maj.0000000000000399}.
+
+\bibitem[{Chomsky, Noam}(1988)]{chomskynoam1988ukpc}
+{Chomsky, Noam}.
+\newblock \emph{Lectures on government and binding}.
+\newblock 1988.
+
+\bibitem[Dahl et~al.(2015)Dahl, Chung, and Knox]{dahl2015ulng}
+M.~Dahl, V.~D. Chung, and H.~Knox.
+\newblock Frustrated gravitational lensing in ultracold fermi gases.
+\newblock \emph{Vacuum}, 126\penalty0 (3):\penalty0 55--73, 2015.
+
+\bibitem[Degala et~al.(2024)Degala, Tewari, Kamra, Kasiviswanathan, and Pandey]{degala20245qlk}
+Sajal Kumar~Babu Degala, Ravi~Prakash Tewari, Pankaj Kamra, Uvanesh Kasiviswanathan, and Ramesh Pandey.
+\newblock Segmentation and estimation of fetal biometric parameters using an attention gate double u-net with guided decoder architecture.
+\newblock \emph{Computers in Biology and Medicine}, 180:\penalty0 109000, 2024.
+\newblock \doi{10.1016/j.compbiomed.2024.109000}.
+
+\bibitem[Delgado et~al.(2000)Delgado, S{\'a}nchez, and Vila]{delgado2000yq6b}
+Miguel Delgado, Daniel S{\'a}nchez, and Maria~Amparo Vila.
+\newblock Fuzzy cardinality based evaluation of quantified sentences.
+\newblock \emph{International Journal of Approximate Reasoning}, 23\penalty0 (1):\penalty0 23--66, 2000.
+\newblock \doi{10.1016/s0888-613x(99)00030-4}.
+
+\bibitem[Fieldsend and Wagner(2024)]{fieldsend2024qsmy}
+Jonathan Fieldsend and Markus Wagner.
+\newblock Introduction to the {\textquotedblleft}best of {GECCO} 2022{\textquotedblright} special issue: Part {II}.
+\newblock \emph{ACM Transactions on Evolutionary Learning and Optimization}, 4\penalty0 (2):\penalty0 1--2, 2024.
+\newblock \doi{10.1145/3665797}.
+
+\bibitem[Hassan et~al.(2018)Hassan, Mostafa, Ismail, and Soliman]{hassan20183poz}
+Ali~H. Hassan, Hassan Mostafa, Yehea Ismail, and Ahmed~M. Soliman.
+\newblock A scalable framework for log parsing in edge clusters.
+\newblock \emph{Journal of Low Power Electronics}, 14\penalty0 (1):\penalty0 129--139, 2018.
+\newblock \doi{10.1166/jolpe.2018.6727}.
+
+\bibitem[Kong et~al.(2020)Kong, Kim, and Bae]{kong2020bu2i}
+Jungil Kong, Jaehyeon Kim, and Jaekyoung Bae.
+\newblock {HiFi}-{GAN}: Generative adversarial networks for efficient and high fidelity speech synthesis, 2020.
+
+\bibitem[Lewis(2021)]{lewis2021kmhh}
+Katherine~J. Lewis.
+\newblock {\textquoteleft}i{\textquoteright}m not responsible for the man you are!{\textquoteright}.
+\newblock In \emph{Playing the Crusades}, pages 30--52. Routledge, 2021.
+\newblock ISBN 9780429293269.
+\newblock \doi{10.4324/97804292-
+93269-3}.
+
+\bibitem[Lin et~al.(2014)Lin, Hauer, and {Caldeira Balkest{\r{a}}hl}]{lin2014yyr5}
+H.~Lin, J{\"u}rgen Hauer, and L.~{Caldeira Balkest{\r{a}}hl}.
+\newblock Density functional study of neutrino oscillations near the critical point.
+\newblock \emph{Boundary-Layer Meteorology}, 155\penalty0 (11):\penalty0 73--83, 2014.
+\newblock \doi{10.1007/s10546-053-2586-8}.
+
+\bibitem[Maigne(2023)]{maigne2023zlbi}
+Pierre Maigne.
+\newblock deciphering the beliefs embedded in the design of megalithic constructions.
+\newblock Technical report, Zenodo, 2023.
+
+\bibitem[Mart{\'\i}nez-Pi{\~n}eiro(2021)]{martinezpineiro20216lei}
+Ana~B. Mart{\'\i}nez-Pi{\~n}eiro.
+\newblock Investigadoras da noite: publicaci{\'o}ns sobre astronom{\'\i}a e astrof{\'\i}sica, 1991-2020.
+\newblock Technical report, Zenodo, 2021.
+
+\bibitem[Morgan et~al.(2002)Morgan, Cho, Hazlett, Coric, and Morgan]{morgan2002fzns}
+CA~Morgan, T~Cho, G~Hazlett, V~Coric, and J.~Morgan.
+\newblock The impact of burnout on human physiology and on operational performance: a prospective study of soldiers enrolled in the combat diver qualification course.
+\newblock \emph{The Yale journal of biology and medicine}, 75:\penalty0 199--205, 2002.
+
+\bibitem[{Nelson CA 3rd} and Tierney(2009)]{nelsonca3rd2009okfe}
+{Nelson CA 3rd} and A~L Tierney.
+\newblock Brain development and the role of experience in the early years.
+\newblock \emph{Zero to three}, 30\penalty0 (2):\penalty0 9--13, 2009.
+
+\bibitem[Oviedo-Casado et~al.(2020)Oviedo-Casado, {\v{S}}anda, Hauer, and Prior]{oviedocasado2020yfvn}
+Santiago Oviedo-Casado, Franti{\v{s}}ek {\v{S}}anda, J{\"u}rgen Hauer, and Javier Prior.
+\newblock Magnetic pulses enable multidimensional optical spectroscopy of dark states.
+\newblock \emph{The Journal of Chemical Physics}, 152\penalty0 (8):\penalty0 084201, 2020.
+\newblock \doi{10.1063/1.5139409}.
+
+\bibitem[Patel et~al.(2016)Patel, Nguyen, and Baraniuk]{patel2016yyy5}
+Ankit~B. Patel, Tan Nguyen, and Richard~G. Baraniuk.
+\newblock A probabilistic framework for deep learning, 2016.
+
+\bibitem[Peng et~al.(2011)Peng, Yang, Tseng, and Hor]{peng20112wyi}
+Yung-Hsing Peng, Chang-Biau Yang, Chiou-Ting Tseng, and Chiou-Yi Hor.
+\newblock The indexing for one-dimensional proportionally-scaled strings.
+\newblock \emph{Information Processing Letters}, 111\penalty0 (7):\penalty0 318--322, 2011.
+\newblock \doi{10.1016/j.ipl.2010.12.001}.
+
+\bibitem[Peyroles(2025)]{peyroles20255ys3}
+Aurore Peyroles.
+\newblock Against political literature: What's next?
+\newblock \emph{Open Library of Humanities}, 11\penalty0 (1), 2025.
+\newblock \doi{10.16995/-
+olh.17997}.
+
+\bibitem[{Phillips, Tom}(2005)]{phillipstom2005vzdd}
+{Phillips, Tom}.
+\newblock \emph{A Humument: A Treated Victorian Novel}.
+\newblock 2005.
+
+\bibitem[Safdar and Saadeldin(2025)]{safdar2025owms}
+Aon Safdar and Mohamed Saadeldin.
+\newblock {CoMViT}: An efficient vision backbone for supervised classification in medical imaging, 2025.
+
+\bibitem[Scott et~al.(2001)Scott, Dunn, and Goa]{scott2001w3lk}
+Lesley~J. Scott, Christopher~J. Dunn, and Karen~L. Goa.
+\newblock Calcipotriol ointment: A review of its use in the management of psoriasis.
+\newblock \emph{American Journal of Clinical Dermatology}, 2\penalty0 (2):\penalty0 95--120, 2001.
+\newblock \doi{10.2165/00128071-200102020-00009}.
+
+\bibitem[Shevtsova(2014)]{shevtsova2014ftwn}
+Irina Shevtsova.
+\newblock On the accuracy of the approximation of the complex exponent by the first terms of its taylor expansion with applications.
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 418\penalty0 (1):\penalty0 185--210, 2014.
+\newblock \doi{10.1016/j.jmaa.2014.03.075}.
+
+\bibitem[{St. John}(1998)]{stjohn1998pcwb}
+Elke {St. John}.
+\newblock Teaching, typing, talking two case studies.
+\newblock In \emph{CALL, Culture and the Language Curriculum}, pages 102--109. Springer London, 1998.
+\newblock ISBN 9783540761921.
+\newblock \doi{10.1007/978-1-4471-1536-6_8}.
+
+\bibitem[Street et~al.(2024)Street, Sheppard, and Harding]{street2024vxmy}
+U.~Street, V.~Sheppard, and I.~Y. Harding.
+\newblock Reduced sleep duration and hospital readmission in rural communities: a systematic review.
+\newblock \emph{Chang Gung medical journal}, 34\penalty0 (9):\penalty0 187--196, 2024.
+
+\bibitem[Sullivan(2024)]{sullivan2024ub4w}
+Emma Sullivan.
+\newblock Tim renkow{\textquoteright}s jerk: Cringe comedy, disability and political correctness.
+\newblock \emph{Open Library of Humanities}, 10\penalty0 (2), 2024.
+\newblock \doi{10.16995/olh.16348}.
+
+\bibitem[{Taylor, S}(2024)]{taylors20244cti}
+{Taylor, S}.
+\newblock \emph{Mathematics in Postmodern American Fiction}.
+\newblock Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031486708.
+\newblock \doi{10.1007/978-3-031-48671-5}.
+
+\bibitem[Yan et~al.(2018)Yan, Yang, Xue, Mei, Kong, Wang, and Li]{yan2018apr2}
+X.~L. Yan, L.~H. Yang, Z.~K. Xue, Z.~X. Mei, D.~F. Kong, J.~C. Wang, and Q.~L. Li.
+\newblock Simultaneous observation of a flux rope eruption and magnetic reconnection during an x-class solar flare.
+\newblock \emph{The Astrophysical Journal Letters}, 853\penalty0 (1):\penalty0 L18, 2018.
+\newblock \doi{10.3847/2-
+041-8213/aaa6c2}.
+
+\bibitem[Zhang et~al.(2022)Zhang, Sun, Pan, and Lam]{zhang20227ucz}
+Linchuang Zhang, Yonghui Sun, Yingnan Pan, and Hak-Keung Lam.
+\newblock Reduced-order fault detection filter design for fuzzy semi-markov jump systems with partly unknown transition rates.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics: Systems}, 52\penalty0 (12):\penalty0 7702--7713, 2022.
+\newblock \doi{10.1109/tsmc.2022.31-
+63719}.
+
+\end{thebibliography}

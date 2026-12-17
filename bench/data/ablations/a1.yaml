@@ -1,0 +1,5 @@
+ablation: A1
+title: Matching algorithm
+variants: {prefix: a1-}
+select: {splits: [test], tracks: [bib]}
+readouts: [identity_precision_strict, identity_recall_strict, identity_f05_strict, far, fvr, hybrid_recall, fabricated_recall]

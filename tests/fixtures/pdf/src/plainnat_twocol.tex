@@ -1,0 +1,30 @@
+% Author-year natbib with plainnat.bst in two columns, with hyperref. DOIs are typeset with
+% \url so that long DOIs break across lines in the narrow columns.
+\documentclass[twocolumn,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage[authoryear,round]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+\title{Author-Year Citations in Two Columns}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+\citet{vaswani2017attention} introduced the Transformer, and \citet{devlin2019bert}
+pre-trained it. Residual learning \citep{he2016deep} and optimisation
+\citep{kingma2015adam} are standard; alignment was proposed by \citet{bahdanau2015neural}.
+Several surveys exist \citep{lecun2015deep,jumper2021highly}. Earlier work includes
+\citet{hochreiter1997long} and \citet{shannon1948mathematical}; record linkage goes back to
+\citet{fellegi1969theory}. See also \citet{ioannidis2005why} and \citep[p.~3]{wilkinson2016fair}.
+\lipsum[1-4]
+\section{Discussion}
+As \citet{he2016deep} show, depth helps. \citet{mueller2020robust} and \citet{nguyen2018accent}
+study names with diacritics. Typesetting follows \citet{lamport1994latex}.
+\lipsum[5-8]
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

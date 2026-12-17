@@ -1,0 +1,274 @@
+"""Jinja2 filters of the web UI.
+
+The web pages use the same filters as the static HTML report (:data:`citeproof.report.html_report.FILTERS`:
+severity and verdict labels and tones, category labels, locations, anchors) plus a few that only
+make sense on a server:
+
+* ``web_href(ref, run_id)``: turns a link of the static report (``#ref-...`` for a record,
+  ``#dup-...`` for a duplicate group) into the URL of the matching web page.
+* ``record_url(record_id, run_id)`` / ``run_url(run_id)``: page URLs.
+* ``when(dt)``: a UTC timestamp as ``2026-12-11 09:00 UTC``.
+* ``filesize(n)``: ``12.3 KiB``.
+* ``plural(n, word)``: ``1 record`` / ``3 records``.
+
+Every filter is pure: the same value gives the same text.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Mapping
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_EVEN, Decimal
+from typing import Any, Final
+from urllib.parse import quote
+
+from citeproof.report.html_report import FILTERS as REPORT_FILTERS
+from citeproof.report.html_report import VERDICT_LABEL, VERDICT_MEANING, RecordRef
+from citeproof.report.html_report import display_path as report_display_path
+
+__all__ = [
+    "RUN_STATUS_LABEL",
+    "RUN_STATUS_TONE",
+    "VERDICT_LABEL_TEXT",
+    "WEB_FILTERS",
+    "correction_reason",
+    "filesize",
+    "plural",
+    "record_url",
+    "review_reason",
+    "run_url",
+    "web_href",
+    "when",
+]
+
+#: Text of each run status (always shown next to the status colour).
+RUN_STATUS_LABEL: Final[Mapping[str, str]] = {
+    "running": "Running",
+    "finished": "Finished",
+    "failed": "Failed",
+}
+
+#: Colour tone of each run status.
+RUN_STATUS_TONE: Final[Mapping[str, str]] = {
+    "running": "info",
+    "finished": "verified",
+    "failed": "error",
+}
+
+#: Verdict labels by code (``VERIFIED_WITH_CORRECTIONS`` -> ``Verified with corrections``).
+VERDICT_LABEL_TEXT: Final[Mapping[str, str]] = {v.value: label for v, label in VERDICT_LABEL.items()}
+
+_RECORD_ANCHOR: Final = re.compile(r"^#ref-([0-9a-f]{16})-([0-9]+)$")
+_GROUP_ANCHOR: Final = re.compile(r"^#dup-[A-Za-z0-9_-]+$")
+
+
+def run_url(run_id: str) -> str:
+    """URL of a run's overview page."""
+    return f"/runs/{quote(run_id, safe='')}"
+
+
+def record_url(record_id: str, run_id: str) -> str:
+    """URL of the detail page of a record of a run."""
+    return f"{run_url(run_id)}/references/{quote(record_id, safe=':')}"
+
+
+def web_href(ref: RecordRef | None, run_id: str) -> str | None:
+    """The web URL for the link of a report reference (``None`` when it is not linkable).
+
+    Record anchors (``#ref-<hash>-<n>``) lead to the reference detail page, duplicate group
+    anchors (``#dup-...``) to the duplicates page of the run; any other link is dropped.
+    """
+    if ref is None or ref.href is None:
+        return None
+    m = _RECORD_ANCHOR.match(ref.href)
+    if m is not None:
+        return record_url(f"{m.group(1)}:{m.group(2)}", run_id)
+    if _GROUP_ANCHOR.match(ref.href):
+        return f"{run_url(run_id)}/duplicates{ref.href}"
+    return None
+
+
+def when(value: datetime | None) -> str:
+    """``2026-12-11 09:00 UTC`` (empty for ``None``)."""
+    if value is None:
+        return ""
+    if value.tzinfo is not None:
+        value = value.astimezone(UTC)
+    return value.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def filesize(n: int | None) -> str:
+    """A byte count in binary units with one decimal (``512 B``, ``12.3 KiB``, ``4.5 MiB``);
+    whole numbers are written without the decimal (``256 MiB``)."""
+    if n is None:
+        return ""
+    if n < 1024:
+        return f"{n} B"
+    size = float(n)
+    for unit in ("KiB", "MiB", "GiB"):
+        size /= 1024
+        if size < 1024 or unit == "GiB":
+            text = f"{size:.1f}"
+            return f"{text.removesuffix('.0')} {unit}"
+    return f"{n} B"  # pragma: no cover - the loop always returns
+
+
+def display_path(value: str | None) -> str:
+    """A stored input path as the user knows it: the folder that keeps the files of one
+    upload apart (``uploads/<id>/``) is left out (``uploads/8e81ab0a66fd3f99/refs.bib:2:1``
+    is shown as ``refs.bib:2:1``). Any other path is returned unchanged."""
+    return report_display_path(value)
+
+
+def plural(n: int, word: str, many: str | None = None) -> str:
+    """``1 record``, ``2 records`` (``many`` overrides the plural form)."""
+    return f"{n} {word if n == 1 else (many or word + 's')}"
+
+
+#: Why a correction is a suggestion and not an automatic fix (``downgraded:<gate>``).
+_GATE_TEXT: Final[Mapping[str, str]] = {
+    "verdict": "the reference is not verified with certainty",
+    "source_format": "it is not a .bib entry",
+    "removal": "it removes a value",
+    "basis": "the value comes from a duplicate entry or a rule, not from a registry",
+    "identifier_lookup": "the value was not found by looking up the entry's identifier",
+    "identity_field": "it changes an identifying field without an identifier lookup",
+    "inherited": "the value is inherited from a cross-referenced entry",
+    "agreement": "not enough independent registries agree on the value",
+    "conflict": "the registries disagree on the value",
+}
+
+#: Reasons an entry needs review by hand (``kind:value``).
+_REVIEW_TEXT: Final[Mapping[str, str]] = {
+    "correction:pending": "a proposed correction waits for a decision",
+    "correction:shared_parent": "a change would affect every entry sharing the cross-referenced parent",
+    "key:rename": "a key rename is proposed",
+}
+
+
+def correction_reason(reason: str | None) -> str:
+    """A correction's reason code as a short sentence (``rule:CP-META-007`` ->
+    ``Proposed by rule CP-META-007.``)."""
+    if not reason:
+        return ""
+    kind, _, value = reason.partition(":")
+    if kind == "rule":
+        return f"Proposed by rule {value}."
+    if kind == "verdict":
+        label = VERDICT_LABEL_TEXT.get(value, value.replace("_", " ").lower())
+        return f"The registries' record of this work differs from the entry ({label})."
+    if kind == "consolidation":
+        return "Copies values from a duplicate of this entry into the entry that is kept."
+    if kind == "downgraded":
+        gate = value.split(":", 1)[0]
+        return f"A suggestion, not an automatic fix: {_GATE_TEXT.get(gate, gate.replace('_', ' '))}."
+    return reason
+
+
+def review_reason(reason: str) -> str:
+    """A review-required reason code as text (``verdict:UNVERIFIED`` -> ``verdict: Unverified``)."""
+    if reason in _REVIEW_TEXT:
+        return _REVIEW_TEXT[reason]
+    kind, _, value = reason.partition(":")
+    if kind == "verdict":
+        return "verdict: " + VERDICT_LABEL_TEXT.get(value, value)
+    if kind == "retraction":
+        return "retraction status: " + value.replace("_", " ")
+    if kind == "duplicate":
+        return f"{value.replace('_', ' ')} duplicate of another entry"
+    if kind == "extraction":
+        return f"read from the input with {value} confidence"
+    return reason.replace("_", " ").replace(":", ": ")
+
+
+_DOC_REF: Final = re.compile(
+    r"\s*\((?:see )?(?:docs/)?[A-Z_]+\.md(?: section [0-9.]+)?\)"
+    r"|\s*\b(?:docs/)?[A-Z_]+\.md(?: section [0-9.]+)?"
+)
+
+
+def user_text(text: str | None) -> str:
+    """Text of a definition without references to the project's own documents
+    (``(docs/STATISTICS.md section 2.1)``)."""
+    if not text:
+        return ""
+    return _DOC_REF.sub("", text).strip()
+
+
+def percent(value: str | None) -> str:
+    """A ratio written with 6 decimals (``0.875000``) as a percentage (``87.5 %``)."""
+    if value is None:
+        return ""
+    try:
+        number = Decimal(value)
+    except ArithmeticError:
+        return value
+    text = f"{(number * 100).quantize(Decimal('0.1'), rounding=ROUND_HALF_EVEN):f}"
+    return f"{text.removesuffix('.0')} %"
+
+
+_CODE_PAREN: Final = re.compile(r"\s*\([^()]*(?:[a-z0-9]_[a-z0-9]|[a-z]\.[a-z_]|[A-Z]{2,}_[A-Z])[^()]*\)")
+_CONSTANT: Final = re.compile(r"\b[A-Z]{2,}(?:_[A-Z]+)+\b")
+#: Upper-case words that are code values (verdicts, decisions, levels), not acronyms.
+_CODE_WORDS: Final = re.compile(
+    r"\b(?:MATCH|POSSIBLE|AMBIGUOUS|UNVERIFIED|UNRESOLVED|VERIFIED|STRONG|MODERATE|WEAK|HIGH|MEDIUM|LOW|NOT)\b"
+)
+_VERDICT_LEAD: Final = re.compile(r"^Verdict ([a-z][a-z ]*?)\s*(?::|\s-)\s*")
+_ABBREVIATIONS: Final = ("e.g", "i.e", "vs", "etc", "cf")
+
+
+def _first_sentence_end(text: str) -> int:
+    """Index of the end of the first sentence (a ``.``, ``;`` or ``:`` followed by a space,
+    outside parentheses and not ending an abbreviation such as "e.g.")."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch in ".;:" and depth == 0 and (i + 1 == len(text) or text[i + 1] == " "):
+            word = text[:i].rsplit(" ", 1)[-1].lower()
+            if ch == "." and word.lstrip("(") in _ABBREVIATIONS:
+                continue
+            if ch == ":" and i < 40:
+                continue  # a short lead-in ("Verdict X: ...") belongs to the sentence
+            return i
+    return len(text)
+
+
+def rule_summary(description: str | None) -> str:
+    """The first sentence of a rule description, for the rule list: parentheses that name
+    internal codes are left out and verdict codes are written as words; the rule page keeps
+    the full text."""
+    if not description:
+        return ""
+    text = " ".join(description.split())
+    text = _CODE_PAREN.sub("", text)
+    text = _CONSTANT.sub(lambda m: m.group(0).replace("_", " ").lower(), text)
+    text = _CODE_WORDS.sub(lambda m: m.group(0).lower(), text)
+    text = _VERDICT_LEAD.sub(lambda m: f"Verdict \u201c{m.group(1)}\u201d: ", text)
+    text = text[: _first_sentence_end(text)].strip().rstrip(",")
+    return text + "." if text else ""
+
+
+#: Every filter of the web pages: the report filters plus the web-only ones.
+WEB_FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
+    **REPORT_FILTERS,
+    "web_href": web_href,
+    "record_url": record_url,
+    "run_url": run_url,
+    "when": when,
+    "filesize": filesize,
+    "display_path": display_path,
+    "plural": plural,
+    "run_status_label": lambda s: RUN_STATUS_LABEL.get(s, s),
+    "run_status_tone": lambda s: RUN_STATUS_TONE.get(s, "neutral"),
+    "verdict_meaning": lambda v: VERDICT_MEANING.get(v, ""),
+    "verdict_meaning_code": lambda code: next((m for v, m in VERDICT_MEANING.items() if v.value == code), ""),
+    "correction_reason": correction_reason,
+    "review_reason": review_reason,
+    "user_text": user_text,
+    "percent": percent,
+    "rule_summary": rule_summary,
+}

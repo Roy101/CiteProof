@@ -1,0 +1,1 @@
+unknown_check.yaml:10:9: rules/0/conditions/not/check: unknown check 'acme.nope'

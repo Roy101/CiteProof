@@ -1,0 +1,153 @@
+# CiteProof built-in rules: category "duplicates" (duplicate publications), ids CP-DUP-NNN.
+# Groups come from core.duplicates (identifier rules -> fixed-weight Fellegi-Sunter ->
+# constrained clustering with cannot-links). Related publications are RelatedLinks, never
+# groups. Entries are never deleted automatically. Normative description: RULE_SPECIFICATION.md.
+# Identical citation keys in one file are CP-SYN-002.
+rules:
+  - id: CP-DUP-001
+    name: confirmed-duplicate
+    description: >-
+      Two or more entries are the same publication by identifier (same normalized DOI, or
+      same arXiv id of the same version kind). The group carries the canonical entry, the
+      field consolidation and the key migration map.
+    category: duplicates
+    severity: warning
+    scope: group
+    message: "Entries ${keys} are the same publication; canonical entry: '${canonical}'."
+    conditions:
+      equals: {ref: group.cls, value: confirmed}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [duplicates]
+    precision: very-high
+
+  - id: CP-DUP-002
+    name: probable-duplicate
+    description: >-
+      Two or more entries without a shared identifier agree on title, authors, year and
+      venue above the fixed matching threshold and have no cannot-link conflict.
+    category: duplicates
+    severity: info
+    scope: group
+    message: "Entries ${keys} are probably the same publication; canonical entry: '${canonical}'."
+    conditions:
+      equals: {ref: group.cls, value: probable}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [duplicates]
+    precision: high
+
+  - id: CP-DUP-003
+    name: non-canonical-key-cited
+    description: >-
+      The manuscript cites a key of a duplicate group that is not the group's canonical key;
+      the key migration map proposes the rewrite (parser-based, byte-preserving).
+    category: duplicates
+    severity: info
+    message: "'${key}' is cited, but it is not the canonical key of its duplicate group; see the key migration map."
+    preconditions:
+      in_list: {ref: entry.duplicate_class, values: [confirmed, probable]}
+    conditions:
+      all:
+        - equals: {ref: entry.is_canonical, value: false}
+        - equals: {ref: entry.cited, value: true}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, latex]
+    version: "1.0.0"
+    tags: [duplicates, keys]
+    precision: high
+
+  - id: CP-DUP-004
+    name: duplicate-cited-twice
+    description: >-
+      More than one key of the same duplicate group is cited, so the publication appears
+      more than once in the printed reference list.
+    category: duplicates
+    severity: warning
+    scope: group
+    message: "More than one key of the same publication is cited (group ${keys}); it is printed more than once."
+    conditions:
+      compare: {ref: group.cited_member_count, op: gt, value: 1}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [duplicates, coverage]
+    precision: high
+
+  - id: CP-DUP-005
+    name: preprint-and-published-version-present
+    description: >-
+      The bibliography contains both a preprint and its published version (registry
+      relation, e.g. Crossref is-preprint-of or an arXiv journal reference DOI).
+    category: duplicates
+    severity: info
+    message: "Preprint '${key}' and its published version ${other_keys} are both in the bibliography."
+    conditions:
+      check: {name: duplicates.related_records, params: {kinds: [preprint_of], side: source}}
+    correction_policy: {mode: suggest}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [related, preprints]
+    precision: high
+
+  - id: CP-DUP-006
+    name: conference-and-extended-version-present
+    description: >-
+      The bibliography contains a conference paper and its extended journal version
+      (related publications, not duplicates; both may legitimately be cited).
+    category: duplicates
+    severity: info
+    message: "'${key}' and its extended/conference version ${other_keys} are both in the bibliography."
+    conditions:
+      check: {name: duplicates.related_records, params: {kinds: [extended_version], side: any}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [related]
+    precision: medium
+
+  - id: CP-DUP-007
+    name: erratum-or-notice-entry-present
+    description: The bibliography contains an erratum or retraction notice together with the article it concerns.
+    category: duplicates
+    severity: info
+    message: "'${key}' is related to the erratum/notice entry ${other_keys}."
+    conditions:
+      check: {name: duplicates.related_records, params: {kinds: [erratum, retraction_notice], side: any}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [related, status]
+    precision: high
+
+  - id: CP-DUP-008
+    name: near-duplicate-with-conflicting-identifiers
+    description: >-
+      Entries agree on metadata at or above the matching threshold but carry conflicting
+      identifiers, so they were NOT grouped (cannot-link). One of the identifiers is
+      probably wrong, or the works are distinct versions.
+    category: duplicates
+    severity: warning
+    message: "'${key}' looks like ${other_keys} but their identifiers conflict."
+    conditions:
+      check: {name: duplicates.conflicting_near_duplicates, params: {}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [duplicates, identifiers]
+    precision: medium
+
+  - id: CP-DUP-009
+    name: shared-identifier-with-different-metadata
+    description: >-
+      Entries share a DOI or arXiv id but their titles and authors disagree, so they were NOT
+      grouped (cannot-link) and no citation key is migrated. The identifier was probably copied
+      onto the wrong entry.
+    category: duplicates
+    severity: warning
+    message: "'${key}' shares an identifier with ${other_keys} but their titles and authors differ; one identifier is probably wrong."
+    conditions:
+      check: {name: duplicates.shared_identifier_conflicts, params: {}}
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    version: "1.0.0"
+    tags: [duplicates, identifiers]
+    precision: high

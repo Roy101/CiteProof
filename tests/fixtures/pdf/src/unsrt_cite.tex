@@ -1,0 +1,31 @@
+% Numeric style unsrt with the cite package: compressed ranges such as [1-4], one column,
+% hyperref, and a reference list that runs across a page break.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lipsum}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\title{Numeric Citations with Compressed Ranges}
+\author{Fixture Corpus}
+\date{}
+\begin{document}
+\maketitle
+\section{Introduction}
+Sequence models were changed by attention~\cite{vaswani2017attention,he2016deep,devlin2019bert,kingma2015adam}.
+Optimisation is covered in~\cite{kingma2015adam}, and alignment in~\cite{bahdanau2015neural}.
+Two related results are~\cite{he2016deep,devlin2019bert}, and object detection is
+described in~\cite{girshick2014rich}. A survey~\cite{lecun2015deep} and protein
+structure prediction~\cite{jumper2021highly} complete the picture.
+\lipsum[1-3]
+\section{Background}
+Recurrent networks~\cite{hochreiter1997long} and literate programming~\cite{knuth1984literate}
+are older. Typesetting is described in~\cite{lamport1994latex,goossens1994companion}.
+Information theory~\cite{shannon1948mathematical}, record linkage~\cite{fellegi1969theory},
+reproducibility~\cite{ioannidis2005why} and data stewardship~\cite{wilkinson2016fair} close
+the list. We cite~\cite{vaswani2017attention} once more.
+\lipsum[4-7]
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

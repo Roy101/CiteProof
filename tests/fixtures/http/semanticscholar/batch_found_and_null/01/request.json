@@ -1,0 +1,68 @@
+{
+  "body_file": "request-body.bin",
+  "body_sha256": "440c1efe2f0d77665496830d1b5f355b1b3a27a1bee892a097ff37bf0ff89e51",
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ],
+    [
+      "content-type",
+      "application/json"
+    ]
+  ],
+  "method": "POST",
+  "params": [
+    [
+      "fields",
+      "authors,corpusId,externalIds,journal,paperId,publicationDate,publicationTypes,publicationVenue,title,venue,year"
+    ]
+  ],
+  "provider": "semanticscholar",
+  "queries": [
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "arxiv",
+        "value": "1706.03762"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    },
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1038/nature14539"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    },
+    {
+      "author_surnames": [],
+      "identifier": {
+        "type": "doi",
+        "value": "10.1109/cvpr.2016.90"
+      },
+      "mode": "identifier_lookup",
+      "provider": "semanticscholar",
+      "title": null,
+      "title_confidence": null,
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "0618b2d39d2e13d4f455c16611a1b4b78a51db7f823c926a18fc99ac21421ed4",
+  "sanitized_url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=authors%2CcorpusId%2CexternalIds%2Cjournal%2CpaperId%2CpublicationDate%2CpublicationTypes%2CpublicationVenue%2Ctitle%2Cvenue%2Cyear",
+  "timeout_s": 20.0,
+  "url": "https://api.semanticscholar.org/graph/v1/paper/batch"
+}

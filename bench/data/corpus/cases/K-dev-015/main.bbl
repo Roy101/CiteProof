@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bach et~al.(2013)Bach, Richardson, Brandeis, Martin, and Brem]{bach201364wf}
+S.~Bach, U.~Richardson, D.~Brandeis, E.~Martin, and S.~Brem.
+\newblock Print-specific multimodal brain activation in kindergarten improves prediction of reading skills in second grade.
+\newblock \emph{NeuroImage}, 82:\penalty0 605--615, 2013.
+\newblock \doi{10.1016/j.neuroimage.2013.05.062}.
+
+\bibitem[Casal(2018)]{casal2018xgga}
+J.~Casal.
+\newblock Two-nucleon emitters within a pseudostate method: The case of be6 and be16.
+\newblock \emph{Physical Review C}, 97\penalty0 (3):\penalty0 034613, 2018.
+\newblock \doi{10.1103/physrevc.97.034613}.
+
+\bibitem[Choi et~al.(2024)Choi, Ki, and Chung]{choi2024jwz3}
+H.~Choi, N.~Ki, and H.~W. Chung.
+\newblock {BWS}: Best window selection based on sample scores for data pruning across broad ranges.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 8672--8701, 2024.
+
+\bibitem[Cooper(2017)]{cooper2017wohw}
+T.~Cooper.
+\newblock Waste and {\textquoteleft}everyday environmentalism{\textquoteright} in modern britain.
+\newblock \emph{Open Library of Humanities}, 3\penalty0 (2), 2017.
+\newblock \doi{10.16995/olh.128}.
+
+\bibitem[Cremers et~al.(2005)Cremers, Mauw, and de~Vink]{cremers2005jm3s}
+C.~J.~F. Cremers, S.~Mauw, and E.~P. de~Vink.
+\newblock A syntactic criterion for injectivity of authentication protocols.
+\newblock \emph{Electronic Notes in Theoretical Computer Science}, 135\penalty0 (1):\penalty0 23--38, 2005.
+\newblock \doi{10.1016/j.entcs.2005.06.006}.
+
+\bibitem[Despi{\'c}(2017)]{despic20177ys6}
+M.~Despi{\'c}.
+\newblock Suspended morphology in serbian: Clitics vs. affixes.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.130}.
+
+\bibitem[Hardwick et~al.(2012{\natexlab{a}})Hardwick, Chen, and Jonas]{hardwick20126e6m}
+J.~M. Hardwick, Y.-b. Chen, and E.~A. Jonas.
+\newblock Multipolar functions of {BCL}-2 proteins link energetics to apoptosis.
+\newblock \emph{Trends in Cell Biology}, 22\penalty0 (6):\penalty0 318--328, 2012{\natexlab{a}}.
+\newblock \doi{10.1016/j.tcb.2012.03.005}.
+
+\bibitem[Hardwick et~al.(2012{\natexlab{b}})Hardwick, Chen, and Jonas]{hardwick2012idax}
+J.~M. Hardwick, Y.~b. Chen, and E.~A. Jonas.
+\newblock Multipolar functions of {BCL}-2 proteins link energetics to apoptosis.
+\newblock \emph{Trends in Cell Biology}, 22\penalty0 (6):\penalty0 318--328, 2012{\natexlab{b}}.
+\newblock \doi{10.1016/j.tcb.2012.03.005}.
+
+\bibitem[Huber et~al.(2017)Huber, Eisele, and Meyer]{huber2017vbpb}
+F.~Huber, A.~Eisele, and F.~Meyer.
+\newblock The role of actual, ideal, and ought self{-}congruence in the consumption of hedonic versus utilitarian brands.
+\newblock \emph{Psychology and Marketing}, 35\penalty0 (1):\penalty0 47--63, 2017.
+\newblock \doi{10.1002/mar.21070}.
+
+\bibitem[Jacobowitz(2004)]{jacobowitz2004fqzi}
+S.~Jacobowitz.
+\newblock "hardly there even when she wasn't lost": Orthodox daughters and the "mind-body problem" in contemporary jewish american fiction.
+\newblock \emph{Shofar: An Interdisciplinary Journal of Jewish Studies}, 22\penalty0 (3):\penalty0 72--94, 2004.
+\newblock \doi{10.1353/sho.2004.0065}.
+
+\bibitem[Jiao et~al.(2025)Jiao, Xie, Yue, Sato, Wang, Wang, Chen, and Zhu]{jiao2025knwf}
+R.~Jiao, S.~Xie, J.~Yue, T.~Sato, L.~Wang, Y.~Wang, Q.~A. Chen, and Q.~Zhu.
+\newblock Can we trust embodied agents? exploring backdoor attacks against embodied {LLM}-based decision-making systems.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Liu et~al.(2012)Liu, Yiu, and Siu]{liu2012joh5}
+J.~Liu, K.-F.~C. Yiu, and T.~K. Siu.
+\newblock A decomposition method for optimal portfolios with regime-switching and risk constraint.
+\newblock \emph{Risk and Decision Analysis}, 3\penalty0 (4):\penalty0 269--276, 2012.
+\newblock \doi{10.3233/rda-2012-0070}.
+
+\bibitem[Monfared et~al.(2020)Monfared, Hajihassani, Kiarostami, Zanjani, Rahmati, and Gorgin]{monfared2020bhc6}
+S.~K. Monfared, O.~Hajihassani, M.~S. Kiarostami, S.~M. Zanjani, D.~Rahmati, and S.~Gorgin.
+\newblock {BSRNG}: A high throughput parallel {BitSliced} approach for random number generators.
+\newblock In \emph{49th International Conference on Parallel Processing - ICPP : Workshops}, pages 1--10. ACM, 2020.
+\newblock \doi{10.1145/3409390.3409402}.
+
+\bibitem[Pering et~al.(2005)Pering, Ballagas, and Want]{pering2005md67}
+T.~Pering, R.~Ballagas, and R.~Want.
+\newblock Spontaneous marriages of mobile devices and interactive spaces.
+\newblock \emph{Communications of the ACM}, 48\penalty0 (9):\penalty0 53--59, 2005.
+\newblock \doi{10.1145/1081992.1082020}.
+
+\bibitem[Shin(2017)]{shin2017ff5b}
+K.~Y. Shin.
+\newblock Partitive descriptions in korean.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.143}.
+
+\bibitem[Torres-Tamarit and Hermans(2017)]{torrestamarit2017qonw}
+F.~Torres-Tamarit and B.~Hermans.
+\newblock Branchingness constraints on heads and dependents in munster irish stress.
+\newblock \emph{Glossa: a journal of general linguistics}, 2\penalty0 (1), 2017.
+\newblock \doi{10.5334/gjgl.464}.
+
+\bibitem[Venkatraman et~al.(2015)Venkatraman, Dimoka, Pavlou, Vo, Hampton, Bollinger, Hershfield, Ishihara, and Winer]{venkatraman2015lbuj}
+V.~Venkatraman, A.~Dimoka, P.~A. Pavlou, K.~Vo, W.~Hampton, B.~Bollinger, H.~E. Hershfield, M.~Ishihara, and R.~S. Winer.
+\newblock Predicting advertising success beyond traditional measures: New insights from neurophysiological methods and market response modeling.
+\newblock \emph{Journal of Marketing Research}, 52\penalty0 (4):\penalty0 436--452, 2015.
+\newblock \doi{10.1509/jmr.13.0593}.
+
+\bibitem[Vesel{\'y}(1977)]{vesely19776jz3}
+V.~Vesel{\'y}.
+\newblock An algorithm for the computation of polynomial splines of odd degree.
+\newblock \emph{Kybernetika}, 13\penalty0 (4):\penalty0 282--289, 1977.
+
+\bibitem[Zhou et~al.(2008)Zhou, Yang, Yang, Huang, Sun, Xu, and Ding]{zhou2008huro}
+Y.~Zhou, B.~Yang, J.~Yang, S.~Huang, H.~Sun, H.~Xu, and L.~Ding.
+\newblock Electrospray ionization tandem mass spectrometric analysis of ent {-}6,7{-} seco {-}kaurane diterpenoids from the isodon species.
+\newblock \emph{Rapid Communications in Mass Spectrometry}, 23\penalty0 (1):\penalty0 138--146, 2008.
+\newblock \doi{10.1002/rcm.3864}.
+
+\end{thebibliography}

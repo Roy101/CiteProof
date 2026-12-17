@@ -1,0 +1,11 @@
+{
+  "body_file": "body.json",
+  "headers": [
+    [
+      "content-type",
+      "application/json;charset=UTF-8"
+    ]
+  ],
+  "retrieved_at": "2026-12-12T17:48:58Z",
+  "status": 200
+}

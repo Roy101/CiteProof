@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{choudhury2015rucp}
+Choudhury, S., Singh, B.K.: Study of dual to ratio-cum-product estimator of finite population mean under double sampling in sample surveys. Journal of Statistical Theory and Applications  \textbf{14}(2), ~214 (2015). \doi{10.2991/jsta.2015.14.2.9}
+
+\bibitem{dahan2010q3eo}
+Dahan, {\'E}.: Philosophie et tradition dans le commentaire de sforno sur qohelet. Yod  \textbf{15},  145--187 (2010). \doi{10.4000/yod.674}
+
+\bibitem{doerfel2016h2jj}
+Doerfel, S., Zoller, D., Singer, P., Niebler, T., Hotho, A., Strohmaier, M.: What users actually do in a social tagging system: A study of user behavior in {BibSonomy}. ACM Transactions on the Web  \textbf{10}(2),  1--32 (2016). \doi{10.1145/2896821}
+
+\bibitem{dwivedi2024jtle}
+Dwivedi, D., {Sam Moses Babu}, K.V., Yemula, P.K., Chakraborty, P., Pal, M.: Resilience evaluation of electrical distribution systems with {DER} and {EVCI}. In: 2024 IEEE PES Innovative Smart Grid Technologies - Asia (ISGT Asia). pp.~1--6. IEEE (2024). \doi{10.1109/isgtasia61245.2024.10876378}
+
+\bibitem{golovnev2017asr4}
+Golovnev, A., Smirnov, F.: Dealing with ghost-free massive gravity without explicit square roots of matrices. Physics Letters B  \textbf{770},  209--212 (2017). \doi{10.1016/j.physletb.2017.04.058}
+
+\bibitem{henneton2013oc2t}
+Henneton, L.: Andr{\'e} kaspi, la r{\'e}volution am{\'e}ricaine, 1763-1789: Paris, folio histoire, 2013. Transatlantica  \textbf{1} (2013). \doi{10.4000/transatlantica.6415}
+
+\bibitem{kubanaltinel1996u4sw}
+{Kuban Alt{\ensuremath{\iota}}nel}, I., Ula{\c{s}}, E.: Simulation modeling for emergency bed requirement planning. Annals of Operations Research  \textbf{67}(1),  183--210 (1996). \doi{10.1007/bf02187029}
+
+\bibitem{manenti2025r7qy}
+Manenti, A., Zambon, D., Alippi, C.: Learning latent graph structures and their uncertainty. In: Forty-second International Conference on Machine Learning, ICML 2025, Vancouver, BC, Canada, July 13-19, 2025 (2025)
+
+\bibitem{milan2006rvjw}
+Milan, F., Jaramillo, J., Srikant, R.: Performance analysis of reputation-based mechanisms for multi-hop wireless networks. In: 2006 40th Annual Conference on Information Sciences and Systems. pp. 12--17. IEEE (2006). \doi{10.1109/ciss.2006.286423}
+
+\bibitem{peng2015y55l}
+Peng, S., Low, C.: Energy neutral directed diffusion for energy harvesting wireless sensor networks. Computer Communications  \textbf{63},  40--52 (2015). \doi{10.1016/j.comcom.2015.02.017}
+
+\bibitem{rahmani2018wu7p}
+Rahmani, H., Rietveld, T., Gussenhoven, C.: Post-focal and factive deaccentuation in persian. Glossa: a journal of general linguistics  \textbf{3}(1) (2018). \doi{10.5334/gjgl.328}
+
+\bibitem{shenolikar1981yapr}
+Shenolikar, A.: {SIM} competition paper: An approach to structured {MIS} development. MIS Q.  \textbf{5}(4),  19--33 (1981)
+
+\bibitem{vuppala2018ervc}
+Vuppala, S., Tolossa, Y.J., Kaddoum, G., Abreu, G.: On the physical layer security analysis of hybrid millimeter wave networks. IEEE Transactions on Communications  \textbf{66}(3),  1139--1152 (2018). \doi{10.1109/tcomm.2017.2776944}
+
+\bibitem{wei2016itzi}
+Wei, C.Y., Hong, Y.T., Lu, C.J.: Tracking the best expert in non-stationary stochastic environments. In: Advances in Neural Information Processing Systems 29: Annual Conference on Neural Information Processing Systems 2016, December 5-10, 2016, Barcelona, Spain. pp. 3972--3980 (2016)
+
+\bibitem{zhao2024qggq}
+Zhao, C., Zhang, T., Salzmann, M.: 3d-aware hypothesis \& verification for generalizable relative object pose estimation. In: The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024 (2024)
+
+\end{thebibliography}

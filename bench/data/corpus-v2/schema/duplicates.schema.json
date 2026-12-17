@@ -1,0 +1,183 @@
+{
+ "$defs": {
+  "GoldDuplicateGroup": {
+   "additionalProperties": false,
+   "properties": {
+    "canonical_key": {
+     "title": "Canonical Key",
+     "type": "string"
+    },
+    "duplicate_class": {
+     "enum": [
+      "confirmed",
+      "probable",
+      "key_collision"
+     ],
+     "title": "Duplicate Class",
+     "type": "string"
+    },
+    "keys": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "title": "Keys",
+     "type": "array"
+    },
+    "pair_type": {
+     "minLength": 1,
+     "title": "Pair Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "keys",
+    "duplicate_class",
+    "canonical_key",
+    "pair_type"
+   ],
+   "title": "GoldDuplicateGroup",
+   "type": "object"
+  },
+  "GoldRelatedLink": {
+   "additionalProperties": false,
+   "properties": {
+    "a": {
+     "title": "A",
+     "type": "string"
+    },
+    "b": {
+     "title": "B",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "preprint_of",
+      "extended_version",
+      "erratum",
+      "retraction_notice",
+      "unrelated"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "pair_type": {
+     "minLength": 1,
+     "title": "Pair Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "a",
+    "b",
+    "kind",
+    "pair_type"
+   ],
+   "title": "GoldRelatedLink",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "cannot_link": {
+   "default": [],
+   "items": {
+    "maxItems": 2,
+    "minItems": 2,
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "type": "array"
+   },
+   "title": "Cannot Link",
+   "type": "array"
+  },
+  "case_id": {
+   "minLength": 1,
+   "title": "Case Id",
+   "type": "string"
+  },
+  "citation_counts": {
+   "additionalProperties": {
+    "type": "integer"
+   },
+   "title": "Citation Counts",
+   "type": "object"
+  },
+  "entries": {
+   "minimum": 1,
+   "title": "Entries",
+   "type": "integer"
+  },
+  "file": {
+   "minLength": 1,
+   "title": "File",
+   "type": "string"
+  },
+  "generator": {
+   "minLength": 1,
+   "title": "Generator",
+   "type": "string"
+  },
+  "groups": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/GoldDuplicateGroup"
+   },
+   "title": "Groups",
+   "type": "array"
+  },
+  "migration_map": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Migration Map",
+   "type": "object"
+  },
+  "related": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/GoldRelatedLink"
+   },
+   "title": "Related",
+   "type": "array"
+  },
+  "seed": {
+   "title": "Seed",
+   "type": "integer"
+  },
+  "split": {
+   "enum": [
+    "dev",
+    "validation",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "unscored": {
+   "default": [],
+   "description": "logical keys whose grouping is not scored (the middle record of a transitivity trap)",
+   "items": {
+    "type": "string"
+   },
+   "title": "Unscored",
+   "type": "array"
+  }
+ },
+ "required": [
+  "case_id",
+  "split",
+  "file",
+  "entries",
+  "generator",
+  "seed"
+ ],
+ "title": "GoldDuplicateFile",
+ "type": "object"
+}

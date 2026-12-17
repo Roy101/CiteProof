@@ -1,0 +1,29 @@
+# Metric definition: docs/STATISTICS.md, metric `publisher_distribution`.
+key: publisher_distribution
+name: "Publishers"
+version: 1.0.0
+unit: entry
+kind: distribution
+populations:
+  - original_entries
+  - unique_publications
+definition: >-
+  Number of subjects per publisher as recorded in the bibliography: the publisher field with its
+  tokens folded and joined by single spaces. There is no alias table and provider publisher data
+  is not used.
+measurement_function: "X = A, breakdown[p] = subjects whose folded publisher is p"
+numerator:
+  id: A
+  description: >-
+    Sum of the bucket counts.
+denominator:
+  id: B
+  description: >-
+    Applicable subjects with a determinable publisher (B = A).
+applicability: >-
+  The publisher field is present, or the entry type has publisher in its data model: book, inbook,
+  incollection, proceedings, inproceedings, mvbook, bookinbook, collection, mvcollection,
+  mvproceedings, reference, manual. Other types are not applicable.
+missing_data_policy: >-
+  An applicable subject whose publisher is absent or undetermined is counted in excluded_unknown.
+evidence_dependency: "none"
