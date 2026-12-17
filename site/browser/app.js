@@ -133,12 +133,12 @@ function onReady(env) {
 
 function onFailed(m) {
   if (m.phase === "init" || !state.ready) {
-    const box = $("loading-error");
-    box.textContent =
-      "CiteProof could not start in this browser: " +
-      m.message +
-      ". Use a current version of Chrome, Edge, Firefox or Safari, or install CiteProof on your computer.";
-    show(box, true);
+    fillError($("loading-error"), {
+      title: "CiteProof could not start",
+      text: "This browser could not run CiteProof. Use a current version of Chrome, Edge, Firefox or Safari, or install CiteProof on your computer.",
+      detail: "CiteProof could not start in this browser: " + m.message + ".",
+    });
+    show($("loading-error"), true);
     $("engine-status").textContent = "Not available";
     $("run-hint").textContent = "CiteProof could not start.";
     setState("broken");
@@ -150,10 +150,35 @@ function onFailed(m) {
 
 function tickElapsed() {
   const seconds = Math.floor((performance.now() - state.runStarted) / 1000);
-  $("progress-elapsed").textContent = "Running for " + seconds + " s. Large PDF files can take a few minutes.";
+  $("progress-elapsed").textContent =
+    seconds < 1 ? "" : "Running for " + seconds + " s. Large PDF files can take a few minutes.";
+}
+
+// The step list under the progress bar: the stages before the current one are done. A stage
+// the list does not know leaves it as it is.
+function markStage(stage) {
+  const order = Object.keys(STAGES);
+  const at = order.indexOf(stage);
+  if (at < 0) return;
+  for (const li of document.querySelectorAll("#progress-steps li")) {
+    const i = order.indexOf(li.dataset.stage);
+    li.toggleAttribute("data-done", i < at);
+    li.toggleAttribute("data-current", i === at);
+    if (i === at) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  }
+}
+
+function resetStages() {
+  for (const li of document.querySelectorAll("#progress-steps li")) {
+    li.removeAttribute("data-done");
+    li.removeAttribute("data-current");
+    li.removeAttribute("aria-current");
+  }
 }
 
 function onProgress(m) {
+  markStage(m.stage);
   const label = STAGES[m.stage] || m.stage;
   const bar = $("progress-bar");
   if (m.total > 0) {
@@ -176,11 +201,34 @@ function renderFileList() {
   const list = $("file-list");
   list.replaceChildren();
   const names = [...state.files.keys()].sort();
+  let total = 0;
   for (const name of names) {
-    list.append(element("li", {}, name + " (" + formatBytes(state.files.get(name).size) + ")"));
+    const size = state.files.get(name).size;
+    total += size;
+    const li = element("li", { class: "file-row" });
+    const remove = element("button", { type: "button", class: "link-button file-remove", "aria-label": "Remove " + name }, "Remove");
+    remove.addEventListener("click", () => removeFile(name));
+    li.append(element("span", { class: "file-name mono" }, name), element("span", { class: "file-size" }, formatBytes(size)), remove);
+    list.append(li);
   }
+  const count = $("file-count");
+  count.textContent = names.length + (names.length === 1 ? " file, " : " files, ") + formatBytes(total);
+  show(count, names.length > 0);
   show($("clear-files"), names.length > 0);
   updateRunButton();
+}
+
+// Removing a file moves the focus to the next file's Remove button (or the file chooser when
+// the list is empty), so a keyboard user does not lose their place.
+function removeFile(name) {
+  const names = [...state.files.keys()].sort();
+  const next = names[names.indexOf(name) + 1] || names[names.indexOf(name) - 1];
+  state.files.delete(name);
+  renderFileList();
+  const target = next
+    ? [...document.querySelectorAll("#file-list .file-remove")].find((b) => b.getAttribute("aria-label") === "Remove " + next)
+    : $("files");
+  if (target) target.focus();
 }
 
 function readEntries(reader) {
@@ -237,10 +285,63 @@ function updateRunButton() {
   $("run-hint").textContent = hint;
 }
 
+// What an error of each kind means, in plain words; the engine's own message goes under
+// "Details". Kinds are the error codes of CiteProof (citeproof.errors).
+function errorText(kind) {
+  const k = kind || "";
+  if (k === "snapshot.miss") {
+    return "The snapshot has no recorded answer for a lookup this check needs, and Strict is on.";
+  }
+  if (k === "snapshot.integrity") return "The snapshot file is damaged or was changed after it was made.";
+  if (k.startsWith("snapshot")) return "The snapshot file could not be used.";
+  if (k.startsWith("input")) return "Some of the files could not be read.";
+  if (k.startsWith("usage") || k.startsWith("config") || k.startsWith("rules")) {
+    return "The settings of this check were not accepted.";
+  }
+  if (k.startsWith("engine") || k.startsWith("sandbox")) return "A program this check needs is not available here.";
+  if (k.startsWith("storage")) return "The answers stored in this browser could not be read or written.";
+  if (k === "internal") return "CiteProof stopped because of an internal error.";
+  return "The check could not finish.";
+}
+
+// An error box: a heading, one sentence, an optional action and the technical detail folded away.
+function fillError(box, { title, text, hint, detail, action }) {
+  box.replaceChildren(element("h3", { class: "error-title" }, title), element("p", { class: "error-text" }, text));
+  if (hint) box.append(element("p", { class: "error-text" }, hint));
+  if (action) {
+    const row = element("p", { class: "error-actions" });
+    const button = element("button", { type: "button", class: "button" }, action.label);
+    button.addEventListener("click", action.run);
+    row.append(button);
+    box.append(row);
+  }
+  if (detail) {
+    const more = element("details", { class: "error-detail" });
+    more.append(element("summary", {}, "Details"), element("pre", { class: "mono" }, detail));
+    box.append(more);
+  }
+}
+
+function checkAgain() {
+  $("run-form").requestSubmit();
+}
+
 function showRunError(error) {
   const box = $("run-error");
-  box.replaceChildren(element("p", {}, error.message));
-  if (error.hint) box.append(element("p", {}, error.hint));
+  const kind = error.kind || "";
+  let action = null;
+  if (kind === "snapshot.miss" && $("strict").checked) {
+    action = {
+      label: "Untick Strict and check again",
+      run: () => {
+        $("strict").checked = false;
+        checkAgain();
+      },
+    };
+  } else if (!kind.startsWith("input") && !kind.startsWith("usage") && !kind.startsWith("config")) {
+    action = { label: "Check again", run: checkAgain };
+  }
+  fillError(box, { title: "The check stopped", text: errorText(kind), hint: error.hint, detail: error.message, action });
   show(box, true);
   show($("results"), true);
   show($("result-body"), false);
@@ -269,6 +370,7 @@ async function onSubmit(event) {
   clearResults();
   show($("progress-panel"), true);
   $("progress-text").textContent = "Starting...";
+  resetStages();
   state.runStarted = performance.now();
   tickElapsed();
   state.timer = setInterval(tickElapsed, 1000);
@@ -291,6 +393,8 @@ function clearResults() {
   for (const url of state.urls) URL.revokeObjectURL(url);
   state.urls = [];
   $("report-frame").removeAttribute("srcdoc");
+  $("result-overview").replaceChildren();
+  show($("result-overview"), false);
   $("attention").replaceChildren();
   show($("results"), false);
   show($("run-error"), false);
@@ -338,13 +442,37 @@ function renderAttention(s) {
   const gate = s.gate;
   if (gate) {
     const tone = gate.tone === "error" ? "error" : gate.tone === "warning" ? "warning" : "verified";
-    const p = element("p", { class: "gate-line tone-" + tone, id: "gate-line" }, gate.text);
+    // the line keeps the command line's exact words (its text is compared with it); the first
+    // word is drawn as a status tag and the exit status is set apart
+    const p = element("p", { class: "gate-line tone-" + tone, id: "gate-line" });
+    const parts = /^(Passed|Failed)(:\s*)(.*?)(\s*\(exit status \d+\)\.?)?$/.exec(gate.text);
+    if (parts) {
+      p.append(
+        element("strong", { class: "gate-tag" }, parts[1]),
+        element("span", { class: "visually-hidden" }, parts[2]),
+        element("span", { class: "gate-text" }, parts[3]),
+      );
+      if (parts[4]) p.append(element("span", { class: "gate-exit" }, parts[4]));
+    } else {
+      p.textContent = gate.text;
+    }
     p.dataset.exitStatus = String(gate.exit_status);
     box.append(p);
   }
   const a = s.attention;
+  // The findings tables above already name these keys: the lists are folded, except when
+  // part of the input could not be read (that is not in the tables).
+  const fold = (titleId, title, open) => {
+    const details = element("details", { class: "attention-fold" });
+    if (open) details.open = true;
+    const summary = element("summary");
+    summary.append(element("h3", { id: titleId }, title));
+    details.append(summary);
+    box.append(details);
+    return details;
+  };
   if (a && a.count > 0) {
-    box.append(element("h3", { id: "attention-title" }, "Needs attention (" + a.count + ")"));
+    const group = fold("attention-title", "Needs attention (" + a.count + ")", a.incomplete.length > 0);
     const list = element("ul", { class: "attention-list", "aria-labelledby": "attention-title" });
     for (const line of a.incomplete) {
       const li = element("li");
@@ -368,10 +496,10 @@ function renderAttention(s) {
       );
       list.append(li);
     }
-    box.append(list);
+    group.append(list);
   }
   if (a && a.closer_look.length) {
-    box.append(element("h3", { id: "closer-title" }, "Needs a closer look (" + a.closer_look.length + ")"));
+    const group = fold("closer-title", "Needs a closer look (" + a.closer_look.length + ")", false);
     const list = element("ul", { class: "attention-list", "aria-labelledby": "closer-title" });
     for (const f of a.closer_look) {
       const li = element("li");
@@ -380,7 +508,7 @@ function renderAttention(s) {
       if (f.where) li.append(" ", element("span", { class: "muted mono" }, "(" + f.where + ")"));
       list.append(li);
     }
-    box.append(list);
+    group.append(list);
   }
   show(box, box.children.length > 0);
 }
@@ -418,8 +546,217 @@ function renderSummary(answer) {
   show(notes, notes.children.length > 0);
 }
 
+// ---------------------------------------------------------------- overview board
+// The run at a glance, as the app's run overview shows it: the sentence, the numbers board and
+// the findings tables. They are read from the report the run produced (an inert document from
+// DOMParser: no script in it runs and nothing is loaded) and rebuilt here from text and known
+// class names only; no node or markup of the report is inserted into this page.
+const TALLY_KINDS = ["error", "warning", "fix", "ok", "neutral"];
+const TONES = ["error", "warning", "info", "verified", "corrected", "neutral"];
+
+// Without the report's board: one row per verdict, counted per record, in the board's order.
+const VERDICT_ROWS = [
+  ["LIKELY_FABRICATED", "error", "Likely fabricated"],
+  ["ID_POINTS_ELSEWHERE", "error", "Identifier points elsewhere"],
+  ["IDENTIFIER_CONFLICT", "warning", "Identifier conflict"],
+  ["HYBRID_SUSPECTED", "warning", "Hybrid suspected"],
+  ["AMBIGUOUS", "warning", "Ambiguous"],
+  ["METADATA_MISMATCH", "warning", "Metadata mismatch"],
+  ["VERIFIED_WITH_CORRECTIONS", "fix", "Verified with corrections"],
+  ["VERIFIED", "ok", "Verified"],
+  ["UNVERIFIED", "neutral", "Unverified"],
+  ["UNRESOLVED", "neutral", "Unresolved"],
+  ["NOT_CHECKED", "neutral", "Not checked"],
+];
+
+function classFrom(el, prefix, allowed) {
+  if (!el) return null;
+  for (const name of el.classList) {
+    if (name.startsWith(prefix) && allowed.includes(name.slice(prefix.length))) return name.slice(prefix.length);
+  }
+  return null;
+}
+
+function cleanText(el) {
+  return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+}
+
+// the label of a board row without its note
+function ownText(el) {
+  let text = "";
+  for (const node of el.childNodes) if (node.nodeType === Node.TEXT_NODE) text += node.textContent;
+  return text.replace(/\s+/g, " ").trim();
+}
+
+function boardFromReport(doc) {
+  const col = doc.querySelector("section.tally-col");
+  const title = col && col.querySelector(".tally-title");
+  if (!col || !title) return null;
+  const rows = [];
+  for (const li of col.querySelectorAll("li.tally-row")) {
+    const kind = classFrom(li, "is-", TALLY_KINDS);
+    const count = parseInt(li.dataset.count, 10);
+    const label = li.querySelector(".tally-label");
+    if (!kind || !(count > 0) || !label) continue;
+    rows.push({ kind, count, label: ownText(label), note: cleanText(label.querySelector(".tally-note")) });
+  }
+  return { title: cleanText(title), rows };
+}
+
+function boardFromVerdicts(answer) {
+  const verdicts = (answer.summary && answer.summary.verdicts) || {};
+  const rows = [];
+  for (const [code, kind, label] of VERDICT_ROWS) {
+    const count = verdicts[code] || 0;
+    if (count > 0) rows.push({ kind, count, label, note: "" });
+  }
+  const sum = rows.reduce((n, r) => n + r.count, 0);
+  return { title: sum + (sum === 1 ? " record" : " records"), rows };
+}
+
+function renderTally(board) {
+  const col = element("section", { class: "tally-col", "aria-labelledby": "overview-board-title" });
+  col.append(element("h3", { id: "overview-board-title", class: "tally-title" }, board.title));
+  if (!board.rows.length) return col;
+  const list = element("ol", { class: "tally" });
+  for (const row of board.rows) {
+    const li = element("li", { class: "tally-row is-" + row.kind, "data-count": String(row.count) });
+    const label = element("span", { class: "tally-label" }, row.label);
+    if (row.note) label.append(element("span", { class: "tally-note" }, row.note));
+    const inner = element("span");
+    inner.append(element("span", { class: "tally-n" }, String(row.count)), label);
+    li.append(inner);
+    list.append(li);
+  }
+  col.append(list);
+  const ns = "http://www.w3.org/2000/svg";
+  const sum = board.rows.reduce((n, r) => n + r.count, 0);
+  const svg = document.createElementNS(ns, "svg");
+  for (const [k, v] of Object.entries({ class: "strip", viewBox: `0 0 ${sum} 12`, preserveAspectRatio: "none", "aria-hidden": "true", focusable: "false" })) {
+    svg.setAttribute(k, v);
+  }
+  let x = 0;
+  for (const row of board.rows) {
+    const rect = document.createElementNS(ns, "rect");
+    for (const [k, v] of Object.entries({ class: "s-" + row.kind, x: String(x), y: "0", width: String(row.count), height: "12" })) {
+      rect.setAttribute(k, v);
+    }
+    svg.append(rect);
+    x += row.count;
+  }
+  col.append(svg);
+  return col;
+}
+
+// The affected keys of a finding, one per line (a key is never broken inside).
+function affectedCell(cell) {
+  const td = element("td", { class: "affected", "data-label": "Affected" });
+  const keys = cell
+    ? [...cell.children].filter((el) => ["A", "SPAN"].includes(el.tagName) && !el.classList.contains("muted") && !el.classList.contains("secondary-key"))
+    : [];
+  if (!keys.length) {
+    td.append(element("span", { class: "muted" }, cell ? cleanText(cell) || "none" : "none"));
+    return td;
+  }
+  const list = element("ul", { class: "keys" });
+  for (const key of keys) {
+    const li = element("li");
+    li.append(element("code", {}, cleanText(key)));
+    list.append(li);
+  }
+  td.append(list);
+  return td;
+}
+
+function renderFindings(table) {
+  const caption = cleanText(table.querySelector("caption"));
+  const wrap = element("div", { class: "table-wrap" });
+  const out = element("table", { class: "findings" });
+  out.append(element("caption", {}, caption));
+  const rows = [...table.querySelectorAll("tbody tr[data-finding]")];
+  if (rows.length) {
+    const head = element("thead");
+    const tr = element("tr");
+    tr.append(
+      element("th", { scope: "col" }, "Finding"),
+      element("th", { scope: "col", class: "num" }, "Count"),
+      element("th", { scope: "col" }, "Affected"),
+    );
+    head.append(tr);
+    out.append(head);
+  }
+  const body = element("tbody");
+  for (const row of rows) {
+    const badge = row.querySelector("th .badge");
+    const cells = row.querySelectorAll("td");
+    const tr = element("tr");
+    const th = element("th", { scope: "row" });
+    const tone = classFrom(badge, "tone-", TONES) || "neutral";
+    th.append(element("span", { class: "badge tone-" + tone }, cleanText(badge)));
+    const explanation = cleanText(row.querySelector("th .muted"));
+    if (explanation) th.append(element("div", { class: "muted" }, explanation));
+    tr.append(th);
+    tr.append(element("td", { class: "num", "data-label": "Count" }, cleanText(row.querySelector("td.num"))));
+    tr.append(affectedCell(cells.length ? cells[cells.length - 1] : null));
+    body.append(tr);
+  }
+  const none = table.querySelector("tr.findings-none td");
+  if (none) {
+    const tr = element("tr", { class: "findings-none" });
+    tr.append(element("td", { colspan: "3" }, cleanText(none)));
+    body.append(tr);
+  }
+  out.append(body);
+  wrap.append(out);
+  return wrap;
+}
+
+function renderOverview(doc, answer) {
+  const box = $("result-overview");
+  box.replaceChildren();
+  box.className = "result-overview board";
+  const fromReport = doc ? boardFromReport(doc) : null;
+  const board = fromReport || boardFromVerdicts(answer);
+  // the sentence and the findings come from the report only; this page writes no sentence of
+  // its own about the result
+  const summary = element("div", { class: "summary" });
+  const heading = fromReport ? doc.querySelector("#summary-title > span") : null;
+  if (heading) {
+    const p = element("p", { class: "headline", role: "heading", "aria-level": "3" });
+    const key = heading.classList.contains("headline-key")
+      ? "headline-key"
+      : heading.classList.contains("headline-calm")
+        ? "headline-calm"
+        : null;
+    p.append(element("span", key ? { class: key } : {}, cleanText(heading)));
+    summary.append(p);
+    const rest = cleanText(doc.querySelector("p.headline-rest"));
+    if (rest) summary.append(element("p", { class: "headline-rest" }, rest));
+    const lead = cleanText(doc.querySelector("#summary p.lead"));
+    if (lead) summary.append(element("p", { class: "lead" }, lead));
+    const action = cleanText(doc.querySelector("p.primary-action a"));
+    if (action) {
+      const next = element("p", { class: "next-step" }, "Start with: " + action + ", ");
+      next.append(element("a", { href: "#report-frame" }, "in the report below"), ".");
+      summary.append(next);
+    }
+  }
+  if (summary.children.length) box.append(summary);
+  box.append(renderTally(board));
+  if (fromReport) {
+    const findings = element("div", { class: "board-findings" });
+    for (const id of ["key-findings", "other-findings"]) {
+      const table = doc.getElementById(id);
+      if (table) findings.append(renderFindings(table));
+    }
+    if (findings.children.length) box.append(findings);
+  }
+  if (!summary.children.length) box.classList.add("is-board-only");
+  show(box, board.rows.length > 0 || summary.children.length > 0);
+}
+
 function addDownload(list, label, name, url, size) {
-  const li = element("li");
+  const li = element("li", { class: "download-row" });
   const a = element("a", { href: url, download: name }, label);
   li.append(a, " ", element("span", { class: "muted mono" }, name + ", " + formatBytes(size)));
   list.append(li);
@@ -465,8 +802,10 @@ function onDone(m) {
   renderSummary(answer);
   renderDownloads(answer, m.outputs, m.snapshot);
   const html = m.outputs["report.html"];
+  const text = html ? new TextDecoder().decode(html) : "";
+  renderOverview(text ? new DOMParser().parseFromString(text, "text/html") : null, answer);
   // srcdoc, not a blob: URL: the sandboxed frame has an opaque origin and may not load blobs.
-  if (html) $("report-frame").srcdoc = frameHtml(new TextDecoder().decode(html));
+  if (html) $("report-frame").srcdoc = frameHtml(text);
   show($("report-frame"), Boolean(html));
   show($("results"), true);
   show($("result-body"), true);
@@ -508,7 +847,11 @@ function wire() {
       updateRunButton();
     });
   }
-  $("snapshot").addEventListener("change", updateRunButton);
+  $("snapshot").addEventListener("change", () => {
+    const file = $("snapshot").files[0];
+    $("snapshot-name").textContent = file ? file.name : "No snapshot chosen.";
+    updateRunButton();
+  });
   $("clear-store").addEventListener("click", () => worker.postMessage({ type: "store-clear" }));
   $("run-form").addEventListener("submit", (e) => {
     onSubmit(e).catch((err) => {

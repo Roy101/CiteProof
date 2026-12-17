@@ -71,12 +71,14 @@ Blocks: toc (left column, optional), content.
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+{#- On a phone the bar keeps the main pages; the others are listed in the footer -#}
+{% set secondary_pages = ("metrics.html", "usage.html", "deployment.html") %}
 <header class="site-header">
 <a class="product" href="{{ root or './' }}">CiteProof</a>
 <nav class="topnav" aria-label="Site">
 <ul>
 {% for file, label in pages %}
-<li><a href="{% if file == 'index.html' %}{{ root or './' }}{% else %}{{ root }}{{ file }}{% endif %}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+<li{% if file in secondary_pages and file != current %} class="nav-more"{% endif %}><a href="{% if file == 'index.html' %}{{ root or './' }}{% else %}{{ root }}{{ file }}{% endif %}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
 {% endfor %}
 </ul>
 </nav>
@@ -93,6 +95,13 @@ Blocks: toc (left column, optional), content.
 </main>
 </div>
 <footer class="site-footer">
+<nav class="footer-nav" aria-label="More pages">
+<ul>
+{% for file, label in pages if file in secondary_pages %}
+<li><a href="{{ root }}{{ file }}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
 <p>CiteProof{% if version %} {{ version }}{% endif %}. Deterministic and rule-based: no AI or machine learning at runtime. The command line, desktop app, Docker image and REST API never send usage data and need no sign-up.
 {% if counting %}
 This website counts anonymous visits{% if has_browser %} and finished checks in the browser edition{% endif %}, without cookies: <a href="{{ root }}privacy.html#counting-on-this-website">what is counted</a>.

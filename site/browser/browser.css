@@ -1,34 +1,186 @@
-/* Browser edition: the few rules the shared web UI stylesheets (citeproof.css, fonts.css,
- * app.css) do not cover. Every colour is a token of citeproof.css. */
+/* Browser edition: the rules the shared web UI stylesheets (citeproof.css, fonts.css, app.css)
+ * do not cover. Every colour is a token of citeproof.css; sizes without a token are written as
+ * plain values. */
+
+/* ---------------------------------------------------------------- bar */
+/* the bar of the website's pages: the same height, wordmark and navigation, with this page
+   underlined; the status of the engine takes the place of the "Open in browser" button */
+.site-header {
+  align-items: stretch;
+  gap: 0 24px;
+}
+
+.site-header .product {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+}
+
+.topnav {
+  display: flex;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header .topnav a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 10px;
+  font-weight: 600;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  text-decoration: none;
+  border-top: var(--rule-strong) solid transparent;
+  border-bottom: var(--rule-strong) solid transparent;
+}
+
+.site-header .topnav a:hover {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-bottom-color: var(--bar-muted);
+}
+
+.site-header .topnav a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--bar-accent);
+}
 
 /* ---------------------------------------------------------------- page */
+/* the page runs between the gutters of the bar, like the website's pages */
 main {
-  max-width: 1040px;
   margin: 0;
 }
 
+/* the form on the left and what leaves this computer on the right; the results under both,
+   across the page. On a narrow window the results come right after the form. */
+.browser-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 48px;
+  align-items: start;
+}
+
+.browser-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .browser-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "work aside"
+      "results results";
+  }
+
+  .work-col {
+    grid-area: work;
+  }
+
+  .privacy-box {
+    grid-area: aside;
+  }
+
+  .browser-grid > .results {
+    grid-area: results;
+  }
+}
+
+/* the status word in the bar: a quiet outlined chip */
+.site-header .status-chip {
+  align-self: center;
+  margin-left: auto;
+  padding: 1px 8px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border: 1px solid var(--bar-muted);
+  border-radius: var(--radius);
+}
+
+.page-title {
+  margin: 8px 0 24px;
+}
+
 .page-title h1 {
-  font-size: var(--text-2xl);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  max-width: 18ch;
+  margin: 0 0 12px;
+  font-size: 44px; /* display size of the page title */
+  font-stretch: var(--stretch-display);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-.page-title p {
-  max-width: 72ch;
-  font-size: var(--text-md);
-  line-height: 1.5;
+.page-title .lead {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
 }
 
+/* ---------------------------------------------------------------- loading strip */
+.load-strip {
+  margin: 0 0 24px;
+  padding-top: 8px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.load-strip p {
+  margin: 0 0 6px;
+}
+
+/* both progress bars: a 6px blue bar on a hairline track */
+#loading-progress,
+#progress-bar {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 6px;
+  margin: 8px 0;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--ink);
+  background-color: var(--hairline);
+  border: 0;
+  border-radius: 0;
+}
+
+#loading-progress::-webkit-progress-bar,
+#progress-bar::-webkit-progress-bar {
+  color: var(--ink);
+  background-color: var(--hairline);
+}
+
+#loading-progress::-webkit-progress-value,
+#progress-bar::-webkit-progress-value {
+  color: var(--paper);
+  background-color: var(--accent);
+}
+
+#loading-progress::-moz-progress-bar,
+#progress-bar::-moz-progress-bar {
+  color: var(--paper);
+  background-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- the form */
 /* the one place to act: a blue rule over the form, as on the New check page */
 .check-form {
-  max-width: 720px;
-  margin: 0 0 40px;
-  padding-top: 12px;
+  margin: 0 0 32px;
+  padding-top: 16px;
   border-top: var(--rule-strong) solid var(--accent);
 }
 
 .check-form h2 {
-  margin: 24px 0 8px;
+  margin: 32px 0 12px;
   font-size: var(--text-lg);
 }
 
@@ -36,9 +188,533 @@ main {
   margin-top: 0;
 }
 
-#loading-panel progress,
-#progress-panel progress {
-  max-width: 480px;
+/* "1 Your files": the step number in the figure style of the numbers board */
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.step-n {
+  min-width: 20px;
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+}
+
+/* the drop zone: a dashed graphite frame, left aligned, with two real buttons */
+.dropzone {
+  min-height: 160px;
+  margin: 0;
+  padding: 28px;
+  text-align: left;
+  color: var(--ink);
+  background-color: var(--surface-strong);
+  border: var(--rule) dashed var(--ink);
+  border-radius: var(--radius);
+}
+
+.dropzone.is-dragover {
+  color: var(--ink);
+  background-color: var(--accent-tint);
+  border: var(--rule) solid var(--accent);
+}
+
+.dropzone-title {
+  margin: 0 0 4px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  font-stretch: var(--stretch-heading);
+  line-height: 1.2;
+}
+
+.dropzone .help {
+  margin: 0 0 16px;
+}
+
+.file-buttons {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* the native file inputs stay in the page (keyboard, screen readers, scripts); their labels
+   are the visible buttons */
+.file-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.file-button {
+  min-height: 40px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.file-input:focus-visible + .file-button {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* the chosen files: a count line and one row per file */
+.file-box {
+  margin: 12px 0 0;
+}
+
+.file-count {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.file-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.file-list:empty {
+  display: none;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--row-height);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.file-name {
+  overflow-wrap: anywhere;
+}
+
+.file-size {
+  font-size: var(--text-sm);
+  color: var(--slate);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.file-actions {
+  margin: 8px 0 0;
+}
+
+/* ---------------------------------------------------------------- options: segmented controls */
+fieldset.segmented {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.segmented legend {
+  float: none;
+  width: auto;
+  padding: 0 0 6px;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+/* the segments in one row; the help of the chosen option below them */
+.segments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.segments-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.segments .field.check {
+  display: contents;
+}
+
+.segments input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.segments .field.check label {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink);
+  background-color: var(--paper);
+  border-left: 1px solid var(--ink);
+}
+
+.segments .segment:first-child label {
+  border-left: 0;
+}
+
+.segments .field.check label:hover {
+  color: var(--ink);
+  background-color: var(--surface-strong);
+}
+
+.segments .field.check input:checked + label {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
+/* the focus ring sits outside the segment, above its neighbours, so it shows on the dark
+   chosen segment too */
+.segments .field.check input:focus-visible + label {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segments .field.check .help {
+  display: none;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ink);
+}
+
+.segments .field.check input:checked ~ .help {
+  display: block;
+}
+
+/* the snapshot to replay: an inset panel under the Registries control */
+.snapshot-field {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-left: var(--rule) solid var(--ink);
+}
+
+.snapshot-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.snapshot-name {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.snapshot-field .field.check {
+  align-items: center;
+  margin: 12px 0 0;
+}
+
+.snapshot-field .field.check input {
+  margin: 0;
+}
+
+.snapshot-field input[type="checkbox"],
+.more-options input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.more-options {
+  margin: 0 0 20px;
+}
+
+.more-options > summary {
+  font-weight: 700;
+}
+
+.more-options .field input[type="date"],
+.more-options .field input[type="email"] {
+  min-height: 36px;
+  max-width: 420px;
+}
+
+/* the Check button: the one blue field of the page */
+.run-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0 0;
+}
+
+#run-button {
+  min-width: 280px;
+  min-height: 52px;
+  padding: 10px 28px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--paper);
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+#run-button:hover {
+  color: var(--paper);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* not ready yet: an outline, so it does not read as a solid block */
+#run-button:disabled {
+  cursor: not-allowed;
+  color: var(--slate);
+  background-color: var(--paper);
+  border-color: var(--ink);
+}
+
+#run-hint {
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- running */
+.progress-box {
+  margin: 0 0 32px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+#progress-text {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 6px 0 6px 10px;
+  color: var(--slate);
+  border-left: var(--rule-strong) solid var(--hairline);
+}
+
+.steps li[data-done] {
+  color: var(--ink);
+  border-left-color: var(--ink);
+}
+
+.steps li[data-current] {
+  font-weight: 800;
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+
+.progress-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+#progress-elapsed {
+  font-size: var(--text-sm);
+}
+
+/* nothing to say in the first second: the Cancel button keeps the left edge */
+#progress-elapsed:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- what leaves this computer */
+.privacy-box {
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.privacy-box h2 {
+  font-size: var(--text-lg);
+}
+
+.privacy-box > p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.privacy-box section {
+  padding-top: 12px;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.privacy-box section h2 {
+  font-size: var(--text-md);
+}
+
+.limits {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.limits li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.install-line {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- results */
+.results {
+  margin: 0;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+#results-title {
+  margin-bottom: 16px;
+  font-size: var(--text-lg);
+}
+
+/* the heading takes the focus when the results arrive so that screen readers start there; it
+   is not a control, so it draws no focus ring */
+#results-title:focus {
+  outline: 0;
+}
+
+/* an error: a red rule, a heading, one sentence, the next step and the details folded away */
+#run-error,
+#loading-error {
+  max-width: 72ch;
+  margin: 0 0 24px;
+  padding: 12px 0 0;
+  font-size: 15px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 0;
+  border-top: var(--rule-strong) solid var(--error);
+  border-radius: 0;
+}
+
+.error-title {
+  margin: 0 0 6px;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.error-text {
+  margin: 0 0 8px;
+  font-weight: 400;
+}
+
+.error-actions {
+  margin: 12px 0;
+}
+
+.error-detail pre {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+/* the run overview: board on the left, the sentence and the findings on the right */
+.result-overview {
+  margin: 0 0 24px;
+}
+
+.result-overview .summary {
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.result-overview .lead {
+  max-width: 72ch;
+  margin: 0 0 12px;
+  font-size: var(--text-base);
+}
+
+.next-step {
+  margin: 0 0 24px;
+  font-weight: 700;
+}
+
+.result-overview .findings caption {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+/* affected citation keys: one per line, never broken inside a key */
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keys code {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.result-overview.is-board-only {
+  grid-template-columns: minmax(280px, 480px);
+}
+
+/* the run details and the downloads side by side on a wide screen */
+.result-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 48px;
+  margin: 24px 0 0;
+}
+
+@media (min-width: 1100px) {
+  .result-columns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.result-columns h3,
+.report-title {
+  margin: 0 0 8px;
+  padding-top: 12px;
+  font-size: var(--text-md);
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.report-title {
+  margin-top: 32px;
+}
+
+.run-details dl.facts {
+  font-size: var(--text-sm);
+}
+
+.run-details .hash {
+  overflow-wrap: anywhere;
 }
 
 #report-frame {
@@ -46,10 +722,9 @@ main {
   width: 100%;
   height: 80vh;
   min-height: 480px;
-  margin: 8px 0 0;
+  margin: 0;
   background-color: var(--paper);
   border: 1px solid var(--hairline);
-  border-top: var(--rule) solid var(--ink);
   border-radius: 0;
 }
 
@@ -59,27 +734,51 @@ main {
 
 .download-list {
   display: block;
-  margin: 0;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
   border-top: var(--rule) solid var(--ink);
 }
 
-.download-list li {
-  display: block;
-  padding: 4px 0;
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 40px;
+  padding: 6px 0;
   border-bottom: 1px solid var(--hairline);
+}
+
+.download-row a {
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .download-list .muted {
   font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border-left: var(--rule-strong) solid var(--slate);
 }
 
 .notes:empty {
   display: none;
 }
 
-/* ---------------------------------------------------------------- results */
 /* "Needs attention" and the final Passed / Failed line, as the command line prints them. */
 .attention {
   margin: 0 0 16px;
@@ -87,12 +786,16 @@ main {
 
 /* the Passed / Failed line: graphite text with a band in the tone's colour */
 .gate-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
   margin: 0 0 12px;
-  padding: 8px 12px;
+  padding: 4px 12px;
   font-size: var(--text-md);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
-  background-color: var(--surface);
+  background-color: var(--paper);
   border: 0;
   border-left: var(--rule-strong) solid var(--slate);
   border-radius: 0;
@@ -100,28 +803,75 @@ main {
 
 .gate-line.tone-error {
   color: var(--ink);
-  background-color: var(--error-tint);
-  border-color: var(--error-tint);
+  background-color: var(--paper);
   border-left-color: var(--error);
 }
 
 .gate-line.tone-warning {
   color: var(--ink);
-  background-color: var(--warning-tint);
-  border-color: var(--warning-tint);
+  background-color: var(--paper);
   border-left-color: var(--warning-band);
 }
 
 .gate-line.tone-verified {
   color: var(--ink);
-  background-color: var(--verified-tint);
-  border-color: var(--verified-tint);
+  background-color: var(--paper);
   border-left-color: var(--verified);
 }
 
-.attention h3 {
-  margin: 16px 0 4px;
+/* Passed / Failed as a status chip: Failed is the solid red one */
+.gate-tag {
+  padding: 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 22px;
+  border: 1px solid;
+  border-radius: var(--radius);
+}
+
+.gate-line.tone-error .gate-tag {
+  color: var(--paper);
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+.gate-line.tone-warning .gate-tag {
+  color: var(--warning);
+  background-color: var(--warning-tint);
+  border-color: var(--warning-line);
+}
+
+.gate-line.tone-verified .gate-tag {
+  color: var(--verified);
+  background-color: var(--verified-tint);
+  border-color: var(--verified);
+}
+
+.gate-exit {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--slate);
+}
+
+/* the lists of the command line's "Needs attention", folded under their headings */
+.attention-fold {
+  margin: 8px 0 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.attention-fold > summary {
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.attention-fold > summary h3 {
+  display: inline;
+  margin: 0;
   font-size: var(--text-md);
+}
+
+.attention-fold .attention-list {
+  margin-bottom: 8px;
 }
 
 .attention-list {
@@ -181,16 +931,151 @@ main {
   display: none;
 }
 
+/* links to the secondary pages, shown here only when the top bar leaves them out */
+.site-footer a.footer-more {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- narrow windows */
 @media (max-width: 720px) {
-  .page-title h1 {
-    font-size: 24px;
+  .site-header {
+    padding: 0 var(--gutter);
   }
 
-  .page-title p {
-    font-size: var(--text-base);
+  .site-header .product {
+    min-height: 48px;
+  }
+
+  /* the pages wrap onto a row under the bar; the secondary ones are left to the website */
+  .topnav {
+    order: 3;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .topnav ul {
+    padding: 0 calc(var(--gutter) - 8px);
+  }
+
+  .topnav li.nav-more {
+    display: none;
+  }
+
+  .site-footer a.footer-more {
+    display: inline;
+  }
+
+  .site-header .topnav a {
+    min-height: 36px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  /* a finding of the overview becomes a block: the finding, then its count and keys */
+  .result-overview table.findings thead {
+    display: none;
+  }
+
+  .result-overview table.findings tbody,
+  .result-overview table.findings tr,
+  .result-overview table.findings th[scope="row"],
+  .result-overview table.findings td {
+    display: block;
+    width: auto;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  .result-overview table.findings tr {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .result-overview table.findings th[scope="row"],
+  .result-overview table.findings td {
+    padding: 2px 0;
+    text-align: left;
+  }
+
+  .result-overview table.findings td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--slate);
+  }
+
+  .result-overview .keys {
+    display: inline;
+  }
+
+  .result-overview .keys li {
+    display: inline-block;
+    margin-right: 12px;
+  }
+
+  .page-title h1 {
+    font-size: 32px;
+  }
+
+  .page-title .lead {
+    font-size: var(--text-md);
+  }
+
+  .dropzone {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .file-buttons .file-button {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .run-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #run-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+  }
+
+  .download-row {
+    display: block;
+  }
+
+  .download-row .muted {
+    display: block;
   }
 
   .site-footer {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Registries: the three options one under another */
+  .segments-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .segments-3 .field.check label {
+    grid-row: auto;
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .segments-3 .segment.field.check:first-child label {
+    border-top: 0;
+  }
+
+  .segments-3 .field.check .help {
+    grid-row: auto;
+    order: 1;
   }
 }

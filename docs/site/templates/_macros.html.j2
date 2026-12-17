@@ -1,0 +1,26 @@
+{#- The head of a documentation page: the kind of page, its one heading and the lead
+paragraphs (the caller's body). -#}
+{% macro page_head(kicker, title, anchor="") -%}
+<header class="page-head">
+{% if kicker %}
+<p class="kicker">{{ kicker }}</p>
+{% endif %}
+<h1{% if anchor %} id="{{ anchor }}"{% endif %}>{{ title }}</h1>
+{{ caller() }}
+</header>
+{%- endmacro %}
+
+{#- The contents list of a page, folded under the page head on a phone (where the column beside
+the page is hidden): items are (anchor, label) pairs. -#}
+{% macro toc_fold(items, title="On this page") -%}
+{% if items %}
+<details class="toc-fold">
+<summary>{{ title }} <span class="count">({{ items | length }})</span></summary>
+<ul>
+{% for anchor, label in items %}
+<li><a href="#{{ anchor }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+</details>
+{% endif %}
+{%- endmacro %}

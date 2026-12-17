@@ -66,6 +66,7 @@ import base64
 import csv
 import dataclasses
 import datetime as dt
+import functools
 import hashlib
 import html
 import http.client
@@ -92,16 +93,19 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import citeproof
-from citeproof.adapters.clock import SystemClock
+from citeproof.adapters.clock import FakeClock, SystemClock
 from citeproof.adapters.http.cache import OfflineTerminal
-from citeproof.config.models import CiteProofConfig
-from citeproof.model.enums import CorrectionMode, RuleCategory, Severity
+from citeproof.config.models import CiteProofConfig, RunOptions
+from citeproof.model.enums import CorrectionMode, RuleCategory, RunMode, Severity
 from citeproof.model.metrics import MetricDefinition
 from citeproof.model.rules import Rule
 from citeproof.pipeline.admin import rule_catalogue
+from citeproof.pipeline.orchestrator import Runtime, run_pipeline
 from citeproof.pipeline.stages.stats import load_metric_definitions
-from citeproof.pipeline.wiring import NullDatasetIndex, provider_classes, provider_context
+from citeproof.pipeline.wiring import NullDatasetIndex, ReplayInput, provider_classes, provider_context
 from citeproof.providers.base import ProviderCapabilities
+from citeproof.report.html_report import SEVERITY_LABEL, FindingRow, FindingsFold, build_view
+from citeproof.snapshot.bundle import read_bundle as read_snapshot
 
 REPO: Final = Path(__file__).resolve().parent.parent
 SOURCE: Final = Path("docs", "site")
@@ -252,6 +256,25 @@ NOT_FOUND: Final = Page(
     "Page not found | CiteProof",
     "This page does not exist on the CiteProof website.",
 )
+
+#: The small line above the heading of each page, naming the kind of page.
+KICKERS: Final[Mapping[str, str]] = {
+    "quick-start.html": "Documentation",
+    "ci.html": "Documentation",
+    "deployment.html": "Documentation",
+    "privacy.html": "Policy",
+    "faq.html": "Questions",
+    "rules.html": "Reference",
+    "metrics.html": "Reference",
+    "usage.html": "Project",
+    "404.html": "Error 404",
+}
+
+#: The example on the home page: the ``verify_bib`` golden scenario of the test suite, whose
+#: 40 entries reach every verdict. Its replay is checked byte for byte by the tests, and the
+#: build checks it again (see :func:`example_run`).
+EXAMPLE_DIR: Final = Path("tests", "golden", "verify_bib")
+EXAMPLE_BIB: Final = "refs.bib"
 
 #: Section titles of the rule reference, one per rule category, in reference order.
 CATEGORY_TITLES: Final[Mapping[RuleCategory, str]] = {
@@ -1024,13 +1047,29 @@ def _markdown() -> MarkdownIt:
 
 @dataclasses.dataclass(frozen=True, slots=True)
 class RenderedMarkdown:
+    """A rendered Markdown page. ``title`` is the text of its ``#`` heading and ``anchor`` that
+    heading's id; ``intro`` holds the paragraphs that directly follow the heading (shown as the
+    lead in the page head); ``body`` is everything else, without the heading and the intro."""
+
     title: str
     body: str
     toc: tuple[tuple[str, str], ...]
+    intro: str = ""
+    anchor: str = ""
 
 
 def _inline_text(token: Token) -> str:
     return "".join(child.content for child in token.children or () if child.type in {"text", "code_inline"})
+
+
+def _intro_end(tokens: Sequence[Token], start: int) -> int:
+    """Index after the run of paragraphs that begins at ``start`` (``start`` if there is none)."""
+    end = start
+    while end < len(tokens) and tokens[end].type == "paragraph_open":
+        while tokens[end].type != "paragraph_close":
+            end += 1
+        end += 1
+    return end
 
 
 def render_markdown(text: str) -> RenderedMarkdown:
@@ -1039,6 +1078,8 @@ def render_markdown(text: str) -> RenderedMarkdown:
     tokens = md.parse(text)
     used: dict[str, int] = {}
     title = ""
+    anchor_h1 = ""
+    head: tuple[int, int] | None = None
     toc: list[tuple[str, str]] = []
     for i, token in enumerate(tokens):
         if token.type != "heading_open":
@@ -1051,17 +1092,170 @@ def render_markdown(text: str) -> RenderedMarkdown:
         token.attrSet("id", anchor)
         if token.tag == "h1" and not title:
             title = label
+            anchor_h1 = anchor
+            head = (i, i + 3)  # heading_open, inline, heading_close
         elif token.tag == "h2":
             toc.append((anchor, label))
-    body = md.renderer.render(tokens, md.options, {})
+    if not title or head is None:
+        raise SiteError("every Markdown page starts with a '# Title' heading")
+    start, after = head
+    end = _intro_end(tokens, after)
+    for token in tokens[after:end]:
+        if token.type == "paragraph_open":
+            token.attrSet("class", "lead")
+    intro = md.renderer.render(tokens[after:end], md.options, {})
+    body = md.renderer.render(tokens[:start] + tokens[end:], md.options, {})
     # the alignment of table columns becomes a class: the pages allow no inline styles
     body = body.replace(' style="text-align:right"', ' class="num"')
     body = body.replace(' style="text-align:center"', ' class="center"')
     body = body.replace(' style="text-align:left"', "")
-    body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
-    if not title:
-        raise SiteError("every Markdown page starts with a '# Title' heading")
-    return RenderedMarkdown(title=title, body=body, toc=tuple(toc))
+    # only the tables Markdown made (a bare <table>) get the scrolling wrapper: a table written
+    # as HTML in the page brings its own, and must not have its closing tag wrapped twice
+    body = re.sub(r"<table>.*?</table>", r'<div class="table-wrap">\g<0></div>', body, flags=re.S)
+    return RenderedMarkdown(title=title, body=body, toc=tuple(toc), intro=intro, anchor=anchor_h1)
+
+
+# ----------------------------------------------------------------------------- example run
+@dataclasses.dataclass(frozen=True, slots=True)
+class ExampleFinding:
+    tone: str
+    label: str
+    code: str
+    explanation: str
+    count: int
+    keys: tuple[str, ...]
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class ExampleFindings:
+    """One findings table of the example: the rows with something found and the folded line."""
+
+    caption: str
+    rows: tuple[ExampleFinding, ...]
+    none_labels: tuple[str, ...]
+    held_text: str
+    unchecked_text: str
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class ExampleRun:
+    """The run overview of the example check, as plain values for the home page template.
+    Every figure and sentence is taken from the report view of a real replay; none is typed."""
+
+    board_title: str
+    #: (kind, label, count, note) of each board row with a count, most serious first
+    board: tuple[tuple[str, str, int, str | None], ...]
+    headline_key: str
+    headline_tone: str
+    headline_rest: str
+    publications: int
+    records: int
+    record_sources: tuple[tuple[str, int], ...]
+    #: (count, word) per severity, e.g. (18, "errors")
+    issues: tuple[tuple[int, str], ...]
+    suppressed: int
+    findings: tuple[ExampleFindings, ...]
+    action: str | None
+    result_hash: str
+    as_of: str
+    source: str
+
+
+def _scenario_constant(text: str, name: str) -> str:
+    match = re.search(rf"^{name} = (.+)$", text, re.MULTILINE)
+    if match is None:
+        raise SiteError(f"{EXAMPLE_DIR}/scenario.py no longer defines {name}")
+    return match.group(1).strip()
+
+
+def _example_findings(caption: str, fold: FindingsFold) -> ExampleFindings:
+    shown: Sequence[FindingRow] = fold.shown
+    return ExampleFindings(
+        caption=caption,
+        rows=tuple(
+            ExampleFinding(
+                tone=row.tone,
+                label=row.label,
+                code=row.code,
+                explanation=row.explanation,
+                count=row.count,
+                keys=tuple(item.label for item in row.items),
+            )
+            for row in shown
+        ),
+        none_labels=tuple(fold.none_labels),
+        held_text=fold.held_text,
+        unchecked_text=fold.unchecked_text,
+    )
+
+
+@functools.lru_cache(maxsize=4)
+def example_run(root: Path) -> ExampleRun:
+    """Replay the committed evidence snapshot of the ``verify_bib`` golden scenario, exactly
+    as ``tests/golden/verify_bib/scenario.py`` does (no network code path exists in a replay),
+    check that the result is byte for byte the committed one, and return the run overview of
+    its report. Cached per source tree: the replay takes a few seconds."""
+    golden = root / EXAMPLE_DIR
+    snapshot = golden / "snapshot.cpsnap"
+    expected = golden / "expected" / "result.json"
+    scenario = golden / "scenario.py"
+    for path in (golden / EXAMPLE_BIB, snapshot, expected, scenario):
+        if not path.is_file():
+            raise SiteError(f"the example on the home page needs {path.relative_to(root)}")
+    # the same date and start time as the scenario (its AS_OF and START constants)
+    as_of = "2026-12-11"
+    start = dt.datetime(2026, 12, 11, 9, 0, tzinfo=dt.UTC)
+    constants = scenario.read_text(encoding="utf-8")
+    if (
+        _scenario_constant(constants, "AS_OF") != f'"{as_of}"'
+        or _scenario_constant(constants, "START") != "datetime(2026, 12, 11, 9, 0, tzinfo=UTC)"
+    ):
+        raise SiteError(f"the date of {EXAMPLE_DIR}/scenario.py changed; update example_run")
+    bundle = read_snapshot(snapshot)
+    options = RunOptions(
+        command="verify",
+        mode=RunMode.REPLAY,
+        snapshot=bundle.manifest.snapshot_id,
+        as_of=as_of,
+        dry_run=True,
+        strict_replay=True,
+    )
+    clock = FakeClock(start)
+    runtime = Runtime(
+        clock=clock,
+        sleeper=clock,
+        project_root=str(golden),
+        replay=ReplayInput(manifest=bundle.manifest, source=bundle),
+    )
+    outcome = run_pipeline((EXAMPLE_BIB,), config=CiteProofConfig(), options=options, runtime=runtime)
+    if outcome.result.canonical_json() != expected.read_bytes():
+        raise SiteError(f"the example run no longer matches {EXAMPLE_DIR.as_posix()}/expected/result.json")
+    view = build_view(outcome.report)
+    headline = view.headline
+    issues = tuple(
+        (n, SEVERITY_LABEL.get(sev, sev.value).lower() + ("s" if n != 1 and sev is not Severity.INFO else ""))
+        for sev, n in zip(view.severities, view.severity_totals, strict=True)
+    )
+    return ExampleRun(
+        board_title=view.board_title,
+        board=tuple((r.kind, r.label, r.count, r.note) for r in view.board if r.count),
+        headline_key=headline.key if headline else "",
+        headline_tone=headline.tone if headline else "",
+        headline_rest=headline.rest if headline else "",
+        publications=len(view.publications),
+        records=len(view.records),
+        record_sources=tuple(view.record_sources),
+        issues=issues,
+        suppressed=view.suppressed_total,
+        findings=(
+            _example_findings("Findings that matter most", view.fold(view.key_findings)),
+            _example_findings("Other findings", view.fold(view.other_findings)),
+        ),
+        action=view.primary.action if view.primary else None,
+        result_hash=outcome.result_hash,
+        as_of=str(outcome.manifest.as_of_date),
+        source=f"{EXAMPLE_DIR.as_posix()}/{EXAMPLE_BIB}",
+    )
 
 
 # ----------------------------------------------------------------------------- rendering
@@ -1277,6 +1471,7 @@ def _page_context(base: Mapping[str, Any], settings: Settings, page: Page) -> di
         head_title=page.title,
         description=page.description,
         canonical=page_url(settings, page.file),
+        kicker=KICKERS.get(page.file, ""),
     )
     if page.file != "index.html":
         context["site_verification"] = ()
@@ -1305,7 +1500,13 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
         if src.endswith(".md"):
             markdown = env.get_template(f"pages/{src}").render(**context)
             rendered = render_markdown(markdown)
-            context.update(page_title=rendered.title, body=rendered.body, toc=rendered.toc)
+            context.update(
+                page_title=rendered.title,
+                body=rendered.body,
+                toc=rendered.toc,
+                intro=rendered.intro,
+                anchor=rendered.anchor,
+            )
             if page.file == "faq.html":
                 context["structured_data"] = json_ld(faq_page(faq_items(rendered.body)))
             text = env.get_template("templates/page.html.j2").render(**context)
@@ -1319,6 +1520,7 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
                 context.update(usage_context(settings, source))
             elif src == "index.html.j2":
                 context["structured_data"] = json_ld(software_application(settings, page.description))
+                context["example"] = example_run((root or source.parent.parent).resolve())
             text = env.get_template(f"templates/{src}").render(**context)
         out[page.file] = _tidy(text).encode("utf-8")
     out[NOT_FOUND.file] = render_not_found(settings, env, base, root or source.parent.parent)

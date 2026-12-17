@@ -6,7 +6,9 @@ visit_continents (ContinentRow tuples, or None), check_country_count and
 visit_country_count, counting, repository, fmt (number formatter).
 -#}
 {% extends "templates/base.html.j2" %}
+{% import "templates/_macros.html.j2" as m %}
 {% macro plural(n, one, many) %}{{ fmt(n) }} {{ one if n == 1 else many }}{% endmacro %}
+{% macro cell(value, label) %}<li>{% if value is none %}<span class="figure-none">not available yet</span>{% else %}<span class="figure">{{ fmt(value) }}</span>{% endif %}<span class="figure-label">{{ label }}</span></li>{% endmacro %}
 {% macro figure(value) %}{% if value is none %}<span class="muted">not available yet</span>{% else %}{{ fmt(value) }}{% endif %}{% endmacro %}
 {% macro by_country(rows, what) %}
 <div class="table-wrap">
@@ -42,8 +44,7 @@ visit_country_count, counting, repository, fmt (number formatter).
 </nav>
 {% endblock %}
 {% block content %}
-<article class="doc">
-<h1>Usage numbers</h1>
+{% call m.page_head(kicker, "Usage numbers") %}
 <p class="lead">How much CiteProof is used, as far as it can be counted honestly.
 {% if usage_day %}
 These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
@@ -51,6 +52,24 @@ These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
 No numbers were read when this copy of the website was built.
 {% endif %}
 </p>
+{% endcall %}
+{{ m.toc_fold([("online-use", "Online use"), ("project", "Open-source project"), ("sources", "How the numbers are made")]) }}
+<article class="doc">
+{% if counting %}
+{% set shown = [(usage.browser_checks, "Online checks finished in the browser edition"), (usage.site_visits, "Visits to this website")] %}
+{% else %}
+{% set shown = [(usage.release_downloads, "Downloads of release files"), (usage.forks, "Forks on GitHub")] %}
+{% endif %}
+{% set shown = shown + [(usage.stars, "Stars on GitHub"), (usage.pypi_last_month, "Downloads from PyPI in the last 30 days")] %}
+{#- the strip of figures only when there is a figure to show; otherwise the sections below say
+"not available yet" line by line -#}
+{% if shown | selectattr(0, "ne", none) | list %}
+<ul class="figures" aria-label="The numbers at a glance">
+{% for value, label in shown %}
+{{ cell(value, label) }}
+{% endfor %}
+</ul>
+{% endif %}
 
 <section aria-labelledby="online-use">
 <h2 id="online-use">Online use</h2>

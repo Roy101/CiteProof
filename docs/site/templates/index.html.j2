@@ -2,43 +2,94 @@
 {% extends "templates/base.html.j2" %}
 {% block content %}
 <div class="landing">
-<section class="intro" aria-labelledby="intro-title">
-<h1 id="intro-title">Free reference checker for BibTeX, LaTeX and PDF</h1>
-<p class="lead">Check every reference in your paper before you submit it. CiteProof reads your bibliography (<code>.bib</code>), your LaTeX source (<code>.tex</code>, <code>.aux</code>, <code>.bcf</code>, <code>.bbl</code>) or the PDF of your paper, and checks each reference against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction Watch. It is free and open source (MIT licence), rule-based with no AI, and private: CiteProof never sends your manuscript to a registry or to us.</p>
-<div class="actions" role="group" aria-label="Ways to use CiteProof">
+<section class="hero" aria-labelledby="intro-title">
+<div class="hero-main">
+<h1 id="intro-title" class="display">Free reference checker for BibTeX, LaTeX and PDF</h1>
+<p class="lead">Check every reference in your paper before you submit it.</p>
+<p class="hero-detail">CiteProof reads your bibliography (<code>.bib</code>), your LaTeX source (<code>.tex</code>, <code>.aux</code>, <code>.bcf</code>, <code>.bbl</code>) or the PDF of your paper, and checks each reference against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction Watch. It is free and open source (MIT licence), rule-based with no AI, and private: CiteProof never sends your manuscript to a registry or to us.</p>
+<div class="hero-actions" role="group" aria-label="Ways to use CiteProof">
 {% if has_browser %}
-<a class="button primary" href="{{ browser_href }}">Open in browser</a>
+<div class="actions">
+<a class="button primary" href="{{ browser_href }}">Check a bibliography in your browser</a>
+</div>
 {% endif %}
-<a class="button" href="quick-start.html#desktop-app">Download the desktop app</a>
-<a class="button" href="quick-start.html#docker">Run with Docker</a>
-<a class="button" href="quick-start.html#python-package">Install with pip, pipx or uv</a>
+<div class="actions install-links">
+<span class="install-label">Or install it:</span>
+<a class="button{% if not has_browser %} primary{% endif %}" href="quick-start.html#desktop-app">Desktop app</a>
+<a class="button" href="quick-start.html#docker">Docker</a>
+<a class="button" href="quick-start.html#python-package">pip, pipx or uv</a>
+</div>
 </div>
 {% if not has_browser %}
 <p class="notice">The browser edition is not part of this build of the website. Use the desktop app, Docker or the Python package; all of them give the same results.</p>
 {% endif %}
+<ul class="hero-facts">
+<li>No AI: fixed, published rules.</li>
+<li>Your manuscript never leaves your computer.</li>
+<li>Same files, same result hash, on every edition.</li>
+</ul>
+</div>
+{#- the first screen shows the start of the real example below: its sentence and its first
+board rows, without data-count (the full board under it is the one that adds up) -#}
+<aside class="hero-example" aria-labelledby="hero-example-title">
+<p class="hero-example-tag"><span class="badge tone-neutral">Example</span> <span class="muted">A real check of CiteProof's test bibliography, {{ example.records }} entries</span></p>
+<h2 id="hero-example-title" class="headline">{% if example.headline_tone == "error" %}<span class="headline-key">{% elif example.headline_tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ example.headline_key }}</span></h2>
+<ol class="tally hero-tally">
+{% for kind, label, count, note in example.board[:5] %}
+<li class="tally-row is-{{ kind }}"><span><span class="tally-n">{{ count }}</span><span class="tally-label">{{ label }}{% if note %}<span class="tally-note">{{ note }}</span>{% endif %}</span></span></li>
+{% endfor %}
+</ol>
+<p class="hero-example-more"><a href="#example">See the full example{% if example.board | length > 5 %}: all {{ example.board | length }} rows of the board and the findings{% endif %}</a></p>
+</aside>
+</section>
+
+{% include "templates/_example.html.j2" %}
+
+<section class="section" aria-labelledby="outputs-title">
+<h2 id="outputs-title">What you get back</h2>
+<div class="table-wrap">
+<table class="outputs">
+<thead>
+<tr><th scope="col">File</th><th scope="col">What it is</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>report.html</code></th><td>HTML report you can open in any browser</td></tr>
+<tr><th scope="row"><code>refs.corrected.bib</code></th><td>Corrected copy of your bibliography, never your original</td></tr>
+<tr><th scope="row"><code>review-required.bib</code></th><td>Entries needing review</td></tr>
+<tr><th scope="row"><code>report.json</code>, <code>report.sarif</code>, CSV</th><td>Full report, code-scanning report and tables of references and findings</td></tr>
+<tr><th scope="row"><code>.cpsnap</code></th><td>Evidence snapshot, to replay the check</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section class="section" aria-labelledby="what-title">
 <h2 id="what-title">What it tells you</h2>
-<ul class="checklist">
-<li>which references are <strong>verified</strong>, which have <strong>wrong or missing details</strong> (authors, year, title, venue, pages, DOI), and which <strong>could not be found</strong> and need a closer look;</li>
-<li>which cited works have been <strong>retracted</strong> or corrected;</li>
-<li><strong>duplicates</strong> in your bibliography, and <strong>citations</strong> that point nowhere or are never used;</li>
-<li>whether your reference list matches the <strong>citation style</strong> you chose;</li>
-<li>the exact <strong>BibTeX corrections</strong>, each backed by the registry record it came from.</li>
+<ul class="catches">
+<li><h3 class="catch-title">Wrong details</h3><span class="catch-text">which references are <strong>verified</strong>, and which have <strong>wrong or missing details</strong>: authors, year, title, venue, pages, DOI.</span></li>
+<li><h3 class="catch-title">Not found</h3><span class="catch-text">which references <strong>could not be found</strong> and need a closer look.</span><span class="badge tone-neutral">Unverified, not fake</span></li>
+<li><h3 class="catch-title">Retracted</h3><span class="catch-text">which cited works have been <strong>retracted</strong> or corrected.</span></li>
+<li><h3 class="catch-title">Duplicates and citations</h3><span class="catch-text"><strong>duplicates</strong> in your bibliography, and <strong>citations</strong> that point nowhere or are never used.</span></li>
+<li><h3 class="catch-title">Citation style</h3><span class="catch-text">whether your reference list matches the <strong>citation style</strong> you chose.</span></li>
+<li><h3 class="catch-title">BibTeX corrections</h3><span class="catch-text">the exact <strong>BibTeX corrections</strong>, each backed by the registry record it came from.</span></li>
 </ul>
-<p>Results come as an HTML report you can open in any browser, plus JSON, CSV, SARIF and corrected BibTeX files. CiteProof never changes your files: corrections are written to copies, and you decide what to apply.</p>
+<p class="section-intro">Results come as an HTML report you can open in any browser, plus JSON, CSV, SARIF and corrected BibTeX files. CiteProof never changes your files: corrections are written to copies, and you decide what to apply.</p>
 </section>
 
-<section class="section" aria-labelledby="fake-title">
+<section class="section split" aria-labelledby="fake-title">
+<div class="split-key">
 <h2 id="fake-title">Fake or hallucinated citations</h2>
-<p>Automatic text generators can invent references that look right but do not exist (often called hallucinated citations), and copied entries can mix the authors of one paper with the title of another. CiteProof looks each reference up by its DOI and by its title, authors and year, and reports what the registries say: a DOI that belongs to a different work, details taken from two different papers, or a work that no registry knows.</p>
+<p class="lead">Automatic text generators can invent references that look right but do not exist (often called hallucinated citations), and copied entries can mix the authors of one paper with the title of another. CiteProof looks each reference up by its DOI and by its title, authors and year, and reports what the registries say: a DOI that belongs to a different work, details taken from two different papers, or a work that no registry knows.</p>
+</div>
+<div class="callout">
+<p><strong>Not found is not fake.</strong></p>
 <p>It is careful in the other direction too. Many real works (books, theses, reports, software, older papers) are missing from the registries, so a reference that was not found is reported as <em>unverified</em>, not as fake. Only strong evidence from at least two independent kinds of check leads to <em>likely fabricated</em>, and the report shows that evidence. A human makes the final call; CiteProof tells you where to look. <a href="faq.html#why-is-a-reference-unverified-but-not-called-fabricated">How the verdicts are decided</a>.</p>
+</div>
 </section>
 
 <section class="section" aria-labelledby="promise-title">
 <h2 id="promise-title">What CiteProof promises</h2>
-<div class="grid">
+<div class="promises">
 <div class="panel">
 <h3>No AI, no guessing</h3>
 <p>Fixed, documented rules only. There is no machine learning, no language model and no generated text anywhere in CiteProof. Every correction comes from a registry record; nothing is invented. <a href="rules.html">Every rule</a> is published.</p>
@@ -73,12 +124,12 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">Browser edition</th>
+<tr class="is-recommended">
+<th scope="row">Browser edition{% if has_browser %} <span class="tag">Recommended</span>{% endif %}</th>
 <td data-label="Install">nothing; runs inside your browser, files never leave it</td>
 <td data-label="Systems">any up-to-date browser</td>
 <td data-label="BibTeX .bst rendering">unavailable (needs TeX)</td>
-<td data-label="Start here">{% if has_browser %}<a href="{{ browser_href }}">Open in browser</a>{% else %}<a href="quick-start.html#browser-edition">Browser edition</a>{% endif %}</td>
+<td data-label="Start here">{% if has_browser %}<a class="start-link" href="{{ browser_href }}">Open in browser</a>{% else %}<a href="quick-start.html#browser-edition">Browser edition</a>{% endif %}</td>
 </tr>
 <tr>
 <th scope="row">Desktop app</th>

@@ -2,10 +2,11 @@
  * interface and the browser edition) for the documentation pages.
  *
  * The same tokens and the same layout: a graphite bar with the current page underlined in
- * blue, one strict left edge, a thick graphite rule above every section, dense tables with a
- * graphite head rule. Blue (--accent) only marks links, the primary action, the focus ring and
- * the current page. Every colour is a token of citeproof.css (no colour literals here), so
- * scripts/check_contrast.py checks this file with the same values. Radius at most 4px, flat
+ * blue, one strict left edge, a thick graphite rule above every section, large figures beside
+ * their labels, dense tables with a graphite head rule. Blue (--accent) only marks links, the
+ * primary action, the focus ring and the current page. Every colour is a token of
+ * citeproof.css (no colour literals here), so scripts/check_contrast.py checks this file with
+ * the same values. Sizes that have no token are written as literals. Radius at most 4px, flat
  * fills, no shadows, no motion. The fonts come from fonts.css (a separate file, so the page
  * for a missing address can inline these rules and fall back to the system fonts).
  */
@@ -20,6 +21,7 @@
 .site-header .product {
   display: flex;
   align-items: center;
+  font-size: 20px;
 }
 
 .topnav {
@@ -38,9 +40,9 @@
 .site-header .topnav a {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 56px;
   padding: 0 10px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--bar-text);
   background-color: var(--bar);
   text-decoration: none;
@@ -80,6 +82,10 @@
   border-color: var(--bar-text);
 }
 
+.site-footer {
+  padding: 24px var(--gutter) 32px;
+}
+
 .site-footer p {
   max-width: 880px;
   margin: 0;
@@ -101,32 +107,150 @@
   font-weight: 400;
 }
 
-/* ---------------------------------------------------------------- page column */
-.doc {
-  max-width: 880px;
+.toc a {
+  font-size: var(--text-base);
 }
 
-.doc.wide {
-  max-width: 1280px;
+/* the folded contents list of a phone; the column beside the page is used above that width */
+.toc-fold {
+  margin: -16px 0 24px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.landing {
-  max-width: 1040px;
+.toc-fold > summary {
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
 }
 
-.doc h1 {
-  margin-bottom: 12px;
+.toc-fold .count {
+  font-weight: 400;
+  color: var(--slate);
+}
+
+.toc-fold ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-fold li {
+  padding: 4px 0;
+}
+
+.toc-fold a {
+  color: var(--ink);
+}
+
+@media (min-width: 721px) {
+  .toc-fold {
+    display: none;
+  }
+}
+
+/* the pages of the bar that a phone lists in the footer instead */
+.footer-nav {
+  display: none;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- page head */
+/* the kind of page, its heading and its lead, closed by the thick graphite rule */
+.page-head {
+  margin: 0 0 32px;
+  padding: 8px 0 20px;
+  border-bottom: var(--rule-strong) solid var(--ink);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.page-head h1 {
+  margin: 0 0 12px;
   font-size: var(--text-2xl);
-  line-height: 1.15;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.1;
   letter-spacing: -0.015em;
+}
+
+.page-head .lead {
+  max-width: 64ch;
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.page-head .lead:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- page column */
+/* The page runs from the left to the right gutter of the bar, like the app: rules, tables and
+   code use the whole column, running text keeps a readable measure. */
+.doc {
+  font-size: 15px;
+}
+
+.doc p,
+.doc li,
+.doc blockquote {
+  max-width: 72ch;
+}
+
+.doc table,
+.doc .table-wrap,
+.doc li {
+  font-size: var(--text-base);
+}
+
+.doc p {
+  margin: 0 0 12px;
 }
 
 /* every second-level heading of a page starts a section: the thick graphite rule */
 .doc h2 {
-  margin-top: 40px;
+  margin-top: 48px;
   padding-top: 12px;
+  font-size: 24px;
+  font-stretch: var(--stretch-display);
+  letter-spacing: -0.01em;
   border-top: var(--rule-strong) solid var(--ink);
   scroll-margin-top: 8px;
+}
+
+/* the page head already ends in the thick rule: the first section does not repeat it */
+.doc > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc > .section:first-child {
+  margin-top: 0;
+}
+
+.doc > section:first-child > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .doc .section > h2 {
@@ -136,32 +260,68 @@
 }
 
 .doc .section {
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .doc h3 {
-  margin-top: 24px;
+  margin-top: 28px;
+  font-size: var(--text-md);
+  font-weight: 800;
 }
 
-.doc ul,
-.doc ol {
+.doc ul {
   margin: 0 0 12px;
   padding-left: 24px;
 }
 
 .doc li {
-  margin: 2px 0;
+  margin: 4px 0;
 }
 
 .doc li > p {
   margin: 0 0 4px;
 }
 
+/* numbered steps: the number as a bold figure in its own gutter */
+.doc ol {
+  margin: 0 0 16px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.doc ol > li {
+  position: relative;
+  margin: 0;
+  padding: 6px 0 6px 28px;
+  border-bottom: 1px solid var(--hairline);
+  counter-increment: step;
+}
+
+.doc ol > li:first-child {
+  border-top: var(--rule) solid var(--ink);
+}
+
+.doc ol > li::before {
+  position: absolute;
+  left: 0;
+  content: counter(step) ".";
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 .doc pre {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  font-size: var(--text-sm);
   white-space: pre;
   overflow-wrap: normal;
+  overflow-x: auto;
+  color: var(--ink);
+  background-color: var(--surface);
   border-left: var(--rule) solid var(--ink);
+  border-radius: 0;
 }
 
 .doc li > pre {
@@ -196,11 +356,33 @@
   border: 0;
 }
 
-.doc blockquote {
-  margin: 0 0 12px;
-  padding: 4px 0 4px 16px;
+/* tables of the documentation: the first column carries the weight */
+.doc tbody td:first-child,
+.doc tbody th[scope="row"] {
+  font-weight: 600;
+}
+
+.doc td code {
+  font-size: var(--text-sm);
+}
+
+/* a quotation in a page is a callout: a graphite rule over it, no fill */
+.doc blockquote,
+.callout {
+  margin: 0 0 16px;
+  padding: 10px 0 0;
   color: var(--ink);
-  border-left: var(--rule-strong) solid var(--hairline);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.doc blockquote p:last-child,
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout.tone-error {
+  color: var(--ink);
+  border-top-color: var(--error);
 }
 
 .center {
@@ -225,28 +407,14 @@
   color: var(--slate);
 }
 
-/* ---------------------------------------------------------------- landing page */
-.intro {
-  margin: 16px 0 48px;
-  padding: 0;
-}
-
-/* the one display heading of the site: wide Archivo, held to the display width token */
-.intro h1 {
-  max-width: 24ch;
-  text-wrap: balance;
-  margin-bottom: 16px;
-  font-size: 44px;
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.intro .lead {
-  max-width: 68ch;
-  margin-bottom: 24px;
-  font-size: 17px;
+/* a neutral notice: a graphite rule over it, like a callout */
+.notice {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  padding: 8px 0 0;
+  color: var(--ink);
+  border-top: var(--rule) solid var(--ink);
+  border-radius: 0;
 }
 
 .checklist {
@@ -258,31 +426,265 @@
   margin: 4px 0;
 }
 
-/* a neutral notice: a slate band, the text stays graphite */
-.notice {
-  max-width: 72ch;
-  margin: 16px 0 0;
-  padding: 8px 12px;
-  color: var(--ink);
-  background-color: var(--surface);
-  border-left: var(--rule-strong) solid var(--slate);
-  border-radius: 0;
+/* ---------------------------------------------------------------- landing page: first screen */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 48px;
+  margin: 16px 0 48px;
 }
 
-/* the four promises: a graphite rule over each column, no boxes */
-.grid > .panel {
-  flex-basis: 220px;
-  min-width: 220px;
+.hero > * {
+  min-width: 0;
+}
+
+/* the one display heading of the site: wide Archivo */
+.display {
+  max-width: 18ch;
+  margin: 0 0 20px;
+  font-size: 52px;
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero .lead {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.hero-detail {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.hero-actions {
+  margin: 0 0 24px;
+}
+
+.hero-actions .button.primary {
+  min-height: 48px;
+  padding: 10px 28px;
+  font-size: 18px;
+}
+
+.install-links {
+  margin-top: 12px;
+}
+
+.install-label {
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+/* three promises in one line each, between graphite and hairline rules */
+.hero-facts {
+  max-width: 62ch;
   margin: 0;
-  padding: 10px 0 0;
-  border: 0;
+  padding: 0;
+  list-style: none;
   border-top: var(--rule) solid var(--ink);
 }
 
-.panel > h3 {
-  margin-bottom: 6px;
-  font-size: var(--text-md);
+.hero-facts li {
+  padding: 7px 0;
+  font-weight: 600;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* the start of the real example, beside the heading: its sentence and its first board rows.
+   Below a wide screen it would sit right above the full example, so it is left out there. */
+.hero-example {
+  display: none;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.hero-example-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  font-size: var(--text-sm);
+}
+
+.hero-example .headline {
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.hero-tally {
+  border-top: var(--rule) solid var(--ink);
+}
+
+.hero-example-more {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- landing page: sections */
+/* one heading scale on the home page: every section heading is larger than its cards */
+.landing .section {
+  margin-bottom: 56px;
+}
+
+.landing .section > h2,
+.landing .split-key > h2 {
+  margin-bottom: 16px;
+  font-size: 30px;
+  font-stretch: var(--stretch-display);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* ---------------------------------------------------------------- landing page: example run */
+.example > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.example-caption {
+  max-width: 100ch;
+  margin: 0 0 24px;
+  font-size: var(--text-sm);
+}
+
+.example-board .tally-title {
+  margin-top: 0;
+}
+
+.example-board .tally-col {
+  margin-bottom: 24px;
+}
+
+.next-step {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.example-board > .summary {
+  margin-bottom: 24px;
+}
+
+/* affected citation keys: one per line, never broken inside a key */
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keys li {
+  margin: 0;
+}
+
+.keys code {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+table.outputs th[scope="row"] {
+  width: 36%;
+  font-weight: 700;
+}
+
+table.outputs code {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- landing page: what it catches */
+.catches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 32px;
+  margin: 8px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.catches li {
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.catch-title {
+  margin: 0 0 6px;
+  font-size: var(--text-lg);
   font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.15;
+}
+
+.catch-text {
+  display: block;
+  max-width: 48ch;
+}
+
+.catches .badge {
+  margin-top: 8px;
+}
+
+.section-intro {
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- landing page: fake citations */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 48px;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.split .lead {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.callout {
+  max-width: 72ch;
+  padding: 14px 20px;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------------- landing page: promises */
+/* four columns under one graphite rule, separated by hairlines */
+.promises {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.promises > .panel {
+  margin: 0;
+  padding: 14px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.promises > .panel:last-child {
+  border-bottom: 0;
+}
+
+.promises > .panel > h3 {
+  margin-bottom: 8px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
 }
 
 .panel p:last-child {
@@ -303,7 +705,7 @@
   font-size: var(--text-sm);
 }
 
-/* ---------------------------------------------------------------- rule and metric tables */
+/* ---------------------------------------------------------------- editions, rule and metric tables */
 .table-wrap {
   overflow-x: auto;
 }
@@ -314,6 +716,25 @@ table.providers {
 }
 
 table.editions th[scope="row"] {
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+/* the edition that needs nothing installed carries a small graphite tag */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 18px;
+  vertical-align: 2px;
+  color: var(--paper);
+  background-color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.start-link {
   font-weight: 700;
 }
 
@@ -351,8 +772,203 @@ table.rules tr:target > td {
   background-color: var(--surface-strong);
 }
 
+.doc h2 .muted {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--slate);
+}
+
 .metric dl.facts {
   grid-template-columns: 180px 1fr;
+}
+
+/* ---------------------------------------------------------------- usage figures */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 32px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.doc .figures,
+.doc .link-cards {
+  padding-left: 0;
+}
+
+.doc .figures li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  max-width: none;
+  margin: 0;
+  padding-top: 10px;
+  border-top: var(--rule-strong) solid var(--ink);
+}
+
+.figure {
+  display: block;
+  font-size: var(--text-figure);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.figure-none {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+  font-size: 15px;
+  color: var(--slate);
+}
+
+.figure-label {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- page not found */
+.link-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 32px;
+  max-width: 880px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc .link-cards li {
+  max-width: none;
+  margin: 0;
+}
+
+.link-cards a {
+  display: block;
+  height: 100%;
+  padding: 10px 0 12px;
+  color: var(--ink);
+  background-color: var(--paper);
+  text-decoration: none;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.link-cards .card-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--accent);
+  background-color: var(--paper);
+}
+
+.link-cards a:hover .card-title {
+  text-decoration: underline;
+}
+
+.link-cards .card-text {
+  display: block;
+  font-size: var(--text-base);
+}
+
+/* ---------------------------------------------------------------- medium windows */
+@media (min-width: 721px) {
+  .catches,
+  .promises,
+  .link-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promises > .panel {
+    padding: 14px 20px 16px;
+    border-bottom: 0;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .promises > .panel:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* below a wide screen the contents list goes above the page, as on a phone */
+@media (max-width: 1099px) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toc {
+    position: static;
+    flex: none;
+    max-height: none;
+    padding: 10px var(--gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .toc li {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------------- wide windows */
+@media (min-width: 1100px) {
+  /* the hairline between the contents list and the page runs the full height of the page */
+  .toc {
+    border-right: 0;
+  }
+
+  .toc + main {
+    border-left: 1px solid var(--hairline);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero-example {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .catches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .split .callout {
+    margin-top: 52px;
+  }
+
+  .promises {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .promises > .panel:nth-child(odd) {
+    padding-left: 20px;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .promises > .panel:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 /* ---------------------------------------------------------------- narrow windows */
@@ -378,7 +994,23 @@ table.rules tr:target > td {
 
   .topnav ul {
     flex-wrap: wrap;
-    padding: 0 12px;
+    padding: 0 4px;
+  }
+
+  .topnav li.nav-more {
+    display: none;
+  }
+
+  .footer-nav {
+    display: block;
+  }
+
+  .toc {
+    display: none;
+  }
+
+  .site-header .product {
+    min-height: 48px;
   }
 
   .site-header .topnav a {
@@ -387,28 +1019,96 @@ table.rules tr:target > td {
     white-space: nowrap;
   }
 
-  .topnav li:first-child a {
-    padding-left: 0;
-  }
-
   .header-meta {
     margin-left: auto;
   }
 
-  .toc {
-    padding: 8px 12px;
+  .page-head {
+    margin-bottom: 24px;
+    padding: 4px 0 16px;
   }
 
-  .doc h1 {
+  .kicker {
+    font-size: var(--text-xs);
+  }
+
+  .page-head h1 {
+    font-size: var(--text-xl);
+  }
+
+  .page-head .lead {
+    font-size: var(--text-md);
+  }
+
+  .doc h2 {
+    margin-top: 36px;
+    font-size: var(--text-lg);
+  }
+
+  .display {
+    font-size: 32px;
+  }
+
+  .hero {
+    margin-top: 4px;
+  }
+
+  .hero .lead,
+  .split .lead {
+    font-size: var(--text-md);
+  }
+
+  .landing .section > h2,
+  .landing .split-key > h2 {
     font-size: 24px;
   }
 
-  .intro h1 {
-    font-size: 30px;
+  .hero-example .headline {
+    font-size: 22px;
   }
 
-  .intro .lead {
-    font-size: var(--text-md);
+  /* a finding of the example becomes a block: the finding, then its count and keys */
+  .example-board table.findings thead {
+    display: none;
+  }
+
+  .example-board table.findings tbody,
+  .example-board table.findings tr,
+  .example-board table.findings th[scope="row"],
+  .example-board table.findings td {
+    display: block;
+    width: auto;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  .example-board table.findings tr {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .example-board table.findings th[scope="row"],
+  .example-board table.findings td {
+    padding: 2px 0;
+    text-align: left;
+  }
+
+  .example-board table.findings td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--slate);
+  }
+
+  .example-board .keys {
+    display: inline;
+  }
+
+  .example-board .keys li {
+    display: inline-block;
+    margin-right: 12px;
+  }
+
+  .figure {
+    font-size: 36px;
   }
 
   .metric dl.facts {
@@ -423,6 +1123,14 @@ table.rules tr:target > td {
     flex: 1 1 100%;
     justify-content: center;
     text-align: center;
+  }
+
+  .install-links .button {
+    min-height: 40px;
+  }
+
+  .install-label {
+    flex: 1 1 100%;
   }
 
   .button.small {
