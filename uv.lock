@@ -3,11 +3,11 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_machine == 'x86_64' and platform_python_implementation != 'PyPy' and sys_platform == 'darwin'",
-    "(python_full_version >= '3.15' and platform_machine != 'x86_64' and platform_python_implementation != 'PyPy') or (python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin')",
+    "python_full_version >= '3.15' and ((platform_machine != 'x86_64' and platform_python_implementation != 'PyPy') or (platform_python_implementation != 'PyPy' and sys_platform != 'darwin'))",
     "python_full_version >= '3.15' and platform_machine == 'x86_64' and platform_python_implementation == 'PyPy' and sys_platform == 'darwin'",
-    "(python_full_version >= '3.15' and platform_machine != 'x86_64' and platform_python_implementation == 'PyPy') or (python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin')",
+    "python_full_version >= '3.15' and ((platform_machine != 'x86_64' and platform_python_implementation == 'PyPy') or (platform_python_implementation == 'PyPy' and sys_platform != 'darwin'))",
     "python_full_version < '3.15' and platform_machine == 'x86_64' and sys_platform == 'darwin'",
-    "(python_full_version < '3.15' and platform_machine != 'x86_64') or (python_full_version < '3.15' and sys_platform != 'darwin')",
+    "python_full_version < '3.15' and (platform_machine != 'x86_64' or sys_platform != 'darwin')",
 ]
 
 [manifest]
@@ -15,7 +15,6 @@ members = [
     "citeproof",
     "citeproof-bench",
 ]
-constraints = [{ name = "cryptography", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "<49" }]
 
 [[package]]
 name = "annotated-doc"
@@ -386,6 +385,7 @@ dependencies = [
     { name = "anyascii" },
     { name = "bibtexparser" },
     { name = "citeproc-py" },
+    { name = "cryptography", version = "48.0.1", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
     { name = "fastapi" },
     { name = "google-re2" },
     { name = "httpx" },
@@ -435,6 +435,7 @@ requires-dist = [
     { name = "anyascii", specifier = "==0.3.3" },
     { name = "bibtexparser", specifier = "==2.1.0" },
     { name = "citeproc-py", specifier = "==0.13.1" },
+    { name = "cryptography", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'", specifier = "<49" },
     { name = "fastapi", specifier = ">=0.167.0,<1" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.167.0,<1" },
     { name = "google-re2", specifier = "==1.1.20261208" },
@@ -644,9 +645,9 @@ name = "cryptography"
 version = "51.0.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "(python_full_version >= '3.15' and platform_machine != 'x86_64' and platform_python_implementation != 'PyPy') or (python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'darwin')",
-    "(python_full_version >= '3.15' and platform_machine != 'x86_64' and platform_python_implementation == 'PyPy') or (python_full_version >= '3.15' and platform_python_implementation == 'PyPy' and sys_platform != 'darwin')",
-    "(python_full_version < '3.15' and platform_machine != 'x86_64') or (python_full_version < '3.15' and sys_platform != 'darwin')",
+    "python_full_version >= '3.15' and ((platform_machine != 'x86_64' and platform_python_implementation != 'PyPy') or (platform_python_implementation != 'PyPy' and sys_platform != 'darwin'))",
+    "python_full_version >= '3.15' and ((platform_machine != 'x86_64' and platform_python_implementation == 'PyPy') or (platform_python_implementation == 'PyPy' and sys_platform != 'darwin'))",
+    "python_full_version < '3.15' and (platform_machine != 'x86_64' or sys_platform != 'darwin')",
 ]
 dependencies = [
     { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },

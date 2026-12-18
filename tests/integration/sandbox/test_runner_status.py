@@ -164,7 +164,10 @@ def test_host_environment_is_not_visible(
     assert env["LC_ALL"] == "C" and env["SOURCE_DATE_EPOCH"] == "0" and env["max_print_line"] == "10000"
     assert env["openout_any"] == "p" and env["openin_any"] == "p" and env["shell_escape"] == "f"
     assert env["JOB_VAR"] == "1"
-    assert env["PATH"].endswith("/usr/bin:/bin")
+    # the engine's own directory first, then the system directories, without repeats (on macOS
+    # the shell is /bin/sh, which gives "/bin:/usr/bin"; on Linux it is under /usr/bin)
+    engine_dir = os.path.dirname(shell_tool().executable or "")
+    assert env["PATH"] == ":".join(dict.fromkeys([engine_dir, "/usr/bin", "/bin"]))
     expected = {k for k in env if k not in ("PWD", "SHLVL", "_", "OLDPWD")}
     assert expected == {
         "BIBINPUTS",

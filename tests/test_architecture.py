@@ -478,10 +478,9 @@ def test_resolved_environment_excludes_forbidden() -> None:
 def test_lockfile_agrees_with_exact_pins_and_environment() -> None:
     """uv.lock, the '==' pins in pyproject and the installed versions must agree (C3)."""
     meta = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-    pins = {
-        _norm_dist(name): ver
-        for name, ver in (d.split(";")[0].split("==") for d in meta["dependencies"] if "==" in d)
-    }
+    # only the requirement before ";" counts: an environment marker may contain "==" too
+    requirements = [d.split(";")[0] for d in meta["dependencies"]]
+    pins = {_norm_dist(name): ver for name, ver in (r.split("==") for r in requirements if "==" in r)}
     lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
     locked = {_norm_dist(p["name"]): p.get("version") for p in lock["package"]}
     for name, ver in sorted(pins.items()):

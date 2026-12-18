@@ -204,11 +204,15 @@ def test_pdf_limit_applies_to_pdf_magic(project: Path) -> None:
 
 
 def test_sparse_oversized_file_rejected_without_reading(project: Path) -> None:
+    # A file far above the limit is refused by its size before any byte is read. The file is
+    # small in absolute terms (1 MiB against a 4 KiB limit): NTFS reserves the full length of
+    # an extended file, so a very large one would fill the disk on Windows.
     path = project / "sparse.bib"
     with path.open("wb") as fh:
-        fh.truncate(64 * 1024 * 1024 * 1024)  # 64 GiB sparse: must be refused by size, not read
-    with pytest.raises(InputError, match="exceeds the size limit"):
-        read_input(project, "sparse.bib")
+        fh.truncate(1024 * 1024)
+    limits = InputLimits(max_bytes=4096, max_pdf_bytes=4096)
+    with pytest.raises(InputError, match="exceeds the size limit of 4096 bytes"):
+        read_input(project, "sparse.bib", limits)
 
 
 def test_limits_validation() -> None:

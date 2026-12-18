@@ -425,7 +425,11 @@ def test_the_full_sandbox_is_an_opt_in_override(smoke: ModuleType) -> None:
     assert list(svc) == ["security_opt"]
     full = [o for o in smoke.FULL_SANDBOX_OPTIONS if o != "--security-opt"]
     assert [o for o in svc["security_opt"] if o in full] == full
-    assert "no-new-privileges:true" in svc["security_opt"]
+    # Compose appends the override's options to compose.yaml's list: no-new-privileges comes
+    # from there, and an option given twice is rejected by current Compose versions.
+    merged = _yaml(COMPOSE)["services"]["citeproof"]["security_opt"] + svc["security_opt"]
+    assert merged.count("no-new-privileges:true") == 1
+    assert len(merged) == len(set(merged))
 
 
 def test_the_image_limits_host_names_without_a_token() -> None:

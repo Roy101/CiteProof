@@ -88,6 +88,11 @@ dependencies = [
   "fastapi>=0.167.0,<1",
   "uvicorn>=0.56.0,<1",
   "python-multipart>=0.0.34",
+  # cryptography (needed by pdfminer.six to open encrypted PDFs) publishes no wheel for Intel
+  # Macs from version 49 on, so installing a newer one there means compiling it, which needs
+  # Rust and the OpenSSL headers, and a standalone program built that way bundles a mismatched
+  # libssl. 48.0.1 is the last release with a universal2 wheel; other platforms are not bound.
+  "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 
 [project.optional-dependencies]
@@ -121,17 +126,6 @@ citeproof = "citeproof.cli:main"
 # `uv sync --all-packages --extra dev --extra api --extra pandoc`.
 [tool.uv.workspace]
 members = ["bench"]
-
-# cryptography (needed by pdfminer.six to open encrypted PDFs) publishes no macOS wheel for Intel
-# Macs from version 49 on. Without one, installing on an Intel Mac compiles cryptography against
-# whatever OpenSSL the machine has, and the standalone program then bundles that library next to
-# the interpreter's own libssl.3.dylib under the same name (only one of them is kept). 48.0.1 is
-# the last release with a universal2 wheel, which links OpenSSL statically. Other platforms keep
-# the newest release.
-[tool.uv]
-constraint-dependencies = [
-  "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
-]
 
 # Distribution settings. `repository` is the public repository address, e.g.
 # "https://github.com/<owner>/citeproof"; the project URLs on PyPI (source, issues,
