@@ -70,7 +70,7 @@ def test_limit_information() -> None:
         | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
     )
     assert basic.PerJobUserTimeLimit == 10 * 10_000_000  # 100 ns units
-    assert basic.ActiveProcessLimit == 1
+    assert basic.ActiveProcessLimit == windows.ENGINE_ACTIVE_PROCESSES
     assert info.ProcessMemoryLimit == 1 << 30
 
 
@@ -542,12 +542,29 @@ def test_runner_uses_a_job_object_on_windows(tmp_path: Path, win_popen: list[dic
         info is not None and info.isolation == "job-object" and info.detail["sandbox_level"] == "limits-only"
     )
     (limits,) = [c[2] for c in api.calls if c[0] == "set_limits"]
-    assert limits == JobLimits(cpu_s=10, memory_bytes=1024 * 1024 * 1024, active_processes=1)
+    assert limits == JobLimits(
+        cpu_s=10, memory_bytes=1024 * 1024 * 1024, active_processes=windows.ENGINE_ACTIVE_PROCESSES
+    )
     env = win_popen[0]["env"]
     assert env["TEMP"] == env["TMP"] == env["USERPROFILE"] == env["HOME"]
     assert env["TEMP"].endswith("work") and env["SOURCE_DATE_EPOCH"] == "0" and env["openout_any"] == "p"
     assert env["PATH"].startswith("/bin;")
     assert list((tmp_path / "sandbox-tmp").iterdir()) == []
+
+
+@pytest.mark.posix
+def test_engine_jobs_leave_room_for_a_launcher_and_its_program(
+    tmp_path: Path, win_popen: list[dict[str, Any]]
+) -> None:
+    # The python.exe of a Windows virtual environment starts the base interpreter as a child and
+    # waits for it; with a limit of one active process the citeproc-py worker could never start.
+    api = FakeApi()
+    result = _win_runner(tmp_path, api).run(SandboxJob(engine=_sh(), args=("-c", "true")))
+    assert result.status is SandboxStatus.OK
+    (limits,) = [c[2] for c in api.calls if c[0] == "set_limits"]
+    assert limits.active_processes >= 2
+    assert extended_limit_information(limits).BasicLimitInformation.ActiveProcessLimit >= 2
+    assert limits.limit_flags & JOB_OBJECT_LIMIT_ACTIVE_PROCESS
 
 
 @pytest.mark.posix
@@ -687,8 +704,11 @@ def test_real_job_cpu_limit(tmp_path: Path) -> None:
 
 
 @windows_only
-def test_real_job_refuses_child_processes(tmp_path: Path) -> None:
+def test_real_job_refuses_more_processes_than_the_limit(tmp_path: Path) -> None:
     runner = SandboxRunner(SandboxConfig(wall_timeout_s=30.0), temp_root=str(tmp_path))
-    code = "import subprocess, sys; subprocess.run([sys.executable, '-c', 'print(1)'], check=True)"
+    # the engine itself plus this many concurrent children is always above the limit
+    count = windows.ENGINE_ACTIVE_PROCESSES
+    child = "[sys.executable, '-I', '-c', 'import time; time.sleep(5)']"
+    code = f"import subprocess, sys; procs = [subprocess.Popen({child}) for _ in range({count})]"
     result = runner.run(SandboxJob(engine=_python(), args=("-I", "-c", code)))
-    assert result.status is not SandboxStatus.OK
+    assert result.status is SandboxStatus.RESOURCE_LIMIT and result.limit == "processes", result

@@ -107,6 +107,9 @@ def test_macos_user_file_is_read_by_the_loader(tmp_path: Path, monkeypatch: pyte
     cfg.write_text("[cache]\nttl_days = 3\n", encoding="utf-8")
     project = tmp_path / "project"
     project.mkdir()
+    # On a Windows host tmp_path is "C:\...", which is not an absolute macOS path, so HOME is
+    # ignored there and the home directory comes from Path.home().
+    monkeypatch.setattr(Path, "home", staticmethod(lambda: home))
     loaded = load_config(project_root=project, known_providers=builtin_names("all"), env={"HOME": str(home)})
     assert loaded.config.cache.ttl_days == 3
     assert "user" in [layer.kind for layer in loaded.layers]

@@ -89,7 +89,11 @@ def mock_http(monkeypatch: pytest.MonkeyPatch) -> MockHttp:
 def _spec(tmp_path: Path, body: str, output: Path | None = None) -> Path:
     out = output or tmp_path / "out"
     path = tmp_path / "spec.toml"
-    path.write_text(f'provider = "crossref"\noutput = "{out}"\nmin_interval_ms = 0\n' + textwrap.dedent(body))
+    # TOML basic strings treat backslashes as escapes, so Windows paths are written with "/".
+    path.write_text(
+        f'provider = "crossref"\noutput = "{out.as_posix()}"\nmin_interval_ms = 0\n' + textwrap.dedent(body),
+        encoding="utf-8",
+    )
     return path
 
 
@@ -233,7 +237,7 @@ def test_synthetic_cases_are_offline_and_derived(tmp_path: Path, mock_http: Mock
         reason = "server_error"
         derive_from = "found"
         answers = [{ transport_error = "timeout" }, { status = 200, headers = [["content-type", "application/json"]], body_path = "BODY" }]
-        """.replace("BODY", str((CROSSREF / "found" / "body.json").relative_to(ROOT))),
+        """.replace("BODY", (CROSSREF / "found" / "body.json").relative_to(ROOT).as_posix()),
         output=out,
     )
     assert rf.main([str(spec)]) == 0  # no CITEPROOF_LIVE needed: nothing is sent
@@ -471,3 +475,7 @@ def test_live_recording_smoke(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
         assert ans.status in (200, 429) or ans.status >= 500
     run = MiniCrossref(case.transport(), None).lookup_by_id(case.queries[0].identifier)  # type: ignore[arg-type]
     assert run.result.outcome in (Outcome.FOUND, Outcome.UNAVAILABLE)
+
+
+def test_display_paths_use_forward_slashes() -> None:
+    assert rf._display(rf.REPO_ROOT / "tests" / "fixtures" / "http") == "tests/fixtures/http"

@@ -15,6 +15,7 @@ import io
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import jsonschema
@@ -113,6 +114,12 @@ class TestFullReport:
 
 PATCH = shutil.which("patch")
 GIT = shutil.which("git")
+# GNU patch on Windows translates line endings unless told not to, so the hunks of a CRLF
+# file would no longer match; --binary keeps every byte as it is.
+PATCH_BINARY = ["--binary"] if sys.platform == "win32" else []
+# Git for Windows sets core.autocrlf, and git apply then rewrites the patched files with CRLF
+# line endings; the diff must reproduce the corrected bytes exactly.
+GIT_APPLY = [str(GIT), "-c", "core.autocrlf=false", "apply"]
 
 
 def _project(tmp: Path, files: dict[str, bytes]) -> Path:
@@ -171,6 +178,7 @@ def test_patch_reproduces_the_corrected_and_migrated_files(
     proc = subprocess.run(
         [
             str(PATCH),
+            *PATCH_BINARY,
             "-p1",
             "--batch",
             "--forward",
@@ -197,7 +205,7 @@ def test_patch_dry_run_applies_each_file_diff_cleanly(changes: list[FileChange],
             continue
         diff = diff_report([c])
         proc = subprocess.run(
-            [str(PATCH), "-p1", "--dry-run", "--batch"],
+            [str(PATCH), *PATCH_BINARY, "-p1", "--dry-run", "--batch"],
             input=diff,
             cwd=project,
             capture_output=True,
@@ -211,7 +219,7 @@ def test_git_apply_reproduces_the_files(changes: list[FileChange], report: Repor
     project = _project(tmp_path / "project", {c.path: c.before for c in changes})
     (tmp_path / "fix.diff").write_bytes(diff_report(changes, report.manifest))
     proc = subprocess.run(
-        [str(GIT), "apply", "--unsafe-paths", "--whitespace=nowarn", str(tmp_path / "fix.diff")],
+        [*GIT_APPLY, "--unsafe-paths", "--whitespace=nowarn", str(tmp_path / "fix.diff")],
         cwd=project,
         capture_output=True,
         check=False,

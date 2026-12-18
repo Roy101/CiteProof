@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import tomllib
 from pathlib import Path
@@ -215,7 +216,7 @@ def test_invalid_toml_has_line_and_column(tmp_path: Path) -> None:
 def test_user_file_errors_name_the_user_file(tmp_path: Path) -> None:
     user = tmp_path / "user.toml"
     user.write_text("[cache]\nttl = 3\n", encoding="utf-8")
-    with pytest.raises(ConfigError, match=rf"{user}:2: cache.ttl: unknown key"):
+    with pytest.raises(ConfigError, match=rf"{re.escape(str(user))}:2: cache\.ttl: unknown key"):
         _load(_project(tmp_path), user_file=user)
 
 

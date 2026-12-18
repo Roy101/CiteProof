@@ -510,7 +510,9 @@ def load_case(path: Path) -> FixtureCase:
     if (path / REQUEST_FILE).exists():
         exchanges: tuple[RecordedExchange, ...] = (_load_exchange(path),)
     else:
-        subdirs = sorted(p for p in path.iterdir() if p.is_dir() and p.name[:1].isdigit())
+        subdirs = sorted(
+            (p for p in path.iterdir() if p.is_dir() and p.name[:1].isdigit()), key=lambda p: p.name
+        )
         if not subdirs:
             raise FixtureFormatError(f"{path}: neither {REQUEST_FILE} nor numbered exchange directories")
         exchanges = tuple(_load_exchange(d) for d in subdirs)
@@ -530,7 +532,11 @@ def load_cases(provider_dir: Path) -> tuple[FixtureCase, ...]:
     provider_dir = Path(provider_dir)
     if not provider_dir.is_dir():
         raise FixtureFormatError(f"{provider_dir}: fixture directory does not exist")
-    dirs = sorted(p for p in provider_dir.iterdir() if p.is_dir() and not p.name.startswith(("_", ".")))
+    # Sort by name, not by Path: Windows paths compare case-insensitively.
+    dirs = sorted(
+        (p for p in provider_dir.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))),
+        key=lambda p: p.name,
+    )
     dirs = [d for d in dirs if d.name != "__pycache__"]
     return tuple(load_case(d) for d in dirs)
 
@@ -572,7 +578,7 @@ class StrictFixtureTransport:
             if ex.fingerprint in self._recorded:
                 if self._recorded[ex.fingerprint].answers != ex.answers:
                     raise FixtureFormatError(
-                        f"{ex.directory} and {self._recorded[ex.fingerprint].directory} record different "
+                        f"{ex.directory.as_posix()} and {self._recorded[ex.fingerprint].directory.as_posix()} record different "
                         "answers for the same request fingerprint"
                     )
                 continue
@@ -609,7 +615,7 @@ class StrictFixtureTransport:
         closest = min(self._recorded.values(), key=distance)
         return (
             msg
-            + f"\nclosest recorded request ({closest.directory}):\n"
+            + f"\nclosest recorded request ({closest.directory.as_posix()}):\n"
             + describe_request_difference(request, closest.recorded.request)
             + "\nIf the request shape changed on purpose, re-record the fixture (scripts/record_fixtures.py)."
         )
@@ -649,6 +655,11 @@ def redact_secrets(data: bytes, secrets: Iterable[str]) -> tuple[bytes, bool]:
 AnswerLike = HttpResponse | TransportError | UnavailableReason
 
 
+def _write_text(path: Path, text: str) -> None:
+    """Write UTF-8 with LF line endings on every platform (fixtures are compared byte for byte)."""
+    path.write_bytes(text.encode("utf-8"))
+
+
 def _write_exchange(
     directory: Path, request: HttpRequest, answers: Sequence[AnswerLike], out: list[Path]
 ) -> None:
@@ -660,7 +671,7 @@ def _write_exchange(
     if request.body is not None:
         (directory / REQUEST_BODY_FILE).write_bytes(request.body)
         out.append(directory / REQUEST_BODY_FILE)
-    (directory / REQUEST_FILE).write_text(_dump_json(req_json), encoding="utf-8")
+    _write_text(directory / REQUEST_FILE, _dump_json(req_json))
     out.append(directory / REQUEST_FILE)
     items: list[dict[str, Any]] = []
     for i, ans in enumerate(answers):
@@ -682,7 +693,7 @@ def _write_exchange(
             }
         )
     payload: Any = items[0] if len(items) == 1 else items
-    (directory / RESPONSE_FILE).write_text(_dump_json(payload), encoding="utf-8")
+    _write_text(directory / RESPONSE_FILE, _dump_json(payload))
     out.append(directory / RESPONSE_FILE)
 
 
@@ -716,7 +727,8 @@ def write_case(
     else:
         for i, (req, answers) in enumerate(exchanges, start=1):
             _write_exchange(case_dir / f"{i:02d}", req, answers, out)
-    (case_dir / NOTE_FILE).write_text(note.render(), encoding="utf-8")
+    _write_text(case_dir / NOTE_FILE, note.render())
     out.append(case_dir / NOTE_FILE)
     load_case(case_dir)  # round-trip check
-    return tuple(sorted(out))
+    # Compare as text: Windows paths sort case-insensitively, which would reorder NOTE.md.
+    return tuple(sorted(out, key=lambda p: p.as_posix()))

@@ -3,11 +3,14 @@ in-process through the typer application."""
 
 from __future__ import annotations
 
+import io
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
+import typer
 from typer.testing import CliRunner, Result
 
 from citeproof.cli.app import COMMAND_MODULES, build_app, registered_modules
@@ -15,6 +18,7 @@ from citeproof.cli.common import (
     Console,
     GlobalOptions,
     color_enabled,
+    configure_stdio,
     expand_inputs,
     find_project_root,
     prepare_run,
@@ -207,6 +211,22 @@ def test_colour_is_always_paired_with_text() -> None:
     styled = console.style("Likely fabricated", "error")
     assert ANSI.sub("", styled) == "Likely fabricated"
     assert Console(color=False).style("x", "error") == "x"
+
+
+# ----------------------------------------------------------------------------- standard streams
+def test_redirected_output_ends_lines_with_lf_on_every_platform(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Windows gives the standard streams newline=None, which writes every "\n" as "\r\n";
+    # newline="\r\n" does the same on any platform.
+    raw_out, raw_err = io.BytesIO(), io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw_out, encoding="utf-8", newline="\r\n"))
+    monkeypatch.setattr(sys, "stderr", io.TextIOWrapper(raw_err, encoding="utf-8", newline="\r\n"))
+    configure_stdio()
+    typer.echo('{"a":[1,2]}\n', nl=False)
+    typer.echo("note", err=True)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    assert raw_out.getvalue() == b'{"a":[1,2]}\n'
+    assert raw_err.getvalue() == b"note\n"
 
 
 # ----------------------------------------------------------------------------- help

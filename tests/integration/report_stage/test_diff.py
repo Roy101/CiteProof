@@ -72,7 +72,12 @@ def test_diff_applies_with_patch(verified: RunOutcome, tmp_path: Path) -> None:
 @needs_git
 def test_diff_applies_with_git_apply(verified: RunOutcome, tmp_path: Path) -> None:
     shutil.copy(verify_bib.GOLDEN_DIR / verify_bib.BIB, tmp_path / "refs.bib")
-    _apply(["git", "apply", "--unsafe-paths", "-p1", "-"], verified.outputs[DIFF_FILE], tmp_path)
+    # Git for Windows sets core.autocrlf, which would rewrite the patched file with CRLF endings.
+    _apply(
+        ["git", "-c", "core.autocrlf=false", "apply", "--unsafe-paths", "-p1", "-"],
+        verified.outputs[DIFF_FILE],
+        tmp_path,
+    )
     assert (tmp_path / "refs.bib").read_bytes() == verified.outputs["refs.corrected.bib"]
 
 

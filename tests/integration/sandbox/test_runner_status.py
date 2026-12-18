@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 import uuid
 from pathlib import Path
 
@@ -17,9 +18,16 @@ from tests.support.engines import engine_missing
 
 pytestmark = pytest.mark.integration
 
+#: rlimits-only applies setrlimit/prlimit before exec and maps POSIX signals; Windows engines run in
+#: a Job Object instead (tests/unit/sandbox_platforms/test_windows.py).
+posix_rlimits = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="rlimits-only mode does not exist on Windows; engines run in a Job Object there",
+)
+
 MODES = [
     pytest.param(Isolation.BWRAP, marks=pytest.mark.sandbox, id="bwrap"),
-    pytest.param(Isolation.RLIMITS_ONLY, id="rlimits-only"),
+    pytest.param(Isolation.RLIMITS_ONLY, marks=posix_rlimits, id="rlimits-only"),
 ]
 
 
@@ -188,12 +196,14 @@ def test_host_environment_is_not_visible(
         assert env["HOME"] == WORK_DIR
 
 
+@posix_rlimits
 def test_rlimits_only_normalizes_the_work_dir_in_messages(make_runner: RunnerFactory, tmp_path: Path) -> None:
     runner = _runner(make_runner, Isolation.RLIMITS_ONLY, tmp_path)
     result = runner.run(shell_job("pwd; pwd >&2"))
     assert result.stdout == b"/work\n" and result.stderr == b"/work\n"
 
 
+@posix_rlimits
 def test_rlimits_without_prlimit_binary_uses_setrlimit(make_runner: RunnerFactory, tmp_path: Path) -> None:
     empty = tmp_path / "empty"
     empty.mkdir()
@@ -210,6 +220,7 @@ def test_rlimits_without_prlimit_binary_uses_setrlimit(make_runner: RunnerFactor
     assert runner.run(shell_job("exit 0")).status is SandboxStatus.OK
 
 
+@posix_rlimits
 def test_rlimits_only_engine_that_cannot_start_is_fatal(make_runner: RunnerFactory, tmp_path: Path) -> None:
     runner = _runner(
         make_runner,
@@ -223,6 +234,7 @@ def test_rlimits_only_engine_that_cannot_start_is_fatal(make_runner: RunnerFacto
     assert result.reason == "ghost could not be started"
 
 
+@posix_rlimits
 def test_work_directory_removed_even_if_engine_locks_it(
     make_runner: RunnerFactory, tmp_path: Path, sandbox_tmp: Path
 ) -> None:
@@ -236,6 +248,7 @@ def test_shell_helper_is_absolute() -> None:
     assert os.path.isabs(shell_tool().executable or "")
 
 
+@posix_rlimits
 def test_rlimits_only_engine_missing_behind_prlimit_is_fatal(
     make_runner: RunnerFactory, tmp_path: Path
 ) -> None:
@@ -248,6 +261,7 @@ def test_rlimits_only_engine_missing_behind_prlimit_is_fatal(
     assert result.reason == "ghost could not be started"
 
 
+@posix_rlimits
 def test_rlimits_only_records_no_bound_paths(make_runner: RunnerFactory, tmp_path: Path) -> None:
     runner = _runner(make_runner, Isolation.RLIMITS_ONLY, tmp_path)
     result = runner.run(shell_job("true"))

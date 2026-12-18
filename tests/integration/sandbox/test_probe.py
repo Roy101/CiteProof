@@ -328,7 +328,8 @@ def test_engine_info_identity_does_not_depend_on_the_checkout(monkeypatch: pytes
     if not probe.bind_paths:
         pytest.skip("nothing outside /usr is bound")
     first = probe.engine_info("bwrap")
-    other = os.path.join("/srv", "other-checkout", ".venv")
+    # an absolute, resolved path on every platform (on Windows "/srv" gains a drive letter)
+    other = os.path.realpath(os.path.join(os.sep, "srv", "other-checkout", ".venv"))
     moved = dataclasses.replace(
         probe,
         bind_paths=tuple(

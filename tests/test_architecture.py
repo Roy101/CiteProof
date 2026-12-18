@@ -280,6 +280,11 @@ def _imports(path: pathlib.Path) -> list[str]:
     return _imports_src(path.read_text(encoding="utf-8"), pkg)
 
 
+def _rel(path: pathlib.PurePath, base: pathlib.PurePath = SRC) -> str:
+    """``path`` relative to ``base`` in POSIX form, the spelling every allow-list here uses."""
+    return path.relative_to(base).as_posix()
+
+
 def _package(path: pathlib.Path) -> str:
     rel = path.relative_to(SRC)
     return rel.parts[0].removesuffix(".py")
@@ -290,7 +295,7 @@ def _core_sub(path: pathlib.Path) -> str:
     return rel.parts[0].removesuffix(".py")
 
 
-@pytest.mark.parametrize("path", _modules(), ids=lambda p: str(p.relative_to(SRC)))
+@pytest.mark.parametrize("path", _modules(), ids=_rel)
 def test_layering(path: pathlib.Path) -> None:
     pkg = _package(path)
     allowed = ALLOWED_INTERNAL[pkg]
@@ -299,14 +304,10 @@ def test_layering(path: pathlib.Path) -> None:
             continue
         if mod.startswith("citeproof."):
             target = mod.split(".")[1]
-            assert target in allowed or target == pkg, (
-                f"{path.relative_to(SRC)} imports {mod} (layer violation)"
-            )
+            assert target in allowed or target == pkg, f"{_rel(path)} imports {mod} (layer violation)"
 
 
-@pytest.mark.parametrize(
-    "path", [p for p in _modules() if _package(p) == "core"], ids=lambda p: str(p.relative_to(SRC))
-)
+@pytest.mark.parametrize("path", [p for p in _modules() if _package(p) == "core"], ids=_rel)
 def test_core_internal_layering(path: pathlib.Path) -> None:
     sub = _core_sub(path)
     allowed = CORE_ALLOWED[sub] | _CORE_LEAVES | {sub}
@@ -350,9 +351,9 @@ def test_layer_graphs_are_acyclic() -> None:
     assert _has_cycle({"a": {"b"}, "b": {"a"}}) == ["a", "b", "a"]  # the checker works
 
 
-@pytest.mark.parametrize("path", _modules(), ids=lambda p: str(p.relative_to(SRC)))
+@pytest.mark.parametrize("path", _modules(), ids=_rel)
 def test_forbidden_dependencies(path: pathlib.Path) -> None:
-    rel = str(path.relative_to(SRC))
+    rel = _rel(path)
     for mod in _imports(path):
         top = mod.split(".")[0]
         assert top not in FORBIDDEN_EVERYWHERE, f"{rel} imports forbidden {mod}"
@@ -370,11 +371,9 @@ def _iterates_set(node: ast.AST) -> bool:
     )
 
 
-@pytest.mark.parametrize(
-    "path", [p for p in _modules() if _package(p) in PURE], ids=lambda p: str(p.relative_to(SRC))
-)
+@pytest.mark.parametrize("path", [p for p in _modules() if _package(p) in PURE], ids=_rel)
 def test_pure_layers_have_no_io_clock_or_identity_dependence(path: pathlib.Path) -> None:
-    rel = str(path.relative_to(SRC))
+    rel = _rel(path)
     if rel in PURE_EXCEPTIONS:
         return
     tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -392,6 +391,16 @@ def test_pure_layers_have_no_io_clock_or_identity_dependence(path: pathlib.Path)
             assert not _iterates_set(it), f"{rel}:{it.lineno} iterates a set without sorted()"
 
 
+def test_pure_exceptions_match_with_windows_separators() -> None:
+    """Allow-list keys are POSIX paths; a Windows path to the same module must still match them."""
+    for rel in sorted(PURE_EXCEPTIONS):
+        assert (SRC / rel).is_file(), f"PURE_EXCEPTIONS lists missing module {rel}"
+        win_src = pathlib.PureWindowsPath(r"C:\a\src\citeproof")
+        win_path = win_src.joinpath(*rel.split("/"))
+        assert str(win_path.relative_to(win_src)) != rel  # backslashes, as on Windows
+        assert _rel(win_path, win_src) in PURE_EXCEPTIONS
+
+
 def test_set_iteration_lint_detects_violations() -> None:
     bad = ast.parse("for x in {1, 2}: pass\n[y for y in set(z)]\n")
     hits = [n for n in ast.walk(bad) if isinstance(n, (ast.For, ast.comprehension)) and _iterates_set(n.iter)]
@@ -403,7 +412,7 @@ def test_set_iteration_lint_detects_violations() -> None:
 def test_every_package_has_a_responsibility_docstring() -> None:
     for path in _modules():
         tree = ast.parse(path.read_text(encoding="utf-8"))
-        assert ast.get_docstring(tree), f"{path.relative_to(SRC)} lacks a module docstring"
+        assert ast.get_docstring(tree), f"{_rel(path)} lacks a module docstring"
 
 
 def test_every_module_imports_cleanly() -> None:
@@ -455,16 +464,14 @@ def test_bench_sources_import_nothing_forbidden() -> None:
             elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
                 mods = [node.module]
             for mod in mods:
-                assert mod.split(".")[0] not in FORBIDDEN_EVERYWHERE, (
-                    f"{path.relative_to(ROOT)} imports {mod}"
-                )
+                assert mod.split(".")[0] not in FORBIDDEN_EVERYWHERE, f"{_rel(path, ROOT)} imports {mod}"
 
 
 def test_citeproof_never_imports_the_bench() -> None:
     """The benchmark is development tooling: the shipped package never imports it."""
     for path in _modules():
         for mod in _imports(path):
-            assert mod.split(".")[0] != "citeproof_bench", f"{path.relative_to(SRC)} imports {mod}"
+            assert mod.split(".")[0] != "citeproof_bench", f"{_rel(path)} imports {mod}"
 
 
 def test_resolved_environment_excludes_forbidden() -> None:

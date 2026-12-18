@@ -7,7 +7,8 @@ from its first instruction:
 
 * ``JOB_OBJECT_LIMIT_PROCESS_MEMORY``: committed memory per process (``address_space_mb``).
 * ``JOB_OBJECT_LIMIT_JOB_TIME``: user-mode CPU time of the whole job (``cpu_s``).
-* ``JOB_OBJECT_LIMIT_ACTIVE_PROCESS``: one active process, so the engine cannot start others.
+* ``JOB_OBJECT_LIMIT_ACTIVE_PROCESS``: a few active processes (:data:`ENGINE_ACTIVE_PROCESSES`),
+  enough for a launcher and the program it starts, never a crowd of helpers.
 * ``JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`` and ``JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION``:
   closing the job kills whatever is left, and a crash never waits for a debugger dialog.
 
@@ -39,6 +40,7 @@ __all__ = [
     "CREATE_NEW_PROCESS_GROUP",
     "CREATE_NO_WINDOW",
     "CREATE_SUSPENDED",
+    "ENGINE_ACTIVE_PROCESSES",
     "ERROR_NOT_ENOUGH_QUOTA",
     "JOB_OBJECT_LIMIT_ACTIVE_PROCESS",
     "JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION",
@@ -125,6 +127,15 @@ _MEMORY_NEAR_LIMIT: Final = 0.9
 
 _HUNDRED_NS_PER_SECOND: Final = 10_000_000
 
+#: Active processes allowed in the job of one engine run. Many Windows programs are launchers
+#: that start the real program as a child and wait for it: the ``python.exe`` of a virtual
+#: environment (which runs the citeproc-py worker) starts the base interpreter, and package
+#: manager shims and self-extracting executables do the same. With a limit of one such an
+#: engine fails before it does anything ("Not enough quota is available"). A small limit keeps
+#: the point of the setting: the engine cannot start a crowd of processes, and every process
+#: stays in the job, under its CPU and memory limits, and dies when the job is closed.
+ENGINE_ACTIVE_PROCESSES: Final = 4
+
 
 # -- structures ----------------------------------------------------------------------------------
 
@@ -195,7 +206,7 @@ class JobLimits:
 
     cpu_s: int
     memory_bytes: int
-    active_processes: int = 1
+    active_processes: int = ENGINE_ACTIVE_PROCESSES
 
     def __post_init__(self) -> None:
         if self.cpu_s < 1 or self.memory_bytes < 1 or self.active_processes < 1:

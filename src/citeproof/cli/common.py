@@ -1300,9 +1300,15 @@ def updated(g: GlobalOptions, **changes: Any) -> GlobalOptions:
 
 
 def configure_stdio() -> None:
-    """Never fail on characters the console cannot show (Windows code pages, pipes)."""
+    """Never fail on characters the console cannot show (Windows code pages, pipes), and end
+    lines with ``\\n`` on every platform.
+
+    Text streams on Windows turn each ``\\n`` into ``\\r\\n``, so JSON or TOML saved with
+    ``citeproof ... > file`` would differ from the same output on Linux and macOS."""
     for stream in (sys.stdout, sys.stderr):
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure is not None:
             with contextlib.suppress(ValueError, OSError):
                 reconfigure(errors="replace")
+            with contextlib.suppress(ValueError, OSError):
+                reconfigure(newline="\n")

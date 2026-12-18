@@ -460,7 +460,7 @@ def _note(
 
 
 def _check_written(case_dir: Path, secrets: list[str]) -> None:
-    for path in sorted(p for p in case_dir.rglob("*") if p.is_file()):
+    for path in sorted((p for p in case_dir.rglob("*") if p.is_file()), key=lambda p: p.as_posix()):
         hits = find_secrets(path.read_bytes(), secrets)
         if hits:
             shutil.rmtree(case_dir)
@@ -614,9 +614,9 @@ def _record(spec: Spec, selected: list[CaseSpec], env: dict[str, str], *, overwr
 
 def _display(path: Path) -> str:
     try:
-        return str(path.relative_to(REPO_ROOT))
+        return path.relative_to(REPO_ROOT).as_posix()
     except ValueError:
-        return str(path)
+        return path.as_posix()
 
 
 class _NoNetwork:

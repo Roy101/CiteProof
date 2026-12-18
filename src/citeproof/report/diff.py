@@ -7,6 +7,11 @@ stays part of the line), so the file encoding is never re-interpreted and every 
 original is reproduced. A last line without a line break carries the
 ``\\ No newline at end of file`` marker that ``patch`` expects.
 
+The tools that apply the diff must not translate line endings either. On Windows, GNU
+``patch`` needs ``--binary`` for files with ``\\r\\n`` endings, and ``git apply`` converts
+the patched files to ``\\r\\n`` when ``core.autocrlf`` is set
+(``git -c core.autocrlf=false apply`` keeps the bytes).
+
 :func:`diff_report` prefixes the per-file diffs with a header comment (``#`` lines) that
 identifies the run: result hash, config hash, rules hash, state hashes, style hash, snapshot
 id, ``as_of_date`` and software versions. ``patch`` and ``git apply`` skip such leading text.

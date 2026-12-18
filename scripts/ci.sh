@@ -14,8 +14,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 VENV="${CITEPROOF_VENV:-$ROOT/.venv}"
-PY="$VENV/bin/python"
-if [[ ! -x "$PY" ]]; then
+# POSIX virtualenvs keep their tools in bin/; Windows ones (run under Git Bash) in Scripts/.
+BIN="$VENV/bin"
+if [[ ! -d "$BIN" && -d "$VENV/Scripts" ]]; then
+  BIN="$VENV/Scripts"
+fi
+if [[ ! -x "$BIN/python" && ! -x "$BIN/python.exe" ]]; then
   echo "ci.sh: no virtualenv at $VENV (run: uv sync --all-extras)" >&2
   exit 2
 fi
@@ -38,11 +42,11 @@ allow_empty() {
 
 lint() {
   step "ruff check"
-  "$VENV/bin/ruff" check src tests scripts
+  "$BIN/ruff" check src tests scripts
   step "ruff format --check"
-  "$VENV/bin/ruff" format --check src tests scripts
+  "$BIN/ruff" format --check src tests scripts
   step "mypy (strict) src"
-  "$VENV/bin/mypy" src
+  "$BIN/mypy" src
 }
 
 coverage_args=(--cov=citeproof --cov-branch --cov-report=term-missing:skip-covered)
@@ -51,25 +55,25 @@ case "$tier" in
   default)
     lint
     step "pytest (default tiers) with coverage"
-    "$VENV/bin/pytest" "${coverage_args[@]}" "$@"
+    "$BIN/pytest" "${coverage_args[@]}" "$@"
     ;;
   gate)
     lint
     step "pytest with CITEPROOF_REQUIRE_ENGINES=1"
-    CITEPROOF_REQUIRE_ENGINES=1 "$VENV/bin/pytest" "${coverage_args[@]}" "$@"
+    CITEPROOF_REQUIRE_ENGINES=1 "$BIN/pytest" "${coverage_args[@]}" "$@"
     ;;
   noengine)
     lint
     step "pytest without engine tests"
-    "$VENV/bin/pytest" -m "not tex and not sandbox and not pandoc" "${coverage_args[@]}" "$@"
+    "$BIN/pytest" -m "not tex and not sandbox and not pandoc" "${coverage_args[@]}" "$@"
     ;;
   live)
     step "live smoke tests (talk to real registries)"
-    CITEPROOF_LIVE=1 allow_empty "$VENV/bin/pytest" -m network "$@"
+    CITEPROOF_LIVE=1 allow_empty "$BIN/pytest" -m network "$@"
     ;;
   bench)
     step "benchmark"
-    CITEPROOF_BENCH=1 allow_empty "$VENV/bin/pytest" -m benchmark "$@"
+    CITEPROOF_BENCH=1 allow_empty "$BIN/pytest" -m benchmark "$@"
     ;;
   lint)
     lint

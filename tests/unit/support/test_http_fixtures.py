@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import shutil
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
 
 import pytest
 
@@ -232,6 +233,59 @@ def test_load_cases_skips_private_dirs(tmp_path: Path) -> None:
     (root / "_drafts").mkdir()
     (root / ".hidden").mkdir()
     assert [c.name for c in load_cases(root)] == sorted(p.name for p in CROSSREF.iterdir() if p.is_dir())
+
+
+def _windows_path_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Make paths sort the way Windows paths do: case-insensitively."""
+
+    def lt(self: PurePath, other: PurePath) -> bool:
+        return str(self).casefold() < str(other).casefold()
+
+    monkeypatch.setattr(PurePath, "__lt__", lt)
+
+
+def test_written_files_have_lf_endings_whatever_the_platform_default(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Fixture files are compared byte for byte, so Windows text mode must not add CR."""
+    original = Path.write_text
+
+    def crlf_write_text(self: Path, data: str, *args: object, **kwargs: object) -> int:
+        kwargs["newline"] = "\r\n"  # what text mode does on Windows
+        return original(self, data, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(Path, "write_text", crlf_write_text)
+    req = make_request()
+    files = write_case(
+        tmp_path / "c", [(req, [make_response(req, 200, b"{}")])], _note(text="line one\nline two")
+    )
+    for f in files:
+        assert b"\r" not in f.read_bytes(), f.name
+    assert (tmp_path / "c" / "NOTE.md").read_bytes().count(b"\n") > 1
+
+
+def test_written_and_loaded_order_does_not_depend_on_path_comparison(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _windows_path_order(monkeypatch)
+    req = make_request()
+    r1 = make_response(req, 503, b"<html>busy</html>", "text/html")
+    r2 = make_response(req, 200, b"{}")
+    files = write_case(tmp_path / "c", [(req, [r1, r2])], _note())
+    assert [f.name for f in files] == ["NOTE.md", "body-2.json", "body.html", "request.json", "response.json"]
+    root = tmp_path / "crossref"
+    for name in ("ok", "Gone"):
+        shutil.copytree(REVIEW / name.lower(), root / name)
+    assert [c.name for c in load_cases(root)] == ["Gone", "ok"]
+
+
+def test_mismatch_message_names_the_fixture_with_forward_slashes() -> None:
+    (ok,) = load_case(REVIEW / "ok").exchanges
+    windows = dataclasses.replace(ok, directory=PureWindowsPath(r"C:\fx\review_contracts\ok"))
+    other = make_request(url="https://api.crossref.org/works/10.1234/ok", headers=(("accept", "text/xml"),))
+    with pytest.raises(FixtureMismatch) as info:
+        StrictFixtureTransport([windows]).send(other)  # type: ignore[list-item]
+    assert "closest recorded request (C:/fx/review_contracts/ok):" in str(info.value)
 
 
 def test_strict_transport_fails_loudly_with_closest_request() -> None:

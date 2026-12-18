@@ -119,8 +119,8 @@ BIB = "@article{a, title={One}, journal={J}, year={2020}}\n"
 
 
 def test_ingest_detects_and_deduplicates_by_content(tmp_path: Path) -> None:
-    (tmp_path / "a.bib").write_text(BIB)
-    (tmp_path / "b.bib").write_text(BIB)
+    (tmp_path / "a.bib").write_bytes(BIB.encode())
+    (tmp_path / "b.bib").write_bytes(BIB.encode())
     out = ingest_stage.run(_ctx(), ingest_stage.IngestIn(paths=("b.bib", "a.bib"), root=str(tmp_path)))
     assert [a.path for a in out.artifacts] == ["a.bib"]
     art = out.artifacts[0]

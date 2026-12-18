@@ -98,6 +98,7 @@ def test_macros_are_named(tmp_path: Path) -> None:
         "@article{girshick2016region,\n  author = {Girshick, Ross},\n"
         "  title = {Region-based convolutional networks},\n  journal = tpami,\n  year = 2016,\n}\n",
         encoding="utf-8",
+        newline="\n",
     )
     report = pipeline(tmp_path, ("refs.bib",), command="fix").report
     data = bib_review(report)

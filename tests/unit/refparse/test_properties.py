@@ -163,6 +163,8 @@ sys.stdout.write(json.dumps(out, sort_keys=True, ensure_ascii=False))
 def _run(seed: str) -> str:
     env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
     env["PYTHONHASHSEED"] = seed
+    # The output holds names outside every legacy code page (cp1252 on Windows): UTF-8 both ways.
+    env["PYTHONIOENCODING"] = "utf-8"
     proc = subprocess.run(  # fixed interpreter and script
         [sys.executable, "-c", _SCRIPT],
         cwd=ROOT,
@@ -170,7 +172,7 @@ def _run(seed: str) -> str:
         capture_output=True,
         check=True,
         timeout=300,
-        text=True,
+        encoding="utf-8",
     )
     return proc.stdout
 

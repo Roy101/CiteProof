@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
@@ -105,4 +106,6 @@ def test_engine_missing_fails_on_gate_machines(monkeypatch: pytest.MonkeyPatch) 
 
 def test_require_tools_returns_paths() -> None:
     (sh,) = require_tools("sh")
-    assert sh.endswith("/sh")
+    # shutil.which gives the native path: "/usr/bin/sh", or "C:\...\sh.EXE" on Windows
+    assert os.path.isabs(sh)
+    assert os.path.splitext(os.path.basename(sh))[0].lower() == "sh"
