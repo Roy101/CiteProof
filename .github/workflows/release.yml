@@ -76,7 +76,9 @@ jobs:
           BUILD_ENV="$RUNNER_TEMP/build-env"
           uv venv --python 3.12 "$BUILD_ENV"
           uv export --locked --no-dev --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/runtime.txt"
-          uv pip install --python "$BUILD_ENV" --require-hashes -r "$RUNNER_TEMP/runtime.txt"
+          # Wheels only: a dependency compiled here would link against libraries of this runner
+          # (for example Homebrew's OpenSSL), which the program then bundles; fail early instead.
+          uv pip install --python "$BUILD_ENV" --require-hashes --only-binary :all: -r "$RUNNER_TEMP/runtime.txt"
           uv build --wheel --out-dir "$RUNNER_TEMP/wheel"
           uv pip install --python "$BUILD_ENV" --no-deps "$RUNNER_TEMP"/wheel/*.whl
           uv pip install --python "$BUILD_ENV" --require-hashes -r packaging/pyinstaller/requirements-build.txt

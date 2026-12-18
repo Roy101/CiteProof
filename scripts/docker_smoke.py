@@ -42,6 +42,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 REPO = Path(__file__).resolve().parent.parent
 PROJECT = Path("tests", "golden", "extract_pdf_tex", "project")
@@ -127,6 +128,17 @@ def check_version(image: str, opts: Sequence[str], expected: str | None) -> None
         raise fail(f"expected version {expected!r} in {out!r}")
 
 
+def sandbox_reasons(report: dict[str, Any]) -> list[str]:
+    """The reasons ``citeproof engines --json`` gives for an engine or tool it cannot use.
+
+    An engine that falls back to limits-only is still available and carries no reason of its
+    own; the reason for the fallback shows in the engines that need the OS sandbox (the
+    citeproc-py renderer) and in the bwrap tool row.
+    """
+    rows = [*report.get("engines", []), *(t for t in report.get("tools", []) if t.get("name") == "bwrap")]
+    return [f"{row.get('name')}: {row['reason']}" for row in rows if row.get("reason")]
+
+
 def check_engines(image: str, opts: Sequence[str], full_sandbox: bool) -> None:
     for style in REQUIRED_STYLES:
         docker(["run", *opts, image, "kpsewhich", f"{style}.bst"])
@@ -138,7 +150,11 @@ def check_engines(image: str, opts: Sequence[str], full_sandbox: bool) -> None:
         if engine is None or not engine["available"]:
             raise fail(f"engine {name} is not available in the image: {engine}")
         if engine["sandbox_level"] != expected:
-            raise fail(f"engine {name} runs at sandbox level {engine['sandbox_level']}, expected {expected}")
+            message = f"engine {name} runs at sandbox level {engine['sandbox_level']}, expected {expected}"
+            reasons = sandbox_reasons(report)
+            if reasons:
+                message += "\n" + "\n".join(f"  reason: {r}" for r in reasons)
+            raise fail(message)
     versions = f"bibtex {engines['bibtex']['version']}, pandoc {engines['pandoc']['version']}"
     print(f"engines: {versions}, {expected}")
 

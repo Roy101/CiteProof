@@ -274,8 +274,10 @@ def test_inputs_on_different_drives_are_an_input_error(
     """On Windows, os.path.commonpath refuses paths on different drives."""
     project = write_project(tmp_path / "paper", tex=None)
     files = expand_inputs([str(project / "refs.bib")], tmp_path)
+    # keep a reference to the real function: on Windows, os.path is ntpath itself
+    real_commonpath = ntpath.commonpath
     monkeypatch.setattr(
-        common.os.path, "commonpath", lambda _paths: ntpath.commonpath(["C:\\paper", "D:\\bib"])
+        common.os.path, "commonpath", lambda _paths: real_commonpath(["C:\\paper", "D:\\bib"])
     )
     with pytest.raises(InputError, match="different drives"):
         find_project_root(files, tmp_path)

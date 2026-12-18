@@ -129,6 +129,16 @@ def test_read_flags_without_posix_flags(monkeypatch: pytest.MonkeyPatch) -> None
     assert plat.read_flags() == os.O_RDONLY
 
 
+def test_new_file_flags_include_binary_where_it_exists(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(os, "O_BINARY", 0x8000, raising=False)
+    flags = plat.new_file_flags()
+    assert flags & 0x8000
+    assert flags & os.O_WRONLY and flags & os.O_CREAT and flags & os.O_EXCL
+    monkeypatch.delattr(os, "O_BINARY")
+    monkeypatch.delattr(os, "O_CLOEXEC", raising=False)
+    assert plat.new_file_flags() == os.O_WRONLY | os.O_CREAT | os.O_EXCL
+
+
 def test_read_input_works_without_posix_flags(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from citeproof.adapters.fs.inputs import read_input
 

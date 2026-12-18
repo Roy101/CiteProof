@@ -52,6 +52,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Final
 
+from citeproof.adapters.platform import new_file_flags
 from citeproof.errors import ConfigError, UsageError
 
 __all__ = [
@@ -322,7 +323,7 @@ def save_users(path: Path, users: UsersFile) -> None:
     tmp = path.with_name(f".{path.name}.{secrets.token_hex(6)}.tmp")
     data = _toml_text(users).encode("utf-8")
     try:
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, stat.S_IRUSR | stat.S_IWUSR)
+        fd = os.open(tmp, new_file_flags(), stat.S_IRUSR | stat.S_IWUSR)
         try:
             os.write(fd, data)
             os.fsync(fd)
@@ -350,7 +351,7 @@ def session_key(workspace: Path) -> bytes:
     folder = private_folder(workspace / SESSIONS_DIR)
     path = folder / _SESSION_KEY
     try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, stat.S_IRUSR | stat.S_IWUSR)
+        fd = os.open(path, new_file_flags(), stat.S_IRUSR | stat.S_IWUSR)
     except FileExistsError:
         pass
     except OSError as exc:

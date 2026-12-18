@@ -171,7 +171,22 @@ def _log(work: Path) -> str:
     return (work / "serve.log").read_bytes().decode("utf-8", "replace")
 
 
+def tolerant_stdio() -> None:
+    """Let this script print what the command printed whatever the console's encoding.
+
+    The command runs with ``PYTHONIOENCODING=utf-8`` and its output is decoded as UTF-8, so it
+    may hold characters (the heart of ``--version``, non-ASCII names) that this script's own
+    standard output cannot encode, for example a Windows code page such as cp1252 when the
+    output is piped. Those characters are written as escapes instead of failing the run.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="backslashreplace")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    tolerant_stdio()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     parser.add_argument("executable", help="the citeproof command to test")
     parser.add_argument("--expect-version", default=None, help="text that --version must contain")

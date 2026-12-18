@@ -31,6 +31,7 @@ def test_markers_and_dispatch() -> None:
         probe_engine("network")
 
 
+@pytest.mark.posix
 def test_tex_probe_requires_both_binaries(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PATH", str(tmp_path))
     status = probe_tex()
@@ -42,6 +43,7 @@ def test_tex_probe_requires_both_binaries(tmp_path: Path, monkeypatch: pytest.Mo
     assert ok.available and ok.paths == (str(tmp_path / "bibtex"), str(tmp_path / "kpsewhich"))
 
 
+@pytest.mark.posix
 def test_sandbox_probe_runs_bwrap(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PATH", str(tmp_path))
     assert probe_sandbox().reason == "bwrap not found on PATH"
@@ -53,6 +55,7 @@ def test_sandbox_probe_runs_bwrap(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     assert probe_sandbox().available
 
 
+@pytest.mark.posix
 def test_sandbox_probe_timeout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     sleep = shutil.which("sleep")
     assert sleep is not None
@@ -62,6 +65,7 @@ def test_sandbox_probe_timeout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     assert not status.available and "TimeoutExpired" in status.reason
 
 
+@pytest.mark.posix
 def test_pandoc_probe_prefers_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PATH", str(tmp_path))
     _fake_bin(tmp_path, "pandoc")

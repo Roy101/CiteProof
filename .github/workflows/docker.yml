@@ -72,6 +72,13 @@ jobs:
         run: docker image inspect citeproof:test --format 'image size {{.Size}} bytes'
       - name: Smoke test (default confinement, resource limits only)
         run: python3 scripts/docker_smoke.py citeproof:test
+      - name: Let bubblewrap create user namespaces on the runner
+        # Ubuntu 24.04 restricts unprivileged user namespaces with AppArmor, and the kernel's
+        # AppArmor policy also applies inside containers. With apparmor=unconfined the process
+        # in the container is unconfined, so its new user namespace gets no capabilities and
+        # bubblewrap cannot set up its sandbox. Newer Ubuntu releases load a profile for
+        # /usr/bin/bwrap (bwrap-userns-restrict) that lifts this; 24.04 does not.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Smoke test (full sandbox with bubblewrap)
         run: python3 scripts/docker_smoke.py citeproof:test --full-sandbox --skip-serve
       - name: Compose files are valid

@@ -135,6 +135,7 @@ def test_bind_pairs_skip_usr_and_collapse_nested(tmp_path: Path) -> None:
     assert pairs == [(str(tmp_path / "tex"), str(tmp_path / "tex"))]
 
 
+@pytest.mark.posix
 def test_symlink_hops_and_link_args(tmp_path: Path) -> None:
     real = tmp_path / "python-3.12.15" / "bin"
     real.mkdir(parents=True)
@@ -230,6 +231,7 @@ def test_missing_engine_is_unavailable_with_its_reason(make_runner: RunnerFactor
     assert result.engine_info() is None
 
 
+@pytest.mark.posix
 def test_bwrap_self_test_reports_reason_for_unusable_bwrap(tmp_path: Path) -> None:
     assert bwrap_self_test(_no_bwrap(tmp_path)) == "bubblewrap not installed"
     broken = tmp_path / "broken-bin"

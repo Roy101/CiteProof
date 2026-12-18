@@ -136,7 +136,11 @@ docker run --rm \
 
 - `seccomp=unconfined` allows the system calls that create user namespaces;
 - `apparmor=unconfined` is needed where AppArmor restricts unprivileged user namespaces
-  (Ubuntu 23.10 and later); elsewhere it has no effect;
+  (Ubuntu 23.10 and later); elsewhere it has no effect. On such a host the restriction also
+  needs an AppArmor profile for `/usr/bin/bwrap` on the host (newer Ubuntu releases load
+  `bwrap-userns-restrict`); without one, as on Ubuntu 24.04, bubblewrap still cannot set up
+  its sandbox until the host allows user namespaces
+  (`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`);
 - `systempaths=unconfined` lets bubblewrap mount a fresh `/proc` inside its sandbox.
 
 These options loosen the container's own confinement so that the inner sandbox can work: the

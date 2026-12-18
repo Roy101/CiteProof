@@ -59,6 +59,7 @@ def test_is_under() -> None:
     assert not is_under("/opt/x", "/usr")
 
 
+@pytest.mark.posix
 def test_collapse_paths_sorts_dedupes_and_drops_nested_and_system() -> None:
     paths = ["/opt/tex/bin", "/opt/tex", "/usr/lib/x", "relative/dir", "/home/a/venv", "/home/a/venv/", ""]
     assert collapse_paths(paths) == ("/home/a/venv", "/opt/tex")
@@ -103,6 +104,7 @@ def test_missing_pandoc_is_unavailable(tmp_path: Path) -> None:
     assert result.reason == "pandoc not installed (neither on PATH nor pypandoc_binary)"
 
 
+@pytest.mark.posix
 def test_tool_without_version_output_is_unavailable(tmp_path: Path) -> None:
     _fake_tool(tmp_path / "bin", "bwrap", "")
     result = probe_bwrap(str(tmp_path / "bin"))
@@ -110,6 +112,7 @@ def test_tool_without_version_output_is_unavailable(tmp_path: Path) -> None:
     assert result.reason == "bwrap did not report a version"
 
 
+@pytest.mark.posix
 def test_tool_with_unrecognized_banner_is_unavailable(tmp_path: Path) -> None:
     _fake_tool(tmp_path / "bin", "bibtex", "Something Else 1.0")
     result = probe_bibtex(str(tmp_path / "bin"))
@@ -127,6 +130,7 @@ def test_non_executable_file_is_not_found(tmp_path: Path) -> None:
 # -- version parsing on fake tools ----------------------------------------------------------------
 
 
+@pytest.mark.posix
 @pytest.mark.parametrize(
     ("name", "banner", "version"),
     [
@@ -150,6 +154,7 @@ def test_version_is_parsed_from_banner(name: str, banner: str, version: str, tmp
     assert os.path.realpath(bin_dir) in result.bind_paths
 
 
+@pytest.mark.posix
 def test_symlinked_tool_binds_both_directories_and_hashes_the_target(tmp_path: Path) -> None:
     real = _fake_tool(tmp_path / "real", "bwrap-real", "bubblewrap 9.9")
     link_dir = tmp_path / "links"
@@ -163,6 +168,7 @@ def test_symlinked_tool_binds_both_directories_and_hashes_the_target(tmp_path: P
     assert set(result.bind_paths) == {str(link_dir), str(tmp_path / "real")}
 
 
+@pytest.mark.posix
 def test_engine_info_records_name_version_sha_isolation_and_bound_paths(tmp_path: Path) -> None:
     tool = _fake_tool(tmp_path / "bin", "bwrap", "bubblewrap 0.11.1")
     result = probe_bwrap(str(tmp_path / "bin"))
@@ -196,6 +202,7 @@ def test_probe_all_is_sorted_and_complete(tmp_path: Path) -> None:
         assert r.available or r.reason
 
 
+@pytest.mark.posix
 def test_probes_are_deterministic(tmp_path: Path) -> None:
     _fake_tool(tmp_path / "bin", "bwrap", "bubblewrap 0.11.1")
     assert probe_bwrap(str(tmp_path / "bin")) == probe_bwrap(str(tmp_path / "bin"))
@@ -253,6 +260,7 @@ def test_bwrap_probe_on_this_machine() -> None:
     assert result.version is not None and result.version[0].isdigit()
 
 
+@pytest.mark.posix
 def test_tex_tree_outside_usr_is_bound(tmp_path: Path) -> None:
     """A TeX Live installed outside /usr (e.g. /opt) gets its tree bound read-only."""
     root = tmp_path / "texlive" / "2026"
@@ -301,6 +309,7 @@ def test_python_is_unavailable_when_a_bind_would_expose_home() -> None:
     assert result.reason is not None and "home directory" in result.reason
 
 
+@pytest.mark.posix
 def test_symbolic_paths_hide_host_specific_prefixes() -> None:
     venv = os.path.realpath(sys.prefix)
     home = os.path.realpath(os.path.expanduser("~"))

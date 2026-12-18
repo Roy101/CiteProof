@@ -4,7 +4,8 @@ The check runs in a fresh interpreter in which the POSIX-only modules (``resourc
 ``fcntl``, ``pwd``, ``grp``, ``termios``), signals (``SIGKILL``, ``SIGXCPU`` ...) and ``os``
 functions and flags (``fork``, ``killpg``, ``O_NOFOLLOW`` ...) are hidden before CiteProof is
 imported. A module that touches one of them at import time would make the command-line tool
-fail to start on Windows.
+fail to start on Windows. Standard-library modules whose import itself depends on the host
+(``ctypes`` on macOS) are loaded before the APIs are hidden.
 """
 
 from __future__ import annotations
@@ -14,6 +15,9 @@ import sys
 
 _SCRIPT = r"""
 import importlib, os, pkgutil, signal, sys
+# The standard library's own platform code loads first: on macOS ``ctypes`` reads os.uname()
+# at import time, which is not something a CiteProof module does.
+import ctypes
 for name in ("resource", "fcntl", "pwd", "grp", "termios"):
     sys.modules[name] = None
 for attr in ("SIGKILL", "SIGXCPU", "SIGXFSZ", "SIGHUP", "SIGQUIT", "SIGALRM", "SIGUSR1",

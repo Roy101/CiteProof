@@ -797,14 +797,18 @@ class SandboxRunner:
         env.update(dict(job.env))
         prefix = self._limit_prefix()
         command = [*prefix, engine.executable, *job.args]
-        darwin = self.os_name == host.DARWIN
+        # Whether the kernel accepts RLIMIT_AS is a property of the machine the engine runs on,
+        # not of the platform code path selected through ``os_name`` (macOS refuses it).
+        kernel_has_as = host.host_os() != host.DARWIN
         if mode is Isolation.SANDBOX_EXEC:
             assert self.sandbox_exec.executable is not None
+            executables = [p for p in (engine.executable, engine.resolved) if p]
+            executables += macos.framework_interpreters(executables)
             readable = [*engine.bind_paths, *job.extra_binds]
-            readable += [os.path.dirname(p) for p in (engine.executable, engine.resolved) if p]
+            readable += [os.path.dirname(p) for p in executables]
             profile = macos.sandbox_profile(
                 writable_root=tmp,
-                executables=[p for p in (engine.executable, engine.resolved) if p],
+                executables=executables,
                 readable=readable,
                 private_roots=macos.default_private_roots(),
             )
@@ -819,7 +823,7 @@ class SandboxRunner:
             cwd=work,
             env=env,
             start_new_session=True,
-            preexec_fn=None if prefix else _preexec_limits(self.limits, address_space_required=not darwin),
+            preexec_fn=None if prefix else _preexec_limits(self.limits, address_space_required=kernel_has_as),
         )
         timed_out = self._wait(proc, group=True)
         return _Exit(proc.returncode, timed_out=timed_out)

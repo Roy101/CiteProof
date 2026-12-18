@@ -516,6 +516,14 @@ def test_workflow_pushes_only_for_version_tags() -> None:
     assert meta["with"]["images"] == "ghcr.io/${{ github.repository }}"
 
 
+def test_workflow_allows_user_namespaces_before_the_full_sandbox_test() -> None:
+    steps = _yaml(WORKFLOW)["jobs"]["test"]["steps"]
+    runs = [str(s.get("run", "")) for s in steps]
+    full = next(i for i, r in enumerate(runs) if "--full-sandbox" in r)
+    sysctl = next(i for i, r in enumerate(runs) if "kernel.apparmor_restrict_unprivileged_userns=0" in r)
+    assert sysctl < full
+
+
 # -- docs --------------------------------------------------------------------------------------------
 
 
@@ -570,3 +578,24 @@ def test_smoke_script_run_options(smoke: ModuleType, monkeypatch: pytest.MonkeyP
 def test_smoke_script_requires_the_styles_of_the_registry(smoke: ModuleType) -> None:
     wanted = {bst for fam in STYLE_FAMILIES for bst in fam.bst}
     assert wanted <= set(smoke.REQUIRED_STYLES)
+
+
+def test_smoke_script_reports_why_the_sandbox_falls_back(smoke: ModuleType) -> None:
+    why = "bubblewrap cannot create namespaces (unprivileged user namespaces may be disabled)"
+    report = {
+        "engines": [
+            {"name": "bibtex", "available": True, "sandbox_level": "limits-only", "reason": None},
+            {
+                "name": "citeproc_py",
+                "available": False,
+                "sandbox_level": None,
+                "reason": f"none is available ({why})",
+            },
+        ],
+        "tools": [
+            {"name": "bwrap", "available": True, "reason": None},
+            {"name": "biber", "available": False, "reason": "biber not installed"},
+        ],
+    }
+    assert smoke.sandbox_reasons(report) == [f"citeproc_py: none is available ({why})"]
+    assert smoke.sandbox_reasons({"engines": [], "tools": []}) == []

@@ -33,7 +33,7 @@ from collections.abc import Callable, Mapping
 from typing import Any
 
 import pytest
-from hypothesis import settings
+from hypothesis import HealthCheck, settings
 
 from tests.support.engines import ENGINE_MARKERS, EngineStatus, probe_engine
 
@@ -62,17 +62,33 @@ MARKERS: Mapping[str, str] = {
     "property": "hypothesis-based",
     "benchmark": "evaluation runs (skipped unless CITEPROOF_BENCH=1)",
     "slow": "takes more than 5 s",
-    "posix": "relies on POSIX file semantics (mode bits, symlinks, FIFOs); skipped on Windows",
+    "posix": (
+        "relies on POSIX file semantics (mode bits, symlinks, FIFOs, shell scripts, POSIX paths); "
+        "skipped on Windows"
+    ),
 }
 
 #: Opt-in markers: marker -> environment variable that must be "1".
 _OPT_IN: Mapping[str, str] = {"network": "CITEPROOF_LIVE", "benchmark": "CITEPROOF_BENCH"}
 
 HYPOTHESIS_PROFILES: tuple[str, ...] = ("ci", "dev")
+# Both profiles derive from hypothesis' own "default" profile, not from whichever profile is
+# active at import time: hypothesis loads its built-in "ci" profile (derandomized, no database,
+# too_slow suppressed) whenever it sees CI or GITHUB_ACTIONS in the environment, and a profile
+# registered without a parent would silently inherit those settings on a CI runner only.
+# ``ci`` suppresses the too_slow health check itself, as that check depends on machine speed.
+_HYPOTHESIS_BASE = settings.get_profile("default")
 settings.register_profile(
-    "ci", derandomize=True, database=None, deadline=None, max_examples=200, print_blob=True
+    "ci",
+    parent=_HYPOTHESIS_BASE,
+    derandomize=True,
+    database=None,
+    deadline=None,
+    max_examples=200,
+    print_blob=True,
+    suppress_health_check=[HealthCheck.too_slow],
 )
-settings.register_profile("dev", max_examples=1000)
+settings.register_profile("dev", parent=_HYPOTHESIS_BASE, max_examples=1000)
 
 _ENGINE_CACHE = pytest.StashKey[dict[str, EngineStatus]]()
 

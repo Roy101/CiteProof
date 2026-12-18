@@ -32,7 +32,14 @@ from citeproof.pipeline.admin import rule_catalogue
 from citeproof.pipeline.orchestrator import RunOutcome
 from citeproof.pipeline.stages.stats import load_metric_definitions
 from tests.e2e.api_core.helpers import assert_export, assert_page, isolated_environment
-from tests.e2e.api_review.helpers import API, ReviewWorld, all_pages, exported, open_review_world
+from tests.e2e.api_review.helpers import (
+    API,
+    ReviewWorld,
+    all_pages,
+    bundle_as_written_here,
+    exported,
+    open_review_world,
+)
 from tests.golden.full_check import scenario as full_check
 
 pytestmark = [pytest.mark.e2e, pytest.mark.integration, pytest.mark.slow]
@@ -361,7 +368,7 @@ def test_snapshot_export_is_the_committed_bundle(world: ReviewWorld) -> None:
     assert resp.status_code == 200
     assert resp.headers["content-type"] == "application/zip"
     assert resp.headers["content-disposition"] == f'attachment; filename="{world.snapshot_id[:16]}.cpsnap"'
-    assert resp.content == full_check.SNAPSHOT.read_bytes()
+    assert resp.content == bundle_as_written_here(full_check.SNAPSHOT.read_bytes())
     assert client.get(f"{API}/snapshots/{world.snapshot_id[:8]}/export").content == resp.content
 
 

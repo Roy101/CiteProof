@@ -10,7 +10,12 @@ de-duplicated paths, so the same engine and work directory always give the same 
   shared temporary directories), then read access again for the engine's own directories
   (the TeX tree, the virtual environment, the packages the citeproc-py worker imports) and
   the run's directory. Rules later in a profile take precedence over earlier ones.
-* ``(deny process-fork)`` and ``(deny process-exec*)`` except the engine executable itself.
+  The directories above an allowed path may be looked up (``file-read-metadata``: ``stat``,
+  not listing or reading), so that ``realpath()`` and ``getcwd()`` work for an engine kept
+  below the home directory, such as a virtual environment.
+* ``(deny process-fork)`` and ``(deny process-exec*)`` except the engine executable itself
+  and, for a framework build of Python (python.org installer, Homebrew), the interpreter in
+  ``Python.app`` that the ``bin/python3.x`` launcher re-executes.
 
 ``sandbox-exec`` ships with every macOS release in ``/usr/bin``. A self-test runs ``true``
 under a generated profile once per binary; when the tool is missing or the profile cannot be
@@ -35,6 +40,7 @@ __all__ = [
     "DEVICE_WRITES",
     "SANDBOX_EXEC_PATH",
     "default_private_roots",
+    "framework_interpreters",
     "probe_sandbox_exec",
     "real_paths",
     "sandbox_exec_argv",
@@ -77,6 +83,46 @@ def real_paths(paths: Iterable[str]) -> tuple[str, ...]:
         norm = os.path.normpath(path)
         out.add(norm)
         out.add(os.path.realpath(norm))
+    return tuple(sorted(out))
+
+
+def _within(path: str, root: str) -> bool:
+    return path == root or path.startswith(root.rstrip("/") + "/")
+
+
+def _ancestors(paths: Iterable[str], roots: Sequence[str]) -> tuple[str, ...]:
+    """The directories above each of ``paths`` that lie inside one of ``roots`` (sorted, unique)."""
+    out: set[str] = set()
+    for path in paths:
+        parent = os.path.dirname(path)
+        while parent and parent != path:
+            if any(_within(parent, root) for root in roots):
+                out.add(parent)
+            path, parent = parent, os.path.dirname(parent)
+    return tuple(sorted(out))
+
+
+def framework_interpreters(executables: Iterable[str]) -> tuple[str, ...]:
+    """The interpreters that macOS framework Python launchers among ``executables`` run.
+
+    In a framework build, ``Python.framework/Versions/X.Y/bin/python3.X`` is a small launcher
+    that re-executes ``Versions/X.Y/Resources/Python.app/Contents/MacOS/Python`` (the framework
+    name: ``PythonT`` for the free-threaded build). The sandbox must allow that program too.
+    """
+    out: set[str] = set()
+    for exe in real_paths(executables):
+        bin_dir = os.path.dirname(exe)
+        version_dir = os.path.dirname(bin_dir)
+        versions = os.path.dirname(version_dir)
+        framework = os.path.dirname(versions)
+        name, suffix = os.path.splitext(os.path.basename(framework))
+        if os.path.basename(bin_dir) != "bin" or os.path.basename(versions) != "Versions":
+            continue
+        if suffix != ".framework" or not name:
+            continue
+        app = os.path.join(version_dir, "Resources", "Python.app", "Contents", "MacOS", name)
+        if os.path.isfile(app):
+            out.add(app)
     return tuple(sorted(out))
 
 
@@ -148,6 +194,9 @@ def sandbox_profile(
     if private:
         lines.append(f"(deny file-read* {_filters('subpath', private)})")
         lines.append(f"(allow file-read* {_filters('subpath', reads)})")
+        lookups = _ancestors(reads, private)
+        if lookups:
+            lines.append(f"(allow file-read-metadata {_filters('literal', lookups)})")
     return "\n".join(lines) + "\n"
 
 

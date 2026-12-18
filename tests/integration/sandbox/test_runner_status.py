@@ -25,9 +25,15 @@ MODES = [
 
 def _runner(make_runner: RunnerFactory, mode: Isolation, tmp_path: Path, **config: object) -> SandboxRunner:
     if mode is Isolation.RLIMITS_ONLY:
+        # No OS sandbox on any host: neither bubblewrap (Linux) nor sandbox-exec (macOS).
         empty = tmp_path / "no-bwrap-bin"
         empty.mkdir(exist_ok=True)
-        config = {"bwrap": probe_bwrap(str(empty)), "allow_unisolated": True, **config}
+        config = {
+            "bwrap": probe_bwrap(str(empty)),
+            "sandbox_exec": ToolProbe.unavailable("sandbox-exec", "sandbox-exec not available"),
+            "allow_unisolated": True,
+            **config,
+        }
     runner = make_runner(**config)
     assert runner.isolation()[0] is mode
     return runner

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,7 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from citeproof.model.manifest import Report
+from citeproof.snapshot.bundle import export_bundle, read_bundle
 from tests.e2e.api_core.helpers import ApiWorld, import_snapshot, open_world
 from tests.golden.dedupe import test_dedupe_golden as dedupe_golden
 from tests.golden.full_check import scenario as full_check
@@ -30,6 +32,7 @@ __all__ = [
     "ProjectWorld",
     "ReviewWorld",
     "all_pages",
+    "bundle_as_written_here",
     "open_project_world",
     "open_review_world",
     "replay_body",
@@ -37,6 +40,22 @@ __all__ = [
 ]
 
 API = "/api/v1"
+
+#: True when the zlib module is zlib-ng (CPython 3.14 on Windows), whose DEFLATE output differs
+#: from the reference zlib that wrote the committed bundles.
+ZLIB_NG = hasattr(zlib, "ZLIBNG_VERSION") or "zlib-ng" in zlib.ZLIB_RUNTIME_VERSION
+
+
+def bundle_as_written_here(committed: bytes) -> bytes:
+    """A committed snapshot bundle as this machine exports it.
+
+    The members are fixed, but the compressed bytes depend on the zlib implementation. With
+    the reference zlib the export must be the committed bundle byte for byte.
+    """
+    again = export_bundle(read_bundle(committed))
+    if not ZLIB_NG:
+        assert again == committed
+    return again
 
 
 @dataclass

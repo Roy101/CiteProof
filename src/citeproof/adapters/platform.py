@@ -13,6 +13,8 @@ can be tested on any machine by passing ``system=`` (or patching :func:`current_
 * :func:`read_flags`: ``os.open`` flags for reading an input file as raw bytes. On Windows
   ``O_BINARY`` is required, otherwise the C runtime translates CRLF and stops at Ctrl-Z, and
   the same file would hash differently there; flags that a system lacks are left out;
+* :func:`new_file_flags`: ``os.open`` flags for creating a new file that holds raw bytes
+  (``O_BINARY`` on Windows, where a text-mode descriptor writes every ``\\n`` as ``\\r\\n``);
 * :func:`posix_permissions`: whether ``chmod`` modes such as ``0o600`` mean anything (on
   Windows only the read-only bit exists; a per-user profile directory is private already);
 * :func:`supports_process_groups` and :func:`supports_rlimits`: what the process-control
@@ -35,6 +37,7 @@ __all__ = [
     "UserDirs",
     "current_system",
     "describe",
+    "new_file_flags",
     "posix_permissions",
     "read_flags",
     "supports_process_groups",
@@ -100,6 +103,16 @@ def read_flags(*, nonblocking: bool = True) -> int:
         names.append("O_NONBLOCK")
     flags = os.O_RDONLY
     for name in names:
+        flags |= int(getattr(os, name, 0))
+    return flags
+
+
+def new_file_flags() -> int:
+    """``os.open`` flags for creating a file that must not exist yet and writing raw bytes to
+    it: ``O_WRONLY | O_CREAT | O_EXCL`` plus whichever of ``O_BINARY`` and ``O_CLOEXEC`` this
+    system has."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    for name in ("O_BINARY", "O_CLOEXEC"):
         flags |= int(getattr(os, name, 0))
     return flags
 

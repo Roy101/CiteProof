@@ -241,6 +241,24 @@ def test_session_signatures(tmp_path: Path) -> None:
         session_key(tmp_path)
 
 
+def test_session_key_bytes_are_written_unchanged(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A key with newline bytes reads back as written (no text-mode translation on Windows)."""
+    from citeproof.adapters import accounts
+
+    raw = bytes(range(32))  # includes b"\n", b"\r" and b"\x1a"
+    monkeypatch.setattr(accounts.secrets, "token_bytes", lambda n: raw[:n])
+    assert session_key(tmp_path) == raw
+    assert (tmp_path / SESSIONS_DIR / "session.key").read_bytes() == raw
+
+
+def test_users_file_is_written_with_unix_line_endings(tmp_path: Path) -> None:
+    path = tmp_path / "users.toml"
+    alice, _code = new_account("alice")
+    save_users(path, UsersFile().with_account(alice))
+    data = path.read_bytes()
+    assert b"\n" in data and b"\r\n" not in data
+
+
 def test_touch_and_cleanup(tmp_path: Path) -> None:
     root = tmp_path / SESSIONS_DIR
     old = root / ("a" * 32)

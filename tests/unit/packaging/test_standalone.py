@@ -9,6 +9,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tarfile
 import tomllib
 import zipfile
@@ -507,6 +508,8 @@ def test_release_workflow_smoke_tests_each_program() -> None:
     assert "packaging/pyinstaller/build.py" in runs
     assert "--require-hashes -r packaging/pyinstaller/requirements-build.txt" in runs
     assert "uv export --locked --no-dev" in runs
+    # runtime dependencies come from published wheels, never compiled on the runner
+    assert '--require-hashes --only-binary :all: -r "$RUNNER_TEMP/runtime.txt"' in runs
     assert "scripts/smoke_install.py" in runs and "--expect-version" in runs
     assert "packaging/pyinstaller/smoke.py" in runs
     # the smoke tests run on the unpacked archive, after the build
@@ -514,6 +517,86 @@ def test_release_workflow_smoke_tests_each_program() -> None:
     assert names.index("Unpack the archive as a user would") < next(
         i for i, s in enumerate(steps) if "smoke_install.py" in str(s.get("run", ""))
     )
+
+
+#: Wheel platform tags each release target can install, and the Python the build uses.
+_TARGET_PLATFORMS = {
+    "linux-x64": re.compile(r"manylinux\w*_x86_64"),
+    "windows-x64": re.compile(r"win_amd64"),
+    "macos-arm64": re.compile(r"macosx_(\d+)_\d+_(?:arm64|universal2)"),
+    "macos-x86_64": re.compile(r"macosx_(\d+)_\d+_(?:x86_64|universal2|intel)"),
+}
+_TARGET_MARKERS = {
+    "linux-x64": {"sys_platform": "linux", "platform_system": "Linux", "platform_machine": "x86_64"},
+    "windows-x64": {"sys_platform": "win32", "platform_system": "Windows", "platform_machine": "AMD64"},
+    "macos-arm64": {"sys_platform": "darwin", "platform_system": "Darwin", "platform_machine": "arm64"},
+    "macos-x86_64": {"sys_platform": "darwin", "platform_system": "Darwin", "platform_machine": "x86_64"},
+}
+#: The newest macOS major version a release runner has (macos-15 and macos-15-intel).
+_RUNNER_MACOS = 15
+
+
+def _wheel_installs_on(file_name: str, target: str) -> bool:
+    python, abi, platforms = file_name[: -len(".whl")].split("-")[-3:]
+    pythons = python.split(".")
+    if abi == "abi3":
+        ok_python = any(re.fullmatch(r"cp3(\d+)", t) and int(t[3:]) <= 12 for t in pythons)
+    else:
+        ok_python = abi in ("none", "cp312") and any(t in ("py3", "py312", "cp312") for t in pythons)
+    if not ok_python:
+        return False
+    for tag in platforms.split("."):
+        if tag == "any":
+            return True
+        match = _TARGET_PLATFORMS[target].fullmatch(tag)
+        if match and (not match.groups() or int(match.group(1)) <= _RUNNER_MACOS):
+            return True
+    return False
+
+
+@pytest.mark.parametrize("target", sorted(TARGETS))
+def test_every_locked_runtime_dependency_has_a_wheel_for_each_target(target: str) -> None:
+    """The release build installs wheels only (--only-binary): each runtime dependency in
+    uv.lock needs a wheel for every target, or the build would compile it on the runner."""
+    from packaging.markers import Marker, default_environment
+
+    environment = {**default_environment(), "python_version": "3.12", "python_full_version": "3.12.10"}
+    environment["implementation_name"] = "cpython"
+    environment["platform_python_implementation"] = "CPython"
+    environment.update(_TARGET_MARKERS[target])
+
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    entries: dict[str, list[dict[str, Any]]] = {}
+    for package in lock["package"]:
+        entries.setdefault(package["name"], []).append(package)
+
+    def applies(dependency: dict[str, Any]) -> bool:
+        marker = dependency.get("marker")
+        return marker is None or Marker(marker).evaluate(environment)
+
+    def resolve(dependency: dict[str, Any]) -> dict[str, Any]:
+        candidates = entries[dependency["name"]]
+        if "version" in dependency:
+            candidates = [c for c in candidates if c["version"] == dependency["version"]]
+        assert len(candidates) == 1, dependency
+        return candidates[0]
+
+    (project,) = entries["citeproof"]
+    pending = [resolve(d) for d in project["dependencies"] if applies(d)]
+    seen: set[tuple[str, str]] = set()
+    missing = []
+    while pending:
+        package = pending.pop()
+        key = (package["name"], package["version"])
+        if key in seen:
+            continue
+        seen.add(key)
+        wheels = [str(w["url"]).rsplit("/", 1)[-1] for w in package.get("wheels", [])]
+        if not any(_wheel_installs_on(name, target) for name in wheels):
+            missing.append(f"{key[0]} {key[1]}")
+        pending.extend(resolve(d) for d in package.get("dependencies", []) if applies(d))
+    assert len(seen) > 20
+    assert not missing, f"no {target} wheel in uv.lock for: {', '.join(sorted(missing))}"
 
 
 def test_release_workflow_publishes_checksums_in_a_draft_release() -> None:
@@ -596,3 +679,25 @@ def test_smoke_install_script_runs_without_the_package() -> None:
     assert "import citeproof" not in text and "from citeproof" not in text
     smoke_text = (PACKAGING / "smoke.py").read_text(encoding="utf-8")
     assert "import citeproof" not in smoke_text and "from citeproof" not in smoke_text
+
+
+@pytest.mark.parametrize("encoding", ["cp1252", "ascii"])
+def test_smoke_install_script_prints_on_a_legacy_console(encoding: str) -> None:
+    """The command's UTF-8 output (the heart of ``--version``) is echoed without failing."""
+    code = (
+        "import importlib.util, sys\n"
+        "spec = importlib.util.spec_from_file_location('smoke_install', sys.argv[1])\n"
+        "module = importlib.util.module_from_spec(spec)\n"
+        "spec.loader.exec_module(module)\n"
+        "module.tolerant_stdio()\n"
+        "print('version: citeproof 0.1.0\\nMade with \\u2665\\ufe0e for researchers')\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code, str(ROOT / "scripts" / "smoke_install.py")],
+        env={**os.environ, "PYTHONIOENCODING": encoding},
+        capture_output=True,
+        timeout=60,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr.decode("utf-8", "replace")
+    assert done.stdout.decode("ascii").splitlines()[-1] == "Made with \\u2665\\ufe0e for researchers"

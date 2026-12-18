@@ -15,6 +15,7 @@ from citeproof.adapters.sandbox import host, macos
 from citeproof.adapters.sandbox.macos import (
     DEVICE_WRITES,
     default_private_roots,
+    framework_interpreters,
     probe_sandbox_exec,
     real_paths,
     sandbox_exec_argv,
@@ -51,6 +52,7 @@ EXPECTED = """\
 (literal "/dev/zero"))
 (deny file-read* (subpath "/Users") (subpath "/Users/a"))
 (allow file-read* (subpath "/Users/a/venv") (subpath "/opt/tex") (subpath "/sbx/run1"))
+(allow file-read-metadata (literal "/Users") (literal "/Users/a"))
 """
 
 
@@ -98,6 +100,58 @@ def test_profile_denies_network_writes_and_other_programs() -> None:
     )
     for device in DEVICE_WRITES:
         assert f'(literal "{device}")' in profile
+
+
+def test_profile_lets_the_engine_look_up_the_directories_above_its_own() -> None:
+    profile = sandbox_profile(
+        writable_root="/private/var/folders/xy/T/run",
+        executables=["/Users/a/work/.venv/bin/python"],
+        readable=["/Users/a/work/.venv"],
+        private_roots=["/Users", "/Users/a", "/private/var/folders/xy/T"],
+    )
+    lookups = [ln for ln in profile.splitlines() if ln.startswith("(allow file-read-metadata")]
+    assert lookups == [
+        '(allow file-read-metadata (literal "/Users") (literal "/Users/a") (literal "/Users/a/work") '
+        '(literal "/private/var/folders/xy/T"))'
+    ]
+    # only the directories themselves: their contents stay unreadable
+    assert '(allow file-read* (subpath "/Users/a/work/.venv") (subpath "/private/var/folders/xy/T/run"))' in (
+        profile.splitlines()
+    )
+
+
+def test_framework_python_launcher_adds_the_app_interpreter(tmp_path: Path) -> None:
+    version = tmp_path / "Library" / "Frameworks" / "Python.framework" / "Versions" / "3.12"
+    launcher = version / "bin" / "python3.12"
+    app = version / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"
+    for exe in (launcher, app):
+        exe.parent.mkdir(parents=True)
+        exe.write_bytes(b"")
+    venv_python = tmp_path / "venv" / "bin" / "python"
+    venv_python.parent.mkdir(parents=True)
+    venv_python.symlink_to(launcher)
+    assert framework_interpreters([str(venv_python), str(launcher)]) == (str(app),)
+
+
+def test_framework_interpreter_uses_the_framework_name(tmp_path: Path) -> None:
+    version = tmp_path / "PythonT.framework" / "Versions" / "3.13"
+    launcher = version / "bin" / "python3.13t"
+    app = version / "Resources" / "Python.app" / "Contents" / "MacOS" / "PythonT"
+    for exe in (launcher, app):
+        exe.parent.mkdir(parents=True)
+        exe.write_bytes(b"")
+    assert framework_interpreters([str(launcher)]) == (str(app),)
+
+
+def test_other_executables_have_no_framework_interpreter(tmp_path: Path) -> None:
+    plain = tmp_path / "python" / "bin" / "python3.12"
+    plain.parent.mkdir(parents=True)
+    plain.write_bytes(b"")
+    # a framework layout whose Python.app is missing adds nothing either
+    bare = tmp_path / "Python.framework" / "Versions" / "3.12" / "bin" / "python3.12"
+    bare.parent.mkdir(parents=True)
+    bare.write_bytes(b"")
+    assert framework_interpreters([str(plain), str(bare), "relative/python", ""]) == ()
 
 
 def test_profile_without_private_roots_has_no_read_rules() -> None:
@@ -287,6 +341,31 @@ def test_runner_uses_sandbox_exec_on_macos(tmp_path: Path) -> None:
     assert info is not None and info.isolation == "sandbox-exec"
     assert info.detail["sandbox_level"] == "os-sandbox"
     assert list((tmp_path / "sandbox-tmp").iterdir()) == []
+
+
+def test_runner_allows_the_interpreter_of_a_framework_python(tmp_path: Path) -> None:
+    version = tmp_path / "Python.framework" / "Versions" / "3.12"
+    app = version / "Resources" / "Python.app" / "Contents" / "MacOS" / "Python"
+    app.parent.mkdir(parents=True)
+    app.write_bytes(b"")
+    launcher = _script(tmp_path, "launcher", "#!/bin/sh\necho launched\n")
+    (version / "bin").mkdir()
+    (version / "bin" / "python3.12").symlink_to(launcher)
+    python = ToolProbe(
+        name="python",
+        available=True,
+        executable=str(version / "bin" / "python3.12"),
+        resolved=str(launcher),
+        version="3.12.0",
+    )
+    runner = _darwin_runner(tmp_path, _tool(_script(tmp_path, "sandbox-exec", FAKE_SANDBOX_EXEC)))
+    result = runner.run(SandboxJob(engine=python, collect=("sandbox.sb",)))
+    assert result.status is SandboxStatus.OK, result
+    assert result.stdout == b"launched\n"
+    profile = (result.output("sandbox.sb") or b"").decode()
+    assert f'(literal "{app}")' in next(
+        ln for ln in profile.splitlines() if ln.startswith("(allow process-exec*")
+    )
 
 
 def test_runner_maps_a_rejected_profile_to_fatal(tmp_path: Path) -> None:

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 import tomllib
 from collections.abc import Iterator
 from pathlib import Path
@@ -139,6 +142,7 @@ def test_missing_engine_skipped_then_required(
     result.stdout.fnmatch_lines(["*tex engine required (CITEPROOF_REQUIRE_ENGINES=1) but unavailable*"])
 
 
+@pytest.mark.posix
 def test_available_engine_runs(
     inner: pytest.Pytester, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -195,6 +199,7 @@ def test_hypothesis_profiles(inner: pytest.Pytester, monkeypatch: pytest.MonkeyP
                 assert s.max_examples == 200 and s.print_blob
             else:
                 assert s.max_examples == 1000 and not s.derandomize
+                assert s.database is not None and s.deadline is not None
         """
     )
     _run(inner).assert_outcomes(passed=1)
@@ -204,6 +209,35 @@ def test_hypothesis_profiles(inner: pytest.Pytester, monkeypatch: pytest.MonkeyP
     result = _run(inner)
     assert result.ret == pytest.ExitCode.USAGE_ERROR
     result.stderr.fnmatch_lines(["*HYPOTHESIS_PROFILE='fast' is not one of ci, dev*"])
+
+
+def test_hypothesis_profiles_ignore_ci_environment() -> None:
+    # Hypothesis switches its default to a built-in "ci" profile when CI or GITHUB_ACTIONS is
+    # set; our profiles must not pick up those settings, so a run on a CI runner and a run on
+    # a workstation use the same settings for the same HYPOTHESIS_PROFILE.
+    script = (
+        "from hypothesis import settings\n"
+        "import tests.support.pytest_plugin as plugin\n"
+        "for name in plugin.HYPOTHESIS_PROFILES:\n"
+        "    p = settings.get_profile(name)\n"
+        "    print(name, p.max_examples, p.derandomize, p.database is None, p.deadline,\n"
+        "          p.print_blob, [h.name for h in p.suppress_health_check])\n"
+    )
+    outputs = []
+    for extra in ({}, {"CI": "true"}, {"GITHUB_ACTIONS": "true"}):
+        env = {k: v for k, v in os.environ.items() if k not in ("CI", "GITHUB_ACTIONS")}
+        env.update(extra)
+        env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT), env.get("PYTHONPATH")]))
+        proc = subprocess.run(
+            [sys.executable, "-c", script], cwd=ROOT, env=env, capture_output=True, text=True, check=True
+        )
+        outputs.append(proc.stdout)
+    assert outputs[0].splitlines() == [
+        "ci 200 True True None True ['too_slow']",
+        "dev 1000 False False 0:00:00.200000 False []",
+    ]
+    assert outputs[1] == outputs[0]
+    assert outputs[2] == outputs[0]
 
 
 def test_report_header(inner: pytest.Pytester, monkeypatch: pytest.MonkeyPatch) -> None:

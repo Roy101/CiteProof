@@ -39,6 +39,7 @@ from tests.e2e.api_review.helpers import (
     ProjectWorld,
     _project,
     all_pages,
+    bundle_as_written_here,
     open_project_world,
     start_run,
 )
@@ -491,7 +492,7 @@ def test_snapshot_import(dedupe: ProjectWorld) -> None:
     again = client.post(f"{url}/import", files={"file": ("refs.cpsnap", bundle, "application/zip")})
     assert again.status_code == 201 and again.json()["snapshot_id"] == view.snapshot_id
     assert sorted(s["snapshot_id"] for s in all_pages(client, url)) == sorted({*before, view.snapshot_id})
-    assert client.get(f"{url}/{view.snapshot_id}/export").content == bundle
+    assert client.get(f"{url}/{view.snapshot_id}/export").content == bundle_as_written_here(bundle)
     no_file = client.post(f"{url}/import", files={"other": ("x", b"y", "text/plain")})
     assert no_file.status_code == 400
 

@@ -326,6 +326,7 @@ def test_kpsewhich_locator_reports_a_missing_tool(tmp_path: Path) -> None:
     assert found.reason == "kpsewhich is not installed (no TeX installation found)"
 
 
+@pytest.mark.posix
 def test_kpsewhich_locator_uses_the_tool_output(tmp_path: Path, bst_file: Path) -> None:
     exe = _script(tmp_path, f'[ "$1" = "mystyle.bst" ] && echo "{bst_file}" && exit 0\nexit 1\n')
     locate = kpsewhich_locator(exe)
@@ -334,6 +335,7 @@ def test_kpsewhich_locator_uses_the_tool_output(tmp_path: Path, bst_file: Path) 
     assert missing.path is None and not missing.tool_missing
 
 
+@pytest.mark.posix
 def test_kpsewhich_locator_runs_in_an_empty_directory(tmp_path: Path) -> None:
     # A .bst in the current directory must not shadow the installation: the tool's cwd is empty.
     exe = _script(tmp_path, 'if [ -z "$(ls -A .)" ]; then exit 1; fi\necho ./shadow.bst\n')
@@ -341,6 +343,7 @@ def test_kpsewhich_locator_runs_in_an_empty_directory(tmp_path: Path) -> None:
     assert found.path is None
 
 
+@pytest.mark.posix
 def test_kpsewhich_locator_scrubs_the_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("BSTINPUTS", str(tmp_path / "bstin") + ":")
     monkeypatch.setenv("TEXMFHOME", str(tmp_path / "texmf"))
@@ -382,6 +385,7 @@ def test_user_search_paths_never_shadow_the_installed_bst(
     assert not plain.location.startswith(str(tmp_path))
 
 
+@pytest.mark.posix
 def test_kpsewhich_locator_timeout_is_a_reason(tmp_path: Path) -> None:
     exe = _script(tmp_path, "exec sleep 5\n")
     found = kpsewhich_locator(exe, timeout=0.2)("IEEEtran")
