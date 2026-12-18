@@ -7,7 +7,7 @@ projects; under them the run overview of a real check and a short reference tabl
 <div class="page-grid">
 <section class="section new-check" aria-labelledby="intro-title">
 <h1 id="intro-title">Free reference checker for BibTeX, LaTeX and PDF</h1>
-<p class="section-intro">Check every reference in your paper against the registries before you submit it: wrong details, retracted works, duplicates and hallucinated citations. Open source and rule-based, with no AI.</p>
+<p class="section-intro">CiteProof checks every reference in your paper against the scholarly registries before you submit it, and flags wrong details, wrong DOIs, retracted works, duplicates and fake or hallucinated citations. It is free, open source (MIT) and rule-based, with no AI. Its results on a held-out test are on the <a href="accuracy.html">accuracy page</a>.</p>
 {% if has_browser %}
 <div class="start-panel">
 <h2 class="start-title">Check a bibliography in your browser</h2>
@@ -89,8 +89,13 @@ projects; under them the run overview of a real check and a short reference tabl
 </tr>
 <tr>
 <th scope="row">Reports</th>
-<td>Wrong or missing details, retracted works, duplicates, citations that point nowhere and a reference list that does not match its style, with corrections taken from registry records. <em>Likely fabricated</em> needs strong evidence from two independent kinds of check; a reference that was not found is reported as <em>unverified</em>, not as fake.</td>
+<td>Wrong or missing details, <a href="check-dois.html">DOIs that point to another paper</a>, <a href="retracted-references.html">retracted works</a>, <a href="bibtex-duplicates.html">duplicates</a>, citations that point nowhere and a reference list that does not match its style, with corrections taken from registry records. <a href="fake-references.html"><em>Likely fabricated</em></a> needs strong evidence from two independent kinds of check; a reference that was not found is reported as <em>unverified</em>, not as fake.</td>
 <td class="guide"><a href="rules.html">Rules</a></td>
+</tr>
+<tr>
+<th scope="row"><a href="guides.html">Guides</a></th>
+<td><a href="fake-references.html">Check a BibTeX file for fake references</a>, <a href="check-dois.html">check the DOIs</a>, <a href="retracted-references.html">find retracted papers</a>, <a href="latex-pdf-references.html">check a LaTeX paper or PDF before submission</a>, <a href="bibtex-duplicates.html">find duplicate and incomplete entries</a>.</td>
+<td class="guide"><a href="accuracy.html">Accuracy</a></td>
 </tr>
 <tr>
 <th scope="row">Privacy</th>

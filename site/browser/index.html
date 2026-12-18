@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://api.crossref.org https://api.datacite.org https://api.openalex.org https://api.semanticscholar.org https://dblp.org https://doi.org https://eutils.ncbi.nlm.nih.gov https://www.ebi.ac.uk; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Check BibTeX, LaTeX and PDF references against Crossref, DataCite and OpenAlex in your browser. Free and rule-based; your files stay on your computer.">
-<title>Check references in your browser: BibTeX, PDF | CiteProof</title>
+<meta name="description" content="Check BibTeX, LaTeX and PDF references online, free and with no account: fake citations, wrong DOIs, retractions. Runs in your browser; no upload.">
+<title>Check BibTeX references online in your browser | CiteProof</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/citeproof.css">
 <link rel="stylesheet" href="css/fonts.css">
@@ -22,13 +22,13 @@
 <ul>
 <li><a href="../">Home</a></li>
 <li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../guides.html">Guides</a></li>
+<li><a href="../accuracy.html">Accuracy</a></li>
 <li><a href="../ci.html">Use in CI</a></li>
 <li><a href="../rules.html">Rules</a></li>
 <li><a href="../metrics.html">Metrics</a></li>
 <li><a href="../privacy.html">Privacy</a></li>
 <li><a href="../faq.html">FAQ</a></li>
-<li><a href="../usage.html">Usage</a></li>
-<li><a href="../deployment.html">Deployment</a></li>
 </ul>
 </nav>
 <span class="header-meta">
@@ -42,7 +42,7 @@
 <div class="work-col">
 <form id="run-form" class="check-form" novalidate>
 <h1 id="page-title">Check a bibliography in your browser</h1>
-<p class="section-intro">CiteProof runs inside this page: add the paper's files, choose the options and start. Nothing to install, no account.</p>
+<p class="section-intro">CiteProof runs inside this page: add the paper's files, choose the options and start. Nothing to install, no account. It looks up every reference in the scholarly registries and flags likely fabricated (hallucinated) references, DOIs that point to another paper, retracted works and duplicates; see <a href="../fake-references.html">how to check a BibTeX file for fake references</a>.</p>
 
 <noscript>
 <div class="notice" role="alert">
@@ -210,9 +210,9 @@
 <section class="section" aria-labelledby="limits-title">
 <h2 id="limits-title">What the browser edition cannot do</h2>
 <ul class="limits">
-<li>Citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded.</li>
+<li>Citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded. See <a href="../latex-pdf-references.html#citation-styles">citation styles</a>.</li>
 <li>The arXiv API does not accept requests from web pages, so arXiv papers are looked up through their DataCite DOIs (10.48550).</li>
-<li>The Retraction Watch dataset is not installed here; retractions are still found through Crossref's retraction notices.</li>
+<li>The Retraction Watch dataset is not installed here; retractions are still found through the Crossref, PubMed, Europe PMC and OpenAlex records. See <a href="../retracted-references.html">finding retracted papers</a>.</li>
 <li>API keys are not sent from the browser; Semantic Scholar is used without a key, so it is slower.</li>
 </ul>
 <p class="install-line">For all features, install CiteProof (<span class="mono">pipx install citeproof</span>), download the app, or use the Docker image: see <a href="../quick-start.html">Quick start</a>.</p>
@@ -229,6 +229,8 @@
 <li><a href="NOTICE.txt">Third-party software</a></li>
 <li><a href="../">CiteProof website</a></li>
 <li><a href="../quick-start.html">Quick start</a></li>
+<li><a href="../usage.html">Usage</a></li>
+<li><a href="../deployment.html">Deployment</a></li>
 </ul>
 <p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
 </footer>

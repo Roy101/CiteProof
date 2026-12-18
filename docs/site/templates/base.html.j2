@@ -1,14 +1,17 @@
 {#- Base layout of every documentation page.
 
 Variables: page_title (heading of the page), head_title (the <title>), description,
-canonical (absolute address or None), current (file name of this page), pages ((file, label)
-pairs of the navigation), csp, version, repository (or None), has_browser, browser_href,
+canonical (absolute address or None), current (file name of this page), nav_current (file of the bar item
+marked as current: this page, or the first page of its group), pages ((file, label) pairs of
+the bar), footer_pages ((file, label) pairs of the footer's page links), csp, version, repository (or None), has_browser, browser_href,
 root (prefix of every site link: "" or the absolute home address), asset_root (prefix
 of the files the page loads: "" or the address of the site's own domain), noindex, social_image
 (absolute address or None), social_image_alt, social_image_size, site_verification
-((name, code) pairs), structured_data (JSON-LD text or None), counting, count_endpoint,
-count_script, inline_css (the stylesheets as text, for the page served at any address;
-its hash is in csp).
+((name, code) pairs), structured_data (JSON-LD text or None; the build adds each page's
+structured data at the end of the head), counting, count_endpoint, count_script, inline_css
+(the stylesheets as text, for the page served at any address; its hash is in csp),
+theme_color, author_name, touch_icon, web_manifest, preload_font (the main font, preloaded
+when the stylesheets are linked), markdown_href (the page's Markdown copy, or None).
 Blocks: layout_class (extra class of the page frame: "docs" for a page with a contents
 list beside it, "catalogue" for a page whose contents list leads), toc (contents list,
 optional), content.
@@ -21,8 +24,10 @@ optional), content.
 <meta http-equiv="Content-Security-Policy" content="{{ csp }}">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="{{ theme_color }}">
 <title>{{ head_title }}</title>
 <meta name="description" content="{{ description }}">
+<meta name="author" content="{{ author_name }}">
 {% if noindex %}
 <meta name="robots" content="noindex">
 {% endif %}
@@ -55,11 +60,17 @@ optional), content.
 <meta name="twitter:title" content="{{ head_title }}">
 <meta name="twitter:description" content="{{ description }}">
 <link rel="icon" href="{{ asset_root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ asset_root }}{{ touch_icon }}">
+<link rel="manifest" href="{{ asset_root }}{{ web_manifest }}">
+{% if markdown_href %}
+<link rel="alternate" type="text/markdown" href="{{ root }}{{ markdown_href }}">
+{% endif %}
 {% if inline_css %}
 <style>
 {{ inline_css | safe }}
 </style>
 {% else %}
+<link rel="preload" href="{{ asset_root }}{{ preload_font }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset_root }}assets/citeproof.css">
 <link rel="stylesheet" href="{{ asset_root }}assets/fonts.css">
 <link rel="stylesheet" href="{{ asset_root }}assets/site.css">
@@ -81,7 +92,7 @@ rows of their own under the name, every page kept. -#}
 <nav class="topnav" aria-label="Site">
 <ul>
 {% for file, label in pages %}
-<li><a href="{% if file == 'index.html' %}{{ root or './' }}{% else %}{{ root }}{{ file }}{% endif %}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+<li><a href="{% if file == 'index.html' %}{{ root or './' }}{% else %}{{ root }}{{ file }}{% endif %}"{% if file == nav_current %} aria-current="{{ 'page' if file == current else 'true' }}"{% endif %}>{{ label }}</a></li>
 {% endfor %}
 </ul>
 </nav>
@@ -97,6 +108,13 @@ rows of their own under the name, every page kept. -#}
 </main>
 </div>
 <footer class="site-footer">
+<nav class="footer-nav" aria-label="Guides and project pages">
+<ul class="footer-list">
+{% for file, label in footer_pages %}
+<li><a href="{{ root }}{{ file }}"{% if file == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
 <ul class="footer-list">
 <li>CiteProof{% if version %} {{ version }}{% endif %}. Deterministic and rule-based: no AI or machine learning at runtime.</li>
 <li>The command line, desktop app, Docker image and REST API never send usage data and need no sign-up.
@@ -105,7 +123,7 @@ This website counts anonymous visits{% if has_browser %} and finished checks in 
 {% else %}
 This website counts nothing and sets no cookies.
 {% endif %}</li>
-<li>{% if repository %}<a href="{{ repository.url }}">Source code</a> (MIT licence){% else %}MIT licence{% endif %}</li>
+<li>{% if repository %}<a href="{{ repository.url }}">Source code</a> (MIT licence){% else %}MIT licence{% endif %}. Plain-text version of these pages: <a href="{{ root }}llms.txt">llms.txt</a>.</li>
 </ul>
 <p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
 </footer>

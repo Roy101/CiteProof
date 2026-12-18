@@ -90,6 +90,12 @@ main > :last-child,
   border-bottom-color: var(--bar-accent);
 }
 
+/* a guide: its bar item ("Guides") is the current section, drawn like the current page */
+.site-header .topnav a[aria-current="true"] {
+  font-weight: 700;
+  border-bottom-color: var(--bar-accent);
+}
+
 /* the rows of the bar clip nothing, but the ring is drawn inside the link like the app's */
 .site-header .topnav a:focus-visible {
   outline-offset: -2px;
@@ -191,6 +197,21 @@ main > :last-child,
   color: var(--slate);
 }
 
+/* a long page title wraps within its own item and keeps the "/" before it */
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.breadcrumbs li:last-child {
+  flex: 1 1 0;
+}
+
+.breadcrumbs li > a {
+  min-width: 0;
+}
+
 .breadcrumbs a {
   color: var(--slate);
 }
@@ -243,6 +264,17 @@ main > :last-child,
 .site-footer p {
   max-width: 880px;
   margin: 0;
+}
+
+/* the row of page links (the guides and the project pages) above the footer's statements */
+.footer-nav {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.footer-nav a[aria-current="page"] {
+  color: var(--ink);
 }
 
 .site-footer a {
@@ -609,6 +641,11 @@ main > :last-child,
   }
 }
 
+/* questions and answers on a guide: one under the other, as on the FAQ page, never a grid */
+.parts.questions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* with three parts a row (from about 1700px), a part left alone after a full row (the first
    check after the three systems) takes the whole row instead of a third of it */
 @media (min-width: 1700px) {
@@ -714,10 +751,21 @@ main > :last-child,
 
 @media (min-width: 721px) {
   .doc p code,
-  .doc li code,
+  .doc li :not(pre) > code,
+  .doc li > code,
   .doc td code {
     white-space: nowrap;
   }
+}
+
+/* a code block in a step keeps its lines, like every other code block */
+.doc pre code {
+  white-space: inherit;
+}
+
+/* a rule ID stays whole (CP-STYLE-001); the text around it wraps instead */
+.doc a[href^="rules.html#"] {
+  white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------- tables */

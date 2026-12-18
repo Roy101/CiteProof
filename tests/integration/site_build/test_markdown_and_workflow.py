@@ -117,3 +117,26 @@ def test_workflow_refreshes_usage_daily_and_keeps_tokens_in_the_environment() ->
     for name, step in steps.items():
         if name != "Build and check the site":
             assert "secrets." not in str(step), name
+
+
+def test_workflow_dates_pages_from_the_full_history() -> None:
+    steps = {s.get("name"): s for s in _workflow()["jobs"]["build"]["steps"]}
+    assert steps["Check out"]["with"]["fetch-depth"] == 0
+
+
+def test_indexnow_job_runs_after_a_deploy_and_never_fails_it() -> None:
+    wf = _workflow()
+    job = wf["jobs"]["indexnow"]
+    assert job["needs"] == "deploy"
+    assert job["permissions"] == {}
+    assert job["continue-on-error"] is True
+    assert "refs/heads/main" in job["if"] and "schedule" in job["if"]
+    assert job["env"]["SITE_DOMAIN"] == "${{ vars.SITE_DOMAIN }}"
+    (step,) = job["steps"]
+    run = step["run"]
+    assert "${{" not in run
+    assert "https://api.indexnow.org/indexnow" in run
+    assert "sitemap.xml" in run and '"keyLocation"' in run
+    # every way out of the script ends the step successfully
+    assert "exit 1" not in run and "|| true" in run
+    assert "uses" not in step

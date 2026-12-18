@@ -221,3 +221,34 @@ def test_narrow_screens_wrap_the_page_navigation_and_scroll_wide_tables() -> Non
     assert "min-width: 640px" in _rule(css, "table.providers")
     privacy = (ROOT / "docs" / "site" / "pages" / "privacy.md").read_text(encoding="utf-8")
     assert '<table class="providers">' in privacy
+
+
+def test_a_code_block_in_a_step_keeps_its_lines_on_a_wide_window() -> None:
+    css = _css(SITE_CSS)
+    wide = css.index("@media (min-width: 721px)")
+    block = css[wide : css.index("\n}\n", wide)]
+    # the nowrap of a word of code in a sentence does not reach the code of a block
+    assert "white-space: nowrap" in block
+    assert ".doc li code," not in block and ".doc li :not(pre) > code" in block
+    keep = css.index("\n.doc pre code {\n  white-space: inherit;")
+    assert keep > wide
+    assert "white-space: pre;" in _rule(css, ".doc pre")
+
+
+def test_rule_ids_breadcrumbs_and_questions_read_as_one_unit() -> None:
+    css = _css(SITE_CSS)
+    assert "white-space: nowrap" in _rule(css, '.doc a[href^="rules.html#"]')
+    crumb = _rule(css, ".breadcrumbs li")
+    assert "display: flex" in crumb and "min-width: 0" in crumb
+    assert "flex: 1 1 0" in _rule(css, ".breadcrumbs li:last-child")
+    assert _rule(css, ".parts.questions").strip() == "grid-template-columns: minmax(0, 1fr);"
+
+
+def test_guide_questions_are_a_single_column(site: ModuleType) -> None:
+    pages = site.render_pages(site.Settings(), ROOT / "docs" / "site")
+    for name in ("fake-references.html", "check-dois.html", "accuracy.html"):
+        page = pages[name].decode()
+        questions = page.split('<section class="section" aria-labelledby="questions">', 1)[1]
+        assert '<div class="parts questions">' in questions.split('<section class="section"', 1)[0], name
+        # other sections with parts keep the side-by-side layout
+        assert page.count('<div class="parts questions">') == 1, name

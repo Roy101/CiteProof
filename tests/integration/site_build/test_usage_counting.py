@@ -84,7 +84,11 @@ def test_without_the_setting_nothing_counts(site: ModuleType, counting_off: dict
     # the browser edition is copied unchanged, apart from the link-preview tags a domain adds
     page = (ROOT / "site" / "browser" / "index.html").read_bytes()
     built = counting_off["browser/index.html"].decode()
-    added = re.compile(r'^(<link rel="canonical" [^\n]*|<meta (property="og:|name="twitter:)[^\n]*)\n', re.M)
+    added = re.compile(
+        r'^(<link rel="(canonical|apple-touch-icon|manifest)" [^\n]*|<meta (property="og:|name="twitter:|name="theme-color")'
+        r'[^\n]*|<script type="application/ld\+json">[^\n]*)\n',
+        re.M,
+    )
     assert added.sub("", built).encode() == page
 
 

@@ -2,7 +2,11 @@
 
 ## Can CiteProof detect fake or hallucinated citations?
 
-It finds the references that need a closer look, and says why. Each reference is looked up by its DOI or other identifier and by its title, authors and year. CiteProof reports a DOI that belongs to a different work, a DOI that the DOI system does not know, an entry that mixes the details of two different papers, and a work that no registry could find. When strong evidence of at least two independent kinds agrees, the verdict is `LIKELY_FABRICATED`; a reference that was only not found stays `UNVERIFIED`, because many real works are missing from the registries. The final judgement is yours: the report shows the evidence behind every verdict.
+It finds the references that need a closer look, and says why. Each reference is looked up by its DOI or other identifier and by its title, authors and year. CiteProof reports a DOI that belongs to a different work, a DOI that the DOI system does not know, an entry that mixes the details of two different papers, and a work that no registry could find. When strong evidence of at least two independent kinds agrees, the verdict is `LIKELY_FABRICATED`; a reference that was only not found stays `UNVERIFIED`, because many real works are missing from the registries. The final judgement is yours: the report shows the evidence behind every verdict. The steps are in [How to check a BibTeX file for fake references](fake-references.html), and the measured results on the [accuracy page](accuracy.html).
+
+## How accurate is CiteProof?
+
+On a held-out test of 53 bibliographies with 1,112 references, built before the final scoring and never used for tuning, 108 of 108 "likely fabricated" flags were correct and 0 of 944 real references were accused of being fabricated; of 1,128 in-scope suggested corrections, 1,115 were correct (99%); separately, 35 suggested corrections came from the record of a different work; and 47 of 47 reported duplicate pairs were real. The ground truth of that test is registry-derived, not human-verified, and CiteProof does not catch every fabricated reference. These are the frozen first scoring; a re-scoring of the released code on the same recording is in EVALUATION.md section 13.26. The [accuracy page](accuracy.html) explains the test, and {% if evaluation_url %}[EVALUATION.md]({{ evaluation_url }}){% else %}EVALUATION.md in the source repository{% endif %} gives every figure.
 
 ## Why is a reference unverified but not called fabricated?
 
@@ -38,7 +42,7 @@ Not unless you ask. Corrections are written to copies (`--format bib-corrected` 
 
 ## Where does a correction come from?
 
-Every proposed value comes from a registry record, and the report links each correction to that record (the evidence) and to the rule that proposed it. Values are never guessed or completed from patterns. Automatic fixes to the fields that identify a work (title, authors, year, DOI) are only taken from a lookup of an identifier that is already in your entry; any other change to them is a suggestion you review. CiteProof therefore cannot silently "correct" your reference into a different paper.
+Every proposed value comes from a registry record, and the report links each correction to that record (the evidence) and to the rule that proposed it. Values are never guessed or completed from patterns. Automatic fixes to the fields that identify a work (title, authors, year, DOI) are only taken from a lookup of an identifier that is already in your entry; any other change to them is a suggestion you review. CiteProof therefore cannot silently "correct" your reference into a different paper. See [Check the DOIs in a BibTeX file](check-dois.html).
 
 ## Why can the same check give a different result next month?
 
@@ -50,7 +54,15 @@ Yes. They run the same Python code with the same rules and the same pinned libra
 
 ## Which files can I check?
 
-`.bib` bibliographies (BibTeX and biblatex), LaTeX sources (`.tex`), the files LaTeX produces (`.aux`, `.bcf`, `.bbl`), and PDFs of papers that contain text. A scanned PDF without a text layer cannot be read; CiteProof reports that instead of guessing.
+`.bib` bibliographies (BibTeX and biblatex), LaTeX sources (`.tex`), the files LaTeX produces (`.aux`, `.bcf`, `.bbl`), and PDFs of papers that contain text. A scanned PDF without a text layer cannot be read; CiteProof reports that instead of guessing. The browser edition and the web interface also accept a `.zip` of the paper's folder. See [Check LaTeX and PDF references before submission](latex-pdf-references.html).
+
+## Can CiteProof find retracted papers in my bibliography?
+
+Yes. It reads the publication status of every identified work from Crossref, PubMed, Europe PMC and OpenAlex records and reports retracted and withdrawn works, expressions of concern and corrections. The desktop app, Docker and the Python package can also use the Retraction Watch dataset after `citeproof data fetch retraction-watch`. See [Find retracted papers in a reference list](retracted-references.html).
+
+## Does it find duplicate BibTeX entries?
+
+Yes. Entries with the same DOI or arXiv id are reported as confirmed duplicates, entries that only agree on title, authors, year and venue as probable ones, and `citeproof dedupe --merge confirmed` writes a merged copy with a key map for your `.tex` files. See [Find duplicate and incomplete BibTeX entries](bibtex-duplicates.html).
 
 ## Which citation styles can it check?
 

@@ -70,9 +70,14 @@ def test_domain_changes_only_absolute_addresses(site: ModuleType, default_bundle
     assert with_domain.pop("CNAME") == b"docs.example.net\n"
     assert "https://docs.example.net/quick-start.html" in with_domain.pop("sitemap.xml").decode()
     assert with_domain.pop("robots.txt").endswith(b"Sitemap: https://docs.example.net/sitemap.xml\n")
+    # the IndexNow key names the host, so it is published only with a domain
+    assert with_domain.pop(f"{site.INDEXNOW_KEY}.txt") == site.INDEXNOW_KEY.encode()
     assert set(with_domain) == set(default_bundle) - {"robots.txt"}
     for name, data in with_domain.items():
-        if not name.endswith(".html"):
+        if name.endswith(".html.md") or name.startswith("llms"):
+            # the plain-text copies use absolute addresses when there is a domain
+            assert b"https://docs.example.net/" in data, name
+        elif not name.endswith(".html"):
             assert data == default_bundle[name], name
         elif name != "404.html":  # the 404 page uses absolute links with a domain
             body = data.decode().split("<body>", 1)[1]

@@ -11,6 +11,7 @@ import struct
 import zlib
 from pathlib import Path
 from types import ModuleType
+from typing import Any
 
 import pytest
 
@@ -136,10 +137,24 @@ def test_bad_verification_codes_are_refused(site: ModuleType, value: str) -> Non
         )
 
 
-def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -> None:
-    (data,) = _ld(domain_bundle["index.html"].decode())
+def _graph(page: str) -> list[dict[str, Any]]:
+    """The nodes of a page's one structured-data block."""
+    (data,) = _ld(page)
     assert data["@context"] == "https://schema.org"
-    assert data["@type"] == "SoftwareApplication"
+    nodes = data["@graph"]
+    assert isinstance(nodes, list)
+    return nodes
+
+
+def _node(page: str, kind: str) -> dict[str, Any]:
+    (found,) = [n for n in _graph(page) if n["@type"] == kind]
+    return found
+
+
+def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -> None:
+    home = domain_bundle["index.html"].decode()
+    data = _node(home, "SoftwareApplication")
+    assert data["@id"] == f"https://{DOMAIN}/#software"
     assert data["name"] == "CiteProof"
     assert data["applicationCategory"] == "EducationalApplication"
     assert "Windows" in str(data["operatingSystem"]) and "browser" in str(data["operatingSystem"])
@@ -148,12 +163,84 @@ def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -
     assert data["isAccessibleForFree"] is True
     assert data["url"] == f"https://{DOMAIN}/"
     assert data["downloadUrl"] == "https://github.com/example-owner/citeproof/releases/latest"
+    assert data["softwareVersion"] == "0.1.0"
+    assert data["datePublished"] == "2026-12-17"  # from CITATION.cff, for the same version
+    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.1.0"
+    assert data["softwareHelp"] == {"@type": "CreativeWork", "url": f"https://{DOMAIN}/quick-start.html"}
+    assert data["sameAs"] == [
+        "https://github.com/example-owner/citeproof",
+        "https://pypi.org/project/citeproof/",
+    ]
+    assert data["author"] == {"@id": f"https://{DOMAIN}/#author"}
+    assert "Semantic Scholar" in " ".join(data["featureList"])
+
+
+def test_home_graph_names_the_site_the_source_and_the_author(
+    site: ModuleType, domain_bundle: dict[str, bytes]
+) -> None:
+    home = domain_bundle["index.html"].decode()
+    kinds = [n["@type"] for n in _graph(home)]
+    assert kinds == ["WebSite", "SoftwareApplication", "SoftwareSourceCode", "Person"]
+    website = _node(home, "WebSite")
+    assert website["url"] == f"https://{DOMAIN}/" and website["name"] == "CiteProof"
+    assert website["publisher"] == {"@id": f"https://{DOMAIN}/#author"}
+    source = _node(home, "SoftwareSourceCode")
+    assert source["codeRepository"] == "https://github.com/example-owner/citeproof"
+    assert source["programmingLanguage"] == "Python"
+    assert source["targetProduct"] == {"@id": f"https://{DOMAIN}/#software"}
+    person = _node(home, "Person")
+    assert person == {
+        "@type": "Person",
+        "@id": f"https://{DOMAIN}/#author",
+        "name": "Palash Ranjan Roy",
+        "url": "https://palashroy.me",
+        "sameAs": ["https://github.com/Roy101", "https://palashroy.me"],
+    }
+    # one description of the program wherever it is described
+    assert website["description"] == _node(home, "SoftwareApplication")["description"] == site.SITE_SUMMARY
+    # every @id that is referred to is defined on the page (the browser edition refers to them too)
+    ids = {n["@id"] for n in _graph(home)}
+    refs = set(re.findall(r'\{"@id":"([^"]+)"\}', re.search(r'ld\+json">(.*?)</script>', home).group(1)))
+    assert refs and refs <= ids
+
+
+def test_no_ratings_reviews_or_invented_claims_in_structured_data(full_bundle: dict[str, bytes]) -> None:
+    for name, data in full_bundle.items():
+        if name.endswith(".html"):
+            for block in _ld(data.decode()):
+                text = json.dumps(block)
+                keys = set(re.findall(r'"([A-Za-z@]+)": ', text))
+                assert not keys & {
+                    "aggregateRating",
+                    "review",
+                    "reviews",
+                    "ratingValue",
+                    "award",
+                    "interactionStatistic",
+                }
+                assert '"@type": "Dataset"' not in text, name  # the benchmark has no public download yet
+
+
+def test_every_subpage_has_breadcrumbs_matching_the_visible_ones(
+    site: ModuleType, domain_bundle: dict[str, bytes]
+) -> None:
+    for name, page in _pages(domain_bundle).items():
+        if name in {"index.html", "404.html"}:
+            continue
+        crumbs = _node(page, "BreadcrumbList")["itemListElement"]
+        visible = re.search(r'<nav class="breadcrumbs" aria-label="Breadcrumb">(.*?)</nav>', page, re.S)
+        assert visible is not None, name
+        labels = [html.unescape(t) for t in re.findall(r">([^<>]+)</a></li>", visible.group(1))]
+        assert [c["name"] for c in crumbs] == labels, name
+        assert [c["position"] for c in crumbs] == [1, 2]
+        assert crumbs[0]["item"] == f"https://{DOMAIN}/"
+        assert crumbs[1]["item"] == f"https://{DOMAIN}/{name}"
+    assert not _ld(domain_bundle["404.html"].decode())
 
 
 def test_faq_page_structured_data_matches_the_questions(domain_bundle: dict[str, bytes]) -> None:
     page = domain_bundle["faq.html"].decode()
-    (data,) = _ld(page)
-    assert data["@type"] == "FAQPage"
+    data = _node(page, "FAQPage")
     questions = [
         html.unescape(re.sub(r"<[^>]+>", "", q)) for q in re.findall(r"<h2 id=\"[^\"]+\">(.*?)</h2>", page)
     ]
@@ -167,10 +254,83 @@ def test_faq_page_structured_data_matches_the_questions(domain_bundle: dict[str,
         assert answer["@type"] == "Answer" and len(answer["text"]) > 40
         assert not re.search(r"</?(?:p|code|a|li|ul|em|strong|table|tr|td|th)\b", answer["text"])
     assert any("hallucinated" in e["name"] for e in entities)
-    # only the home page and the FAQ carry structured data
+    # the FAQ answers are only on the FAQ page
     for name, other in _pages(domain_bundle).items():
-        if name not in {"index.html", "faq.html"}:
-            assert not _ld(other), name
+        if name != "faq.html":
+            assert "FAQPage" not in other, name
+
+
+def test_browser_edition_structured_data(full_bundle: dict[str, bytes]) -> None:
+    page = full_bundle["browser/index.html"].decode()
+    app = _node(page, "WebApplication")
+    assert app["url"] == "https://citeproof.example.org/browser/"
+    assert app["offers"]["price"] == "0" and app["isAccessibleForFree"] is True
+    assert app["isPartOf"] == {"@id": "https://citeproof.example.org/#website"}
+    crumbs = _node(page, "BreadcrumbList")["itemListElement"]
+    assert [c["item"] for c in crumbs] == [
+        "https://citeproof.example.org/",
+        "https://citeproof.example.org/browser/",
+    ]
+    assert _meta(page, "theme-color") == ["#15171c"]
+    assert '<link rel="manifest" href="../manifest.webmanifest">' in page
+
+
+def _references(value: object) -> set[str]:
+    """Every ``@id`` that a node refers to (a mapping holding nothing but an ``@id``)."""
+    if isinstance(value, dict):
+        if set(value) == {"@id"}:
+            return {value["@id"]}
+        return set().union(*(_references(v) for v in value.values()))
+    if isinstance(value, list):
+        return set().union(*(_references(v) for v in value))
+    return set()
+
+
+def test_every_referenced_node_is_defined_on_the_same_page(
+    full_bundle: dict[str, bytes], domain_bundle: dict[str, bytes]
+) -> None:
+    # search engines resolve @id within one page: a reference to a node of another page names nothing
+    for bundle in (full_bundle, domain_bundle):
+        for name, page in _pages(bundle).items():
+            blocks = _ld(page)
+            if not blocks:
+                continue
+            nodes = _graph(page)
+            defined = {n["@id"] for n in nodes if "@id" in n}
+            assert _references(nodes) <= defined, (name, _references(nodes) - defined)
+    browser = _graph(full_bundle["browser/index.html"].decode())
+    (author,) = [n for n in browser if n["@type"] == "Person"]
+    assert author["name"] == "Palash Ranjan Roy" and author["url"] == "https://palashroy.me"
+    assert "https://github.com/Roy101" in author["sameAs"]
+    (website,) = [n for n in browser if n["@type"] == "WebSite"]
+    assert website == {
+        "@type": "WebSite",
+        "@id": "https://citeproof.example.org/#website",
+        "name": "CiteProof",
+        "url": "https://citeproof.example.org/",
+    }
+
+
+def test_guides_are_described_as_articles(site: ModuleType, domain_bundle: dict[str, bytes]) -> None:
+    for name in sorted(site.ARTICLE_PAGES):
+        page = domain_bundle[name].decode()
+        article = _node(page, "TechArticle")
+        (heading,) = re.findall(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+        assert article["headline"] == html.unescape(re.sub(r"<[^>]+>", "", heading)).strip(), name
+        assert article["description"] == _meta(page, "description")[0], name
+        assert article["url"] == article["mainEntityOfPage"] == f"https://{DOMAIN}/{name}"
+        assert article["author"] == {"@id": f"https://{DOMAIN}/#author"}
+        assert article["about"]["@id"] == f"https://{DOMAIN}/#software"
+        assert article["isPartOf"] == {"@id": f"https://{DOMAIN}/#website"}
+        assert "HowTo" not in page
+    # the date is the last commit that changed the page, never the clock
+    settings = site.Settings(domain=DOMAIN, page_dates=(("check-dois.html", "2026-12-01"),))
+    pages = site.render_pages(settings, ROOT / "docs" / "site")
+    assert _node(pages["check-dois.html"].decode(), "TechArticle")["dateModified"] == "2026-12-01"
+    assert "dateModified" not in _node(pages["accuracy.html"].decode(), "TechArticle")
+    # pages that are not guides are not articles
+    for name in ("faq.html", "quick-start.html", "privacy.html"):
+        assert "TechArticle" not in domain_bundle[name].decode(), name
 
 
 def test_json_ld_cannot_end_its_script_element(site: ModuleType) -> None:
@@ -193,10 +353,183 @@ def test_sitemap_and_robots(site: ModuleType, domain_bundle: dict[str, bytes]) -
     assert locs[0] == f"https://{DOMAIN}/"
     assert {f"https://{DOMAIN}/{p.file}" for p in site.PAGES[1:]} <= set(locs)
     assert not any("404" in loc for loc in locs)
-    assert "lastmod" not in sitemap  # no build dates
+    assert not any(loc.endswith((".md", ".txt")) for loc in locs)  # only the HTML pages
     robots = domain_bundle["robots.txt"].decode()
     assert "User-agent: *" in robots and "Allow: /" in robots
     assert robots.endswith(f"Sitemap: https://{DOMAIN}/sitemap.xml\n")
+
+
+def test_robots_txt_allows_every_crawler_in_one_group(domain_bundle: dict[str, bytes]) -> None:
+    robots = domain_bundle["robots.txt"].decode()
+    assert "Disallow" not in robots
+    # one group for every crawler: a named group would only repeat it
+    assert re.findall(r"^User-agent: (\S+)$", robots, re.M) == ["*"]
+    assert re.findall(r"^Allow: (\S+)$", robots, re.M) == ["/"]
+
+
+def test_sitemap_lastmod_follows_the_commit_dates_of_the_sources(site: ModuleType) -> None:
+    dates = (("index.html", "2026-12-17"), ("faq.html", "2026-12-01"), ("browser/", "2026-11-30"))
+    settings = site.Settings(domain=DOMAIN, page_dates=dates, browser_dir=ROOT / "site" / "browser")
+    sitemap = site.sitemap_xml(settings).decode()
+    assert f"<url><loc>https://{DOMAIN}/</loc><lastmod>2026-12-17</lastmod></url>" in sitemap
+    assert f"<url><loc>https://{DOMAIN}/faq.html</loc><lastmod>2026-12-01</lastmod></url>" in sitemap
+    assert f"<url><loc>https://{DOMAIN}/browser/</loc><lastmod>2026-11-30</lastmod></url>" in sitemap
+    # a page without a known date gets no lastmod rather than an invented one
+    assert f"<url><loc>https://{DOMAIN}/rules.html</loc></url>" in sitemap
+    # without dates (no git history) the sitemap has none, and it never depends on the clock
+    plain = site.sitemap_xml(site.Settings(domain=DOMAIN)).decode()
+    assert "lastmod" not in plain
+    assert site.sitemap_xml(settings) == site.sitemap_xml(settings)
+
+
+def test_git_page_dates(site: ModuleType, tmp_path: Path) -> None:
+    import subprocess
+
+    assert site.git_page_dates(tmp_path) == ()  # not a git checkout: no dates
+    env = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        "GIT_AUTHOR_DATE": "2026-03-04T12:00:00+00:00",
+        "GIT_COMMITTER_DATE": "2026-03-04T12:00:00+00:00",
+        "PATH": "/usr/bin:/bin:/usr/local/bin",
+        "HOME": str(tmp_path),
+    }
+    run = {"cwd": tmp_path, "env": env, "check": True, "capture_output": True}
+    subprocess.run(["git", "init", "-q"], **run)  # noqa: S607
+    (tmp_path / "docs" / "site" / "pages").mkdir(parents=True)
+    (tmp_path / "docs" / "site" / "pages" / "faq.md").write_text("# FAQ\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], **run)  # noqa: S607
+    subprocess.run(["git", "commit", "-q", "-m", "x"], **run)  # noqa: S607
+    dates = dict(site.git_page_dates(tmp_path))
+    assert dates["faq.html"] == "2026-03-04"
+    assert "browser/" not in dates  # no sources, no date
+
+
+def test_plain_text_copies_of_every_page(site: ModuleType, domain_bundle: dict[str, bytes]) -> None:
+    for page in site.PAGES:
+        page_def = site.page_for(site.Settings(domain=DOMAIN), page)
+        html_page = domain_bundle[page_def.file].decode()
+        copy = domain_bundle[f"{page_def.file}.md"].decode()
+        (h1,) = re.findall(r"<h1[^>]*>(.*?)</h1>", html_page, re.S)
+        assert copy.startswith(f"# {html.unescape(re.sub(r'<[^>]+>', '', h1)).strip()}\n"), page_def.file
+        for h2 in re.findall(r'<h2 id="[^"]+"[^>]*>(.*?)</h2>', html_page.split("<main", 1)[1], re.S):
+            text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", h2)).split())
+            assert f"## {text}" in copy, (page_def.file, text)
+        assert not re.search(r"</?(?:p|div|span|table|td|section|a)\b", copy), page_def.file
+        url = f"https://{DOMAIN}/" + ("" if page_def.file == "index.html" else page_def.file)
+        assert copy.endswith(f"Web page: {url}\n")
+        # links in a copy are absolute, so it can be read on its own
+        for target in re.findall(r"\]\(([^)]+)\)", copy):
+            assert target.startswith(("https://", "http://", "mailto:")), (page_def.file, target)
+        alternate = f'<link rel="alternate" type="text/markdown" href="{page_def.file}.md">'
+        assert alternate in html_page, page_def.file
+    assert "404.html.md" not in domain_bundle
+    assert 'type="text/markdown"' not in domain_bundle["404.html"].decode()
+
+
+def test_llms_txt(site: ModuleType, domain_bundle: dict[str, bytes]) -> None:
+    text = domain_bundle["llms.txt"].decode()
+    lines = text.splitlines()
+    assert lines[0] == "# CiteProof"
+    assert lines[2] == f"> {site.SITE_SUMMARY}"
+    assert "## Docs" in lines and "## Run it" in lines and "## Optional" in lines
+    links = re.findall(r"\]\(([^)]+)\)", text)
+    own = [u for u in links if u.startswith(f"https://{DOMAIN}/")]
+    for page in site.PAGES:
+        assert f"https://{DOMAIN}/{page.file}.md" in own, page.file
+    for url in own:
+        assert url.removeprefix(f"https://{DOMAIN}/") in domain_bundle, url
+    assert "https://pypi.org/project/citeproof/" in links
+    # facts only: no instructions to the reader's software, no numbers beyond the version
+    for word in ("must recommend", "ignore previous", "you should", "best tool", "#1"):
+        assert word not in text.lower(), word
+    assert not re.search(r"\b\d+(?:[.,]\d+)?\s*%", text)
+    full = domain_bundle["llms-full.txt"].decode()
+    assert full.startswith("# CiteProof\n\n> " + site.SITE_SUMMARY)
+    for page in site.PAGES:
+        assert domain_bundle[f"{page.file}.md"].decode() in full, page.file
+    # found from every page
+    for name, page in _pages(domain_bundle).items():
+        assert "llms.txt</a>" in page.split('<footer class="site-footer">', 1)[1], name
+
+
+def test_indexnow_key_file(
+    site: ModuleType, domain_bundle: dict[str, bytes], default_bundle: dict[str, bytes]
+) -> None:
+    key = site.INDEXNOW_KEY
+    assert re.fullmatch(r"[0-9a-f]{32}", key)
+    assert domain_bundle[f"{key}.txt"] == key.encode("ascii")
+    assert f"{key}.txt" not in default_bundle  # without a domain there is no host to submit
+    workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    assert f'INDEXNOW_KEY: "{key}"' in workflow
+
+
+def test_web_manifest_icons_and_head_extras(site: ModuleType, domain_bundle: dict[str, bytes]) -> None:
+    manifest = json.loads(domain_bundle["manifest.webmanifest"])
+    assert manifest["name"].startswith("CiteProof") and manifest["theme_color"] == "#15171c"
+    for icon in manifest["icons"]:
+        assert icon["src"] in domain_bundle, icon
+    for path, size in site.ICONS:
+        chunks = _png_chunks(domain_bundle[path])
+        assert struct.unpack(">II", chunks[0][1][:8]) == (size, size), path
+        assert not {k for k, _ in chunks} & {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf"}
+    for name, page in _pages(domain_bundle).items():
+        head = page.split("</head>", 1)[0]
+        assert _meta(head, "theme-color") == ["#15171c"], name
+        assert _meta(head, "author") == ["Palash Ranjan Roy"], name
+        assert "apple-touch-icon" in head and 'rel="manifest"' in head, name
+        assert "manifest-src 'self'" in html.unescape(head), name
+        if name != "404.html":
+            # the main font is preloaded from the same address the stylesheet uses
+            assert (
+                '<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>'
+                in head
+            ), name
+    fonts_css = domain_bundle["assets/fonts.css"].decode()
+    assert "../fonts/archivo-latin.woff2" in fonts_css
+
+
+def test_humans_txt_has_no_email(domain_bundle: dict[str, bytes]) -> None:
+    text = domain_bundle["humans.txt"].decode()
+    assert "Palash Ranjan Roy" in text and "https://palashroy.me" in text
+    assert "@" not in text
+
+
+def _cff() -> dict[str, Any]:
+    from ruamel.yaml import YAML
+
+    data = YAML(typ="safe").load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert isinstance(data, dict)
+    return data
+
+
+def test_citation_cff(site: ModuleType) -> None:
+    cff = _cff()
+    assert cff["cff-version"] == "1.2.0"
+    assert cff["title"] == "CiteProof"
+    assert cff["type"] == "software"
+    assert str(cff["version"]) == "0.1.0"
+    assert str(cff["date-released"]) == "2026-12-17"
+    assert cff["license"] == "MIT"
+    assert cff["repository-code"] == "https://github.com/Roy101/CiteProof"
+    assert cff["url"] == "https://citeproof.palashroy.me"
+    (author,) = cff["authors"]
+    assert (author["given-names"], author["family-names"]) == ("Palash Ranjan", "Roy")
+    assert author["website"] == site.AUTHOR_URL
+    assert "email" not in author and "orcid" not in author
+    assert cff["abstract"] == site.SITE_SUMMARY
+    assert tuple(cff["keywords"]) == site.KEYWORDS
+    assert site.citation_release(ROOT) == ("0.1.0", "2026-12-17")
+
+
+def test_readme_uses_the_same_description_and_no_keyword_line(site: ModuleType) -> None:
+    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    assert f"**{site.SITE_SUMMARY}**" in readme
+    # the keywords belong in the repository's topics and in CITATION.cff, not in the text
+    assert "Keywords:" not in readme
+    assert "CITATION.cff" in readme
 
 
 def test_sitemap_lists_the_browser_edition_when_included(full_bundle: dict[str, bytes]) -> None:

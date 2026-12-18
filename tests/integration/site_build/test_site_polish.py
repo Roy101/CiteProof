@@ -338,7 +338,7 @@ def test_faq_structured_data_reads_tables_as_sentences(site: ModuleType) -> None
     page = site.bundle_files(site.Settings(domain=DOMAIN))["faq.html"].decode()
     block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
     assert block is not None
-    data = json.loads(block.group(1))
+    data = next(n for n in json.loads(block.group(1))["@graph"] if n["@type"] == "FAQPage")
     answers = [q["acceptedAnswer"]["text"] for q in data["mainEntity"]]
     verdicts = next(a for a in answers if "VERIFIED_WITH_CORRECTIONS" in a)
     assert "VERIFIED: a registry record matches the reference, and nothing differs." in verdicts
@@ -371,6 +371,11 @@ def test_release_version(site: ModuleType, version: str, shown: str | None) -> N
     assert site.release_version(version) == shown
 
 
+def _software(block: bytes) -> dict[str, object]:
+    """The SoftwareApplication node of the home page's structured data."""
+    return next(n for n in json.loads(block)["@graph"] if n["@type"] == "SoftwareApplication")
+
+
 def test_development_versions_are_not_shown(site: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(site.citeproof, "__version__", "0.1.0.dev0")
     files = site.bundle_files(site.Settings(domain=DOMAIN))
@@ -379,12 +384,12 @@ def test_development_versions_are_not_shown(site: ModuleType, monkeypatch: pytes
             assert b"dev0" not in data, name
     assert "CiteProof. Deterministic" in _text(files["index.html"])
     block = re.search(rb'<script type="application/ld\+json">(.*?)</script>', files["index.html"], re.S)
-    assert block is not None and "softwareVersion" not in json.loads(block.group(1))
+    assert block is not None and "softwareVersion" not in _software(block.group(1))
     monkeypatch.setattr(site.citeproof, "__version__", "1.2.0")
     files = site.bundle_files(site.Settings(domain=DOMAIN))
     assert "CiteProof 1.2.0. Deterministic" in _text(files["index.html"])
     block = re.search(rb'<script type="application/ld\+json">(.*?)</script>', files["index.html"], re.S)
-    assert block is not None and json.loads(block.group(1))["softwareVersion"] == "1.2.0"
+    assert block is not None and _software(block.group(1))["softwareVersion"] == "1.2.0"
     assert "ship with CiteProof 1.2.0" in _text(files["rules.html"])
 
 

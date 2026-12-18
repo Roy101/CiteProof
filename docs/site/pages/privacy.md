@@ -63,7 +63,7 @@ Retraction Watch is a dataset, not a service: nothing about your references is s
 
 The browser edition runs the same program inside your browser. Your files are opened by the page itself and are never uploaded: there is no CiteProof server. The registry queries go straight from your browser to the registries, under the same rules as above. The cache and the evidence of your checks are stored in your browser's own storage for this site, and clearing the site data removes them.{% if counting %} When an online check finishes, the page also tells this website's visit counter that a check finished, without any detail of it (see [Counting on this website](#counting-on-this-website)).{% endif %}
 
-Browsers do not allow a page to read every registry. In the browser edition, arXiv works are looked up through their DataCite DOIs (10.48550), and retraction notices come from Crossref. Rendering with TeX and pandoc is shown as unavailable.
+Browsers do not allow a page to read every registry. In the browser edition, arXiv works are looked up through their DataCite DOIs (10.48550), and retractions are found through the Crossref, PubMed, Europe PMC and OpenAlex records (the Retraction Watch dataset is not installed there). Rendering with TeX and pandoc is shown as unavailable.
 
 ## What is stored on your computer
 

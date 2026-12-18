@@ -154,6 +154,8 @@ citeproof serve
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof --help` lists every command.
 
+What to look for in the report, task by task: [fake or hallucinated references](fake-references.html), [DOIs](check-dois.html), [retracted papers](retracted-references.html), [a LaTeX paper or its PDF before submission](latex-pdf-references.html), and [duplicate or incomplete entries](bibtex-duplicates.html).
+
 `pip install citeproof` works too, preferably inside a virtual environment.
 
 ## Optional extras

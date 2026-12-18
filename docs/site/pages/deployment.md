@@ -20,6 +20,8 @@ These settings change the build. A command-line option wins over the environment
 
 The build is deterministic: the same sources, settings and usage numbers give the same bytes. It finishes by checking every page: each internal link and anchor must resolve, nothing may be loaded from another site, and no URL may start with `/` (that would break the site below `/<repository>/`). `--check-only` runs the same check on an existing folder.
 
+Besides the pages, every build writes a Markdown copy of each page (`quick-start.html.md` beside `quick-start.html`), `llms.txt` (a short summary with links to those copies), `llms-full.txt` (all of them in one file), `robots.txt`, `humans.txt` and a web manifest. With a domain it adds the IndexNow key file, and after each deployment from `main` the Pages workflow submits to IndexNow the addresses of the pages whose sitemap date is the day of the pushed commit. Built from a git checkout with its full history, the sitemap dates each page by the last commit that changed its sources; a shallow clone gives no dates.
+
 To look at it locally:
 
 ```bash

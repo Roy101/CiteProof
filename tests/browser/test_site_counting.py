@@ -184,7 +184,7 @@ def test_a_page_view_and_a_finished_check_are_counted_with_nothing_else(
     page.open("quick-start.html")
     views = _counts(page.foreign)
     assert views == [
-        {"p": "/quick-start.html", "t": "Quick start: browser, desktop, Docker or Python | CiteProof"}
+        {"p": "/quick-start.html", "t": "Install CiteProof: browser, desktop app, Docker or pip"}
     ]
     headers = {k.lower(): v for k, v in page.foreign[0].get("headers", {}).items()}
     assert "referer" not in headers and "cookie" not in headers

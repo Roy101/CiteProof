@@ -1,9 +1,13 @@
 # CiteProof
 
-**Free reference checker for BibTeX, LaTeX and PDF: check every reference in your paper against
-the scholarly registries, before you submit it.** Rule-based, no AI, private.
+**CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX
+and PDF references against scholarly registries and flags likely fabricated, wrong or retracted
+citations.** Check every reference in your paper before you submit it. No AI, and your
+manuscript is never sent to a registry.
 
-Website and browser edition: <https://citeproof.palashroy.me>
+Website and browser edition: <https://citeproof.palashroy.me> ·
+Python package: <https://pypi.org/project/citeproof/> ·
+Container image: `ghcr.io/roy101/citeproof`
 
 CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`) or
 the PDF of your paper, and checks each reference against Crossref, DataCite, OpenAlex, DBLP,
@@ -174,6 +178,18 @@ configuration) gives you the registries' faster "polite" service.
 project's own settings live in `citeproof.toml` next to the paper, and its state in the
 `.citeproof/` folder there.
 
+## Guides
+
+Step-by-step guides on the website, one per task:
+
+- [How to check a BibTeX file for fake or hallucinated references](https://citeproof.palashroy.me/fake-references.html)
+- [How to check the DOIs in a BibTeX file](https://citeproof.palashroy.me/check-dois.html)
+- [How to find retracted papers in your reference list](https://citeproof.palashroy.me/retracted-references.html)
+- [How to check LaTeX and PDF references before submission](https://citeproof.palashroy.me/latex-pdf-references.html)
+- [How to find duplicate and incomplete BibTeX entries](https://citeproof.palashroy.me/bibtex-duplicates.html)
+- [How accurate is CiteProof?](https://citeproof.palashroy.me/accuracy.html): the held-out test
+  results, with the details in [EVALUATION.md](EVALUATION.md#fresh-held-out-test-split-benchmark-v2-scored-once).
+
 ## Documentation
 
 - [Product specification](docs/SPEC.md): everything CiteProof checks.
@@ -201,6 +217,11 @@ packages on each system to check that they give the same `result_hash`.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the layout of the code, the rules every change follows
 (determinism, evidence, privacy, no AI at runtime) and how to add a provider, a rule or a style.
+
+## Citing CiteProof
+
+If you use CiteProof in your research, please cite it. [CITATION.cff](CITATION.cff) holds the
+citation metadata; GitHub shows them under "Cite this repository" on the repository page.
 
 ## Licence
 

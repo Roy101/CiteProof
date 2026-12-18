@@ -7,6 +7,7 @@ Usage::
                                  [--browser DIR] [--goatcounter CODE]
                                  [--fetch-usage | --usage-file FILE] [--check-only]
     python scripts/build_site.py --social-image
+    python scripts/build_site.py --icons
 
 Settings (a command-line option wins over the environment variable):
 
@@ -48,10 +49,21 @@ provider table from the providers' declared capabilities, so the site cannot dri
 program. The build is deterministic: the same sources, settings and usage numbers give the
 same bytes.
 
+For search engines, answer engines and other readers of plain text, the bundle also holds
+structured data (JSON-LD) in every page head, a Markdown copy of every page
+(``<page>.html.md``), ``llms.txt`` and ``llms-full.txt`` made from those copies,
+``robots.txt`` (every crawler allowed), ``humans.txt``, a web manifest with its icons and,
+with a domain, the IndexNow key file. In a git checkout with its full history the sitemap
+gives each page the date of the last commit that changed its sources (``lastmod``); the
+build never reads the clock for it.
+
 After writing, the bundle is checked: every internal link and fragment must resolve, nothing
 may be loaded from another site (only ordinary hyperlinks may point elsewhere, and the
 counting request when counting is switched on), the structured data must be valid JSON, and
 no URL may start with ``/`` (that would break the bundle below ``<user>.github.io/<repo>/``).
+
+``--icons`` redraws the PNG icons (``assets/apple-touch-icon.png``, ``assets/icon-192.png``,
+``assets/icon-512.png``) from ``docs/site/assets/favicon.svg`` the same way.
 
 ``--social-image`` redraws ``docs/site/assets/social-preview.png`` (the link-preview picture)
 from its SVG source ``docs/site/social/social-preview.svg`` with a headless Chrome or Chromium,
@@ -121,6 +133,9 @@ DEFAULT_OUT: Final = Path("build", "site")
 DEFAULT_DOMAIN: Final = "citeproof.palashroy.me"
 NO_DOMAIN: Final = "none"
 
+#: The heading of the held-out test results in EVALUATION.md (section 13.25), as an anchor.
+EVALUATION_ANCHOR: Final = "#fresh-held-out-test-split-benchmark-v2-scored-once"
+
 #: The package name on PyPI, for the download numbers.
 PYPI_PACKAGE: Final = "citeproof"
 
@@ -142,6 +157,45 @@ SOCIAL_IMAGE_ALT: Final = (
     "verified, corrected and needs review."
 )
 
+#: The one-sentence description of CiteProof. The same words are used in the structured data,
+#: llms.txt, the README and CITATION.cff (a test compares them), so search and answer engines
+#: see one consistent description of one program.
+SITE_SUMMARY: Final = (
+    "CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX "
+    "and PDF references against scholarly registries and flags likely fabricated, wrong or "
+    "retracted citations."
+)
+
+#: The author, as named in CITATION.cff, with the public pages that identify him.
+AUTHOR_NAME: Final = "Palash Ranjan Roy"
+AUTHOR_URL: Final = "https://palashroy.me"
+AUTHOR_GITHUB: Final = "https://github.com/Roy101"
+
+#: The package page on PyPI.
+PYPI_URL: Final = f"https://pypi.org/project/{PYPI_PACKAGE}/"
+
+#: The citation file at the root of the repository; its ``date-released`` dates the release.
+CITATION_FILE: Final = "CITATION.cff"
+
+#: The colour of the app bar (graphite), for the browser's own interface on phones.
+THEME_COLOR: Final = "#15171c"
+
+#: The font of the headings and text, preloaded so it does not swap in late.
+PRELOAD_FONT: Final = "fonts/archivo-latin.woff2"
+
+#: The site's IndexNow key. It is public by design: it is served as ``<key>.txt`` at the root
+#: and only shows that whoever submits addresses controls the site. The Pages workflow sends
+#: the sitemap's addresses with it after a deployment.
+INDEXNOW_KEY: Final = "60aa1054c63ef860e23595154c43f0e6"
+
+#: The icons drawn from ``assets/favicon.svg`` (``--icons`` redraws them): (file, size).
+ICONS: Final = (
+    ("assets/apple-touch-icon.png", 180),
+    ("assets/icon-192.png", 192),
+    ("assets/icon-512.png", 512),
+)
+WEB_MANIFEST: Final = "manifest.webmanifest"
+
 #: Country codes with their name and continent, for the Usage page.
 COUNTRY_TABLE: Final = Path("data", "countries.csv")
 CONTINENTS: Final = ("Africa", "Antarctica", "Asia", "Europe", "North America", "Oceania", "South America")
@@ -149,14 +203,18 @@ CONTINENTS: Final = ("Africa", "Antarctica", "Asia", "Europe", "North America", 
 
 @dataclasses.dataclass(frozen=True, slots=True)
 class Page:
-    """One page: its file in the bundle, its source in ``docs/site``, the navigation label
-    (``None``: not in the navigation), the ``<title>`` and the meta description."""
+    """One page: its file in the bundle, its source in ``docs/site``, the label in the bar at
+    the top (``None``: not in the bar), the ``<title>`` and the meta description. ``footer`` is
+    the label of the page's link in the footer (``None``: not there); ``group`` is the label of
+    the bar item the page belongs to (the guides share one), which is marked as current on it."""
 
     file: str
     source: str
     label: str | None
     title: str
     description: str
+    footer: str | None = None
+    group: str | None = None
 
 
 #: Pages, in navigation order. Titles and descriptions are what search results show, so each
@@ -168,22 +226,89 @@ PAGES: Final[tuple[Page, ...]] = (
         "index.html.j2",
         "Home",
         "Free reference and citation checker for BibTeX | CiteProof",
-        "Free, open-source reference checker for BibTeX, LaTeX and PDF. Verifies citations "
-        "against Crossref, OpenAlex, arXiv and more. Rule-based, no AI, private.",
+        "Free, open-source reference checker for BibTeX, LaTeX and PDF: flags fake or "
+        "hallucinated citations, wrong DOIs and retracted works. Rule-based, no AI.",
     ),
     Page(
         "quick-start.html",
         "quick-start.md",
         "Quick start",
-        "Quick start: browser, desktop, Docker or Python | CiteProof",
+        "Install CiteProof: browser, desktop app, Docker or pip",
         "Check a bibliography in minutes: in the browser with nothing to install, with the "
         "desktop app for Windows, macOS and Linux, with Docker, or with pipx.",
+    ),
+    Page(
+        "guides.html",
+        "guides.md",
+        "Guides",
+        "Guides: check BibTeX, LaTeX and PDF references | CiteProof",
+        "Step-by-step guides to checking a paper's references: fake citations, wrong DOIs, "
+        "retracted papers, LaTeX and PDF reference lists, duplicate entries.",
+        footer="Guides",
+    ),
+    Page(
+        "fake-references.html",
+        "fake-references.md",
+        None,
+        "How to check a BibTeX file for fake references | CiteProof",
+        "Find fabricated or hallucinated references in a .bib file: what is looked up, which "
+        'evidence counts, and why "not found" is not proof of a fake.',
+        footer="Fake references",
+        group="Guides",
+    ),
+    Page(
+        "check-dois.html",
+        "check-dois.md",
+        None,
+        "Check the DOIs in a BibTeX file | CiteProof",
+        "Find DOIs in a .bib file that do not exist, point to another paper or clash with "
+        "arXiv or PubMed IDs; fixes are suggested where a registry record has them.",
+        footer="DOIs",
+        group="Guides",
+    ),
+    Page(
+        "retracted-references.html",
+        "retracted-references.md",
+        None,
+        "Find retracted papers in a reference list | CiteProof",
+        "Check a bibliography for retracted, withdrawn or corrected works and expressions of "
+        "concern, from Crossref, PubMed, OpenAlex and Retraction Watch data.",
+        footer="Retracted papers",
+        group="Guides",
+    ),
+    Page(
+        "latex-pdf-references.html",
+        "latex-pdf-references.md",
+        None,
+        "Check LaTeX and PDF references before submission | CiteProof",
+        "Verify the references of a LaTeX paper or its PDF: cited keys missing from the .bib, "
+        "uncited entries, .bbl files, Overleaf projects, PDF reference lists.",
+        footer="LaTeX and PDF",
+        group="Guides",
+    ),
+    Page(
+        "bibtex-duplicates.html",
+        "bibtex-duplicates.md",
+        None,
+        "Find duplicate and incomplete BibTeX entries | CiteProof",
+        "Find duplicate BibTeX entries and keys, missing required fields, unbalanced braces "
+        "and inconsistent names or venues, with fixes you approve.",
+        footer="Duplicates",
+        group="Guides",
+    ),
+    Page(
+        "accuracy.html",
+        "accuracy.md",
+        "Accuracy",
+        "How accurate is CiteProof? Held-out test results",
+        "Held-out test, 53 bibliographies, 1,112 references: 108 of 108 fabrication flags "
+        "right, 0 of 944 real ones accused. Ground truth is registry-derived.",
     ),
     Page(
         "ci.html",
         "ci.md",
         "Use in CI",
-        "Check references in CI with SARIF | CiteProof",
+        "BibTeX reference checks in CI with SARIF | CiteProof",
         "Run the BibTeX checker in continuous integration: SARIF results in GitHub code "
         "scanning, failing builds on new errors, and a baseline of accepted findings.",
     ),
@@ -191,7 +316,7 @@ PAGES: Final[tuple[Page, ...]] = (
         "rules.html",
         "rules.html.j2",
         "Rules",
-        "Rule reference: every check CiteProof runs",
+        "BibTeX and citation rules: every check | CiteProof",
         "Every rule CiteProof applies: BibTeX syntax, metadata accuracy, duplicates, citation "
         "consistency, style and retractions, with the evidence each needs.",
     ),
@@ -215,25 +340,27 @@ PAGES: Final[tuple[Page, ...]] = (
         "faq.html",
         "faq.md",
         "FAQ",
-        "FAQ: fake or hallucinated citations, verdicts | CiteProof",
-        "Detecting fake or hallucinated citations, why an unverified reference is not called "
-        "fabricated, registry outages, rule-based checks without AI, privacy.",
+        "FAQ: verdicts, registries, privacy, licence | CiteProof",
+        "Why an unverified reference is not called fabricated, what happens when a registry is "
+        "down, whether AI is used, who sees your results, and the licence.",
     ),
     Page(
         "usage.html",
         "usage.html.j2",
-        "Usage",
+        None,
         "Usage: checks, visits, stars and downloads | CiteProof",
         "How much CiteProof is used: finished checks in the browser edition by country, "
         "website visits, GitHub stars and downloads, with the date of the numbers.",
+        footer="Usage",
     ),
     Page(
         "deployment.html",
         "deployment.md",
-        "Deployment",
+        None,
         "Hosting the website and browser edition | CiteProof",
         "Build and host the CiteProof website and browser edition: GitHub Pages, a custom "
         "domain with a CNAME record, WebAssembly types on other static hosts.",
+        footer="Deployment",
     ),
 )
 
@@ -246,6 +373,7 @@ USAGE_WITHOUT_COUNTING: Final = Page(
     "Usage: GitHub stars and downloads | CiteProof",
     "Public usage figures for CiteProof: GitHub stars and forks, release downloads and PyPI "
     "downloads, with the date of the numbers and how they are measured.",
+    footer="Usage",
 )
 
 #: The page served for a missing address (GitHub Pages serves 404.html at any depth).
@@ -260,6 +388,13 @@ NOT_FOUND: Final = Page(
 #: The small line above the heading of each page, naming the kind of page.
 KICKERS: Final[Mapping[str, str]] = {
     "quick-start.html": "Documentation",
+    "guides.html": "Guides",
+    "fake-references.html": "Guide",
+    "check-dois.html": "Guide",
+    "retracted-references.html": "Guide",
+    "latex-pdf-references.html": "Guide",
+    "bibtex-duplicates.html": "Guide",
+    "accuracy.html": "Evaluation",
     "ci.html": "Documentation",
     "deployment.html": "Documentation",
     "privacy.html": "Policy",
@@ -369,6 +504,11 @@ class Repository:
         return f"{self.url}/issues"
 
     @property
+    def evaluation(self) -> str:
+        """The held-out test results in EVALUATION.md (section 13.25), as GitHub shows them."""
+        return f"{self.url}/blob/main/EVALUATION.md{EVALUATION_ANCHOR}"
+
+    @property
     def image(self) -> str:
         """The container image on the GitHub Container Registry (names are lower case)."""
         return f"ghcr.io/{self.owner.lower()}/{self.name.lower()}"
@@ -438,6 +578,10 @@ class Settings:
     google_verification: str | None = None
     bing_verification: str | None = None
     usage: UsageStats = UsageStats()
+    #: (page file, ``YYYY-MM-DD``) pairs: the commit date of the last change to each page's
+    #: sources (see :func:`git_page_dates`), written as ``lastmod`` in the sitemap. Empty: no
+    #: dates (a build outside a full git checkout never invents one).
+    page_dates: tuple[tuple[str, str], ...] = ()
 
     @property
     def origin(self) -> str | None:
@@ -559,7 +703,83 @@ def resolve_settings(
             "SITE_BING_VERIFICATION", pick(bing_verification, "SITE_BING_VERIFICATION")
         ),
         usage=usage if usage is not None else UsageStats(),
+        page_dates=git_page_dates(root),
     )
+
+
+#: Files every page is made from, and the sources of each page beyond its own template or
+#: Markdown file (paths relative to the repository).
+_COMMON_SOURCES: Final = ("docs/site/templates/base.html.j2", "docs/site/templates/_macros.html.j2")
+_EXTRA_SOURCES: Final[Mapping[str, tuple[str, ...]]] = {
+    "index.html": (EXAMPLE_DIR.as_posix(),),
+    "rules.html": ("src/citeproof/data/rules",),
+    "metrics.html": ("src/citeproof/data/metrics",),
+}
+BROWSER_SOURCES: Final = ("site/browser",)
+
+
+def page_sources(page: Page) -> tuple[str, ...]:
+    """The files a page is made from, for its ``lastmod`` date."""
+    folder = "pages" if page.source.endswith(".md") else "templates"
+    own = [f"docs/site/{folder}/{page.source}"]
+    if folder == "pages":
+        own.append("docs/site/templates/page.html.j2")
+    return (*own, *_COMMON_SOURCES, *_EXTRA_SOURCES.get(page.file, ()))
+
+
+def _git_date(root: Path, paths: Sequence[str]) -> str | None:
+    """Committer date (``YYYY-MM-DD``, UTC) of the last commit that touched ``paths``."""
+    try:
+        done = subprocess.run(  # noqa: S603 (fixed arguments)
+            [  # noqa: S607 (git from the PATH, like every build tool)
+                "git",
+                "-C",
+                str(root),
+                "log",
+                "-1",
+                "--format=%cd",
+                "--date=format-local:%Y-%m-%d",
+                "--",
+                *paths,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+            env={**os.environ, "TZ": "UTC"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = done.stdout.strip()
+    return text if done.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else None
+
+
+def git_page_dates(root: Path = REPO) -> tuple[tuple[str, str], ...]:
+    """(page, date) of the last commit that changed each page's sources: a date that follows
+    the content, the same for every build of one commit, never the clock. Nothing when
+    ``root`` is not a git checkout with its full history (a shallow clone would date every
+    file to its newest commit)."""
+    try:
+        shallow = subprocess.run(  # noqa: S603 (fixed arguments)
+            ["git", "-C", str(root), "rev-parse", "--is-shallow-repository"],  # noqa: S607
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ()
+    if shallow.returncode != 0 or shallow.stdout.strip() != "false":
+        return ()
+    out: list[tuple[str, str]] = []
+    for page in PAGES:
+        day = _git_date(root, page_sources(page))
+        if day is not None:
+            out.append((page.file, day))
+    day = _git_date(root, BROWSER_SOURCES)
+    if day is not None:
+        out.append(("browser/", day))
+    return tuple(out)
 
 
 # ----------------------------------------------------------------------------- data
@@ -1117,7 +1337,9 @@ def _sections(body: str) -> str:
             inner = "".join(
                 f'<section class="part" aria-labelledby="{a}">\n{h}\n</section>\n' for a, h in parts
             )
-            text = f'{head.strip()}\n<div class="parts">\n{inner}</div>'
+            # questions and answers are read one under the other, never as a grid
+            kind = "parts questions" if anchor == "questions" else "parts"
+            text = f'{head.strip()}\n<div class="{kind}">\n{inner}</div>'
         out.append(f'<section class="section" aria-labelledby="{anchor}">\n{text}\n</section>\n')
     return "".join(out)
 
@@ -1347,6 +1569,7 @@ def content_security_policy(settings: Settings) -> str:
         parts.append("script-src 'self'")
     parts.append("style-src 'self'")
     parts.append("font-src 'self'")
+    parts.append("manifest-src 'self'")
     img = "img-src 'self'"
     if settings.goatcounter:
         img += f" https://{settings.goatcounter}.goatcounter.com"
@@ -1377,19 +1600,113 @@ def json_ld(data: Mapping[str, Any]) -> str:
     return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
-def software_application(settings: Settings, description: str) -> dict[str, Any]:
-    """schema.org ``SoftwareApplication`` for the home page."""
+#: Keywords of the project, the same in CITATION.cff, the README and the structured data.
+KEYWORDS: Final = (
+    "BibTeX",
+    "LaTeX",
+    "bibliography",
+    "citation checker",
+    "reference checker",
+    "DOI",
+    "Crossref",
+    "retraction",
+    "fabricated references",
+    "research integrity",
+)
+
+
+def citation_release(root: Path) -> tuple[str, str] | None:
+    """(version, date-released) from the repository's CITATION.cff, or ``None``."""
+    path = root / CITATION_FILE
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    version = re.search(r'^version:\s*"?([^"\s]+)"?\s*$', text, re.MULTILINE)
+    date = re.search(r'^date-released:\s*"?(\d{4}-\d{2}-\d{2})"?\s*$', text, re.MULTILINE)
+    return (version.group(1), date.group(1)) if version and date else None
+
+
+def _node_id(settings: Settings, name: str) -> str:
+    """The ``@id`` of a node of the site's structured data (``https://<domain>/#name``)."""
+    return f"{settings.origin}/#{name}" if settings.origin else f"#{name}"
+
+
+def author_person(settings: Settings) -> dict[str, Any]:
+    """schema.org ``Person`` of the author: his own website and his GitHub profile."""
+    return {
+        "@type": "Person",
+        "@id": _node_id(settings, "author"),
+        "name": AUTHOR_NAME,
+        "url": AUTHOR_URL,
+        "sameAs": [AUTHOR_GITHUB, AUTHOR_URL],
+    }
+
+
+def website_reference(settings: Settings) -> dict[str, Any]:
+    """The site's ``WebSite`` node with its name and address only, for a page other than the
+    home page whose nodes point to it (search engines resolve ``@id`` within one page)."""
+    data: dict[str, Any] = {"@type": "WebSite", "@id": _node_id(settings, "website"), "name": "CiteProof"}
+    if settings.origin:
+        data["url"] = f"{settings.origin}/"
+    return data
+
+
+#: The pages described as articles in their structured data: the guides and the accuracy page.
+ARTICLE_PAGES: Final = frozenset(
+    {
+        "fake-references.html",
+        "check-dois.html",
+        "retracted-references.html",
+        "latex-pdf-references.html",
+        "bibtex-duplicates.html",
+        "accuracy.html",
+    }
+)
+
+
+def article_graph(settings: Settings, page: Page, headline: str) -> list[dict[str, Any]]:
+    """schema.org ``TechArticle`` of a guide (with a domain only): its heading, description,
+    author, the date of the last commit that changed it (when known), the program it is about
+    and the site it belongs to. The site and the author it refers to are defined on the same
+    page (search engines resolve ``@id`` within one page). No ratings, reviews or step markup."""
+    url = page_url(settings, page.file)
+    article: dict[str, Any] = {
+        "@type": "TechArticle",
+        "@id": f"{url}#article",
+        "headline": headline,
+        "description": page.description,
+        "url": url,
+        "mainEntityOfPage": url,
+        "inLanguage": "en",
+        "author": {"@id": _node_id(settings, "author")},
+        "publisher": {"@id": _node_id(settings, "author")},
+        # the program, by name and address only: its full description (with its type) is the
+        # home page's, so a guide adds no second, partial software entry for search engines
+        "about": {"@id": _node_id(settings, "software"), "name": "CiteProof", "url": f"{settings.origin}/"},
+        "isPartOf": {"@id": _node_id(settings, "website")},
+    }
+    day = dict(settings.page_dates).get(page.file)
+    if day is not None:
+        article["dateModified"] = day
+    return [article, website_reference(settings), author_person(settings)]
+
+
+def software_application(settings: Settings, root: Path = REPO) -> dict[str, Any]:
+    """schema.org ``SoftwareApplication`` for the home page. There are no ratings or reviews
+    to cite, so the node carries none (a test keeps it that way)."""
     data: dict[str, Any] = {
-        "@context": "https://schema.org",
         "@type": "SoftwareApplication",
+        "@id": _node_id(settings, "software"),
         "name": "CiteProof",
-        "description": description,
+        "description": SITE_SUMMARY,
         "applicationCategory": "EducationalApplication",
         "applicationSubCategory": "Reference and citation checker",
         "operatingSystem": "Windows, macOS, Linux, web browser",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "author": {"@id": _node_id(settings, "author")},
+        "keywords": ", ".join(KEYWORDS),
         "featureList": [
             "Checks BibTeX, LaTeX (.tex, .aux, .bcf, .bbl) and PDF reference lists",
             "Verifies references against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic "
@@ -1399,17 +1716,103 @@ def software_application(settings: Settings, description: str) -> dict[str, Any]
             "Proposes BibTeX corrections backed by registry records",
             "Rule-based and deterministic, with no AI or machine learning",
         ],
+        "sameAs": [PYPI_URL],
     }
     version = release_version(citeproof.__version__)
     if version is not None:
         data["softwareVersion"] = version
+        cited = citation_release(root)
+        if cited is not None and cited[0] == version:
+            data["datePublished"] = cited[1]
     if settings.origin:
         data["url"] = f"{settings.origin}/"
         data["image"] = f"{settings.origin}/{SOCIAL_IMAGE}"
+        data["installUrl"] = f"{settings.origin}/quick-start.html"
+        data["softwareHelp"] = {"@type": "CreativeWork", "url": f"{settings.origin}/quick-start.html"}
     if settings.repository is not None:
         data["downloadUrl"] = settings.repository.releases
-        data["sameAs"] = [settings.repository.url]
+        data["sameAs"] = [settings.repository.url, PYPI_URL]
+        if version is not None:
+            data["releaseNotes"] = f"{settings.repository.url}/releases/tag/v{version}"
     return data
+
+
+def home_graph(settings: Settings, root: Path = REPO) -> list[dict[str, Any]]:
+    """The nodes of the home page: the website, the program, its source code and its author,
+    linked by ``@id``."""
+    website: dict[str, Any] = {
+        "@type": "WebSite",
+        "@id": _node_id(settings, "website"),
+        "name": "CiteProof",
+        "alternateName": "CiteProof reference checker",
+        "description": SITE_SUMMARY,
+        "inLanguage": "en",
+        "publisher": {"@id": _node_id(settings, "author")},
+        "about": {"@id": _node_id(settings, "software")},
+    }
+    if settings.origin:
+        website["url"] = f"{settings.origin}/"
+    nodes = [website, software_application(settings, root)]
+    if settings.repository is not None:
+        nodes.append(
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": _node_id(settings, "source"),
+                "name": "CiteProof source code",
+                "codeRepository": settings.repository.url,
+                "programmingLanguage": "Python",
+                "license": "https://opensource.org/licenses/MIT",
+                "author": {"@id": _node_id(settings, "author")},
+                "targetProduct": {"@id": _node_id(settings, "software")},
+            }
+        )
+    nodes.append(author_person(settings))
+    return nodes
+
+
+def breadcrumb_list(items: Sequence[tuple[str, str]]) -> dict[str, Any]:
+    """schema.org ``BreadcrumbList`` from (name, absolute address) pairs, as the page shows them."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": name, "item": url}
+            for n, (name, url) in enumerate(items, start=1)
+        ],
+    }
+
+
+def graph(nodes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """One JSON-LD document holding ``nodes``."""
+    return {"@context": "https://schema.org", "@graph": list(nodes)}
+
+
+_BREADCRUMBS: Final = re.compile(r'<nav class="breadcrumbs" aria-label="Breadcrumb">(.*?)</nav>', re.S)
+_CRUMB: Final = re.compile(r'<li><a href="([^"]*)"[^>]*>(.*?)</a></li>', re.S)
+
+
+def page_breadcrumbs(text: str, settings: Settings, page_file: str) -> tuple[tuple[str, str], ...]:
+    """(name, absolute address) of each visible breadcrumb of a rendered page; nothing without
+    a domain or without breadcrumbs."""
+    found = _BREADCRUMBS.search(text)
+    if settings.origin is None or found is None:
+        return ()
+    out = []
+    for href, label in _CRUMB.findall(found.group(1)):
+        name = " ".join(html.unescape(re.sub(r"<[^>]+>", "", label)).split())
+        if href in {"./", ""} or href == f"{settings.origin}/":
+            url = f"{settings.origin}/"
+        else:
+            url = page_url(settings, page_file if href == page_file else href) or ""
+        out.append((name, url))
+    return tuple(out)
+
+
+def insert_json_ld(text: str, data: Mapping[str, Any]) -> str:
+    """``text`` with one structured-data block added at the end of its head."""
+    if text.count(_HEAD_END) != 1:
+        raise SiteError("a page has no single </head> for its structured data")
+    block = f'<script type="application/ld+json">{json_ld(data)}</script>\n'
+    return text.replace(_HEAD_END, block + _HEAD_END, 1)
 
 
 _FAQ_BLOCKS: Final = frozenset({"p", "li", "pre", "h3", "h4", "ul", "ol", "blockquote"})
@@ -1491,7 +1894,6 @@ def faq_items(body: str) -> tuple[tuple[str, str], ...]:
 def faq_page(items: Sequence[tuple[str, str]]) -> dict[str, Any]:
     """schema.org ``FAQPage`` for the FAQ."""
     return {
-        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
@@ -1516,6 +1918,8 @@ def _context(settings: Settings) -> dict[str, Any]:
         "browser_href": "browser/",
         "csp": content_security_policy(settings),
         "pages": tuple((p.file, p.label) for p in PAGES if p.label is not None),
+        "footer_pages": tuple((p.file, p.footer) for p in PAGES if p.footer is not None),
+        "evaluation_url": settings.repository.evaluation if settings.repository else None,
         "counting": settings.count_endpoint is not None,
         "count_endpoint": settings.count_endpoint,
         "count_script": COUNT_SCRIPT,
@@ -1528,6 +1932,12 @@ def _context(settings: Settings) -> dict[str, Any]:
         "noindex": False,
         "structured_data": None,
         "inline_css": None,
+        "theme_color": THEME_COLOR,
+        "preload_font": PRELOAD_FONT,
+        "web_manifest": WEB_MANIFEST,
+        "touch_icon": ICONS[0][0],
+        "author_name": AUTHOR_NAME,
+        "markdown_href": None,
     }
 
 
@@ -1535,15 +1945,27 @@ def _page_context(base: Mapping[str, Any], settings: Settings, page: Page) -> di
     context = dict(base)
     context.update(
         current=page.file,
+        nav_current=nav_item(page),
         page_title=page.title,
         head_title=page.title,
         description=page.description,
         canonical=page_url(settings, page.file),
         kicker=KICKERS.get(page.file, ""),
+        markdown_href=markdown_copy(page.file) if page.file != NOT_FOUND.file else None,
     )
     if page.file != "index.html":
         context["site_verification"] = ()
     return context
+
+
+def nav_item(page: Page) -> str:
+    """The file of the bar item marked as current on ``page``: the page itself, or for a page
+    of a group (the guides) the page that carries the group's label in the bar."""
+    if page.group is not None:
+        for listed in PAGES:
+            if listed.label == page.group:
+                return listed.file
+    return page.file
 
 
 def page_for(settings: Settings, page: Page) -> Page:
@@ -1565,6 +1987,7 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
         page = page_for(settings, listed)
         context = _page_context(base, settings, page)
         src = page.source
+        nodes: list[dict[str, Any]] = []
         if src.endswith(".md"):
             markdown = env.get_template(f"pages/{src}").render(**context)
             rendered = render_markdown(markdown)
@@ -1576,7 +1999,9 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
                 anchor=rendered.anchor,
             )
             if page.file == "faq.html":
-                context["structured_data"] = json_ld(faq_page(faq_items(rendered.body)))
+                nodes.append(faq_page(faq_items(rendered.body)))
+            if page.file in ARTICLE_PAGES and settings.origin:
+                nodes.extend(article_graph(settings, page, rendered.title))
             text = env.get_template("templates/page.html.j2").render(**context)
         else:
             if src == "rules.html.j2":
@@ -1587,9 +2012,14 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
             elif src == "usage.html.j2":
                 context.update(usage_context(settings, source))
             elif src == "index.html.j2":
-                context["structured_data"] = json_ld(software_application(settings, page.description))
+                nodes.extend(home_graph(settings, (root or source.parent.parent).resolve()))
                 context["example"] = example_run((root or source.parent.parent).resolve())
             text = env.get_template(f"templates/{src}").render(**context)
+        crumbs = page_breadcrumbs(text, settings, page.file)
+        if crumbs:
+            nodes.append(breadcrumb_list(crumbs))
+        if nodes:
+            text = insert_json_ld(text, graph(nodes))
         out[page.file] = _tidy(text).encode("utf-8")
     out[NOT_FOUND.file] = render_not_found(settings, env, base, root or source.parent.parent)
     return out
@@ -1664,35 +2094,469 @@ def _tidy(text: str) -> str:
     return "\n".join(tidy).strip("\n") + "\n"
 
 
+# ----------------------------------------------------------------------------- plain-text copies
+def markdown_copy(file: str) -> str:
+    """The address of a page's Markdown copy: the page's own address with ``.md`` appended
+    (``quick-start.html.md``), as the llms.txt proposal describes."""
+    return f"{file}.md"
+
+
+#: Elements whose content is not part of a page's text: navigation (the breadcrumbs and the
+#: contents lists repeat the headings), forms and controls, drawings, scripts.
+_MD_SKIP: Final = frozenset(
+    {
+        "nav",
+        "details",
+        "script",
+        "style",
+        "svg",
+        "form",
+        "button",
+        "noscript",
+        "template",
+        "select",
+        "textarea",
+    }
+)
+_MD_VOID: Final = frozenset(
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+)
+_MD_BLOCKS: Final = frozenset(
+    {
+        "p",
+        "div",
+        "section",
+        "article",
+        "header",
+        "footer",
+        "aside",
+        "figure",
+        "figcaption",
+        "main",
+        "blockquote",
+    }
+)
+
+
+class _MarkdownWriter(HTMLParser):
+    """The text of a rendered page as Markdown: headings, paragraphs, lists, tables, code and
+    links (made absolute when the site has a domain). Navigation, forms and drawings are left
+    out; text for screen readers is kept, since it completes the visible text."""
+
+    def __init__(self, page: str, base: str | None) -> None:
+        super().__init__(convert_charrefs=True)
+        self.page = page
+        self.base = base
+        self.blocks: list[str] = []
+        self.inline: list[str] = []
+        self._skip = 0
+        self._heading = 0
+        self._pre: list[str] | None = None
+        self._lists: list[list[Any]] = []  # [ordered, counter] per open list
+        self._list_lines: list[str] = []
+        self._item: str | None = None
+        self._links: list[tuple[int, str]] = []
+        self._table: list[list[str]] | None = None
+        self._caption: list[str] | None = None
+        self._row: list[str] | None = None
+        self._cell: list[str] | None = None
+        self._term: str = ""
+        self._dl_lines: list[str] | None = None
+
+    # the buffer that inline text goes to: a table cell, a caption, or the running text
+    @property
+    def _buf(self) -> list[str]:
+        if self._cell is not None:
+            return self._cell
+        if self._caption is not None:
+            return self._caption
+        return self.inline
+
+    def _url(self, href: str) -> str:
+        if _is_external(href) or href.lower().startswith("mailto:"):
+            return href
+        if self.base is None:
+            return href if href and not href.startswith("#") else f"{self.page}{href}"
+        page_address = urllib.parse.urljoin(self.base + "/", self.page if self.page != "index.html" else "")
+        return urllib.parse.urljoin(page_address, href or "./")
+
+    @staticmethod
+    def _collapse(parts: Sequence[str]) -> str:
+        return " ".join("".join(parts).split())
+
+    def _flush(self) -> None:
+        text = self._collapse(self.inline)
+        self.inline = []
+        if text:
+            self.blocks.append(text)
+
+    def _emit_item(self) -> None:
+        if self._item is None:
+            return
+        text = self._collapse(self.inline)
+        self.inline = []
+        if text:
+            self._list_lines.append(self._item + text)
+        self._item = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {k: (v or "") for k, v in attrs}
+        if self._skip:
+            if tag not in _MD_VOID:
+                self._skip += 1
+            return
+        if tag in _MD_SKIP or values.get("aria-hidden") == "true" or "hidden" in values:
+            if tag not in _MD_VOID:
+                self._skip = 1
+            return
+        if self._pre is not None:
+            return
+        in_cell = self._cell is not None
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and not in_cell:
+            self._emit_item()
+            self._flush()
+            self._heading = int(tag[1])
+        elif tag == "pre":
+            self._flush()
+            self._pre = []
+        elif tag in {"ul", "ol"} and not in_cell:
+            if not self._lists:
+                self._flush()
+            self._emit_item()
+            self._lists.append([tag == "ol", 0])
+        elif tag == "li":
+            if in_cell:
+                if self._collapse(self._cell or []):
+                    self._buf.append("; ")
+                return
+            self._emit_item()
+            if self._lists:
+                kind = self._lists[-1]
+                kind[1] += 1
+                marker = f"{kind[1]}. " if kind[0] else "- "
+                self._item = "  " * (len(self._lists) - 1) + marker
+        elif tag == "table":
+            self._emit_item()
+            self._flush()
+            self._table = []
+        elif tag == "caption" and self._table is not None:
+            self._caption = []
+        elif tag == "tr" and self._table is not None:
+            self._row = []
+        elif tag in {"td", "th"} and self._row is not None:
+            self._cell = []
+        elif tag == "dl":
+            self._flush()
+            self._dl_lines = []
+        elif tag in {"dt", "dd"}:
+            self.inline = []
+        elif tag == "code":
+            self._buf.append("`")
+        elif tag in {"strong", "b"}:
+            self._buf.append("**")
+        elif tag in {"em", "i"}:
+            self._buf.append("*")
+        elif tag == "a":
+            buf = self._buf
+            self._links.append((len(buf), values.get("href", "")))
+        elif tag in {"br", "span"}:
+            # spans are often set apart by the stylesheet (a figure and its label, a note
+            # under a list); a space keeps their words apart, and runs of spaces collapse
+            self._buf.append(" ")
+        elif tag in {"ul", "ol"}:
+            self._buf.append(" ")
+        elif tag == "img":
+            self._buf.append(values.get("alt", ""))
+        elif tag == "hr":
+            self._flush()
+            self.blocks.append("---")
+        elif tag in _MD_BLOCKS:
+            if in_cell:
+                self._buf.append(" ")
+            elif self._item is not None:
+                self.inline.append(" ")
+            else:
+                self._flush()
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._skip:
+            self._skip -= 1
+            return
+        if self._pre is not None:
+            if tag == "pre":
+                code = "".join(self._pre).strip("\n")
+                self.blocks.append(f"```\n{code}\n```")
+                self._pre = None
+            return
+        in_cell = self._cell is not None
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and self._heading and not in_cell:
+            text = self._collapse(self.inline)
+            self.inline = []
+            if text:
+                self.blocks.append("#" * self._heading + " " + text)
+            self._heading = 0
+        elif tag in {"ul", "ol"} and not in_cell and self._lists:
+            self._emit_item()
+            self._lists.pop()
+            if not self._lists and self._list_lines:
+                self.blocks.append("\n".join(self._list_lines))
+                self._list_lines = []
+        elif tag == "li" and not in_cell:
+            self._emit_item()
+        elif tag in {"ul", "ol"} and in_cell:
+            self._buf.append(" ")
+        elif tag in {"td", "th"} and self._row is not None and self._cell is not None:
+            self._row.append(self._collapse(self._cell).replace("|", "\\|"))
+            self._cell = None
+        elif tag == "tr" and self._table is not None and self._row is not None:
+            if any(self._row):
+                self._table.append(self._row)
+            self._row = None
+        elif tag == "caption" and self._caption is not None:
+            text = self._collapse(self._caption)
+            self._caption = None
+            if text:
+                self.blocks.append(text)
+        elif tag == "table" and self._table is not None:
+            rows, self._table = self._table, None
+            if rows:
+                width = max(len(r) for r in rows)
+                rows = [r + [""] * (width - len(r)) for r in rows]
+                lines = ["| " + " | ".join(rows[0]) + " |", "|" + " --- |" * width]
+                lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+                self.blocks.append("\n".join(lines))
+        elif tag == "dt" and self._dl_lines is not None:
+            self._term = self._collapse(self.inline)
+            self.inline = []
+        elif tag == "dd" and self._dl_lines is not None:
+            text = self._collapse(self.inline)
+            self.inline = []
+            self._dl_lines.append(f"- **{self._term}**: {text}" if self._term else f"- {text}")
+            self._term = ""
+        elif tag == "dl" and self._dl_lines is not None:
+            if self._dl_lines:
+                self.blocks.append("\n".join(self._dl_lines))
+            self._dl_lines = None
+        elif tag == "code":
+            self._buf.append("`")
+        elif tag in {"strong", "b"}:
+            self._buf.append("**")
+        elif tag in {"em", "i"}:
+            self._buf.append("*")
+        elif tag == "a" and self._links:
+            start, href = self._links.pop()
+            buf = self._buf
+            text = self._collapse(buf[start:])
+            del buf[start:]
+            buf.append(f"[{text}]({self._url(href)})" if text and href else text)
+        elif tag in _MD_BLOCKS and not in_cell and self._item is None and self._dl_lines is None:
+            self._flush()
+
+    def handle_data(self, data: str) -> None:
+        if self._skip:
+            return
+        if self._pre is not None:
+            self._pre.append(data)
+            return
+        if self._table is not None and self._cell is None and self._caption is None:
+            return  # white space between rows and cells
+        self._buf.append(re.sub(r"\s+", " ", data))
+
+    def markdown(self) -> str:
+        self._emit_item()
+        if self._list_lines:
+            self.blocks.append("\n".join(self._list_lines))
+        self._flush()
+        return "\n\n".join(self.blocks).strip() + "\n"
+
+
+def page_markdown(text: str, page: str, origin: str | None) -> str:
+    """The main content of a rendered page as Markdown, ending with the page's address."""
+    _, sep, rest = text.partition('<main id="main" tabindex="-1">')
+    if not sep or "</main>" not in rest:
+        raise SiteError(f"{page}: no <main> element to copy as Markdown")
+    writer = _MarkdownWriter(page, origin)
+    writer.feed(rest.split("</main>", 1)[0])
+    writer.close()
+    body = writer.markdown()
+    if origin is None:
+        return body
+    return body + f"\nWeb page: {origin}/{'' if page == 'index.html' else page}\n"
+
+
+#: Pages listed under "Optional" in llms.txt: about the project, not about checking references.
+LLMS_OPTIONAL: Final = frozenset({"usage.html", "deployment.html"})
+
+
+def _llms_head(settings: Settings, providers: Sequence[ProviderRow]) -> list[str]:
+    registries = [p.title for p in providers if p.hosts]
+    version = release_version(citeproof.__version__)
+    facts = (
+        "It is released under the MIT licence. It is deterministic and rule-based: "
+        "it uses no AI or machine learning at runtime, and the same files, settings and recorded "
+        "evidence always give the same result. It reads BibTeX files, LaTeX sources (.tex, .aux, "
+        ".bcf, .bbl) and PDFs, and checks each reference against "
+        + ", ".join(registries[:-1])
+        + f" and {registries[-1]}."
+    )
+    editions = (
+        "It runs in a web browser (your files are not uploaded), as a desktop app for Windows, macOS and "
+        "Linux, as a Docker image, and as a Python package with a command line, a REST API and a "
+        "local web interface."
+    )
+    if version:
+        editions += f" Current version: {version}."
+    return ["# CiteProof", "", f"> {SITE_SUMMARY}", "", facts, "", editions]
+
+
+def _abs(settings: Settings, path: str) -> str:
+    return f"{settings.origin}/{path}" if settings.origin else path
+
+
+def llms_txt(settings: Settings, pages: Mapping[str, bytes], providers: Sequence[ProviderRow]) -> bytes:
+    """``/llms.txt``: a short plain summary of the site with links to the Markdown copy of
+    every page (https://llmstxt.org/). Every line comes from the site's own sources."""
+    lines = _llms_head(settings, providers)
+    shown = [page_for(settings, p) for p in PAGES if p.file in pages]
+    docs = [p for p in shown if p.file not in LLMS_OPTIONAL]
+    optional = [p for p in shown if p.file in LLMS_OPTIONAL]
+
+    def entry(page: Page) -> str:
+        name = "Home page" if page.file == "index.html" else page.title.removesuffix(" | CiteProof")
+        return f"- [{name}]({_abs(settings, markdown_copy(page.file))}): {page.description}"
+
+    lines += ["", "## Docs", "", *(entry(p) for p in docs)]
+    run = []
+    if settings.browser_dir is not None:
+        run.append(
+            f"- [Browser edition]({_abs(settings, 'browser/')}): checks references inside the "
+            "browser (WebAssembly); the files are not uploaded."
+        )
+    if settings.repository is not None:
+        run.append(
+            f"- [Desktop app and release files]({settings.repository.releases}): Windows, macOS and Linux."
+        )
+        version = release_version(citeproof.__version__)
+        image = f"{settings.repository.image}:{version}" if version else settings.repository.image
+        run.append(f"- Docker image: `{image}`.")
+    run.append(f"- [Python package on PyPI]({PYPI_URL}): `pipx install {PYPI_PACKAGE}`.")
+    lines += ["", "## Run it", "", *run]
+    if settings.repository is not None:
+        repo = settings.repository.url
+        lines += [
+            "",
+            "## Source",
+            "",
+            f"- [Source code]({repo}): MIT licence.",
+            f"- [Evaluation]({repo}/blob/main/EVALUATION.md): how the accuracy was measured.",
+            f"- [Citation file]({repo}/blob/main/{CITATION_FILE}): how to cite CiteProof.",
+        ]
+    lines += ["", "## Optional", "", *(entry(p) for p in optional)]
+    lines.append(
+        f"- [All pages in one file]({_abs(settings, 'llms-full.txt')}): every page above as Markdown."
+    )
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def llms_full_txt(settings: Settings, copies: Mapping[str, str], providers: Sequence[ProviderRow]) -> bytes:
+    """``/llms-full.txt``: the summary of llms.txt followed by every page's Markdown copy."""
+    parts = ["\n".join(_llms_head(settings, providers)) + "\n"]
+    parts += [copies[p.file] for p in PAGES if p.file in copies]
+    return "\n---\n\n".join(parts).encode("utf-8")
+
+
+def plain_text_files(settings: Settings, pages: Mapping[str, bytes]) -> dict[str, bytes]:
+    """The Markdown copy of every listed page, llms.txt and llms-full.txt."""
+    copies = {
+        p.file: page_markdown(pages[p.file].decode("utf-8"), p.file, settings.origin)
+        for p in PAGES
+        if p.file in pages
+    }
+    providers = provider_rows()
+    out = {markdown_copy(f): text.encode("utf-8") for f, text in copies.items()}
+    out["llms.txt"] = llms_txt(settings, pages, providers)
+    out["llms-full.txt"] = llms_full_txt(settings, copies, providers)
+    return out
+
+
+# ----------------------------------------------------------------------------- crawler files
 def robots_txt(settings: Settings) -> bytes:
-    """Every page may be indexed; the sitemap is named when the site has a domain."""
-    lines = ["# CiteProof website: every page may be indexed.", "User-agent: *", "Allow: /"]
+    """Every page may be crawled and indexed by every crawler, search engines and answer
+    engines alike: one group for all of them, with nothing disallowed. The sitemap is named
+    when the site has a domain."""
+    lines = [
+        "# CiteProof website: every page may be crawled and indexed by every crawler.",
+        "User-agent: *",
+        "Allow: /",
+    ]
     if settings.origin:
-        lines.append(f"Sitemap: {settings.origin}/sitemap.xml")
+        lines += ["", f"Sitemap: {settings.origin}/sitemap.xml"]
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
 def sitemap_xml(settings: Settings) -> bytes | None:
-    """The sitemap (absolute addresses, so only with a domain); no dates, which would only
-    say when the site was last built."""
+    """The sitemap (absolute addresses, so only with a domain). ``lastmod`` is the date of the
+    last commit that changed a page's sources (:attr:`Settings.page_dates`), never the build
+    time, so the same commit always gives the same sitemap."""
     if settings.origin is None:
         return None
-    urls = [page_url(settings, p.file) for p in PAGES]
+    dates = dict(settings.page_dates)
+    entries = [(page_url(settings, p.file), dates.get(p.file)) for p in PAGES]
     if settings.browser_dir is not None:
-        urls.append(f"{settings.origin}/browser/")
+        entries.append((f"{settings.origin}/browser/", dates.get("browser/")))
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    lines += [f"<url><loc>{html.escape(u or '')}</loc></url>" for u in urls]
+    for url, day in entries:
+        lastmod = f"<lastmod>{day}</lastmod>" if day else ""
+        lines.append(f"<url><loc>{html.escape(url or '')}</loc>{lastmod}</url>")
     lines.append("</urlset>")
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
+def web_manifest() -> bytes:
+    """The web app manifest: the name, the colours and the icons."""
+    data = {
+        "name": "CiteProof reference checker",
+        "short_name": "CiteProof",
+        "description": SITE_SUMMARY,
+        "lang": "en",
+        "start_url": "./",
+        "scope": "./",
+        "display": "browser",
+        "background_color": "#ffffff",
+        "theme_color": THEME_COLOR,
+        "icons": [
+            *({"src": path, "sizes": f"{size}x{size}", "type": "image/png"} for path, size in ICONS[1:]),
+            {"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+        ],
+    }
+    return (json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def humans_txt(settings: Settings) -> bytes:
+    """``/humans.txt``: who makes CiteProof (no e-mail address)."""
+    lines = [
+        "/* TEAM */",
+        f"Author: {AUTHOR_NAME}",
+        f"Website: {AUTHOR_URL}",
+        f"GitHub: {AUTHOR_GITHUB}",
+        "",
+        "/* SITE */",
+        "Software: CiteProof" + (f" {v}" if (v := release_version(citeproof.__version__)) else ""),
+        "Licence: MIT",
+    ]
+    if settings.repository is not None:
+        lines.append(f"Source: {settings.repository.url}")
+    lines += ["Language: English", "Made with love for researchers around the world"]
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
 def static_files(settings: Settings, source: Path, root: Path) -> dict[str, bytes]:
-    """Stylesheets, fonts (with their licences), icon, social picture, the counting script
-    (only when counting is switched on), robots.txt, sitemap.xml and the host files (CNAME,
-    .nojekyll, .htaccess)."""
+    """Stylesheets, fonts (with their licences), icons, social picture, the counting script
+    (only when counting is switched on), robots.txt, sitemap.xml, the web manifest,
+    humans.txt, the IndexNow key and the host files (CNAME, .nojekyll, .htaccess)."""
     out: dict[str, bytes] = {
         "assets/citeproof.css": (root / SHARED_CSS).read_bytes(),
         "assets/fonts.css": (root / FONTS_CSS).read_bytes(),
@@ -1711,7 +2575,10 @@ def static_files(settings: Settings, source: Path, root: Path) -> dict[str, byte
             out[path.name] = path.read_bytes()
     if settings.domain:
         out["CNAME"] = (settings.domain + "\n").encode("ascii")
+        out[f"{INDEXNOW_KEY}.txt"] = INDEXNOW_KEY.encode("ascii")
     out["robots.txt"] = robots_txt(settings)
+    out[WEB_MANIFEST] = web_manifest()
+    out["humans.txt"] = humans_txt(settings)
     sitemap = sitemap_xml(settings)
     if sitemap is not None:
         out["sitemap.xml"] = sitemap
@@ -1823,9 +2690,47 @@ def add_browser_metadata(files: dict[str, bytes], settings: Settings) -> None:
     tags += [
         f'<meta name="twitter:image" content="{esc(image)}">',
         f'<meta name="twitter:image:alt" content="{esc(SOCIAL_IMAGE_ALT)}">',
+        f'<meta name="theme-color" content="{THEME_COLOR}">',
+        f'<link rel="apple-touch-icon" href="../{ICONS[0][0]}">',
+        f'<link rel="manifest" href="../{WEB_MANIFEST}">',
     ]
     page = page.replace(_HEAD_END, "\n".join(tags) + "\n" + _HEAD_END, 1)
+    page = insert_json_ld(
+        page,
+        graph(
+            [
+                browser_application(settings, html.unescape(description.group(1)) if description else ""),
+                website_reference(settings),
+                author_person(settings),
+                breadcrumb_list((("Home", f"{settings.origin}/"), ("Browser edition", url))),
+            ]
+        ),
+    )
     _replace_page(files, page)
+
+
+def browser_application(settings: Settings, description: str) -> dict[str, Any]:
+    """schema.org ``WebApplication`` for the browser edition, part of the site's program."""
+    data: dict[str, Any] = {
+        "@type": "WebApplication",
+        "@id": f"{settings.origin}/browser/#app",
+        "name": "CiteProof browser edition",
+        "url": f"{settings.origin}/browser/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "author": {"@id": _node_id(settings, "author")},
+        "isPartOf": {"@id": _node_id(settings, "website")},
+    }
+    if description:
+        data["description"] = description
+    version = release_version(citeproof.__version__)
+    if version is not None:
+        data["softwareVersion"] = version
+    return data
 
 
 def bundle_files(settings: Settings, *, root: Path = REPO) -> dict[str, bytes]:
@@ -1833,7 +2738,9 @@ def bundle_files(settings: Settings, *, root: Path = REPO) -> dict[str, bytes]:
     source = root / SOURCE
     files: dict[str, bytes] = {}
     files.update(static_files(settings, source, root))
-    files.update(render_pages(settings, source, root))
+    pages = render_pages(settings, source, root)
+    files.update(pages)
+    files.update(plain_text_files(settings, pages))
     browser = _browser_files(settings)
     clash = sorted(set(browser) & set(files))
     if clash:
@@ -1932,6 +2839,62 @@ def make_social_image(root: Path = REPO, *, browser: str | None = None) -> Path:
     indexed.save(buffer, format="PNG", optimize=True)
     target.write_bytes(buffer.getvalue())
     return target
+
+
+_ICON_PAGE: Final = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html, body {{ margin: 0; padding: 0; overflow: hidden; background: #ffffff; }}
+svg {{ display: block; width: {size}px; height: {size}px; }}
+</style></head><body>{svg}</body></html>
+"""
+
+
+def make_icons(root: Path = REPO, *, browser: str | None = None) -> list[Path]:
+    """Draw the PNG icons of :data:`ICONS` from ``assets/favicon.svg`` with a headless Chrome
+    or Chromium (one drawing at the largest size, scaled down), stored without metadata."""
+    from PIL import Image  # only this maintenance command needs Pillow
+
+    tool = browser or next((t for t in map(shutil.which, SOCIAL_IMAGE_BROWSERS) if t), None)
+    if tool is None:
+        raise SiteError("drawing the icons needs Chrome or Chromium on the PATH")
+    size = max(s for _, s in ICONS)
+    svg = (root / SOURCE / "assets" / "favicon.svg").read_text(encoding="utf-8")
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "icon.html"
+        page.write_text(_ICON_PAGE.format(svg=svg, size=size), encoding="utf-8")
+        raw = Path(tmp) / "raw.png"
+        subprocess.run(  # noqa: S603 (fixed arguments)
+            [
+                tool,
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--no-first-run",
+                "--hide-scrollbars",
+                "--force-device-scale-factor=1",
+                f"--user-data-dir={Path(tmp) / 'profile'}",
+                f"--window-size={size},{size}",
+                f"--screenshot={raw}",
+                page.as_uri(),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=120,
+            env={"HOME": tmp, "PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8"},
+        )
+        with Image.open(raw) as img:
+            full = img.convert("RGB")
+    if full.size != (size, size):
+        raise SiteError(f"the icon drawing is {full.size}, expected {(size, size)}")
+    written = []
+    for rel, side in ICONS:
+        icon = full if side == size else full.resize((side, side), Image.Resampling.LANCZOS)
+        buffer = io.BytesIO()
+        icon.save(buffer, format="PNG", optimize=True)
+        target = root / SOURCE / rel
+        target.write_bytes(buffer.getvalue())
+        written.append(target)
+    return written
 
 
 # ----------------------------------------------------------------------------- link checker
@@ -2226,6 +3189,9 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--social-image", action="store_true", help=f"redraw {SOCIAL_IMAGE} from its SVG source and exit"
     )
+    parser.add_argument(
+        "--icons", action="store_true", help="redraw the PNG icons from assets/favicon.svg and exit"
+    )
     return parser.parse_args(argv)
 
 
@@ -2257,6 +3223,10 @@ def main(
     try:
         if args.social_image:
             print(f"wrote {make_social_image()}")
+            return 0
+        if args.icons:
+            for path in make_icons():
+                print(f"wrote {path}")
             return 0
         if args.check_only:
             problems = check_bundle(read_bundle(out))

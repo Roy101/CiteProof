@@ -47,6 +47,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # the whole history: the sitemap dates each page by the last commit that changed
+          # its sources (a shallow clone gives no dates)
+          fetch-depth: 0
       - name: Set up uv and Python 3.12
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -118,3 +121,81 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  indexnow:
+    # Tells the search engines that take part in IndexNow (among them Bing, Yandex, Seznam
+    # and Naver) about the pages a push to main changed, after its deployment: the sitemap
+    # addresses whose lastmod is the day of the pushed commit (a manual run submits them all).
+    # The daily run, which only refreshes the usage numbers, submits nothing. A failed
+    # submission never fails the deployment.
+    name: Submit the pages to IndexNow
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions: {}
+    env:
+      # public by design: the site serves it as /<key>.txt (INDEXNOW_KEY in scripts/build_site.py)
+      INDEXNOW_KEY: "60aa1054c63ef860e23595154c43f0e6"
+      SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+      # the pushed commit's time (empty for a manual run)
+      HEAD_TIME: ${{ github.event.head_commit.timestamp }}
+    steps:
+      - name: Submit the changed pages' addresses
+        shell: bash
+        run: |
+          host="${SITE_DOMAIN:-citeproof.palashroy.me}"
+          if [ "$host" = "none" ]; then
+            echo "The site has no domain of its own: nothing to submit."
+            exit 0
+          fi
+          base="https://$host"
+          # wait until the new deployment serves the key file
+          code=000
+          for _ in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$base/$INDEXNOW_KEY.txt" || true)
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          if [ "$code" != "200" ]; then
+            echo "::warning::$base/$INDEXNOW_KEY.txt is not served (HTTP $code); nothing submitted"
+            exit 0
+          fi
+          if ! curl -sf "$base/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"; then
+            echo "::warning::$base/sitemap.xml could not be read; nothing submitted"
+            exit 0
+          fi
+          python3 - "$host" "$INDEXNOW_KEY" "$RUNNER_TEMP/sitemap.xml" "$HEAD_TIME" \
+            > "$RUNNER_TEMP/indexnow.json" <<'PY' || true
+          import datetime, html, json, re, sys
+          host, key, path, head = sys.argv[1:5]
+          with open(path, encoding="utf-8") as handle:
+              entries = re.findall(
+                  r"<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", handle.read()
+              )
+          day = None
+          if head:
+              when = datetime.datetime.fromisoformat(head.replace("Z", "+00:00"))
+              day = when.astimezone(datetime.timezone.utc).date().isoformat()
+          urls = [
+              html.unescape(loc)
+              for loc, lastmod in entries
+              if loc.startswith(f"https://{host}/") and (day is None or lastmod == day)
+          ]
+          if urls:
+              key_url = f"https://{host}/{key}.txt"
+              print(json.dumps({"host": host, "key": key, "keyLocation": key_url, "urlList": urls}))
+          PY
+          if [ ! -s "$RUNNER_TEMP/indexnow.json" ]; then
+            echo "No page changed on the day of this commit: nothing submitted."
+            exit 0
+          fi
+          code=$(curl -s -o "$RUNNER_TEMP/indexnow-answer.txt" -w '%{http_code}' -X POST \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary "@$RUNNER_TEMP/indexnow.json" https://api.indexnow.org/indexnow || true)
+          echo "IndexNow answered HTTP $code"
+          case "$code" in
+            200|202) ;;
+            *) echo "::warning::IndexNow did not accept the submission (HTTP $code)" ;;
+          esac
