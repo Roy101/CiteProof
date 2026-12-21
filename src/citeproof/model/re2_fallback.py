@@ -62,8 +62,15 @@ MAX_REPEAT: Final = 1000
 _RUNE_MAX: Final = 0x10FFFF
 
 
+@cache
 def load_re2() -> Any:
-    """The ``re2`` module of google-re2, or this module when google-re2 cannot be imported."""
+    """The ``re2`` module of google-re2, or this module when google-re2 cannot be imported.
+
+    The choice is made once per process, so every caller compiles with the same engine and
+    passes it that engine's ``Options``. In some frozen builds google-re2's extension cannot be
+    imported at first and becomes importable once other libraries have loaded their DLLs;
+    without the cache, modules imported at different times would mix the two engines.
+    """
     try:
         import re2
     except ImportError:

@@ -305,12 +305,20 @@ def test_differential_sweep(seed: int) -> None:
 
 
 # ----------------------------------------------------------------------------- loading
-def test_load_re2_prefers_google_re2() -> None:
+@pytest.fixture
+def fresh_choice() -> Iterator[None]:
+    """Let a test decide the engine again, and restore the process-wide choice afterwards."""
+    fb.load_re2.cache_clear()
+    yield
+    fb.load_re2.cache_clear()
+
+
+def test_load_re2_prefers_google_re2(fresh_choice: None) -> None:
     assert fb.load_re2() is re2
     assert fb.engine_name(re2) == "google-re2"
 
 
-def test_load_re2_falls_back_without_google_re2(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_load_re2_falls_back_without_google_re2(monkeypatch: pytest.MonkeyPatch, fresh_choice: None) -> None:
     real_import = builtins.__import__
 
     def blocked(name: str, *args: Any, **kwargs: Any) -> Any:
@@ -322,3 +330,24 @@ def test_load_re2_falls_back_without_google_re2(monkeypatch: pytest.MonkeyPatch)
     module = fb.load_re2()
     assert module is fb
     assert fb.engine_name(module) == fb.ENGINE_NAME
+
+
+def test_load_re2_keeps_its_first_choice(monkeypatch: pytest.MonkeyPatch, fresh_choice: None) -> None:
+    # google-re2 not importable at first (a frozen build before its DLLs are found), importable later:
+    # every caller must still get the engine chosen first, so options and compile never mix.
+    real_import = builtins.__import__
+    blocked_once = {"done": False}
+
+    def flaky(name: str, *args: Any, **kwargs: Any) -> Any:
+        if name == "re2" and not blocked_once["done"]:
+            blocked_once["done"] = True
+            raise ImportError("DLL load failed")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", flaky)
+    first = fb.load_re2()
+    second = fb.load_re2()
+    assert first is fb
+    assert second is first
+    compiled = second.compile(r"a+b", second.Options())
+    assert compiled.search("xaab") is not None
