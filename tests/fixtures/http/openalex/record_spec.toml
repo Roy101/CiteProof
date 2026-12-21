@@ -54,7 +54,7 @@ call = "search"
 title = "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
 title_confidence = "high"
 expect = "found"
-note = "title.search with include_pulled=true: the retracted work itself is among the hits only because pulled works are included (note 03 section 1.5). Commas become spaces in the filter value."
+note = "title.search with include_pulled=true: the retracted work itself is among the hits only because pulled works are included (docs/research/03 section 1.5). Commas become spaces in the filter value."
 
 [[case]]
 name = "search_not_found"
@@ -64,7 +64,7 @@ title = "Quantum gradient flows for hyperbolic sheaf transformers in marine phen
 title_confidence = "high"
 expect = "not_found"
 not_found_rule = "openalex.search_no_results@1"
-note = "Fabricated title: meta.count 0 and an empty results list (note 03 section 1.4)."
+note = "Fabricated title: meta.count 0 and an empty results list (docs/research/03 section 1.4)."
 
 [[case]]
 name = "rate_limited"
@@ -109,7 +109,7 @@ expect = "unavailable"
 reason = "anti_bot"
 derive_from = "found"
 answers = [{ status = 202, headers = [["content-type", "text/html; charset=utf-8"]], body = "<!doctype html><html><head><title>Making sure you&#39;re not a bot!</title></head><body><p>Please wait a moment while we ensure the security of your connection.</p></body></html>" }]
-note = "HTTP 202 challenge page in the shape observed for DBLP (note 04 section 1.1); OpenAlex has not been seen to send one, but any 202 challenge must be UNAVAILABLE(anti_bot) and never parsed."
+note = "HTTP 202 challenge page in the shape observed for DBLP (docs/research/04 section 1.1); OpenAlex has not been seen to send one, but any 202 challenge must be UNAVAILABLE(anti_bot) and never parsed."
 
 [[case]]
 name = "schema_drift"

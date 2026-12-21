@@ -202,6 +202,28 @@ def test_serve_in_a_container_names_the_published_address(
     assert "paper-box.lan" in rec.calls[1][0].state.settings.allowed_hosts
 
 
+def test_serve_in_a_container_behind_an_https_proxy_names_the_public_address(
+    tmp_path: Path, env: dict[str, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The hosted server (deploy/docker-run.sh) prints its public address, not the advice for
+    a container on someone's own computer."""
+    pytest.importorskip("fastapi")
+    rec = _Recorder()
+    monkeypatch.setattr(serve_cmd, "run_server", rec)
+    monkeypatch.chdir(tmp_path)
+    container = {**env, "CITEPROOF_IN_CONTAINER": "1", "CITEPROOF_ALLOWED_HOSTS": "localhost,127.0.0.1,[::1]"}
+    args = ["serve", "--host", ALL, "--port", "8000", "--private-sessions", "--session-hours", "2"]
+    result = invoke(
+        [*args, "--allowed-host", "citeproof.usask.ca", "--secure-cookies", "--workspace", str(tmp_path)],
+        container,
+    )
+    assert result.exit_code == 0, result.output
+    assert "CiteProof is running for https://citeproof.usask.ca/" in result.stdout
+    assert "Open http://127.0.0.1:<port>/" not in result.stdout
+    assert "listens on every address" not in result.stderr
+    assert "through the HTTPS proxy" in result.stderr
+
+
 def test_serve_usage_errors(tmp_path: Path, env: dict[str, str], monkeypatch: pytest.MonkeyPatch) -> None:
     rec = _Recorder()
     monkeypatch.setattr(serve_cmd, "run_server", rec)

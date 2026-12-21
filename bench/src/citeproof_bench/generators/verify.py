@@ -181,28 +181,39 @@ def reference_identity(r: GoldReference) -> set[str]:
     return keys
 
 
+#: Pool and corpus folders of every benchmark major, in order.
+_EARLIER: Final[tuple[tuple[str, str], ...]] = (("pools", "corpus"), ("pools-v2", "corpus-v2"))
+
+
 def _check_disjoint(
-    data: pathlib.Path, refs: list[GoldReference], works: list[PoolWork], report: VerifyReport
+    data: pathlib.Path,
+    refs: list[GoldReference],
+    works: list[PoolWork],
+    report: VerifyReport,
+    major: int = 2,
 ) -> None:
-    """Benchmark v2: no work of the v2 pools or gold shares an identity with benchmark v1
-    (work id, DOI, arXiv id, DBLP key, PMID, normalized title, related versions)."""
-    v1_pools = load_works(sorted((data / "pools" / "genuine").glob("*.jsonl")))
-    v1: set[str] = set()
-    for w in v1_pools:
-        v1 |= identity_keys(w)
-    v1_gold = data / "corpus" / "gold" / "references.jsonl"
-    if v1_gold.is_file():
-        for g in load_gold(v1_gold, "reference"):
-            if isinstance(g, GoldReference):
-                v1 |= reference_identity(g)
+    """Benchmark v2 and later: no work of the pools or gold shares an identity with an earlier
+    benchmark (work id, DOI, arXiv id, DBLP key, PMID, normalized title, related versions)."""
+    earlier: set[str] = set()
+    for pools_name, corpus_name in _EARLIER[: major - 1]:
+        for w in load_works(sorted((data / pools_name / "genuine").glob("*.jsonl"))):
+            earlier |= identity_keys(w)
+        gold = data / corpus_name / "gold" / "references.jsonl"
+        if gold.is_file():
+            for g in load_gold(gold, "reference"):
+                if isinstance(g, GoldReference):
+                    earlier |= reference_identity(g)
     overlaps: set[str] = set()
     for w in works:
-        overlaps |= identity_keys(w) & v1
+        overlaps |= identity_keys(w) & earlier
     for r in refs:
-        overlaps |= reference_identity(r) & v1
+        overlaps |= reference_identity(r) & earlier
+    names = ", ".join(f"v{n}" for n in range(1, major))
     for key in sorted(overlaps):
-        report.errors.append(f"{key}: also in benchmark v1 (v2 must be disjoint by work identity)")
-    report.checked.append(f"disjoint from benchmark v1 ({len(works)} pool works, {len(refs)} references)")
+        report.errors.append(f"{key}: also in benchmark {names} (v{major} must be disjoint by work identity)")
+    report.checked.append(
+        f"disjoint from benchmark {names} ({len(works)} pool works, {len(refs)} references)"
+    )
 
 
 def _check_sources(
@@ -296,7 +307,7 @@ def verify_corpus(data: pathlib.Path, corpus: pathlib.Path, *, rebuild: bool = T
     if int(manifest.get("benchmark_major", 1)) > 1:
         works = load_works(sorted((pools_dir / "genuine").glob("*.jsonl")))
         scheme = SplitScheme.v2(works)
-        _check_disjoint(data, refs, works, report)
+        _check_disjoint(data, refs, works, report, int(manifest.get("benchmark_major", 1)))
     _check_splits(refs, loaded["gold/cases.jsonl"], report, scheme)
     _check_sources(data, refs, report, pools_dir)
     if rebuild:

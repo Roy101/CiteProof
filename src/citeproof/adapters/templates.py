@@ -15,6 +15,9 @@ from functools import lru_cache
 from importlib import resources
 
 from jinja2 import Environment, PackageLoader, StrictUndefined
+from markupsafe import Markup
+
+from citeproof.branding import tagline_html
 
 __all__ = [
     "STYLESHEET",
@@ -32,7 +35,7 @@ STYLESHEET = "static/css/citeproof.css"
 
 def template_environment() -> Environment:
     """A fresh environment that loads the package templates (autoescaping, strict undefined)."""
-    return Environment(
+    env = Environment(
         loader=PackageLoader(WEB_PACKAGE, TEMPLATE_DIRECTORY),
         autoescape=True,
         undefined=StrictUndefined,
@@ -41,6 +44,9 @@ def template_environment() -> Environment:
         keep_trailing_newline=True,
         auto_reload=False,
     )
+    # the footer's closing line of base.html.j2, from citeproof.branding (presentation only)
+    env.globals["tagline_html"] = Markup(tagline_html())  # noqa: S704 - built from constants
+    return env
 
 
 @lru_cache(maxsize=1)

@@ -1,6 +1,6 @@
 # 08 — Deterministic, rule-based PDF reference extraction
 
-> **Superseded in part by the owner decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
+> **Superseded in part by the design decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
 
 Status: research and prototype notes, written 2026-12-11.
 Scope: getting reference lists and in-text citations out of born-digital PDFs **without any AI/ML**. That rules out GROBID, CERMINE, AnyStyle, ParsCit, pymupdf4llm/pymupdf_layout and anything with a learned model, and it means identical inputs must give identical outputs.

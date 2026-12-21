@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from citeproof.api.app import CONTENT_SECURITY_POLICY
+from citeproof.branding import tagline_html
 from citeproof.model.enums import Verdict
 from tests.e2e.api_core.helpers import ApiWorld
 from tests.e2e.web_core.helpers import BIB_BYTES, HtmlCheck, page, run_id_of, start_check, web_world
@@ -102,7 +103,7 @@ def test_run_overview(finished: tuple[ApiWorld, str]) -> None:
     assert report.manifest.result_hash[:12] in text
     # the run navigation lists the run pages the app serves, with counts
     assert re.search(rf'<a href="/runs/{rid}" aria-current="page">Overview</a>', text)
-    assert f'<a href="/runs/{rid}/references">References</a><span class="count">40</span>' in text
+    assert f'<a href="/runs/{rid}/references">References<span class="count">40</span></a>' in text
     # verdict table: one row per verdict that occurs, the rest collapsed into one line
     counts: dict[Verdict, int] = {}
     for v in report.result.verifications:
@@ -161,7 +162,7 @@ def test_references_table_and_filters(finished: tuple[ApiWorld, str]) -> None:
     assert ">refs.bib:2:1<" in text
     assert 'title="uploads/' in text
     # the navigation counts publications too
-    assert re.search(r'>References</a><span class="count">' + str(n) + "<", text)
+    assert re.search(r'>References<span class="count">' + str(n) + "</span></a>", text)
 
     fabricated, _ = page(world.client, f"/runs/{rid}/references?verdict=LIKELY_FABRICATED")
     expected = sum(1 for p in view.publications if p.verdict is Verdict.LIKELY_FABRICATED)
@@ -230,10 +231,7 @@ def test_static_assets_are_served(finished: tuple[ApiWorld, str]) -> None:
         assert len(response.content) > 100
 
 
-FOOTER_LINE = (
-    '<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span>'
-    '<span class="visually-hidden">love</span> for researchers around the world</p>'
-)
+FOOTER_LINE = f'<p class="tagline">{tagline_html()}</p>'
 
 
 def test_every_page_footer_carries_the_closing_line_and_meta(finished: tuple[ApiWorld, str]) -> None:
@@ -258,6 +256,6 @@ def test_every_page_footer_carries_the_closing_line_and_meta(finished: tuple[Api
         footer = text[text.index('<footer class="site-footer">') :]
         assert FOOTER_LINE in footer, path
         # a single-user server runs the checks on the reader's own computer
-        assert "Runs on this computer;" in footer, path
+        assert "Runs on this computer." in footer, path
         assert text.count(meta) == 1, path
         assert text.index(meta) < text.index("</head>"), path

@@ -47,6 +47,7 @@ from citeproof.model.location import SourceLocation
 from citeproof.model.manifest import Report
 from citeproof.model.record import BibRecord, record_sort_key
 from citeproof.report.csv_report import formula_guard
+from citeproof.report.textsafe import escape_controls
 
 __all__ = [
     "BIBLIOGRAPHY_FORMATS",
@@ -69,6 +70,7 @@ __all__ = [
     "migration_map",
     "migration_map_csv",
     "migration_map_json",
+    "reference_list_bib",
 ]
 
 #: Export kinds produced by this module (names as in the REST API and ``report.formats``).
@@ -113,6 +115,7 @@ _TEXT_ESCAPES: Final[dict[str, str]] = {
 _NAME_FIELDS: Final = frozenset({"author", "editor", "translator", "bookauthor", "editora", "editorb"})
 _SOURCE_NAMES: Final[dict[str, str]] = {
     "pdf_reference": "PDF reference list",
+    "text_reference": "plain-text reference list",
     "bbl_bibitem": ".bbl \\bibitem",
     "biblatex_bbl_entry": "biblatex .bbl entry",
     "latex_thebibliography": "thebibliography environment",
@@ -152,8 +155,8 @@ def csv_bytes(header: Sequence[str], rows: Iterable[Sequence[str]]) -> bytes:
 
 def _comment_text(text: str) -> str:
     """One line of comment text that cannot end the block or start a new one: whitespace
-    collapsed, braces as parentheses, ``@`` spelled out."""
-    flat = _WS.sub(" ", text).strip()
+    collapsed, braces as parentheses, ``@`` spelled out, direction controls shown as codes."""
+    flat = _WS.sub(" ", escape_controls(text)).strip()
     return flat.replace("{", "(").replace("}", ")").replace("@", "(at)")
 
 
@@ -426,6 +429,44 @@ def bib_extracted(report: Report, *, min_confidence: Confidence | None = None, b
     ]
     for entry in entries:
         parts.append("\n" + _extracted_block(entry, records[entry.record_id], keys, header="extracted"))
+    return "".join(parts).encode("utf-8")
+
+
+def reference_list_bib(
+    report: Report, records: Sequence[BibRecord], notes: Mapping[str, Sequence[str]]
+) -> bytes:
+    """``references.bib`` of a plain-text reference list (UTF-8): the ``records`` (the list's
+    references in list order, with the corrections of the corrected list already written into
+    their fields) as annotated entries like ``bib-extracted``. Keys are generated from the
+    first author's family name, the year and the first title word, made unique in list order
+    (``a``, ``b``, ... suffixes), so the same list always gets the same keys. ``notes`` adds
+    lines to the comment of a record (what was changed, and why a reference was not read)."""
+    document = Document(artifacts=report.manifest.inputs, records=tuple(records))
+    entries = extracted_bib_entries(document)
+    by_id = {r.record_id: r for r in records}
+    keys = _KeyRegistry()
+    parts = [
+        comment_block(
+            "CiteProof reference list",
+            (
+                "These entries were read from a plain-text reference list by a deterministic parser.",
+                "Details found to differ in the registries are written in as in the corrected list;",
+                "every other value is the text as read. Check every entry before using it.",
+                f"{CONFIDENCE_FIELD} is the lowest confidence of the entry and its fields",
+                "(exact, high, medium, low, unknown); the comment before each entry gives the reasons.",
+                f"run result: {report.manifest.result_hash}",
+                f"entries: {len(entries)}",
+            ),
+        )
+    ]
+    for entry in entries:
+        record = by_id[entry.record_id]
+        parts.append(
+            "\n"
+            + _extracted_block(
+                entry, record, keys, header="reference", extra_lines=tuple(notes.get(record.record_id, ()))
+            )
+        )
     return "".join(parts).encode("utf-8")
 
 

@@ -4,8 +4,14 @@ from __future__ import annotations
 
 from pydantic import Field, model_validator
 
-from citeproof.model.base import CPModel, Sha256Hex
-from citeproof.model.enums import ParentKind, ProvenanceKind, RecordSourceFormat
+from citeproof.model.base import OMIT_IF_NONE, CPModel, Sha256Hex
+from citeproof.model.enums import (
+    KEYLESS_SOURCE_FORMATS,
+    ParentKind,
+    ProvenanceKind,
+    ReadTier,
+    RecordSourceFormat,
+)
 from citeproof.model.fields import Diagnostic, FieldValue, Uncertainty
 from citeproof.model.identifiers import IdentifierSet
 from citeproof.model.location import SourceLocation
@@ -54,7 +60,8 @@ class BibRecord(CPModel):
       same key in the artifact; for keyless PDF records ``pdf:<H(normalized title,
       first-author family, year)[:16]>``; only when the title is UNKNOWN does it fall back
       to ``label:<printed label>`` with the uncertainty reason ``label_only_identity``.
-    * ``key`` is the citation key (BibTeX/BBL/LaTeX) and ``None`` for PDF references;
+    * ``key`` is the citation key (BibTeX/BBL/LaTeX) and ``None`` for keyless records (PDF
+      references and references of a plain-text list, :data:`KEYLESS_SOURCE_FORMATS`);
       ``label`` is the printed label (``"[12]"``, ``"Smith et al., 2020"``) when known.
     * ``fields`` holds the entry's OWN fields (custom ones included), keyed by lower-case
       field name. Values inherited through ``parents`` (crossref/xdata) are in
@@ -71,6 +78,13 @@ class BibRecord(CPModel):
       ``surrogateescape`` so byte-preserving writers can recover the bytes).
     * ``entry_close_offset`` is the byte offset of the entry's closing delimiter; ADD
       diffs insert before it.
+    * ``read_tier`` says how reliably a reference of a plain-text list was read
+      (:class:`~citeproof.model.enums.ReadTier`); ``None`` for every other source. It bounds
+      the verdicts the record may receive (VERIFICATION_PROTOCOL.md section 7.3).
+    * ``entry_text`` is the text a reference of a plain-text list was read from: its lines
+      joined and de-hyphenated, without the printed label. The ``text_span`` of its fields
+      index this text (``raw_text`` keeps the user's text exactly as given). ``None`` for every
+      other source.
     """
 
     record_id: str = Field(pattern=r"^[0-9a-f]{16}:[0-9]+$")
@@ -98,6 +112,8 @@ class BibRecord(CPModel):
     entry_close_offset: int | None = Field(default=None, ge=0)
     uncertainty: Uncertainty = Uncertainty()
     diagnostics: tuple[Diagnostic, ...] = ()
+    read_tier: ReadTier | None = Field(default=None, exclude_if=OMIT_IF_NONE)
+    entry_text: str | None = Field(default=None, exclude_if=OMIT_IF_NONE)
 
     @model_validator(mode="after")
     def _invariants(self) -> BibRecord:
@@ -121,10 +137,18 @@ class BibRecord(CPModel):
         for view in self.view_uncertainty:
             if view not in VIEW_NAMES:
                 raise ValueError(f"view_uncertainty key {view!r} is not one of {VIEW_NAMES}")
-        if self.source_format is not RecordSourceFormat.PDF_REFERENCE and not self.key:
-            raise ValueError("non-PDF records must carry a citation key")
-        if self.source_format is RecordSourceFormat.PDF_REFERENCE and self.key is not None:
-            raise ValueError("PDF references have no citation key (use label / logical_key)")
+        keyless = self.source_format in KEYLESS_SOURCE_FORMATS
+        if not keyless and not self.key:
+            raise ValueError("records other than PDF and text references must carry a citation key")
+        if keyless and self.key is not None:
+            raise ValueError("PDF and text references have no citation key (use label / logical_key)")
+        text = self.source_format is RecordSourceFormat.TEXT_REFERENCE
+        if text and self.read_tier is None:
+            raise ValueError("text references carry a read_tier")
+        if not text and self.read_tier not in (None, ReadTier.STRUCTURED):
+            raise ValueError(f"read_tier {self.read_tier} is for text references only")
+        if not text and self.entry_text is not None:
+            raise ValueError("entry_text is for text references only")
         return self
 
     def field_value(self, name: str) -> str | None:

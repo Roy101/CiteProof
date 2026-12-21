@@ -1,7 +1,7 @@
 """Baseline line building, superscript tagging.
 
 :func:`build_lines` turns the words of one layout region (a column, a spanning segment or a
-single-column band) into text lines (research note 08 section 2.4):
+single-column band) into text lines (docs/research/08 section 2.4):
 
 * The dominant size is the most common word size, weighted by glyph count. Words larger
   than ``sup_size_pct`` (85 %) of it are clustered into lines by baseline

@@ -1,0 +1,253 @@
+\begin{thebibliography}{43}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Almeida et~al.(2016)Almeida, Paula, Almeida, Williams, Hebling, and Cavalcanti]{almeida2016jtdy}
+Leopoldina de F{\'a}tima Dantas~de Almeida, Jacqueline Felipe~de Paula, Rossana Vanessa Dantas~de Almeida, David~Wynne Williams, Josimeri Hebling, and Yuri~Wanderley Cavalcanti.
+\newblock Efficacy of citronella and cinnamon essential oils on candida albicans biofilms.
+\newblock \emph{Acta Odontologica Scandinavica}, 74:\penalty0 393--398, 2016.
+\newblock \doi{10.3109/00016357.2016.1166261}.
+
+\bibitem[Argyros(1999)]{argyros1999cd74}
+Ioannis~K. Argyros.
+\newblock Results on newton methods. part 1: A unified approach for constructing perturbed newton-like methods in banach space and their applications.
+\newblock \emph{Applied Mathematics and Computation}, 102\penalty0 (2-3):\penalty0 203--222, 1999.
+\newblock \doi{10.1016/s0096-3003(98)10017-6}.
+
+\bibitem[Bakirtas and Erkip(2024)]{bakirtas2024bniv}
+Serhat Bakirtas and Elza Erkip.
+\newblock Database matching under noisy synchronization errors.
+\newblock \emph{IEEE Transactions on Information Theory}, 70\penalty0 (6):\penalty0 4335--4367, 2024.
+\newblock \doi{10.1109/tit.2024.3388990}.
+
+\bibitem[Barros et~al.(2014)Barros, Sinkovits, and Luijten]{barros2014hdzy}
+Kipton Barros, Daniel Sinkovits, and Erik Luijten.
+\newblock Constraints on the hubble constant from precision spectroscopy.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 064903, 2014.
+
+\bibitem[Benson et~al.(2023)Benson, Marshall, and Puskar]{benson2023ghqs}
+Lisa~M Benson, Jennifer Marshall, and Erik Puskar.
+\newblock A guide to united states personal protective equipment compliance requirements.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 2023.
+
+\bibitem[Benthien(2009)]{benthien2009ndun}
+Rafael~Faraco Benthien.
+\newblock Em busca de uma sociedade do espet{\'a}culo perdida: desafios da hist{\'o}ria social do teatro europeu.
+\newblock \emph{Revista de Sociologia e Pol{\'\i}tica}, 17\penalty0 (33):\penalty0 209--213, 2009.
+\newblock \doi{10.1590/s0104-44782009000200015}.
+
+\bibitem[Bianchi et~al.(2016)Bianchi, Salaris, and Bicchi]{bianchi2016ayul}
+Matteo Bianchi, Paolo Salaris, and Antonio Bicchi.
+\newblock Synergy-based optimal sensing techniques for hand pose reconstruction.
+\newblock In \emph{Springer Series on Touch and Haptic Systems}, pages 259--283. Springer International Publishing, 2016.
+\newblock ISBN 9783319267050.
+\newblock \doi{10.1007/978-3-319-26706-7_15}.
+
+\bibitem[{Bo{\v{s}}kovi{\'c}, {\v{Z}}eljko}(2015)]{boskoviczeljko2015zobp}
+{Bo{\v{s}}kovi{\'c}, {\v{Z}}eljko}.
+\newblock From the complex {NP} constraint to everything: On deep extractions across categories.
+\newblock \emph{The Linguistic Review}, 32, 2015.
+\newblock \doi{10.1515/tlr-2015-0006}.
+
+\bibitem[Caicedo-Ortiz et~al.(2015)Caicedo-Ortiz, Santiago-Cort{\'e}s, L{\'o}pez-Bonilla, and Casta{\~n}eda]{caicedoortiz2015dk5a}
+H.~E. Caicedo-Ortiz, E.~Santiago-Cort{\'e}s, J.~L{\'o}pez-Bonilla, and H.~O. Casta{\~n}eda.
+\newblock Fractal dimension and turbulence in giant {HII} regions, 2015.
+
+\bibitem[Calhau et~al.(2024)Calhau, Almeida, Kokkula, and Guizzardi]{calhau2024gqtl}
+Rodrigo~F. Calhau, Jo{\~a}o Paulo~A. Almeida, Satyanarayana Kokkula, and Giancarlo Guizzardi.
+\newblock Correction: Modeling competences in enterprise architecture: from knowledge, skills, and attitudes to organizational capabilities.
+\newblock \emph{Software and Systems Modeling}, 23\penalty0 (1), 2024.
+\newblock \doi{10.1007/s10270-024-01182-0}.
+
+\bibitem[Chen and Liu(2022)]{chen2022wjiu}
+Yanan Chen and Yang Liu.
+\newblock {NLI}-based filtering for data augmentation in topic classification.
+\newblock In \emph{2022 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)}, pages 103--110. IEEE, 2022.
+\newblock \doi{10.4000/noesis.873}.
+
+\bibitem[Delong et~al.(2013)Delong, Heo, Rvachov, Cotta, and Ketterle]{delong2013vgj4}
+Steven Delong, Myoung-Sun Heo, Timur~M. Rvachov, Dylan~A. Cotta, and Wolfgang Ketterle.
+\newblock Deviation from universality in collisions of {UltracoldLi26Molecules}.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (17):\penalty0 173203, 2013.
+\newblock \doi{10.1103/physrevlett.110.173203}.
+
+\bibitem[Dixit et~al.(2013)Dixit, Bedi, and Mehta]{dixit2013je3s}
+V.S. Dixit, Punam Bedi, and Harita Mehta.
+\newblock Generation of web recommendations using implicit user feedback and normalised mutual information.
+\newblock \emph{International Journal of Knowledge and Web Intelligence}, 4\penalty0 (2/3):\penalty0 113, 2013.
+\newblock \doi{10.1504/ijkwi.2013.056366}.
+
+\bibitem[FAYSAL and FREIHA(1981)]{faysal1981x4lq}
+M.~H. FAYSAL and F.~S. FREIHA.
+\newblock Primary neoplasm in vesical diverticula: A report of 12 cases.
+\newblock \emph{British Journal of Urology}, 53\penalty0 (2):\penalty0 141--143, 1981.
+\newblock \doi{10.1111/j.1464-410x.1981.tb03154.x}.
+
+\bibitem[Garellek(2020)]{garellek20206fwl}
+Marc Garellek.
+\newblock Dialectal variation in the expression of que in s{\'\i}-que {\textquoteleft}yes that{\textquoteright} contexts across spanish: The case of some latin american spanish varieties.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+
+\bibitem[Gupta-Wadhwa et~al.(2016)Gupta-Wadhwa, Wadhwa, and Duhan]{guptawadhwa2016cng2}
+A~Gupta-Wadhwa, J~Wadhwa, and J~Duhan.
+\newblock Comparative evaluation of antimicrobial efficacy of three herbal irrigants in reducing intracanal e. faecalis populations: An in vitro study.
+\newblock \emph{Journal of Clinical and Experimental Dentistry}, pages 0--0, 2016.
+\newblock \doi{10.4317/jced.52339}.
+
+\bibitem[Henry and Adda-Bedia(2013)]{henry2013j5i7}
+H.~Henry and M.~Adda-Bedia.
+\newblock Fractographic aspects of crack branching instability using a phase-field model.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 88\penalty0 (4):\penalty0 060401, 2013.
+
+\bibitem[Howell(2023)]{howell2023kbqg}
+Gema Howell.
+\newblock Implementation guidance for {VVSG} 2.0:: External network restrictions.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Ikeda et~al.(2010)Ikeda, Makino, Imai, Matsumoto, and Hitomi]{ikeda2010csdo}
+Mitsuru Ikeda, Reiko Makino, Kuniharu Imai, Maiko Matsumoto, and Rika Hitomi.
+\newblock A method for estimating noise variance of {CT} image.
+\newblock \emph{Computerized Medical Imaging and Graphics}, 34\penalty0 (8):\penalty0 642--650, 2010.
+\newblock \doi{10.1016/j.compmedimag.2010.07.005}.
+
+\bibitem[{Iversen, Ragnvald}(1918)]{iversenragnvald1918gbn4}
+{Iversen, Ragnvald}.
+\newblock \emph{Syntaksen i Troms{\o} bym{\r{a}}l: En kort oversigt}.
+\newblock 1918.
+
+\bibitem[Javari(2021)]{javari2021kxcr}
+Amin Javari.
+\newblock \emph{User Profiling in Social Networks Based on Graph Data: Bridging Local and Global Structures}.
+\newblock PhD thesis, University of Illinois Urbana-Champaign, USA, 2021.
+
+\bibitem[Jha et~al.(2017)Jha, Ryu, Choi, and Kaushik]{jha20173upr}
+Nayansi Jha, Jae~Jun Ryu, Eun~Ha Choi, and Nagendra~Kumar Kaushik.
+\newblock Generation and role of reactive oxygen and nitrogen species induced by plasma, lasers, chemical agents, and other systems in dentistry.
+\newblock \emph{PLOS ONE}, 2017\penalty0 (1):\penalty0 7542540, 2017.
+\newblock URL \url{https://doi.org/10.1155/2017/7542540}.
+
+\bibitem[Jiang et~al.(2024)Jiang, Ruan, Sattigeri, Roukos, and Hashimoto]{jiang2024lscd}
+Mingjian Jiang, Yangjun Ruan, Prasanna Sattigeri, Salim Roukos, and Tatsunori~B. Hashimoto.
+\newblock Graph-based uncertainty metrics for long-form language model generations.
+\newblock In \emph{NeurIPS}, 2024.
+
+\bibitem[J{\"o}rz et~al.(2025)J{\"o}rz, H{\"o}reth, et~al.]{jorz2025wbja}
+Sebastian J{\"o}rz, Stefan H{\"o}reth, et~al.
+\newblock Bridging the syn-to-real gap in microorganism detection using blended synthetic data.
+\newblock In \emph{2025 29th International Conference Information Visualisation (IV)}, pages 296--304. IEEE, 2025.
+\newblock \doi{10.1109/iv68685.2025.00059}.
+
+\bibitem[Kalinin(2020)]{kalinin2020ff6r}
+Aleksandr Kalinin.
+\newblock Gapping is not only low coordination.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1044}.
+
+\bibitem[Konecny(2017)]{konecny2017dz2k}
+Jakub Konecny.
+\newblock \emph{Stochastic, distributed and federated optimization}.
+\newblock PhD thesis, University of Edinburgh, UK, 2017.
+
+\bibitem[Li et~al.(2019)Li, Wan, and Wang]{li2019ksrm}
+Henan Li, Lili Wan, and Shenghui Wang.
+\newblock Silhouette photo style transfer.
+\newblock In \emph{Studies in Computational Intelligence}, pages 9--18. Springer International Publishing, 2019.
+\newblock ISBN 9783030049454.
+\newblock \doi{10.1007/978-3-030-04946-1_2}.
+
+\bibitem[Liu et~al.(2015)Liu, Mikami, Takahashi, Ishida, Kakeshita, Okazaki, Fujimori, and Uchida]{liu20156ztu}
+L.~Liu, T.~Mikami, M.~Takahashi, S.~Ishida, T.~Kakeshita, K.~Okazaki, A.~Fujimori, and S.~Uchida.
+\newblock Reversed anisotropy of the in-plane resistivity in the antiferromagnetic phase of iron tellurides.
+\newblock \emph{Physical Review B}, \penalty0 (13):\penalty0 134502, 2015.
+\newblock \doi{10.1103/physrevb.91.134502}.
+
+\bibitem[Loison-Robert et~al.(2018)Loison-Robert, Tassin, Bonte, Berbar, Isaac, Berdal, Simon, and Fournier]{loisonrobert2018sl7y}
+Ludwig~Stanislas Loison-Robert, Mathilde Tassin, Eric Bonte, Tsouria Berbar, Juliane Isaac, Ariane Berdal, St{\'e}phane Simon, and Benjamin P.~J. Fournier.
+\newblock In vitro effects of two silicate-based materials, biodentine and {BioRoot} {RCS}, on dental pulp stem cells in models of reactionary and reparative dentinogenesis.
+\newblock \emph{PLOS ONE}, 13\penalty0 (1):\penalty0 e0190014, 2018.
+\newblock \doi{10.60585/c-tx-199101176}.
+
+\bibitem[{Onnis, LucaPadraic MonaghanKorin RichmondNick Chater}(2005)]{onnislucapadraicmona2005dgiz}
+{Onnis, LucaPadraic MonaghanKorin RichmondNick Chater}.
+\newblock Phonology impacts segmentation in online speech processing☆.
+\newblock \emph{Journal of Memory and Language}, 53:\penalty0 225, 2005.
+\newblock \doi{10.1016/j.jml.2005.02.011}.
+
+\bibitem[Oralova et~al.(2017)Oralova, Lall, {Legate, JulieMartha McGinnisNorvin Richards}, and Cutler]{oralova20175dw2}
+Gaisha Oralova, Marie Lall, {Legate, JulieMartha McGinnisNorvin Richards}, and Anne Cutler.
+\newblock Visions of sovereignty: A neo-gricean lexical pragmatic analysis.
+\newblock \emph{Revista Estudos Feministas}, 16\penalty0 (10):\penalty0 1126--1150, 2017.
+
+\bibitem[{Prakash Rajini} et~al.(2010){Prakash Rajini}, Bhardwaj, Jayanthi, Rao, and Singh]{prakashrajini2010u3z7}
+T~{Prakash Rajini}, AK~Bhardwaj, V~Jayanthi, PK~Rao, and G~Singh.
+\newblock Urinary bladder diverticulum and its association with malignancy: an anatomical study on cadavers.
+\newblock \emph{Romanian journal of morphology and embryology = Revue roumaine de morphologie et embryologie}, 51:\penalty0 543--545, 2010.
+
+\bibitem[{Rizzi, Luigi}(1990)]{rizziluigi1990ddmi}
+{Rizzi, Luigi}.
+\newblock \emph{Linguistic Inquiry Monographs}.
+\newblock 1990.
+
+\bibitem[Rudy(2019)]{rudy2019vbkh}
+Kathryn~M. Rudy.
+\newblock \emph{Image, Knife, and Gluepot: Early Assemblage in Manuscript and Print}.
+\newblock Open Book Publishers, 2019.
+\newblock ISBN 9781783745166.
+\newblock \doi{10.11647/obp.0145}.
+
+\bibitem[{Schumacher, Petra B.Manuel DanglElyesa UzunAnke HollerKatja Suckow}(2016)]{schumacherpetrabmanu2016f2f5}
+{Schumacher, Petra B.Manuel DanglElyesa UzunAnke HollerKatja Suckow}.
+\newblock \emph{Empirical perspectives on anaphora resolution}.
+\newblock 2016.
+
+\bibitem[Shirmohammadi et~al.(2003)Shirmohammadi, {El Saddik}, Georganas, and Steinmetz]{shirmohammadi2003frmj}
+Shervin Shirmohammadi, Abdulmotaleb {El Saddik}, Nicolas~D. Georganas, and Ralf Steinmetz.
+\newblock {JASMINE}: A java tool for multimedia collaboration on the internet.
+\newblock \emph{Multimedia Tools and Applications}, 19\penalty0 (1):\penalty0 5--28, 2003.
+\newblock \doi{10.1023/a:1021120828421}.
+
+\bibitem[Simionovski et~al.(2015)Simionovski, Vaz, Gon{\c{c}}alez, and Wirth]{simionovski2015andl}
+Alexandre Simionovski, Rafael~G. Vaz, Odair~L. Gon{\c{c}}alez, and Gilson Wirth.
+\newblock Impact of total ionizing dose on bulk built-in current sensors with dynamic storage cell.
+\newblock \emph{Journal of Electronic Testing}, 31\penalty0 (4):\penalty0 411--417, 2015.
+\newblock \doi{10.1007/s10836-015-5537-1}.
+
+\bibitem[{Sobin Soniya} and {Maria Celestin Vigila}(2021)]{sobinsoniya20216eoj}
+S~{Sobin Soniya} and S~{Maria Celestin Vigila}.
+\newblock Feedback deer hunting optimization algorithm for intrusion detection in cloud based deep residual network.
+\newblock \emph{International Journal of Modeling, Simulation, and Scientific Computing}, 12\penalty0 (06):\penalty0 2150047, 2021.
+\newblock \doi{10.1142/s1793962321500471}.
+
+\bibitem[Swift and Hu(2018)]{swift2018mz32}
+L.~Swift and U.~R. Hu.
+\newblock Kernel methods with efficient sketches.
+\newblock \emph{Procedia Computer Science}, 64\penalty0 (2):\penalty0 706--730, 2018.
+\newblock \doi{10.1016/j.procs.2018.12.392}.
+
+\bibitem[Tyagi et~al.(2011)Tyagi, Gupta, Saini, Kaushal, and Sharma]{tyagi2011kf6b}
+Sandeep Tyagi, Paras Gupta, ArminderSingh Saini, Chaitnya Kaushal, and Saurabh Sharma.
+\newblock The peroxisome proliferator-activated receptor: A family of nuclear receptors role in various diseases.
+\newblock \emph{Journal of Advanced Pharmaceutical Technology \& Research}, 2:\penalty0 236--240, 2011.
+\newblock \doi{10.4103/2231-4040.90879}.
+
+\bibitem[Wen et~al.(2013)Wen, Chui, Ong, Lim, and Chang]{wen2013wyoc}
+Rong Wen, Chee-Kong Chui, Sim-Heng Ong, Kah-Bin Lim, and Stephen Kin-Yong Chang.
+\newblock Projection-based visual guidance for robot-aided {RF} needle insertion.
+\newblock \emph{International Journal of Computer Assisted Radiology and Surgery}, 8\penalty0 (6):\penalty0 1015--1025, 2013.
+\newblock \doi{10.1007/978-3-319-44799-5_7}.
+
+\bibitem[yan et~al.(2024)yan, Huang, Wu, Yan, Zhu, and Zhang]{yan2024tyg6}
+rong yan, Qiangqiang Huang, Yunlong Wu, Xuan Yan, Yanan Zhu, and Ziqiang Zhang.
+\newblock Design of automated testing system for electronic safety and disarming devices based on labview.
+\newblock In \emph{Proceedings of the 8th International Conference on Computer Science and Application Engineering}, pages 92--98. ACM, 2024.
+\newblock \doi{10.1145/3704814.3704831}.
+
+\bibitem[Zhou et~al.(2022)Zhou, Yao, Wang, Han, and Zhang]{zhou2022pqto}
+Zhihan Zhou, Jiangchao Yao, Yanfeng Wang, Bo~Han, and Ya~Zhang.
+\newblock Contrastive learning with boosted memorization.
+\newblock In \emph{International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA}, pages 27367--27377, 2022.
+
+\end{thebibliography}

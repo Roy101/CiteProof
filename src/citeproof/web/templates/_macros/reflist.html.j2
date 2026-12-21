@@ -1,0 +1,80 @@
+{#- The "Reference list" table of a pasted or .txt/.docx list (report.reflist_exports.ReferenceList):
+every reference in list order with its result (the verdict code in the title), what was found, and
+the change the corrected list makes. Rules and evidence links sit in a closed "Evidence" fold. Used
+by the static report (interactive=false: no script, the corrected list in a <pre>) and by the run
+page (interactive=true: a checkbox per changed reference, a filter and copy buttons,
+web/static/js/reflist.js). A list whose references carry their own numbers or labels (rl.labelled) gets no number column:
+the label is already in the text, and stays in the corrected list. Text that is data (data-*
+attributes) is printed as given (data_text);
+text that is shown keeps control characters as codes. -#}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% macro evidence_links(item, evidence_base=none) -%}
+{% for href, text in item.evidence_links %}{% if not loop.first %} {% endif %}{% if evidence_base %}<a class="mono" href="{{ evidence_base }}{{ href[9:] }}">{{ text }}</a>{% else %}<span class="mono muted">{{ text }}</span>{% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro rule_links(item, rules_base=none) -%}
+{% for rule in item.rule_ids %}{% if not loop.first %} {% endif %}{% if rules_base %}<a class="mono" href="{{ rules_base }}{{ rule }}">{{ rule }}</a>{% else %}<span class="mono">{{ rule }}</span>{% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro found_cell(item, evidence_base, rules_base) -%}
+<p class="reflist-sentence">{{ item.sentence }}{% for href, text in item.web_links %} <a class="mono" href="{{ href }}" rel="noopener noreferrer">{{ text }}</a>{% endfor %}</p>
+{% set evidence = item.evidence_links %}
+{% if item.rule_ids or evidence %}
+<details class="reflist-evidence"><summary>Evidence ({{ item.rule_ids | length + evidence | length }})</summary>
+{% if item.rule_ids %}<div>Rules: {{ rule_links(item, rules_base) }}</div>{% endif %}
+{% if evidence %}<div>Registry records: {{ evidence_links(item, evidence_base) }}</div>{% endif %}
+</details>
+{% endif %}
+{%- endmacro %}
+
+{% macro change_cell(item, list_index, interactive) -%}
+{% if item.applied %}
+{% for c in item.applied %}
+<div class="reflist-change"><span class="muted">{{ c.field_name[:1] | upper }}{{ c.field_name[1:] }}:</span> {% if c.before is not none %}<del class="mono"><span class="visually-hidden">removed: </span>{{ c.before }}</del> {% endif %}<ins class="mono"><span class="visually-hidden">added: </span>{{ c.after }}</ins>{% if c.review %} {{ ui.badge("warning", "Review") }}{% endif %}</div>
+{% if c.note %}<div class="muted">{{ c.note }}</div>{% endif %}
+{% endfor %}
+{% if interactive %}<label class="reflist-use"><input type="checkbox" data-reflist-use="{{ item.record.record_id }}" checked> Use in the corrected list<span class="visually-hidden"> (reference {{ item.number }})</span></label>{% endif %}
+{% elif item.kept_note and not (item.reported and item.kept_note == item.CHECK_BY_HAND) %}
+<span class="reflist-kept">{{ item.kept_note }}</span>
+{% elif not item.reported %}
+<span class="muted">Unchanged</span>
+{% endif %}
+{% for c in item.reported %}
+<div class="reflist-change reflist-reported"><span class="muted">Not changed.</span> {{ c.field_name[:1] | upper }}{{ c.field_name[1:] }}: {% if c.op == "add" %}<span class="mono">{{ c.after }}</span> in the registry{% elif c.op == "remove" %}<span class="mono">{{ c.before }}</span> in your text, none in the registry{% else %}<span class="mono">{{ c.before }}</span> in your text, <span class="mono">{{ c.after }}</span> in the registry{% endif %}.</div>
+{% if c.note %}<div class="muted">{{ c.note }}</div>{% endif %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro list_table(rl, list_index, evidence_base=none, rules_base=none, interactive=false) -%}
+{% set counts = rl.counts %}
+{% set attention = rl.attention %}
+{% set focus = interactive and 0 < attention < counts.references %}
+<p class="section-intro"><strong>{{ rl.style_line }}</strong> {{ rl.summary }}</p>
+<p class="help">A changed reference keeps your text. Only the corrected details are written in.</p>
+{% if interactive %}
+<div class="reflist-filter" role="group" aria-label="Show references" data-reflist-filters data-default="{{ 'attention' if focus else 'all' }}" hidden>
+<button type="button" class="reflist-filter-tab" data-reflist-filter="attention" data-target="reflist-{{ list_index }}" aria-pressed="{{ 'true' if focus else 'false' }}">Needs attention <span class="tab-count">{{ attention }}</span></button>
+<button type="button" class="reflist-filter-tab" data-reflist-filter="all" data-target="reflist-{{ list_index }}" aria-pressed="{{ 'false' if focus else 'true' }}">All <span class="tab-count">{{ counts.references }}</span></button>
+</div>
+{% endif %}
+<div class="table-wrap">
+<table class="data reflist{% if rl.labelled %} reflist-numbered{% endif %}" id="reflist-{{ list_index }}">
+<caption class="visually-hidden">References of {{ "your pasted list" if rl.pasted else rl.path | display_path }} in list order, with their results</caption>
+<thead>
+<tr>{% if not rl.labelled %}<th scope="col" class="num">#</th>{% endif %}<th scope="col">Reference, as given</th><th scope="col">Result</th><th scope="col">What was found</th><th scope="col">Corrected list</th></tr>
+</thead>
+<tbody>
+{% for item in rl.items %}
+<tr id="reflist-{{ list_index }}-{{ item.number }}" class="reflist-row row-{{ item.tone }}" data-attention="{{ 'yes' if item.needs_attention else 'no' }}"{% if interactive %} data-record="{{ item.record.record_id }}" data-original="{{ item.text | data_text }}" data-corrected="{{ (item.corrected if item.corrected is not none else item.text) | data_text }}" data-sep="{{ rl.separator_after(loop.index0) }}"{% endif %}>
+{% if not rl.labelled %}<td class="num">{{ item.number }}</td>{% endif %}
+<td class="reflist-text"><div>{{ item.text }}</div>{% if item.lines or not rl.pasted %}<div class="muted reflist-where">{% if not rl.pasted %}{{ rl.path | display_path }}{% if item.lines %}, {% endif %}{% endif %}{% if item.lines %}line {{ item.lines }}{% endif %}</div>{% endif %}</td>
+<td data-label="Result"><span class="badge tone-{{ item.tone }}" title="{{ item.technical }}" data-verdict="{{ item.technical }}">{{ item.label }}</span>{% if item.status %} {{ ui.badge("error" if item.status.startswith(("Retracted", "Withdrawn", "Removed", "Partly")) else "warning", item.status) }}{% endif %}</td>
+<td data-label="What was found">{{ found_cell(item, evidence_base, rules_base) }}</td>
+<td data-label="Corrected list">{{ change_cell(item, list_index, interactive) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{%- endmacro %}

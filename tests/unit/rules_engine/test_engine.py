@@ -1,4 +1,4 @@
-"""Engine: scopes, filters, applicability, issue construction, engine pass, ReDoS, note 10 examples."""
+"""Engine: scopes, filters, applicability, issue construction, engine pass, ReDoS, docs/research/10 examples."""
 
 from __future__ import annotations
 
@@ -387,14 +387,14 @@ def test_catastrophic_pattern_runs_in_linear_time() -> None:
         res = run_rules(rules, make_registry(), inp, as_of_date=AS_OF)
         timings.append(time.perf_counter() - start)
         assert not res.issues and counts(res, "REDOS-SYN-001") == (1, 0, 0, 1, 0, 0)
-    assert timings[1] < 1.0  # Python 're' needs seconds for n = 26 already (note 10 section 7.4)
+    assert timings[1] < 1.0  # Python 're' needs seconds for n = 26 already (docs/research/10 section 7.4)
     hit = run_rules(
         rules, make_registry(), engine_input((entry("k", fields=fields(title="aaaa")),)), as_of_date=AS_OF
     )
     assert [i.rule_id for i in hit.issues] == ["REDOS-SYN-001"]
 
 
-# --------------------------------------------------------------------------- note 10 section 7.1
+# ------------------------------------------------------------------ docs/research/10 section 7.1
 def _note_registry() -> CheckRegistry:
     return full_registry()
 
@@ -405,7 +405,7 @@ def _note_rules() -> list[Rule]:
 
 
 def _note_entries(version: int) -> tuple[EntrySubject, ...]:
-    """Appendix C of note 10 (v2) and its v1 predecessor, as entry facts and evidence."""
+    """Appendix C of docs/research/10 (v2) and its v1 predecessor, as entry facts and evidence."""
     smith = entry(
         "smith2020deep",
         line=2,

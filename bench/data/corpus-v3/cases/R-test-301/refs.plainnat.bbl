@@ -1,0 +1,209 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Badawy(2018)]{badawy2018gzgq}
+Abdulla A.-B. Badawy.
+\newblock Hypothesis kynurenic and quinolinic acids: The main players of the kynurenine pathway and opponents in inflammatory disease.
+\newblock \emph{Medical Hypotheses}, 118:\penalty0 129--138, 2018.
+\newblock \doi{10.1016/j.mehy.2018.06.021}.
+
+\bibitem[Blackwell et~al.(1998)Blackwell, Morgan, and DiGioia]{blackwell1998oy6l}
+Mike Blackwell, Fritz Morgan, and Anthony~M. DiGioia.
+\newblock Augmented reality and its future in orthopaedics.
+\newblock \emph{Clinical Orthopaedics and Related Research}, 354:\penalty0 111--122, 1998.
+\newblock \doi{10.1097/00003086-199809000-00014}.
+
+\bibitem[Clark et~al.(2000)Clark, Bishop-Bailey, Estrada-Hernandez, Hla, Puddington, and Padula]{clark2000m3ys}
+Robert~B Clark, David Bishop-Bailey, Tatiana Estrada-Hernandez, Timothy Hla, Lynn Puddington, and Steven~J Padula.
+\newblock The nuclear receptor ppar{\ensuremath{\gamma}} and immunoregulation: Ppar{\ensuremath{\gamma}} mediates inhibition of helper t cell responses.
+\newblock \emph{The Journal of Immunology}, 164\penalty0 (3):\penalty0 1364--1371, 2000.
+\newblock \doi{10.4049/jimmunol.464.3.1364}.
+
+\bibitem[Colomb(2012)]{colomb20127qlw}
+Julien Colomb.
+\newblock buridan\_test1\_rawdata, 2012.
+
+\bibitem[Ekstrand et~al.(2018)Ekstrand, Tian, Kazi, Mehrpouyan, and Kluver]{ekstrand2018nyfi}
+Michael~D. Ekstrand, Mucun Tian, Mohammed R.~Imran Kazi, Hoda Mehrpouyan, and Daniel Kluver.
+\newblock Exploring author gender in book rating and recommendation.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Recommender Systems}, pages 242--250. ACM, 2018.
+\newblock \doi{10.1145/3240323.3240373}.
+
+\bibitem[Grov and {\"O}lveczky(2014)]{grov2014epea}
+Jon Grov and Peter~Csaba {\"O}lveczky.
+\newblock Formal modeling and analysis of google{\textquoteright}s megastore in real-time maude.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 494--519. Springer Berlin Heidelberg, 2014.
+\newblock ISBN 9783642546235.
+\newblock \doi{10.1007/978-3-642-54624-2_25}.
+
+\bibitem[Issah and Smith(2020)]{issah2020m2pd}
+Samuel~A. Issah and Peter~W. Smith.
+\newblock Subject and non-subject ex-situ focus in dagbani.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.664}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Mao, Huang, Ma, Lv, Shen, Zhao, and Zhou]{jiang2023etr3}
+Zeyinzi Jiang, Chaojie Mao, Ziyuan Huang, Ao~Ma, Yiliang Lv, Yujun Shen, Deli Zhao, and Jingren Zhou.
+\newblock Res-tuning: A flexible and efficient tuning paradigm via unbinding tuner from backbone, 2023.
+
+\bibitem[Kim et~al.(2025)Kim, Thonet, Rozen, Lee, Jung, and Dymetman]{kim2025we47}
+Minbeom Kim, Thibaut Thonet, Jos Rozen, Hwaran Lee, Kyomin Jung, and Marc Dymetman.
+\newblock Guaranteed generation from large language models.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Kowal et~al.(2016)Kowal, Schreier, Dauer, and Helikar]{kowal20167psk}
+Bryan~M. Kowal, Travis~R. Schreier, Joseph~T. Dauer, and Tom{\'a}{\v{s}} Helikar.
+\newblock Predictive power of principal components for single-index model and sufficient dimension reduction.
+\newblock \emph{Biosystems}, 139:\penalty0 12--16, 2016.
+
+\bibitem[{Ladefoged, PeterIan Maddieson} et~al.(2022){Ladefoged, PeterIan Maddieson}, {Richards, Marc D.Theresa BiberauerMarcel den DikkenChristina Tortora}, Patriota, and Terzi]{ladefogedpeterianmad2022sv2n}
+{Ladefoged, PeterIan Maddieson}, {Richards, Marc D.Theresa BiberauerMarcel den DikkenChristina Tortora}, Rosangela Patriota, and Arhonto Terzi.
+\newblock On the other hand: The culture of italian bel canto in luisa tetrazzini{\textquoteright}s recorded interpretations.
+\newblock \emph{Revista Estudos Feministas}, 16\penalty0 (3):\penalty0 1126--1140, 2022.
+
+\bibitem[Lam(2011)]{lam2011zul3}
+H.~K. Lam.
+\newblock Polynomial fuzzy-model-based control systems: Stability analysis via piecewise-linear membership functions.
+\newblock \emph{IEEE Transactions on Fuzzy Systems}, 19\penalty0 (3):\penalty0 588--593, 2011.
+\newblock \doi{10.1109/tfuzz.2011.2118215}.
+
+\bibitem[Lastname(2011)]{lastname2011xjqo}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2011.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Lei and Wang(2008)]{lei2008np5d}
+Jin-Zhi Lei and Chang-Yi Wang.
+\newblock On the reducibility of compartmental matrices.
+\newblock \emph{Computers in Biology and Medicine}, 38\penalty0 (8):\penalty0 881--885, 2008.
+\newblock \doi{10.1016/j.compbiomed.2008.06.002}.
+
+\bibitem[Lester et~al.(2019)Lester, Feliciano, Hong, Covington, and Ybarra]{lester2019qege}
+T.~Lester, J.~Feliciano, C.~Hong, E.~J. Covington, and K.~X. Ybarra.
+\newblock Observation of quantum criticality in ultracold fermi gases.
+\newblock \emph{New Journal of Physics}, 17\penalty0 (7):\penalty0 63014--63027, 2019.
+\newblock \doi{10.1088/1367-2630/37/8/063920}.
+
+\bibitem[Liu(2020)]{liu2020qxy7}
+Chen-Sheng~Luther Liu.
+\newblock A morpheme introducing degrees and its impact on argument structure: The taiwanese southern min u-.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1044}.
+
+\bibitem[Lu et~al.(2012)Lu, Koike, Yang, Hu, Xu, Rasmy, Kuria, and Tamagawa]{lu20122avw}
+Hui Lu, Toshio Koike, Kun Yang, Zeyong Hu, Xiangde Xu, Mohamed Rasmy, David Kuria, and Katsunori Tamagawa.
+\newblock Improving land surface soil moisture and energy flux simulations over the tibetan plateau by the assimilation of the microwave remote sensing data and the {GCM} output into a land surface model.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17:\penalty0 43--54, 2012.
+\newblock \doi{10.1016/j.jag.2011.09.606}.
+
+\bibitem[Matczuk et~al.(2017)Matczuk, {\.Z}endzian-Piotrowska, Maciejczyk, and Kurek]{matczuk2017itbl}
+Jan Matczuk, Ma{\l}gorzata {\.Z}endzian-Piotrowska, Mateusz Maciejczyk, and Krzysztof Kurek.
+\newblock Salivary lipids: A review.
+\newblock \emph{Advances in Clinical and Experimental Medicine}, 2017.
+\newblock \doi{10.17219/acem/63030}.
+
+\bibitem[Mokuwe et~al.(2020)Mokuwe, Burke, and Bosman]{mokuwe2020z2tm}
+Mamuku Mokuwe, Michael Burke, and Anna~Sergeevna Bosman.
+\newblock Black-box saliency map generation using bayesian optimisation.
+\newblock In \emph{2020 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2020.
+\newblock \doi{10.1109/ijcnn48605.2020.9207343}.
+
+\bibitem[Muschall(2007)]{muschall2007wgjo}
+Bjorn Muschall.
+\newblock \emph{Sicherheit verteilter Komponentensysteme: Konzeption, M{\"a}chtigkeit und Interoperabilit{\"a}t unterschiedlicher Ans{\"a}tze}.
+\newblock PhD thesis, University of Regensburg, 2007.
+
+\bibitem[Navarrete(2023)]{navarrete2023ehqd}
+H.~Navarrete.
+\newblock Exact results for the neutrino mass hierarchy in twisted bilayer graphene.
+\newblock \emph{EAS Publications Series}, 58\penalty0 (9):\penalty0 69--78, 2023.
+\newblock \doi{10.1051/eas/1258794}.
+
+\bibitem[{Panagiotidis, PhoevosPeter KostaSteven FranksLilia Sch{\"u}rcksTeodora Radeva-Bork}(2014)]{panagiotidisphoevosp2014zv5a}
+{Panagiotidis, PhoevosPeter KostaSteven FranksLilia Sch{\"u}rcksTeodora Radeva-Bork}.
+\newblock \emph{Minimalism and beyond: Radicalizing the interfaces}.
+\newblock 2014.
+
+\bibitem[Rafaeli et~al.(2005)Rafaeli, Dan-Gur, and Barak]{rafaeli2005cblb}
+Sheizaf Rafaeli, Yuval Dan-Gur, and Miri Barak.
+\newblock Social recommender systems: Recommendations in support of e-learning.
+\newblock \emph{International Journal of Distance Education Technologies}, 3\penalty0 (2):\penalty0 30--47, 2005.
+\newblock \doi{10.4018/jdet.2005240103}.
+
+\bibitem[Richter and Spanier(2013)]{richter2013asuo}
+Stephan Richter and Felix Spanier.
+\newblock The radio morphology of a spatially resolved {SSC} model.
+\newblock \emph{EPJ Web of Conferences}, 61:\penalty0 05010, 2013.
+\newblock \doi{10.1051/epjconf/20136105010}.
+
+\bibitem[Roehri et~al.(2021)Roehri, {Medina Villalon}, Jegou, Colombet, Giusiano, Ponz, Bartolomei, and B{\'e}nar]{roehri20214n3o}
+Nicolas Roehri, Samuel {Medina Villalon}, Aude Jegou, Bruno Colombet, Bernard Giusiano, Aur{\'e}lie Ponz, Fabrice Bartolomei, and Christian-George B{\'e}nar.
+\newblock Transfer, collection and organisation of electrophysiological and imaging data for multicentre studies.
+\newblock \emph{Neuroinformatics}, 19\penalty0 (4):\penalty0 639--647, 2021.
+\newblock \doi{10.1007/s12021-020-09503-6}.
+
+\bibitem[Salzmann(2020)]{salzmann2020mlbd}
+Martin Salzmann.
+\newblock The {NP} vs. {DP} debate. why previous arguments are inconclusive and what a good argument could look like. evidence from agreement with hybrid nouns.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1123}.
+
+\bibitem[STRAWSON(1964)]{strawson1964qbsk}
+P.~F. STRAWSON.
+\newblock Identifying reference and truth{-}values.
+\newblock \emph{Theoria}, 30\penalty0 (2):\penalty0 96--118, 1964.
+\newblock \doi{10.1111/j.1755-2563.1964.tb00404.x}.
+
+\bibitem[STYLLOU et~al.(2017)STYLLOU, STYLLOU, HICKEL, H{\"O}GG, REICHL, and SCHERTHAN]{styllou2017amw3}
+Panorea STYLLOU, Marianthi STYLLOU, Reinhard HICKEL, Christof H{\"O}GG, Franz~Xaver REICHL, and Harry SCHERTHAN.
+\newblock {NAC} ameliorates dental composite-induced {DNA} double-strand breaks and chromatin condensation.
+\newblock \emph{Dental Materials Journal}, 36:\penalty0 638--646, 2017.
+\newblock \doi{10.4012/dmj.2016-316}.
+
+\bibitem[Su et~al.(2022)Su, Zhang, Hassanzadeh, and Schaaf]{su20226wok}
+Jing Su, Longxiang Zhang, Hamid~Reza Hassanzadeh, and Thomas Schaaf.
+\newblock Extract and abstract with {BART} for clinical notes from doctor-patient conversations.
+\newblock In \emph{Interspeech 2022}, pages 2488--2492. ISCA, 2022.
+\newblock \doi{10.21437/interspeech.2022-10935}.
+
+\bibitem[Tsai et~al.(2018)Tsai, Hsu, Lin, et~al.]{tsai20183trz}
+MH~Tsai, CY~Hsu, MY~Lin, et~al.
+\newblock Incidence, prevalence, and duration of chronic kidney disease in taiwan: Results from a community-based screening program of 106,094 individuals.
+\newblock \emph{Nephron}, 140\penalty0 (3):\penalty0 175--184, 2018.
+\newblock \doi{10.1159/000491708}.
+
+\bibitem[Wang et~al.(2020)Wang, Azuela, Yu, and MacRoberts]{wang20203ohe}
+Zhangyang Wang, Juan Humberto~Sossa Azuela, Han Yu, and Michael~H. MacRoberts.
+\newblock Modeling multi-state diffusion process in smart grids for service restoration in presence of electrical storage systems.
+\newblock \emph{International Journal of Data Analysis Techniques and Strategies}, 6\penalty0 (9):\penalty0 349--371, 2020.
+\newblock \doi{10.1504/ijdats.2020.066764}.
+
+\bibitem[Yang et~al.(2011)Yang, Sharma, and Nevatia]{yang2011reqm}
+Bo~Yang, Pramod Sharma, and Ram Nevatia.
+\newblock Vehicle detection from low quality aerial {LIDAR} data.
+\newblock In \emph{2011 IEEE Workshop on Applications of Computer Vision (WACV)}, pages 541--548. IEEE, 2011.
+\newblock \doi{10.1109/wacv.2011.5711551}.
+
+\bibitem[Yang et~al.(2024)Yang, Batzner, Gao, Aykol, Gaunt, McMorrow, Rezende, Schuurmans, Mordatch, and Cubuk]{yang2024dhfn}
+S.~Yang, S.~L. Batzner, R.~Gao, M.~Aykol, A.~L. Gaunt, B.~McMorrow, D.~J. Rezende, D.~Schuurmans, I.~Mordatch, and E.~D. Cubuk.
+\newblock Generative hierarchical materials search.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Zaccour(2008)]{zaccour2008ypzz}
+Georges Zaccour.
+\newblock Time consistency in cooperative differential games: A tutorial.
+\newblock \emph{INFOR: Information Systems and Operational Research}, 46\penalty0 (1):\penalty0 81--92, 2008.
+\newblock \doi{10.3138/infor.46.1.81}.
+
+\bibitem[Zhang and Li(2019)]{zhang2019v7rk}
+Wenrui Zhang and Peng Li.
+\newblock Spike-train level backpropagation for training deep recurrent spiking neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 7800--7811, 2019.
+
+\end{thebibliography}

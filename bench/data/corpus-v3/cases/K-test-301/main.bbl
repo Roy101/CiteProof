@@ -1,0 +1,128 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bernardes et~al.(2005)Bernardes, Lopes, and Santos]{bernardes2005sj6u}
+M.~M.~R. Bernardes, G.~T. Lopes, and T.~C.~F. Santos.
+\newblock O cotidiano das enfermeiras do ex{\'e}rcito na for{\c{c}}a expedicion{\'a}ria brasileira ({FEB}) no teatro de opera{\c{c}}{\~o}es da 2{\textordfeminine} guerra mundial, na it{\'a}lia (1942-1945).
+\newblock \emph{Revista Latino-Americana de Enfermagem}, 13\penalty0 (3):\penalty0 314--321, 2005.
+\newblock \doi{10.1590/s0104-11692005000300005}.
+
+\bibitem[Blackwell et~al.(1998)Blackwell, Morgan, and DiGioia]{blackwell1998y45k}
+M.~Blackwell, F.~Morgan, and A.~M. DiGioia.
+\newblock Augmented reality and its future in orthopaedics.
+\newblock \emph{Clinical Orthopaedics and Related Research}, 354:\penalty0 111--122, 1998.
+\newblock \doi{10.1097/00003086-199809000-00014}.
+
+\bibitem[Borys et~al.(2017)Borys, Maciejczyk, Kr{\c{e}}towski, Antonowicz, Ratajczak-Wrona, Jab{\l}o{\'n}ska, Za{\l}{\k{e}}ski, Waszkiel, {\L}adny, {\.Z}ukowski, and Zalewska]{borys20176zbo}
+J.~Borys, M.~Maciejczyk, A.~J. Kr{\c{e}}towski, B.~Antonowicz, W.~Ratajczak-Wrona, E.~Jab{\l}o{\'n}ska, P.~Za{\l}{\k{e}}ski, D.~Waszkiel, J.~R. {\L}adny, P.~{\.Z}ukowski, and A.~Zalewska.
+\newblock The redox balance in erythrocytes, plasma, and periosteum of patients with titanium fixation of the jaw.
+\newblock \emph{Frontiers in Physiology}, 8:\penalty0 386, 2017.
+\newblock \doi{10.3389/fphys.2017.00386}.
+
+\bibitem[Bross and Fraser(2020{\natexlab{a}})]{bross20207vtr}
+F.~Bross and K.~Fraser.
+\newblock Contrastive focus reduplication and the modification puzzle.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020{\natexlab{a}}.
+\newblock \doi{10.5334/gjgl.1075}.
+
+\bibitem[Bross and Fraser(2020{\natexlab{b}})]{bross2020ha6j}
+F.~Bross and K.~Fraser.
+\newblock Contrastive focus reduplication and the modification puzzle.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020{\natexlab{b}}.
+\newblock \doi{10.5334/gjgl.1075}.
+
+\bibitem[Dong et~al.(2022)Dong, Zhang, Li, and Chen]{dong2022ttie}
+Z.~Dong, M.~Zhang, F.~Li, and Y.~Chen.
+\newblock {PACE}: A parallelizable computation encoder for directed acyclic graphs.
+\newblock In \emph{International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA}, pages 5360--5377, 2022.
+
+\bibitem[Issah and Smith(2020)]{issah2020h7gx}
+S.~A. Issah and P.~W. Smith.
+\newblock Subject and non-subject ex-situ focus in dagbani.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.664}.
+
+\bibitem[Jandl et~al.(2016)Jandl, Stacher, B{\'a}lint, Sturm, Maric, Peinhaupt, Luschnig, Aringer, Fauland, Konya, et~al.]{jandl2016mxke}
+K.~Jandl, E.~Stacher, Z.~B{\'a}lint, E.~M. Sturm, J.~Maric, M.~Peinhaupt, P.~Luschnig, I.~Aringer, A.~Fauland, V.~Konya, et~al.
+\newblock Activated prostaglandin d2 receptors on macrophages enhance neutrophil recruitment into the lung.
+\newblock \emph{Journal of Allergy and Clinical Immunology}, 137\penalty0 (3):\penalty0 833--843, 2016.
+\newblock \doi{10.1016/j.jaci.2015.11.012}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Liang, Lu, and Suo]{jiang20257pfh}
+H.~Jiang, Z.~Liang, L.~Lu, and S.~Suo.
+\newblock Unlocking {NPU} performance: A comparative analysis of framework-hardware interaction on ascend.
+\newblock In \emph{2025 IEEE International Conference on High Performance Computing and Communications (HPCC)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/hpcc67675.2025.00020}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Mao, Huang, Ma, Lv, Shen, Zhao, and Zhou]{jiang20233jcj}
+Z.~Jiang, C.~Mao, Z.~Huang, A.~Ma, Y.~Lv, Y.~Shen, D.~Zhao, and J.~Zhou.
+\newblock Res-tuning: A flexible and efficient tuning paradigm via unbinding tuner from backbone.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[Kiran and Tse(2001)]{kiran2001rbmf}
+Kiran and D.~N.~C. Tse.
+\newblock Correction to "effective interference and effective bandwidth of linear multiuser receivers in asynchronous {CDMA} systems".
+\newblock \emph{IEEE Transactions on Information Theory}, 47\penalty0 (6):\penalty0 2666--2666, 2001.
+\newblock \doi{10.1109/tit.2001.945286}.
+
+\bibitem[Newman(2020)]{newman2020q3xo}
+E.~Newman.
+\newblock Facilitator effects in middles and more.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.990}.
+
+\bibitem[Rezvani et~al.(2019)Rezvani, Rafferty, McGuinness, and Kennedy]{rezvani2019xlw4}
+E.~Rezvani, A.~Rafferty, C.~McGuinness, and J.~Kennedy.
+\newblock Adverse effects of nanosilver on human health and the environment.
+\newblock \emph{Acta Biomaterialia}, 94:\penalty0 145--159, 2019.
+\newblock \doi{10.1016/j.actbio.2019.05.042}.
+
+\bibitem[Rudnev(2020)]{rudnev2020fazp}
+P.~Rudnev.
+\newblock The anaphor agreement effect is not about featural deficiency: Evidence from avar.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.907}.
+
+\bibitem[Saberi et~al.(2012)Saberi, Nemati, Shakib, Kazemnejad, and Maleki]{saberi2012lgfu}
+A.~Saberi, S.~Nemati, R.~J. Shakib, E.~Kazemnejad, and M.~Maleki.
+\newblock Association between allergic rhinitis and migraine.
+\newblock \emph{Journal of research in medical sciences : the official journal of Isfahan University of Medical Sciences}, 17\penalty0 (6):\penalty0 508--512, 2012.
+
+\bibitem[Szmrecsanyi(2016)]{szmrecsanyi2016vige}
+B.~Szmrecsanyi.
+\newblock About text frequencies in historical linguistics: Disentangling environmental and grammatical change.
+\newblock \emph{Corpus Linguistics and Linguistic Theory}, 12\penalty0 (1), 2016.
+\newblock \doi{10.1515/cllt-2015-0068}.
+
+\bibitem[Teye et~al.(2018)Teye, Azizpour, and Smith]{teye20186ita}
+M.~Teye, H.~Azizpour, and K.~Smith.
+\newblock Bayesian uncertainty estimation for batch normalized deep networks.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning, ICML 2018, Stockholmsm{\"a}ssan, Stockholm, Sweden, July 10-15, 2018}, pages 4914--4923, 2018.
+
+\bibitem[Toma{\v{s}}ovi{\v{c}}ov{\'a} et~al.(2013)Toma{\v{s}}ovi{\v{c}}ov{\'a}, Timko, Mitr{\'o}ov{\'a}, Konerack{\'a}, Raj{\v{n}}ak, {\'E}ber, T{\'o}th-Katona, Chaud, Jadzyn, and Kop{\v{c}}ansk{\'y}]{tomasovicova2013nkfp}
+N.~Toma{\v{s}}ovi{\v{c}}ov{\'a}, M.~Timko, Z.~Mitr{\'o}ov{\'a}, M.~Konerack{\'a}, M.~Raj{\v{n}}ak, N.~{\'E}ber, T.~T{\'o}th-Katona, X.~Chaud, J.~Jadzyn, and P.~Kop{\v{c}}ansk{\'y}.
+\newblock Capacitance changes in ferronematic liquid crystals induced by low magnetic fields.
+\newblock \emph{Physical Review E}, 87\penalty0 (1):\penalty0 014501, 2013.
+\newblock \doi{10.1103/physreve.87.014501}.
+
+\bibitem[Vostr{\'y}(1975)]{vostry1975ghlj}
+Z.~Vostr{\'y}.
+\newblock New algorithm for polynomial spectral factorization with quadratic convergence. i.
+\newblock \emph{Kybernetika}, 11\penalty0 (6):\penalty0 415--422, 1975.
+
+\bibitem[Wang et~al.(2013)Wang, Heo, Rvachov, Cotta, and Ketterle]{wang2013huay}
+T.~T. Wang, M.-S. Heo, T.~M. Rvachov, D.~A. Cotta, and W.~Ketterle.
+\newblock Deviation from universality in collisions of {UltracoldLi26Molecules}.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (17):\penalty0 173203, 2013.
+\newblock \doi{10.1103/physrevlett.110.173203}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Yang, Tang, Zhou, and Yang]{zheng2023lxts}
+G.~Zheng, B.~Yang, J.~Tang, H.-Y. Zhou, and S.~Yang.
+\newblock {DDCoT}: Duty-distinct chain-of-thought prompting for multimodal reasoning in language models.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\end{thebibliography}

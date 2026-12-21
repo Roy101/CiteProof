@@ -45,6 +45,7 @@ from pydantic import Field
 from citeproof.core.diagnostics import diagnostic
 from citeproof.core.refparse.authors import ParsedField, ParsedReference, make_uncertainty
 from citeproof.core.refparse.detect import StyleDetection, detect_style, parse_reference_list
+from citeproof.core.refparse.join import with_join_alternatives as _with_alternatives
 from citeproof.core.refparse.reasons import checked_reasons
 from citeproof.extract.pdf.anchors import ANCHOR_DEFAULTS, AnchorConfig, cite_links, locate_anchors
 from citeproof.extract.pdf.chars import Rect, font_base_name
@@ -70,7 +71,7 @@ from citeproof.extract.pdf.sections import SECTION_DEFAULTS, SectionConfig, loca
 from citeproof.extract.pdf.splitter import SPLIT_DEFAULTS, EntryLines, SplitConfig, SplitMode, split_entries
 from citeproof.model.base import CPModel, Sha256Hex
 from citeproof.model.enums import Confidence
-from citeproof.model.fields import Alternative, Diagnostic, FieldValue, Uncertainty
+from citeproof.model.fields import Diagnostic, FieldValue, Uncertainty
 from citeproof.model.location import PdfRegion
 
 __all__ = [
@@ -450,90 +451,6 @@ def _label_of(entry: EntryLines, parsed: ParsedReference, ordinal: int) -> str:
     return f"#{ordinal}"
 
 
-#: Fields whose words are names: a hyphen kept before a capital there is a real hyphen
-#: (``Jean-Pierre``, ``Martínez-Muñoz``), so that decision does not make them uncertain.
-_NAME_FIELDS: Final = frozenset({"author", "editor"})
-
-
-def _uncertain_for(name: str, d: JoinDecision) -> bool:
-    """Does the ambiguous decision ``d`` leave the value of field ``name`` uncertain?"""
-    if d.kind == "url_continued":
-        return False
-    return not (name in _NAME_FIELDS and d.kind == "dash_kept")
-
-
-def _with_alternatives(
-    parsed: ParsedReference, text: str, decisions: Sequence[JoinDecision]
-) -> tuple[ParsedReference, set[str]]:
-    """Turn line-break decisions inside the DOI or the title into alternative readings.
-
-    A field with an ambiguous decision inside is at most MEDIUM: the text supports two
-    readings and nothing in it decides between them (names keep HIGH across a hyphen kept
-    before a capital letter, which is a real hyphen in a name).
-    """
-    entry_reasons: set[str] = set()
-    if any(d.ambiguous and d.kind != "url_continued" for d in decisions):
-        entry_reasons.add("dehyphenation_ambiguous")
-    fields: list[ParsedField] = []
-    changed = False
-    for f in parsed.fields:
-        if f.span is None or f.value is None:
-            fields.append(f)
-            continue
-        s, e = f.span
-        inside = [d for d in decisions if d.ambiguous and s < d.offset < e + 1 and d.alternative is not None]
-        if not inside:
-            fields.append(f)
-            continue
-        reasons = set(f.uncertainty.reasons)
-        alts = list(f.uncertainty.alternatives)
-        confidence = f.uncertainty.confidence
-        if f.name == "doi":
-            for d in inside:
-                alt = _alternative_doi(text, f.span, f.value, d)
-                if alt and alt != f.value and all(a.reading != alt for a in alts):
-                    alts.append(Alternative(reading=alt))
-            if len(alts) > len(f.uncertainty.alternatives):
-                reasons.add("doi_reading_alternatives")
-                if confidence.rank > Confidence.MEDIUM.rank:
-                    confidence = Confidence.MEDIUM
-        elif f.name == "title":
-            for d in inside:
-                if d.kind == "url_continued" or d.alternative is None:
-                    continue
-                alt = f.value.replace(d.result, d.alternative, 1)
-                if alt != f.value and all(a.reading != alt for a in alts):
-                    alts.append(Alternative(reading=alt))
-                reasons.add("dehyphenation_ambiguous")
-        else:
-            if any(d.kind != "url_continued" for d in inside):
-                reasons.add("dehyphenation_ambiguous")
-        # the printed text does not say which reading is right: the value is one of two,
-        # so it is never reported as certain
-        if (
-            f.name != "doi"
-            and confidence.rank > Confidence.MEDIUM.rank
-            and any(_uncertain_for(f.name, d) for d in inside)
-        ):
-            confidence = Confidence.MEDIUM
-        if (
-            reasons != set(f.uncertainty.reasons)
-            or len(alts) != len(f.uncertainty.alternatives)
-            or confidence != f.uncertainty.confidence
-        ):
-            changed = True
-            fields.append(replace(f, uncertainty=make_uncertainty(confidence, sorted(reasons), alts)))
-        else:
-            fields.append(f)
-    if not changed and not entry_reasons:
-        return parsed, entry_reasons
-    reasons = set(parsed.uncertainty.reasons) | entry_reasons
-    for f in fields:
-        reasons.update(f.uncertainty.reasons)
-    unc = make_uncertainty(parsed.uncertainty.confidence, sorted(reasons), parsed.uncertainty.alternatives)
-    return replace(parsed, fields=tuple(fields), uncertainty=unc), entry_reasons
-
-
 def _typeface_check(parsed: ParsedReference, j: _Joined) -> ParsedReference:
     """Mark a title that crosses a typeface boundary (see :func:`title_crosses_typeface`)."""
     title = parsed.field("title")
@@ -630,27 +547,6 @@ def _capped_all(parsed: ParsedReference, confidence: Confidence, reason: str) ->
         fields=tuple(fields),
         uncertainty=make_uncertainty(conf, (*pu.reasons, reason), pu.alternatives),
     )
-
-
-def _alternative_doi(text: str, span: tuple[int, int], value: str, d: JoinDecision) -> str | None:
-    """The DOI as read with the competing decision at a line break inside it.
-
-    A break after ``.`` or ``)`` may also end the identifier there; a break after ``-`` may
-    be a hyphenation hyphen, so the identifier may also be read without it.
-    """
-    at = text.find(value, max(0, span[0] - 1), span[1] + 1)
-    if at < 0:
-        return None
-    pos = d.offset - at
-    if not 0 < pos < len(value):
-        return None
-    if value[pos - 1] == ".":
-        return value[: pos - 1] or None
-    if value[pos - 1] == ")":
-        return value[:pos]
-    if value[pos - 1] in "-\u2010":
-        return value[: pos - 1] + value[pos:]
-    return None
 
 
 def _bracket_labels(texts: Sequence[str]) -> list[int]:

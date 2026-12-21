@@ -3,7 +3,7 @@
 Role ``id_registry`` (``model.verdict.PROVIDER_ROLES``): Europe PMC answers identifier
 lookups only and never counts towards search coverage (no title search is offered).
 
-Request (research note 07 section A.4, note 00 section 2)::
+Request (docs/research/07 section A.4, 00 section 2)::
 
     GET https://www.ebi.ac.uk/europepmc/webservices/rest/search
         ?query=<id query>&resultType=core&format=json&pageSize=10[&email=<slot>]
@@ -129,7 +129,7 @@ class EuropePmcProvider(Provider):
             response_headers_read=("content-type",),
             key_requirement="none",
             rate_limit=RateLimitPolicy(
-                # Europe PMC documents no limit (note 07 section A.5); one request at a time,
+                # Europe PMC documents no limit (docs/research/07 section A.5); one request at a time,
                 # at most two per second, is a polite default.
                 min_interval_ms=500,
                 max_concurrency=1,

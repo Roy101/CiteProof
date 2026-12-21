@@ -1,14 +1,29 @@
-# How to check a BibTeX file for fake or hallucinated references
+# How to check a paper for fake or hallucinated citations
 
-To check a BibTeX file for fake or hallucinated references, look up every entry in the scholarly registries by its DOI and by its title, authors and year, and call a reference fabricated only when independent kinds of evidence agree. CiteProof, a free and open-source reference checker, does this for a whole `.bib` file in one run: it marks such entries `LIKELY_FABRICATED`, and a reference that was only not found stays `UNVERIFIED`. It is rule-based, with no AI at runtime, and its browser edition checks the file without uploading it.
+A fake or hallucinated citation is a reference that does not match a real work: the work was never published, or the entry mixes the title of one paper with the authors, year or DOI of another. To find them, look up every reference in the scholarly registries by its DOI and by its title, authors and year, and call a reference fabricated only when independent kinds of evidence agree. CiteProof, a free and open-source reference checker, does this for a `.bib` file, a LaTeX paper, a PDF or a pasted reference list read as Harvard or Chicago author-date in one run, with fixed rules and no AI; a reference that was only not found stays `UNVERIFIED`. A pasted list in any other style is checked by DOI only in this version, and none of its references is called fabricated.
+
+## What a hallucinated citation looks like
+
+Writing tools can produce references that look right: a plausible title, real-sounding authors, a journal that exists, sometimes a DOI. These are the kinds that matter; [What CiteProof reports](#what-citeproof-reports) gives the verdict or rule for each.
+
+| Kind | What it looks like |
+| --- | --- |
+| Invented work | no registry knows the title, authors or venue; any DOI is unregistered |
+| Invented identifier | a DOI, arXiv id or PubMed ID that was never registered |
+| Real DOI, wrong paper | the DOI belongs to another work |
+| Hybrid ("chimera") entry | one paper's title with another's authors, year or DOI |
+| Identifiers that disagree | the DOI and the arXiv id lead to two works |
+| Real paper, wrong details | authors, year or title differ from the record |
+
+A hybrid entry is the hardest kind to spot by eye, because every part of it is real; CiteProof finds it when separate fields of the entry match two different works. A retracted paper is real, so it is not a hallucinated citation, but CiteProof reports it too; see [Find retracted papers in a reference list](retracted-references.html).
 
 ## Steps
 
-1. **Get the `.bib` file.** In Overleaf, download it from the file list, or download the whole project as a `.zip` (**Menu**, then **Download**, **Source**). A `.tex` file, the `.bbl` file LaTeX wrote, or the PDF of the paper also work.
+1. **Get the references.** The `.bib` file gives the most reliable result: in Overleaf, download it from the file list, or the whole project as a `.zip` (**Menu**, then **Download**, **Source**). A `.tex` file, the `.bbl` file LaTeX wrote, the PDF of the paper, or the reference list itself (pasted, or as a `.txt`, `.docx` or `.odt` file) also work; see [Check a reference list](reference-lists.html).
 {% if has_browser %}
-2. **Open the [browser edition]({{ browser_href }}).** Wait until it says it is ready, drop the file on the page, keep **Full check** and **Online**, and press **Check references**.
+2. **Open the [browser edition]({{ browser_href }}).** Wait until it says it is ready, paste the list or drop the file on the page, keep **Full check** and **Online**, and press **Start check**.
 {% else %}
-2. **Open the browser edition** on the CiteProof website (it is not part of this build of the website), or use the command below. Drop the file on the page, keep **Full check** and **Online**, and press **Check references**.
+2. **Open the browser edition** on the CiteProof website (it is not part of this build of the website), or use the command below. Drop the file on the page, keep **Full check** and **Online**, and press **Start check**.
 {% endif %}
 3. **Read the verdicts.** The overview counts the references by verdict, and the full report shows the evidence behind each one: which registries were asked, what they answered, and which rule decided.
 4. **Find the original source** of every flagged reference: the publisher's page, the DOI, or the library record. Replace the entry with the work you actually read, or remove the citation.
@@ -21,13 +36,17 @@ pipx install citeproof
 citeproof check refs.bib
 # the paper and the bibliography it uses (adds cited-but-missing and uncited entries)
 citeproof check paper.tex
+# the PDF of a paper, for example one you are reviewing
+citeproof check paper.pdf
+# a reference list in any style
+citeproof check refs.txt
 ```
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof verify refs.bib` checks the references against the registries and nothing else.
 
 ## What CiteProof reports
 
-These verdicts and rules are the ones that matter when you look for invented references. Each rule links to its entry in the [rule reference](rules.html).
+These verdicts and rules are the ones that matter when you look for fake or hallucinated citations. Each rule links to its entry in the [rule reference](rules.html).
 
 | Verdict or finding | Rule | What it means |
 | --- | --- | --- |
@@ -47,6 +66,8 @@ These verdicts and rules are the ones that matter when you look for invented ref
 
 "A search found nothing" alone never leads to this verdict, however many registries were searched. A registry that was down, slow or rate-limited counts as unavailable, never as "not found". Kinds of works that fewer than two registries cover, such as books, theses, reports and software, never get this verdict.
 
+A list read as Harvard or Chicago author-date is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. In a list checked by DOI only, no reference is called fabricated. Even in a list checked in full, fewer verdicts can accuse a reference of a pasted list: only a reference whose authors, title and year were read clearly can be called `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT` or `HYBRID_SUSPECTED`. One that could not be read reliably is never accused ([references that could not be read](reference-lists.html#references-that-could-not-be-read)).
+
 The registries asked are Crossref, DataCite, OpenAlex, DBLP, arXiv, PubMed, Europe PMC, Semantic Scholar and doi.org. The [privacy page](privacy.html#which-registry-receives-what) lists what each one receives.
 
 ## Limits
@@ -54,6 +75,8 @@ The registries asked are Crossref, DataCite, OpenAlex, DBLP, arXiv, PubMed, Euro
 - **Not found is not fake.** Many real works are missing from the registries: books, theses, reports, software, datasets, web pages, and older or regional publications. They end as `UNVERIFIED`. Check them by hand.
 - **It does not catch every fabricated reference.** A fake that copies a real DOI and real authors can look like a real paper with wrong details. The [accuracy page](accuracy.html) gives the measured results and links to the full evaluation.
 - **OpenAlex searches have a daily budget.** Without an OpenAlex API key, OpenAlex allows a small number of searches a day; on the benchmark that was enough for about four typical bibliographies a day. Beyond it, CiteProof holds further OpenAlex searches back and counts them as unavailable, so fewer references can reach `LIKELY_FABRICATED` that day, never more. On the desktop app, Docker or the Python package, set `CITEPROOF_OPENALEX_API_KEY` to use your own key. The browser edition sends no API keys.
+- **It does not check that a source supports your sentence.** It checks that a reference exists and is described correctly; whether the work says what your text claims, only reading it can tell.
+- **It cannot tell who wrote an entry.** A hand-typed reference with a wrong DOI gets the same finding as one a writing tool produced.
 - **The verdict is evidence, not a ruling.** The report shows what every verdict rests on; the decision about a reference is yours.
 
 ## Questions
@@ -66,9 +89,17 @@ No. It checks whether the cited work exists and whether the entry matches it. It
 
 No. `UNVERIFIED` means enough registries answered but none confirmed the work. Books, theses, software and many other real works end there. Look for the source yourself before you decide.
 
-### Does the check upload my .bib file?
+### What is a chimera or hybrid citation?
 
-No. In the browser edition the file stays in your browser, and the other editions run on your computer. Only a DOI or other identifier, or a title with up to ten author surnames and a year, is sent to the registries.
+An entry that mixes two real works, for example the title of one paper with the authors or DOI of another. Every part can be found in a registry, so a quick search seems to confirm it. CiteProof reports it as `HYBRID_SUSPECTED` when separate fields of the entry match two different works.
+
+### Does CiteProof use AI to find hallucinated citations?
+
+No. It uses no AI or machine learning at runtime. Every verdict comes from fixed rules applied to registry records, and the report shows which rule decided and on what evidence.
+
+### Does the check upload my files?
+
+No. In the browser edition the files and a pasted list stay in your browser, and the other editions run on your computer. Only a DOI or other identifier, or a title with up to ten author surnames and a year, is sent to the registries.
 
 ### Can it correct a reference that points to the wrong paper?
 
@@ -78,6 +109,7 @@ It proposes corrections only from registry records, and only after you approve t
 
 | Task | Guide |
 | --- | --- |
+| A pasted list, or one in a `.txt`, `.docx` or `.odt` file | [Check a reference list](reference-lists.html) |
 | A DOI that points to another paper, or does not exist | [Check the DOIs in a BibTeX file](check-dois.html) |
 | Retracted or withdrawn works in the reference list | [Find retracted papers in a reference list](retracted-references.html) |
 | A LaTeX paper or its PDF before submission | [Check LaTeX and PDF references before submission](latex-pdf-references.html) |

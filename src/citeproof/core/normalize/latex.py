@@ -1,16 +1,16 @@
 # Unicode look-alike characters (dashes, quotes, full-width forms) are the subject matter here.
 # ruff: noqa: RUF002
 """LaTeX <-> Unicode for field values using pylatexenc 2.11 with CiteProof macro tables: decode
-(keeps DOIs/URLs verbatim, research note 06 1.1.6), encode non-ASCII for bibtex
+(keeps DOIs/URLs verbatim, docs/research/06 1.1.6), encode non-ASCII for bibtex
 (UnicodeToLatexEncoder non_ascii_only, braces-all), brace-protection token map.
 
 Decoding (:func:`decode_latex`) wraps pylatexenc's ``LatexWalker`` + ``LatexNodes2Text`` with
-the local workarounds measured in research notes 06, 09 and 11:
+the local workarounds measured in docs/research/06, 09 and 11:
 
 * **Verbatim arguments.** The arguments of ``\\url``, ``\\nolinkurl``, ``\\path``, ``\\doi``,
   ``\\verb`` and the first argument of ``\\href`` are cut out before parsing and pasted back
   unchanged, so ``%``, ``_`` and ``~`` in URLs and DOIs survive (bibtexparser's
-  ``LatexDecodingMiddleware`` cuts ``https://x.org/a_b%20c`` at the ``%``, note 06 1.1.6).
+  ``LatexDecodingMiddleware`` cuts ``https://x.org/a_b%20c`` at the ``%``, docs/research/06 1.1.6).
   Fields that are verbatim as a whole (``doi``, ``url``, ``eprint``, ``file``, ...) are never
   decoded at all (:func:`decode_field`).
 * **Percent signs.** In a ``.bib`` value a bare ``%`` is not a TeX comment for BibTeX, so the
@@ -20,9 +20,9 @@ the local workarounds measured in research notes 06, 09 and 11:
   old font switches and ``\\noopsort``; it renders a bare ``&`` as three spaces. The
   :data:`BASE_MACROS` table fixes these. Callers (for example the ``.bbl`` reader) add their
   own macros with ``extra_macros``; unknown macros are listed in
-  :attr:`DecodedLatex.unknown_macros` instead of being dropped silently (note 09 4.2).
+  :attr:`DecodedLatex.unknown_macros` instead of being dropped silently (docs/research/09 4.2).
 * **TeX glue.** ``\\hskip 1em plus 0.5em minus 0.4em`` and ``\\penalty0`` are removed before
-  parsing in the ``rendered`` profile (pylatexenc would print them, note 09 4.1).
+  parsing in the ``rendered`` profile (pylatexenc would print them, docs/research/09 4.1).
 * **Deep nesting.** pylatexenc recurses per brace level and fails near 400 levels. Input
   nested deeper than :data:`MAX_NESTING` (or any parser failure) uses a small deterministic
   fallback decoder, recorded as the transform ``latex.decode_fallback@1``. The threshold is
@@ -31,15 +31,15 @@ the local workarounds measured in research notes 06, 09 and 11:
 Profiles (:class:`LatexProfile`):
 
 * ``field``: ``math_mode='verbatim'``, ``strict_latex_spaces=True``; the setting of
-  VERIFICATION_PROTOCOL.md section 8.1 and note 11 section 1.2 for ``.bib`` values
+  VERIFICATION_PROTOCOL.md section 8.1 and docs/research/11 section 1.2 for ``.bib`` values
   (``$\\alpha$`` stays ``$\\alpha$``; different math means different papers).
 * ``rendered``: ``math_mode='text'``, ``strict_latex_spaces='except-in-equations'``; the
-  setting of note 09 section 4.2 for rendered ``.bbl`` text (``$\\alpha$`` -> ``α``).
+  setting of docs/research/09 section 4.2 for rendered ``.bbl`` text (``$\\alpha$`` -> ``α``).
 
 Decoded text is NFC with whitespace collapsed. Decoding is a codec, not a normalizer: the
 output is Unicode text, not LaTeX, so it is not re-decoded (a decoded ``{`` or ``$`` would be
 read as LaTeX again). The raw value stays the source of truth; decoded text is a view for
-matching and display and is never written back (note 06 1.1.6).
+matching and display and is never written back (docs/research/06 1.1.6).
 """
 
 from __future__ import annotations
@@ -113,7 +113,7 @@ _UNKNOWN_MACRO_REASON: Final = "unknown_macro_dropped"
 #: Input nested deeper than this (braces plus environments) uses the fallback decoder.
 MAX_NESTING: Final = 48
 
-#: Fields whose values are identifiers or paths and are never LaTeX-decoded (note 06 1.1.6).
+#: Fields whose values are identifiers or paths and are never LaTeX-decoded (docs/research/06 1.1.6).
 #: biblatex's verbatim fields are included.
 VERBATIM_FIELDS: Final[frozenset[str]] = frozenset(
     {"doi", "eprint", "file", "pdf", "url", "urlraw", "verba", "verbb", "verbc"}

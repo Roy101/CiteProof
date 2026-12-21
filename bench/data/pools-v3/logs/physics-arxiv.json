@@ -1,0 +1,39 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 3,
+ "queries": [
+  "https://export.arxiv.org/api/query?search_query=cat%3Ahep-lat%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.HE%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.supr-con%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.DG%20AND%20submittedDate%3A%5B201701010000%20TO%20201712312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.CA%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.atom-ph%20AND%20submittedDate%3A%5B201301010000%20TO%20201312312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.plasm-ph%20AND%20submittedDate%3A%5B201901010000%20TO%20201912312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.soft%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.EP%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Anlin.CD%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=au%3A%22LHCb%20Collaboration%22%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=40&sortBy=submittedDate&sortOrder=ascending"
+ ],
+ "request_failures": [],
+ "requests_sent": 140,
+ "skipped": [
+  [
+   "doi:10.1073/pnas.1413932112",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.11188/seisankenkyu.66.315",
+   "no open registry record (JaLC)"
+  ],
+  [
+   "doi:10.4213/tmf9117,",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.5303/jkas.2016.49.3.093",
+   "no open registry record (DOI does not exist)"
+  ]
+ ],
+ "source": "physics-arxiv",
+ "works": 166
+}

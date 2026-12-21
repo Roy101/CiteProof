@@ -16,7 +16,7 @@ nothing here is typed by hand. Each affected key links to its entry in the .bib 
 <p class="run-status"><span class="badge tone-verified">Finished</span> <span class="muted">The real result of CiteProof's test bibliography ({{ example.records }} entries written to reach every verdict, including invented references), replayed from its committed evidence snapshot as of <span class="mono">{{ example.as_of }}</span> when this site was built. Result hash <span class="mono">{{ example.result_hash[:16] }}</span>.</span></p>
 <div class="board example-board">
 <div class="section summary">
-<h3 class="headline">{% if example.headline_tone == "error" %}<span class="headline-key">{% elif example.headline_tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ example.headline_key }}</span></h3>
+<h3 class="headline">{% if example.headline_tone == "error" %}<span class="headline-key">{% elif example.headline_tone == "warning" %}<span class="headline-warn">{% elif example.headline_tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ example.headline_key }}</span></h3>
 {% if example.headline_rest %}<p class="headline-rest">{{ example.headline_rest }}</p>{% endif %}
 <p class="lead"><strong>{{ example.publications }} {{ "publication" if example.publications == 1 else "publications" }}</strong> from {{ example.records }} {{ "record" if example.records == 1 else "records" }}{% if example.record_sources %} ({% for label, n in example.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for n, word in example.issues %}{% if not loop.first %}, {% endif %}{{ n }} {{ word }}{% endfor %}{% if example.suppressed %}; {{ example.suppressed }} suppressed{% endif %}.</p>
 {% if example.action %}
@@ -26,14 +26,14 @@ nothing here is typed by hand. Each affected key links to its entry in the .bib 
 <section class="tally-col" aria-labelledby="example-board-title" data-total="{{ example.publications }}">
 <h3 id="example-board-title" class="tally-title">{{ example.board_title }}</h3>
 <ol class="tally">
-{% for kind, label, count, note in example.board %}
-<li class="tally-row is-{{ kind }}" data-count="{{ count }}"><span><span class="tally-n">{{ count }}</span><span class="tally-label">{{ label }}{% if note %}<span class="tally-note">{{ note }}</span>{% endif %}</span></span></li>
+{% for kind, label, count, note, code in example.board %}
+<li class="tally-row is-{{ kind }}" data-count="{{ count }}"><span data-code="{{ code }}"><span class="tally-n">{{ count }}</span><span class="tally-label">{{ label }}{% if note %}<span class="tally-note">{{ note }}</span>{% endif %}</span></span></li>
 {% endfor %}
 </ol>
 {% set ns = namespace(x=0) %}
 <svg class="strip" viewBox="0 0 {{ example.board | sum(attribute=2) }} 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-{% for kind, label, count, note in example.board %}
-<rect class="s-{{ kind }}" x="{{ ns.x }}" y="0" width="{{ count }}" height="12"></rect>
+{% for kind, label, count, note, code in example.board %}
+<rect class="s-{{ kind }}" data-code="{{ code }}" x="{{ ns.x }}" y="0" width="{{ count }}" height="12"></rect>
 {% set ns.x = ns.x + count %}
 {% endfor %}
 </svg>
@@ -51,7 +51,7 @@ nothing here is typed by hand. Each affected key links to its entry in the .bib 
 <tbody>
 {% for f in table.rows %}
 <tr data-finding="{{ f.code }}">
-<th scope="row"><span class="badge tone-{{ f.tone }}">{{ f.label }}</span><div class="muted">{{ f.explanation }}</div></th>
+<th scope="row"><span class="badge tone-{{ f.tone }}" data-state="{{ f.code }}">{{ f.label }}</span><div class="muted">{{ f.explanation }}</div></th>
 <td class="num" data-label="Count">{{ f.count }}</td>
 <td class="affected" data-label="Affected">{% if f.keys %}<ul class="keys">{% for key in f.keys %}<li>{% if repository and key in key_line %}<a href="{{ repository.url }}/blob/main/{{ example.source }}#L{{ key_line[key] }}"><code>{{ key }}</code></a>{% else %}<code>{{ key }}</code>{% endif %}</li>{% endfor %}</ul>{% else %}<span class="muted">none</span>{% endif %}</td>
 </tr>

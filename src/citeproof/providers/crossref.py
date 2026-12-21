@@ -1,7 +1,7 @@
 """Crossref REST: /works/{doi}, /works?query.bibliographic (built from title+surnames+year only),
 updated-by/update-to, relations; polite pool only when the user configured an email.
 
-Requests (research note 02 sections 1-3; VERIFICATION_PROTOCOL.md section 9):
+Requests (docs/research/02 sections 1-3; VERIFICATION_PROTOCOL.md section 9):
 
 * **Lookup** ``GET https://api.crossref.org/works/{doi}`` for a canonical DOI (percent-encoded
   path segment; ``select`` is not allowed on this route and returns 400).
@@ -33,7 +33,7 @@ decoded downstream by ``title_key``. The year set holds ``issued``, ``published-
 ignored). ``relation`` entries become :class:`~citeproof.model.provider.Relation`s (DOI,
 arXiv, PMID, PMCID, ISBN, ISSN targets); ``updated-by`` entries become
 :class:`~citeproof.model.provider.UpdateNotice`s; ``update-to`` entries (the record IS a
-notice, or a publisher's self-reference, note 02 section 5.2) become relations of type
+notice, or a publisher's self-reference, docs/research/02 section 5.2) become relations of type
 ``update-to:<type>`` targeting the updated DOI. Collections are sorted by their total keys.
 """
 
@@ -121,7 +121,7 @@ _PART_TYPES: Final = frozenset(
 DEFAULT_SEARCH_ROWS: Final = 10
 
 #: The fixed ``select`` list of a search (every field the mapping reads; ``subtype`` is not
-#: selectable on list routes, note 02 section 3.4).
+#: selectable on list routes, docs/research/02 section 3.4).
 SELECT_FIELDS: Final[tuple[str, ...]] = (
     "DOI",
     "ISBN",
@@ -574,7 +574,7 @@ class CrossrefProvider(Provider):
 
     def capabilities(self) -> ProviderCapabilities:
         if self.polite:
-            # polite pool: 10/s single, 3/s list, concurrency 3 (note 02 section 2.1), kept below
+            # polite pool: 10/s single, 3/s list, concurrency 3 (docs/research/02 section 2.1), kept below
             pacing = RateLimitPolicy(
                 min_interval_ms=110,
                 search_min_interval_ms=350,

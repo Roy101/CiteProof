@@ -7,7 +7,9 @@ read the projects it serves. Who may see what on such a server:
 * ``--users FILE`` (accounts): each person signs in with their own access code (made by
   ``citeproof users add``) and sees only their own projects and runs.
 * ``--private-sessions``, and the default of a server on another address without a token
-  (outside a container): each browser gets a private workspace kept by a cookie.
+  (outside a container): each browser gets a private workspace kept by a cookie. The server
+  deletes a workspace ``--session-hours`` hours after its last visit (default: 2 on another
+  address, 90 days on this computer only), never while one of its checks is running.
 * ``--token`` (or ``CITEPROOF_SERVE_TOKEN``, which keeps it out of the process list) without
   the above: everyone who knows the token shares one workspace. The server says so when it
   starts.
@@ -24,6 +26,7 @@ the command says so and exits with status 2.
 
 from __future__ import annotations
 
+import dataclasses
 import importlib
 import ipaddress
 import os
@@ -39,6 +42,7 @@ from citeproof.cli.common import Console, GlobalOptions, command_hiding
 from citeproof.cli.config import admin_root
 from citeproof.cli.users import USERS_ENV
 from citeproof.errors import ConfigError, InputError, UsageError
+from citeproof.pipeline.tenancy import DEFAULT_SESSION_DAYS, EXPOSED_SESSION_HOURS
 
 __all__ = ["DEFAULT_HOST", "DEFAULT_PORT", "SERVE_HELP", "is_loopback", "register"]
 
@@ -62,6 +66,7 @@ Examples:
   citeproof serve --port 9000 --project ../other-paper
   citeproof serve --host 0.0.0.0 --users serve-users.toml
   citeproof serve --host 0.0.0.0 --private-sessions
+  citeproof serve --host 0.0.0.0 --private-sessions --session-hours 6
   citeproof serve --host 0.0.0.0 --token "$(openssl rand -hex 16)"
 
 On another address, choose who sees what: --users gives each person an account and a private
@@ -69,8 +74,19 @@ workspace ('citeproof users add NAME' makes the access codes); --private-session
 there without --token) gives each browser a private workspace but does not check who anyone
 is, so anyone who reaches the server can start checks (at most 3 waiting at a time per
 browser); --token alone lets everyone who knows the token share one workspace.
+
+The server deletes a private session's workspace {EXPOSED_SESSION_HOURS} hours after its last visit on
+another address or behind a proxy (--session-hours changes it; {DEFAULT_SESSION_DAYS} days on this
+computer only).
+Workspaces of accounts stay until their owner deletes them. Everyone can delete their own checks
+at once ("Delete my checks now" on the web pages, DELETE /api/v1/workspace).
 """
 
+#: Default and largest --checks-per-address (the whole server holds 30 checks at most).
+_PER_ADDRESS: Final = 10
+_MAX_PER_ADDRESS: Final = 30
+#: Longest --session-hours (400 days, the longest cookie lifetime browsers keep).
+_MAX_SESSION_HOURS: Final = 400 * 24
 _INSTALL_HINT: Final = 'the web server needs the optional packages: pipx install "citeproof[api]"'
 
 
@@ -106,9 +122,24 @@ def build_app(
     private_sessions: bool = False,
     share_projects: bool = False,
     secure_cookies: bool = False,
+    session_hours: int | None = None,
+    hosted: bool = False,
+    checks_per_address: int | None = None,
 ) -> Any:
-    """The ASGI application of the REST API and web UI (it opens and closes its own services)."""
+    """The ASGI application of the REST API and web UI (it opens and closes its own services).
+    ``hosted``: a public server with private sessions, which many people use at once; it gets
+    the limits of :class:`~citeproof.pipeline.service_impl.HostedLimits` and a smaller upload
+    limit. ``checks_per_address`` replaces the hosted limit of checks waiting or running
+    from one network address."""
     api = _api()
+    extra: dict[str, Any] = {}
+    if hosted:
+        from citeproof.pipeline.service_impl import HostedLimits
+
+        limits = HostedLimits()
+        if checks_per_address is not None:
+            limits = dataclasses.replace(limits, max_per_address=checks_per_address)
+        extra = {"hosted": limits, "max_upload_bytes": api.HOSTED_MAX_UPLOAD}
     settings = api.ApiSettings(
         host=host,
         port=port,
@@ -122,6 +153,8 @@ def build_app(
         private_sessions=private_sessions,
         share_projects=share_projects,
         secure_cookies=secure_cookies,
+        session_hours=session_hours,
+        **extra,
     )
     return api.create_app(settings)
 
@@ -131,15 +164,7 @@ def _run_server(app: Any, host: str, port: int) -> None:
         import uvicorn
     except ImportError:
         raise ConfigError(f"{_INSTALL_HINT} (uvicorn is missing)") from None
-    uvicorn.run(
-        app,
-        host=host,
-        port=port,
-        log_level="warning",
-        access_log=False,
-        server_header=False,
-        proxy_headers=False,
-    )
+    uvicorn.run(app, host=host, port=port, **_api().uvicorn_options())
 
 
 #: Replaced by tests so that no real server starts.
@@ -194,7 +219,8 @@ def serve(
             "--allowed-host",
             help=(
                 "With --host on another address and no token: answer only requests addressed to "
-                f"this host name (repeatable; or set {ALLOWED_HOSTS_ENV}, comma-separated)."
+                "this host name; on 127.0.0.1: also answer this name, passed on by a proxy on this "
+                f"computer (repeatable; or set {ALLOWED_HOSTS_ENV}, comma-separated)."
             ),
             metavar="NAME",
             show_default=False,
@@ -217,8 +243,8 @@ def serve(
         typer.Option(
             "--private-sessions",
             help="Give each browser a private workspace kept by a cookie (the default on another "
-            "address without --token or --users). This keeps browsers apart; it does not check who "
-            "anyone is.",
+            "address, or with --allowed-host behind a proxy, without --token or --users). This keeps "
+            "browsers apart; it does not check who anyone is.",
         ),
     ] = False,
     shared_project: Annotated[
@@ -236,6 +262,28 @@ def serve(
             help="Mark cookies Secure (for a server reached through an HTTPS proxy).",
         ),
     ] = False,
+    session_hours: Annotated[
+        int | None,
+        typer.Option(
+            "--session-hours",
+            help=f"With private sessions: delete a browser's workspace this many hours after its last "
+            f"visit (default {EXPOSED_SESSION_HOURS} on another address, {DEFAULT_SESSION_DAYS} days on this "
+            "computer only). The session cookie lasts as long.",
+            metavar="HOURS",
+            show_default=False,
+        ),
+    ] = None,
+    checks_per_address: Annotated[
+        int | None,
+        typer.Option(
+            "--checks-per-address",
+            help="On a public server with private sessions behind a proxy that passes on X-Real-IP: "
+            f"checks one network address may have waiting or running (default {_PER_ADDRESS}; a lab or "
+            "campus network behind one address shares them).",
+            metavar="N",
+            show_default=False,
+        ),
+    ] = None,
     *,
     g: GlobalOptions,
 ) -> None:
@@ -285,10 +333,37 @@ def serve(
     if users_file is not None and private_sessions:
         raise UsageError("--users and --private-sessions do not go together: choose one of them")
     exposed = not is_loopback(address)
+    # a server on 127.0.0.1 that answers a host name passed on by a proxy on this computer
+    # (nginx) is as public as that name: it gets the same privacy defaults as one on another
+    # address
+    proxied = not exposed and bool(allowed) and not in_container
+    public = exposed or proxied
+    if session_hours is not None and not 1 <= session_hours <= _MAX_SESSION_HOURS:
+        raise UsageError(f"--session-hours {session_hours}: use a number from 1 to {_MAX_SESSION_HOURS}")
     # a server other computers reach, without a token or accounts: every browser gets its own
     # workspace, so nobody sees the projects of someone else
-    private = private_sessions or (exposed and not token and users_file is None and not in_container)
-    if exposed and in_container:
+    private = private_sessions or (public and not token and users_file is None and not in_container)
+    if session_hours is not None and not private:
+        raise UsageError("--session-hours applies to private sessions only (--private-sessions)")
+    if checks_per_address is not None:
+        if not 1 <= checks_per_address <= _MAX_PER_ADDRESS:
+            raise UsageError(
+                f"--checks-per-address {checks_per_address}: use a number from 1 to {_MAX_PER_ADDRESS}"
+            )
+        if not (private and public):
+            raise UsageError(
+                "--checks-per-address applies to a public server with private sessions only "
+                "(--private-sessions with --host or --allowed-host)"
+            )
+    # the public name of a server many people use behind an HTTPS proxy (citeproof.usask.ca)
+    public_name = next((h for h in allowed if not is_loopback(h.strip("[]"))), None)
+    behind_proxy = public_name is not None and secure_cookies and private
+    if exposed and in_container and behind_proxy:
+        c.note(
+            f"CiteProof serves https://{public_name}/ through the HTTPS proxy in front of "
+            "this container; keep the container's port published on 127.0.0.1 only."
+        )
+    elif exposed and in_container:
         c.note(
             "CiteProof listens on every address inside this container. Publish its port on this "
             f"computer only (docker run -p 127.0.0.1:{port}:{port}, as compose.yaml does), or protect "
@@ -310,10 +385,18 @@ def serve(
             "only their own projects and runs."
         )
     elif private:
+        if session_hours is None and public:
+            session_hours = EXPOSED_SESSION_HOURS
+        kept = (
+            f"{session_hours} hour{'s' if session_hours != 1 else ''}"
+            if session_hours is not None
+            else f"{DEFAULT_SESSION_DAYS} days"
+        )
         c.note(
             "  Private sessions: each browser gets its own workspace, kept by a cookie (clearing the "
-            "cookies loses access to it). Remove old ones with 'citeproof serve-cleanup'. Sessions do "
-            "not check who anyone is: use --users to let only named people in."
+            f"cookies loses access to it). The server deletes a workspace {kept} after its last visit; "
+            "everyone can delete their own at once. Sessions do not check who anyone is: use --users "
+            "to let only named people in."
         )
     elif token and exposed:
         c.note(
@@ -335,6 +418,11 @@ def serve(
             c.note("  The project folders served are visible to administrators only.")
     if exposed and not token and allowed:
         c.note(f"  It answers only requests addressed to {', '.join(sorted(set(allowed)))}.")
+    elif not exposed and allowed and not in_container:
+        c.note(
+            f"  It also answers requests for {', '.join(sorted(set(allowed)))} that a proxy on this "
+            "computer passes on."
+        )
     app = build_app(
         roots=sorted(set(roots)),
         token=token,
@@ -348,8 +436,17 @@ def serve(
         private_sessions=private,
         share_projects=shared_project,
         secure_cookies=secure_cookies,
+        session_hours=session_hours if private else None,
+        hosted=private and public,
+        checks_per_address=checks_per_address,
     )
     shown = f"[{address}]" if ":" in address and not address.startswith("[") else address
+    if in_container and not is_loopback(address) and behind_proxy:
+        c.out(f"CiteProof is running for https://{public_name}/ (a server many people use).")
+        if g.offline:
+            c.out("  Offline: runs started here never contact a registry.")
+        run_server(app, address, port)
+        return
     if in_container and not is_loopback(address):
         # the address inside the container is not the one to open: the port is published outside
         c.out(

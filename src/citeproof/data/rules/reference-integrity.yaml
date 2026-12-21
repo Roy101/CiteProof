@@ -14,7 +14,7 @@ rules:
     message: "'${key}' could not be found and independent signals indicate it does not exist (${verdict})."
     conditions:
       equals: {ref: entry.verdict, value: LIKELY_FABRICATED}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict, existence]
     precision: medium
@@ -31,7 +31,7 @@ rules:
     conditions:
       equals: {ref: entry.verdict, value: ID_POINTS_ELSEWHERE}
     correction_policy: {mode: suggest, field: doi, from_ref: evidence.best.doi}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict, identifiers]
     precision: high
@@ -44,7 +44,7 @@ rules:
     message: "Identifiers of '${key}' resolve to conflicting works."
     conditions:
       equals: {ref: entry.verdict, value: IDENTIFIER_CONFLICT}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict, identifiers]
     precision: high
@@ -59,7 +59,7 @@ rules:
     message: "'${key}' appears to combine metadata of two different works."
     conditions:
       equals: {ref: entry.verdict, value: HYBRID_SUSPECTED}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict]
     precision: medium
@@ -72,7 +72,7 @@ rules:
     message: "'${key}' matches more than one work equally well; add an identifier."
     conditions:
       equals: {ref: entry.verdict, value: AMBIGUOUS}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict]
     precision: high
@@ -87,7 +87,7 @@ rules:
     message: "'${key}' could not be confirmed in the reachable registries (not evidence of fabrication)."
     conditions:
       equals: {ref: entry.verdict, value: UNVERIFIED}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict]
     precision: high
@@ -102,7 +102,7 @@ rules:
     message: "'${key}' is unresolved: too few relevant sources were reachable to decide."
     conditions:
       equals: {ref: entry.verdict, value: UNRESOLVED}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict, coverage]
     precision: very-high
@@ -121,7 +121,7 @@ rules:
     conditions:
       check: {name: identifiers.doi_syntax, params: {}}
     correction_policy: {mode: suggest, field: doi}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [doi, identifiers]
     precision: very-high
@@ -134,7 +134,7 @@ rules:
     message: "${kind} '${identifier}' of '${key}' has an invalid check digit."
     conditions:
       check: {name: identifiers.checksum, params: {kinds: [isbn, issn]}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [identifiers]
     precision: very-high
@@ -149,7 +149,7 @@ rules:
     conditions:
       check: {name: identifiers.doi_in_url, params: {}}
     correction_policy: {mode: suggest, field: doi}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [doi, identifiers]
     precision: very-high
@@ -165,7 +165,7 @@ rules:
     message: "DOI '${original}' of '${key}' is not registered with any DOI registration agency."
     conditions:
       in_list: {ref: entry.signals, values: [doi.not_registered]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [doi, identifiers, existence]
     precision: very-high
@@ -180,7 +180,7 @@ rules:
     message: "An identifier of '${key}' does not exist at its registry."
     conditions:
       in_list: {ref: entry.signals, values: [id.not_registered]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [identifiers, existence]
     precision: very-high
@@ -194,7 +194,7 @@ rules:
     message: "arXiv identifier '${original}' of '${key}' is not well formed."
     conditions:
       check: {name: identifiers.arxiv_syntax, params: {}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [arxiv, identifiers]
     precision: very-high
@@ -207,7 +207,7 @@ rules:
     message: "'${key}' was not checked against any external source."
     conditions:
       equals: {ref: entry.verdict, value: NOT_CHECKED}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict, coverage]
     precision: very-high
@@ -223,7 +223,7 @@ rules:
     message: "The DOI prefix of '${key}' does not belong to the publisher of its venue."
     conditions:
       in_list: {ref: entry.signals, values: [internal.doi_prefix_venue_mismatch]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [doi]
     precision: medium

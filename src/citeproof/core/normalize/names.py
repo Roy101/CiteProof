@@ -5,7 +5,7 @@ corporate names, family keys with particles, initials, ASCII-folded comparison k
 homonym suffix stripping, CJK/transliteration alternate keys.
 
 Implements VERIFICATION_PROTOCOL.md section 8.2 (``normalize.names@1``), the measured
-name-key policy of research note 11 section 1.4, and ADR-021 (pybtex is the single name
+name-key policy of docs/research/11 section 1.4, and ADR-021 (pybtex is the single name
 splitter: ``pybtex.bibtex.utils.split_name_list`` for the list, ``pybtex.database.Person``
 for First/von/Last/Jr with brace levels).
 

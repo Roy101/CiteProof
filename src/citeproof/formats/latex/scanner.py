@@ -1,7 +1,7 @@
 r"""Comment- and verbatim-aware scanner for LaTeX sources (``.tex``).
 
 The scanner finds every citation command of the natbib, biblatex and core LaTeX families
-(research note 05 section 4.1), user-defined wrappers of them, ``\bibliography`` /
+(docs/research/05 section 4.1), user-defined wrappers of them, ``\bibliography`` /
 ``\addbibresource`` / ``\bibliographystyle``, ``\usepackage`` options (backend detection),
 ``\author`` (the manuscript's own authors), ``\input``-style includes, hand-written
 ``thebibliography`` items and inline ``% citeproof-disable-next-entry`` directives.
@@ -11,7 +11,7 @@ Two independent front ends locate the commands:
 * **pylatexenc 2.11** (``LatexWalker`` in tolerant mode) with a context database that makes
   the verbatim-like environments and macros opaque and declares every cite command without
   arguments, so the arguments are read by the hand-written scanner below (multicite
-  argument lists cannot be expressed as a pylatexenc argspec; note 11 section 6.1).
+  argument lists cannot be expressed as a pylatexenc argspec; docs/research/11 section 6.1).
 * **A fallback lexer** written here: it masks ``%`` comments (respecting ``\%``),
   ``\verb``-like macros, verbatim environments, ``\iffalse ... \fi`` blocks and URL
   arguments, tracks braces and environments, and lists every control word.
@@ -97,7 +97,7 @@ __all__ = [
 ]
 
 # ---------------------------------------------------------------------------------------------
-# command tables (note 05 section 4.1; TeX Live 2026: natbib 8.31b, biblatex 3.22a)
+# command tables (docs/research/05 section 4.1; TeX Live 2026: natbib 8.31b, biblatex 3.22a)
 # ---------------------------------------------------------------------------------------------
 
 #: ``std``: ``[*][opt][opt]{keys}``; ``multi``: ``[*](pre)(post)`` then repeated
@@ -1063,7 +1063,7 @@ class _OpaqueArgs(MacroStandardArgsParser):  # type: ignore[misc]
     """Verbatim content for pylatexenc, using the same extents as the fallback lexer.
 
     pylatexenc 2.11's ``VerbatimArgsParser('verbatim-environment')`` searches for a
-    hard-coded ``\\end{verbatim}`` (note 11 section 6.1); this parser searches for the
+    hard-coded ``\\end{verbatim}`` (docs/research/11 section 6.1); this parser searches for the
     environment's own ``\\end{name}`` and reads verbatim macro arguments like the lexer.
     """
 

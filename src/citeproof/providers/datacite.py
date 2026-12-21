@@ -1,7 +1,7 @@
 """DataCite REST ``/dois/{doi}`` and title search; relatedIdentifiers (IsVersionOf); arXiv 10.48550
 DOIs.
 
-Requests (research note 04 section 3; VERIFICATION_PROTOCOL.md sections 9.1 and 9.2):
+Requests (docs/research/04 section 3; VERIFICATION_PROTOCOL.md sections 9.1 and 9.2):
 
 * **Lookup** ``GET https://api.datacite.org/dois/{doi}`` for a DOI, and for an arXiv id the
   derived DataCite DOI ``10.48550/arxiv.<base id>`` (section 9.1 item 3). The request's
@@ -473,7 +473,7 @@ class DataCiteProvider(Provider):
             batch_absence_means="unknown",
             response_headers_read=("content-type",),
             key_requirement="none",
-            # 500 requests / 5 min per IP unidentified (note 04 section 3.1); 1/s stays below it.
+            # 500 requests / 5 min per IP unidentified (docs/research/04 section 3.1); 1/s stays below it.
             rate_limit=RateLimitPolicy(min_interval_ms=1000, max_concurrency=1),
             provides_relations=True,
             provides_retractions=False,

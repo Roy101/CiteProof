@@ -1,0 +1,16 @@
+# /etc/cron.d/citeproof-cleanup: delete private CiteProof workspaces whose lifetime has passed.
+#
+# The running server deletes them itself and keeps every workspace with a check that is still
+# waiting or running. This job also covers the time the server was stopped. Without an age it
+# uses the lifetime the server was last started with (--session-hours, recorded in the
+# workspace), so the two never disagree. It never needs to run more often than hourly.
+#
+# Docker: deploy/docker-run.sh writes this file itself, with its DATA_DIR and image, as:
+#   17 * * * * root docker run --rm --read-only --tmpfs /tmp:size=64m --cap-drop ALL --security-opt no-new-privileges:true --log-driver none -v /srv/citeproof:/data IMAGE citeproof serve-cleanup --workspace /data/workspace 2>&1 | logger -t citeproof-cleanup
+# (a container of its own, so the job also works while the server's container is stopped).
+#
+# What it prints (the folders removed, or an error) goes to the system log:
+#   journalctl -t citeproof-cleanup
+#
+# systemd and a virtual environment (deploy/systemd/citeproof.service):
+17 * * * * citeproof XDG_DATA_HOME=/srv/citeproof/share /opt/citeproof/bin/citeproof serve-cleanup --workspace /srv/citeproof/workspace 2>&1 | logger -t citeproof-cleanup

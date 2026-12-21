@@ -9,7 +9,8 @@ Registry rules:
 * Codes are lower-case and dotted: ``<family>.<name>`` (optionally more dotted segments),
   each segment ``[a-z][a-z0-9_]*``. Families follow the producing area: ``bib``, ``tex``,
   ``aux``, ``bcf``, ``bbl``, ``pdf``, ``engine``, ``snapshot``, ``approval``,
-  ``suppression``, ``config``, ``duplicates`` and ``stats``.
+  ``suppression``, ``config``, ``duplicates``, ``stats`` and ``reflist`` (plain-text
+  reference lists).
 * A template's documented arguments are exactly its ``${name}`` placeholders
   (:func:`template_args`). Bare ``$name`` placeholders are not used.
 * The table is append-only since the first release: a code is never renamed, removed or re-purposed.
@@ -39,7 +40,7 @@ TEMPLATES: Final[dict[str, str]] = {
     "aux.multiple_bibstyle": "The .aux file declares more than one bibliography style; '${style}' was used.",
     "aux.no_bibdata": "The .aux file has no \\bibdata command; no bibliography database is named.",
     "aux.unreadable_include": "Included .aux file '${path}' could not be read.",
-    # -- .bbl files (formats.bbl; research note 09) -----------------------------------------------
+    # -- .bbl files (formats.bbl; docs/research/09) -----------------------------------------------
     "bbl.backend_unknown": "The .bbl file could not be attributed to bibtex or biber.",
     "bbl.biblatex_version_unsupported": (
         "biblatex .bbl format version ${version} is not supported (supported: ${supported})."
@@ -77,7 +78,7 @@ TEMPLATES: Final[dict[str, str]] = {
         "keep secrets in the user config or environment."
     ),
     "config.unknown_rule_id": "Configuration key '${key}' refers to unknown rule id ${rule}.",
-    # -- duplicates (core.duplicates; research note 11) -------------------------------------------
+    # -- duplicates (core.duplicates; docs/research/11) -------------------------------------------
     "duplicates.identifier_conflict": (
         "'${key_a}' and '${key_b}' match on metadata (score ${score}) but their ${kind} identifiers "
         "differ (${value_a} vs ${value_b}); verify which one identifies this work."
@@ -94,7 +95,7 @@ TEMPLATES: Final[dict[str, str]] = {
     "engine.resource_limit": "${engine} hit the ${limit} resource limit; its output was discarded.",
     "engine.timeout": "${engine} exceeded the wall timeout of ${seconds} s; its output was discarded.",
     "engine.unavailable": "${engine} is unavailable: ${reason}.",
-    # -- PDF extraction (adapters.pdf, extract.pdf; research note 08) ------------------------------
+    # -- PDF extraction (adapters.pdf, extract.pdf; docs/research/08) ------------------------------
     "pdf.anchor_mismatch": "hyperref anchors disagree with the extracted reference list: ${detail}.",
     "pdf.cid_glyph_unmapped": "${count} glyphs on page ${page} have no Unicode mapping.",
     "pdf.encrypted": "The PDF is encrypted and could not be read.",
@@ -134,6 +135,12 @@ TEMPLATES: Final[dict[str, str]] = {
     "pdf.selfcheck.uncited_reference": "Reference ${label} is never cited in the text.",
     "pdf.size_limit": "The PDF is ${size} bytes, above the limit of ${limit} bytes; it was not read.",
     "pdf.unreadable": "The PDF could not be read: ${reason}.",
+    # -- plain-text reference lists (formats.reflist) -----------------------------------------------
+    "reflist.content_ignored": "Text that was not read as references: ${detail}.",
+    "reflist.document_unreadable": "The document could not be read: ${reason}.",
+    "reflist.no_references": "No references were found in the list.",
+    "reflist.segmentation_uncertain": "The references of the list could not all be told apart: ${detail}.",
+    "reflist.style": "The list was read in the ${style} style (${source}, confidence ${confidence}).",
     # -- snapshots and replay (snapshot.*; ARCHITECTURE.md section 10) ------------------------------
     "snapshot.dataset_version_differs": (
         "Dataset ${dataset} version ${local} differs from the recorded version ${recorded}; "
@@ -162,7 +169,7 @@ TEMPLATES: Final[dict[str, str]] = {
     "suppression.missing_justification": "Suppression of ${rules} has no justification.",
     "suppression.unknown_rule": "Suppression refers to unknown rule id ${rule}.",
     "suppression.unused": "Suppression of ${rules} matched no finding.",
-    # -- LaTeX sources (formats.latex.scanner; research notes 05 and 11) --------------------------
+    # -- LaTeX sources (formats.latex.scanner; docs/research/05 and 11) --------------------------
     "tex.encoding_fallback": "The file is not valid UTF-8; it was decoded as ${encoding}.",
     "tex.include_cycle": "Include cycle through '${path}'; the file was read once.",
     "tex.include_limit": (
@@ -227,6 +234,8 @@ UNREADABLE_CODES: Final[frozenset[str]] = frozenset(
         "pdf.no_text_layer",
         "pdf.size_limit",
         "pdf.unreadable",
+        "reflist.document_unreadable",
+        "reflist.no_references",
         "tex.include_limit",
         "tex.malformed_cite_command",
         "tex.unbalanced_braces",

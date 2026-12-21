@@ -469,6 +469,14 @@ def test_measured_failure_outranks_undefined_stratum() -> None:
     passing = [m("rule=A", 16, 16, "1.000000"), m("rule=B", 0, 0, None)]
     assert evaluate_targets(targets, passing)[0]["status"] == "not_measured"
     assert evaluate_targets(targets, passing[:1])[0]["status"] == "pass"
+    # Pre-registered empty-stratum rule: a 0/0 stratum counts as passed and is listed.
+    targets["targets"][0]["checks"][0]["empty_stratum"] = "pass_reported"
+    got = evaluate_targets(targets, passing)[0]
+    assert got["status"] == "pass"
+    assert got["checks"][0]["empty_strata"] == ["rule=B"]
+    assert evaluate_targets(targets, mixed)[0]["status"] == "miss"
+    only_empty = [m("rule=B", 0, 0, None)]
+    assert evaluate_targets(targets, only_empty)[0]["status"] == "pass"
 
 
 def test_ablation_readout_table() -> None:

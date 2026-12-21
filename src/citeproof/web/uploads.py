@@ -9,7 +9,9 @@ A ``.zip`` archive is read in memory and never extracted to disk by this module,
 called ``../../etc/passwd`` cannot escape the project folder; such an archive is refused
 outright, as are absolute paths, drive letters, symbolic links and encrypted members. Only
 bibliography and manuscript files are taken from an archive (``.aux .bbl .bcf .bib .pdf
-.tex``); everything else (figures, class files, build output) is listed as skipped. The
+.tex``); everything else (figures, class files, build output, notes saved as ``.txt``) is
+listed as skipped. A reference list (``.txt``, ``.docx``, ``.odt``) is taken only as a file
+uploaded on its own, never from an archive. The
 number of members, the size of each file and the total size are bounded *while* reading,
 so a member that claims to be small but inflates to gigabytes is stopped at the limit.
 When every file of an archive lies in one top folder (``paper/main.tex``), that folder is
@@ -27,11 +29,12 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Final
 
-from citeproof.errors import InputError, UnsupportedFormatError
+from citeproof.errors import LEGACY_DOCUMENT_HINT, InputError, UnsupportedFormatError
 
 __all__ = [
     "ARCHIVE_SUFFIX",
     "INPUT_SUFFIXES",
+    "REFLIST_SUFFIXES",
     "UploadBatch",
     "UploadLimits",
     "collect_uploads",
@@ -41,6 +44,8 @@ __all__ = [
 
 #: Suffixes of the files a check reads.
 INPUT_SUFFIXES: Final[tuple[str, ...]] = (".aux", ".bbl", ".bcf", ".bib", ".pdf", ".tex")
+#: Reference lists: accepted as files uploaded on their own, never from an archive.
+REFLIST_SUFFIXES: Final[tuple[str, ...]] = (".txt", ".docx", ".odt")
 #: Suffix of a zipped LaTeX project.
 ARCHIVE_SUFFIX: Final = ".zip"
 _MIB: Final = 1024 * 1024
@@ -61,6 +66,10 @@ class UploadLimits:
     max_pdf_bytes: int = 256 * _MIB
     #: Size of everything taken from the upload together.
     max_total_bytes: int = 512 * _MIB
+    #: Largest ratio of a member's size to its compressed size (a "zip bomb" passes it); a
+    #: member that expands to at most :attr:`ratio_floor_bytes` is never refused for it.
+    max_ratio: int = 200
+    ratio_floor_bytes: int = 1 * _MIB
 
     def file_limit(self, name: str) -> int:
         return self.max_pdf_bytes if name.lower().endswith(".pdf") else self.max_text_bytes
@@ -145,14 +154,23 @@ def read_archive(data: bytes, name: str, limits: UploadLimits, budget: int) -> U
                 raise InputError(f"{name}: {path} is encrypted; upload an archive without a password")
             limit = min(limits.file_limit(path), budget)
             if info.file_size > limit:
-                raise InputError(_too_large(f"{name}: {path}", limits.file_limit(path), budget))
+                raise InputError(_too_large(f"{name}: {path}", limits, path, budget))
+            # stopped while reading: a member that expands far beyond its compressed size
+            ratio_cap = max(info.compress_size * limits.max_ratio, limits.ratio_floor_bytes)
+            cap = min(limit, ratio_cap)
             try:
                 with archive.open(info) as fh:
-                    content = fh.read(limit + 1)
+                    content = fh.read(cap + 1)
             except (zipfile.BadZipFile, OSError, ValueError, EOFError, NotImplementedError):
                 raise InputError(f"{name}: {path} cannot be read from the archive") from None
+            if len(content) > cap and cap == ratio_cap and ratio_cap < limit:
+                raise InputError(
+                    f"{name}: {path} expands to more than {limits.max_ratio} times its compressed size; "
+                    "the archive is refused",
+                    hint="Zip the paper's folder again with an ordinary zip tool.",
+                )
             if len(content) > limit:
-                raise InputError(_too_large(f"{name}: {path}", limits.file_limit(path), budget))
+                raise InputError(_too_large(f"{name}: {path}", limits, path, budget))
             budget -= len(content)
             files.append((path, content))
             if len(files) > limits.max_files:
@@ -170,9 +188,10 @@ def read_archive(data: bytes, name: str, limits: UploadLimits, budget: int) -> U
     return UploadBatch(tuple(sorted(files)), tuple(sorted(skipped)), (name,))
 
 
-def _too_large(what: str, file_limit: int, budget: int) -> str:
+def _too_large(what: str, limits: UploadLimits, name: str, budget: int) -> str:
+    file_limit = limits.file_limit(name)
     if budget < file_limit:
-        return f"{what}: the upload is larger than the limit of {_mib(budget)} for one check"
+        return f"{what}: the upload is larger than the limit of {_mib(limits.max_total_bytes)} for one check"
     return f"{what} is larger than the limit of {_mib(file_limit)} for this kind of file"
 
 
@@ -199,24 +218,28 @@ def collect_uploads(uploads: Sequence[tuple[str, bytes]], limits: UploadLimits |
             files.extend(batch.files)
             skipped.extend(batch.skipped)
             archives.append(name)
-        elif suffix in INPUT_SUFFIXES:
+        elif suffix in INPUT_SUFFIXES or suffix in REFLIST_SUFFIXES:
             if len(data) > min(lim.file_limit(name), budget):
-                raise InputError(_too_large(name, lim.file_limit(name), budget))
+                raise InputError(_too_large(name, lim, name, budget))
             files.append((name, data))
         elif suffix in (".bst", ".csl"):
             raise UnsupportedFormatError(
                 f"{name} is a citation style, not an input: choose the style in the check options"
             )
+        elif suffix in (".doc", ".rtf", ".pages"):
+            raise UnsupportedFormatError(f"{name}: {suffix} files cannot be read", hint=LEGACY_DOCUMENT_HINT)
         else:
             raise UnsupportedFormatError(
                 f"{name or 'a file'} is not a supported input: upload .bib, .tex, .bbl, .aux or .pdf "
-                "files, or the LaTeX project as a .zip archive"
+                "files, a reference list (.txt, .docx, .odt), or the LaTeX project as a .zip archive"
             )
         budget = lim.max_total_bytes - sum(len(d) for _, d in files)
         if len(files) > lim.max_files:
             raise InputError(f"the upload holds more than {lim.max_files} input files")
     if not files:
-        raise InputError("no files were uploaded: choose or drop a .bib, .tex, .bbl, .aux, .pdf or .zip file")
+        raise InputError(
+            "no files were uploaded: choose or drop a .bib, .tex, .bbl, .aux, .pdf, .txt, .docx or .zip file"
+        )
     seen: dict[str, str] = {}
     for path, _ in files:
         folded = path.casefold()

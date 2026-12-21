@@ -48,6 +48,7 @@ from tests.golden.verify_bib.scenario import (
     EXPECTED,
     GOLDEN_DIR,
     START,
+    as_recorded,
     fixture_transport,
     load_bundle,
     run_online,
@@ -68,6 +69,13 @@ class SpyTransport:
         self.requests.append(request)
         response: HttpResponse = self.inner.send(request)
         return response
+
+
+@pytest.fixture(autouse=True)
+def _recorded_version() -> Any:
+    """Online runs here answer from a recording: they send its version's requests."""
+    with as_recorded():
+        yield
 
 
 @pytest.fixture(scope="module")

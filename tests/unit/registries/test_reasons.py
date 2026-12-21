@@ -14,7 +14,7 @@ from citeproof.model.provider import PrivacyPolicy
 SNAKE_RE = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
 
 # Codes named by the specifications (ARCHITECTURE.md sections 5 and 13-14,
-# model.fields.Uncertainty docstring, research note 08 section 2).
+# model.fields.Uncertainty docstring, docs/research/08 section 2).
 SPEC_NAMED = [
     "author_list_truncated",
     "cid_glyph_unmapped",

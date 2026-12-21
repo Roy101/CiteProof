@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "citeproof"
 # "urls" is filled at build time by hatch_build.py from [tool.citeproof.distribution].
 dynamic = ["version", "urls"]
-description = "Deterministic, rule-based bibliography verification and citation auditing (no AI/ML at runtime)."
+description = "CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX and PDF references and pasted reference lists against scholarly registries and flags likely fabricated, wrong or retracted citations."
 readme = "README.md"
 requires-python = ">=3.12"
 # The code is MIT. The wheel also carries unmodified third-party data files with their own
@@ -24,6 +24,7 @@ authors = [{ name = "CiteProof contributors" }]
 keywords = [
   "bibtex",
   "bibliography",
+  "reference-list",
   "citation",
   "reference-checking",
   "doi",
@@ -135,7 +136,7 @@ members = ["bench"]
 # (for example a custom domain).
 [tool.citeproof.distribution]
 repository = "https://github.com/Roy101/CiteProof"
-documentation = ""
+documentation = "https://citeproof.palashroy.me"
 
 [tool.hatch.version]
 path = "src/citeproof/__init__.py"
@@ -154,7 +155,14 @@ include = [
   "docs",
   "scripts",
   "packaging",
+  "deploy",
+  "site/browser",
+  ".github/workflows",
+  "/.gitattributes",
+  "/Dockerfile",
   "ARCHITECTURE.md",
+  "/CHANGELOG.md",
+  "/CITATION.cff",
   "CONTRIBUTING.md",
   "EVALUATION.md",
   "LICENSE",

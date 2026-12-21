@@ -15,7 +15,10 @@ from typing import Annotated, Any, Final
 import typer
 
 from citeproof.adapters.fs.outputs import OutputDir
+from citeproof.branding import PARTLY_READ, PASTE_SCOPE
 from citeproof.cli.common import (
+    REFLIST_SUFFIXES,
+    STDIN_INPUT,
     GlobalOptions,
     PreparedRun,
     command,
@@ -32,9 +35,12 @@ __all__ = [
     "ALLOW_UNSANDBOXED_HELP",
     "ALLOW_UNSANDBOXED_KEY",
     "CHECK_HELP",
+    "READ_AS_HELP",
     "check",
     "finish_gated_run",
+    "read_as_flags",
     "register",
+    "stdin_inputs",
     "style_flags",
 ]
 
@@ -47,11 +53,28 @@ ALLOW_UNSANDBOXED_HELP: Final = (
     "limits only. Official styles always run. Same as sandbox.allow_unsandboxed_styles = true."
 )
 
-CHECK_HELP: Final = """Check references, citations and style, and write the reports.
+#: Help text of ``--read-as``.
+READ_AS_HELP: Final = (
+    "Read a reference list (.txt, .docx, .odt or -) in this style instead of detecting it: apa, mla, "
+    "harvard, chicago (Chicago author-date), ieee or vancouver (default: detect). Same as "
+    "input.reflist_style."
+)
+#: Styles ``--read-as`` accepts (:data:`citeproof.config.models.ReflistStyle`).
+READ_AS_STYLES: Final = ("detect", "apa", "mla", "harvard", "chicago", "ieee", "vancouver")
+
+CHECK_HELP: Final = (
+    """Check references, citations and style, and write the reports.
 
 INPUTS are .bib, .tex, .aux, .bcf, .bbl or .pdf files, or folders that contain them. A .tex
 file given alone brings in the bibliography it names (\\bibliography or \\addbibresource) or
 its .bbl file.
+
+A reference list in any style (APA, MLA, IEEE, Harvard, Vancouver, Chicago and others) can be checked
+too: name a .txt, .docx or .odt file, or give - to read the list from standard input (the
+reports then go to ./citeproof-out). A folder scan never picks up .txt, .docx or .odt files.
+"""
+    + f"{PASTE_SCOPE} {PARTLY_READ}"
+    + """
 
 \b
 Examples:
@@ -59,6 +82,10 @@ Examples:
   citeproof check paper.tex
   citeproof check paper-folder/ --format html,csv
   citeproof check refs.bib --offline
+  citeproof check refs.txt
+  citeproof check refs.docx --read-as apa
+  citeproof check -              (paste the list, then Ctrl-D; on Windows Ctrl-Z, Enter)
+  pbpaste | citeproof check -
 
 \b
 In CI, run from the repository root so that SARIF paths are relative to it
@@ -71,6 +98,7 @@ otherwise give --project-root .):
 Exit status 1 means a finding at or above --fail-on, a regression against the baseline, or
 (with --fail-on-unchecked) a reference that could not be checked against the registries.
 """
+)
 
 
 def style_flags(style: str | None, root: Path, cwd: Path) -> dict[str, Any]:
@@ -133,12 +161,19 @@ def finish_gated_run(
     nothing_read = not line
     print_summary(prepared, result, gate_line=line, gate_failed=failed, gate_tone=tone, extra_lines=extra)
     if nothing_read:
-        names = ", ".join(a.path for a in result.outcome.manifest.inputs) or "the inputs"
-        raise InputError(
-            f"no references could be read from {names}",
-            hint="Give a PDF with a text layer (not a scan), or fix the bibliography file named above; "
-            "'citeproof extract FILE' shows what is read from a file.",
-        )
+        paths = [a.path for a in result.outcome.manifest.inputs]
+        names = ", ".join(paths) or "the inputs"
+        if any(p.lower().endswith(REFLIST_SUFFIXES) for p in paths):
+            hint = (
+                "Give the reference list as text, one reference per line or paragraph; "
+                "'citeproof extract FILE' shows what is read from a file."
+            )
+        else:
+            hint = (
+                "Give a PDF with a text layer (not a scan), or fix the bibliography file named above; "
+                "'citeproof extract FILE' shows what is read from a file."
+            )
+        raise InputError(f"no references could be read from {names}", hint=hint)
     if failed:
         if prepared.console.quiet:
             prepared.console.plain_err(f"citeproof: {line}")
@@ -206,13 +241,27 @@ def check(
     allow_unsandboxed_styles: Annotated[
         bool, typer.Option("--allow-unsandboxed-styles", help=ALLOW_UNSANDBOXED_HELP)
     ] = False,
+    read_as: Annotated[
+        str | None,
+        typer.Option("--read-as", help=READ_AS_HELP, metavar="STYLE", show_default=False),
+    ] = None,
+    input_format: Annotated[
+        str | None,
+        typer.Option(
+            "--input-format",
+            help="What standard input holds: reflist (a reference list in any style). Without INPUTS, "
+            "the list is read from standard input, as with -.",
+            metavar="FORMAT",
+            show_default=False,
+        ),
+    ] = None,
     *,
     g: GlobalOptions,
 ) -> None:
     """Check references, citations and style, and write the reports."""
     run_check(
         "check",
-        tuple(inputs or ()),
+        stdin_inputs(tuple(inputs or ()), input_format),
         g,
         fail_on=fail_on,
         baseline=baseline,
@@ -221,7 +270,33 @@ def check(
         style=style,
         fail_on_unchecked=fail_on_unchecked,
         allow_unsandboxed_styles=allow_unsandboxed_styles,
+        read_as=read_as,
     )
+
+
+def stdin_inputs(inputs: tuple[str, ...], input_format: str | None) -> tuple[str, ...]:
+    """The inputs with ``--input-format``: ``reflist`` without INPUTS reads standard input."""
+    if input_format is None:
+        return inputs
+    if input_format.strip().lower() != "reflist":
+        raise UsageError(
+            f"--input-format {input_format}: standard input can hold a reference list only (reflist)"
+        )
+    if not inputs:
+        return (STDIN_INPUT,)
+    if STDIN_INPUT not in inputs:
+        raise UsageError("--input-format applies to standard input only: give - as the input, or no input")
+    return inputs
+
+
+def read_as_flags(read_as: str | None) -> dict[str, Any]:
+    """``--read-as`` as configuration (``input.reflist_style``)."""
+    if read_as is None:
+        return {}
+    value = read_as.strip().lower()
+    if value not in READ_AS_STYLES:
+        raise UsageError(f"--read-as {read_as}: use {', '.join(READ_AS_STYLES)}")
+    return {"input.reflist_style": value}
 
 
 def run_check(
@@ -236,11 +311,12 @@ def run_check(
     style: str | None = None,
     fail_on_unchecked: bool = False,
     allow_unsandboxed_styles: bool = False,
+    read_as: str | None = None,
 ) -> None:
     """The ``check`` command (also behind ``replay``)."""
     if write_baseline is not None and g.dry_run:
         raise UsageError("--write-baseline writes a file: it cannot be combined with --dry-run")
-    flags: dict[str, Any] = {}
+    flags: dict[str, Any] = read_as_flags(read_as)
     if fail_on is not None:
         value = fail_on.strip().lower()
         if value not in {s.value for s in Severity}:

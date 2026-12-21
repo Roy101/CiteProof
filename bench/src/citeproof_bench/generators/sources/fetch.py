@@ -57,8 +57,19 @@ class FetchResult:
 class Fetcher:
     """Cached GET requests with per-host pacing."""
 
-    def __init__(self, cache_dir: pathlib.Path, *, timeout: float = 60.0, offline: bool = False) -> None:
+    def __init__(
+        self,
+        cache_dir: pathlib.Path,
+        *,
+        timeout: float = 60.0,
+        offline: bool = False,
+        intervals: dict[str, float] | None = None,
+    ) -> None:
         self.cache_dir = cache_dir
+        #: Per-host minimum intervals of this fetcher (slower than the defaults, never faster).
+        self.intervals = {
+            h: max(v, HOST_INTERVALS.get(h, _DEFAULT_INTERVAL)) for h, v in (intervals or {}).items()
+        }
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.offline = offline
         self._client: httpx.Client | None = None
@@ -80,7 +91,7 @@ class Fetcher:
         return self._client
 
     def _pace(self, host: str) -> None:
-        interval = HOST_INTERVALS.get(host, _DEFAULT_INTERVAL)
+        interval = self.intervals.get(host, HOST_INTERVALS.get(host, _DEFAULT_INTERVAL))
         last = self._last.get(host)
         now = time.monotonic()
         if last is not None and now - last < interval:

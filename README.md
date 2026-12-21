@@ -1,17 +1,20 @@
 # CiteProof
 
 **CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX
-and PDF references against scholarly registries and flags likely fabricated, wrong or retracted
-citations.** Check every reference in your paper before you submit it. No AI, and your
+and PDF references and pasted reference lists against scholarly registries and flags likely
+fabricated, wrong or retracted citations.** Check every reference in your paper before you submit it. No AI, and your
 manuscript is never sent to a registry.
 
 Website and browser edition: <https://citeproof.palashroy.me> ·
 Python package: <https://pypi.org/project/citeproof/> ·
 Container image: `ghcr.io/roy101/citeproof`
 
-CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`) or
-the PDF of your paper, and checks each reference against Crossref, DataCite, OpenAlex, DBLP,
-arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction Watch. It tells you:
+CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`),
+the PDF of your paper, or a reference list you paste or give as `.txt`, `.docx` or `.odt`
+(APA, MLA, IEEE, Harvard, Vancouver, Chicago and others; Harvard and Chicago author-date are
+checked in full, other styles by DOI only in 0.2.0), and checks each reference against Crossref,
+DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction
+Watch. It tells you:
 
 - which references are **verified**, which have **wrong or missing details** (authors, year,
   title, venue, pages, DOI), and which **could not be found anywhere** and need a closer look;
@@ -51,13 +54,18 @@ Pick whichever suits you; they all give the same results.
 
 ### 1. In your browser, nothing to install
 
-Open the CiteProof website (the GitHub Pages site of this repository) and choose **Open the
-browser edition**. Drag your `.bib`, `.tex` or PDF files onto the page and press **Check**. The
+Open the CiteProof website (the GitHub Pages site of this repository), paste your reference
+list into the box on the home page and choose **Check in your browser**; or choose **Open in
+browser** and drag your `.bib`, `.tex` or PDF files (or a `.txt`, `.docx` or `.odt` reference
+list) onto the page. Press **Start check**. The
 whole program runs inside your browser: your files are never uploaded anywhere. The first visit
 downloads the program once; after that it starts quickly.
 
 A browser cannot run TeX or other programs, so the checks that need them (rendering with a
-BibTeX `.bst` style, pandoc output) are shown as "unavailable" there.
+BibTeX `.bst` style, pandoc output) are shown as "unavailable" there. For a pasted list the
+browser edition gives the report, the corrected list and the list of problems as downloads;
+choosing which changes go into the corrected list, one reference at a time, needs the web
+interface (desktop app, Docker or `citeproof serve`).
 
 ### 2. Desktop app: download and double-click
 
@@ -115,7 +123,32 @@ citeproof check refs.bib                  # a bibliography
 citeproof check paper.tex                 # a LaTeX paper and the bibliography it uses
 citeproof check paper.pdf                 # the PDF of a paper
 citeproof check my-paper-folder/          # everything CiteProof finds in a folder
+citeproof check refs.txt                  # a reference list in any style (also .docx, .odt)
+citeproof check -                         # paste the list, then Ctrl-D; on Windows Ctrl-Z, Enter
+pbpaste | citeproof check -               # the reference list on the clipboard (macOS)
 ```
+
+A reference list may be in any common style: APA, MLA, IEEE, Harvard, Vancouver, Chicago,
+and the ACM, Springer and Elsevier styles, which are detected. Add
+`--read-as apa` (or `mla`, `harvard`, `chicago` for Chicago author-date, `ieee`, `vancouver`) if the
+style is not detected. A `.txt`, `.docx` or `.odt` file is read only when you name it: a folder scan never picks
+one up. The web interface, the desktop app and the browser edition have a **Paste references**
+tab with a *Paste your reference list* box for the same lists (by default up to 500 references or 200,000
+characters).
+
+In version 0.2.0 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago
+author-date is checked in full, with or without a DOI: each reference is read into its authors,
+title, year, venue and DOI and looked up like a `.bib` entry. A list read as any other style is
+checked by DOI only: on the held-out test (EVALUATION.md, section 13.30) only these two of ten
+styles passed. In a list checked by DOI only, a reference is never called
+fabricated, a reference without a DOI is listed but not checked, and no detail is written into
+the corrected list. In every style, a reference CiteProof cannot read reliably is never accused
+or changed: if only its DOI was read, it is looked up by that DOI and you compare by hand. One
+it cannot read at all is listed as "not checked" with the reason and copied into the corrected
+list unchanged. The corrected list (`references.corrected.txt`) keeps your style and your text;
+only the details a registry record corrects are written in, and the changes to look at, such as
+a replaced DOI, are marked "Review". For a full check in any style, give CiteProof the `.bib`
+file, the LaTeX source or the PDF of your paper.
 
 The reports are written to `citeproof-out/` (open `report.html`). Or start the web interface,
 which works exactly like the desktop app:
@@ -145,9 +178,20 @@ citeproof serve --host 0.0.0.0 --users serve-users.toml
 ```
 
 Without `--users`, a server on another address gives each browser its own private workspace
-(clearing the cookies loses it; `citeproof serve-cleanup` removes old ones). `--token CODE`
-alone makes one workspace shared by everyone who knows the code. See the privacy page of the
-documentation for details.
+(clearing the cookies loses it). `--token CODE` alone makes one workspace shared by everyone
+who knows the code.
+
+What a hosted server keeps, and for how long: each person's uploaded files, checks, reports
+and saved registry answers, in their own folder on the server only. A private session's
+workspace is deleted by the server 2 hours after its last visit (`--session-hours N` changes
+it; never while one of its checks is running); an account's workspace stays until its owner
+deletes it. Everyone can delete their own at once with "Delete my checks now" at the foot of
+every page (or `DELETE /api/v1/workspace`).
+
+To run such a server behind nginx with HTTPS, use the ready files in [`deploy/`](deploy/):
+an nginx site file, a `docker run` script, a systemd unit for a Python install without
+Docker, and a cleanup job; [`deploy/README.md`](deploy/README.md) goes through it step by
+step. See the privacy page of the documentation for details.
 
 ## Everyday use
 
@@ -182,7 +226,9 @@ project's own settings live in `citeproof.toml` next to the paper, and its state
 
 Step-by-step guides on the website, one per task:
 
-- [How to check a BibTeX file for fake or hallucinated references](https://citeproof.palashroy.me/fake-references.html)
+- [Check a reference list](https://citeproof.palashroy.me/reference-lists.html): pasted, or as
+  `.txt`, `.docx` or `.odt`, in APA, MLA, IEEE, Harvard, Vancouver, Chicago, ACM, Springer or Elsevier style
+- [How to check a paper for fake or hallucinated citations](https://citeproof.palashroy.me/fake-references.html)
 - [How to check the DOIs in a BibTeX file](https://citeproof.palashroy.me/check-dois.html)
 - [How to find retracted papers in your reference list](https://citeproof.palashroy.me/retracted-references.html)
 - [How to check LaTeX and PDF references before submission](https://citeproof.palashroy.me/latex-pdf-references.html)
@@ -229,3 +275,9 @@ CiteProof is released under the [MIT licence](LICENSE). It ships unmodified thir
 files under their own terms: CSL citation styles and locales (CC BY-SA 3.0), journal
 abbreviation lists (CC0 and U.S. public domain) and an English word list (SCOWL licence). See the
 `NOTICE` files in `src/citeproof/data`.
+
+---
+
+Made with ♥ for researchers around the world by [Palash Roy](https://palashroy.me/) at the
+[Software Research Lab](https://srlab.usask.ca/) and the
+[Interactive Software Engineering Lab](https://ise.usask.ca/)

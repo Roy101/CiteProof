@@ -47,7 +47,7 @@ from citeproof.model.enums import (
 )
 from citeproof.model.evidence import EvidenceRef
 from citeproof.pipeline.evidence_access import evidence_detail
-from citeproof.report.html_report import IssueRow, ReportView
+from citeproof.report.html_report import IssueRow, ReportView, ReviewRow
 from citeproof.web.filters import run_url, web_href
 from citeproof.web.views import (
     LoadedRun,
@@ -57,6 +57,7 @@ from citeproof.web.views import (
     printed_copy_ids,
     render_page,
     require_csrf,
+    require_form_cookie,
     run_nav,
     services_of,
 )
@@ -100,6 +101,7 @@ async def read_form(request: Request) -> FormData:
     content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if content_type not in ("multipart/form-data", "application/x-www-form-urlencoded"):
         raise UsageError("send the form as multipart/form-data")
+    require_form_cookie(request)
     return await request.form(max_files=1, max_fields=4000)
 
 
@@ -513,6 +515,29 @@ def _queue(
     return tuple(items)
 
 
+def _list_review_rows(view: ReportView, editable_ids: set[str]) -> tuple[ReviewRow, ...]:
+    """The review rows of the corrections page. A reference of a pasted or .txt list has no
+    decision to take: its "proposed correction" is either written into the corrected list (a
+    change to look at) or not (a difference to compare by hand), so its pending reason says
+    which."""
+    applied = {i.record.record_id for rl in view.reference_lists for i in rl.items if i.applied}
+    listed = {i.record.record_id for rl in view.reference_lists for i in rl.items}
+    hidden = printed_copy_ids(view)
+    out: list[ReviewRow] = []
+    for row in view.review:
+        if row.record_id in hidden:
+            continue
+        if row.record_id in listed and row.record_id not in editable_ids:
+            pending = "correction:in_list" if row.record_id in applied else "correction:by_hand"
+            row = ReviewRow(
+                row.ref,
+                tuple(pending if r == "correction:pending" else r for r in row.reasons),
+                row.record_id,
+            )
+        out.append(row)
+    return tuple(out)
+
+
 def _corrections_page(
     request: Request,
     run_id: str,
@@ -551,7 +576,12 @@ def _corrections_page(
         )
     )
     exports: tuple[tuple[str, str], ...] = ()
-    if loaded.report.manifest.command == "check" and has_page(request, "/api/v1/runs/{}/exports/{}"):
+    has_bib = any(r.record.source_format in _BIB_FORMATS for r in loaded.view.records)
+    if (
+        has_bib
+        and loaded.report.manifest.command == "check"
+        and has_page(request, "/api/v1/runs/{}/exports/{}")
+    ):
         base = f"/api/v1/runs/{quote(run_id, safe='')}/exports/"
         exports = tuple((base + fmt, label) for fmt, label in CORRECTION_EXPORTS)
     self_href = f"{run_url(run_id)}/corrections"
@@ -565,8 +595,10 @@ def _corrections_page(
             "view": loaded.view,
             "queue": queue,
             "printed": printed,
-            "review_rows": tuple(
-                r for r in loaded.view.review if r.record_id not in printed_copy_ids(loaded.view)
+            "review_rows": _list_review_rows(loaded.view, editable_ids),
+            # list references whose differences are written into the corrected list
+            "in_list": frozenset(
+                i.record.record_id for rl in loaded.view.reference_lists for i in rl.items if i.applied
             ),
             "shown": shown,
             "state": state,

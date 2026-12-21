@@ -244,6 +244,13 @@ main > :last-child,
   margin-bottom: 0;
 }
 
+/* the opening of a page says what it is for: in ink at the size of the text, not as a note */
+.page-head p.lead {
+  max-width: 72ch;
+  font-size: var(--text-md);
+  color: var(--ink);
+}
+
 /* ---------------------------------------------------------------- footer */
 /* the app's footer: one row of short items under the thick rule, then the closing line */
 .site-footer {
@@ -296,7 +303,7 @@ main > :last-child,
   .site-header .button.small,
   .site-header .repo-link,
   .breadcrumbs a,
-  .footer-list a {
+  .footer-nav .footer-list a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -369,7 +376,14 @@ main > :last-child,
     gap: 4px;
   }
 
-  .footer-list a {
+  /* the page links wrap in rows instead of one tall column; each stays 44px tall. Links
+     inside the footer's sentences keep the line's height (inline links need no target box) */
+  .footer-nav .footer-list {
+    flex-direction: row;
+    gap: 0 16px;
+  }
+
+  .footer-nav .footer-list a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -579,7 +593,7 @@ main > :last-child,
 .doc h2 {
   margin: 0 0 12px;
   font-size: var(--text-lg);
-  font-weight: 800;
+  font-weight: 600;
   scroll-margin-top: 16px;
 }
 
@@ -707,7 +721,7 @@ main > :last-child,
   top: 6px;
   left: 0;
   content: counter(step);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -733,8 +747,9 @@ main > :last-child,
   margin: 6px 0 4px;
 }
 
+/* 1px on each side: the chip stays visible, and a comma or full stop after it is not set apart */
 .doc code {
-  padding: 0 3px;
+  padding: 0 1px;
   font-size: var(--text-sm);
   background-color: var(--surface);
   border-radius: var(--radius);
@@ -755,6 +770,12 @@ main > :last-child,
   .doc li > code,
   .doc td code {
     white-space: nowrap;
+  }
+
+  /* a sample reference in a part (two parts share a row) wraps inside its column */
+  .doc .part p code {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -962,7 +983,7 @@ table.rules tr:target > td {
 .figure {
   display: block;
   font-size: var(--text-figure);
-  font-weight: 800;
+  font-weight: 600;
   font-stretch: var(--stretch-display);
   line-height: 1;
   letter-spacing: -0.02em;
@@ -1254,6 +1275,118 @@ table.rules tr:target > td {
   margin: 16px 0 0;
 }
 
+/* the paste box: the field of the browser edition's Paste references tab, with its one
+   button; the list goes to the browser edition (assets/handoff.js) */
+.paste-form {
+  margin: 12px 0 8px;
+}
+
+.paste-form .field {
+  margin: 0;
+}
+
+.paste-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.paste-form textarea.paste-box {
+  display: block;
+  width: 100%;
+  min-height: 216px;
+  padding: 8px 10px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  resize: vertical;
+  border-color: var(--ink);
+}
+
+.paste-form textarea.paste-box::placeholder {
+  color: var(--slate);
+  opacity: 1;
+}
+
+.paste-form .help {
+  margin-top: 4px;
+}
+
+.paste-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.paste-actions + .help {
+  margin-top: 8px;
+}
+
+/* the label of the box and "Use a sample list" share one line, as in the apps */
+.paste-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.paste-form .paste-head label {
+  margin-bottom: 0;
+}
+
+.link-button {
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-button.paste-sample {
+  min-height: 24px;
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.link-button.paste-sample:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.paste-sample[hidden] {
+  display: none;
+}
+
+/* the box could not pass the list on: an error under the field, in the error colour */
+.paste-form .field-error {
+  margin: 6px 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--error);
+}
+
+.paste-form .field-error a {
+  color: var(--error);
+}
+
+.paste-form textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.home .privacy-note {
+  margin-top: 12px;
+}
+
+.get-intro {
+  max-width: 80ch;
+  margin-bottom: 12px;
+}
+
 /* ---------------------------------------------------------------- app tables */
 table.data th[scope="row"] {
   font-weight: 700;
@@ -1329,9 +1462,10 @@ table.facts-table td.guide {
   color: var(--ink);
 }
 
+/* a section of the home page: an h2 at the size of every h2, below the page's h1 */
 .example-run > h2 {
   margin-bottom: 6px;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
 }
 
 .run-status {
@@ -1404,14 +1538,24 @@ table.facts-table td.guide {
     padding: 12px 12px 16px;
   }
 
-  .start-panel .button.primary {
+  .start-panel .button.primary,
+  .paste-actions .button {
     display: flex;
     justify-content: center;
+    width: 100%;
     min-height: 44px;
   }
 
+  .link-button.paste-sample {
+    min-height: 44px;
+  }
+
+  .paste-form textarea.paste-box {
+    min-height: 176px;
+  }
+
   .example-run > h2 {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
 
   /* the rows of the home tables become blocks: the name, then its labelled lines */
@@ -1468,7 +1612,10 @@ table.facts-table td.guide {
     color: var(--slate);
   }
 
-  table.data td a {
+  /* a link alone in its cell grows to a finger's size; links inside a sentence keep the
+     line's height, so the paragraph keeps an even rhythm */
+  table.data td.guide a,
+  table.data td > a:only-child {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

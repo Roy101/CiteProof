@@ -1,4 +1,4 @@
-"""Person names (VERIFICATION_PROTOCOL.md section 8.2, research note 11 section 1.4, ADR-021)."""
+"""Person names (VERIFICATION_PROTOCOL.md section 8.2, docs/research/11 section 1.4, ADR-021)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _one(raw: str) -> Person:
     return parsed.persons[0]
 
 
-# -- splitting (pybtex parity, verified against bibtex format.name$ in note 11 section 1.4) ---
+# -- splitting (pybtex parity, verified against bibtex format.name$ in docs/research/11 section 1.4) ---
 
 
 @pytest.mark.parametrize(

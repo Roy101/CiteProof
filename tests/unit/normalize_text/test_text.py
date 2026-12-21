@@ -96,7 +96,7 @@ def test_casefold() -> None:
 
 
 def test_ascii_fold_note06_examples() -> None:
-    # note 06 section 6: pylatexenc + anyascii, verified live
+    # docs/research/06 section 6: pylatexenc + anyascii, verified live
     assert ascii_fold(latex.latex_to_text(r"M{\"u}ller")) == "Muller"
     assert ascii_fold(latex.latex_to_text(r"Erd\H{o}s")) == "Erdos"
     assert latex.latex_to_text(r"{\o}stergaard") == "østergaard"

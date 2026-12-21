@@ -2,7 +2,7 @@
 reports split confidence.
 
 The reference lines of a :class:`~citeproof.extract.pdf.sections.ReferenceSection` are cut into
-entries (research note 08 section 2.6):
+entries (docs/research/08 section 2.6):
 
 1. **Numbered markers.** For ``[n]`` and ``n.`` the number of markers that continue the
    sequence 1, 2, 3, ... (skipping ahead by at most ``max_gap``) is counted (a plain count is

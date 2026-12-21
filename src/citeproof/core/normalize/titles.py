@@ -3,7 +3,7 @@
 """Title normalization for comparison (strip LaTeX/braces, punctuation, case, diacritics, trailing
 period) and brace-protected token extraction.
 
-Implements VERIFICATION_PROTOCOL.md section 8.1 (the procedure measured in research note 11
+Implements VERIFICATION_PROTOCOL.md section 8.1 (the procedure measured in docs/research/11
 section 1.2) and the protected-token map of section 14.5:
 
 * :func:`title_key` (``normalize.title_key@1``): the comparison key. Decode (LaTeX for
@@ -55,6 +55,7 @@ __all__ = [
     "NOTICE_RE",
     "SEARCH_MAX_LENGTH",
     "STAMP_RE",
+    "TITLE_AND",
     "TITLE_KEY",
     "TITLE_SEARCH",
     "TRANSFORM_IDS",
@@ -62,6 +63,7 @@ __all__ = [
     "ProtectedToken",
     "TitleProtection",
     "TitleSource",
+    "and_key",
     "decode_title",
     "fold_key",
     "main_title",
@@ -76,10 +78,11 @@ __all__ = [
 
 TITLE_KEY: Final = "normalize.title_key@1"
 TITLE_SEARCH: Final = "normalize.title_search@1"
+TITLE_AND: Final = "normalize.title_and@1"
 MARKUP_STRIP: Final = "normalize.markup_strip@1"
 
 #: Every transform id defined by this module, sorted.
-TRANSFORM_IDS: Final[tuple[str, ...]] = tuple(sorted((TITLE_KEY, TITLE_SEARCH, MARKUP_STRIP)))
+TRANSFORM_IDS: Final[tuple[str, ...]] = tuple(sorted((TITLE_KEY, TITLE_SEARCH, MARKUP_STRIP, TITLE_AND)))
 
 #: ``OutboundQuery.title`` max_length.
 SEARCH_MAX_LENGTH: Final = 512
@@ -302,6 +305,16 @@ def normalize_title(
         key_transforms=(*decoded.transforms, TITLE_KEY),
         search_transforms=(*decoded.transforms, TITLE_SEARCH),
     )
+
+
+def and_key(key: str) -> str:
+    """``normalize.title_and@1``: a title key without the word ``and``. The key turns ``&`` into
+    a space, so ``Rivers & reservoirs`` and ``Rivers and reservoirs`` have different keys; two
+    titles whose keys differ only there are the same title written two ways. Used for equality
+    only (the key itself, logical keys and similarity scores are unchanged)."""
+    if "and" not in key.split():
+        return key
+    return " ".join(t for t in key.split() if t != "and")
 
 
 def title_key(raw: str, source: TitleSource = TitleSource.LATEX) -> str:

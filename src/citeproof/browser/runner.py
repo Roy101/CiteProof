@@ -8,13 +8,17 @@ theirs:
 * **Inputs.** Every ``.bib``, ``.tex``, ``.aux``, ``.bcf``, ``.bbl`` and ``.pdf`` file of the
   job's ``project`` folder (``.zip`` archives are unpacked first, with size limits), skipping
   hidden files and report folders, as for a folder given on the command line (PDF files in
-  subfolders that are not the output of a ``.tex`` file are skipped as figures). A ``.tex``
-  file that cites references without any bibliography among the inputs is an input error,
-  as in ``check``.
+  subfolders that are not the output of a ``.tex`` file are skipped as figures). Reference
+  lists (``.txt``, ``.docx``, ``.odt``) are read only when the request names them
+  (``reference_lists``: the pasted list, which the page stores as ``pasted-references.txt``
+  in canonical form, and files the user chose one by one), never because a folder or an
+  archive holds them, as on the command line. A ``.tex`` file that cites references without
+  any bibliography among the inputs is an input error, as in ``check``.
 * **Project folder.** The top folder when it holds ``citeproof.toml`` or ``.citeproof``,
   else the closest folder holding every input (command-line rule), so report paths match.
 * **Configuration.** Defaults plus the project's ``citeproof.toml``; no user file and no
-  environment (secrets come only from the request: the optional contact email). Every
+  environment (secrets come only from the request: the optional contact email); the
+  request's ``read_as`` sets ``input.reflist_style``. Every
   report format is produced. In online and offline runs the arXiv API is switched off
   because browsers may not call it (no cross-origin access); arXiv works are still looked
   up through their DataCite ``10.48550`` DOIs. A replay uses the configuration unchanged, so
@@ -75,10 +79,12 @@ from citeproof.snapshot.bundle import SnapshotBundle, export_bundle, read_bundle
 __all__ = [
     "INPUT_SUFFIXES",
     "MAX_INPUT_FILES",
+    "REFLIST_SUFFIXES",
     "BrowserLimits",
     "JobRequest",
     "environment_info",
     "find_inputs",
+    "named_lists",
     "project_root",
     "run_job",
     "run_job_json",
@@ -87,6 +93,12 @@ __all__ = [
 
 #: Input files of a check (the command line's list).
 INPUT_SUFFIXES: Final[tuple[str, ...]] = (".aux", ".bbl", ".bcf", ".bib", ".pdf", ".tex")
+#: Reference lists: read only when the request names them (``JobRequest.reference_lists``).
+REFLIST_SUFFIXES: Final[tuple[str, ...]] = (".txt", ".docx", ".odt")
+#: Styles a reference list may be read as (``input.reflist_style``).
+READ_AS: Final[tuple[str, ...]] = ("detect", "apa", "mla", "harvard", "chicago", "ieee", "vancouver")
+#: Most reference lists one request may name.
+MAX_REFERENCE_LISTS: Final = 50
 #: Folders never searched for inputs (the command line's list, plus the job's output folder).
 _SKIP_DIRS: Final[frozenset[str]] = frozenset({"citeproof-out", "node_modules", "__pycache__", "_minted"})
 #: Markers of a project folder (``.git`` is not uploaded by the page).
@@ -119,6 +131,9 @@ class JobRequest:
     strict: bool = True
     contact_email: str | None = None
     use_store: bool = True
+    #: Files of the project folder to read as reference lists (relative paths).
+    reference_lists: tuple[str, ...] = ()
+    read_as: str = "detect"
 
     @classmethod
     def from_json(cls, text: str) -> JobRequest:
@@ -137,6 +152,16 @@ class JobRequest:
             raise UsageError("as_of must be a date written YYYY-MM-DD")
         if email is not None and (not isinstance(email, str) or "@" not in email or len(email) > 254):
             raise UsageError("the contact email must look like name@example.org")
+        lists = raw.get("reference_lists") or []
+        if (
+            not isinstance(lists, list)
+            or len(lists) > MAX_REFERENCE_LISTS
+            or not all(isinstance(p, str) for p in lists)
+        ):
+            raise UsageError(f"reference_lists must be a list of at most {MAX_REFERENCE_LISTS} file names")
+        read_as = raw.get("read_as") or "detect"
+        if read_as not in READ_AS:
+            raise UsageError(f"unknown reference style {read_as!r}: choose {', '.join(READ_AS)}")
         return cls(
             command=command,
             mode=mode,
@@ -144,6 +169,8 @@ class JobRequest:
             strict=bool(raw.get("strict", True)),
             contact_email=email,
             use_store=bool(raw.get("use_store", True)),
+            reference_lists=tuple(lists),
+            read_as=read_as,
         )
 
 
@@ -225,6 +252,22 @@ def find_inputs(root: Path) -> list[Path]:
     return sorted(found, key=lambda p: p.as_posix())
 
 
+def named_lists(top: Path, names: Sequence[str]) -> list[Path]:
+    """The reference lists the request names: files of ``top`` with a list suffix (a name
+    that is unsafe, missing or of another kind is an input error)."""
+    found: list[Path] = []
+    for name in names:
+        rel = _safe_member(name)
+        if rel is None or rel.suffix.lower() not in REFLIST_SUFFIXES:
+            raise InputError(f"{name!r} is not a reference list: name a .txt, .docx or .odt file")
+        path = top.joinpath(*rel.parts)
+        if not path.is_file():
+            raise InputError(f"the reference list {rel.as_posix()} was not among the files")
+        if path not in found:
+            found.append(path)
+    return found
+
+
 def project_root(top: Path, files: Sequence[Path]) -> Path:
     """The project folder of the inputs (see the module docstring)."""
     if any((top / marker).exists() for marker in _PROJECT_MARKERS):
@@ -234,7 +277,7 @@ def project_root(top: Path, files: Sequence[Path]) -> Path:
 
 def _require_bibliography(files: Sequence[Path], root: Path) -> None:
     """``check`` needs a bibliography: refuse a ``.tex`` that cites but has none."""
-    if any(f.suffix.lower() in (".bib", ".bbl", ".pdf") for f in files):
+    if any(f.suffix.lower() in (".bib", ".bbl", ".pdf", *REFLIST_SUFFIXES) for f in files):
         return
     for tex in (f for f in files if f.suffix.lower() == ".tex"):
         bib = tex_bibliography(tex)
@@ -255,6 +298,8 @@ def _require_bibliography(files: Sequence[Path], root: Path) -> None:
 # ----------------------------------------------------------------------------- the run
 def _config(root: Path, request: JobRequest) -> CiteProofConfig:
     flags: dict[str, Any] = {"report.formats": ["all"]}
+    if request.read_as != "detect":
+        flags["input.reflist_style"] = request.read_as
     if request.mode != "replay":
         for name in BROWSER_BLOCKED_PROVIDERS:
             flags[f"providers.{name}.enabled"] = False
@@ -295,16 +340,23 @@ def run_job(
     top = job_dir / "project"
     out_dir = job_dir / "out"
     if not top.is_dir():
-        raise InputError("no files were given: drop a .bib, .tex, .bbl or .pdf file, a folder or a .zip")
+        raise InputError(
+            "nothing was given: paste a reference list, or drop a .bib, .tex, .bbl or .pdf file, a folder "
+            "or a .zip"
+        )
     progress.stage("inputs")
+    lists = named_lists(top, request.reference_lists)  # before archives are unpacked next to them
     progress.notes.extend(unpack_archives(top))
     files, figures = split_folder_pdfs(top, find_inputs(top))
     if figures:
         progress.notes.append(skipped_note(top, figures))
+    files = sorted({*files, *lists}, key=lambda p: p.as_posix())
     if not files:
         raise InputError(
-            "none of the files is an input: CiteProof reads .bib, .tex, .aux, .bcf, .bbl and .pdf files",
-            hint="Drop the paper's .bib file, its .tex sources, its .pdf, a folder or a .zip of the folder.",
+            "none of the files is an input: CiteProof reads .bib, .tex, .aux, .bcf, .bbl and .pdf files, "
+            "and reference lists (.txt, .docx, .odt) chosen one by one",
+            hint="Paste the reference list, or drop the paper's .bib file, its .tex sources, its .pdf, a "
+            "folder or a .zip of the folder.",
         )
     root = project_root(top, files)
     if request.command == "check":

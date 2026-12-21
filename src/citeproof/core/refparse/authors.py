@@ -1,6 +1,6 @@
 # Typographic quotes, dashes and the ellipsis are the subject matter of this module.
 # ruff: noqa: RUF001
-"""Finite-state author-list parser (research note 08 appendix B) and the result types shared by
+"""Finite-state author-list parser (docs/research/08 appendix B) and the result types shared by
 every reference grammar.
 
 Shared by extract.pdf (PDF references) and formats.bbl (hand-written thebibliography /
@@ -46,8 +46,9 @@ reading). Nothing here consults external data.
 
 from __future__ import annotations
 
+import functools
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Final, Literal
 
@@ -438,13 +439,85 @@ def _bare_initial(toks: Sequence[_Tok], j: int, run: Sequence[_Tok]) -> bool:
     )
 
 
-def _direct_name(toks: Sequence[_Tok], i: int, text: str) -> _Name | None:
-    """``Given [von] Family [Jr]`` / ``A. B. von Family, Jr.``."""
+#: Two-letter capitals that open an organisation's name, not a person's initials (``UN
+#: Habitat``, ``EU Commission``, ``UK Parliament``, ``AI Now``).
+_LEAD_ACRONYMS: Final = frozenset({"AI", "EU", "IT", "UK", "UN", "US"})
+#: Nouns of an institution: a two-letter lead before one of them is an acronym (``UN Women``,
+#: ``EU Commission``), not an initial.
+_INSTITUTION_NOUNS: Final = frozenset(
+    {
+        "agency",
+        "assembly",
+        "authority",
+        "bank",
+        "board",
+        "bureau",
+        "centre",
+        "center",
+        "commission",
+        "committee",
+        "council",
+        "court",
+        "department",
+        "foundation",
+        "government",
+        "group",
+        "habitat",
+        "institute",
+        "ministry",
+        "office",
+        "organisation",
+        "organization",
+        "parliament",
+        "secretariat",
+        "senate",
+        "service",
+        "society",
+        "statistics",
+        "treasury",
+        "women",
+    }
+)
+
+
+def _institution_lead(toks: Sequence[_Tok], j: int) -> bool:
+    """Is the capitals token at ``j`` the acronym that opens an organisation's name
+    (:data:`_LEAD_ACRONYMS`, or any two capitals before an institution noun)?"""
+    tok = toks[j]
+    if tok.text in _LEAD_ACRONYMS:
+        return True
+    nxt = toks[j + 1] if j + 1 < len(toks) else None
+    return nxt is not None and nxt.text.casefold() in _INSTITUTION_NOUNS
+
+
+def _bare_lead_initial(toks: Sequence[_Tok], j: int, run: Sequence[_Tok]) -> bool:
+    """One or two capital letters without a period at the start of a direct name, before more
+    such letters or a name word (``J Bowlby``, ``PR Shaver``, ``S A Malek-Hosseini``): pasted
+    text only (ACM and others print initials so when the source holds them so). Not the
+    acronym that opens an organisation's name (``UN Habitat``, ``EU Commission``)."""
+    tok = toks[j]
+    return (
+        tok.kind == "caps"
+        and len(tok.text) <= 2
+        and not (not run and _institution_lead(toks, j))
+        and all(t.kind == "init" and not t.text.endswith(".") for t in run)
+        and len(run) < 3
+        and j + 1 < len(toks)
+        and toks[j + 1].start > tok.end
+        and (toks[j + 1].kind == "name" or (toks[j + 1].kind == "caps" and len(toks[j + 1].text) <= 2))
+    )
+
+
+def _direct_name(toks: Sequence[_Tok], i: int, text: str, *, bare_lead: bool = False) -> _Name | None:
+    """``Given [von] Family [Jr]`` / ``A. B. von Family, Jr.``; with ``bare_lead`` also
+    ``J Bowlby`` and ``PR Shaver`` (:func:`_bare_lead_initial`)."""
     j = i
     run: list[_Tok] = []
     while j < len(toks):
         tok = toks[j]
-        if _bare_initial(toks, j, run):
+        if bare_lead and _bare_lead_initial(toks, j, run):
+            tok = _Tok("init", tok.text, tok.start, tok.end)
+        elif _bare_initial(toks, j, run):
             # "Andrew M Dai" (acl_natbib and others print middle initials without a period)
             tok = _Tok("init", tok.text, tok.start, tok.end)
         elif not (tok.kind in ("init", "name", "suffix") or _is_particle(tok)):
@@ -465,6 +538,16 @@ def _direct_name(toks: Sequence[_Tok], i: int, text: str) -> _Name | None:
     g_end = k
     while g_end > 1 and _is_particle(run[g_end - 1]):  # particles sit before the family name
         g_end -= 1
+    while (
+        bare_lead
+        and g_end > 1
+        and run[g_end - 1].kind == "name"
+        and run[g_end - 1].text[:1].isupper()
+        and run[g_end - 1].text.lower() in PARTICLES
+    ):
+        # pasted text (``refparse.capital_particle@1``): a capitalised particle right before
+        # the family name is part of it ("Barry D. Van Veen", "Els De Smet"), not a given name
+        g_end -= 1
     given, von, family = run[:g_end], run[g_end:k], run[k:]
     if not given or any(t.kind not in ("init", "name") for t in given):
         return None
@@ -472,7 +555,18 @@ def _direct_name(toks: Sequence[_Tok], i: int, text: str) -> _Name | None:
         return None
     # Only initials written with a period count here: a bare middle initial ("Vincent J Della
     # Pietra", "Erik F Tjong Kim Sang") is followed by the rest of the name.
-    kinds = "".join("i" if t.kind == "init" and t.text.endswith(".") else "n" for t in given)
+    kinds = "".join(
+        "p"
+        if bare_lead and t.kind == "name" and t.text.lower() in PARTICLES
+        else "i"
+        if t.kind == "init" and t.text.endswith(".")
+        else "n"
+        for t in given
+    )
+    if bare_lead:
+        # pasted text: a capitalised particle right before the family name belongs to it
+        # ("Barry D. Van Veen", "Maria L. De Souza"), it is not more text after the name
+        kinds = kinds.rstrip("p")
     if "ni" in kinds and "in" in kinds[kinds.index("ni") :]:
         # "Barrault L. Statistical Machine Translation": a full name, an initial and then
         # more full names is an inverted name followed by text, not one given-name block
@@ -583,8 +677,12 @@ def _inverted_name(toks: Sequence[_Tok], i: int, text: str) -> _Name | None:
     )
 
 
-def _vancouver_name(toks: Sequence[_Tok], i: int, text: str, *, final_initial: bool = True) -> _Name | None:
-    """``[von] Family AB [Jr]``; with ``final_initial`` also ``Family C.`` at the end of the list."""
+def _vancouver_name(
+    toks: Sequence[_Tok], i: int, text: str, *, final_initial: bool = True, trailing_particle: bool = False
+) -> _Name | None:
+    """``[von] Family AB [Jr]``; with ``final_initial`` also ``Family C.`` at the end of the list;
+    with ``trailing_particle`` (pasted text) also ``Silva MC da`` (the particle printed after the
+    initials, before a comma or the end of the list)."""
     fam = _family_run(toks, i)
     if fam is None:
         return None
@@ -598,6 +696,15 @@ def _vancouver_name(toks: Sequence[_Tok], i: int, text: str, *, final_initial: b
     elif initials.kind != "caps":
         return None
     j += 1
+    if (
+        trailing_particle
+        and not von
+        and j < len(toks)
+        and _is_particle(toks[j])
+        and (j + 1 >= len(toks) or _is_punct(toks[j + 1], ",.;("))
+    ):
+        von = [toks[j]]
+        j += 1
     if j < len(toks) and toks[j].kind == "suffix":
         suffix = [toks[j]]
         j += 1
@@ -676,6 +783,9 @@ def _et_al(toks: Sequence[_Tok], i: int) -> int | None:
     return j
 
 
+_NameFn = Callable[[Sequence[_Tok], int, str], "_Name | None"]
+
+
 @dataclass(frozen=True, slots=True)
 class _ListParse:
     grammar: AuthorGrammar
@@ -688,7 +798,9 @@ def _vancouver_first(toks: Sequence[_Tok], i: int, text: str) -> _Name | None:
     return _vancouver_name(toks, i, text, final_initial=False)
 
 
-def _full_name_belongs(toks: Sequence[_Tok], name: _Name, sep: _Sep, text: str) -> bool:
+def _full_name_belongs(
+    toks: Sequence[_Tok], name: _Name, sep: _Sep, text: str, *, plain: bool = False
+) -> bool:
     """A name with written-out given names that still belongs to a list of initials-only names.
 
     A list printed with initials may contain a name whose family name has several words
@@ -701,7 +813,14 @@ def _full_name_belongs(toks: Sequence[_Tok], name: _Name, sep: _Sep, text: str) 
     neither does a title of two noun phrases joined by a bare "and" (``C. M. Bishop, Pattern
     Recognition and Machine Learning.``).
     """
-    if toks[name.start].kind == "init":
+    if toks[name.start].kind == "init" or (
+        plain
+        and toks[name.start].kind == "caps"
+        and len(toks[name.start].text) <= 2
+        and not _institution_lead(toks, name.start)
+    ):
+        # "A. Smith, M Nasiri Toosi": initials, with or without periods (a direct name opens
+        # with bare initials only in pasted text, :func:`_bare_lead_initial`)
         return True
     if sep.final:
         return _terminator(text, toks, name.stop) == "strong"
@@ -723,19 +842,28 @@ def _full_name_belongs(toks: Sequence[_Tok], name: _Name, sep: _Sep, text: str) 
 
 
 def _parse_list(
-    toks: Sequence[_Tok], grammar: AuthorGrammar, text: str, *, preferred: bool = False
+    toks: Sequence[_Tok], grammar: AuthorGrammar, text: str, *, preferred: bool = False, plain: bool = False
 ) -> _ListParse | None:
-    first_fn = {
+    direct: _NameFn = functools.partial(_direct_name, bare_lead=True) if plain else _direct_name
+    vancouver: _NameFn = (
+        functools.partial(_vancouver_name, trailing_particle=True) if plain else _vancouver_name
+    )
+    vancouver_first: _NameFn = (
+        functools.partial(_vancouver_name, final_initial=False, trailing_particle=True)
+        if plain
+        else _vancouver_first
+    )
+    first_fn: _NameFn = {
         "inverted": _inverted_name,
         "first_inverted": _inverted_name,
-        "vancouver": _vancouver_name if preferred else _vancouver_first,
-        "direct": _direct_name,
+        "vancouver": vancouver if preferred else vancouver_first,
+        "direct": direct,
     }[grammar]
-    next_fn = {
+    next_fn: _NameFn = {
         "inverted": _inverted_name,
-        "first_inverted": _direct_name,
-        "vancouver": _vancouver_name,
-        "direct": _direct_name,
+        "first_inverted": direct,
+        "vancouver": vancouver,
+        "direct": direct,
     }[grammar]
     first = first_fn(toks, 0, text)
     if first is None:
@@ -762,13 +890,19 @@ def _parse_list(
             grammar in ("direct", "first_inverted")
             and names[0].initials_only
             and not nxt.initials_only
-            and not _full_name_belongs(toks, nxt, sep, text)
+            and not _full_name_belongs(toks, nxt, sep, text, plain=plain)
         ):
             # one list, one form of given names: "A. Smith, B. Jones" never continues with
             # "Deep Learning" (a title in a comma-separated style)
             break
         if sep.ellipsis:
             truncated = True
+            if plain:
+                # "A, B, C, … Z": the name after the ellipsis is the last of a longer list; the
+                # names left out stand before it, so it is not kept (the list is truncated)
+                i = nxt.stop
+                final = True
+                continue
         names.append(nxt)
         i = nxt.stop
         final = sep.final
@@ -845,6 +979,117 @@ def _person(name: _Name, toks: Sequence[_Tok], text: str) -> ParsedPerson:
     )
 
 
+RULE_MONONYM: Final = "refparse.authors.mononym@1"
+_MONO_YEAR: Final = r"(?:1[5-9]\d\d|20\d\d)[a-z]?"
+#: One name word printed alone as the author, right before the date: ``Oksvik. (2007).``,
+#: ``Oksvik (2007)``, ``Oksvik, 2007.``, ``Oksvik. 2007.`` (group ``name``).
+_MONONYM_DATE_RE: Final = re.compile(
+    r"\s*(?P<name>[^\W\d_][^\W\d_'’]*(?:[-'’][^\W\d_]+)?)"
+    rf"(?=\.?\s+\(\s*{_MONO_YEAR}\s*\)|\.\s*\(\s*{_MONO_YEAR}\s*\)|[.,]\s+{_MONO_YEAR}[.,](?:\s|$))"
+)
+#: The same word followed by a full stop and a capitalised title: ``Oksvik. Harbour Lights ...``
+#: (``sentence``; not ``Corinne. Kessel. 2000.``, a name cut by a stray full stop), or by a
+#: comma (``comma``: ``Marshall, A Critical ...`` in a style that prints names in direct order).
+_MONONYM_SENTENCE_RE: Final = re.compile(
+    r"\s*(?P<name>[^\W\d_][^\W\d_'’]*(?:[-'’][^\W\d_]+)?)\.\s+(?=[A-Z“\"‘][^\s.]*\s)"
+)
+_MONONYM_COMMA_RE: Final = re.compile(r"\s*(?P<name>[^\W\d_][^\W\d_'’]*(?:[-'’][^\W\d_]+)?),\s+(?=[A-Z“\"‘])")
+_MONONYM_FORMS: Final = {
+    "date": _MONONYM_DATE_RE,
+    "sentence": _MONONYM_SENTENCE_RE,
+    "comma": _MONONYM_COMMA_RE,
+}
+#: Words that open a reference without being a person's name (an unsigned item's heading).
+_NOT_MONONYMS: Final = frozenset(
+    {
+        "abstract",
+        "abstracts",
+        "addendum",
+        "announcement",
+        "anon",
+        "anonymous",
+        "author",
+        "authors",
+        "collective",
+        "editor",
+        "editors",
+        "nn",
+        "n.n",
+        "staff",
+        "team",
+        "unknown",
+        "various",
+        "appendix",
+        "comment",
+        "commentary",
+        "contents",
+        "correction",
+        "corrigendum",
+        "editorial",
+        "errata",
+        "erratum",
+        "foreword",
+        "index",
+        "introduction",
+        "letter",
+        "news",
+        "obituary",
+        "preface",
+        "proceedings",
+        "reply",
+        "response",
+        "retraction",
+        "review",
+        "untitled",
+    }
+)
+
+
+def mononym_author(
+    text: str, start: int, end: int, *, form: Literal["date", "sentence", "comma"]
+) -> AuthorList | None:
+    """A single name word printed alone as the author of a pasted reference (plain text
+    only; never used for a PDF or a ``.bbl``).
+
+    The word must be capitalised and hold a lower-case letter (``UNESCO`` is an acronym, not a
+    name) and must not be a heading such as ``Editorial``. It counts when the date follows it
+    at once (``form="date"``: ``Oksvik. (2007).``, ``Oksvik (2007)``, ``Oksvik, 2007.``,
+    ``Oksvik. 2007.``), when a full stop and a capitalised word follow it (``"sentence"``:
+    ``Oksvik. Harbour Lights ...``, the styles that print the date at the end) or a comma and a
+    capitalised word (``"comma"``: ``Marshall, A Critical ...``, for the styles that print names
+    in direct order, when no name grammar read the text). The person has a family name only, as
+    BibTeX reads ``author = {Oksvik}``."""
+    m = _MONONYM_FORMS[form].match(text, start, end)
+    if m is None:
+        return None
+    word = m.group("name")
+    if (
+        len(word) < 2
+        or not word[0].isupper()
+        or not any(ch.islower() for ch in word)
+        or word.casefold() in _NOT_MONONYMS
+    ):
+        return None
+    s, e = m.span("name")
+    person = ParsedPerson(Person(raw=word, family=word), (s, e))
+    return AuthorList(
+        persons=(person,),
+        truncated=False,
+        grammar="direct",
+        span=(s, e),
+        end=e,
+        rule_id=RULE_MONONYM,
+        # only the date right after the word shows it is an author (``Oksvik. (2007).``); a
+        # word before a full stop or a comma may as well be the title of a work printed first
+        # (``Beowulf. Translated by ...``, ``Aspirin. Drug information handbook.``,
+        # ``Python, The Python language reference``): the reference may be looked up, but it
+        # is never accused and never corrected (an identity-unreliable reason)
+        uncertainty=_HIGH
+        if form == "date"
+        else make_uncertainty(Confidence.HIGH, ("author_list_shape_irregular",)),
+    )
+
+
 def parse_authors(
     text: str,
     start: int = 0,
@@ -852,11 +1097,14 @@ def parse_authors(
     *,
     prefer: Sequence[AuthorGrammar] = AUTHOR_GRAMMARS,
     allow_weak: bool = True,
+    plain: bool = False,
 ) -> AuthorList | None:
     """Parse the author (or editor) list that starts at ``start`` (leading white space allowed).
 
     ``prefer`` orders the grammars for tie-breaks (a style's own grammar first). With
-    ``allow_weak=False`` a list must end at a strong delimiter. Returns ``None`` when no
+    ``allow_weak=False`` a list must end at a strong delimiter. ``plain``: the reference was
+    typed or pasted as plain text, never a PDF or a ``.bbl`` (a direct name may then open with
+    initials printed without periods: ``J Bowlby``, ``PR Shaver``). Returns ``None`` when no
     grammar reads at least one name. Never raises.
     """
     stop_at = len(text) if end is None else min(end, len(text))
@@ -878,7 +1126,7 @@ def parse_authors(
     order = list(dict.fromkeys([*prefer, *AUTHOR_GRAMMARS]))
     candidates: list[_Candidate] = []
     for grammar in order:
-        parse = _parse_list(toks, grammar, text, preferred=bool(prefer) and prefer[0] == grammar)
+        parse = _parse_list(toks, grammar, text, preferred=bool(prefer) and prefer[0] == grammar, plain=plain)
         if parse is None:
             continue
         term = _terminator(text, toks, parse.stop)

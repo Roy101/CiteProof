@@ -17,7 +17,7 @@ rules:
     conditions:
       equals: {ref: group.cls, value: confirmed}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [duplicates]
     precision: very-high
@@ -34,7 +34,7 @@ rules:
     conditions:
       equals: {ref: group.cls, value: probable}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [duplicates]
     precision: high
@@ -71,7 +71,7 @@ rules:
     conditions:
       compare: {ref: group.cited_member_count, op: gt, value: 1}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [duplicates, coverage]
     precision: high
@@ -87,7 +87,7 @@ rules:
     conditions:
       check: {name: duplicates.related_records, params: {kinds: [preprint_of], side: source}}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [related, preprints]
     precision: high
@@ -102,7 +102,7 @@ rules:
     message: "'${key}' and its extended/conference version ${other_keys} are both in the bibliography."
     conditions:
       check: {name: duplicates.related_records, params: {kinds: [extended_version], side: any}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [related]
     precision: medium
@@ -115,7 +115,7 @@ rules:
     message: "'${key}' is related to the erratum/notice entry ${other_keys}."
     conditions:
       check: {name: duplicates.related_records, params: {kinds: [erratum, retraction_notice], side: any}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [related, status]
     precision: high
@@ -131,7 +131,7 @@ rules:
     message: "'${key}' looks like ${other_keys} but their identifiers conflict."
     conditions:
       check: {name: duplicates.conflicting_near_duplicates, params: {}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [duplicates, identifiers]
     precision: medium
@@ -147,7 +147,7 @@ rules:
     message: "'${key}' shares an identifier with ${other_keys} but their titles and authors differ; one identifier is probably wrong."
     conditions:
       check: {name: duplicates.shared_identifier_conflicts, params: {}}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [duplicates, identifiers]
     precision: high

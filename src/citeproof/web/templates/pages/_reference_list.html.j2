@@ -1,0 +1,34 @@
+{#- The run page's "Reference list" and "Corrected list" sections (a pasted or .txt/.docx list).
+Context: view, run, reflist_files (per list: (corrected, annotated, bib) file names), exports_base
+(download URL of the reflist format, or none). The checkboxes, filter and copy buttons need
+web/static/js/reflist.js; without it the corrected list below is the complete list (every change
+applied, as in the file) and can be selected and copied. The corrected list and the list of
+problems are data: printed as given (data_text), so the copied text equals the file. -#}
+{% import "_macros/reflist.html.j2" as reflist %}
+<section class="section" id="reference-list" aria-labelledby="reference-list-title">
+<h2 id="reference-list-title">Reference list</h2>
+{% for rl in view.reference_lists %}
+{% set n = loop.index %}
+{% if view.reference_lists | length > 1 %}<h3>{{ rl.path | display_path }}</h3>{% endif %}
+<p class="reflist-jump"><a href="#reflist-output-{{ n }}">Jump to the corrected list</a></p>
+{{ reflist.list_table(rl, n, evidence_base=evidence_base, rules_base="/rules/", interactive=true) }}
+{% endfor %}
+</section>
+{% for rl in view.reference_lists %}
+{% set n = loop.index %}
+{% set files = reflist_files[loop.index0] %}
+<section class="section reflist-output" aria-labelledby="reflist-output-{{ n }}" data-reflist>
+<h2 id="reflist-output-{{ n }}">Corrected list{% if view.reference_lists | length > 1 %}: {{ rl.path | display_path }}{% endif %}</h2>
+<p class="help">Same references, same order, ready to paste back into your document. Look at each change marked Review, and untick it in the table above to keep your text. Differences marked Not changed are not written in: compare them by hand. Nothing is removed: delete references you do not keep yourself.</p>
+<div class="actions reflist-actions">
+<button type="button" class="button primary" data-reflist-copy="reflist-corrected-{{ n }}" data-what="corrected list">Copy corrected list</button>
+{% if exports_base %}<a class="button" href="{{ exports_base }}?file={{ files[0] | urlencode }}" download="{{ files[0] }}" data-reflist-download="reflist-corrected-{{ n }}">Download (.txt)</a>{% endif %}
+<button type="button" class="button" data-reflist-copy="reflist-problems-{{ n }}" data-what="list of problems">Copy list of problems</button>
+</div>
+<p class="help" data-reflist-status aria-live="polite"></p>
+{% if rl.has_controls %}<p class="help">Your list holds invisible direction or control characters. The corrected list keeps them as in your text; the table above shows them as codes such as [U+200F].</p>{% endif %}
+<label class="visually-hidden" for="reflist-corrected-{{ n }}">Corrected list</label>
+<textarea id="reflist-corrected-{{ n }}" class="reflist-corrected mono" rows="{{ [rl.items | length + 1, 12] | min }}" readonly spellcheck="false" data-reflist-corrected="reflist-{{ n }}" data-changed="{{ rl.counts.changed }}">{{ rl.corrected | data_text }}</textarea>
+<textarea id="reflist-problems-{{ n }}" hidden readonly aria-label="List of problems">{{ rl.problems | data_text }}</textarea>
+</section>
+{% endfor %}

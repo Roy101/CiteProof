@@ -1,0 +1,288 @@
+{
+ "$defs": {
+  "GoldAuthor": {
+   "additionalProperties": false,
+   "description": "Family name plus initials, in order.",
+   "properties": {
+    "family": {
+     "minLength": 1,
+     "title": "Family",
+     "type": "string"
+    },
+    "initials": {
+     "default": "",
+     "title": "Initials",
+     "type": "string"
+    },
+    "literal": {
+     "default": false,
+     "title": "Literal",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "family"
+   ],
+   "title": "GoldAuthor",
+   "type": "object"
+  },
+  "GoldCitation": {
+   "additionalProperties": false,
+   "properties": {
+    "command": {
+     "title": "Command",
+     "type": "string"
+    },
+    "keys": {
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "title": "Keys",
+     "type": "array"
+    },
+    "order": {
+     "minimum": 1,
+     "title": "Order",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "order",
+    "command",
+    "keys"
+   ],
+   "title": "GoldCitation",
+   "type": "object"
+  },
+  "GoldExtractedEntry": {
+   "additionalProperties": false,
+   "properties": {
+    "fields": {
+     "$ref": "#/$defs/GoldFields"
+    },
+    "key": {
+     "title": "Key",
+     "type": "string"
+    },
+    "label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Label"
+    },
+    "order": {
+     "minimum": 1,
+     "title": "Order",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "order",
+    "key",
+    "fields"
+   ],
+   "title": "GoldExtractedEntry",
+   "type": "object"
+  },
+  "GoldFields": {
+   "additionalProperties": false,
+   "properties": {
+    "authors": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/GoldAuthor"
+     },
+     "title": "Authors",
+     "type": "array"
+    },
+    "authors_truncated": {
+     "default": false,
+     "title": "Authors Truncated",
+     "type": "boolean"
+    },
+    "container": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Container"
+    },
+    "doi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Doi"
+    },
+    "entry_type": {
+     "minLength": 1,
+     "title": "Entry Type",
+     "type": "string"
+    },
+    "issue": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Issue"
+    },
+    "pages": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pages"
+    },
+    "title": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Title"
+    },
+    "volume": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Volume"
+    },
+    "year": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Year"
+    }
+   },
+   "required": [
+    "entry_type"
+   ],
+   "title": "GoldFields",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "case_id": {
+   "minLength": 1,
+   "title": "Case Id",
+   "type": "string"
+  },
+  "citations": {
+   "items": {
+    "$ref": "#/$defs/GoldCitation"
+   },
+   "title": "Citations",
+   "type": "array"
+  },
+  "cite_mode": {
+   "title": "Cite Mode",
+   "type": "string"
+  },
+  "document_id": {
+   "minLength": 1,
+   "title": "Document Id",
+   "type": "string"
+  },
+  "entries": {
+   "items": {
+    "$ref": "#/$defs/GoldExtractedEntry"
+   },
+   "title": "Entries",
+   "type": "array"
+  },
+  "generator": {
+   "minLength": 1,
+   "title": "Generator",
+   "type": "string"
+  },
+  "layout": {
+   "enum": [
+    "onecolumn",
+    "twocolumn"
+   ],
+   "title": "Layout",
+   "type": "string"
+  },
+  "seed": {
+   "title": "Seed",
+   "type": "integer"
+  },
+  "source": {
+   "const": "synthetic",
+   "default": "synthetic",
+   "title": "Source",
+   "type": "string"
+  },
+  "split": {
+   "enum": [
+    "dev",
+    "validation",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "style": {
+   "title": "Style",
+   "type": "string"
+  }
+ },
+ "required": [
+  "document_id",
+  "case_id",
+  "split",
+  "style",
+  "layout",
+  "cite_mode",
+  "entries",
+  "citations",
+  "generator",
+  "seed"
+ ],
+ "title": "GoldExtraction",
+ "type": "object"
+}

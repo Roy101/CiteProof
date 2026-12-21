@@ -1,6 +1,6 @@
 """Synthetic Retraction Watch rows in the REAL column layout, and an in-memory DatasetIndex.
 
-The real CSV is not redistributable (research note 07 section A.2), so every row here is
+The real CSV is not redistributable (docs/research/07 section A.2), so every row here is
 invented. The layout mirrors the live file: the 20 columns of ``RW_COLUMNS`` plus a trailing
 comma, ``;``-separated lists with a trailing ``;``, upper-case DOIs as published
 (``10.1038/S41598-...``), ``unavailable``/``Unavailable`` for missing DOIs, ``0`` for a missing

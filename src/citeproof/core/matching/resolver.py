@@ -46,6 +46,7 @@ from citeproof.core.matching.comparators import (
     entry_view,
     identifier_key,
     record_view,
+    swapped_name_view,
     year_gap,
 )
 from citeproof.core.matching.constraints import (
@@ -65,7 +66,7 @@ from citeproof.core.matching.scoring import (
 )
 from citeproof.core.normalize.identifiers import arxiv_from_doi
 from citeproof.core.normalize.venues import VenueIndex
-from citeproof.model.enums import MatchDecision, RetrievalMode, TriState, WorkKind
+from citeproof.model.enums import MatchDecision, RecordSourceFormat, RetrievalMode, TriState, WorkKind
 from citeproof.model.matching import Candidate, ConstraintOutcome, MatchResult, TraceStep
 from citeproof.model.provider import ProviderRecord
 from citeproof.model.record import BibRecord
@@ -271,7 +272,7 @@ def _relation_keys(record: ProviderRecord) -> tuple[str, ...]:
 
 
 def preprint_predicate(a: WorkView, b: WorkView, cfg: MatchingConfig) -> bool:
-    """The deterministic preprint predicate (section 1.3 (2), note 11 section 2.5)."""
+    """The deterministic preprint predicate (section 1.3 (2), docs/research/11 section 2.5)."""
     ca, cb = version_class(a.work_kind), version_class(b.work_kind)
     if (ca == "preprint") == (cb == "preprint"):
         return False
@@ -684,6 +685,7 @@ def resolve(
     *,
     identifier_states: Mapping[str, IdentifierState] | None = None,
     venue_index: VenueIndex | None = None,
+    swapped_names: bool = False,
 ) -> Resolution:
     """Resolve one entry against its candidates (sections 10-12).
 
@@ -699,7 +701,15 @@ def resolve(
     clusters = cluster_ids(ordered)
     members: dict[str, _Member] = {}
     by_cluster: dict[str, list[_Member]] = {}
-    views = {c.candidate_id: record_view(c.provider_record) for c in ordered}
+    # ``authors.swapped_name@1`` (pasted references, ``swapped_names``): a registry name with
+    # given and family exchanged or run together also has the printed family's key, when the
+    # printed initials fit
+    views = {
+        c.candidate_id: swapped_name_view(entry, c.provider_record)
+        if swapped_names
+        else record_view(c.provider_record)
+        for c in ordered
+    }
     views = _cluster_year_fill(views, clusters)
     for c in ordered:
         view = views[c.candidate_id]
@@ -995,4 +1005,5 @@ def resolve_record(
         cfg,
         identifier_states=identifier_states,
         venue_index=venue_index,
+        swapped_names=record.source_format is RecordSourceFormat.TEXT_REFERENCE,
     )

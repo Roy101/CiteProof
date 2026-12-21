@@ -1,0 +1,171 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Akerlund and de~Forcrand(2016)]%
+        {akerlund2016hwi6}
+\bibfield{author}{\bibinfo{person}{Oscar Akerlund} {and} \bibinfo{person}{Philippe de Forcrand}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Mean distribution approach to spin and gauge theories}.
+\newblock \bibinfo{journal}{\emph{Nuclear Physics B}}  \bibinfo{volume}{905} (\bibinfo{year}{2016}), \bibinfo{pages}{1--15}.
+\newblock
+\href{https://doi.org/10.1016/j.nuclphysb.2016.02.006}{doi:\nolinkurl{10.1016/j.nuclphysb.2016.02.006}}
+
+
+\bibitem[Al-Habashna and Murdoch(2023)]%
+        {alhabashna2023dz6w}
+\bibfield{author}{\bibinfo{person}{Ala{\textquoteright}a Al-Habashna} {and} \bibinfo{person}{Ryan Murdoch}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Building height estimation from street-view imagery using deep learning, image processing and automated geospatial analysis}.
+\newblock \bibinfo{journal}{\emph{Multimedia Tools and Applications}} \bibinfo{volume}{83}, \bibinfo{number}{17} (\bibinfo{year}{2023}), \bibinfo{pages}{53065--53093}.
+\newblock
+\href{https://doi.org/10.1007/s11042-023-17363-w}{doi:\nolinkurl{10.1007/s11042-023-17363-w}}
+
+
+\bibitem[Angelopoulos et~al\mbox{.}(2020)]%
+        {angelopoulos20206jml}
+\bibfield{author}{\bibinfo{person}{Nikos Angelopoulos}, \bibinfo{person}{Chris Collins}, {and} \bibinfo{person}{Arhonto Terzi}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Greek and English passives, and the role of by-phrases}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{5}, \bibinfo{number}{1} (\bibinfo{year}{2020}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.1185}{doi:\nolinkurl{10.5334/gjgl.1185}}
+
+
+\bibitem[Bernardes et~al\mbox{.}(2005)]%
+        {bernardes2005wbzf}
+\bibfield{author}{\bibinfo{person}{Margarida Maria~Rocha Bernardes}, \bibinfo{person}{Gertrudes~Teixeira Lopes}, {and} \bibinfo{person}{T{\^a}nia Cristina~Franco Santos}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{O cotidiano das enfermeiras do ex{\'e}rcito na for{\c{c}}a expedicion{\'a}ria brasileira ({FEB}) no teatro de opera{\c{c}}{\~o}es da 2{\textordfeminine} Guerra Mundial, na It{\'a}lia (1942-1945)}.
+\newblock \bibinfo{journal}{\emph{Revista Latino-Americana de Enfermagem}} \bibinfo{volume}{13}, \bibinfo{number}{3} (\bibinfo{year}{2005}), \bibinfo{pages}{314--321}.
+\newblock
+\href{https://doi.org/10.1590/s0104-11692005000300005}{doi:\nolinkurl{10.1590/s0104-11692005000300005}}
+
+
+\bibitem[Cremer et~al\mbox{.}(2017)]%
+        {cremer2017fc7t}
+\bibfield{author}{\bibinfo{person}{Chris Cremer}, \bibinfo{person}{Quaid Morris}, {and} \bibinfo{person}{David Duvenaud}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Reinterpreting Importance-Weighted Autoencoders}. In \bibinfo{booktitle}{\emph{5th International Conference on Learning Representations, ICLR 2017, Toulon, France, April 24-26, 2017, Workshop Track Proceedings}}.
+\newblock
+
+
+\bibitem[Ekstrand et~al\mbox{.}(2018)]%
+        {ekstrand2018qls5}
+\bibfield{author}{\bibinfo{person}{Michael~D. Ekstrand}, \bibinfo{person}{Mucun Tian}, \bibinfo{person}{Mohammed R.~Imran Kazi}, \bibinfo{person}{Hoda Mehrpouyan}, {and} \bibinfo{person}{Daniel Kluver}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Exploring author gender in book rating and recommendation}. In \bibinfo{booktitle}{\emph{Proceedings of the 12th ACM Conference on Recommender Systems}}. \bibinfo{publisher}{ACM}, \bibinfo{pages}{242--250}.
+\newblock
+\href{https://doi.org/10.1145/3240323.3240373}{doi:\nolinkurl{10.1145/3240323.3240373}}
+
+
+\bibitem[Elamvazhuthi et~al\mbox{.}(2018)]%
+        {elamvazhuthi2018m2tw}
+\bibfield{author}{\bibinfo{person}{Karthik Elamvazhuthi}, \bibinfo{person}{Shiba Biswal}, {and} \bibinfo{person}{Spring Berman}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Mean-Field Stabilization of Robotic Swarms to Probability Distributions with Disconnected Supports}. In \bibinfo{booktitle}{\emph{2018 Annual American Control Conference (ACC)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{885--892}.
+\newblock
+\href{https://doi.org/10.23919/acc.2018.8431780}{doi:\nolinkurl{10.23919/acc.2018.8431780}}
+
+
+\bibitem[G{\"o}hner and Schmid(1989)]%
+        {gohner19894snl}
+\bibfield{author}{\bibinfo{person}{Michael G{\"o}hner} {and} \bibinfo{person}{Karl-Heinz Schmid}.} \bibinfo{year}{1989}\natexlab{}.
+\newblock \showarticletitle{Einheitliche Programmierung von Industrierobotersystemen mit einem Struktureditor}.
+\newblock \bibinfo{journal}{\emph{Robotersysteme}}  \bibinfo{volume}{5} (\bibinfo{year}{1989}), \bibinfo{pages}{141--148}.
+\newblock
+
+
+\bibitem[Hammer et~al\mbox{.}(2022)]%
+        {hammer2022tw66}
+\bibfield{author}{\bibinfo{person}{Ren{\'e} Hammer}, \bibinfo{person}{Walter P{\"o}tz}, {and} \bibinfo{person}{Anton Arnold}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Corrigendum to {\textquotedblleft}Single-cone real-space finite difference scheme for the time-dependent Dirac equation{\textquotedblright} [J. Comput. Phys. 265 (2014) 50{\textendash}70]}.
+\newblock \bibinfo{journal}{\emph{J. Comput. Phys.}}  \bibinfo{volume}{457} (\bibinfo{year}{2022}), \bibinfo{pages}{111118}.
+\newblock
+\href{https://doi.org/10.1016/j.jcp.2022.111118}{doi:\nolinkurl{10.1016/j.jcp.2022.111118}}
+
+
+\bibitem[Kalinin(2020)]%
+        {kalinin2020k7lh}
+\bibfield{author}{\bibinfo{person}{Aleksandr Kalinin}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Gapping is not only low coordination}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{5}, \bibinfo{number}{1} (\bibinfo{year}{2020}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.1044}{doi:\nolinkurl{10.5334/gjgl.1044}}
+
+
+\bibitem[Khasawneh et~al\mbox{.}(0000)]%
+        {khasawnehndtn5m}
+\bibfield{author}{\bibinfo{person}{M. Khasawneh}, \bibinfo{person}{K. Mayyas}, \bibinfo{person}{R.M. Shalabi}, {and} \bibinfo{person}{M.I. Haddad}.} \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \showarticletitle{A Combined {TDA}/{FDA} Adaptive Schema for Stereophonic Acoustic Echo Cancellation}. In \bibinfo{booktitle}{\emph{2005 IEEE International Symposium on Circuits and Systems}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{1686--1689}.
+\newblock
+\href{https://doi.org/10.1109/iscas.2005.1464930}{doi:\nolinkurl{10.1109/iscas.2005.1464930}}
+
+
+\bibitem[Kumar et~al\mbox{.}(2022)]%
+        {kumar2022qbff}
+\bibfield{author}{\bibinfo{person}{Chaitanya Kumar}, \bibinfo{person}{Saravana Manivannan}, {and} \bibinfo{person}{Shanthi Pavan}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Analysis of Flash {ADC} Loading on the Performance of a Continuous-Time Pipelined {ADC}}. In \bibinfo{booktitle}{\emph{2022 IEEE International Symposium on Circuits and Systems (ISCAS)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{2792--2796}.
+\newblock
+\href{https://doi.org/10.1109/iscas48785.2022.9937563}{doi:\nolinkurl{10.1109/iscas48785.2022.9937563}}
+
+
+\bibitem[Malyshev(2015)]%
+        {malyshev201536fk}
+\bibfield{author}{\bibinfo{person}{K.~V. Malyshev}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Quasiperiodic {AlGaAs} superlattices for neuromorphic networks and nonlinear control systems}.
+\newblock \bibinfo{journal}{\emph{Journal of Applied Physics}} \bibinfo{volume}{117}, \bibinfo{number}{4} (\bibinfo{year}{2015}), \bibinfo{pages}{044303}.
+\newblock
+\href{https://doi.org/10.1063/1.4906551}{doi:\nolinkurl{10.1063/1.4906551}}
+
+
+\bibitem[Mandal et~al\mbox{.}(2020)]%
+        {mandal2020ae3z}
+\bibfield{author}{\bibinfo{person}{Sayantan Mandal}, \bibinfo{person}{Catherine~T. Best}, \bibinfo{person}{Jason Shaw}, {and} \bibinfo{person}{Anne Cutler}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Bilingual phonology in dichotic perception: A case study of Malayalam and English voicing}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{5}, \bibinfo{number}{1} (\bibinfo{year}{2020}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.853}{doi:\nolinkurl{10.5334/gjgl.853}}
+
+
+\bibitem[Rozenes et~al\mbox{.}(2014)]%
+        {rozenes2014c2gn}
+\bibfield{author}{\bibinfo{person}{Shai Rozenes}, \bibinfo{person}{Ida Kukliansky}, {and} \bibinfo{person}{Gad Vitner}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{The impact of an enterprise resource planning implementation success on organisational performance}.
+\newblock \bibinfo{journal}{\emph{International Journal of Data Analysis Techniques and Strategies}} \bibinfo{volume}{6}, \bibinfo{number}{4} (\bibinfo{year}{2014}), \bibinfo{pages}{348}.
+\newblock
+\href{https://doi.org/10.1504/ijdats.2014.066597}{doi:\nolinkurl{10.1504/ijdats.2014.066597}}
+
+
+\end{thebibliography}

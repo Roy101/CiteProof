@@ -29,6 +29,7 @@ from citeproof.model.evidence import Evidence
 from citeproof.model.manifest import Report, RunManifest
 from citeproof.model.rules import RuleFileAdapter
 from citeproof.model.suggestion import ManuscriptSuggestion
+from citeproof.report.textsafe import escape_json_bytes
 
 __all__ = [
     "DUPLICATES_FORMAT",
@@ -65,8 +66,9 @@ SCHEMA_FILES: Final[Mapping[str, tuple[str, Any, str]]] = {
 
 
 def json_report(report: Report, *, include_private: bool = False) -> bytes:
-    """The canonical JSON report. PRIVATE fields (the host name) are dropped unless asked for."""
-    return report.export_json(include_private=include_private)
+    """The canonical JSON report. PRIVATE fields (the host name) are dropped unless asked for.
+    Direction controls in strings are written as ``\\uXXXX`` escapes (:mod:`.textsafe`)."""
+    return escape_json_bytes(report.export_json(include_private=include_private))
 
 
 def parse_json_report(data: bytes | str) -> Report:

@@ -1,0 +1,37 @@
+{#- Confirmation step of "Delete my checks now". Context: kind ("session" or "account"),
+projects, runs, active (checks waiting or running), shared, note, error. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "pages/_forms.html.j2" as forms %}
+
+{% block page %}
+<div class="page-title">
+<h1>Delete my checks</h1>
+{% if note %}<p class="muted">{{ note }}</p>{% endif %}
+</div>
+{{ forms.error_box(error, none, lead="Nothing was deleted.") }}
+{% if projects or active %}
+<div class="confirm-delete">
+<p>This erases everything you keep on this server: <strong>{{ projects }} project{% if projects != 1 %}s{% endif %}</strong> and <strong>{{ runs }} check{% if runs != 1 %}s{% endif %}</strong>, with their uploaded files, reports and saved registry answers. It cannot be undone.</p>
+{% if active %}
+{% if active == 1 %}<p>One of your checks is still waiting or running. It is stopped first, then deleted with the rest.</p>
+{% else %}<p>{{ active }} of your checks are still waiting or running. They are stopped first, then deleted with the rest.</p>{% endif %}
+{% endif %}
+{% if kind == "session" %}
+<p>Your private session ends as well. This browser then starts again with an empty workspace.</p>
+{% else %}
+<p>You stay signed in. Your account is not removed.</p>
+{% endif %}
+{% if shared %}<p class="muted">Project folders this server shares with everyone are not affected.</p>{% endif %}
+<form method="post" action="/workspace/delete">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<div class="actions">
+<button type="submit" class="danger">Delete everything now</button>
+<a href="/">Cancel</a>
+</div>
+</form>
+</div>
+{% else %}
+<p>You have no checks on this server. There is nothing to delete.</p>
+<p><a href="/">Back to the projects</a></p>
+{% endif %}
+{% endblock %}

@@ -1,5 +1,5 @@
 # A8: privacy settings (EVALUATION.md section 7.1). The non-DOI identifier level waits for the
-# owner decision of ADR-019 and has no recording.
+# decision of ADR-019 and has no recording.
 
 [[variant]]
 name = "a8-title-medium"

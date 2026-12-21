@@ -1,6 +1,6 @@
 """OpenAlex provider: singleton ``/works/doi:``, batched ``filter=doi:``, ``title.search``.
 
-Requests (research note 03, VERIFICATION_PROTOCOL.md sections 6, 9 and 15):
+Requests (docs/research/03, VERIFICATION_PROTOCOL.md sections 6, 9 and 15):
 
 * **Singleton** ``GET /works/doi:{doi}`` (or ``/works/W…`` for an OpenAlex id). Free of
   charge. HTTP 404 with the JSON body ``{"error": "Not Found", ...}`` is the documented
@@ -16,7 +16,7 @@ Requests (research note 03, VERIFICATION_PROTOCOL.md sections 6, 9 and 15):
 
 Every list request carries ``include_pulled=true``: pulled (retracted, withdrawn, removed)
 works are hidden from searches and lists otherwise, which would make a retracted reference
-look fabricated (note 03 section 1.5). All requests use one fixed ``select`` list.
+look fabricated (docs/research/03 section 1.5). All requests use one fixed ``select`` list.
 
 Budget: keyless use shares a small daily budget per IP (0.1 USD per UTC day in the recorded
 headers). Singletons cost nothing; list requests (title searches and ``filter=doi:`` batches)
@@ -34,7 +34,7 @@ provider never sees it. No ``mailto`` is sent (OpenAlex ignores it since Februar
 
 Mapping: ``is_retracted``/``is_pulled`` become record ``flags``, ``pull_notice_works[]``
 become :class:`UpdateNotice` objects (source ``openalex``), and DOIs/arXiv ids of other
-locations (with a known source; locations without a source are low-trust, note 03 section
+locations (with a known source; locations without a source are low-trust, docs/research/03 section
 1.2) become ``location`` relations, so the matcher can see that one OpenAlex work merges a
 preprint and its published version (VERIFICATION_PROTOCOL.md section 1.3). A work whose own DOI
 is the arXiv DOI while its primary location is a published venue (:func:`mixed_versions`) keeps
@@ -129,7 +129,7 @@ BUDGET_HEADER: Final = "x-ratelimit-remaining-usd"
 COST_HEADER: Final = "x-ratelimit-cost-usd"
 #: Price of the request just refused for lack of budget, in US dollars.
 COST_REQUIRED_HEADER: Final = "x-ratelimit-cost-required-usd"
-#: Maximum OR-values per filter (note 03 section 1.1).
+#: Maximum OR-values per filter (docs/research/03 section 1.1).
 MAX_BATCH: Final = 100
 #: Root-level fields requested from every endpoint (``select`` accepts root fields only).
 SELECT_FIELDS: Final[tuple[str, ...]] = (
@@ -503,7 +503,7 @@ def _map_work(work: Any, path: str) -> _Mapped:
         if loc_doi is not None:
             match_dois.add(loc_doi)
         if rd.opt_obj(location, "source", lpath) is None:
-            continue  # low-trust location (note 03 section 1.2): never a version link
+            continue  # low-trust location (docs/research/03 section 1.2): never a version link
         targets: list[tuple[IdentifierType, str, str]] = []
         if loc_doi is not None:
             targets.append((IdentifierType.DOI, loc_doi, f"{lpath}.doi"))

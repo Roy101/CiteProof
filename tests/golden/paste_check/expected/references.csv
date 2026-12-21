@@ -1,0 +1,27 @@
+# citeproof references.csv layout 1
+# citeproof: 0.2.0
+# command: check
+# result_hash: 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3
+# config_hash: 28fca77b36e39b6b34482be1fa1ece38ab3e443c8db64339ffaf5e6787732b29
+# rules_hash: d199e9cac60d8ad00b98c7379a0857d97bf94fa7a3bdf311f4c29d054fd7f50e
+# suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+# approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# style: none
+# snapshot_id: 7636267308a47d440eec132e6b20bdf945fec38ccd2ca1b4899670b02ad27451
+# as_of_date: 2026-12-12
+# python: 3.12.15
+# unicodedata: 15.0.0
+# packages: anyascii==0.3.3 bibtexparser==2.1.0 charset-normalizer==3.5.3 citeproc-py==0.13.1 google-re2==1.1.20261208 latexcodec==3.0.1 lxml==6.2.1 pdfminer.six==20260107 pdfplumber==0.11.11 pybtex==0.26.1 pydantic==2.14.4 pydantic-core==2.50.5 pylatexenc==2.11 pypdfium2==5.15.2 rapidfuzz==3.14.7 ruamel.yaml==0.19.1
+# engines: none
+# plugins: none
+# data: csl=f8b9a63e922e9eed9cc4ceb7ee0b79d28c6d87e810ba93c8ebe4144650387baf csl_known_gaps.yaml=a9ebcbd5d89a9c5cf6462211be5e3e3b4ed09afab697331fccbda3aab63777bf metrics=e7a14f7f677a2de01884f145a3406fbe531ccf1ce217a70050c6321c75187bfb rules=b4df95e0e45468920c7d1358c3edae641ac5d11767d40c25f24c93f31e56de7f schemas=1cc7acf9a08da33a9ec956b445f6d2565c6076d99df79deaf2ab91e0607d41b8 venues=d73038a7500a7d29e512ac86185120e02052b6be6ead0aca3cb57249f7249496 verification=4572fbc2587affa4bfa670ade45eea3ea5fb4f5b56016f615d642712b497d959 wordlists=ecc183fd0a5c06297c02163773733e1ab9604685f04abd45cd5e9c2d6596643f
+# datasets: none
+record_id,path,ordinal,line,source_format,key,label,entry_type,title,first_author,author_count,year,doi,arxiv,verdict,work_kind,matched_work,match_decision,match_weight,field_differences,providers_found,providers_not_found,providers_unavailable,retraction_status,errors,warnings,infos,duplicate_group,duplicate_class,review_required
+eb8633df1c1d3798:0,refs.txt,0,2,text_reference,,1.,article,Sediment transport in braided river channels,Albrecht,2,2019,10.9999/jfd.2019.0145,,VERIFIED,journal_article,doi:10.9999/jfd.2019.0145,match,62170,0,crossref; doi_ra; openalex,,,none_found,0,1,0,,,
+eb8633df1c1d3798:1,refs.txt,1,3,text_reference,,2.,article,Thermal tolerance of intertidal limpets under repeated heat waves,Brennan,3,2020,10.9999/jfd.2019.0145,,ID_POINTS_ELSEWHERE,journal_article,doi:10.9999/mel.2020.0201,match,42312,1,crossref; doi_ra; openalex,,,none_found,1,1,0,,,correction:pending; verdict:ID_POINTS_ELSEWHERE
+eb8633df1c1d3798:2,refs.txt,2,4,text_reference,,3.,article,Phonological drift in isolated island dialects,Castellanos,1,2017,10.9999/jlv.2018.0077,,VERIFIED_WITH_CORRECTIONS,journal_article,doi:10.9999/jlv.2018.0077,match,58346,1,crossref; doi_ra; openalex,,,none_found,0,1,0,,,correction:pending
+eb8633df1c1d3798:3,refs.txt,3,5,text_reference,,4.,article,Grain boundary diffusion in sintered ceramics,Dvorak,2,2021,10.9999/miq.2021.0512,,VERIFIED_WITH_CORRECTIONS,journal_article,doi:10.9999/miq.2021.0512,match,47660,1,crossref; doi_ra; openalex,,,none_found,0,0,1,,,correction:pending
+eb8633df1c1d3798:4,refs.txt,4,6,text_reference,,5.,article,Groundwater recharge beneath irrigated orchards,Haddad,2,2016,,,VERIFIED_WITH_CORRECTIONS,journal_article,doi:10.9999/jhe.2016.0033,match,42312,1,crossref,,,none_found,0,0,1,,,correction:pending
+eb8633df1c1d3798:5,refs.txt,5,7,text_reference,,6.,article,Acoustic signatures of collapsing glacier caves,Kowalczyk,2,2022,10.9999/jca.2022.0001,,LIKELY_FABRICATED,journal_article,,,,0,,crossref; doi_ra; openalex,dblp,not_checked,2,0,0,,,verdict:LIKELY_FABRICATED
+eb8633df1c1d3798:6,refs.txt,6,8,text_reference,,7.,misc,see also the notes from the 2019 workshop and the slides,,0,,,,NOT_CHECKED,unknown,,,,0,,,,not_checked,0,1,2,,,extraction:low; verdict:NOT_CHECKED

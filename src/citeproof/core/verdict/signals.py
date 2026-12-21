@@ -102,8 +102,11 @@ from citeproof.core.matching.comparators import (
     families_compatible,
     family_overlap,
     identifier_key,
+    names_comparable_views,
     record_view,
+    swapped_name_view,
     title_similarity,
+    titles_comparable,
     year_gap,
 )
 from citeproof.core.matching.queries import AGENCY_REGISTRY, OPENALEX
@@ -122,6 +125,7 @@ from citeproof.model.enums import (
     MatchDecision,
     Outcome,
     ProviderRole,
+    RecordSourceFormat,
     RetrievalMode,
     SignalStrength,
     UnavailableReason,
@@ -878,6 +882,23 @@ def _entry_title_residue(inp: SignalInputs) -> str | None:
     return None
 
 
+#: A note that the cited work is in another language: ``(in Chinese)``, ``[in Russian]``,
+#: ``(In Japanese with English abstract)``.
+_TRANSLATION_NOTE_RE: Final = re.compile(
+    r"[(\[]\s*[Ii]n\s+(?!(?:Press|Print|Preparation|Review|Revision|Progress|Submission)\b)"
+    r"[A-Z][a-z]{3,}(?:\s+with\s+(?:an\s+)?[A-Z][a-z]+\s+(?:abstract|summary))?\s*[)\]]"
+)
+
+
+def _translated(inp: SignalInputs) -> bool:
+    if _TRANSLATION_NOTE_RE.search(inp.record.raw_text or "") is not None:
+        return True
+    return any(
+        not titles_comparable(inp.entry, inp.view_of(a.result.candidate_id))
+        for a in inp.resolution.assessments
+    )
+
+
 def search_no_candidate_signal(inp: SignalInputs) -> Signal | None:
     """``search.no_candidate`` (section 2.2), or ``None`` when a condition fails. MODERATE when
     the title carries math or markup residue (``signal.title_markup@1``)."""
@@ -894,6 +915,11 @@ def search_no_candidate_signal(inp: SignalInputs) -> Signal | None:
         return None
     lower = inp.matching.lower
     if any(a.result.total_weight >= lower for a in inp.resolution.assessments):
+        return None
+    if _translated(inp):
+        # ``search.translated_title@1``: a title translated by the citing author (``(in
+        # Chinese)``), or a candidate whose title is in another script: a search on the
+        # translated words cannot find the original record, so finding nothing proves nothing
         return None
     refs = _refs(
         (
@@ -981,6 +1007,10 @@ def _identifier_state(entry: WorkView, cand: WorkView) -> str | None:
 def _group_state(m: MatchResult, group: str, entry: WorkView, cand: WorkView) -> str | None:
     if group == "I":
         return _identifier_state(entry, cand)
+    if (group == "T" and not titles_comparable(entry, cand)) or (
+        group == "A" and not names_comparable_views(entry, cand)
+    ):
+        return None  # ``match.script@1``: written in different scripts, not compared
     levels = [c.level for c in m.comparisons if c.field in _GROUP_FIELDS[group]]
     present = [lv for lv in levels if lv != "missing"]
     if not present:
@@ -1007,6 +1037,19 @@ def _hybrid_entry(inp: SignalInputs) -> bool:
     return inp.entry.work_kind in _ARTICLE_KINDS
 
 
+def _authors_side(entry: WorkView, cand: WorkView) -> bool:
+    """``hybrid.author_side@1``: an authors agreement may make one side of a hybrid only when it
+    rests on more than one name. ``all_family`` over a list cut to its first name (``Asadi et
+    al.`` against a single-author record, or a single author against ``Lander ES, Linton LM, et
+    al.``) is a first-family match: another paper by an author of that name, not evidence that
+    the reference took its authors from it. Two lists of one name each, neither truncated, are
+    compared in full and still count."""
+    fa, fb = entry.author_families, cand.author_families
+    if min(len(fa), len(fb)) >= 2:
+        return True
+    return not entry.authors_truncated and not cand.authors_truncated and len(fa) == len(fb)
+
+
 def _h1(inp: SignalInputs) -> Signal | None:
     usable = {g for g, conf in _group_confidences(inp).items() if conf is not None and _high(conf)}
     lower = inp.matching.lower
@@ -1016,6 +1059,8 @@ def _h1(inp: SignalInputs) -> Signal | None:
         cid = a.result.candidate_id
         view = inp.view_of(cid)
         states[cid] = {g: _group_state(a.result, g, inp.entry, view) for g in _GROUP_ORDER}
+        if states[cid]["A"] == "agree" and not _authors_side(inp.entry, view):
+            states[cid]["A"] = None
     for i, ax in enumerate(assessments):
         for ay in assessments[i + 1 :]:
             x, y = ax.result, ay.result
@@ -1038,6 +1083,12 @@ def _h1(inp: SignalInputs) -> Signal | None:
             # not a second work.
             if not (set(sx) & _IDENTITY_GROUPS) or not (set(sy) & _IDENTITY_GROUPS) or "A" not in union:
                 continue
+            # ``hybrid.identifier_side@1``: a side that rests on the identifier alone is a wrong
+            # identifier (a typo of the DOI that lands on another work of the same issue), which
+            # ``id.resolves_to_other_work`` states; it is no second work the reference took
+            # details from.
+            if set(sx) == {"I"} or set(sy) == {"I"}:
+                continue
             wx, wy = _partial_weight(x, sx), _partial_weight(y, sy)
             if wx < lower or wy < lower:
                 continue
@@ -1055,6 +1106,13 @@ def _h1(inp: SignalInputs) -> Signal | None:
                 evidence=_sorted_refs((inp.candidate_ref(x.candidate_id), inp.candidate_ref(y.candidate_id))),
             )
     return None
+
+
+def _second_side(m: MatchResult, entry: WorkView, cand: WorkView) -> bool:
+    """Does the venue, the pages or an identifier of the reference agree with ``cand``?"""
+    if _identifier_state(entry, cand) == "agree":
+        return True
+    return any(c.field in ("venue", "pages") and c.level in AGREE_LEVELS for c in m.comparisons)
 
 
 def _h2(inp: SignalInputs) -> Signal | None:
@@ -1082,6 +1140,22 @@ def _h2(inp: SignalInputs) -> Signal | None:
         if not _high(cand.authors_confidence):
             continue
         if any(families_compatible(fa, fb) for fa in entry.author_families for fb in cand.author_families):
+            continue
+        swapped = swapped_name_view(entry, inp.candidates[a.result.candidate_id].provider_record)
+        if any(families_compatible(fa, fb) for fa in entry.author_families for fb in swapped.author_families):
+            # ``authors.swapped_name@1``: the registry stores the same names with given and
+            # family exchanged or run together
+            continue
+        if not names_comparable_views(entry, cand):
+            # ``hybrid.script@1``: the names are written in different scripts (Latin against
+            # Chinese, Japanese, Korean or Cyrillic): not comparable, so not disjoint
+            continue
+        if inp.record.source_format is RecordSourceFormat.TEXT_REFERENCE and not _second_side(
+            a.result, entry, cand
+        ):
+            # ``hybrid.text_second_side@1``: a reference read from plain text that shares only
+            # its title with a record by other authors is most often a work no registry holds
+            # (a small journal, a report): another detail must agree with the record too
             continue
         return Signal(
             code="hybrid.authors_disjoint_on_exact_title",

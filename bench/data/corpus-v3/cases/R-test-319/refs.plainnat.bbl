@@ -1,0 +1,274 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahyad and Becker(2020)]{ahyad2020u5y4}
+Honaida Ahyad and Michael Becker.
+\newblock Vowel unpredictability in hijazi arabic monosyllabic verbs.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.814}.
+
+\bibitem[Ara{\'u}jo et~al.(2009)Ara{\'u}jo, Fran{\c{c}}a, Ara{\'u}jo, and Souza]{araujo2009m4qr}
+Elis{\^a}ngela Rodrigues da~Silva Ara{\'u}jo, Klaydson D.~Lopes Fran{\c{c}}a, Ernani Carlos~de Ara{\'u}jo, and Henor Artur~de Souza.
+\newblock A restaura{\c{c}}{\~a}o do teatro municipal de ouro preto - {MG}.
+\newblock \emph{Rem: Revista Escola de Minas}, 62\penalty0 (3):\penalty0 379--384, 2009.
+\newblock \doi{10.17487/rfc8937}.
+
+\bibitem[Bakirtas and Erkip(2024)]{bakirtas2024uebx}
+Serhat Bakirtas and Elza Erkip.
+\newblock Database matching under noisy synchronization errors.
+\newblock \emph{IEEE Transactions on Information Theory}, 70\penalty0 (6):\penalty0 4335--4367, 2024.
+\newblock \doi{10.1109/tit.2024.3359355}.
+
+\bibitem[Beri et~al.(2014)Beri, Jain, Paul, and Raichur]{beri2014wal3}
+A.~Beri, C.~Jain, B.~Paul, and H.~Raichur.
+\newblock Torque reversals and pulse profile of the pulsar 4u 1626-67.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 439\penalty0 (2):\penalty0 1940--1947, 2014.
+\newblock \doi{10.1093/mnras/stu974}.
+
+\bibitem[Bosetti and Posch(2014)]{bosetti2014dev7}
+Hadrien Bosetti and Harald~A. Posch.
+\newblock What does dynamical systems theory teach us about fluids?
+\newblock \emph{Communications in Theoretical Physics}, 62\penalty0 (4):\penalty0 451--468, 2014.
+\newblock \doi{10.1088/0253-6102/62/4/03}.
+
+\bibitem[{Bo{\v{s}}kovi{\'c}, {\v{Z}}eljko}(2016)]{boskoviczeljko2016xa3f}
+{Bo{\v{s}}kovi{\'c}, {\v{Z}}eljko}.
+\newblock On the timing of labeling: Deducing comp-trace effects, the subject condition, the adjunct condition, and tucking in from labeling.
+\newblock \emph{The Linguistic Review}, 33, 2016.
+\newblock \doi{10.1515/tlr-2015-0013}.
+
+\bibitem[Chatterjee(2016)]{chatterjee2016s5wb}
+S.~Chatterjee.
+\newblock \emph{Oxidative Stress, Inflammation, and Disease}.
+\newblock Elsevier Inc., Amsterdam, The Netherlands, 2016.
+
+\bibitem[Chen et~al.(2025)Chen, Zhao, Psenak, Talaulikar, and Gong]{chen20252ekb}
+R.~Chen, D.~Zhao, P.~Psenak, K.~Talaulikar, and L.~Gong.
+\newblock Prefix flag extension for {OSPFv2} and {OSPFv3}.
+\newblock Technical report, RFC Editor, 2025.
+
+\bibitem[Colbert et~al.(2011)Colbert, Rivas, Alonso, and Eubanks]{colbert2011nnig}
+T.~Colbert, S.~Rivas, T.~Alonso, and U.~Eubanks.
+\newblock On the the neutrino mass hierarchy of chiral trapped-ion chains.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (2):\penalty0 139930--139939, 2011.
+\newblock \doi{10.1103/physrevlett.658.173781}.
+
+\bibitem[D{\k{a}}browski et~al.(2022)D{\k{a}}browski, Letier, Perini, and Susi]{dabrowski20226urn}
+Jacek D{\k{a}}browski, Emmanuel Letier, Anna Perini, and Angelo Susi.
+\newblock Correction to: Analysing app reviews for software engineering: a systematic literature review.
+\newblock \emph{Empirical Software Engineering}, 27\penalty0 (2):\penalty0 58, 2022.
+\newblock \doi{10.1007/s10664-022-10135-4}.
+
+\bibitem[Doberkat and {S{\'a}nchez Terraf}(2015)]{doberkat2015zfhr}
+Ernst-Erich Doberkat and Pedro {S{\'a}nchez Terraf}.
+\newblock Stochastic non-determinism and effectivity functions.
+\newblock \emph{Journal of Logic and Computation}, 27\penalty0 (1):\penalty0 357--394, 2015.
+\newblock \doi{10.1093/logcom/exv049}.
+
+\bibitem[Domino et~al.(2017)Domino, Glos, and Ostaszewski]{domino2017z3sq}
+Krzysztof Domino, Adam Glos, and Mateusz Ostaszewski.
+\newblock Superdiffusive quantum stochastic walk definable on arbitrary directed graph.
+\newblock \emph{Quantum Information and Computation}, 17\penalty0 (11\&12):\penalty0 973--986, 2017.
+\newblock \doi{10.26421/qic17.11-12-4}.
+
+\bibitem[Dong et~al.(2022)Dong, Zhang, Li, and Chen]{dong2022y6m4}
+Zehao Dong, Muhan Zhang, Fuhai Li, and Yixin Chen.
+\newblock {PACE}: A parallelizable computation encoder for directed acyclic graphs.
+\newblock In \emph{International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA}, pages 5360--5377, 2022.
+
+\bibitem[Duvall et~al.(2012)Duvall, Farmer, and Duvall]{duvall2012z6le}
+H.~S. Duvall, B.~C. Farmer, and T.~W. Duvall.
+\newblock On the stability of explainable approximate query processing.
+\newblock In \emph{Proceedings of the 8th International Conference on Computer Science and Application Engineering}, pages 92--100. ACM, 2012.
+
+\bibitem[Faghiri and Samvelian(2020)]{faghiri2020nolr}
+Pegah Faghiri and Pollet Samvelian.
+\newblock Word order preferences and the effect of phrasal length in {SOV} languages: evidence from sentence production in persian.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.1007/978-3-642-54624-2_25}.
+
+\bibitem[Fern{\'a}ndez-Baldera(2015)]{fernandezbaldera2015ctq7}
+Antonio Fern{\'a}ndez-Baldera.
+\newblock \emph{New definitions of margin for multi-class Boosting algorithms}.
+\newblock PhD thesis, Technical University of Madrid, Spain, 2015.
+
+\bibitem[Ghanekar et~al.(2010)Ghanekar, Singh, and Pandey]{ghanekar2010ykku}
+Umesh Ghanekar, Awadhesh~Kumar Singh, and Rajoo Pandey.
+\newblock Impulse noise removal from color images using adaptive neuro{\textendash}fuzzy impulse detector.
+\newblock In \emph{Communications in Computer and Information Science}, pages 373--380. Springer Berlin Heidelberg, 2010.
+\newblock ISBN 9783642148330.
+\newblock \doi{10.1007/978-3-642-14834-7_35}.
+
+\bibitem[{G{\'o}mez-P{\'e}rez Jos{\'e} Manuel}(2010)]{gomezperezjosemanuel20106mgx}
+{G{\'o}mez-P{\'e}rez Jos{\'e} Manuel}.
+\newblock Acquisition and understanding of process knowledge using problem solving methods.
+\newblock In \emph{Studies on the Semantic Web}. IOS Press, 2010.
+\newblock \doi{10.3233/978-1-61499-341-4-i}.
+
+\bibitem[Guo et~al.(2017)Guo, Cui, Deng, Liu, Huang, Zhang, and Luo]{guo2017bbgy}
+Xiali Guo, Meng Cui, Min Deng, Xingxing Liu, Xueyong Huang, Xinglei Zhang, and Liping Luo.
+\newblock Molecular differentiation of five cinnamomum camphora chemotypes using desorption atmospheric pressure chemical ionization mass spectrometry of raw leaves.
+\newblock \emph{Scientific Reports}, 7:\penalty0 46579, 2017.
+\newblock \doi{10.1038/srep46579}.
+
+\bibitem[Issah and Smith(2020)]{issah2020xf65}
+Samuel~A. Issah and Peter~W. Smith.
+\newblock Subject and non-subject ex-situ focus in dagbani.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.664}.
+
+\bibitem[{L. Lundstrom} et~al.(2011){L. Lundstrom}, Balgoma, {M. Wheelock}, {Z. Haeggstrom}, Dahlen, and {E. Wheelock}]{llundstrom20112uss}
+Susanna {L. Lundstrom}, David Balgoma, Asa {M. Wheelock}, Jesper {Z. Haeggstrom}, Sven-Erik Dahlen, and Craig {E. Wheelock}.
+\newblock Lipid mediator profiling in pulmonary disease.
+\newblock \emph{Current Pharmaceutical Biotechnology}, \penalty0 (7):\penalty0 1026--1052, 2011.
+\newblock \doi{10.2174/138920111795909087}.
+
+\bibitem[Lastname(2018)]{lastname20185hni}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2018.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Liebherr(2018)]{liebherr2018lsdp}
+Magnus Liebherr.
+\newblock \emph{An affected mind - on the relevance of additional demands, task difficulty and the process of aging}.
+\newblock PhD thesis, Essen University, Germany, 2018.
+
+\bibitem[Ma et~al.(2025)Ma, Shang, Chen, Qin, Luo, Xu, Pan, Fan, Yu, and Chen]{ma2025fjn7}
+Da~Ma, Gonghu Shang, Zhi Chen, Libo Qin, Yijie Luo, Hongshen Xu, Lei Pan, Shuai Fan, Kai Yu, and Lu~Chen.
+\newblock Task-specific data selection for instruction tuning via monosemantic neuronal activations.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[{Magne, CyrilleCorine AstesanoAnne Lacheret-DujourMichel MorelKai AlterMireille Besson}(2005)]{magnecyrillecorineas2005lksd}
+{Magne, CyrilleCorine AstesanoAnne Lacheret-DujourMichel MorelKai AlterMireille Besson}.
+\newblock On-line processing of {\textquotedblleft}pop-out{\textquotedblright} words in spoken french dialogues.
+\newblock \emph{Journal of Cognitive Neuroscience}, 17:\penalty0 740, 2005.
+\newblock \doi{10.1162/0898929053747667}.
+
+\bibitem[Mandal et~al.(2020)Mandal, Best, Shaw, and Cutler]{mandal2020govl}
+Sayantan Mandal, Catherine~T. Best, Jason Shaw, and Anne Cutler.
+\newblock Bilingual phonology in dichotic perception: A case study of malayalam and english voicing.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.854}.
+
+\bibitem[Mihalkova and Richardson(2010)]{mihalkova2010xvaz}
+Lilyana Mihalkova and Matthew Richardson.
+\newblock Speeding up inference in statistical relational learning by clustering similar query literals.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 113--122. Springer Berlin Heidelberg, 2010.
+\newblock ISBN 9783642138393.
+\newblock \doi{10.1007/978-3-642-13840-9_11}.
+
+\bibitem[moroni et~al.(2019)moroni, Ramapriyan, Peng, Hobbs, Goldstein, Downs, Wolfe, Shie, Merchant, Bourassa, et~al.]{moroni2019mcna}
+david~f. moroni, Hampapuram Ramapriyan, Ge~Peng, Jonathan Hobbs, Justin Goldstein, Robert Downs, Robert Wolfe, Chung-Lin Shie, Christopher~J Merchant, Mark Bourassa, et~al.
+\newblock Understanding the various perspectives of earth science observational data uncertainty.
+\newblock Technical report, ESIP, 2019.
+
+\bibitem[Mumtaz et~al.(2009)Mumtaz, Marques, Gameiro, and Rodriguez]{mumtaz2009mfu4}
+Shahid Mumtaz, P.~Marques, A.~Gameiro, and Jonathan Rodriguez.
+\newblock Application of game theory in ad-hoc opportunistic radios.
+\newblock In \emph{2009 Eighth International Conference on Networks}, pages 46--51. IEEE, 2009.
+\newblock \doi{10.1109/icn.2009.9}.
+
+\bibitem[Noto et~al.(2013)Noto, {Suleman Mahzar}, Gnadt, and {Jagmeet Kanwal}]{noto2013dssb}
+Christopher Noto, {Suleman Mahzar}, James Gnadt, and {Jagmeet Kanwal}.
+\newblock Example neural recording files, 2013.
+
+\bibitem[Panyakeow et~al.(2013)Panyakeow, {Ran Dai}, and Mesbahi]{panyakeow2013pp73}
+Prachya Panyakeow, {Ran Dai}, and Mehran Mesbahi.
+\newblock Optimal trajectory for network establishment of remote {UAVs}.
+\newblock In \emph{2013 American Control Conference}, pages 4623--4628. IEEE, 2013.
+\newblock \doi{10.1109/acc.2013.6580552}.
+
+\bibitem[Pilla et~al.()Pilla, Navaux, Childers, da~Costa, and Franca]{pillandaley}
+M.L. Pilla, P.O.A. Navaux, B.R. Childers, A.T. da~Costa, and F.M.G. Franca.
+\newblock Value predictors for reuse through speculation on traces.
+\newblock In \emph{16th Symposium on Computer Architecture and High Performance Computing}, pages 48--55. IEEE.
+\newblock \doi{10.1017/s0022226708005550}.
+
+\bibitem[Pollard and Huang(2014)]{pollard2014k7vp}
+Lucy Pollard and Yan Huang.
+\newblock The voice of the century: Spinning and unraveling the past, present and future. {TISLR9}, forty five papers and three posters from the 9th. theoretical issues in sign language research conference, florian{\'o}polis, brazil, december 2006.
+\newblock \emph{Educa{\c{c}}{\~a}o em Revista}, 25\penalty0 (12):\penalty0 369--377, 2014.
+\newblock \doi{10.1590/s0102-46982014000308886}.
+
+\bibitem[Rashidian et~al.(2017)Rashidian, Hadji, Marzban, Gholipour, Rahimi-Movaghar, Kamangar, Malekzadeh, Weiderpass, Rezaianzadeh, Moradi, Babhadi-Ashar, Ghiasvand, Khavari-Daneshvar, Haghdoost, and Zendehdel]{rashidian2017de6i}
+H.~Rashidian, M.~Hadji, M.~Marzban, M.~Gholipour, A.~Rahimi-Movaghar, F.~Kamangar, R.~Malekzadeh, E.~Weiderpass, A.~Rezaianzadeh, A.~Moradi, N.~Babhadi-Ashar, R.~Ghiasvand, H.~Khavari-Daneshvar, A.~A. Haghdoost, and K.~Zendehdel.
+\newblock Sensitivity of self-reported opioid use in case-control studies healthy individuals versus hospitalized patients.
+\newblock \emph{PLOS ONE}, 12\penalty0 (8):\penalty0 e0183017, 2017.
+\newblock \doi{10.1371/journal.pone.0183017}.
+
+\bibitem[Reichertov{\'a}(1978)]{reichertova1978vzr7}
+Kv{\v{e}}toslava Reichertov{\'a}.
+\newblock {AMCR} c-{TX}-197801815 {\textendash} fieldwork report.
+\newblock Technical report, Archaeological Map of the Czech Republic, 1978.
+
+\bibitem[R{\"o}pke et~al.(2015)R{\"o}pke, Mathur, and Budi{\v{s}}i{\'c}]{ropke2015uva6}
+Gerd R{\"o}pke, D.~Mathur, and Marko Budi{\v{s}}i{\'c}.
+\newblock Foundational {PNT} profile :: A case study of nuclear fusion research.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (2):\penalty0 100--112, 2015.
+
+\bibitem[Ruz(2013)]{ruz2013tjm6}
+Isabel~Delgado Ruz.
+\newblock Spatial {EAP} pattern (polytrode recordings), 2013.
+
+\bibitem[Sheen and Addy(2003)]{sheen2003pyde}
+S~Sheen and M~Addy.
+\newblock An in vitro evaluation of the availability of cetylpyridinium chloride and chlorhexidine in some commercially available mouthrinse products.
+\newblock \emph{British Dental Journal}, 194:\penalty0 207--210, 2003.
+\newblock \doi{10.1038/sj.bdj.4809913}.
+
+\bibitem[Su et~al.(2019)Su, Li, Tang, Zha, Xiang, and Gao]{su20192p3s}
+Yijun Su, Xiang Li, Wei Tang, Daren Zha, Ji~Xiang, and Neng Gao.
+\newblock Personalized point-of-interest recommendation on ranking with poisson factorization.
+\newblock In \emph{2019 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2019.
+\newblock \doi{10.1109/ijcnn.2019.8852462}.
+
+\bibitem[V{\'e}tois(2008)]{vetois20087p2b}
+Jacques V{\'e}tois.
+\newblock Sociologia delle reti telematiche.
+\newblock \emph{Terminal}, 101, 2008.
+\newblock \doi{10.4000/terminal.4770}.
+
+\bibitem[Wang et~al.(2025)Wang, Xie, Chen, Liu, and Kwok]{wang2025ivoa}
+Muyao Wang, Zeke Xie, Bo~Chen, Hongwei Liu, and James Kwok.
+\newblock Channel matters: Estimating channel influence for multivariate time series.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Woody and Vang(2028)]{woody2028mjh5}
+B.~S. Woody and L.~F. Vang.
+\newblock On the stability of scalable neural ranking.
+\newblock \emph{INFOR: Information Systems and Operational Research}, 46\penalty0 (11):\penalty0 82--93, 2028.
+\newblock \doi{10.3138/infor.91.4.39}.
+
+\bibitem[{World Health Organization}(2009)]{worldhealthorganizat2009w57s}
+{World Health Organization}.
+\newblock \emph{Expert committee on biological standardization Guidelines on evaluation of similar biotherapeutic products ({SBPs})}.
+\newblock World Health Organization, Geneva, Switzerland, 2009.
+
+\bibitem[yan et~al.(2024)yan, Huang, Wu, Yan, Zhu, and Zhang]{yan20244ene}
+rong yan, Qiangqiang Huang, Yunlong Wu, Xuan Yan, Yanan Zhu, and Ziqiang Zhang.
+\newblock Design of automated testing system for electronic safety and disarming devices based on labview.
+\newblock In \emph{Proceedings of the 8th International Conference on Computer Science and Application Engineering}, pages 92--98. ACM, 2024.
+\newblock \doi{10.1145/3704814.3704832}.
+
+\bibitem[Yang et~al.(2011)Yang, Sharma, and Nevatia]{yang2011xrq5}
+Bo~Yang, Pramod Sharma, and Ram Nevatia.
+\newblock Vehicle detection from low quality aerial {LIDAR} data.
+\newblock In \emph{Proceedings of the 2011 IEEE Workshop on Applications of Computer Vision (WACV)}, pages 541--548. IEEE, 2011.
+\newblock \doi{10.1109/wacv.2011.5711551}.
+
+\bibitem[Yang et~al.(2020)Yang, Zhu, and Chen]{yang2020cr3p}
+Taojiannan Yang, Sijie Zhu, and Chen Chen.
+\newblock {GradAug}: A new regularization method for deep neural networks, 2020.
+
+\bibitem[York et~al.(2027)York, Parra, and Cox]{york2027ogua}
+V.~York, W.~Parra, and B.~Q. Cox.
+\newblock Exile in nineteenth-century colonial bengal.
+\newblock \emph{Journal of Linguistics}, 45\penalty0 (10):\penalty0 168--192, 2027.
+
+\end{thebibliography}

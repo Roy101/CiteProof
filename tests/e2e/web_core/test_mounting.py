@@ -51,15 +51,20 @@ def test_review_and_further_page_modules_are_mounted(tmp_path: Path, monkeypatch
     monkeypatch.setitem(sys.modules, "citeproof.web.views_review", _module("views_review", review))
     monkeypatch.setitem(sys.modules, "citeproof.web.views_more", _module("views_more", more))
     with web_world(tmp_path) as world:
-        assert world.client.app.state.web_modules == ("views", "views_review", "views_more")  # type: ignore[attr-defined]
+        assert world.client.app.state.web_modules == (  # type: ignore[attr-defined]
+            "views",
+            "views_review",
+            "views_more",
+            "views_workspace",
+        )
         rid = run_id_of(start_check(world.client, [("refs.bib", BIB_BYTES)], offline="1"))
         world.services.worker.wait(rid, timeout_s=600)
         text, _ = page(world.client, f"/runs/{rid}")
-        assert f'<a href="/runs/{rid}/issues">Issues</a>' in text
+        assert f'<a href="/runs/{rid}/issues">Issues<span class="count">' in text
         assert '<a href="/settings">Settings</a>' in text
         text, _ = page(world.client, f"/runs/{rid}/issues")
         assert (
-            f'<a href="/runs/{rid}/issues" aria-current="page">Issues</a><span class="count">7</span>' in text
+            f'<a href="/runs/{rid}/issues" aria-current="page">Issues<span class="count">7</span></a>' in text
         )
         text, _ = page(world.client, "/settings")
         assert '<a href="/settings" aria-current="page">Settings</a>' in text
@@ -69,7 +74,7 @@ def test_pages_that_are_not_served_are_not_linked(tmp_path: Path, monkeypatch: p
     for name in ("views_review", "views_more"):
         monkeypatch.setitem(sys.modules, f"citeproof.web.{name}", types.ModuleType(f"citeproof.web.{name}"))
     with web_world(tmp_path) as world:
-        assert world.client.app.state.web_modules == ("views",)  # type: ignore[attr-defined]
+        assert world.client.app.state.web_modules == ("views", "views_workspace")  # type: ignore[attr-defined]
         rid = run_id_of(start_check(world.client, [("refs.bib", BIB_BYTES)], offline="1"))
         world.services.worker.wait(rid, timeout_s=600)
         text, _ = page(world.client, f"/runs/{rid}")

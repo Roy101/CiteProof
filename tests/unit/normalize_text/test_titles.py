@@ -29,7 +29,7 @@ MARKUP = TitleSource.MARKUP
 
 
 def test_note11_examples() -> None:
-    # research note 11 section 1.2, measured output
+    # docs/research/11 section 1.2, measured output
     assert (
         title_key(r"The {\em Effect} of $\alpha$-decay on \textbf{X} \& Y")
         == "the effect of alpha decay on x y"
@@ -38,7 +38,7 @@ def test_note11_examples() -> None:
 
 
 def test_note11_real_pairs_normalize_equal() -> None:
-    # note 11 section 1.3 rows 1-3: braces, accents and case normalize to equality
+    # docs/research/11 section 1.3 rows 1-3: braces, accents and case normalize to equality
     assert title_key(r"{BERT}: Pre-training of Deep Bidirectional Transformers") == title_key(
         "BERT: pre-training of deep bidirectional transformers", PLAIN
     )
@@ -195,3 +195,26 @@ def test_greek_words_are_not_spelled_out() -> None:
 @pytest.mark.parametrize("mark", ["​", "‌", "‍", "⁠", "﻿", "­"])
 def test_invisible_format_characters_are_deleted(mark: str) -> None:
     assert fold_key(f"x{mark}y z") == fold_key("xy z") == "xy z"
+
+
+def test_ampersand_and_the_word_and_are_one_word_for_equality_only() -> None:
+    from citeproof.core.normalize.titles import and_key
+
+    amp, word = title_key("Rivers & reservoirs", PLAIN), title_key("Rivers and Reservoirs", PLAIN)
+    assert amp != word  # the key itself is unchanged (normalize.title_key@1)
+    assert and_key(amp) == and_key(word)  # normalize.title_and@1
+    assert and_key(title_key("Sand dunes of the Andes", PLAIN)) == "sand dunes of the andes"
+
+
+def test_bib_title_comparator_treats_ampersand_and_and_alike_in_both_directions() -> None:
+    from citeproof.core.rules.checks.metadata import titles_equal
+
+    latex = TitleSource.LATEX
+    assert titles_equal(
+        "Rivers and reservoirs: Sediment budgets", latex, "Rivers &amp; reservoirs: sediment budgets"
+    )
+    assert titles_equal(
+        r"Rivers \& reservoirs: Sediment budgets", latex, "Rivers and reservoirs: sediment budgets"
+    )
+    # another word is still a difference
+    assert not titles_equal("Rivers or reservoirs", latex, "Rivers and reservoirs")

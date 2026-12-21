@@ -1,0 +1,76 @@
+# CiteProof checking server without Docker: a Python virtual environment run by systemd.
+#
+# Written for citeproof.usask.ca (the name nginx passes on; the server answers only that name
+# and 127.0.0.1). Install (as root), deploy/README.md step 4:
+#   apt install python3-venv bubblewrap texlive-bibtex-extra
+#   useradd --system --home-dir /srv/citeproof --shell /usr/sbin/nologin citeproof
+#   install -d -m 700 -o citeproof -g citeproof /srv/citeproof /srv/citeproof/workspace
+#   python3 -m venv /opt/citeproof
+#   /opt/citeproof/bin/pip install "citeproof[api]==0.2.0"
+#   install -d -m 700 /etc/citeproof
+#   install -m 600 deploy/citeproof.env.example /etc/citeproof/citeproof.env   # then fill it in
+#   cp deploy/systemd/citeproof.service /etc/systemd/system/ && systemctl daemon-reload
+#   systemctl enable --now citeproof
+#
+# The server listens on 127.0.0.1:8000 only; nginx (deploy/nginx/citeproof.conf) is the way in.
+# Logs: journalctl -u citeproof
+
+[Unit]
+Description=CiteProof checking server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=citeproof
+Group=citeproof
+Environment=HOME=/srv/citeproof
+Environment=XDG_CONFIG_HOME=/srv/citeproof/config
+Environment=XDG_CACHE_HOME=/srv/citeproof/cache
+Environment=XDG_DATA_HOME=/srv/citeproof/share
+Environment=LANG=C.UTF-8
+Environment=PYTHONUNBUFFERED=1
+# Contact email and API keys: root-only file (deploy/citeproof.env.example), read by systemd
+# before it drops privileges; never put them in this file (it is readable by everyone).
+EnvironmentFile=-/etc/citeproof/citeproof.env
+WorkingDirectory=/srv/citeproof
+ExecStart=/opt/citeproof/bin/citeproof serve --host 127.0.0.1 --port 8000 \
+    --private-sessions --session-hours 2 --checks-per-address 10 \
+    --allowed-host citeproof.usask.ca \
+    --secure-cookies \
+    --workspace /srv/citeproof/workspace
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+# A stop asks the running check to stop and waits for it (a few seconds), then exits.
+TimeoutStopSec=40
+# Limits: the kernel stops CiteProof, never nginx or ssh, when memory runs out.
+MemoryMax=3G
+TasksMax=256
+
+# Hardening: the service can write its own data folder and nothing else.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/citeproof
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# ProtectKernelTunables, ProtectKernelLogs, ProtectProc and ProcSubset are left out: they put
+# mounts over parts of /proc, and the kernel then refuses the fresh /proc that the style
+# sandbox (bubblewrap) mounts, so styles would run without it.
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+# RestrictNamespaces is left out: the style sandbox (bubblewrap) needs user namespaces.
+LockPersonality=yes
+# AF_NETLINK: bubblewrap brings up the loopback device of its empty network namespace with it.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

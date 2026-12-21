@@ -10,7 +10,7 @@ max_requests = 2
 name = "search_arxiv_only"
 kind = "search_found"
 expect = "found"
-note = "Preprint search restricted to arXiv (client-id=arxiv.content, note 04 section 3.4)."
+note = "Preprint search restricted to arXiv (client-id=arxiv.content, docs/research/04 section 3.4)."
 [case.request]
 url = "https://api.datacite.org/dois"
 params = [["query", "titles.title:\"Attention Is All You Need\""], ["page[size]", "10"], ["client-id", "arxiv.content"]]

@@ -1,4 +1,4 @@
-"""Canonical selection order and field-level consolidation (research note 11 section 5)."""
+"""Canonical selection order and field-level consolidation (docs/research/11 section 5)."""
 
 from __future__ import annotations
 

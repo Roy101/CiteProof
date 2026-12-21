@@ -40,7 +40,7 @@ on a wide screen) and the findings tables. -#}
 {% set hl = view.headline %}
 <div class="board" id="summary">
 <section class="section summary" aria-labelledby="summary-title">
-<h2 id="summary-title" class="headline">{% if hl.tone == "error" %}<span class="headline-key">{% elif hl.tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ hl.key }}</span></h2>
+<h2 id="summary-title" class="headline">{% if hl.tone == "error" %}<span class="headline-key">{% elif hl.tone == "warning" %}<span class="headline-warn">{% elif hl.tone == "calm" %}<span class="headline-calm">{% else %}<span>{% endif %}{{ hl.key }}</span></h2>
 {% if hl.rest %}<p class="headline-rest">{{ hl.rest }}</p>{% endif %}
 <p class="lead"><strong>{{ view.publications | length }} {{ "publication" if view.publications | length == 1 else "publications" }}</strong> from {{ view.records | length }} {{ "record" if view.records | length == 1 else "records" }}{% if view.record_sources %} ({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for s in view.severities %}{% set n = view.severity_totals[loop.index0] %}{% if not loop.first %}, {% endif %}{{ n }} {{ s | severity_label | lower }}{{ "s" if n != 1 and s.value != "info" else "" }}{% endfor %}{% if view.suppressed_total %}; {{ view.suppressed_total }} suppressed{% endif %}.</p>
 {{ ui.primary_action([view.primary] if view.primary else []) }}

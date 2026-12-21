@@ -1,6 +1,6 @@
 # 00 — CiteProof research summary (consolidated, implementation-oriented)
 
-> **Superseded in part by the owner decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
+> **Superseded in part by the design decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
 
 Consolidated on 2026-12-11 from notes 01–11 in a completeness review. Contradictions between notes are resolved here, and each affected note has a "## Corrections" section. Tags follow the notes: [VERIFIED-LIVE], [VERIFIED-DOCS], [UNVERIFIED].
 
@@ -24,12 +24,12 @@ Consolidated on 2026-12-11 from notes 01–11 in a completeness review. Contradi
 | Topic | Decision | Source note |
 |---|---|---|
 | Python | `requires-python >=3.12`; CI on 3.12, 3.13 and 3.14. The floor of 3.11 comes from citeproc-py, rapidfuzz, typer and fastapi. 3.15 is untested. | 06 §6 |
-| LLM | None anywhere. *(Owner decision: the optional NLI/LLM claim verification proposed in 07 Part C is dropped.)* | 07 Part C |
+| LLM | None anywhere. *(Design decision: the optional NLI/LLM claim verification proposed in 07 Part C is dropped.)* | 07 Part C |
 | HTTP | `httpx` 0.29 (pin `<0.30`; avoid 1.0.dev), `hishel` 2.1 cache *or* a hand-rolled SQLite cache, `aiolimiter`/token buckets per host, `tenacity` for retry. | 06, 02, 03 |
 | BibTeX I/O | **bibtexparser 2.1.0** for lossless round-trip (`parse_stack=[]` / `unparse_stack=[]` for write-back). **pybtex 0.26.1** for `#` macro expansion, name parsing and the pure-Python `.bst` interpreter. | 06 §1 |
 | LaTeX parsing | **pylatexenc 2.11, pinned `<3`**. This is forced by bibtexparser's `pylatexenc~=2.10`. Use the regex fallback scanner alongside it. Also use `.aux`/`.bcf`/`.bbl`/`.blg` artefacts when present. | 05 §4, 11 §6, review |
 | Fuzzy matching | **rapidfuzz 3.14.7**. Use `fuzz.ratio` on normalised titles. Don't use `token_set_ratio` for duplicate decisions. Use `anyascii` for ASCII folding, **not GPL `unidecode`**. | 11, 06 |
-| PDF | *(Owner decision: GROBID is excluded; the deterministic **pdfplumber + pypdfium2** extractor of 08 is the only PDF path.)* Original recommendation: GROBID 0.9.1 CRF as default, 08 as fallback. Hyperref `cite.*` destinations act as an oracle. | 05, 08, review |
+| PDF | *(Design decision: GROBID is excluded; the deterministic **pdfplumber + pypdfium2** extractor of 08 is the only PDF path.)* Original recommendation: GROBID 0.9.1 CRF as default, 08 as fallback. Hyperref `cite.*` destinations act as an oracle. | 05, 08, review |
 | Formatting | CSL through **citeproc-py 0.13.1** (core, plus post-fixes and known-gap suppression). **pandoc** is an optional extra, preferred if installed. Real **`bibtex` + official `.bst`** in a sandbox when TeX is present, otherwise pybtex's `.bst` engine. Never pass off a CSL rendering as `.bst` output. | 06, 09, review |
 | Rules / output | Custom whitelisted condition AST, ruamel.yaml, pydantic v2 rule models, google-re2 for user regexes, native JSON → **SARIF 2.1.0**, fingerprints and baselines. | 10 |
 | Dedup | Identifier rules, then Fellegi–Sunter with fixed integer weights, then constrained union-find. Preprint/published pairs are *related*, never merged. | 11 |
@@ -37,7 +37,7 @@ Consolidated on 2026-12-11 from notes 01–11 in a completeness review. Contradi
 ### Dependency core (locked versions on 2026-12-11)
 bibtexparser 2.1.0, pybtex 0.26.1, citeproc-py 0.13.1, pylatexenc 2.11, anyascii 0.3.3, rapidfuzz 3.14.7, httpx 0.29.0, tenacity 9.2.1, hishel 2.1.0, aiolimiter 1.3.0, pydantic 2.14.4, typer 0.29.3, lxml 6.2.1 (not 7.0b), jinja2 3.1.6, pdfplumber 0.11.11, pypdfium2 5.15.2, ruamel.yaml 0.19.1, google-re2.
 
-Extras: `api` (fastapi, uvicorn), `pandoc` (pypandoc_binary, GPL binary). *(The proposed `claims` extra, sentence-transformers + NLI model, is dropped by owner decision.)*
+Extras: `api` (fastapi, uvicorn), `pandoc` (pypandoc_binary, GPL binary). *(The proposed `claims` extra, sentence-transformers + NLI model, is dropped by design decision.)*
 
 **Forbidden dependencies:**
 - PyMuPDF / pymupdf4llm (AGPL, and pymupdf4llm pulls in an ML layout model)

@@ -1,0 +1,32 @@
+# citeproof issues.csv layout 1
+# citeproof: 0.2.0
+# command: check
+# result_hash: 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3
+# config_hash: 28fca77b36e39b6b34482be1fa1ece38ab3e443c8db64339ffaf5e6787732b29
+# rules_hash: d199e9cac60d8ad00b98c7379a0857d97bf94fa7a3bdf311f4c29d054fd7f50e
+# suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+# approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# style: none
+# snapshot_id: 7636267308a47d440eec132e6b20bdf945fec38ccd2ca1b4899670b02ad27451
+# as_of_date: 2026-12-12
+# python: 3.12.15
+# unicodedata: 15.0.0
+# packages: anyascii==0.3.3 bibtexparser==2.1.0 charset-normalizer==3.5.3 citeproc-py==0.13.1 google-re2==1.1.20261208 latexcodec==3.0.1 lxml==6.2.1 pdfminer.six==20260107 pdfplumber==0.11.11 pybtex==0.26.1 pydantic==2.14.4 pydantic-core==2.50.5 pylatexenc==2.11 pypdfium2==5.15.2 rapidfuzz==3.14.7 ruamel.yaml==0.19.1
+# engines: none
+# plugins: none
+# data: csl=f8b9a63e922e9eed9cc4ceb7ee0b79d28c6d87e810ba93c8ebe4144650387baf csl_known_gaps.yaml=a9ebcbd5d89a9c5cf6462211be5e3e3b4ed09afab697331fccbda3aab63777bf metrics=e7a14f7f677a2de01884f145a3406fbe531ccf1ce217a70050c6321c75187bfb rules=b4df95e0e45468920c7d1358c3edae641ac5d11767d40c25f24c93f31e56de7f schemas=1cc7acf9a08da33a9ec956b445f6d2565c6076d99df79deaf2ab91e0607d41b8 venues=d73038a7500a7d29e512ac86185120e02052b6be6ead0aca3cb57249f7249496 verification=4572fbc2587affa4bfa670ade45eea3ea5fb4f5b56016f615d642712b497d959 wordlists=ecc183fd0a5c06297c02163773733e1ab9604685f04abd45cd5e9c2d6596643f
+# datasets: none
+rule_id,rule_version,severity,category,path,line,column,pdf_page,page_label,key,field,message,original,expected,correction_policy,correction_id,evidence_count,baseline_state,suppressed,record_id,logical_key,fingerprint_identity,fingerprint_value
+CP-EXT-007,1.0.0,info,extraction,refs.txt,1,,,,,,"Text not read as references: a heading at line 1 ""References"".",,,none,,0,,no,,,ce80be39f02f7d15872c25b7c25c7174,838aa44ec26eb7ef021122df14d33482
+CP-DUP-009,1.0.0,warning,duplicates,refs.txt,2,,,,1.,,'1.' shares an identifier with 2. but their titles and authors differ; one identifier is probably wrong.,,,none,,0,,no,eb8633df1c1d3798:0,pdf:ae9326a78062817a,5bf06ffa89ce2f49be4ea3d24d306e22,c0c46381650269eb68e7935b385b0482
+CP-DUP-009,1.0.0,warning,duplicates,refs.txt,3,,,,2.,,'2.' shares an identifier with 1. but their titles and authors differ; one identifier is probably wrong.,,,none,,0,,no,eb8633df1c1d3798:1,pdf:95ed4e79980bfb61,1a568d94d0db072ba54c34100e3dbe36,27219964fd09d59c0df7162583ff610b
+CP-INT-002,1.0.0,error,integrity,refs.txt,3,,,,2.,doi,The identifier of '2.' resolves to a different work; best match by metadata: '10.9999/mel.2020.0201'.,,10.9999/mel.2020.0201,suggest,54dcef543eb281a8dcdae7745af2c6517d2d7b255f0084e14d2706d31910a51c,3,,no,eb8633df1c1d3798:1,pdf:95ed4e79980bfb61,3ab452b4ef6f8350f95d6a2f7c141399,9772dbddd00a90a8894a6693c274351b
+CP-META-004,1.1.0,warning,metadata,refs.txt,4,,,,3.,year,year 2017 of '3.' differs from crossref (2018).,,2018,suggest,fcefb51b253f97405829c05147eacf1ab7dacee1608b1e2a716b00584d786092,2,,no,eb8633df1c1d3798:2,pdf:fc96452579fc8f4b,22996be784416678f5d54692d6ecb680,31979273983b4cee5182dd7153d76a2e
+CP-META-013,1.0.0,info,metadata,refs.txt,5,,,,4.,pages,pages of '4.' are '512–533'; crossref has '512-530'.,,512-530,autofix,e68584589a3713b5b8d7d8b00c7add9ed945f37c8810cc4cef8a5f822285ac17,2,,no,eb8633df1c1d3798:3,pdf:a49e6e2891a70813,19317de7dd04dd027dd058b0e47015e1,75dd9f1e6b1238d79d693189afedfe5b
+CP-META-007,1.1.0,info,metadata,refs.txt,6,,,,5.,doi,'5.' has no DOI; the matched record has '10.9999/jhe.2016.0033'.,,10.9999/jhe.2016.0033,suggest,f251fe41b71ec4daff8139f20f5f4858b397683830c8f5e034452d2e82032d4f,1,,no,eb8633df1c1d3798:4,pdf:77c3cde92678178e,7a37180cff40d1e8fe1f7588a647fa25,fbda970ba34a3c329d8ead4b47882504
+CP-INT-001,1.0.0,error,integrity,refs.txt,7,,,,6.,,'6.' could not be found and independent signals indicate it does not exist (LIKELY_FABRICATED).,,,none,,3,,no,eb8633df1c1d3798:5,pdf:0779a65b0039e7b9,d3cc34ddc6817b006cc4bd1f26804f3a,b90e986fa7a3eeed90b910e2a154c2ef
+CP-INT-011,1.0.0,error,integrity,refs.txt,7,,,,6.,doi,DOI '10.9999/jca.2022.0001' of '6.' is not registered with any DOI registration agency.,,,none,,3,,no,eb8633df1c1d3798:5,pdf:0779a65b0039e7b9,4c32917fe909081dd4919055cf392905,d9680e002d2ce9fde25caeaf3ff4ffbb
+CP-EXT-001,1.0.0,info,extraction,refs.txt,8,,,,7.,,"Reference '7.' was extracted with low confidence (entry_split_by_number, missing_expected_delimiter, title_boundary_guessed, unparseable).",,,none,,0,,no,eb8633df1c1d3798:6,pdf:6984c0e59f3a5cf4,55171df49ad7dd36713a882a19a4aff0,955bdb87636f42f9920c00ac86caf4f2
+CP-EXT-004,1.1.0,warning,extraction,refs.txt,8,,,,7.,,"Reference '7.' could not be read reliably, so it was not checked; check its text and punctuation.",,,none,,0,,no,eb8633df1c1d3798:6,pdf:6984c0e59f3a5cf4,c891178e04797d25feca49d31a9eff33,7b824b654ac027cff2332a9dbcfd07dc
+CP-INT-014,1.0.0,info,integrity,refs.txt,8,,,,7.,,'7.' was not checked against any external source.,,,none,,0,,no,eb8633df1c1d3798:6,pdf:6984c0e59f3a5cf4,b6b9c01d5a87dbd01fa76ab9cc18bafb,b98d7fafe296002a2bd128597176d324

@@ -1,0 +1,69 @@
+CiteProof reference list check
+Run result 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3, as of 2026-12-12.
+Results come from registry records; a reference marked 'Review' was changed and should be looked at.
+
+List: refs.txt
+Read as APA (detected).
+7 references: 6 checked, 1 not checked (could not be read); 2 references changed in the corrected list, and 2 with differences to compare by hand.
+Changed references keep your text: only the changed details are written in, and the formatting is not changed. Every other reference is your text exactly as given.
+
+1. Albrecht, K., & Moreno, P. (2019). Sediment transport in braided river channels. Journal of Fluvial Dynamics, 12(3), 145–167. https://doi.org/10.9999/jfd.2019.0145
+   Result: Verified [VERIFIED]
+   Found in Crossref (10.9999/jfd.2019.0145).
+   CP-DUP-009 (warning): '1.' shares an identifier with 2. but their titles and authors differ; one identifier is probably wrong.
+   Evidence: https://doi.org/10.9999/jfd.2019.0145
+
+2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/jfd.2019.0145
+   Result: Identifier points elsewhere [ID_POINTS_ELSEWHERE]
+   The DOI 10.9999/jfd.2019.0145 belongs to another work. The work that matches its title, authors and year probably has the DOI 10.9999/mel.2020.0201; it is used in the corrected list for you to check.
+   Review: DOI: 10.9999/jfd.2019.0145 -> 10.9999/mel.2020.0201 (Check this: the DOI in your text belongs to another work; this DOI belongs to the work that matches the title, authors and year.)
+   Corrected: 2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/mel.2020.0201
+   CP-DUP-009 (warning): '2.' shares an identifier with 1. but their titles and authors differ; one identifier is probably wrong.
+   CP-INT-002 (error): The identifier of '2.' resolves to a different work; best match by metadata: '10.9999/mel.2020.0201'.
+   Evidence: https://doi.org/10.9999/mel.2020.0201
+   Evidence: evidence 7ae6d02048a0
+   Evidence: evidence b3b240289248
+   Evidence: evidence bee9ce3be69a
+
+3. Castellanos, D. (2017). Phonological drift in isolated island dialects. Journal of Language Variation, 30(1), 77–98. https://doi.org/10.9999/jlv.2018.0077
+   Result: Verified with corrections [VERIFIED_WITH_CORRECTIONS]
+   Found in Crossref (10.9999/jlv.2018.0077); 1 detail differs.
+   Not changed: year: 2017 -> 2018 (The registry record was not tied to this reference firmly enough (by its own DOI, or by its title, first author, year and venue) for this detail to be written in. Compare by hand.)
+   CP-META-004 (warning): year 2017 of '3.' differs from crossref (2018).
+   Evidence: https://doi.org/10.9999/jlv.2018.0077
+   Evidence: evidence 156a0a162f4e
+   Evidence: evidence 3b89d229fbb0
+
+4. Dvorak, M., & Lindqvist, A. (2021). Grain boundary diffusion in sintered ceramics. Materials Interfaces Quarterly, 45(4), 512–533. https://doi.org/10.9999/miq.2021.0512
+   Result: Verified with corrections [VERIFIED_WITH_CORRECTIONS]
+   Found in Crossref (10.9999/miq.2021.0512); 1 detail differs.
+   Changed: pages: 512–533 -> 512–530
+   Corrected: 4. Dvorak, M., & Lindqvist, A. (2021). Grain boundary diffusion in sintered ceramics. Materials Interfaces Quarterly, 45(4), 512–530. https://doi.org/10.9999/miq.2021.0512
+   CP-META-013 (info): pages of '4.' are '512–533'; crossref has '512-530'.
+   Evidence: https://doi.org/10.9999/miq.2021.0512
+   Evidence: evidence 6262e10fa787
+   Evidence: evidence ddfe0982119f
+
+5. Haddad, F., & Pritchard, O. (2016). Groundwater recharge beneath irrigated orchards. Journal of Hydrological Exchange, 21(2), 33–51.
+   Result: Verified with corrections [VERIFIED_WITH_CORRECTIONS]
+   Found in Crossref (10.9999/jhe.2016.0033); 1 detail differs.
+   Not changed: DOI: add 10.9999/jhe.2016.0033 (A DOI was found for this work, but it is not added: a work can have more than one DOI (a preprint, a reprint or a co-published version). Check that it is the version you cited and add it by hand.)
+   CP-META-007 (info): '5.' has no DOI; the matched record has '10.9999/jhe.2016.0033'.
+   Evidence: https://doi.org/10.9999/jhe.2016.0033
+   Evidence: evidence 6931ed815d7e
+
+6. Kowalczyk, J., & Ferreira, M. (2022). Acoustic signatures of collapsing glacier caves. Journal of Cryosphere Acoustics, 4(1), 1–19. https://doi.org/10.9999/jca.2022.0001
+   Result: Likely fabricated [LIKELY_FABRICATED]
+   Not found in Crossref and OpenAlex, and independent signals say it does not exist. Check where this reference came from.
+   CP-INT-001 (error): '6.' could not be found and independent signals indicate it does not exist (LIKELY_FABRICATED).
+   CP-INT-011 (error): DOI '10.9999/jca.2022.0001' of '6.' is not registered with any DOI registration agency.
+   Evidence: evidence 593413d919e4
+   Evidence: evidence 7498b87541fa
+   Evidence: evidence 919304bcce28
+
+7. see also the notes from the 2019 workshop and the slides
+   Result: Not checked: could not be read [NOT_CHECKED]
+   This reference could not be read reliably (its authors, title and year could not be told apart), so it was not looked up. Check it by hand, or put it on its own line and check again.
+   CP-EXT-001 (info): Reference '7.' was extracted with low confidence (entry_split_by_number, missing_expected_delimiter, title_boundary_guessed, unparseable).
+   CP-EXT-004 (warning): Reference '7.' could not be read reliably, so it was not checked; check its text and punctuation.
+   CP-INT-014 (info): '7.' was not checked against any external source.

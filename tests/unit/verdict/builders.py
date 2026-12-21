@@ -1,7 +1,7 @@
 """Builders for verdict tests: a :class:`Run` collects one entry's provider calls (with consistent
 evidence), its candidates, resolves them with the real resolver and applies the real policy.
 
-Provider answers follow the formats observed in the research notes (doi.org/ra "DOI does not
+Provider answers follow the formats observed in the design notes in docs/research (doi.org/ra "DOI does not
 exist", Crossref 404 text/plain, DataCite JSON:API 404, arXiv ``totalResults = 0``, 429/5xx,
 timeouts). TEST USE ONLY."""
 

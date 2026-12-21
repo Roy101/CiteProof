@@ -1,7 +1,7 @@
 """Local Retraction Watch CSV index (downloaded at runtime by the user, never redistributed)
 exposed as a DATASET provider keyed by DOI/PMID.
 
-The Retraction Watch database (``retraction_watch.csv``, research notes 02 section 5.4 and 07
+The Retraction Watch database (``retraction_watch.csv``, docs/research/02 section 5.4 and 07
 section A.2) is fetched only by ``citeproof data fetch retraction-watch`` and indexed by
 ``adapters.storage.dataset_index``. This module is pure: it receives a
 :class:`~citeproof.providers.base.DatasetIndex` and maps the rows of one lookup to

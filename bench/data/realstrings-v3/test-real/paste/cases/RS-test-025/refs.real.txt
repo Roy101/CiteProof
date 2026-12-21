@@ -1,0 +1,20 @@
+Alboraikan R, Bageri B, Solling TI (2022) Innovative applications of red mud: converting an environmental challenge to a drilling asset. ACS Omega 8:614–625.
+Alsolieman HA, Babalghaith AM, Memon ZA, Al-Suhaibani AS, Milad A (2021) Evaluation and comparison of mechanical properties of polymer-modified asphalt mixtures. Polymers 13:2282
+Archambo M, Kawatra S (2021) Red mud: fundamentals and new avenues for utilization. Miner Process Extr Metall Rev 42:427–450.
+Babalghaith AM, Koting S, Sulong NHR, Karim MR, Almashjary BM (2020) Performance evaluation of stone mastic asphalt (SMA) mixtures with palm oil clinker (POC) as fine aggregate replacement. Constr Build Mater 262:120546.
+Babalghaith, A. M., Koting, S., Sulong, N. H. R., Khan, M. Z. H., Milad, A., Yusoff, N. I. M., Ibrahim, M. R. & Mohamed, A. H. B. N. 2022. A systematic review of the utilization of waste materials as aggregate replacement in stone matrix asphalt mixes. Environmental Science and Pollution Research. 1–26.
+Bellum RR, Venkatesh C, Madduru SRC (2021) Influence of red mud on performance enhancement of fly ash-based geopolymer concrete. Innov Infrastruct Solut 6:215
+Chen Y, Xu S, Tebaldi G, Romeo E (2022) Role of mineral filler in asphalt mixture. Road Mater Pavement des 23:247–286
+Deb P, Lakshman Singh K (2021) Mix design, durability and strength enhancement of cold mix asphalt: a state-of-the-art review. Innov Infrastruct Solut 7:61.
+Du P, Wang P, Zhang X, Wen G, Wang Y (2024) Properties, hazards and valuable metal recovery technologies of red mud: a review. Particuology 93:328–348
+Gomes HI, Mayes WM, Rogerson M, Stewart DI, Burke IT (2016) Alkaline residues and the environment: a review of impacts, management practices and opportunities. J Clean Prod 112:3571–3582
+Khan MI, Sutanto MH, Khan K, Iqbal M, Napiah MB, Zoorob SE, Klemeš JJ, Bokhari A, Rafiq W (2022) Effective use of recycled waste PET in cementitious grouts for developing sustainable semi-flexible pavement surfacing using artificial neural network (ANN). J Clean Prod 340:130840
+Khatib BA, Poh YS, El-Shafie A (2020) Delay factors management and ranking for reconstruction and rehabilitation projects based on the relative importance index (RII). Sustainability 12:6171.
+Khodaii A, Tehrani HK, Haghshenas H (2012) Hydrated lime effect on moisture susceptibility of warm mix asphalt. Constr Build Mater 36:165–170
+Lima MSS, Thives LP (2020) Evaluation of red mud as filler in Brazilian dense graded asphalt mixtures. Constr Build Mater 260:119894.
+Liu X, Han Y, He F, Gao P, Yuan S (2021) Characteristic, hazard and iron recovery technology of red mud-a critical review. J Hazard Mater 420:126542
+Maaze MR, Garg N, Das SK, Shrivastava S (2024) Industrial and C&amp;d waste as precursor material in geopolymers: a state-of-the-art review. Innov Infrastruct Solut 9:229
+Mccann M, Sebaaly PE (2003) Evaluation of moisture sensitivity and performance of lime in hot-mix asphalt: resilient modulus, tensile strength, and simple shear tests. Transp Res Rec 1832:9–16
+Moghaddam TB, Karim MR, Syammaun T (2012) Dynamic properties of stone mastic asphalt mixtures containing waste plastic bottles. Constr Build Mater 34:236–242
+Mohammadi M, Rezaei J (2020) Ensemble ranking: aggregation of rankings produced by different multi-criteria decision-making methods. Omega 96:102254
+Morsali S, Yildirim F (2024) Environmental impact assessment of red mud utilization in concrete production: a life cycle assessment study. Environ Dev Sustain 26:12219–12238.

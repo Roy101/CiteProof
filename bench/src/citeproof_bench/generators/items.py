@@ -29,7 +29,7 @@ RULES_FOR_FIELD: Final[dict[str, tuple[str, ...]]] = {
     "entry_type": ("CP-META-008",),
 }
 
-#: Fraction of genuine items in the owner's double-check sheet (EVALUATION.md section 2.4).
+#: Fraction of genuine items in the maintainers' double-check sheet (EVALUATION.md section 2.4).
 DOUBLE_CHECK_FRACTION: Final = 0.2
 
 

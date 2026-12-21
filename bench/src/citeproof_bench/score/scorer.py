@@ -38,9 +38,12 @@ from citeproof_bench.score.items import (
     ScoredRef,
     attach_input_dois,
     external_items,
+    is_paste,
     load_relations,
+    paste_items,
     reference_items,
 )
+from citeproof_bench.score.paste import paste_outcomes, paste_rows
 from citeproof_bench.score.requests import request_rows, request_table
 from citeproof_bench.score.style import style_rows
 from citeproof_bench.score.verdict import (
@@ -424,9 +427,15 @@ def score_variant(
     corpus_dir: Path = CORPUS_DIR,
     full: bool = True,
 ) -> dict[str, Any]:
-    """Score the runs of one variant (``full`` adds the per-reference outcome rows)."""
-    projections = [p for r in runs for p in r.projections]
-    failed = sorted(p.partition_id for p in projections if not p.ok)
+    """Score the runs of one variant (``full`` adds the per-reference outcome rows).
+
+    Paste-track partitions (EVALUATION.md section 2.17) are scored by
+    :func:`citeproof_bench.score.paste.paste_rows` only (suite ``P``, bundle key ``paste``);
+    every other metric is computed without them, so adding them changes no other row."""
+    every = [p for r in runs for p in r.projections]
+    pasted = [p for p in every if is_paste(p)]
+    projections = [p for p in every if not is_paste(p)]
+    failed = sorted(p.partition_id for p in every if not p.ok)
     items, unaligned = reference_items(projections, gold, relations)
     items = attach_input_dois(items, corpus_dir / "cases")
     diffs = _diffs_by_record(projections)
@@ -550,8 +559,29 @@ def score_variant(
         "variant": variant,
         "variant_doc": dict(runs[0].variant_doc) if runs else {},
     }
+    p_items: list[ScoredRef] = []
+    if pasted:
+        p_items, p_unaligned = paste_items(pasted, gold, relations)
+        p_metrics: list[MetricRow] = []
+        p_details: dict[str, Any] = {}
+        for split in SPLITS:
+            rows, details = paste_rows(split, variant, pasted, gold, p_items, p_unaligned)
+            p_metrics += rows
+            if details:
+                p_details[split] = details
+        bundle["metrics"] = [m.jsonable() for m in sorted(metrics + p_metrics, key=MetricRow.sort_key)]
+        bundle["paste"] = {
+            "details": p_details,
+            "documents": len(pasted),
+            "failed_partitions": sorted(f for f in failed if ".paste-" in f or ".docx-" in f),
+            "references": len(p_items),
+            "unaligned_records": len(p_unaligned),
+        }
     if full:
-        bundle["outcomes"] = _outcome_rows(variant, items + x_items, facts_all)
+        bundle["outcomes"] = sorted(
+            _outcome_rows(variant, items + x_items, facts_all) + paste_outcomes(variant, p_items),
+            key=lambda r: (r["variant"], r["case_id"], r["key"], r["partition_id"]),
+        )
     return bundle
 
 
@@ -570,10 +600,12 @@ def score_runs(
     corpus_dir: Path | None = None,
     external_gold: Path | None = EXTERNAL_GOLD,
     full: bool = True,
+    paste_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Score run folders (grouped by variant) and return the score bundle."""
+    """Score run folders (grouped by variant) and return the score bundle (``paste_dir``: the
+    paste-track build whose ``gold/paste.jsonl`` scores the paste partitions)."""
     corpus = corpus_dir or CORPUS_DIR
-    gold = GoldSet.load(corpus, external_gold)
+    gold = GoldSet.load(corpus, external_gold, paste_dir=paste_dir)
     relations = load_relations(corpus_pools(corpus) / "genuine")
     loaded = [load_run(r) for r in runs]
     by_variant: dict[str, list[Run]] = {}

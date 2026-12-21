@@ -80,6 +80,10 @@ def test_without_the_setting_nothing_counts(site: ModuleType, counting_off: dict
         assert "goatcounter.com/count" not in text, name  # the docs may name the service in prose
         assert not re.search(r"<script[^>]*count\.js", text), name
         if name.endswith(".html") and not name.startswith("browser/"):
+            if name == "index.html":
+                # only the home page's paste box runs a script of the site's own (no counting)
+                assert "script-src &#39;self&#39;;" in text and 'src="assets/handoff.js"' in text
+                continue
             assert "script-src" not in text, name  # the pages run no script at all
     # the browser edition is copied unchanged, apart from the link-preview tags a domain adds
     page = (ROOT / "site" / "browser" / "index.html").read_bytes()

@@ -42,6 +42,7 @@ __all__ = [
     "GoldSet",
     "MetricRow",
     "Projection",
+    "align_paste_records",
     "align_records",
     "canonical_dumps",
     "fold",
@@ -474,6 +475,8 @@ class GoldSet:
     issue_adjudications: dict[str, int] = field(default_factory=dict)
     #: Gold rows adjudicated for one partition track only: (case, key, track) -> row.
     track_references: dict[tuple[str, str, str], dict[str, Any]] = field(default_factory=dict)
+    #: Paste-track documents (``gold/paste.jsonl`` of a paste build) by document (= partition) id.
+    paste: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -481,11 +484,13 @@ class GoldSet:
         corpus_dir: Path = CORPUS_DIR,
         external_gold: Path | None = EXTERNAL_GOLD,
         adjudications: Path | None = ADJUDICATIONS_DIR,
+        paste_dir: Path | None = None,
     ) -> GoldSet:
         """Every gold file of ``corpus_dir``, with the post-hoc adjudication logs of
         ``adjudications`` applied (:mod:`citeproof_bench.adjudicate`; ``None`` for the gold as
         built). A corpus other than the committed v1 corpus reads the logs beside it
-        (``<corpus>/../adjudications``) when the default is given."""
+        (``<corpus>/../adjudications``) when the default is given. With ``paste_dir`` the
+        paste-track documents of that build are loaded too (EVALUATION.md 2.17)."""
         g = cls()
         if (
             adjudications == ADJUDICATIONS_DIR
@@ -497,18 +502,28 @@ class GoldSet:
         for row in _read_jsonl(gold / "references.jsonl"):
             g.references[(row["case_id"], row["key"])] = row
         if adjudications is not None:
-            from citeproof_bench.adjudicate import apply_adjudications, load_adjudications
+            from citeproof_bench.adjudicate import apply_adjudications, for_corpus, load_adjudications
 
             g.adjudications = apply_adjudications(
-                g.references, load_adjudications(adjudications), g.track_references
+                g.references,
+                for_corpus(load_adjudications(adjudications), corpus_dir.resolve().name),
+                g.track_references,
             )
         for row in _read_jsonl(gold / "issues.jsonl"):
             g.issues.setdefault(row["case_id"], []).append(row)
         if adjudications is not None:
-            from citeproof_bench.adjudicate import apply_issue_adjudications, load_issue_adjudications
+            from citeproof_bench.adjudicate import (
+                apply_issue_adjudications,
+                for_corpus,
+                load_issue_adjudications,
+            )
 
             g.issue_adjudications = apply_issue_adjudications(
-                g.issues, load_issue_adjudications(adjudications / "issues")
+                g.issues,
+                for_corpus(load_issue_adjudications(adjudications / "issues"), corpus_dir.resolve().name),
+                cases={case for case, _ in g.references}
+                | set(g.issues)
+                | {row["case_id"] for row in _read_jsonl(gold / "cases.jsonl")},
             )
         for row in _read_jsonl(gold / "duplicates.jsonl"):
             g.duplicates[row["case_id"]] = row
@@ -519,6 +534,9 @@ class GoldSet:
         if external_gold is not None and external_gold.is_file():
             for row in _read_jsonl(external_gold):
                 g.external[(row["case_id"], row["key"])] = row
+        if paste_dir is not None and (paste_dir / "gold" / "paste.jsonl").is_file():
+            for row in _read_jsonl(paste_dir / "gold" / "paste.jsonl"):
+                g.paste[row["document_id"]] = row
         return g
 
     def references_of(self, case_id: str, track: str | None = None) -> dict[str, dict[str, Any]]:
@@ -618,8 +636,76 @@ def _url_step(url: str) -> str:
     return "identifier_lookup"
 
 
-def project_report(report: Mapping[str, Any], evidence: Mapping[str, Any] | None) -> dict[str, Any]:
-    """The scoring projection of one CiteProof report (see the module docstring)."""
+#: Read tiers of a plain-text reference (``structured`` belongs to .bib and .bbl records).
+TEXT_TIERS: Final = frozenset({"readable", "identifier_only", "unreadable"})
+#: Fields of a plain-text reference whose value and confidence the paste projection keeps.
+TEXT_FIELDS: Final[tuple[str, ...]] = (
+    "title",
+    "author",
+    "year",
+    "journal",
+    "booktitle",
+    "volume",
+    "number",
+    "pages",
+    "doi",
+)
+
+
+def _text_facts(rec: Mapping[str, Any]) -> dict[str, Any]:
+    """Line span, read tier, label and field readings of a plain-text reference (paste track)."""
+    loc = rec.get("location") or {}
+    return {
+        "end_line": loc.get("end_line"),
+        "fields": {
+            name: [_field_value(rec, name), _field_confidence(rec, name)]
+            for name in TEXT_FIELDS
+            if (rec.get("fields") or {}).get(name)
+        },
+        "label": rec.get("label"),
+        "line": loc.get("line"),
+        "read_tier": rec.get("read_tier"),
+    }
+
+
+def _reflist_rows(reflist: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Per reference of ``reference-list.json``: read tier, verdict, the corrected-list changes,
+    the user's text and the corrected text (``None`` when nothing was changed)."""
+    out: list[dict[str, Any]] = []
+    for lst in reflist.get("lists") or []:
+        for ref in lst.get("references") or []:
+            out.append(
+                {
+                    "changes": [
+                        {
+                            "after": c.get("after"),
+                            "applied": bool(c.get("applied")),
+                            "basis": c.get("basis"),
+                            "before": c.get("before"),
+                            "field": c.get("field"),
+                            "op": c.get("op"),
+                            "review": bool(c.get("review")),
+                        }
+                        for c in ref.get("changes") or []
+                    ],
+                    "corrected": ref.get("corrected"),
+                    "read_tier": ref.get("read_tier"),
+                    "record_id": ref.get("record_id"),
+                    "text": ref.get("text"),
+                    "verdict": ref.get("verdict"),
+                }
+            )
+    return sorted(out, key=lambda r: str(r["record_id"]))
+
+
+def project_report(
+    report: Mapping[str, Any], evidence: Mapping[str, Any] | None, reflist: Mapping[str, Any] | None = None
+) -> dict[str, Any]:
+    """The scoring projection of one CiteProof report (see the module docstring). Plain-text
+    references (paste track) also carry their line span, read tier and field readings, their
+    verifications the read tier and ``identity_fields_high``; with ``reflist`` (the
+    ``reference-list.json`` export) the corrected-list changes are kept as ``reflist``. A
+    report of the corpus tracks projects exactly as before."""
     result = report.get("result") or {}
     manifest = report.get("manifest") or {}
     records_by_id: dict[str, Mapping[str, Any]] = {}
@@ -644,6 +730,8 @@ def project_report(report: Mapping[str, Any], evidence: Mapping[str, Any] | None
                 "raw": (rec.get("raw_text") or "")[:400],
             }
         )
+        if rec.get("source_format") == "text_reference":
+            records[-1]["text"] = _text_facts(rec)
     lk = {r["record_id"]: r["logical_key"] for r in records}
     verifications: list[dict[str, Any]] = []
     for v in result.get("verifications") or []:
@@ -687,6 +775,9 @@ def project_report(report: Mapping[str, Any], evidence: Mapping[str, Any] | None
                 "incomplete": any(c["unavailable_reason"] == "not_in_snapshot" for c in coverage),
             }
         )
+        if v.get("read_tier") in TEXT_TIERS:
+            verifications[-1]["read_tier"] = v.get("read_tier")
+            verifications[-1]["identity_fields_high"] = v.get("identity_fields_high")
     corrections: list[dict[str, Any]] = []
     for c in result.get("corrections") or []:
         for d in c.get("diffs") or []:
@@ -797,7 +888,7 @@ def project_report(report: Mapping[str, Any], evidence: Mapping[str, Any] | None
             step = _url_step(str(ev.get("sanitized_url") or ""))
             per = requests.setdefault(provider, {})
             per[step] = per.get(step, 0) + 1
-    return {
+    out: dict[str, Any] = {
         "config_hash": manifest.get("config_hash"),
         "corrections": sorted(corrections, key=lambda d: json.dumps(d, sort_keys=True)),
         "duplicate_groups": sorted(groups, key=lambda g: json.dumps(g, sort_keys=True)),
@@ -816,6 +907,9 @@ def project_report(report: Mapping[str, Any], evidence: Mapping[str, Any] | None
         "style_comparisons": styles,
         "verifications": sorted(verifications, key=lambda v: str(v["record_id"])),
     }
+    if reflist is not None:
+        out["reflist"] = _reflist_rows(reflist)
+    return out
 
 
 @dataclass(frozen=True)
@@ -907,6 +1001,76 @@ def align_records(
     return out
 
 
+def _containment(gold: frozenset[str], text: frozenset[str]) -> Fraction:
+    """Share of the gold title's tokens found in the record's text."""
+    if not gold:
+        return Fraction(0)
+    return Fraction(len(gold & text), len(gold))
+
+
+def _record_span(record: Mapping[str, Any]) -> tuple[int, int] | None:
+    t = record.get("text") or {}
+    if t.get("line") is None:
+        return None
+    return int(t["line"]), int(t.get("end_line") or t["line"])
+
+
+def align_paste_records(
+    records: Sequence[Mapping[str, Any]], gold_entries: Sequence[Mapping[str, Any]]
+) -> dict[str, str]:
+    """:func:`align_records` for a pasted list, with the line spans the generator recorded.
+
+    A record may align with a gold entry only when their line spans overlap (a record without a
+    span falls back to the title rule alone). The similarity is the larger of the title token
+    Jaccard similarity and the share of the gold title's tokens found in the record's text
+    (a correctly cut reference whose title was read badly still aligns); it must be at least
+    :data:`ALIGN_MIN`. The order-preserving alignment with the largest total similarity wins;
+    among equal totals, the one with more records whose span equals the gold span (span
+    tie-break), then the one that skips a gold entry first. A fragment, a heading or a merged
+    entry that no gold entry takes stays unaligned."""
+    recs = sorted(records, key=lambda r: (int(r.get("ordinal") or 0), str(r["record_id"])))
+    golds = sorted(gold_entries, key=lambda e: int(e["order"]))
+    n, m = len(recs), len(golds)
+    sim: list[list[Fraction | None]] = [[None] * m for _ in range(n)]
+    exact: list[list[int]] = [[0] * m for _ in range(n)]
+    for i, r in enumerate(recs):
+        span = _record_span(r)
+        title = _tokens(str(r.get("title") or ""))
+        text = _tokens(str(r.get("raw") or "")) | title
+        for j, e in enumerate(golds):
+            gspan = (int(e["line"]), int(e["end_line"]))
+            if span is not None and (span[1] < gspan[0] or gspan[1] < span[0]):
+                continue
+            gt = _tokens(str((e.get("fields") or {}).get("title") or ""))
+            value = max(_similarity(title, gt), _containment(gt, text))
+            if value >= ALIGN_MIN:
+                sim[i][j] = value
+                exact[i][j] = int(span == gspan)
+    zero = (Fraction(0), 0)
+    best = [[zero] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            options = [best[i + 1][j], best[i][j + 1]]
+            v = sim[i][j]
+            if v is not None:
+                nxt = best[i + 1][j + 1]
+                options.append((v + nxt[0], exact[i][j] + nxt[1]))
+            best[i][j] = max(options)
+    out: dict[str, str] = {}
+    i = j = 0
+    while i < n and j < m:
+        v = sim[i][j]
+        if v is not None and best[i][j] == (v + best[i + 1][j + 1][0], exact[i][j] + best[i + 1][j + 1][1]):
+            out[str(recs[i]["record_id"])] = str(golds[j]["key"])
+            i += 1
+            j += 1
+        elif best[i][j] == best[i][j + 1]:
+            j += 1
+        else:
+            i += 1
+    return out
+
+
 def pdf_document_id(case_id: str, track: str) -> str | None:
     """The extraction-gold document id of a PDF-track partition."""
     if track == "pdf":
@@ -918,8 +1082,11 @@ def pdf_document_id(case_id: str, track: str) -> str | None:
 
 def record_key_map(projection: Projection, gold: GoldSet) -> dict[str, str]:
     """``record_id -> gold key`` for one partition: the record's own key for bib, bbl and tex
-    tracks; the order-preserving title alignment for PDF tracks."""
+    tracks; the order-preserving title alignment for PDF tracks; the title alignment with
+    line spans for paste-track documents (:func:`align_paste_records`)."""
     records = projection.data.get("records") or []
+    if projection.partition_id in gold.paste:
+        return align_paste_records(records, gold.paste[projection.partition_id]["entries"])
     doc = pdf_document_id(projection.case_id, projection.track)
     if doc is None:
         return {str(r["record_id"]): str(r["key"]) for r in records if r.get("key")}

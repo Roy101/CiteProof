@@ -136,18 +136,18 @@ Two version classes are *compatible* when they are equal or either one is `any`.
 
 **Aggregator identifiers (`resolve.aggregator_identifier@1`).** An identifier that an aggregator record (OpenAlex, Semantic Scholar) carries joins the cluster only when no registry or DBLP record that holds the same identifier is more than one year apart from the aggregator record. An aggregator that mixes the 1986 year of a chapter with the DOI of its 1988 reprint therefore does not put the two versions in one cluster. Two editions of a book are never one cluster: their DBLP keys and DOIs differ, and the cluster is built from identifiers only.
 
-**Version relation.** Two clusters `c1` and `c2` are *version-related* when one of the following holds. The relation is evaluated pairwise and is **not** transitive, so a preprint can never chain two different published works together (the same guarantee as the duplicate engine's cannot-link rule, research note 11 section 2.4).
+**Version relation.** Two clusters `c1` and `c2` are *version-related* when one of the following holds. The relation is evaluated pairwise and is **not** transitive, so a preprint can never chain two different published works together (the same guarantee as the duplicate engine's cannot-link rule, docs/research/11 section 2.4).
 
 1. **Registry relation evidence** links an identifier of `c1` to an identifier of `c2`:
-   - Crossref `is-preprint-of`, `has-preprint`, `is-version-of`, `has-version`, `is-identical-to`. `is-preprint-of` counts only when the subject record is `posted-content` with subtype `preprint`, because figshare supplements also assert it (note 11 section 3.1).
+   - Crossref `is-preprint-of`, `has-preprint`, `is-version-of`, `has-version`, `is-identical-to`. `is-preprint-of` counts only when the subject record is `posted-content` with subtype `preprint`, because figshare supplements also assert it (docs/research/11 section 3.1).
    - DataCite `IsVersionOf`, `HasVersion`, `IsPreviousVersionOf`, `IsNewVersionOf`, `IsIdenticalTo`, `IsPreprintOf`, `HasPreprint`, with `relatedIdentifierType = DOI`.
    - arXiv `<arxiv:doi>` (relation `arxiv:doi`) and, when it is absent, a DOI written in `<arxiv:journal_ref>` after `doi:` or a resolver URL (relation `arxiv:journal_ref`; the rest of the journal reference is free text and is not read; a `10.48550` DOI is arXiv's own and is ignored).
    - One OpenAlex work whose `ids`/`locations` contain identifiers of both clusters.
-2. **The deterministic preprint predicate** (note 11 section 2.5): exactly one of the two is of version class `preprint`; the title level between them is `exact` or `near`; the author level is `all_family`; and the preprint's earliest year is not later than the published record's latest year.
+2. **The deterministic preprint predicate** (docs/research/11 section 2.5): exactly one of the two is of version class `preprint`; the title level between them is `exact` or `near`; the author level is `all_family`; and the preprint's earliest year is not later than the published record's latest year.
 
 **Preprint-of.** Some of these links also say *which* version is the published one: they point from a preprint to its published version (`preprint_of`, the rule context's `entry.published_version_doi`). They are Crossref `is-preprint-of` (only on a `posted-content` preprint), DataCite `IsPreprintOf`, DataCite `IsVersionOf` **on a preprint record** (arXiv's DataCite records name the journal DOI an author supplies with `IsVersionOf`; on any other record `IsVersionOf` only names another version, for example a Zenodo version naming its concept DOI), arXiv `arxiv:doi` and arXiv `arxiv:journal_ref`. A target that is the record's own DOI or a `10.48550` DOI is never a published version.
 
-A conference paper and its extended journal version are **not** version-related. They are different publications (note 11, Faster R-CNN NIPS 2015 / TPAMI 2017).
+A conference paper and its extended journal version are **not** version-related. They are different publications (docs/research/11, Faster R-CNN NIPS 2015 / TPAMI 2017).
 
 ---
 
@@ -228,7 +228,7 @@ A group *agrees* with a candidate when every field of the group that is present 
 
 1. `X` and `Y` are in different work clusters and are not version-related (section 1.3). Each was reached with evidence.
 2. There are two non-empty, disjoint sets of field groups `Sx` and `Sy` such that every group in `Sx` agrees with `X` and disagrees with `Y`, and every group in `Sy` agrees with `Y` and disagrees with `X`.
-3. `Sx ∪ Sy` contains `T`, and it contains `A` or `I`. A hybrid must split the identity-bearing fields, not only venue details. In addition (`hybrid.sides@1`), each of `Sx` and `Sy` contains an identity-bearing group (`T`, `A` or `I`), and `Sx ∪ Sy` contains `A`: a year or venue that agrees with another record (another edition, a series volume, another paper of the same issue) is a coincidence, not a second work.
+3. `Sx ∪ Sy` contains `T`, and it contains `A` or `I`. A hybrid must split the identity-bearing fields, not only venue details. In addition (`hybrid.sides@1`), each of `Sx` and `Sy` contains an identity-bearing group (`T`, `A` or `I`), and `Sx ∪ Sy` contains `A`: a year or venue that agrees with another record (another edition, a series volume, another paper of the same issue) is a coincidence, not a second work. The authors group counts as agreeing with a candidate only when the agreement rests on more than one name (`hybrid.author_side@1`): both lists have at least two family names, or both have exactly one and neither is truncated ("et al."). An `all_family` level over a list cut to its first name ("Asadi, P. A. A., et al." against a single-author record by an Asadi; "Lander ES, Linton LM, Birren B, et al." against another paper by Eric S. Lander) is another paper by an author of that name, not a second work the reference took its authors from. Neither `Sx` nor `Sy` may be the identifier group alone (`hybrid.identifier_side@1`): a DOI that lands on another work while every other field agrees with one work is a wrong identifier, stated by `id.resolves_to_other_work`.
 4. The partial weight of `Sx` against `X` and the partial weight of `Sy` against `Y` are both ≥ `lower`. A partial weight is the sum of the comparison weights of the fields in the groups.
 5. Neither `X` nor `Y` is a MATCH for the whole entry. If one of them is, the case is a MATCH with differences (rows 6–8).
 6. The entry fields in `Sx ∪ Sy` have confidence ≥ HIGH.
@@ -272,7 +272,7 @@ Rationale:
 - DBLP is a domain registry for computer science. Its silence outside computer science is expected, so it never counts, although its *matches* are used.
 - arXiv is an identifier registry. Preprints are covered through DataCite (10.48550 DOIs) and OpenAlex.
 - Books, theses, reports, standards and web pages have poor and uneven registry coverage. Fewer than two relevant registries means they can only become `UNVERIFIED`, never `LIKELY_FABRICATED`. This is deliberate: the false-accusation rate matters more than recall for these kinds.
-- Proceedings articles count Crossref as relevant although NeurIPS, ICML and ICLR have no Crossref DOIs (note 01 section 6.1). This is safe because `search.no_candidate` alone can never produce `LIKELY_FABRICATED`: a second, non-search strong group is required (section 7.2).
+- Proceedings articles count Crossref as relevant although NeurIPS, ICML and ICLR have no Crossref DOIs (docs/research/01 section 6.1). This is safe because `search.no_candidate` alone can never produce `LIKELY_FABRICATED`: a second, non-search strong group is required (section 7.2).
 - Semantic Scholar, PubMed and Europe PMC are implemented but are **not** in the table yet. They are added in a new table version only after calibration (ARCHITECTURE.md open issue 6; EVALUATION.md section 7.2). Until then they never count towards fabrication coverage. Semantic Scholar misses are not informative (coverage gaps, keyless 429s).
 
 The table must list every `WorkKind`. `ProviderRelevanceTable` rejects incomplete tables.
@@ -364,15 +364,244 @@ Consequences, stated as tests:
 - **A title with math or markup residue can never produce `LIKELY_FABRICATED` through the `search` group** (`signal.title_markup@1`, section 2.2). Example from the development corpus: a genuine ATLAS paper whose DOI has a typo (`doi.not_registered`) and whose title reads `... from $$sqrts=8$$ s = 8 $${mathrmTeV}$$ TeV pp collisions ...`; no registry search finds it under that title. With both searches answered and empty it is `UNVERIFIED` (row 11), not `LIKELY_FABRICATED`. None of the 126 fabricated titles of the development and validation splits carries such residue, so the rule costs no fabrication recall there.
 - **Reachability does not depend on one registry by name.** Conditions (b) and (c) count the reachable relevant registries of the entry's work kind (section 5); the policy code names no registry. Because table 1.0.0 lists exactly two relevant registries for every kind that can reach row 10, both must answer; a registry that was unavailable (including an exhausted OpenAlex budget) is never counted as `not_found`, so the entry stays `UNRESOLVED`. A third registry is added only with the calibration evidence of section 5.
 
+
+### 7.3 Plain-text references: the read-tier envelope
+
+A reference read from a plain-text list (pasted text, `.txt`, `.docx`, `.odt`; source format
+`text_reference`) carries a read tier set by `formats.reflist.gate` before anything is looked
+up. The tier bounds the verdict; the policy applies the envelope after the table of section 7.1
+(trace `verdict.text_envelope@1`) and the `VerificationResult` validator checks it again.
+`identity_fields_high` is true when the tier is `readable`, title, first author and year were
+read with confidence HIGH or above, and none of the reasons of
+`core.refparse.reasons.IDENTITY_UNRELIABLE_REASONS` is present.
+
+Before the tier is set, `formats.reflist.caps` lowers the confidence of fields printed in shapes
+the reference grammars are known to misread in plain text (a title that may run on into the venue
+or stop early, a title that opens with the rest of the author list, an irregular or corporate
+author, numbers or quotations inside the title, a weakly detected style, a glued label). A cap
+never changes a value and never raises a confidence; a cap on the title or the author takes the
+reference out of `readable`, and its reason code withholds `identity_fields_high`.
+
+| Read tier | Looked up | Verdicts possible | `identity_fields_high` |
+|---|---|---|---|
+| `readable` | identifier and search phases | every verdict; `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, `HYBRID_SUSPECTED`, `METADATA_MISMATCH` and `VERIFIED_WITH_CORRECTIONS` only when `identity_fields_high` is true, otherwise they become `UNVERIFIED` with no field differences | true or false |
+| `identifier_only` | identifier phase only; no search is planned, so the search registries have no coverage row | every verdict except the four accusing ones and `METADATA_MISMATCH` (they become `UNVERIFIED`); `VERIFIED_WITH_CORRECTIONS` stays, but its differences are reported only, never written into the corrected list ("partly read": compare by hand) | false |
+| `unreadable` | nothing | `NOT_CHECKED` only, every coverage row `unavailable(input_unreadable)` with no request | false |
+| `structured` (and every other source format) | as section 7.1 | as section 7.1 | absent |
+
+Consequences, stated as tests (`tests/integration/paste_safety/`):
+
+- **A reference that was not read reliably is never accused, charged or corrected**: whatever
+  the registries answer, a `readable` reference carrying any reason of
+  `IDENTITY_UNRELIABLE_REASONS` (on the reference or on its title, author or year) receives none
+  of the four accusing verdicts, no `METADATA_MISMATCH`, no field differences and no change in
+  the corrected list (`test_unreliable_reading.py`); the reference list says in plain words that
+  it could not be read reliably and was not compared.
+- **A reference that was not read reliably is never accused**: with every provider answering
+  `not_found` and every DOI unregistered, no `unreadable` or `identifier_only` reference, and no
+  `readable` reference without `identity_fields_high`, receives one of the four verdicts above.
+- **An unreadable reference is never looked up**: no provider request is made for it.
+- **Two references run together are never one reference**: whatever the style, and whichever of
+  the two prints the DOI, a candidate holding two references is not `readable` (a second
+  reference opening after a whole reference makes it `unreadable`, `entry_merged_suspected`; a
+  line inside a numbered or blank-line list that starts a whole reference gives the candidate an
+  uncertain boundary), so the first reference is never accused with the second one's DOI.
+- **The result states the record's tier**: the verdict stage checks that every text reference's
+  result carries the record's read tier and the `identity_fields_high` recomputed from the
+  record; a run where they differ fails.
+
+**Safety net (CiteProof 0.2.0).** Three further rules apply to text references only, after the
+envelope, whatever the reader did. The reasons that mean "not read reliably" are listed in
+`core.refparse.reasons.READING_UNRELIABLE_REASONS` (the identity reasons, the field reasons of
+`READING_FIELD_REASONS` and the entry reasons of `READING_ENTRY_REASONS`).
+
+- **`verdict.text_basis@1`.** An accusing verdict or `METADATA_MISMATCH` on a `readable`
+  reference needs every field it may rest on (author, editor, title, year, journal, booktitle,
+  volume, number, pages, DOI) that was read to be read at confidence HIGH or above with no
+  reason of `READING_UNRELIABLE_REASONS`, no entry reason of `READING_ENTRY_REASONS`, and a
+  title of at least two words of two or more letters. Otherwise the verdict becomes
+  `UNVERIFIED` with no field differences and the step is traced
+  (`tests/integration/paste_safety/test_safety_net.py`, `tests/unit/report_reflist/test_text_basis.py`).
+- **`verdict.text_search_identity@1`.** When the best candidate of a text reference was found
+  by a search, not through the reference's own identifier, and it differs in title, authors,
+  year or venue (row 8), the candidate may be another work or another version: it is not
+  charged and not linked, so the reference is `UNVERIFIED` with no field differences and the
+  reference list says which field differed. The same difference reached through the
+  reference's own DOI is still `METADATA_MISMATCH`.
+- **`verdict.version_doi@1`.** A DOI proposed by a record is checked against the version
+  relations the registries return (`IsVersionOf`, `HasVersion`, `IsNewVersionOf`,
+  `IsPreviousVersionOf`, preprint and published pairs, a preprint work kind, the version
+  clusters of the resolution) and against an arXiv version suffix (`vN`). A DOI that belongs to
+  another version of the same work is traced and never written: the corrected list says
+  "another version of this work has the DOI X".
+- **`verdict.text_venue_part@1`.** A venue read from a pasted reference whose shorter reading
+  (the part before its first comma, or the venue without trailing volume or issue numbers:
+  "MIS Q. 2", "Lecture Notes in Computer Science, Springer") names the record's venue, its
+  series or one of its short titles is no venue difference: the extra words are the reader's
+  boundary. The rule only withdraws a difference.
+- **`match.script@1`.** A title or a list of names in one script (Latin) is not comparable with
+  a record's title or names in another (Han, Kana, Hangul, Cyrillic, ...): the comparison counts
+  as missing, not as a disagreement. `id.resolves_to_other_work`, the hybrid rules H1 and H2,
+  the title and author differences and a venue difference across scripts do not use it.
+  Applies to every input (pasted lists and `.bib` alike).
+- **`hybrid.text_second_side@1`.** For a pasted reference, H2 (another work with the same title
+  by other authors) also needs the reference to agree with that work in its venue, its pages
+  or its identifier. A genuine work that is not indexed, whose title another paper shares, is
+  otherwise `UNVERIFIED`.
+- **`search.translated_title@1`.** A pasted reference that says its title is translated ("(in
+  Chinese)", "[in Russian]", "in Japanese") gives no `search.no_candidate` signal: the
+  registries may hold it under its original title.
+- **`verdict.author_forms@1`.** Names written in another script, and one part of a record's
+  compound family name printed alone ("García J" for "García Márquez, Juan"), name by name in
+  order, are no author difference. The rule only withdraws a difference.
+- **`verdict.registry_author_subset@1`.** When, for a pasted reference, the only identity
+  difference is the author list and every record lists fewer authors than the reference, each
+  of them one of the reference's authors in order (a registry deposit with the first author
+  only, or a reference that added an author), neither a difference nor a link is stated:
+  `UNVERIFIED`. Another order of the
+  same authors stays a difference, and a `.bib` entry keeps the difference.
+- **`verdict.text_preprint@1`.** A pasted reference that cites a preprint (an arXiv id, an
+  `eprint` field, a preprint server as its venue) whose search found only a published,
+  non-preprint record is not linked to it, and its year, venue and DOI are not corrections:
+  `UNVERIFIED`.
+- **Venue written forms.** A venue abbreviation is also compared with the record's venue title
+  before a subtitle (`J Trauma` for "Journal of Trauma: Injury, Infection & Critical Care").
+- **`verdict.publisher_as_venue@1`.** For a pasted reference, a venue that names the record's
+  publisher (a chapter, reference entry or proceedings paper printed without its book:
+  `Title. Northfield Press; 2018. p. 1-18.`, `in: . Northfield Press, pp. 1-18`) is no venue
+  difference. The reader also holds such a venue below HIGH (`container_role_uncertain`).
+- **`verdict.text_merged@2`** (was `@1`). When the record fetched by a pasted reference's own
+  identifier is another work than the one read (fewer than half of the record title's content
+  words are in the title read), the text holds a second reference when either (a) at least 80% of
+  the record title's content words, and at least two, are printed outside the span read as the
+  title, within a window as long as that title, compared after the `&`/`and` fold, so a short
+  title, a subtitle left out or one misspelt word still count; or the main title before a colon
+  is printed there; or (b) the DOI follows two or more words that were assigned to no field after
+  the last locator or venue read (a title-first reference glued on before its DOI), access notes
+  and months excepted. Then `UNVERIFIED`, with no identifier difference and no DOI change. When
+  no title was read, the `@1` rule (four or more words, printed exactly) still applies.
+- **`verdict.text_version_doi@1`.** A pasted reference whose identifier names a preprint while
+  it prints a published venue is not linked (`UNVERIFIED`): its DOI names another version.
+- **`verdict.text_subtitle@1`.** For a pasted reference, a record title that only appends a
+  subtitle to the printed title (a section label, a running head, a real subtitle) is no
+  difference; it is never written into the corrected list.
+- **`verdict.numeral_system@1`.** A Roman and an Arabic volume or issue number of the same value
+  (`XII` and `12`) are no difference for a pasted reference.
+- **Authors printed.** An author "missing" from a pasted reference whose family names all occur
+  in the reference text is not reported as an addition (the reader cut the name list short).
+- **`verdict.text_version_search@1`.** A DOI that a search proposes for a pasted reference is
+  never proposed when the registry declares it a version of another work (a sibling Zenodo
+  version, a preprint and its article, a reissue): which version the list means is not known.
+  When such a proposal was the only link, the reference stays `UNVERIFIED`.
+
+**Registry names held whole (`authors.unsplit_name@1`, section 10.2).** A registry record whose
+family name holds a whole personal name and no given name (DataCite `familyName: "Ada
+Lovelace"`) also has the family key of its last word, so "Lovelace, A." is not another family.
+The key is used only to withdraw a "family names differ" statement on a pasted reference; matching
+and every other input are unchanged.
+
+**Corrected-list anchoring.** A field change is written into the corrected list only when the
+matched record is tied to the reference either by the reference's own DOI (read reliably,
+resolving to the record, and title, first author and year agreeing) or by a match on title
+(exact or near), every author family name, the exact year and at least one of venue, volume or
+pages, each read at HIGH confidence with no reliability reason. Title, year, volume, issue and
+pages are never written from a record found by a search; such differences are reported for
+review only.
+
+**Locator doubt (`reflist.locator_doubt@2`).** A locator change anchored by the
+identifier needs another printed locator that agrees with the record: a pages change only when
+the printed and registry ranges overlap or share the first page, and never for a single printed
+page (a pinpoint page or an article number); a volume or issue change only when the printed
+pages agree with or overlap the record's. Otherwise every locator difference is reported, with a
+note that the DOI may belong to another item (an erratum, an abstract, a reprint). A supplement
+letter on both ends of a range (`S145–S167` against `145–167`) is therefore only reported.
+
+**Locator doubt (`reflist.locator_doubt@1`).** A volume, issue or pages change is reported, not
+written, when the printed value is part of a joined token (`7&8`, `7/8`, `11/13`, a second page
+range `145–167, 170–175`, `+e1`), when the record holds a locator the reading lacks (the reader
+may have put a value in the wrong field: an article number read as the issue), when a printed
+locator equals the record's value of another locator field (a shifted pair), or when the
+record's volume is the year. A DOI change is reported, not written, when the reference text
+holds two reference heads (two author-year slots) before the DOI. A single printed first page is
+corrected to the record's first page only, not widened to its range.
+
+**Corrected-list writing.** Reported, never written: a single printed page token that
+may be an article number (a letter prefix, five or more digits, outside the record's range, or a
+record range starting at 1); a printed page range against a record holding one page; an issue
+printed as a word (a season or month); a title change that only appends a subtitle, or inserts
+words in capitals. A volume or issue written in another numeral system is the same value. A
+page change keeps the reference's abbreviated form (`441–5` becomes `438–45`). A replacement DOI
+is written only when a Crossref, DataCite or doi.org answer names that DOI itself.
+
+**Further reading rules (pasted lists only).** Each rule only lowers what is read, or moves a
+token to the field it belongs to: a translated title in square brackets before the venue is not
+part of the title, and a bracket of two or more words left at the end of a title holds the title
+below HIGH (`numeric.translated_title@2`); a year in brackets (`Journal Name (2015)`,
+`numeric.venue_year_tail@1`) and a page or volume cue (`Venue. pp`, `numeric.venue_cue_tail@1`)
+at the end of a venue are not part of it; a volume printed before an issue cue (`21, no. 2`) is
+read with it (`numeric.volume_before_issue_cue@1`); the ACM form with no issue
+(`Container 166, (2017), 120–131`) is read (`numeric.acm_no_issue@1`); an ordinal after a volume
+colon (`Systems 23: 24th Annual ...`) is not a page (`numeric.colon_ordinal@1`); one number of a
+joint volume or issue (`613–614`, `7&8`) is held below HIGH (`numeric.joint_locator@1`); a
+capitalised particle before a family name in a first-name-first list (`Els Van Damme`) belongs to
+the family name (`refparse.capital_particle@1`); a venue that opens with an article, or that
+follows the year with no locator and no identifier, may be a subtitle and is held below HIGH
+(`caps.article_venue@2`).
+
+**Name, venue, identifier and locator rules (pasted lists, and both tracks where stated).**
+
+- **`authors.swapped_name@1`**. A registry person who holds the printed words in another split
+  (`given: Nguyen, family: Thi Lan`; `given: Nguyen Thi, family: Lan`, a display name split at
+  its last word; `family: Nguyen Thi Lan` or literal `Thi Lan Nguyen` alone) is the person
+  printed `Nguyen, T. L.`: the printed family's words are the first or last words of the
+  registry's whole name (three or more words: a swapped two-word name is as likely the
+  reference's slip), and the printed initials are the first letters of exactly its other
+  words. A compound family printed in part from its inside (`Asadi` of `Ali Akbar
+  Asadi-Pooya`) does not fit. On both
+  tracks the view only withdraws a "family names differ" statement (author difference, hybrid
+  signal); matching uses it for pasted references only. A different person stays a
+  difference.
+- **`venue.written_form@3`** (both tracks). Also the same venue: an acronym of the record's
+  significant words (`PNFS`), a word-by-word contraction (`Proc. North. Fluv. Soc.`), a form
+  without a leading article (`Il`, `La`, `Le`, `Der`, `Die`, `The`), with a country tag
+  (`USA`, `U.S.A.`, `UK`, `Engl`) or without a series or section word.
+- **`verdict.doi_alias@1`** (both tracks). When a registry answered the lookup of the printed
+  DOI with a record that carries another DOI (an alias, or a redirect to the primary DOI), the
+  printed DOI names that work: the two DOIs are no difference, and the other fields decide.
+- **`gate.identifier_annotated@2`.** A DOI that follows, within 120 characters and after the
+  end of the title as read, a cue that it names another item (`Dataset:`, `Data available at`,
+  `Supplementary material`, `Reprinted from/in`, `Erratum in`, `Corrigendum`, `Comment in:`,
+  `Retraction`) is not the reference's own identifier: the reading carries
+  `identifier_annotated`, which makes the identity unreliable. A cue inside the title is the
+  work's own name (`Data from: ...` of a data repository, `Correction to: ...`), and its DOI is
+  its own (version 1 also looked inside the title).
+- **`gate.second_locator@1`.** Two complete locator blocks (volume, issue and pages) after the
+  title mark a reference as merged (`entry_merged_suspected`).
+- **`numeric.physics_first_page@1`.** In `Journal V, P (Year)` with nothing after the year, P is
+  the first page (or article number), read below HIGH (`locator_role_uncertain`), never the
+  issue.
+- **`normalize.direction_marks@2`.** U+200E, U+200F and U+061C in the user's text mark the line
+  as holding invisible controls (unreadable; nothing is written into it), as the other controls.
+- **Reader caps** (each only lowers a confidence): an unquoted numbered title whose boundary is
+  only a comma before an abbreviated venue, or that ends at `?`/`!` or a sentence before such a
+  venue (`numeric.abbreviation_split@1`); a numbered-list title right after a comma that ends the
+  author list, as with two-letter initials `Ch`, `Fi` (`numeric.author_comma_gap@1`); a name
+  printed given name first with two or more capitalised words after the given name
+  (`caps.given_first_compound@1`); an editor or edition clause inside a container
+  (`caps.container_editor_clause@1`); a patent number with grouped digits
+  (`caps.patent_number@1`); a part label followed by a colon and words (`No. 2: field
+  data`) printed in the reference but not inside the title as read (`caps.title_part_label@2`;
+  version 1 also capped titles that hold the label, as `... Part I: Methods`).
+
 ---
 
 ## 8. Normalization
 
 Every transform is pure and versioned (`normalize.<name>@<n>`), and its id is recorded in `Provenance.transforms`. Normalization never invents a value. A value that cannot be determined is `None` with confidence UNKNOWN and a reason code.
 
-### 8.1 Titles (`normalize.title_key@1`, `normalize.title_search@1`)
+### 8.1 Titles (`normalize.title_key@1`, `normalize.title_and@1`, `normalize.title_search@1`)
 
-The **comparison key** follows the measured procedure of research note 11 section 1.2, with stamp handling added (note 03 correction 4):
+The **comparison key** follows the measured procedure of docs/research/11 section 1.2, with stamp handling added (docs/research/03 correction 4):
 
 1. **Decode.** For `.bib`/`.bbl`/`.tex` values: record the brace-protected tokens first (section 14.5), then decode LaTeX with pylatexenc `LatexNodes2Text(math_mode='verbatim', strict_latex_spaces=True)`. For provider values: `html.unescape`, then remove markup tags (`<[^>]+>`: JATS `<i>`, `<sub>`, `<scp>`, MathML) keeping their text content.
 2. **Strip one retraction stamp.** Remove a leading match of `STAMP_RE = ^(retracted(\s+article)?|withdrawn|notice\s+of\s+retraction)\s*[:.\-–—]?\s*` (case-insensitive) and record the flag `title_stamp:<stamp>`. The stamp is evidence for section 15, never part of the title.
@@ -389,11 +618,13 @@ Stopwords are **not** removed from the key ("Attention Is All You Need" would lo
 
 The **search form** (what is sent) is the decoded title after steps 1 and 2, in NFC, with control characters removed and whitespace collapsed. For OpenAlex the literal upper-case words `AND`, `OR` and `NOT` are lower-cased. It is truncated at a token boundary to 512 characters (the `OutboundQuery` limit).
 
+**`&` and `and` (`normalize.title_and@1`).** The key turns `&` into a space, so `Rivers & reservoirs` and `Rivers and reservoirs` have different keys. Two title keys that are equal once the word `and` is removed from both are the same title (an exact title match and no title difference), whichever side prints which. The key itself is unchanged, so logical keys, fingerprints and similarity scores of other titles stay as they were. A provider's `&amp;` is decoded in step 1; an `&amp;` copied into a `.bib` title stays a correctable difference.
+
 ### 8.2 Person names (`normalize.names@1`)
 
 1. **Split the list** with pybtex at top-level `and` (ADR-021). `others` (or `et al.` in free text) sets the truncation flag and is not a person.
 2. **Split each name** into First / von / Last / Jr with pybtex `Person`. A fully braced name (`{ATLAS Collaboration}`) is a `literal` (corporate) name.
-3. **Family key.** Fold `von + last`: NFKC, then `anyascii` (ADR-017), `casefold()`, then remove every non-word character, so `van Beethoven` → `vanbeethoven` and `O'Neil` → `oneil`. Exception: when every letter of the name is in a CJK script (Han, Hiragana, Katakana, Hangul), the key is the NFKC string unchanged, without romanization (note 11 section 1.4, rule 4d).
+3. **Family key.** Fold `von + last`: NFKC, then `anyascii` (ADR-017), `casefold()`, then remove every non-word character, so `van Beethoven` → `vanbeethoven` and `O'Neil` → `oneil`. Exception: when every letter of the name is in a CJK script (Han, Hiragana, Katakana, Hangul), the key is the NFKC string unchanged, without romanization (docs/research/11 section 1.4, rule 4d).
 4. **Initials.** The first letter of each given-name token, splitting on whitespace, `.` and `-`, after the same folding: `Jean-Pierre` → `jp`, `J.-P.` → `jp`.
 5. **Alternate keys.** For every name, also compute:
    - (a) German transliteration before folding (ä→ae, ö→oe, ü→ue, ß→ss and the capitals), so `Müller` matches `Mueller`;
@@ -418,8 +649,8 @@ Provider names are mapped into the same model: Crossref `given`/`family` (or `na
    - (c') rule (c) applied to the event name a booktitle starts with (`event_head`): for a value that names an event or has a bare number, the text before the first `:`, `,`, `;`, `(` or spaced dash, skipping a leading `ACRONYM YEAR -` part (`Forty-first International Conference on Machine Learning, ICML 2024, Vienna` ~ `International Conference on Machine Learning`; `COLT 2013 - The 26th Annual Conference on Learning Theory, ...` ~ `Conference on Learning Theory`). A journal is never cut (`Biochimica et Biophysica Acta: Molecular Basis of Disease` is another journal than `Biochimica et Biophysica Acta`); and (b) is also tried with the series name before a volume number (`Advances in Neural Information Processing Systems 33: ...` against the packaged list);
    - (d) one side is a single token equal to a parenthesized acronym in the other (`... (CVPR)` ~ `CVPR`).
 
-   The user-fetched ISSN LTWA is never used for equivalence, only for ISO 4 rule checks (note 11 section 4).
-4. **Preprint-venue grammar.** `PREPRINT_VENUE_RE = ^(arxiv(\s+preprint)?|corr|biorxiv|medrxiv|ssrn|research\s+square|techrxiv|chemrxiv|osf\s+preprints|preprints\.org)\b` on the key. A match marks the value as a preprint venue (section 1.1, rule 2).
+   The user-fetched ISSN LTWA is never used for equivalence, only for ISO 4 rule checks (docs/research/11 section 4).
+4. **Preprint-venue grammar.** `PREPRINT_VENUE_RE = ^(arxiv(\s+preprint)?|corr|biorxiv|medrxiv|ssrn|research\s+square|techrxiv|chemrxiv|osf\s+preprints|preprints\.org)\b` on the key. A match marks the value as a preprint venue (section 1.1, rule 2). A key that starts with the word `preprint` (Chicago's "Preprint, arXiv.") is a preprint marker: the rest of the key is tested, and `Preprint` alone is a preprint venue.
 
 Venue differences are never a hard constraint. They contribute weight (section 10) and, for a MATCH, may be an identity-relevant difference (section 3).
 
@@ -457,7 +688,7 @@ Venue differences are never a hard constraint. They contribute weight (section 1
 
 **Record year set.** A record's *year set* `Y` is the set of all years the registry reports for the work:
 
-- Crossref: `issued`, `published-print`, `published-online`, `posted` (a `[[null]]` date part is ignored, note 01 section 6.2)
+- Crossref: `issued`, `published-print`, `published-online`, `posted` (a `[[null]]` date part is ignored, docs/research/01 section 6.2)
 - DataCite: `publicationYear` and every `dates[]` year (for arXiv, one per version)
 - OpenAlex: `publication_year`, and `publication_date`'s year
 - DBLP: `year`
@@ -474,7 +705,7 @@ Venue differences are never a hard constraint. They contribute weight (section 1
 | Provider field | Value → `WorkKind` |
 |---|---|
 | Crossref `type` | `journal-article` → `journal_article` (→ `notice` when the title matches `NOTICE_RE` and the record has `update-to`); `proceedings-article` → `proceedings_article`; `posted-content` with subtype `preprint` → `preprint`, other subtypes → `other`; `book-chapter`, `book-section`, `book-part`, `reference-entry` → `book_chapter`; `book`, `monograph`, `reference-book` → `book`; `edited-book`, `proceedings` → `edited_book`; `dissertation` → `thesis`; `report` → `report`; `standard` → `standard`; `dataset`, `database` → `dataset`; `component`, `peer-review`, `grant`, `journal`, `journal-issue`, `journal-volume`, `proceedings-series`, `book-series`, `book-set`, `report-series` → `other` with the flag `fragment_or_container` |
-| DataCite `types.resourceTypeGeneral` | `Preprint` → `preprint`; `Text` with prefix `10.48550` or an `identifiers[]` entry of type `arXiv` → `preprint` (older arXiv DOIs carry `Text`, note 04 correction 2); `JournalArticle` → `journal_article`; `ConferencePaper` → `proceedings_article`; `Book` → `book`; `BookChapter` → `book_chapter`; `Dissertation` → `thesis`; `Report` → `report`; `Dataset` → `dataset`; `Software`, `ComputationalNotebook` → `software`; `Standard` → `standard`; anything else → `other` |
+| DataCite `types.resourceTypeGeneral` | `Preprint` → `preprint`; `Text` with prefix `10.48550` or an `identifiers[]` entry of type `arXiv` → `preprint` (older arXiv DOIs carry `Text`, docs/research/04 correction 2); `JournalArticle` → `journal_article`; `ConferencePaper` → `proceedings_article`; `Book` → `book`; `BookChapter` → `book_chapter`; `Dissertation` → `thesis`; `Report` → `report`; `Dataset` → `dataset`; `Software`, `ComputationalNotebook` → `software`; `Standard` → `standard`; anything else → `other` |
 | OpenAlex `type` + `primary_location.source.type` | `preprint` → `preprint`; `article` with source type `journal` → `journal_article`, with `conference` → `proceedings_article`, with `repository` → `preprint`; `book-chapter` → `book_chapter`; `book` → `book`; `dissertation` → `thesis`; `report` → `report`; `dataset` → `dataset`; `standard` → `standard`; `retraction`, `erratum` → `notice`; `paratext`, `peer-review`, `supplementary-materials` → `other` with `fragment_or_container`; anything else → `other` |
 | DBLP `type` | `Journal Articles` → `journal_article`, or `preprint` when the venue is `CoRR`; `Conference and Workshop Papers` → `proceedings_article`; `Informal and Other Publications` → `preprint` when the venue is `CoRR`, else `other`; `Parts in Books or Collections` → `book_chapter`; `Editorship` → `edited_book`; `Books and Theses` → `thesis` for keys starting `phd/`, else `book`; `Data and Artifacts` → `dataset`; anything else → `other` |
 | arXiv | always `preprint` |
@@ -509,7 +740,7 @@ Venue differences are never a hard constraint. They contribute weight (section 1
    | any other agency | none in 1.0 | `openalex` singleton only. If OpenAlex has no record, the identifier is "registered but not validated" and the search phase runs. |
 
    A reading that does not exist is not routed anywhere. A Crossref request is never sent for a DataCite DOI, so the "Crossref 404 for an arXiv DOI" failure mode cannot occur.
-3. **arXiv ids** (only when `arxiv` is in `privacy.allowed_identifier_types`, ADR-019). First `datacite` `/dois/10.48550/arxiv.<id>`. If DataCite answers 404, then `arxiv` `id_list=<id>` (no version, one id per request; old-style ids never batched with new-style ids, note 04 section 2.3b). The derived DOI inherits the privacy type of its source, `arxiv`, which the default policy allows (ADR-019 confirmed); a user who removes `arxiv` from the list also disables the derived DOI unless the entry itself contains the `10.48550` DOI.
+3. **arXiv ids** (only when `arxiv` is in `privacy.allowed_identifier_types`, ADR-019). First `datacite` `/dois/10.48550/arxiv.<id>`. If DataCite answers 404, then `arxiv` `id_list=<id>` (no version, one id per request; old-style ids never batched with new-style ids, docs/research/04 section 2.3b). The derived DOI inherits the privacy type of its source, `arxiv`, which the default policy allows (ADR-019 confirmed); a user who removes `arxiv` from the list also disables the derived DOI unless the entry itself contains the `10.48550` DOI.
 4. **Other persistent identifiers**, each routed to the registry that owns or indexes it, in this order (`IDENTIFIER_ROUTES`). Each is sent only when its type is in `privacy.allowed_identifier_types` (ADR-019: every type by default). A type the user removed from the list gives `UNAVAILABLE(privacy_blocked)` and nothing is sent; a disabled provider gives `UNAVAILABLE(disabled)`.
 
    | Identifier | Provider | Plan step |
@@ -546,8 +777,8 @@ The relevant registries of section 5 always come first, so the providers that de
 
 | Provider | Request | Fields sent | Default rows |
 |---|---|---|---|
-| crossref | `/works?query.bibliographic=<title> <surnames> <year>&rows=<n>&select=<fixed list>` (no filters; the year may be wrong, note 02 section 9) | title, surnames, year | 10 |
-| openalex | `/works?filter=title.search:<title>&include_pulled=true&per_page=<n>&select=<fixed list>` (`include_pulled` is mandatory, note 03 section 1.5) | title | 10 |
+| crossref | `/works?query.bibliographic=<title> <surnames> <year>&rows=<n>&select=<fixed list>` (no filters; the year may be wrong, docs/research/02 section 9) | title, surnames, year | 10 |
+| openalex | `/works?filter=title.search:<title>&include_pulled=true&per_page=<n>&select=<fixed list>` (`include_pulled` is mandatory, docs/research/03 section 1.5) | title | 10 |
 | datacite | `/dois?query=titles.title:"<title>"&page[size]=<n>`, plus `client-id=arxiv.content` for the `preprint` kind when an arXiv marker is present | title | 10 |
 | dblp | `/search/publ/api?q=<title tokens> <first surname>&format=json&h=<n>&c=0&app=CiteProof_<ver>` | title, first surname | 10 |
 
@@ -583,7 +814,7 @@ Providers after the stop are not consulted and have no coverage row. Early stop 
 | per provider per UTC day | `RateLimitPolicy.daily_request_budget` (none of the built-in providers declares one; a plugin provider may). At most that many network requests per provider and UTC day (each retry counts; cache hits do not). The count is kept in the user store, so it holds across the runs of one day; with `--no-store` it is kept in memory for the run. Beyond it a request is `UNAVAILABLE(budget_exhausted)` and is not sent | `ProviderCapabilities.rate_limit` |
 | doi.org/ra stored answers | every batch answer is also stored as one slice per DOI. A later chunk whose whole batch is not stored asks for each DOI with a stored slice alone (answered from the cache, or from the replayed snapshot) and sends only the other DOIs as one batch (FR-042) | cache |
 
-Users without an OpenAlex key should set `providers.openalex.max_requests_per_run` (about 90 searches fit the keyless daily budget, note 03 section 1). DOI singletons are free and do not count against that budget.
+Users without an OpenAlex key should set `providers.openalex.max_requests_per_run` (about 90 searches fit the keyless daily budget, docs/research/03 section 1). DOI singletons are free and do not count against that budget.
 
 ### 9.6 Coverage rows
 
@@ -608,19 +839,19 @@ Every record returned by a provider is a `Candidate` with `candidate_id = <provi
 
 ### 10.2 Comparators and Fellegi–Sunter weights
 
-Each comparator returns a level. The weight is `MatchingConfig.weights[field][level]`, an integer in milli-bits (`round(1000 · log2(m/u))` for hand-configured `m` and `u`, note 11 section 2.2). A missing value on either side gives level `missing` and weight 0. `total_weight` is the integer sum. `FieldComparison` records the comparator id, both values, the score, the level and the weight.
+Each comparator returns a level. The weight is `MatchingConfig.weights[field][level]`, an integer in milli-bits (`round(1000 · log2(m/u))` for hand-configured `m` and `u`, docs/research/11 section 2.2). A missing value on either side gives level `missing` and weight 0. `total_weight` is the integer sum. `FieldComparison` records the comparator id, both values, the score, the level and the weight.
 
 | Field | Comparator | Scorer and levels |
 |---|---|---|
 | identifier | `identifier.same@1` | `same` when a DOI reading or the arXiv base id of the entry equals one of the candidate's (exact string equality after normalization); otherwise `missing`. A *different* identifier is not a weight; it is the constraint `identifier.conflict@1`. |
-| title | `title.indel_ratio@1` | `rapidfuzz.fuzz.ratio` (normalized Indel similarity) on the title keys, divided by 100, maximized over the record's title variants (section 8.1). `exact` if the keys are equal; `near` if score ≥ `title_near`; `similar` if score ≥ `title_similar`; else `diff`. `token_set_ratio` and Jaro–Winkler are never used for titles: they score subset titles ("X" vs "X: Erratum") and shared prefixes ("Language models are few-shot learners" vs "… unsupervised multitask learners": 0.73 ratio, 0.86 token-set) too high (note 11 section 1.3). |
+| title | `title.indel_ratio@1` | `rapidfuzz.fuzz.ratio` (normalized Indel similarity) on the title keys, divided by 100, maximized over the record's title variants (section 8.1). `exact` if the keys are equal; `near` if score ≥ `title_near`; `similar` if score ≥ `title_similar`; else `diff`. `token_set_ratio` and Jaro–Winkler are never used for titles: they score subset titles ("X" vs "X: Erratum") and shared prefixes ("Language models are few-shot learners" vs "… unsupervised multitask learners": 0.73 ratio, 0.86 token-set) too high (docs/research/11 section 1.3). |
 | authors | `authors.family_sequence@1` | Over the family keys (section 8.2). `all_family`: the lists are pairwise compatible family by family over their full length, or over the shorter length when either list is truncated. `first_family`: the first families are compatible. `some_overlap`: the overlap count is ≥ 1. `none`: otherwise. |
 | authors (not comparable) | `authors.corporate_vs_persons@1` | `uncertain` (weight 0) when one list is corporate and the other persons (section 8.2 step 5 (f)). |
 | year | `year.distance@1` | `exact` at distance 0; `pm1` at distance 1; `diff` otherwise (distance as in section 8.6). |
 | venue | `venue.equivalence@1` | `same` if equivalent (section 8.3); `uncertain` (weight 0, like `missing`) for a word-subset pair (section 8.3 step 3 (c)); `diff` otherwise. |
 | pages | `pages.first_last@1` | After parsing (section 8.8): `same` if the first pages are equal and the last pages are equal or one is absent, or the article numbers are equal; `diff` otherwise. |
 
-**Default weights** (`MatchingConfig.weights`, milli-bits; note 11 section 2.2, plus the identifier row):
+**Default weights** (`MatchingConfig.weights`, milli-bits; docs/research/11 section 2.2, plus the identifier row):
 
 | Field | Levels |
 |---|---|
@@ -636,13 +867,13 @@ What the default thresholds mean in practice (`upper` 12000, `lower` 4000):
 - title exact + year exact = 14901: MATCH-level weight
 - title exact + first author = 13136: MATCH-level weight
 - title near + all authors = 14860: MATCH-level weight
-- venue + first page + year = 21767: MATCH-level weight without a title (journal references without titles, note 01 section 4.3)
+- venue + first page + year = 21767: MATCH-level weight without a title (journal references without titles, docs/research/01 section 4.3)
 - title exact alone = 10814: POSSIBLE
 - identifier alone = 19858: weight above `upper`, but `evidence.corroboration@1` (section 11) caps it at POSSIBLE
 
 ### 10.3 SBMV validation, adapted from Crossref marple
 
-Crossref's Search-Based Matching with Validation (`gitlab.com/crossref/marple`, MIT, P 0.981 / R 0.946; note 01 section 4.4) validates every search hit locally before accepting it. CiteProof ports its validation idea to structured entries. It never sends the raw reference string, and it never uses the provider's relevance score, which is uncalibrated across queries (note 02 section 3.5). The port uses `anyascii`, not `unidecode`.
+Crossref's Search-Based Matching with Validation (`gitlab.com/crossref/marple`, MIT, P 0.981 / R 0.946; docs/research/01 section 4.4) validates every search hit locally before accepting it. CiteProof ports its validation idea to structured entries. It never sends the raw reference string, and it never uses the provider's relevance score, which is uncalibrated across queries (docs/research/02 section 3.5). The port uses `anyascii`, not `unidecode`.
 
 **Features.** Each feature is present when the *entry* has the value. Its candidate value `c ∈ [0, 1]` is:
 
@@ -658,7 +889,7 @@ Crossref's Search-Based Matching with Validation (`gitlab.com/crossref/marple`, 
 
 **Support** (`sbmv.support@1`) counts the agreeing features among `title` (c ≥ `title_floor`), `first_author` (c ≥ 0.7, marple), `year` (c ≥ 0.5), `container` (c = 1), `volume` (c = 1) and `first_page` or `article_number` (c = 1).
 
-**Required support** is `sbmv_support_journal` (4) for a candidate of kind `journal_article` and `sbmv_support_other` (3) for every other kind (marple), capped by availability, because CS proceedings and preprints often have no volume or pages (note 01 section 4.4): `R_eff = max(2, min(R, A))`, where `A` is the number of support features present on *both* sides.
+**Required support** is `sbmv_support_journal` (4) for a candidate of kind `journal_article` and `sbmv_support_other` (3) for every other kind (marple), capped by availability, because CS proceedings and preprints often have no volume or pages (docs/research/01 section 4.4): `R_eff = max(2, min(R, A))`, where `A` is the number of support features present on *both* sides.
 
 The **SBMV gate** passes when `support ≥ R_eff` and `similarity ≥ sbmv_accept` (0.34, marple's acceptance threshold). It applies to candidates retrieved by search or relation lookup. A candidate retrieved by an identifier already in the entry is exempt, because the identifier is its support. The gate result is recorded as the constraint `sbmv.validation@1` (section 11) and the trace records similarity, support and `R_eff`.
 
@@ -698,9 +929,9 @@ Compatible kind pairs include `journal_article` ~ `proceedings_article` and `pro
 
 Thresholds cross-checked against the research:
 
-- `title_floor` 0.75 is marple's title support threshold. It rejects the GPT-2/GPT-3 title confusion (Indel ratio 0.727, note 11 section 1.3), which 0.70 would not.
-- `author_overlap_min` 0.6 for ≥ 3 authors is the threshold RefChecker, HaRC and HalRef all use (note 01 section 7.1).
-- `year_tolerance` 1 follows "year off by ±1 is normal variation" (note 01 section 7.1) and the duplicate engine's cannot-link (note 11 section 2.4). The year *set* already absorbs online-first versus print years.
+- `title_floor` 0.75 is marple's title support threshold. It rejects the GPT-2/GPT-3 title confusion (Indel ratio 0.727, docs/research/11 section 1.3), which 0.70 would not.
+- `author_overlap_min` 0.6 for ≥ 3 authors is the threshold RefChecker, HaRC and HalRef all use (docs/research/01 section 7.1).
+- `year_tolerance` 1 follows "year off by ±1 is normal variation" (docs/research/01 section 7.1) and the duplicate engine's cannot-link (docs/research/11 section 2.4). The year *set* already absorbs online-first versus print years.
 
 ### 11.2 The candidate decision (`resolve.decision@1`)
 
@@ -736,7 +967,7 @@ The trace records each constraint, the weight sum and the rule that decided. A c
 - A cited preprint whose published version is known (relation evidence) is still `VERIFIED` against the preprint. The published version is surfaced by the duplicate stage as a `RelatedLink` and by `CP-STAT-003`, never as a correction.
 - An OpenAlex work whose own DOI is the arXiv DOI while its primary location is a named source that is not a repository or preprint venue (`openalex.mixed_versions@1`) keeps the arXiv DOI and id as `location` relations instead of its own identifiers (flag `openalex.preprint_doi_moved`), so it never stands for the preprint.
 - An OpenAlex work whose primary location is a repository that is not a preprint server (a university archive, a digital library) takes its venue, publisher and kind from its first location in a journal, conference or book source, or has no venue when there is none (`openalex.repository_location@1`): a repository's name is never a venue and its host never the publisher ("Czech digital mathematics library" for a Kybernetika article). An e-book platform ("Springer eBooks") is flagged `openalex.platform_venue` and is never taken for a venue (sections 13 A19, 14.3).
-- An OpenAlex work merges versions (note 03 section 1, note 11 section 3.5). Its kind comes from its type and primary location, and its DOI may belong to another version. Such a DOI is never adopted directly (section 14.3).
+- An OpenAlex work merges versions (docs/research/03 section 1, docs/research/11 section 3.5). Its kind comes from its type and primary location, and its DOI may belong to another version. Such a DOI is never adopted directly (section 14.3).
 
 ### 12.3 Ambiguity (`resolve.ambiguity@1`)
 
@@ -744,7 +975,7 @@ Let `B` be the best MATCH from step 2 or 3 of section 12.1 (not a validated iden
 
 **Version tie (`resolve.version_tie@3`).** When the entry names no version (version class `any`: a `misc` entry, or a typeset item with only authors, title and year) and `B` is a preprint or a published record, a MATCH of the other version class (not `any`) **in `B`'s work cluster or in a version-related cluster** within `ambiguity_margin` of `B` also makes the result `AMBIGUOUS`: choosing the preprint or the published version would be a guess. Version 3 also ties such a MATCH outside the margin when its identifier, year, venue and pages comparisons have the same levels as `B`'s: nothing the entry gives prefers either version, and the weight gap comes from how each record spells the authors or the title (`deluca`: OpenAlex's merged work splits "Valerio De Luca" as the typeset reference does, DataCite's preprint writes "De Luca"). Version 2 added the same cluster: an aggregator record that carries both the arXiv id and the published DOI puts both versions in one cluster (`sihag`: the NeurIPS paper and its arXiv preprint of the same year). `Resolution.version_tied` lists those candidates, and the `VerificationResult` validator accepts such a same-cluster version tie as the second MATCH of an `AMBIGUOUS` result (the tie step is in the trace). A version tie does not hold the search open (section 9.4): more registries cannot tell which version is cited.
 
-The default margin of 2000 milli-bits is a likelihood ratio of 4. Any single distinguishing field exceeds it (venue same versus diff: 6200; first versus all authors: 7409; pages: 12773), so `AMBIGUOUS` arises only when the entry's own fields cannot tell the candidates apart. That is the rebiber rule "near-equal scores → human review" (note 01 section 7.4), restricted to genuinely different works.
+The default margin of 2000 milli-bits is a likelihood ratio of 4. Any single distinguishing field exceeds it (venue same versus diff: 6200; first versus all authors: 7409; pages: 12773), so `AMBIGUOUS` arises only when the entry's own fields cannot tell the candidates apart. That is the rebiber rule "near-equal scores → human review" (docs/research/01 section 7.4), restricted to genuinely different works.
 
 ---
 
@@ -774,7 +1005,7 @@ CiteProof abstains rather than guess. Each rule below names what happens instead
 | A14 | Both titles carry numbers and no title of the best record has the entry's digit runs (`title.numbers@1`: bulletin no. 658 versus no. 659, a later survey wave) | No link: the record is a sibling in a series. `best_match` is empty, the record stays in `alternatives`, no difference is proposed |
 | A15 | The best record was found by search, its pages share no page with the entry's, and its volume or issue differs too (`locator.conflict@1`) | No link: a recurring item (book reviews, abstracts) of another issue. As A14 |
 | A16 | A `misc`/`unpublished`/`online` entry with no venue and no identifier is matched by search to a journal, proceedings or chapter record that differs in an identity field (`verdict.version_unknown@1`) | No link and no `METADATA_MISMATCH`: the entry may cite the preprint under its own title. As A14 |
-| A17 | The entry names a published (non-preprint) journal or booktitle while the adopted record is a preprint (`verdict.version_conflict@1`) | `METADATA_MISMATCH` with no field difference: which version is cited is not known, so nothing of the preprint record is proposed |
+| A17 | The entry names a published (non-preprint) journal or booktitle while the adopted record is a preprint (`verdict.version_conflict@1`) | `METADATA_MISMATCH` with no field difference: which version is cited is not known, so nothing of the preprint record is proposed. A venue read from plain text (section 7.3) counts only when it was read at HIGH and carries no reason of `IDENTITY_UNRELIABLE_REASONS` (`container_role_uncertain` included): a field not read reliably is never the basis of a mismatch. A pasted container that is a preprint marker or a preprint server ("Preprint, arXiv.", "[Preprint]. arXiv.") next to a preprint record is no venue difference either (`verdict.preprint_container@1`); any other container that differs stays a difference, reliably read or not, and one not read reliably holds the verdict back to `UNVERIFIED` (section 7.3) |
 | A18 | An entry read from typeset text (bibitem, `thebibliography`, PDF) whose difference is an artefact of extraction (`verdict.rendered_text@1`): an inferred entry type; an author list whose record family names appear in order with their given names, initials or initials run together ("LO" for "Lars O.") in the reference text; when no author was extracted from a list printed with "et al.", the record's first three family names in order; another value of at least eight characters printed verbatim in the reference text; a shorter value with a letter that the reference text holds more often than the extracted fields do ("IEEE" printed as the publisher); a venue cut short by the extractor whose continuation in the reference text is a written form of the record's venue | The difference is not reported (trace `not_a_defect`). The `\bibitem[...]{...}` head and a leading `[n]` label are not part of the reference text |
 | A19 | The best candidate is a MATCH without identity-relevant differences, the entry prints a venue, no venue difference is proposed (a DBLP short name is never proposed), every venue comparison of the adopted records is `diff`, and the venue of every adopted record that has one shares no distinctive word, no word prefix and no substring with the entry's (`verdict.venue_unconfirmed@1`) | No link and no correction: the reference may combine this work's title and authors with another work's venue (`kwon`: a NeurIPS 2025 paper printed with the booktitle and pages of ICWS 2024). The verdict falls through to rows 9-11 |
 | A20 | The entry names no version and both versions match within the margin, or with the same identifier, year, venue and pages levels, in one work cluster or in version-related ones (`resolve.version_tie@3`, section 12.3) | `AMBIGUOUS`; no corrections are proposed |
@@ -786,6 +1017,7 @@ CiteProof abstains rather than guess. Each rule below names what happens instead
 | A26 | The adopted records of a book list the same persons as the entry in another order, and fewer than two non-aggregator lineages give that order (`verdict.book_author_order@1`) | No author correction and no identity-relevant difference: the order of a first edition's title page is not established by one record |
 | A27 | Every adopted record is an aggregator record and one is an OpenAlex work that merges a preprint with a published version (`openalex.preprint_doi_moved`; `verdict.merged_versions@1`) | No link (`UNVERIFIED`): which version the work stands for is not known until a registry of record or DBLP confirms it |
 | A28 | One author list is corporate and the other persons (`authors.corporate_vs_persons@1`) | Authors are not compared: no author difference, no `CP-META-003`/`CP-META-014`, no author correction |
+| A29 | The entry title and a full title of the adopted record differ by at most 2 characters on their title keys (at least 20 characters long), while every author family name and the exact year agree and the identifier or the venue compares as the same (`title.slip@1`) | A typing slip on one side or the other ("Germany" for "German", "Choosen"): the title difference is correctable, not identity-relevant, so it is no `METADATA_MISMATCH`; the corrected list reports it and never applies it (section 14.6). Without an identifier or a venue to tie the two, one letter may separate a preprint's title from its published version's, and the rule does not apply |
 
 ---
 
@@ -831,7 +1063,7 @@ For the adopted value of a field, `agreeing_lineages` lists the source lineages 
 | `title` | An identity-relevant title difference (METADATA_MISMATCH), or a missing subtitle (section 3) | CHANGE | SUGGEST unless basis `identifier_lookup` |
 | `author` | The family-name sequence differs (METADATA_MISMATCH). Never for given-name, initial or truncation differences. Value written as `Family, Given and ...`, particles as the von part. | CHANGE | SUGGEST unless basis `identifier_lookup` |
 | `year` | The entry year is outside the record's year set | CHANGE | SUGGEST unless basis `identifier_lookup` |
-| `journal`/`booktitle` | Missing (ADD), or not equivalent (CHANGE). An abbreviation versus a full title is **not** a correction (that is `CP-META-005`/consistency): no CHANGE when the entry venue is a written form of the record's (`venue.written_form@2`: the same number of significant words, each a prefix of the record's word of at least three letters, or of one letter next to a word of at least three, as "Fundam. Informaticae" for "Fundamenta Informaticae" and "MIS Q." for "MIS Quarterly"; or the part before `:` or `=` of one side equals the other with spaces ignored, as "Euro surveillance : bulletin ..." for "Eurosurveillance"). DBLP's journal and booktitle are its own short names ("NeurIPS"): they may confirm the entry's venue but are never proposed, and a venue CHANGE needs a non-DBLP record with a venue. An OpenAlex e-book platform name (`openalex.platform_venue`) is no venue, and the container of a whole book or edited volume is its series, never proposed or compared (`verdict.book_series@1`, A24). For an entry read from typeset text, a venue the extractor cut short ("Fundam" of "Fundam. Informaticae") is no difference when the reference text, from the extracted venue on, continues it into a written form of the record's venue (`verdict.rendered_text@1`). | ADD / CHANGE | rule policy |
+| `journal`/`booktitle` | Missing (ADD), or not equivalent (CHANGE). An abbreviation versus a full title is **not** a correction (that is `CP-META-005`/consistency): no CHANGE when the entry venue is a written form of the record's (`venue.written_form@3`, which adds the acronym, contraction, article, country-tag and series forms of section 7; `@2`: the same number of significant words, each a prefix of the record's word of at least three letters, or of one letter next to a word of at least three, as "Fundam. Informaticae" for "Fundamenta Informaticae" and "MIS Q." for "MIS Quarterly"; or the part before `:` or `=` of one side equals the other with spaces ignored, as "Euro surveillance : bulletin ..." for "Eurosurveillance"). DBLP's journal and booktitle are its own short names ("NeurIPS"): they may confirm the entry's venue but are never proposed, and a venue CHANGE needs a non-DBLP record with a venue. An OpenAlex e-book platform name (`openalex.platform_venue`) is no venue, and the container of a whole book or edited volume is its series, never proposed or compared (`verdict.book_series@1`, A24). For an entry read from typeset text, a venue the extractor cut short ("Fundam" of "Fundam. Informaticae") is no difference when the reference text, from the extracted venue on, continues it into a written form of the record's venue (`verdict.rendered_text@1`). | ADD / CHANGE | rule policy |
 | `volume`, `number`, `pages`, `publisher`, `issn`, `isbn` | Missing, or different after normalization | ADD / CHANGE | rule policy |
 | `@type` | `misc`/`unpublished`/`online` and the record kind is more specific | CHANGE | SUGGEST |
 | `url`, `note`, `abstract`, `keywords`, `file`, custom fields | Never | – | – |
@@ -870,6 +1102,78 @@ Before decoding, the reader records the user's brace-protected tokens: every top
 
 The same encoding rule applies to author names. DOIs and URLs are always written verbatim.
 
+### 14.6 The corrected reference list (`report.reflist_exports`)
+
+A run that read a plain-text reference list (section 7.3) also writes that list back, corrected.
+The rules:
+
+1. **The user's text is patched, never rewritten.** A change replaces only the characters of the
+   changed field (the span the reader recorded), right to left, so everything else of the
+   reference is kept byte for byte: author names, notes such as "Advance online publication" or
+   "(Original work published 1950)", PMIDs, URLs, the user's DOI prefix (`doi:`, `DOI `,
+   `https://doi.org/`) and the user's page-range dash. The list is never re-rendered in a style.
+   A DOI the reference did not print is never added: it is reported with the record it came
+   from, because a work can have several DOIs (a preprint, a reprint or a co-published version)
+   and the one found may not be the version the user cited.
+2. **Fields that may change**: year, volume, issue, pages and the DOI. Titles, author names and
+   venues are reported in the problem list but not changed.
+3. **Only confirmed values.** A change is applied only for a `VERIFIED_WITH_CORRECTIONS` reference
+   (or the DOI case of rule 5) whose differences come from the best match, and only to a field
+   read at HIGH whose reading carries no reason of `IDENTITY_UNRELIABLE_REASONS`; a value found only by
+   a search, a year that differs by one (preprint, online-first and print years differ
+   legitimately) and a DOI read with LOW confidence are marked **review**. When the match looks
+   like another version of the work (its venue differs, or its year differs while the pages are
+   missing or differ), year, volume, issue and pages are reported only.
+4. **Review is visible and reversible.** Every changed reference is listed with the old and the new
+   value and the evidence; a review change is marked as such and carries a checkbox on the run
+   page, so the user can leave it out of the copied and the downloaded list.
+5. **A DOI of another work** (`ID_POINTS_ELSEWHERE`) is replaced only when the right work is
+   matched HIGH on title (exact or near), all authors' family names and the exact year, none of
+   venue, volume, issue or pages compares as different, and the replacement DOI was confirmed by
+   a DOI registry (Crossref, DataCite or doi.org). The replacement is always marked review.
+   Otherwise the reference is kept as given and the note says to correct the DOI by hand.
+5a. **A partly read reference is never changed** (design decision, 0.2.0). A reference of tier
+   `identifier_only` ("partly read": its DOI was read reliably, its title, authors or year were
+   not) is looked up by its DOI, but none of its differences is written into the corrected list:
+   each is reported with the note "Only the DOI of this reference was read reliably, so nothing
+   found through it is written into the corrected list. Compare with the registry record by
+   hand." Its label says "partly read: looked up by its DOI", and the list summary counts it as
+   partly read.
+6. **Nothing is removed.** A likely fabricated, unreadable or unverified reference stays in the
+   corrected list exactly as given, with a note in the annotated list and on the run page.
+   Lines that were not read as references (a "References" heading, prose before the list) are
+   not copied: the corrected list holds the references only.
+7. **Idempotent.** Checking a corrected list again with the same registry answers applies no
+   further change.
+8. **The change must stay readable as one value** (review of the 0.2.0 paste scoring). A
+   change is only reported, not applied, when: the registry value contains the value read
+   (the reader's span covered only part of the printed value, as the `614` of a volume
+   printed `613–614`); a volume or issue is a range or list on either side; the value read
+   occurs again in the reference (a DOI printed in a `doi:` form and in a link, a year printed
+   again as "Published 2017." or followed by a letter such as `2017a`); a DOI sits inside a
+   publisher's link rather than after a resolver (`https://doi.org/`, `dx.doi.org`, `doi:`) or
+   on its own; the title differs by a slip of one or two characters (A29), or the registry
+   title follows another case convention than the reference's. Leading zeros of a volume,
+   issue or page number are formatting, never a change. A new DOI is written in upper case
+   when the user's was.
+9. **Titles keep their joins.** When the registry title adds words to the user's (a subtitle),
+   the registry's punctuation at the join is kept (`:`, `?`) and the user's final punctuation
+   stays.
+10. **The raw text is patched.** The spans the reader recorded on its normalized text are
+    mapped back to the text as the user gave it, so line breaks, hanging indents and web-link
+    labels of a changed reference stay; a change whose characters are not found in the raw
+    text is reported only.
+
+Output files (`GET /runs/{rid}/exports/reflist?file=`, the CLI output directory and the run
+page): `references.corrected.txt` (the corrected list), `references.annotated.txt` (each
+reference with its result and changes), `reference-list.json` and `reference-list.csv` (one row
+per reference) and `references.bib` (the references as BibTeX, a changed or added value marked
+with its source). The pasted text is stored as `pasted-references.txt` in canonical form (NFC,
+LF line ends, exactly one final line end); the browser edition writes the same bytes.
+`result_hash` identifies the exact input bytes and names, so the same list saved as
+`refs.txt`, or with CRLF line ends, gives a different `result_hash` while the verdicts and the
+corrected list are the same.
+
 ---
 
 ## 15. Retraction status protocol
@@ -896,11 +1200,11 @@ The **subject** is the set of DOIs and PMIDs of the best candidate's work cluste
    - Retraction Watch `RetractionNature`: Retraction → `retraction`, Correction → `correction`, Expression of concern → `expression_of_concern`, Reinstatement → `reinstatement`
    - OpenAlex `pull_notice_works[].link_type`: `retraction`, `withdrawal`, `removal`
 2. **De-duplicate** by `(type, notice_doi or record_id, source)` and sort by `update_sort_key`.
-3. **Direction check.** Crossref `update-to` on the subject is ignored unless the subject itself is a notice (kind `notice`). The retracted Surgisphere article carries `update-to` entries that point at its own notices (note 02 section 5.2). When the subject is a notice, the entry cites the notice instead of the paper; this is visible as `work_kind = notice`.
+3. **Direction check.** Crossref `update-to` on the subject is ignored unless the subject itself is a notice (kind `notice`). The retracted Surgisphere article carries `update-to` entries that point at its own notices (docs/research/02 section 5.2). When the subject is a notice, the entry cites the notice instead of the paper; this is visible as `work_kind = notice`.
 4. **Rank.** `retraction` 6 > `removal` 5 > `withdrawal` 4 > `partial_retraction` 3 > `expression_of_concern` 2 > `correction` = `erratum` 1. `new_version` and `other` are kept as notices but do not set a status.
 5. **Reinstatement.** If a `reinstatement` notice is dated later than every notice of rank ≥ 3, the status is `reinstated`. If the dates cannot be compared (missing), the status is `ambiguous`.
 6. **Status** is the class of the highest-ranked notice: `retracted`, `removed`, `withdrawn`, `partially_retracted`, `expression_of_concern`, `corrected`.
-7. **Label disagreement.** When two sources give different types for the same notice DOI (Retraction Watch "correction" versus PubMed "Retraction in" for Wakefield's 2004 notice, note 07 section A.4), the higher rank is used and `ambiguity` records `label_disagreement:<notice doi>`.
+7. **Label disagreement.** When two sources give different types for the same notice DOI (Retraction Watch "correction" versus PubMed "Retraction in" for Wakefield's 2004 notice, docs/research/07 section A.4), the higher rank is used and `ambiguity` records `label_disagreement:<notice doi>`.
 8. **Flags without notices.**
    - OpenAlex `is_retracted = true` with no notice from any source → `retracted`, with a notice of source `openalex`.
    - `is_pulled = true`, `is_retracted = false` and no notice → `ambiguous` (`pulled_without_notice`).
@@ -951,20 +1255,20 @@ Configuration keys are given as `section.key` of `citeproof.toml`. "Floor" means
 | Key | Default | Meaning | Cross-check |
 |---|---|---|---|
 | `matching.weights.identifier.same` | 19858 | entry identifier equals candidate's | `round(1000·log2(0.95/10⁻⁶))` |
-| `matching.weights.title.{exact,near,similar,diff}` | 10814, 5129, 1000, −6626 | title levels | note 11 §2.2 (m/u table) |
-| `matching.weights.authors.{all_family,first_family,some_overlap,none}` | 9731, 2322, −1000, −6490 | author levels | note 11 §2.2 |
-| `matching.weights.year.{exact,pm1,diff}` | 4087, 263, −4824 | year levels | note 11 §2.2 |
-| `matching.weights.venue.{same,diff}` | 4907, −1293 | venue levels | note 11 §2.2 |
-| `matching.weights.pages.{same,diff}` | 12773, −1737 | pages levels | note 11 §2.2 |
-| `matching.upper` | 12000 | MATCH weight threshold (milli-bits) | note 11 §2.2 |
-| `matching.lower` | 4000 | POSSIBLE threshold; also the `search.no_candidate` cut | note 11 §2.2 |
-| `matching.ambiguity_margin` | 2000 | top-2 margin across different works | rebiber rule, note 01 §7.4 |
-| `matching.title_near` | 0.95 | `near` level | note 11 prototype (ratio ≥ 95) |
-| `matching.title_similar` | 0.85 | `similar` level; `id.resolves_to_other_work` | note 11 prototype (ratio ≥ 85) |
-| `matching.title_floor` | 0.75 | `title.floor@1` | marple support 0.75 (note 01 §4.4); rejects GPT-2/3 (0.727) |
-| `matching.author_overlap_min` | 0.6 | `authors.overlap@1` ratio | RefChecker, HaRC, HalRef 0.6 (note 01 §7.1) |
+| `matching.weights.title.{exact,near,similar,diff}` | 10814, 5129, 1000, −6626 | title levels | docs/research/11 §2.2 (m/u table) |
+| `matching.weights.authors.{all_family,first_family,some_overlap,none}` | 9731, 2322, −1000, −6490 | author levels | docs/research/11 §2.2 |
+| `matching.weights.year.{exact,pm1,diff}` | 4087, 263, −4824 | year levels | docs/research/11 §2.2 |
+| `matching.weights.venue.{same,diff}` | 4907, −1293 | venue levels | docs/research/11 §2.2 |
+| `matching.weights.pages.{same,diff}` | 12773, −1737 | pages levels | docs/research/11 §2.2 |
+| `matching.upper` | 12000 | MATCH weight threshold (milli-bits) | docs/research/11 §2.2 |
+| `matching.lower` | 4000 | POSSIBLE threshold; also the `search.no_candidate` cut | docs/research/11 §2.2 |
+| `matching.ambiguity_margin` | 2000 | top-2 margin across different works | rebiber rule, docs/research/01 §7.4 |
+| `matching.title_near` | 0.95 | `near` level | docs/research/11 prototype (ratio ≥ 95) |
+| `matching.title_similar` | 0.85 | `similar` level; `id.resolves_to_other_work` | docs/research/11 prototype (ratio ≥ 85) |
+| `matching.title_floor` | 0.75 | `title.floor@1` | marple support 0.75 (docs/research/01 §4.4); rejects GPT-2/3 (0.727) |
+| `matching.author_overlap_min` | 0.6 | `authors.overlap@1` ratio | RefChecker, HaRC, HalRef 0.6 (docs/research/01 §7.1) |
 | `matching.author_overlap_min_authors` | 3 | list length from which the ratio applies | RefChecker (≥ 3 authors) |
-| `matching.year_tolerance` | 1 | `year.tolerance@1` | note 01 §7.1, note 11 §2.4 |
+| `matching.year_tolerance` | 1 | `year.tolerance@1` | docs/research/01 §7.1, docs/research/11 §2.4 |
 | `matching.sbmv_accept` | 0.34 | SBMV similarity floor | marple accept 0.34 |
 | `matching.sbmv_support_journal` | 4 | SBMV support, journal articles | marple |
 | `matching.sbmv_support_other` | 3 | SBMV support, other kinds | marple |
@@ -972,19 +1276,26 @@ Configuration keys are given as `section.key` of `citeproof.toml`. "Floor" means
 | `verdict.min_reachable_providers_for_fabrication` | 2 (floor 2) | condition (c) of section 7.2 | `MIN_REACHABLE_PROVIDERS` |
 | `verdict.min_strong_signal_groups` | 2 (floor 2) | condition (e) of section 7.2 | `MIN_STRONG_SIGNAL_GROUPS` |
 | `verdict.allow_likely_fabricated` | true | condition (f) | – |
-| `privacy.allowed_identifier_types` | all public identifier types | identifier types that may be sent | owner decision, ADR-019 (confirmed 2026-12-11) |
+| `privacy.allowed_identifier_types` | all public identifier types | identifier types that may be sent | design decision, ADR-019 (confirmed 2026-12-11) |
 | `privacy.allow_search` | true | searches at all | – |
 | `privacy.min_title_confidence` | `high` | titles sent in searches | ARCHITECTURE.md §14 |
 | `privacy.blocked_title_reasons` | `field_boundary_ambiguous`, `column_order_uncertain` | titles never sent | ARCHITECTURE.md §14 |
 | `providers.<p>.enabled` | true | per provider | – |
-| `providers.<p>.timeout_s` | 20 | per request | note 02 §9 |
-| `providers.<p>.search_rows` | crossref 10, openalex 10, datacite 10, dblp 10 | candidates per search | note 02 §3.4 (rows 5–10) |
+| `providers.<p>.timeout_s` | 20 | per request | docs/research/02 §9 |
+| `providers.<p>.search_rows` | crossref 10, openalex 10, datacite 10, dblp 10 | candidates per search | docs/research/02 §3.4 (rows 5–10) |
 | `providers.<p>.max_pages` | 1 | result pages per search | – |
 | `providers.<p>.max_requests_per_run` | unlimited | deterministic run budget | ARCHITECTURE.md §9 |
 | `providers.<p>.max_retries` | capability default (3) | retries of 429/5xx/timeouts | – |
-| `cache.ttl_days` | 7 | metadata TTL (online) | note 00 §2 |
-| `cache.retraction_ttl_days` | 1 | retraction-feeding responses | note 00 §2, note 03 §3 |
+| `cache.ttl_days` | 7 | metadata TTL (online) | docs/research/00 §2 |
+| `cache.retraction_ttl_days` | 1 | retraction-feeding responses | docs/research/00 §2, docs/research/03 §3 |
 | `cache.negative_ttl_days` | 1 | NOT_FOUND answers | – |
+| `input.reflist_style` | `detect` | read a plain-text list in this style (`apa`, `mla`, `harvard`, `chicago`, `ieee`, `vancouver`); CLI `--read-as`, REST `reflist_style` | – |
+| `input.max_reflist_references` | 500 (at most 5000) | most references in one list; a longer list is refused before any lookup | – |
+| `input.max_reflist_chars` | 200000 (at most 1000000) | most characters in one list | – |
+
+The two list limits are taken from the server's own configuration in the web interface and the
+REST API; a project's `citeproof.toml` cannot raise them there. On the command line the project
+file and `--set` apply as for every other key.
 
 ### 17.2 Fixed policy constants
 
@@ -1025,7 +1336,7 @@ Entry (`.bib`, no DOI):
 
 Work kind `proceedings_article` (version class `published`). No identifier, so phase II runs in the order crossref → openalex → dblp. Crossref receives `query.bibliographic=Attention is All you Need Vaswani Shazeer Parmar 2017`.
 
-**Crossref** answers with three `posted-content` records, all titled "Attention Is All You Need", all dated 2025, under the prefix 10.65215 (`10.65215/pc26a033`, `/ysbyhc05`, `/2q58a426`; note 01 section 6.1, note 02 section 3.5). For each of them (assuming the deposit lists all eight authors):
+**Crossref** answers with three `posted-content` records, all titled "Attention Is All You Need", all dated 2025, under the prefix 10.65215 (`10.65215/pc26a033`, `/ysbyhc05`, `/2q58a426`; docs/research/01 section 6.1, docs/research/02 section 3.5). For each of them (assuming the deposit lists all eight authors):
 
 | Comparison | Level | Weight |
 |---|---|---|
@@ -1043,7 +1354,7 @@ The weight alone is above `upper`, which is exactly the trap of a title-and-auth
 
 All three are NON_MATCH. They are three different clusters, but no MATCH exists, so there is no ambiguity. Their weight (≥ `lower`) still blocks `search.no_candidate`.
 
-**OpenAlex** (`filter=title.search:Attention is All you Need&include_pulled=true`) returns W2626778328: publication year 2017, a NeurIPS location and an arXiv location, DOI `10.48550/arxiv.1706.03762` (note 11 section 3.5; note 03 section 1.6):
+**OpenAlex** (`filter=title.search:Attention is All you Need&include_pulled=true`) returns W2626778328: publication year 2017, a NeurIPS location and an arXiv location, DOI `10.48550/arxiv.1706.03762` (docs/research/11 section 3.5; docs/research/03 section 1.6):
 
 | Comparison | Level | Weight |
 |---|---|---|
@@ -1060,7 +1371,7 @@ All constraints are `true`. SBMV similarity is 4/7 = 0.571, and support is 4 (ti
 
 **Variants:**
 
-- **OpenAlex budget exhausted.** OpenAlex is `unavailable(budget_exhausted)`. DBLP then returns `conf/nips/VaswaniSPUJGKP17` (venue NIPS, pages 5998-6008, year 2017; the trailing period of "Attention is All you Need." is removed by normalization) and the CoRR record `journals/corr/VaswaniSPUJGKP17` (note 04 section 1.5). The NIPS record: title 10814 + authors 9731 + year 4087 + pages 12773 + venue (with "NIPS" in the packaged alias list) 4907 = 42312. MATCH. The CoRR record is version-related (the preprint predicate holds) and capped at POSSIBLE by `version.class@1`, so it is not a competitor. Verdict: `VERIFIED`.
+- **OpenAlex budget exhausted.** OpenAlex is `unavailable(budget_exhausted)`. DBLP then returns `conf/nips/VaswaniSPUJGKP17` (venue NIPS, pages 5998-6008, year 2017; the trailing period of "Attention is All you Need." is removed by normalization) and the CoRR record `journals/corr/VaswaniSPUJGKP17` (docs/research/04 section 1.5). The NIPS record: title 10814 + authors 9731 + year 4087 + pages 12773 + venue (with "NIPS" in the packaged alias list) 4907 = 42312. MATCH. The CoRR record is version-related (the preprint predicate holds) and capped at POSSIBLE by `version.class@1`, so it is not a competitor. Verdict: `VERIFIED`.
 - **OpenAlex and DBLP both unavailable.** Only the NON_MATCH re-deposits remain, and only one relevant registry (Crossref) is reachable. Row 9: `UNRESOLVED`. This is never `LIKELY_FABRICATED` and never a "correction" to 2025.
 
 ### 18.2 An arXiv DOI that Crossref does not know
@@ -1076,8 +1387,8 @@ Entry:
 
 DOI normalization gives `10.48550/arxiv.1706.03762` (lower-cased). It is also the arXiv id `1706.03762`. Work kind `preprint` (rule 2). Phase I:
 
-1. doi.org/ra answers `[{"DOI":"10.48550/arXiv.1706.03762","RA":"DataCite"}]` (note 02 section 6).
-2. Routing sends `datacite /dois/10.48550/arxiv.1706.03762` → 200 (`resourceTypeGeneral: Preprint`, `publicationYear: 2017`, version 7, note 04 section 2.5), and an OpenAlex singleton.
+1. doi.org/ra answers `[{"DOI":"10.48550/arXiv.1706.03762","RA":"DataCite"}]` (docs/research/02 section 6).
+2. Routing sends `datacite /dois/10.48550/arxiv.1706.03762` → 200 (`resourceTypeGeneral: Preprint`, `publicationYear: 2017`, version 7, docs/research/04 section 2.5), and an OpenAlex singleton.
 
 A tool that asks Crossref `/works/10.48550/arXiv.1706.03762` gets a 404, and a naive implementation would report a non-existent DOI. CiteProof never sends that request (section 9.1). Even if a Crossref 404 were recorded, rule `crossref.404_text_plain@1` makes it a NOT_FOUND for Crossref only, which is a routing fact. `doi.not_registered` requires doi_ra evidence, and doi.org/ra said the DOI exists.
 
@@ -1096,21 +1407,21 @@ Entry:
   doi     = {10.1016/S0140-6736(97)11096-0}}
 ```
 
-DOI normalization: `10.1016/s0140-6736(97)11096-0`. The trailing `)` is balanced and is kept. doi.org/ra → Crossref. `crossref /works/{doi}` returns the title `"RETRACTED: Ileal-lymphoid-nodular hyperplasia, …"` (note 02 section 5.2). The stamp is removed by `STAMP_RE` and recorded as `title_stamp:retracted`, so the title level is `exact`. With identifier, title, authors, year, venue and pages all agreeing, the weight is 19858 + 10814 + 9731 + 4087 + 4907 + 12773 = 62170. MATCH, validated identifier match. Verdict: `VERIFIED`. The stamp is never adopted into the title (section 14.4).
+DOI normalization: `10.1016/s0140-6736(97)11096-0`. The trailing `)` is balanced and is kept. doi.org/ra → Crossref. `crossref /works/{doi}` returns the title `"RETRACTED: Ileal-lymphoid-nodular hyperplasia, …"` (docs/research/02 section 5.2). The stamp is removed by `STAMP_RE` and recorded as `title_stamp:retracted`, so the title level is `exact`. With identifier, title, authors, year, venue and pages all agreeing, the weight is 19858 + 10814 + 9731 + 4087 + 4907 + 12773 = 62170. MATCH, validated identifier match. Verdict: `VERIFIED`. The stamp is never adopted into the title (section 14.4).
 
 Retraction (section 15). The subject is `10.1016/s0140-6736(97)11096-0` (PMID 9500320 if known).
 
 - Crossref `updated-by` [VERIFIED-LIVE]: `correction`, notice `10.1016/s0140-6736(04)15715-2`, source `retraction-watch`, record 17269, 2004-03-06; `retraction`, notice `10.1016/s0140-6736(10)60175-4`, source `retraction-watch`, record 4036, 2010-02-06.
-- OpenAlex singleton: `is_retracted: true`, `is_pulled: true`, `pull_notice_works` with `link_type: retraction` (note 03 section 1.5).
+- OpenAlex singleton: `is_retracted: true`, `is_pulled: true`, `pull_notice_works` with `link_type: retraction` (docs/research/03 section 1.5).
 - Retraction Watch CSV (if fetched): records 4036 (Retraction) and 17269 (Correction).
 
 The highest rank is `retraction`: status `retracted`, with both notices and `sources_checked = [crossref, openalex, retraction_watch]`. `CP-STAT-001` (error) fires while the verdict stays `VERIFIED`: the reference is genuine, and it cites a retracted paper. When PubMed is added, its "Retraction in" label for the 2004 notice disagrees with Retraction Watch's "correction". The status stays `retracted` and `ambiguity` records `label_disagreement:10.1016/s0140-6736(04)15715-2`.
 
-**Without the DOI**, the search phase runs. An OpenAlex title search without `include_pulled=true` would have returned the retraction notice "Retraction—Ileal-lymphoid-…" and other records, but not the article itself (note 03 section 1.5). CiteProof always sends `include_pulled=true`. The notice, if returned, is of kind `notice`, and `kind.compatible@1` (notice vs journal article) makes it NON_MATCH, so the paper is never confused with its notice.
+**Without the DOI**, the search phase runs. An OpenAlex title search without `include_pulled=true` would have returned the retraction notice "Retraction—Ileal-lymphoid-…" and other records, but not the article itself (docs/research/03 section 1.5). CiteProof always sends `include_pulled=true`. The notice, if returned, is of kind `notice`, and `kind.compatible@1` (notice vs journal article) makes it NON_MATCH, so the paper is never confused with its notice.
 
 ### 18.4 A fabricated reference, with and without a DOI
 
-Entry (the live test of note 01 section 6.2):
+Entry (the live test of docs/research/01 section 6.2):
 
 ```bibtex
 @article{smith2022neural,
@@ -1119,9 +1430,9 @@ Entry (the live test of note 01 section 6.2):
   journal = {Journal of Machine Learning Research}, volume = {23}, pages = {1--34}, year = {2022}}
 ```
 
-**Without a DOI.** Crossref answers with relevance-ranked noise. The `component` record `10.1021/acs.jcim.6c01926.s001` (with `issued [[null]]`, so its year is missing) is `fragment_or_container`. `10.1038/s42256-022-00447-x` ("Molecular contrastive learning of representations via graph neural networks", 2022) has a title score of 0.463 (`diff`, below the floor), no author overlap (`none`), year `exact`, venue `diff`: 4087 − 6626 − 6490 − 1293 = −10322 before pages. The third hit is similar. OpenAlex answers `count: 0` (`not_found`, note 03 section 1.4). No candidate reaches `lower`, so `search.no_candidate` is emitted. That is one strong group, `search` only. Verdict: `UNVERIFIED` (row 11, `CP-INT-006`, info), never `LIKELY_FABRICATED`.
+**Without a DOI.** Crossref answers with relevance-ranked noise. The `component` record `10.1021/acs.jcim.6c01926.s001` (with `issued [[null]]`, so its year is missing) is `fragment_or_container`. `10.1038/s42256-022-00447-x` ("Molecular contrastive learning of representations via graph neural networks", 2022) has a title score of 0.463 (`diff`, below the floor), no author overlap (`none`), year `exact`, venue `diff`: 4087 − 6626 − 6490 − 1293 = −10322 before pages. The third hit is similar. OpenAlex answers `count: 0` (`not_found`, docs/research/03 section 1.4). No candidate reaches `lower`, so `search.no_candidate` is emitted. That is one strong group, `search` only. Verdict: `UNVERIFIED` (row 11, `CP-INT-006`, info), never `LIKELY_FABRICATED`.
 
-**With `doi = {10.9999/doesnotexist.xyz}`.** doi.org/ra answers `"status":"DOI does not exist"` (note 02 section 6), which emits `doi.not_registered` (group `doi_ra`, readings `[10.9999/doesnotexist.xyz]`). No registry lookup is routed. The searches run as above, so `search.no_candidate` is emitted too. Crossref and OpenAlex are both reachable and relevant for `journal_article`. Two strong groups, one not `search`, no MATCH/POSSIBLE/ABSTAIN: `LIKELY_FABRICATED` (row 10, `CP-INT-001`).
+**With `doi = {10.9999/doesnotexist.xyz}`.** doi.org/ra answers `"status":"DOI does not exist"` (docs/research/02 section 6), which emits `doi.not_registered` (group `doi_ra`, readings `[10.9999/doesnotexist.xyz]`). No registry lookup is routed. The searches run as above, so `search.no_candidate` is emitted too. Crossref and OpenAlex are both reachable and relevant for `journal_article`. Two strong groups, one not `search`, no MATCH/POSSIBLE/ABSTAIN: `LIKELY_FABRICATED` (row 10, `CP-INT-001`).
 
 **Same, but OpenAlex timed out.** One reachable relevant registry: `UNRESOLVED` (row 9).
 
@@ -1129,7 +1440,7 @@ Entry (the live test of note 01 section 6.2):
 
 ### 18.5 Faster R-CNN: version years, extension and ambiguity
 
-DBLP lists three records with identical titles and author lists (note 11 section 3.4): `conf/nips/RenHGS15` (NIPS 2015, no DOI), `journals/corr/RenHG015` (CoRR 2015, `10.48550/ARXIV.1506.01497`) and `journals/pami/RenHG017` (TPAMI 2017, `10.1109/TPAMI.2016.2577031`).
+DBLP lists three records with identical titles and author lists (docs/research/11 section 3.4): `conf/nips/RenHGS15` (NIPS 2015, no DOI), `journals/corr/RenHG015` (CoRR 2015, `10.48550/ARXIV.1506.01497`) and `journals/pami/RenHG017` (TPAMI 2017, `10.1109/TPAMI.2016.2577031`).
 
 **Full journal entry** (`@article`, TPAMI, volume 39, number 6, pages 1137–1149, year 2017; the volume, issue and pages are *illustrative* here). Crossref returns the TPAMI record with the year set {2016 (online), 2017 (print)}. The year distance is 0 (an entry year of 2016 would also be 0). Title + authors + year + venue + pages = 10814 + 9731 + 4087 + 4907 + 12773 = 42312: MATCH, and the search stops. The entry has no DOI, so `doi` ADD `10.1109/tpami.2016.2577031` is proposed with basis `search_match`, as `SUGGEST`. Verdict: `VERIFIED_WITH_CORRECTIONS`.
 
@@ -1158,7 +1469,7 @@ The title comes from He et al. (CVPR 2016, `10.1109/cvpr.2016.90`), and the auth
 
 ### 18.7 Two identifiers that disagree (*illustrative*)
 
-An entry with `doi = {10.1109/CVPR.2016.90}` and `eprint = {1603.05027}` (arXiv, with `arxiv` allowed by privacy). The DOI resolves to "Deep residual learning for image recognition". The arXiv id resolves through DataCite to "Identity mappings in deep residual networks". The two records are different clusters and not version-related, and their title score is 0.414 < 0.75 (note 11 section 1.3), so they cannot-link. Row 2: `IDENTIFIER_CONFLICT` (`CP-INT-003`), whatever the rest of the entry says.
+An entry with `doi = {10.1109/CVPR.2016.90}` and `eprint = {1603.05027}` (arXiv, with `arxiv` allowed by privacy). The DOI resolves to "Deep residual learning for image recognition". The arXiv id resolves through DataCite to "Identity mappings in deep residual networks". The two records are different clusters and not version-related, and their title score is 0.414 < 0.75 (docs/research/11 section 1.3), so they cannot-link. Row 2: `IDENTIFIER_CONFLICT` (`CP-INT-003`), whatever the rest of the entry says.
 
 ---
 
@@ -1173,4 +1484,4 @@ This revision of the protocol made these changes to the contracts. Each one is c
 Open points carried over from ARCHITECTURE.md:
 
 - the per-provider `not_found_rule` fixtures (open issue 8)
-- the calibration of the relevance table and of the thresholds in section 17 against the EVALUATION.md benchmark (open issue 6). Thresholds are tuned on a separate validation split, never on the test split (note 01 section 7.5).
+- the calibration of the relevance table and of the thresholds in section 17 against the EVALUATION.md benchmark (open issue 6). Thresholds are tuned on a separate validation split, never on the test split (docs/research/01 section 7.5).

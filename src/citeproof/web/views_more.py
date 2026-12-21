@@ -85,6 +85,7 @@ from citeproof.web.views import (
     printed_copy_ids,
     render_page,
     require_csrf,
+    require_form_cookie,
     run_nav,
     services_of,
 )
@@ -176,6 +177,7 @@ async def _read_form(request: Request, *, max_files: int = 0) -> FormData:
     content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if content_type not in ("multipart/form-data", "application/x-www-form-urlencoded"):
         raise UsageError("send the form as multipart/form-data")
+    require_form_cookie(request)
     return await request.form(max_files=max_files, max_fields=_MAX_FIELDS)
 
 

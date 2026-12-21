@@ -13,7 +13,7 @@ that nothing outside a temporary folder is read or written:
 
 Usage::
 
-    python scripts/smoke_install.py PATH/TO/citeproof [--expect-version 0.1.0] [--repo DIR]
+    python scripts/smoke_install.py PATH/TO/citeproof [--expect-version X.Y.Z] [--repo DIR]
 
 Exit status 0 when every check passes; the result hash is printed as ``result_hash <hex>``.
 """

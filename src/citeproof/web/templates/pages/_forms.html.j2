@@ -14,26 +14,36 @@
 {%- endmacro %}
 
 {#- Style and network options. prefix makes the ids unique when a page has several forms. -#}
-{% macro check_options(prefix, style_choices, chosen_style, other_style, offline_chosen, server_offline) -%}
+{#- style_field=false leaves out the citation style (a project of reference lists only has no
+rendered list to compare); a form with a paste box shows the list's style next to the box
+(read_as_field) instead of here. -#}
+{% macro check_options(prefix, style_choices, chosen_style, other_style, offline_chosen, server_offline, read_as_choices=(), chosen_read_as="detect", style_field=true) -%}
 <fieldset class="options">
 <legend>Options</legend>
-<div class="field">
-<label for="{{ prefix }}-style">Citation style</label>
+{% if style_field %}
+<div class="field style-field">
+<label for="{{ prefix }}-style">Compare formatting with style</label>
 <select id="{{ prefix }}-style" name="style" aria-describedby="{{ prefix }}-style-help">
 {% for value, label in style_choices %}
 <option value="{{ value }}"{% if value == chosen_style %} selected{% endif %}>{{ label }}</option>
 {% endfor %}
 </select>
-<p class="help" id="{{ prefix }}-style-help">The rendered reference list is compared with this style. "From the manuscript" uses the style named by <span class="mono">\bibliographystyle</span>.</p>
+<p class="help" id="{{ prefix }}-style-help">For LaTeX projects: the reference list is rendered in this style and compared with the paper's. "From the manuscript" uses the style named by <span class="mono">\bibliographystyle</span>.</p>
 </div>
+{% endif %}
+{% if style_field or read_as_choices %}
 <details class="more-options"{% if other_style %} open{% endif %}>
 <summary>More options</summary>
-<div class="field">
+{% if style_field %}
+<div class="field style-field">
 <label for="{{ prefix }}-style-other">Other style name <span class="muted">(optional)</span></label>
 <input id="{{ prefix }}-style-other" name="style_other" class="mono" type="text" value="{{ other_style }}" maxlength="128" pattern="(csl:)?[A-Za-z0-9_][A-Za-z0-9_.\-]*" placeholder="e.g. IEEEtran or csl:apa" aria-describedby="{{ prefix }}-style-other-help">
 <p class="help" id="{{ prefix }}-style-other-help">A .bst name known to TeX, or <span class="mono">csl:</span> and a bundled CSL style. Overrides the list.</p>
 </div>
+{% endif %}
+{% if read_as_choices %}{{ read_as_field(prefix, read_as_choices, chosen_read_as) }}{% endif %}
 </details>
+{% endif %}
 <div class="field check">
 {% if server_offline %}
 <input id="{{ prefix }}-offline" name="offline" type="checkbox" value="1" checked disabled aria-describedby="{{ prefix }}-offline-help">
@@ -48,14 +58,67 @@
 </fieldset>
 {%- endmacro %}
 
+{#- How a reference list is read: detected, or a style chosen because it was read wrongly. -#}
+{% macro read_as_field(prefix, read_as_choices, chosen_read_as) -%}
+<div class="field read-as-field">
+<label for="{{ prefix }}-read-as">Style of the list</label>
+<select id="{{ prefix }}-read-as" name="read_as" aria-describedby="{{ prefix }}-read-as-help">
+{% for value, label in read_as_choices %}
+<option value="{{ value }}"{% if value == chosen_read_as %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+<p class="help" id="{{ prefix }}-read-as-help">Leave it on Detect. Choose a style only if references are read wrongly.</p>
+</div>
+{%- endmacro %}
+
 {#- The file picker that also accepts dropped files (upload.js adds the drop area behaviour). -#}
 {% macro file_drop(prefix, max_upload) -%}
 <div class="dropzone" data-dropzone>
 <label for="{{ prefix }}-files" class="dropzone-label">
 <span class="dropzone-title">Drop files here or choose them</span>
-<span class="help" id="{{ prefix }}-files-help">.bib, .tex, .bbl, .aux or PDF files, or a .zip of the LaTeX project folder. Up to {{ max_upload | filesize }} in total.</span>
+<span class="help" id="{{ prefix }}-files-help">.bib, .tex, .bbl, .aux or PDF files, a reference list as .txt, .docx or .odt, or a .zip of the LaTeX project folder. Up to {{ max_upload | filesize }} in total.</span>
 </label>
-<input id="{{ prefix }}-files" name="files" type="file" multiple required accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,application/pdf,application/zip" aria-describedby="{{ prefix }}-files-help">
+<input id="{{ prefix }}-files" name="files" type="file" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,.txt,.docx,.odt,application/pdf,application/zip,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" aria-describedby="{{ prefix }}-files-help">
 <ul class="dropzone-list mono" data-dropzone-list aria-live="polite"></ul>
 </div>
+{%- endmacro %}
+
+{#- The paste box: a reference list in any style, kept exactly as typed when the form is shown again.
+"Use a sample list" (upload.js) fills it with paste_sample (citeproof.samples) and checks nothing
+by itself; it stays hidden without the script. The empty-box message under it is written by
+upload.js when Start check is pressed with nothing to check (the server says the same). -#}
+{% macro paste_box(prefix, pasted, paste_limit, read_as_choices=(), chosen_read_as="detect") -%}
+<div class="field paste-field">
+<div class="paste-head">
+<label for="{{ prefix }}-pasted">Paste your reference list</label>
+<button type="button" class="link-button paste-sample" data-paste-sample="{{ prefix }}-pasted" data-sample="{{ paste_sample | data_text }}" hidden>Use a sample list</button>
+</div>
+<textarea id="{{ prefix }}-pasted" name="pasted" class="paste-box mono" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="{{ prefix }}-pasted-error {{ prefix }}-pasted-help" placeholder="{{ paste_placeholder }}">
+{{ pasted | data_text }}</textarea>
+<p class="help" id="{{ prefix }}-pasted-help">{{ paste_hint }} {{ paste_scope }} {{ paste_limit }}</p>
+<p class="field-error" id="{{ prefix }}-pasted-error" data-paste-error hidden></p>
+</div>
+{% if read_as_choices %}{{ read_as_field(prefix, read_as_choices, chosen_read_as) }}{% endif %}
+{%- endmacro %}
+
+{#- How references are given: a tab row of two choices, "Paste references" and "Upload files".
+The tabs are radio buttons, so the row works without JavaScript; the stylesheet shows the
+chosen panel only. Whatever is filled in is used: a pasted list and files are checked together. -#}
+{% macro reference_inputs(prefix, max_upload, pasted, paste_limit, first="paste", read_as_choices=(), chosen_read_as="detect") -%}
+{% set order = ("paste", "files") if first == "paste" else ("files", "paste") %}
+{% set labels = {"paste": "Paste references", "files": "Upload files"} %}
+<fieldset class="source-picker" data-source-picker>
+<legend class="visually-hidden">How to add the references</legend>
+<div class="source-tabs">
+{% for value in order %}
+<input type="radio" class="source-radio" id="{{ prefix }}-source-{{ value }}" name="source" value="{{ value }}"{% if loop.first %} checked{% endif %}>
+<label for="{{ prefix }}-source-{{ value }}" class="source-tab">{{ labels[value] }}<span class="source-count mono" data-source-count="{{ value }}"></span></label>
+{% endfor %}
+</div>
+{% for value in order %}
+<div class="source-panel" data-source="{{ value }}">
+{% if value == "paste" %}{{ paste_box(prefix, pasted, paste_limit, read_as_choices, chosen_read_as) }}{% else %}{{ file_drop(prefix, max_upload) }}{% endif %}
+</div>
+{% endfor %}
+</fieldset>
 {%- endmacro %}

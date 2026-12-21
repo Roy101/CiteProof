@@ -6,6 +6,12 @@ section 13.25). ``freeze`` writes the SHA-256 of every file that decides a score
 * the scorer and the report code (``citeproof_bench/score/*.py``, ``stats.py``, ``report.py``,
   ``gold.py``, ``adjudicate.py``);
 * ``targets.yaml`` and every adjudication log under ``bench/data/adjudications``;
+* the paste-track generator (``generators/paste.py``), the build command with its held-out
+  guard (``generators/build.py``, ``generators/commands.py``), the seeds (``seeds.py``), the
+  partition plan (``snapshots.py``), the runner (``runner.py``), the variants
+  (``bench/data/variants``) and the CSL files the generator renders with (``bench/data/csl``
+  and the styles packaged with CiteProof, which the CiteProof tree hash below covers too), so a
+  held-out paste build is rendered, recorded and replayed with the frozen code;
 * the gold files and the manifest of the scored corpus;
 * the CiteProof source tree (``src/citeproof``), as one tree hash.
 
@@ -30,6 +36,17 @@ BENCH_ROOT: Final = PACKAGE.parents[1]
 DATA_DIR: Final = BENCH_ROOT / "data"
 CITEPROOF_SRC: Final = BENCH_ROOT.parent / "src" / "citeproof"
 SCORER_FILES: Final = ("stats.py", "report.py", "gold.py", "adjudicate.py")
+#: The code that builds, records and replays the held-out paste inputs: the generator, the
+#: build command and its held-out guard, the seeds, the partition plan and the runner (which
+#: adds the reference-list export T-P9 scores).
+BUILD_FILES: Final = (
+    "generators/paste.py",
+    "generators/build.py",
+    "generators/commands.py",
+    "seeds.py",
+    "snapshots.py",
+    "runner.py",
+)
 GOLD_FILES: Final = (
     "manifest.json",
     "gold/references.jsonl",
@@ -61,6 +78,15 @@ def freeze_record(
         files[f"citeproof_bench/score/{p.name}"] = _sha(p)
     for name in SCORER_FILES:
         files[f"citeproof_bench/{name}"] = _sha(PACKAGE / name)
+    for name in BUILD_FILES:
+        files[f"citeproof_bench/{name}"] = _sha(PACKAGE / name)
+    variants = data / "variants"
+    for p in sorted(variants.rglob("*")):
+        if p.is_file():
+            files[f"data/variants/{p.relative_to(variants).as_posix()}"] = _sha(p)
+    for p in sorted((data / "csl").glob("*")):
+        if p.is_file():
+            files[f"data/csl/{p.name}"] = _sha(p)
     files["data/targets.yaml"] = _sha(data / "targets.yaml")
     adjudications = data / "adjudications"
     for p in sorted(adjudications.rglob("*")):

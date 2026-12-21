@@ -13,7 +13,7 @@ BIBLATEX = BBL / "biblatex"
 HANDWRITTEN = BBL / "handwritten"
 PDF_CORPUS = ROOT / "pdf"
 
-#: The styles of research note 09 section 4.4 (reference outputs in ``note09_expected.json``).
+#: The styles of docs/research/09 section 4.4 (reference outputs in ``note09_expected.json``).
 NOTE09_STYLES: tuple[str, ...] = (
     "IEEEtran",
     "ACM-Reference-Format",

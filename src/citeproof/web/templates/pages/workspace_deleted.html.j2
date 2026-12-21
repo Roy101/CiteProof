@@ -1,0 +1,11 @@
+{#- Shown after "Delete my checks now". No context of its own. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title">
+<h1>Your checks were deleted</h1>
+</div>
+<p>Every project, check, uploaded file and report you kept on this server is gone.</p>
+<p class="actions">{{ ui.button_link("Start a new check", "/") }}</p>
+{% endblock %}

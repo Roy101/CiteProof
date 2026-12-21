@@ -1,5 +1,5 @@
 """Citation-key migration map, identical-key renames and ``.bib``-internal key references
-(research note 11 section 5.3; ARCHITECTURE.md section 23 step 6).
+(docs/research/11 section 5.3; ARCHITECTURE.md section 23 step 6).
 
 * :func:`group_migrations`: one :class:`KeyMigration` per non-canonical member whose key
   differs from the canonical key under the backend's :data:`KeyComparison` (bibtex compares

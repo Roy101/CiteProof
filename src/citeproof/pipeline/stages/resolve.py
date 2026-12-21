@@ -19,7 +19,7 @@ from citeproof.core.matching.constraints import IdentifierState
 from citeproof.core.matching.resolver import Resolution, resolve
 from citeproof.core.normalize.venues import VenueIndex
 from citeproof.model.document import Document
-from citeproof.model.enums import WorkKind
+from citeproof.model.enums import RecordSourceFormat, WorkKind
 from citeproof.model.matching import Candidate, MatchResult
 from citeproof.pipeline.context import RunContext
 from citeproof.pipeline.stages.normalize import entry_work_kind
@@ -58,6 +58,7 @@ def run(ctx: RunContext, inp: ResolveIn) -> ResolveOut:
                 ctx.config.matching,
                 identifier_states=dict(inp.identifier_states.get(record.record_id, ())),
                 venue_index=inp.venue_index,
+                swapped_names=record.source_format is RecordSourceFormat.TEXT_REFERENCE,
             )
         )
     matches = tuple(m for r in resolutions for m in r.matches)

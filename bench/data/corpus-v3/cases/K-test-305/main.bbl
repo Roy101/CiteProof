@@ -1,0 +1,101 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allen and Young(2020)]{allen20206fe6}
+D.~K. Allen and J.~D. Young.
+\newblock Tracing metabolic flux through time and space with isotope labeling experiments.
+\newblock \emph{Current Opinion in Biotechnology}, 64:\penalty0 92--100, 2020.
+\newblock \doi{10.1016/j.copbio.2019.11.003}.
+
+\bibitem[Argyros(1999)]{argyros1999i7gk}
+I.~K. Argyros.
+\newblock Results on newton methods. part 1: A unified approach for constructing perturbed newton-like methods in banach space and their applications.
+\newblock \emph{Applied Mathematics and Computation}, 102\penalty0 (2-3):\penalty0 203--222, 1999.
+\newblock \doi{10.1016/s0096-3003(98)10017-6}.
+
+\bibitem[Bishop-Ross et~al.(2017)Bishop-Ross, Corson, and Ross]{bishopross20177ouf}
+R.~Bishop-Ross, J.~M. Corson, and J.~L. Ross.
+\newblock Context-sensitive languages and g-automata.
+\newblock \emph{International Journal of Algebra and Computation}, 27\penalty0 (02):\penalty0 237--249, 2017.
+\newblock \doi{10.1142/s0218196717500102}.
+
+\bibitem[Ekstrand and Kluver(2021)]{ekstrand2021kp2p}
+M.~D. Ekstrand and D.~Kluver.
+\newblock Exploring author gender in book rating and recommendation.
+\newblock \emph{User Modeling and User-Adapted Interaction}, 31\penalty0 (3):\penalty0 377--420, 2021.
+\newblock \doi{10.1007/s11257-020-09284-2}.
+
+\bibitem[G{\"o}hner and Schmid(1989)]{gohner1989m4ub}
+Michael G{\"o}hner and Karl-Heinz Schmid.
+\newblock Einheitliche programmierung von industrierobotersystemen mit einem struktureditor.
+\newblock \emph{Robotersysteme}, 5:\penalty0 141--148, 1989.
+
+\bibitem[Hollier et~al.(2025)Hollier, Brown, and Permvattana]{hollier20253qkl}
+S.~Hollier, J.~Brown, and R.~Permvattana.
+\newblock Accessible workplace, inaccessible workflows: mandatory documents, challenges and workarounds in accessible onboarding.
+\newblock In \emph{Proceedings of the 22nd International Web for All Conference}, pages 1--3. ACM, 2025.
+\newblock \doi{10.1145/3744257.3744265}.
+
+\bibitem[Hou et~al.(2018)Hou, Liao, Zhang, Sun, Li, and Wang]{hou2018nhuq}
+T.~Hou, J.~Liao, C.~Zhang, C.~Sun, X.~Li, and G.~Wang.
+\newblock Elevated expression of mir-146, mir-139 and mir-340 involved in regulating th1/th2 balance with acute exposure of fine particulate matter in mice.
+\newblock \emph{International Immunopharmacology}, 54:\penalty0 68--77, 2018.
+\newblock \doi{10.1016/j.intimp.2017.10.003}.
+
+\bibitem[Kneip and Li(2014)]{kneip2014g32o}
+L.~Kneip and H.~Li.
+\newblock Efficient computation of relative pose for multi-camera systems.
+\newblock In \emph{2014 IEEE Conference on Computer Vision and Pattern Recognition}, pages 446--453. IEEE, 2014.
+\newblock \doi{10.1109/cvpr.2014.64}.
+
+\bibitem[Laino et~al.(2014)Laino, Iezzi, Piattelli, {Lo Muzio}, and Cicci{\`u}]{laino2014frsm}
+L.~Laino, G.~Iezzi, A.~Piattelli, L.~{Lo Muzio}, and M.~Cicci{\`u}.
+\newblock Vertical ridge augmentation of the atrophic posterior mandible with sandwich technique: Bone block from the chin area versus corticocancellous bone block allograft{\textemdash}clinical and histological prospective randomized controlled study.
+\newblock \emph{BioMed Research International}, 2014:\penalty0 1--7, 2014.
+\newblock \doi{10.1155/2014/982104}.
+
+\bibitem[Mandal et~al.(2020)Mandal, Best, Shaw, and Cutler]{mandal2020q2z6}
+S.~Mandal, C.~T. Best, J.~Shaw, and A.~Cutler.
+\newblock Bilingual phonology in dichotic perception: A case study of malayalam and english voicing.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.853}.
+
+\bibitem[Ranganath et~al.(2016)Ranganath, Tran, and Blei]{ranganath2016unwh}
+R.~Ranganath, D.~Tran, and D.~M. Blei.
+\newblock Hierarchical variational models.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 324--333, 2016.
+
+\bibitem[Simionovski et~al.(2015)Simionovski, Vaz, Gon{\c{c}}alez, and Wirth]{simionovski2015tvo3}
+A.~Simionovski, R.~G. Vaz, O.~L. Gon{\c{c}}alez, and G.~Wirth.
+\newblock Impact of total ionizing dose on bulk built-in current sensors with dynamic storage cell.
+\newblock \emph{Journal of Electronic Testing}, 31\penalty0 (4):\penalty0 411--417, 2015.
+\newblock \doi{10.1007/s10836-015-5537-1}.
+
+\bibitem[V(2015)]{v2015u53b}
+S.~V.
+\newblock Invitro anti-mycotic activity of hydro alcoholic extracts of some indian medicinal plants against fluconazole resistant candida albicans.
+\newblock \emph{JCDR}, 2015.
+\newblock \doi{10.7860/jcdr/2015/14178.6273}.
+
+\bibitem[Veit(2025)]{veit2025w4yd}
+W.~Veit.
+\newblock Pathological complexity and the function of consciousness in nature: Part 1.
+\newblock \emph{Adaptive Behavior}, 33\penalty0 (3):\penalty0 165--168, 2025.
+\newblock \doi{10.1177/10597123251345750}.
+
+\bibitem[Wang et~al.(2025)Wang, Chen, Kanagawa, and Oates]{wang2025uh3v}
+C.~Wang, W.~Y. Chen, H.~Kanagawa, and C.~J. Oates.
+\newblock Reinforcement learning for adaptive {MCMC}.
+\newblock In \emph{International Conference on Artificial Intelligence and Statistics, AISTATS 2025, Mai Khao, Thailand, 3-5 May 2025}, pages 640--648, 2025.
+
+\bibitem[Wang et~al.(2019)Wang, Gong, Chin, and Arefiev]{wang2019evg7}
+T.~Wang, Z.~Gong, K.~Chin, and A.~Arefiev.
+\newblock Impact of ion dynamics on laser-driven electron acceleration and gamma-ray emission in structured targets at ultra-high laser intensities.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 61\penalty0 (8):\penalty0 084004, 2019.
+\newblock \doi{10.1088/1361-6587/ab2499}.
+
+\end{thebibliography}

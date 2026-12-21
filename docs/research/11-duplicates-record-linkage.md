@@ -370,7 +370,7 @@ Every adopted value carries provenance in the report: `{field, value, source: "e
 Rules:
 - `to` must be the canonical key and must exist in the output .bib.
 - Chains are flattened (A→B, B→C ⇒ A→C), and cycles are a hard error.
-- Removed .bib entries can optionally be kept as `@comment{citeproof: HeZRS16 -> he2016deep}`, or as biblatex `ids = {HeZRS16}` on the canonical entry. biblatex's `ids` field gives alias keys, so old `\cite{HeZRS16}` still works even without rewriting the .tex [UNVERIFIED in this session; check the biblatex manual §2.2.3 "Special fields"]. That gives a zero-edit migration option for biblatex users.
+- Removed .bib entries can optionally be kept as `@comment{citeproof: HeZRS16 -> he2016deep}`, or as biblatex `ids = {HeZRS16}` on the canonical entry. biblatex's `ids` field gives alias keys, so old `\cite{HeZRS16}` still works even without rewriting the .tex [UNVERIFIED at the time of writing; check the biblatex manual §2.2.3 "Special fields"]. That gives a zero-edit migration option for biblatex users.
 - Also rewrite the keys inside the .bib itself: `crossref`, `xref`, `xdata`, `related`, `ids` and `set` fields.
 
 ---

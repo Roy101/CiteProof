@@ -101,13 +101,24 @@ from pathlib import Path
 from typing import Any, Final
 
 import jinja2
+import markupsafe
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import citeproof
 from citeproof.adapters.clock import FakeClock, SystemClock
 from citeproof.adapters.http.cache import OfflineTerminal
-from citeproof.config.models import CiteProofConfig, RunOptions
+from citeproof.branding import (
+    LIST_INPUT,
+    PARTLY_READ,
+    PASTE_HINT,
+    PASTE_LABEL,
+    PASTE_SCOPE,
+    SUMMARY,
+    TAGLINE_TEXT,
+    tagline_html,
+)
+from citeproof.config.models import CiteProofConfig, InputConfig, RunOptions
 from citeproof.model.enums import CorrectionMode, RuleCategory, RunMode, Severity
 from citeproof.model.metrics import MetricDefinition
 from citeproof.model.rules import Rule
@@ -118,6 +129,7 @@ from citeproof.pipeline.wiring import NullDatasetIndex, ReplayInput, provider_cl
 from citeproof.providers.base import ProviderCapabilities
 from citeproof.report.html_report import SEVERITY_LABEL, FindingRow, FindingsFold, build_view
 from citeproof.snapshot.bundle import read_bundle as read_snapshot
+from citeproof.web.samples import SAMPLE_LIST, SAMPLE_PLACEHOLDER
 
 REPO: Final = Path(__file__).resolve().parent.parent
 SOURCE: Final = Path("docs", "site")
@@ -135,6 +147,8 @@ NO_DOMAIN: Final = "none"
 
 #: The heading of the held-out test results in EVALUATION.md (section 13.25), as an anchor.
 EVALUATION_ANCHOR: Final = "#fresh-held-out-test-split-benchmark-v2-scored-once"
+#: The held-out results of the pasted reference lists (EVALUATION.md section 13.30, corpus-v3).
+EVALUATION_PASTE_ANCHOR: Final = "#1330-paste-track-corpus-v3-held-out-scoring-scored-once-citeproof-020"
 
 #: The package name on PyPI, for the download numbers.
 PYPI_PACKAGE: Final = "citeproof"
@@ -157,14 +171,11 @@ SOCIAL_IMAGE_ALT: Final = (
     "verified, corrected and needs review."
 )
 
-#: The one-sentence description of CiteProof. The same words are used in the structured data,
-#: llms.txt, the README and CITATION.cff (a test compares them), so search and answer engines
-#: see one consistent description of one program.
-SITE_SUMMARY: Final = (
-    "CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX "
-    "and PDF references against scholarly registries and flags likely fabricated, wrong or "
-    "retracted citations."
-)
+#: The one-sentence description of CiteProof (citeproof.branding.SUMMARY). The same words are
+#: used in the structured data, llms.txt, the README, CITATION.cff, the package metadata, the
+#: container labels and the OpenAPI description (tests compare them), so search and answer
+#: engines see one consistent description of one program.
+SITE_SUMMARY: Final = SUMMARY
 
 #: The author, as named in CITATION.cff, with the public pages that identify him.
 AUTHOR_NAME: Final = "Palash Ranjan Roy"
@@ -226,8 +237,16 @@ PAGES: Final[tuple[Page, ...]] = (
         "index.html.j2",
         "Home",
         "Free reference and citation checker for BibTeX | CiteProof",
-        "Free, open-source reference checker for BibTeX, LaTeX and PDF: flags fake or "
-        "hallucinated citations, wrong DOIs and retracted works. Rule-based, no AI.",
+        "Free checker for BibTeX, LaTeX, PDF and pasted reference lists: flags fake citations, "
+        "wrong DOIs and retractions. Rule-based, no AI.",
+    ),
+    Page(
+        "reference-lists.html",
+        "reference-lists.md",
+        "Reference lists",
+        "Check a pasted reference list: Harvard, Chicago | CiteProof",
+        "Paste a reference list or upload .txt, .docx or .odt: Harvard and Chicago author-date "
+        "are checked in full, other styles by DOI only in this version.",
     ),
     Page(
         "quick-start.html",
@@ -250,10 +269,10 @@ PAGES: Final[tuple[Page, ...]] = (
         "fake-references.html",
         "fake-references.md",
         None,
-        "How to check a BibTeX file for fake references | CiteProof",
-        "Find fabricated or hallucinated references in a .bib file: what is looked up, which "
-        'evidence counts, and why "not found" is not proof of a fake.',
-        footer="Fake references",
+        "Check a paper for fake or hallucinated citations | CiteProof",
+        "Find fake or hallucinated citations in a .bib file, LaTeX paper, PDF or pasted list: "
+        "invented works, mixed-up entries, DOIs that point elsewhere. No AI.",
+        footer="Fake citations",
         group="Guides",
     ),
     Page(
@@ -301,40 +320,8 @@ PAGES: Final[tuple[Page, ...]] = (
         "accuracy.md",
         "Accuracy",
         "How accurate is CiteProof? Held-out test results",
-        "Held-out test, 53 bibliographies, 1,112 references: 108 of 108 fabrication flags "
+        "Held-out .bib test, 53 bibliographies, 1,112 references: 108 of 108 fabrication flags "
         "right, 0 of 944 real ones accused. Ground truth is registry-derived.",
-    ),
-    Page(
-        "ci.html",
-        "ci.md",
-        "Use in CI",
-        "BibTeX reference checks in CI with SARIF | CiteProof",
-        "Run the BibTeX checker in continuous integration: SARIF results in GitHub code "
-        "scanning, failing builds on new errors, and a baseline of accepted findings.",
-    ),
-    Page(
-        "rules.html",
-        "rules.html.j2",
-        "Rules",
-        "BibTeX and citation rules: every check | CiteProof",
-        "Every rule CiteProof applies: BibTeX syntax, metadata accuracy, duplicates, citation "
-        "consistency, style and retractions, with the evidence each needs.",
-    ),
-    Page(
-        "metrics.html",
-        "metrics.html.j2",
-        "Metrics",
-        "Bibliography statistics: the metric catalogue | CiteProof",
-        "The statistics every CiteProof report computes about a bibliography, from verified "
-        "share to DOI coverage, each with its exact formula and population.",
-    ),
-    Page(
-        "privacy.html",
-        "privacy.md",
-        "Privacy",
-        "Privacy: what the reference checker sends | CiteProof",
-        "What leaves your computer when CiteProof checks references: a DOI, or a title with "
-        "author surnames and a year, sent to a registry. Never your manuscript.",
     ),
     Page(
         "faq.html",
@@ -343,6 +330,42 @@ PAGES: Final[tuple[Page, ...]] = (
         "FAQ: verdicts, registries, privacy, licence | CiteProof",
         "Why an unverified reference is not called fabricated, what happens when a registry is "
         "down, whether AI is used, who sees your results, and the licence.",
+    ),
+    Page(
+        "privacy.html",
+        "privacy.md",
+        None,
+        "Privacy: what the reference checker sends | CiteProof",
+        "What leaves your computer when CiteProof checks references: a DOI, or a title with "
+        "author surnames and a year, sent to a registry. Never your manuscript.",
+        footer="Privacy",
+    ),
+    Page(
+        "ci.html",
+        "ci.md",
+        None,
+        "BibTeX reference checks in CI with SARIF | CiteProof",
+        "Run the BibTeX checker in continuous integration: SARIF results in GitHub code "
+        "scanning, failing builds on new errors, and a baseline of accepted findings.",
+        footer="Use in CI",
+    ),
+    Page(
+        "rules.html",
+        "rules.html.j2",
+        None,
+        "BibTeX and citation rules: every check | CiteProof",
+        "Every rule CiteProof applies: BibTeX syntax, metadata accuracy, duplicates, citation "
+        "consistency, style and retractions, with the evidence each needs.",
+        footer="Rules",
+    ),
+    Page(
+        "metrics.html",
+        "metrics.html.j2",
+        None,
+        "Bibliography statistics: the metric catalogue | CiteProof",
+        "The statistics every CiteProof report computes about a bibliography, from verified "
+        "share to DOI coverage, each with its exact formula and population.",
+        footer="Metrics",
     ),
     Page(
         "usage.html",
@@ -363,6 +386,10 @@ PAGES: Final[tuple[Page, ...]] = (
         footer="Deployment",
     ),
 )
+
+#: The script of the home page's paste box (only in a build with the browser edition): it hands
+#: the pasted list to the browser edition in this tab's session storage. Nothing is sent.
+HANDOFF_SCRIPT: Final = "assets/handoff.js"
 
 #: The Usage page of a build that counts nothing: it shows only the GitHub and PyPI numbers,
 #: so its title and description promise only those.
@@ -387,6 +414,7 @@ NOT_FOUND: Final = Page(
 
 #: The small line above the heading of each page, naming the kind of page.
 KICKERS: Final[Mapping[str, str]] = {
+    "reference-lists.html": "Documentation",
     "quick-start.html": "Documentation",
     "guides.html": "Guides",
     "fake-references.html": "Guide",
@@ -507,6 +535,11 @@ class Repository:
     def evaluation(self) -> str:
         """The held-out test results in EVALUATION.md (section 13.25), as GitHub shows them."""
         return f"{self.url}/blob/main/EVALUATION.md{EVALUATION_ANCHOR}"
+
+    @property
+    def evaluation_paste(self) -> str:
+        """The held-out results of the pasted reference lists (EVALUATION.md section 13.29)."""
+        return f"{self.url}/blob/main/EVALUATION.md{EVALUATION_PASTE_ANCHOR}"
 
     @property
     def image(self) -> str:
@@ -1417,7 +1450,7 @@ class ExampleRun:
 
     board_title: str
     #: (kind, label, count, note) of each board row with a count, most serious first
-    board: tuple[tuple[str, str, int, str | None], ...]
+    board: tuple[tuple[str, str, int, str | None, str], ...]
     headline_key: str
     headline_tone: str
     headline_rest: str
@@ -1526,7 +1559,7 @@ def example_run(root: Path) -> ExampleRun:
     )
     return ExampleRun(
         board_title=view.board_title,
-        board=tuple((r.kind, r.label, r.count, r.note) for r in view.board if r.count),
+        board=tuple((r.kind, r.label, r.count, r.note, r.code) for r in view.board if r.count),
         headline_key=headline.key if headline else "",
         headline_tone=headline.tone if headline else "",
         headline_rest=headline.rest if headline else "",
@@ -1557,15 +1590,35 @@ def _environment(source: Path) -> jinja2.Environment:
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    # the footer's closing line, from citeproof.branding like every other surface
+    env.globals["tagline_html"] = markupsafe.Markup(tagline_html())  # noqa: S704 - built from constants
+    # the home page's paste box, worded like the apps' (citeproof.branding, citeproof.web.samples)
+    limits = InputConfig()
+    env.globals.update(
+        paste_label=PASTE_LABEL,
+        paste_hint=PASTE_HINT,
+        paste_scope=PASTE_SCOPE,
+        partly_read=PARTLY_READ,
+        paste_limit=(
+            f"Up to {limits.max_reflist_references:,} references or {limits.max_reflist_chars:,} characters."
+        ),
+        paste_placeholder=SAMPLE_PLACEHOLDER,
+        # an attribute value: escaped, each line break written as a character reference
+        paste_sample=markupsafe.Markup(  # noqa: S704 - escaped here
+            html.escape(SAMPLE_LIST, quote=True).replace("\n", "&#10;")
+        ),
+    )
     return env
 
 
-def content_security_policy(settings: Settings) -> str:
+def content_security_policy(settings: Settings, *, handoff: bool = False) -> str:
     """The Content-Security-Policy of every documentation page: nothing is loaded from another
     site. Without counting the pages run no script at all; with counting they run only the
-    site's own ``assets/count.js``, which may send its image request to GoatCounter."""
+    site's own ``assets/count.js``, which may send its image request to GoatCounter.
+    ``handoff`` is the home page's paste box: it runs the site's own ``assets/handoff.js`` and
+    its form may open the browser edition on the same site (nothing is submitted with it)."""
     parts = ["default-src 'none'"]
-    if settings.count_endpoint:
+    if settings.count_endpoint or handoff:
         parts.append("script-src 'self'")
     parts.append("style-src 'self'")
     parts.append("font-src 'self'")
@@ -1573,7 +1626,8 @@ def content_security_policy(settings: Settings) -> str:
     img = "img-src 'self'"
     if settings.goatcounter:
         img += f" https://{settings.goatcounter}.goatcounter.com"
-    parts += [img, "base-uri 'none'", "form-action 'none'", "object-src 'none'"]
+    form = "form-action 'self'" if handoff else "form-action 'none'"
+    parts += [img, "base-uri 'none'", form, "object-src 'none'"]
     return "; ".join(parts)
 
 
@@ -1654,6 +1708,7 @@ def website_reference(settings: Settings) -> dict[str, Any]:
 #: The pages described as articles in their structured data: the guides and the accuracy page.
 ARTICLE_PAGES: Final = frozenset(
     {
+        "reference-lists.html",
         "fake-references.html",
         "check-dois.html",
         "retracted-references.html",
@@ -1708,7 +1763,12 @@ def software_application(settings: Settings, root: Path = REPO) -> dict[str, Any
         "author": {"@id": _node_id(settings, "author")},
         "keywords": ", ".join(KEYWORDS),
         "featureList": [
-            "Checks BibTeX, LaTeX (.tex, .aux, .bcf, .bbl) and PDF reference lists",
+            "Checks BibTeX, LaTeX (.tex, .aux, .bcf, .bbl) and PDF reference lists, and " + LIST_INPUT,
+            "Checks pasted lists in Harvard and Chicago author-date style in full, with or without "
+            "a DOI, and lists in APA, MLA, IEEE, Vancouver, Chicago notes-bibliography, ACM, "
+            "Springer and Elsevier styles by DOI only",
+            "Writes a corrected copy of a pasted list checked in full, in its own style, with changes "
+            "to review marked",
             "Verifies references against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic "
             "Scholar, PubMed, Europe PMC and doi.org",
             "Flags retracted works and possibly fabricated references",
@@ -1920,6 +1980,7 @@ def _context(settings: Settings) -> dict[str, Any]:
         "pages": tuple((p.file, p.label) for p in PAGES if p.label is not None),
         "footer_pages": tuple((p.file, p.footer) for p in PAGES if p.footer is not None),
         "evaluation_url": settings.repository.evaluation if settings.repository else None,
+        "evaluation_paste_url": settings.repository.evaluation_paste if settings.repository else None,
         "counting": settings.count_endpoint is not None,
         "count_endpoint": settings.count_endpoint,
         "count_script": COUNT_SCRIPT,
@@ -1952,9 +2013,13 @@ def _page_context(base: Mapping[str, Any], settings: Settings, page: Page) -> di
         canonical=page_url(settings, page.file),
         kicker=KICKERS.get(page.file, ""),
         markdown_href=markdown_copy(page.file) if page.file != NOT_FOUND.file else None,
+        handoff_script=None,
     )
     if page.file != "index.html":
         context["site_verification"] = ()
+    elif settings.browser_dir is not None:
+        context["handoff_script"] = HANDOFF_SCRIPT
+        context["csp"] = content_security_policy(settings, handoff=True)
     return context
 
 
@@ -2395,9 +2460,9 @@ def _llms_head(settings: Settings, providers: Sequence[ProviderRow]) -> list[str
         "It is released under the MIT licence. It is deterministic and rule-based: "
         "it uses no AI or machine learning at runtime, and the same files, settings and recorded "
         "evidence always give the same result. It reads BibTeX files, LaTeX sources (.tex, .aux, "
-        ".bcf, .bbl) and PDFs, and checks each reference against "
+        f".bcf, .bbl), PDFs and {LIST_INPUT}, and checks each reference against "
         + ", ".join(registries[:-1])
-        + f" and {registries[-1]}."
+        + f" and {registries[-1]}. {PASTE_SCOPE}"
     )
     editions = (
         "It runs in a web browser (your files are not uploaded), as a desktop app for Windows, macOS and "
@@ -2549,7 +2614,7 @@ def humans_txt(settings: Settings) -> bytes:
     ]
     if settings.repository is not None:
         lines.append(f"Source: {settings.repository.url}")
-    lines += ["Language: English", "Made with love for researchers around the world"]
+    lines += ["Language: English", TAGLINE_TEXT]
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
@@ -2568,6 +2633,8 @@ def static_files(settings: Settings, source: Path, root: Path) -> dict[str, byte
         if path.is_file():
             rel = f"assets/{path.relative_to(source / 'assets').as_posix()}"
             if rel == COUNT_SCRIPT and settings.count_endpoint is None:
+                continue
+            if rel == HANDOFF_SCRIPT and settings.browser_dir is None:
                 continue
             out[rel] = path.read_bytes()
     for path in sorted((source / "host").iterdir()):

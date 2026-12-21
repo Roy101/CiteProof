@@ -22,7 +22,7 @@ self_href, bulk_action, evidence_page. -#}
 <tr>
 <th scope="row"><span class="mono">{{ d.field }}</span><div class="muted">{{ d.op.value }}</div></th>
 <td>{{ diff.value_change(d.before, d.after) }}</td>
-<td>{{ d.basis | humanize }}{% if d.rule_id %}<div class="muted">rule <span class="mono">{{ d.rule_id }}</span></div>{% endif %}</td>
+<td>{{ d.basis | humanize }}{% if d.rule_id %}<div class="muted hide-narrow">rule <span class="mono">{{ d.rule_id }}</span></div>{% endif %}</td>
 <td>{% if d.evidence %}{{ review.evidence(d.evidence, run.run_id, evidence_page) }}{% if d.agreeing_lineages %}<div class="muted">{{ d.agreeing_lineages | length | plural("agreeing source") }}</div>{% endif %}{% elif d.basis.value == "consolidation" %}{{ ui.badge("warning", "No registry evidence") }}<div class="muted">Copied from a duplicate entry; check it before approving.</div>{% else %}<span class="muted">none</span>{% endif %}</td>
 </tr>
 {% endfor %}
@@ -39,6 +39,9 @@ self_href, bulk_action, evidence_page. -#}
 <h1>Corrections</h1>
 <p class="muted"><strong>{{ counts.proposed }}</strong> waiting for a decision{% if counts.approved or counts.rejected %}, <strong>{{ counts.approved }}</strong> approved, <strong>{{ counts.rejected }}</strong> rejected{% elif queue %}; none decided yet{% endif %}. Every proposed value comes from registry evidence, a duplicate of the entry or a deterministic rule; entries are never deleted.</p>
 </div>
+{% if view.reference_lists %}
+<p class="notice tone-info">This run checked a reference list. Its corrected list, ready to copy, with every change and its Review mark, is on the overview: <a href="{{ run.run_id | run_url }}#reflist-output-1">Corrected list</a>.</p>
+{% endif %}
 {% if exports %}
 <nav class="section" aria-label="Downloads">
 <ul class="link-list">
@@ -134,22 +137,23 @@ self_href, bulk_action, evidence_page. -#}
 {% endfor %}
 {% elif view.ran("corrections") and not printed %}
 {{ ui.empty("No corrections were proposed for this run.") }}
-{% elif view.ran("corrections") %}
+{% elif view.ran("corrections") and not view.reference_lists %}
 {{ ui.empty("No correction applies to a .bib entry of this run.") }}
+{% elif view.ran("corrections") %}
 {% else %}
 {{ ui.empty("Corrections are planned by the check command; this run did not plan any.") }}
 {% endif %}
 
 {% if printed %}
 <section class="section" aria-labelledby="printed-title">
-<h2 id="printed-title">Printed list only</h2>
+<h2 id="printed-title">{{ "Reference lists" if view.reference_lists else "Printed list only" }}</h2>
 <details class="printed-corrections"{% if not queue %} open{% endif %}>
-<summary>{{ printed | length | plural("difference") }} between the printed reference list (.bbl or PDF) and the registries</summary>
-<p class="help">These records are not .bib entries, so no file is changed and there is nothing to approve. Where the .bib entry of the same work has a correction, it is listed above.</p>
+<summary>{{ printed | length | plural("difference") }} between the {{ "reference list" if view.reference_lists else "printed reference list (.bbl or PDF)" }} and the registries</summary>
+<p class="help">These records are not .bib entries, so there is nothing to approve here.{% if view.reference_lists %} A difference marked <em>Not changed</em> is not written into the corrected list on the overview: compare it by hand.{% endif %}{% if queue %} Where the .bib entry of the same work has a correction, it is listed above.{% endif %}</p>
 {% for item in printed %}
 {% set c = item.row.correction %}
 <div class="printed-correction" id="corr-{{ c.correction_id[:16] }}">
-<h3 title="Correction {{ c.correction_id }}">{{ review.ref(item.row.ref, run.run_id) }}{% if sources.get(c.record_id) %} <span class="source-tag">{{ sources[c.record_id] | display_path }}</span>{% endif %}</h3>
+<h3 title="Correction {{ c.correction_id }}">{{ review.ref(item.row.ref, run.run_id) }}{% if sources.get(c.record_id) %} <span class="source-tag">{{ sources[c.record_id] | display_path }}</span>{% endif %}{% if view.reference_lists %} {{ ui.badge("neutral", "Changed in the corrected list") if c.record_id in in_list else ui.badge("neutral", "Not changed: compare by hand") }}{% endif %}</h3>
 {{ diff_table(c, run, evidence_page) }}
 </div>
 {% endfor %}
@@ -160,7 +164,7 @@ self_href, bulk_action, evidence_page. -#}
 {% if review_rows %}
 <section class="section" aria-labelledby="review-title">
 <h2 id="review-title">Entries to review by hand</h2>
-<p class="section-intro">These records need a person to look at them, for the reasons given (a pending decision, an uncertain verdict, a duplicate). The .bib entries among them are listed in the review .bib export.</p>
+<p class="section-intro">These records need a person to look at them, for the reasons given (a pending decision, an uncertain verdict, a duplicate).{% if exports %} The .bib entries among them are listed in the review .bib export.{% endif %}</p>
 <div class="table-wrap">
 <table class="data" id="review-table" data-sortable data-keynav>
 <caption class="visually-hidden">Records that need review</caption>

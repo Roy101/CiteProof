@@ -1,6 +1,6 @@
 """DBLP provider: ``/rec/{key}.xml`` lookups and ``/search/publ/api`` title searches.
 
-Behaviour (research note 04 section 1, VERIFICATION_PROTOCOL.md sections 6, 8.7 and 9):
+Behaviour (docs/research/04 section 1, VERIFICATION_PROTOCOL.md sections 6, 8.7 and 9):
 
 * **Mandatory ``app=``.** Every request carries ``app=<ProviderContext.app_name>_<major.minor>``
   (``app=CiteProof_0.1``). Without it DBLP answers every request with HTTP 202 and an Anubis

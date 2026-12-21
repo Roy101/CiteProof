@@ -20,6 +20,7 @@ from types import ModuleType
 
 import pytest
 
+from citeproof.branding import TAGLINE_LINKS
 from tests.browser.support import skip_or_fail
 
 REPO = Path(__file__).resolve().parents[2]
@@ -255,6 +256,9 @@ _EXTERNAL = re.compile(r"""(?:src|href)\s*=\s*["']\s*(?:https?:)?//""", re.IGNOR
 @pytest.mark.parametrize("name", ["index.html", "app.js", "worker.js", "browser.css"])
 def test_page_loads_nothing_from_another_site(name: str) -> None:
     text = (SITE / name).read_text(encoding="utf-8")
+    # the only links out are the three names of the closing line: plain <a> links, never loaded
+    for link in TAGLINE_LINKS:
+        text = text.replace(f'<a href="{link.url}" rel="noopener">', "<a>")
     assert not _EXTERNAL.search(text)
     assert "cdn" not in text.lower()
     assert "import(" not in text  # no dynamic imports from computed URLs

@@ -1,0 +1,20 @@
+Bai Q, Tibbo M, Nasseri MHB, Young RP (2019) True triaxial experimental investigation of rock response around the mine-by tunnel under an in situ 3D stress path. Rock Mech Rock Eng 52(10):3971–3986.
+Baud P, Schubnel A, Wong TF (2000) Dilatancy, compaction, and failure mode in Solnhofen limestone. J Geophys Res Solid Earth 105(B8):19289–19303
+Bésuelle P, Desrues J, Raynaud S (2000) Experimental characterisation of the localisation phenomenon inside a Vosges sandstone in a triaxial cell. Int J Rock Mech Min Sci 37(8):1223–1237
+Byerlee JD (1967) Frictional characteristics of granite under high confining pressure. J Geophys Res 72(14):3639–3648.
+Byerlee JD (1968) Brittle-ductile transition in rocks. J Geophys Res 73(14):4741–4750.
+Castagna A, Ougier-Simonin A, Benson PM, Browning J, Walker RJ, Fazio M, Vinciguerra S (2018) Thermal damage and pore pressure effects of the brittle-ductile transition in comiso limestone. J Geophys Res Solid Earth 123(9):7644–7660
+Chang C, Haimson B (2000) True triaxial strength and deformability of the German continental deep drilling program (KTB) deep hole amphibolite. J Geophys Res Solid Earth 105(B8):18999–19013.
+Chang C, Haimson B (2005) Non-dilatant deformation and failure mechanism in two Long Valley Caldera rocks under true triaxial compression. Int J Rock Mech Min Sci 42(3):402–414.
+Chester FM, Friedman M, Logan JM (1985) Foliated cataclasites. Tectonophysics 111(1–2):139–146.
+Das MN (1986) Influence of width/height ratio on post-failure behaviour of coal. Int J Min Geol Eng 4(1):79–87.
+Diederichs MS (2007) The 2003 Canadian geotechnical colloquium: mechanistic interpretation and practical application of damage and spalling prediction criteria for deep tunnelling. Can Geotech J 44(9):1082–1116
+Edmond JM, Paterson MS (1972) Volume changes during the deformation of rocks at high pressures. Int J Rock Mech Min Sci Geomech Abstr 9(2):161–182
+Feng XT, Haimson B, Li X, Chang C, Ma X, Zhang X, Suzuki K (2019) ISRM suggested method: determining deformation and failure characteristics of rocks subjected to true triaxial compression. Rock Mech Rock Eng 52(6):2011–2020
+Feng XT, Kong R, Yang C, Zhang X, Wang Z, Han Q, Wang G (2020) A three-dimensional failure criterion for hard rocks under true triaxial compression. Rock Mech Rock Eng 53(1):103–111.
+Fredrich JT, Evans B, Wong TF (1989) Micromechanics of the brittle to plastic transition in Carrara marble. J Geophys Res Solid Earth 94(B4):4129–4145
+Gao YH, Feng XT, Zhang XW, Feng GL, Jiang Q, Qiu SL (2018) Characteristic stress levels and brittle fracturing of hard rocks subjected to true triaxial compression with low minimum principal stress. Rock Mech Rock Eng 51(12):3681–3697.
+Gong W, Peng Y, Wang H, He M, Ribeiro e Sousa L, Wang J (2015) Fracture angle analysis of rock burst faulting planes based on true-triaxial experiment. Rock Mech Rock Eng 48(3):1017–1039
+Gowd TN, Rummel F (1980) Effect of confining pressure ofn the fracture behaviour of a porous rock. Int J Rock Mech Min Sci Geomech Abstr 17:225–229.
+Hadizadeh J, Rutter EH (1983) The low temperature brittle-ductile transition in a quartzite and the occurrence of cataclastic flow in nature. Geol Rundsch 72(2):493–509
+Haimson B (2006) True triaxial stresses and the brittle fracture of rock. Pure Appl Geophys 163(5):1101–1130

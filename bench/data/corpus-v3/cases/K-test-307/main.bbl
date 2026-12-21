@@ -1,0 +1,115 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Boschman et~al.(2016)Boschman, McKenney, Pieters, and Voogt]{boschman2016ftsb}
+F.~Boschman, S.~McKenney, J.~Pieters, and J.~Voogt.
+\newblock Exploring the role of content knowledge in teacher design conversations.
+\newblock \emph{Journal of Computer Assisted Learning}, 32\penalty0 (2):\penalty0 157--169, 2016.
+\newblock \doi{10.1111/jcal.12124}.
+
+\bibitem[Budi{\v{s}}i{\'c} and Thiffeault(2015)]{budisic2015tn63}
+M.~Budi{\v{s}}i{\'c} and J.-L. Thiffeault.
+\newblock Finite-time braiding exponents.
+\newblock \emph{Chaos: An Interdisciplinary Journal of Nonlinear Science}, 25\penalty0 (8):\penalty0 087407, 2015.
+\newblock \doi{10.1063/1.4927438}.
+
+\bibitem[Byma et~al.(2017)Byma, Whitlock, Flueratoru, Tseng, Kozyrakis, Bugnion, and Larus]{byma2017sa6e}
+S.~Byma, S.~Whitlock, L.~Flueratoru, E.~Tseng, C.~Kozyrakis, E.~Bugnion, and J.~R. Larus.
+\newblock Persona: A high-performance bioinformatics framework.
+\newblock In \emph{Proceedings of the 2017 USENIX Annual Technical Conference, USENIX ATC 2017, Santa Clara, CA, USA, July 12-14, 2017}, pages 153--165, 2017.
+
+\bibitem[Calhau et~al.(2024)Calhau, Almeida, Kokkula, and Guizzardi]{calhau2024zmrb}
+R.~F. Calhau, J.~P.~A. Almeida, S.~Kokkula, and G.~Guizzardi.
+\newblock Correction: Modeling competences in enterprise architecture: from knowledge, skills, and attitudes to organizational capabilities.
+\newblock \emph{Software and Systems Modeling}, 23\penalty0 (3):\penalty0 599--601, 2024.
+\newblock \doi{10.1007/s10270-024-01182-0}.
+
+\bibitem[Chen and Liu(2022)]{chen2022yxcl}
+Y.~Chen and Y.~Liu.
+\newblock {NLI}-based filtering for data augmentation in topic classification.
+\newblock In \emph{2022 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)}, pages 103--110. IEEE, 2022.
+\newblock \doi{10.1109/wi-iat55865.2022.00024}.
+
+\bibitem[Darbin et~al.(2016)Darbin, Jin, {Von Wrangel}, Schwabe, Nambu, Naritoku, Krauss, and Alam]{darbin2016opqq}
+Olivier Darbin, Xingxing Jin, Christof {Von Wrangel}, Kerstin Schwabe, Atsushi Nambu, Dean~K. Naritoku, Joachim~K. Krauss, and Mesbah Alam.
+\newblock Neuronal entropy-rate feature of entopeduncular nucleus in rat model of parkinson{\textquoteright}s disease.
+\newblock \emph{International Journal of Neural Systems}, 26\penalty0 (02):\penalty0 1550038, 2016.
+\newblock \doi{10.1142/s0129065715500380}.
+
+\bibitem[Ikeda et~al.(2010)Ikeda, Makino, Imai, Matsumoto, and Hitomi]{ikeda2010bcxw}
+M.~Ikeda, R.~Makino, K.~Imai, M.~Matsumoto, and R.~Hitomi.
+\newblock A method for estimating noise variance of {CT} image.
+\newblock \emph{Computerized Medical Imaging and Graphics}, 34\penalty0 (8):\penalty0 642--650, 2010.
+\newblock \doi{10.1016/j.compmedimag.2010.07.005}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Liang, Lu, and Suo]{jiang20256usl}
+H.~Jiang, Z.~Liang, L.~Lu, and S.~Suo.
+\newblock Unlocking {NPU} performance: A comparative analysis of framework-hardware interaction on ascend.
+\newblock In \emph{2025 IEEE International Conference on High Performance Computing and Communications (HPCC)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/hpcc67675.2025.00020}.
+
+\bibitem[{L. Lundstrom} et~al.(2011){L. Lundstrom}, Balgoma, {M. Wheelock}, {Z. Haeggstrom}, Dahlen, and {E. Wheelock}]{llundstrom2011tzzs}
+S.~{L. Lundstrom}, D.~Balgoma, A.~{M. Wheelock}, J.~{Z. Haeggstrom}, S.-E. Dahlen, and C.~{E. Wheelock}.
+\newblock Lipid mediator profiling in pulmonary disease.
+\newblock \emph{Current Pharmaceutical Biotechnology}, 12\penalty0 (7):\penalty0 1026--1052, 2011.
+\newblock \doi{10.2174/138920111795909087}.
+
+\bibitem[Liu(2020)]{liu2020evak}
+C.-S.~L. Liu.
+\newblock A morpheme introducing degrees and its impact on argument structure: The taiwanese southern min u-.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1021}.
+
+\bibitem[Newman(2020)]{newman2020zure}
+E.~Newman.
+\newblock Facilitator effects in middles and more.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.990}.
+
+\bibitem[Oyekoya and Baffour(2025)]{oyekoya2025tgmy}
+O.~Oyekoya and K.~A. Baffour.
+\newblock Perception of head shape, texture fidelity and head orientation of the instructor{\textquoteright}s look-alike avatar.
+\newblock \emph{Computers \& Education: X Reality}, 6:\penalty0 100091, 2025.
+\newblock \doi{10.1016/j.cexr.2024.100091}.
+
+\bibitem[Park and Kim(2003)]{park2003gwjw}
+D.-J. Park and H.-J. Kim.
+\newblock An enhanced technique for k-nearest neighbor queries with non-spatial selection predicates.
+\newblock \emph{Multimedia Tools and Applications}, 19\penalty0 (1):\penalty0 79--103, 2003.
+\newblock \doi{10.1023/a:1021121030238}.
+
+\bibitem[Richter and Spanier(2013)]{richter2013pilt}
+S.~Richter and F.~Spanier.
+\newblock The radio morphology of a spatially resolved {SSC} model.
+\newblock \emph{EPJ Web of Conferences}, 61:\penalty0 05010, 2013.
+\newblock \doi{10.1051/epjconf/20136105010}.
+
+\bibitem[Shirakura et~al.(2018)Shirakura, Ishiba, Kashio, Funatsu, Tanaka, Fukada, Ishimoto, Hino, Kondoh, Ago, Fujio, Yano, Doi, Aird, and Okada]{shirakura2018p3xc}
+K.~Shirakura, R.~Ishiba, T.~Kashio, R.~Funatsu, T.~Tanaka, S.-i. Fukada, K.~Ishimoto, N.~Hino, M.~Kondoh, Y.~Ago, Y.~Fujio, K.~Yano, T.~Doi, W.~C. Aird, and Y.~Okada.
+\newblock The robo4-{TRAF7} complex suppresses endothelial hyperpermeability in inflammation.
+\newblock \emph{Journal of Cell Science}, page jcs.220228, 2018.
+\newblock \doi{10.1242/jcs.220228}.
+
+\bibitem[Sluka et~al.(2020)Sluka, Naenni, Jung, Attin, Schmidlin, and Sahrmann]{sluka2020dfft}
+B.~Sluka, N.~Naenni, R.~E. Jung, T.~Attin, P.~R. Schmidlin, and P.~Sahrmann.
+\newblock Changes of radiopacity around implants of different lengths: Five{-}year follow{-}up data of a randomized clinical trial.
+\newblock \emph{Clinical Oral Implants Research}, 31\penalty0 (5):\penalty0 488--494, 2020.
+\newblock \doi{10.1111/clr.13584}.
+
+\bibitem[Tlili et~al.(2017)Tlili, Jabiol, Behra, Gil-Allu{\'e}, and Gessner]{tlili2017nw6x}
+A.~Tlili, J.~Jabiol, R.~Behra, C.~Gil-Allu{\'e}, and M.~O. Gessner.
+\newblock Chronic exposure effects of silver nanoparticles on stream microbial decomposer communities and ecosystem functions.
+\newblock \emph{Environmental Science \& Technology}, 51\penalty0 (4):\penalty0 2447--2455, 2017.
+\newblock \doi{10.1021/acs.est.6b05508}.
+
+\bibitem[V{\'e}tois(2008)]{vetois20082wjd}
+J.~V{\'e}tois.
+\newblock Que prouve la science-fiction ?
+\newblock \emph{Terminal}, 101, 2008.
+\newblock \doi{10.4000/terminal.4760}.
+
+\end{thebibliography}

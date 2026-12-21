@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from citeproof.branding import TAGLINE_LINKS, tagline_html
 from citeproof.model.manifest import Report
 from tests.unit.report_html.helpers import check_html, csp_style_hash, render
 from tests.unit.report_html.sample import HOSTILE, sample_report
@@ -43,7 +44,12 @@ def assert_valid(data: bytes) -> None:
     duplicates = sorted({i for i in check.ids if check.ids.count(i) > 1})
     assert duplicates == []
     ids = set(check.ids)
+    # the only links out are the names of the footer's closing line
+    outside = [h for h in check.hrefs if not h.startswith("#")]
+    assert outside == [link.url for link in TAGLINE_LINKS], outside
     for href in check.hrefs:
+        if href in outside:
+            continue
         assert href.startswith("#"), f"external or relative link in the static report: {href}"
         assert href[1:] in ids, f"link to a missing anchor: {href}"
     for value in check.ids:
@@ -73,7 +79,7 @@ def assert_valid(data: bytes) -> None:
         assert "style" not in attrs, "inline style attributes are not allowed"
         assert "src" not in attrs
         assert not any(k.startswith("on") for k in attrs), "event handler attribute"
-    assert _only_in_text(text)
+    assert _only_in_text(text.replace(tagline_html(), ""))
 
     # exactly one embedded stylesheet, allowed by its hash in the CSP and nothing else
     styles = [t for t in names if t == "style"]

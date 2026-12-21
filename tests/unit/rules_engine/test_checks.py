@@ -18,7 +18,7 @@ from citeproof.core.rules.checks import (
     builtin_registry,
 )
 from citeproof.core.rules.registry import CheckRegistry, CheckSpec
-from citeproof.model.enums import CitationVia, Confidence, RelatedKind
+from citeproof.model.enums import CitationVia, Confidence, ReadTier, RelatedKind
 from citeproof.model.rules_context import CheckInput, CheckOutcome, CitationFacts, SubFinding
 from tests.unit.rules_engine.helpers import TEST_CHECKS, ctx, document, entry_facts
 
@@ -137,6 +137,24 @@ def test_low_confidence_projection() -> None:
     assert out.value is True and out.message_args == {"confidence": "low", "reasons": "a_reason, b_reason"}
     assert call("extraction.low_confidence", low, below="low").value is False
     assert call("extraction.low_confidence", entry_input(), below="high").value is False
+
+
+def test_read_tier_projection_words_a_doi_only_list_apart() -> None:
+    """CP-EXT-004 and CP-EXT-005: a reference of a list checked by DOI only is not called
+    unreadable or partly read; its finding says the list is checked by DOI only."""
+    plain = entry_input(read_tier=ReadTier.UNREADABLE)
+    out = call("extraction.read_tier", plain, tier="unreadable")
+    assert out.value is True and str(out.message_args["outcome"]).startswith("could not be read reliably")
+    capped = entry_input(read_tier=ReadTier.UNREADABLE, extraction_reasons=("style_checked_by_doi_only",))
+    out = call("extraction.read_tier", capped, tier="unreadable")
+    assert out.value is True
+    assert "checked by DOI only" in str(out.message_args["outcome"])
+    assert "could not be read" not in str(out.message_args["outcome"])
+    doi = entry_input(read_tier=ReadTier.IDENTIFIER_ONLY, extraction_reasons=("style_checked_by_doi_only",))
+    out = call("extraction.read_tier", doi, tier="identifier_only")
+    assert out.value is True and "could not be read" not in str(out.message_args["outcome"])
+    assert call("extraction.read_tier", doi, tier="unreadable").value is False
+    assert call("extraction.read_tier", entry_input(), tier="unreadable").value is None
 
 
 def test_checks_with_no_params_reject_any() -> None:

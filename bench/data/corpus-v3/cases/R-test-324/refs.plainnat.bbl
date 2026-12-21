@@ -1,0 +1,237 @@
+\begin{thebibliography}{42}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Abou Ghaida} et~al.(2014){Abou Ghaida}, Bulbul, and Saoud]{aboughaida2014jls5}
+R~R {Abou Ghaida}, M~Bulbul, and R~M Saoud.
+\newblock Primary osteosarcoma in a bladder diverticulum.
+\newblock \emph{The Canadian journal of urology}, 21\penalty0 (4):\penalty0 7393--7395, 2014.
+
+\bibitem[Austein et~al.(2012)Austein, Huston, Kent, and Lepinski]{austein2012stwc}
+R.~Austein, G.~Huston, S.~Kent, and M.~Lepinski.
+\newblock Manifests for the resource key infrastructure ({RPKI}).
+\newblock Technical report, RFC Editor, 2012.
+
+\bibitem[Bishop-Ross et~al.(2017)Bishop-Ross, Corson, and Ross]{bishopross2017be6j}
+Rachel Bishop-Ross, Jon~M. Corson, and James~Lance Ross.
+\newblock Context-sensitive languages and g-automata.
+\newblock \emph{International Journal of Algebra and Computation}, 27\penalty0 (02):\penalty0 237--249, 2017.
+\newblock \doi{10.1142/s0218196717500102}.
+
+\bibitem[Calhau et~al.(2024)Calhau, Almeida, Kokkula, and Guizzardi]{calhau2024ia4v}
+Rodrigo~F. Calhau, Jo{\~a}o Paulo~A. Almeida, Satyanarayana Kokkula, and Giancarlo Guizzardi.
+\newblock Correction: Modeling competences in enterprise architecture: from knowledge, skills, and attitudes to organizational capabilities.
+\newblock \emph{Software and Systems Modeling}, 23\penalty0 (3):\penalty0 599--601, 2024.
+\newblock \doi{10.1007/s10270-024-01182-0}.
+
+\bibitem[Chaki et~al.(2014)Chaki, Shaikh, and Saeed]{chaki2014ohx3}
+Nabendu Chaki, Soharab~Hossain Shaikh, and Khalid Saeed.
+\newblock \emph{Exploring Image Binarization Techniques}.
+\newblock Springer India, 2014.
+\newblock ISBN 9788132219064.
+\newblock \doi{10.1007/978-81-322-1907-1}.
+
+\bibitem[{CJ Saunders} et~al.(2013){CJ Saunders}, Li, {Tulsi D Patel}, Muday, and L]{cjsaunders2013urqt}
+{CJ Saunders}, Winston~Y Li, {Tulsi D Patel}, Jeffrey~A Muday, and Wayne L.
+\newblock Olfactometer control program, 2013.
+
+\bibitem[Detmold and Meinel(2019)]{detmold2019h7if}
+William Detmold and Stefan Meinel.
+\newblock Numerical simulation of the effect of pellet injection on {ELMs}.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 61\penalty0 (8):\penalty0 085019, 2019.
+
+\bibitem[Dinh et~al.(2016)Dinh, Ho, Nguyen, and Nguyen]{dinh2016vszj}
+Vu~Dinh, Lam Si~Tung Ho, Duy Nguyen, and Binh~T. Nguyen.
+\newblock Fast learning rates with heavy-tailed losses, 2016.
+
+\bibitem[Druskinis et~al.(2023)Druskinis, Araya-Martinez, Lambrecht, B{\o}gh, and de~Figueiredo]{druskinis2023gja2}
+Valdas Druskinis, Jose~Moises Araya-Martinez, Jens Lambrecht, Simon B{\o}gh, and Rui~Pimentel de~Figueiredo.
+\newblock A hybrid approach for accurate 6d pose estimation of textureless objects from monocular images.
+\newblock In \emph{2023 IEEE 28th International Conference on Emerging Technologies and Factory Automation (ETFA)}, pages 1--8. IEEE, 2023.
+\newblock \doi{10.1109/etfa54631.2023.10272651}.
+
+\bibitem[Filoche et~al.(2006)Filoche, Soma, and Sissons]{filoche2006hwkv}
+S.~K. Filoche, K.~Soma, and C.~H. Sissons.
+\newblock Oxidant and antioxidant balance in the airways and airway diseases.
+\newblock \emph{European Journal of Pharmacology}, 533\penalty0 (1-3):\penalty0 222--239, 2006.
+
+\bibitem[Fogel(1995)]{fogel1995e5mb}
+David~B. Fogel.
+\newblock \emph{Evolutionary computation - toward a new philosophy of machine intelligence}.
+\newblock IEEE, 1995.
+\newblock ISBN 978-0-7803-1038-4.
+
+\bibitem[Galv{\'a}n-L{\'o}pez et~al.(2008)Galv{\'a}n-L{\'o}pez, Dignum, and Poli]{galvanlopez2008xs25}
+Edgar Galv{\'a}n-L{\'o}pez, Stephen Dignum, and Riccardo Poli.
+\newblock The effects of constant neutrality on performance and problem hardness in {GP}.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 312--324. Springer Berlin Heidelberg, 2008.
+\newblock ISBN 9783540786702.
+\newblock \doi{10.1007/978-3-540-78671-9_27}.
+
+\bibitem[Gavin et~al.(2018)Gavin, Huang, Huber, M{\r{a}}rtensson, and Tardif]{gavin2018odce}
+A.L. Gavin, D.~Huang, C.~Huber, A.~M{\r{a}}rtensson, and V.~Tardif.
+\newblock {PLD3} and {PLD4} are single-stranded acid exonucleases that regulate endosomal nucleic-acid sensing.
+\newblock \emph{Nature Immunology}, 19\penalty0 (9):\penalty0 942, 2018.
+\newblock \doi{10.1038/s41590-018-0179-y}.
+
+\bibitem[Giuseppi et~al.(2020)Giuseppi, Pietrabissa, Liberati, and {Di Giorgio}]{giuseppi2020is34}
+Alessandro Giuseppi, Antonio Pietrabissa, Francesco Liberati, and Alessandro {Di Giorgio}.
+\newblock Controlled optimal black start procedures in smart grids for service restoration in presence of electrical storage systems.
+\newblock In \emph{2020 28th Mediterranean Conference on Control and Automation (MED)}, pages 746--751. IEEE, 2020.
+\newblock \doi{10.1109/med48518.2020.9183176}.
+
+\bibitem[{Haspelmath, MartinEkkehard K{\"o}nigJohan van der Auwera}(1998)]{haspelmathmartinekke199855ta}
+{Haspelmath, MartinEkkehard K{\"o}nigJohan van der Auwera}.
+\newblock \emph{Adverbial constructions in the languages of Europe}.
+\newblock 1998.
+
+\bibitem[Howell(2023)]{howell2023qbjv}
+Gema Howell.
+\newblock Implementation guidance for {VVSG} 2.0:: Auditing.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Huang(2006)]{huang2006ey25}
+Cui Huang.
+\newblock Analysis on the construction of management modes of e-government information exchange in china.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 206--215. Springer Berlin Heidelberg, 2006.
+\newblock ISBN 9783540476634.
+\newblock \doi{10.1007/11906070_20}.
+
+\bibitem[Kim et~al.(2010)Kim, Fan, Iltis, and Poor]{kim2010lgv5}
+Kyeong~Jin Kim, Yijia Fan, Ronald~A. Iltis, and H.~Vincent Poor.
+\newblock Performance analysis of hybrid fingerprint matching methods.
+\newblock In \emph{2010 IEEE Global Telecommunications Conference GLOBECOM 2010}, pages 1--5. IEEE, 2010.
+
+\bibitem[{Legate, JulieMartha McGinnisNorvin Richards}(2005)]{legatejuliemarthamcg2005bjam}
+{Legate, JulieMartha McGinnisNorvin Richards}.
+\newblock \emph{Perspectives on phases}.
+\newblock 2005.
+
+\bibitem[Libin et~al.(2017)Libin, {Vanden Eynden}, Incardona, Now{\'e}, Bezenchek, {EucoHIV Study Group}, S{\"o}nnerborg, Vandamme, Theys, and Baele]{libin2017ezu2}
+Pieter Libin, Ewout {Vanden Eynden}, Francesca Incardona, Ann Now{\'e}, Antonia Bezenchek, {EucoHIV Study Group}, Anders S{\"o}nnerborg, Anne-Mieke Vandamme, Kristof Theys, and Guy Baele.
+\newblock {PhyloGeoTool}: interactively exploring large phylogenies in an epidemiological context.
+\newblock \emph{Bioinformatics}, 33\penalty0 (24):\penalty0 3993--3995, 2017.
+\newblock \doi{10.6028/nist.ir.8500b}.
+
+\bibitem[Lu et~al.(2012)Lu, Koike, et~al.]{lu2012qb26}
+Hui Lu, Toshio Koike, et~al.
+\newblock Improving land surface soil moisture and energy flux simulations over the tibetan plateau by the assimilation of the microwave remote sensing data and the {GCM} output into a land surface model.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17:\penalty0 43--54, 2012.
+\newblock \doi{10.1016/j.jag.2011.09.006}.
+
+\bibitem[Nedossekina et~al.(2010)Nedossekina, Wang, Clark, Akkala, and Kisseberth]{nedossekina2010q3ra}
+Alissa Nedossekina, Xufeng Wang, Steven Clark, Arun Akkala, and Nicholas Kisseberth.
+\newblock nicktest title update3334, 2010.
+
+\bibitem[Ni et~al.(2010)Ni, Liu, and Kildishev]{ni20102oal}
+Xingjie Ni, Zhengtong Liu, and Alexander Kildishev.
+\newblock {PhotonicsDB}: Optical constants, 2010.
+
+\bibitem[{Ning Zhang} et~al.(2006){Ning Zhang}, Ozsu, Aboulnaga, and Ilyas]{ningzhang20065um7}
+{Ning Zhang}, M.T. Ozsu, A.~Aboulnaga, and I.F. Ilyas.
+\newblock {XSEED}: Accurate and fast cardinality estimation for {XPath} queries.
+\newblock In \emph{22nd International Conference on Data Engineering (ICDE'06)}, pages 61--61. IEEE, 2006.
+\newblock \doi{10.1109/icde.2006-
+.178}.
+
+\bibitem[Nozohoor-Farshi(1986)]{nozohoorfarshi1986r5pf}
+Rahman Nozohoor-Farshi.
+\newblock \emph{{LLRL}(k) grammars: a left to right parsing technique with reduced lookaheads}.
+\newblock PhD thesis, University of Alberta Library, 1986.
+
+\bibitem[Park and Kim(2003)]{park2003jsyy}
+Dong-Joo Park and Hyoung-Joo Kim.
+\newblock An enhanced technique for k-nearest neighbor queries with non-spatial selection predicates.
+\newblock \emph{Multimedia Tools and Applications}, 19\penalty0 (1):\penalty0 79--103, 2003.
+\newblock \doi{10.1023/a:1021120828421}.
+
+\bibitem[Patriota(2005)]{patriota200534zy}
+Rosangela Patriota.
+\newblock A escrita da hist{\'o}ria do teatro no brasil: quest{\~o}es tem{\'a}ticas e aspectos metodol{\'o}gicos.
+\newblock \emph{Hist{\'o}ria (S{\~a}o Paulo)}, 24\penalty0 (2):\penalty0 79--110, 2005.
+\newblock \doi{10.1590/s0101-90742005000200004}.
+
+\bibitem[Podobryaev and Sachkov(2017)]{podobryaev2017anjt}
+A.~V. Podobryaev and Yu.~L. Sachkov.
+\newblock Symmetric riemannian problem on the group of proper isometries of hyperbolic plane.
+\newblock \emph{Journal of Dynamical and Control Systems}, 24\penalty0 (3):\penalty0 391--423, 2017.
+\newblock \doi{10.48550/arxiv.1701.00825}.
+
+\bibitem[{Poyatos, Fernando}(2002)]{poyatosfernando2002fkgo}
+{Poyatos, Fernando}.
+\newblock \emph{Nonverbal communication across disciplines. Vol. 1: Culture, sensory interaction, speech, conversation; Vol. 2: Paralanguage, kinesics, silence, personal and environmental interaction}.
+\newblock 2002.
+
+\bibitem[Raja et~al.(2019)Raja, Subramanian, Ingale, and Ramesh]{raja2019j2oa}
+K.~Sasikumar Raja, Prasad Subramanian, Madhusudan Ingale, and R.~Ramesh.
+\newblock Dissipation scale lengths of density turbulence in the inner solar wind, 2019.
+
+\bibitem[RAJABOV(2018)]{rajabov2018uzbq}
+Bala~Ali RAJABOV.
+\newblock Signatures of entanglement growth in lyman-alpha forest data.
+\newblock \emph{TWMS Journal of Applied and Engineering Mathematics}, pages 1--12, 2018.
+\newblock \doi{10.26837/jaem.377600}.
+
+\bibitem[Russo and Ulfsbjorninn(2020)]{russo20206bcp}
+Michela Russo and Shanti Ulfsbjorninn.
+\newblock Initial lenition and strength alternations (v/b) in neapolitan: A laryngeal branchingness condition.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.534}.
+
+\bibitem[Simionovski et~al.(2015)Simionovski, Vaz, Gon{\c{c}}alez, and Wirth]{simionovski2015nfzv}
+Alexandre Simionovski, Rafael~G. Vaz, Odair~L. Gon{\c{c}}alez, and Gilson Wirth.
+\newblock Impact of total ionizing dose on bulk built-in current sensors with dynamic storage cell.
+\newblock \emph{Journal of Electronic Testing}, 31\penalty0 (4):\penalty0 411--417, 2015.
+\newblock \doi{10.1007/s10836-015-5533-5}.
+
+\bibitem[Sizemore et~al.(2024)Sizemore, Lowe, Powers, and Adams]{sizemore20245esw}
+H.~Sizemore, O.~N. Lowe, Q.~I. Powers, and O.~Adams.
+\newblock On the the hubble constant of nonequilibrium dwarf galaxies.
+\newblock \emph{Astronomische Nachrichten}, 335\penalty0 (7):\penalty0 757--772, 2024.
+
+\bibitem[STRAWSON and {Brandner, EllenMartin SalzmannPeter AckemaRhona AlcornCaroline HeycockDany JaspersJeroen Van CraenenbroeckGuido Vanden Wyngaerd}(2019)]{strawson2019oig4}
+P.~F. STRAWSON and {Brandner, EllenMartin SalzmannPeter AckemaRhona AlcornCaroline HeycockDany JaspersJeroen Van CraenenbroeckGuido Vanden Wyngaerd}.
+\newblock Phonetics and phonology of schwa insertion in luisa tetrazzini{\textquoteright}s recorded interpretations.
+\newblock \emph{Hist{\'o}ria (S{\~a}o Paulo)}, 24\penalty0 (3):\penalty0 80--95, 2019.
+
+\bibitem[Tong and Xu(2014)]{tong2014wpys}
+H.~Tong and R.~X. Xu.
+\newblock Wind braking of magnetars: To understand magnetars' multiwave radiation properties.
+\newblock \emph{Astronomische Nachrichten}, 335\penalty0 (6-7):\penalty0 757--762, 2014.
+\newblock \doi{10.1002/asna.201412105}.
+
+\bibitem[Wang et~al.(2024)Wang, Chen, Kanagawa, and Oates]{wang20243phs}
+Congye Wang, Wilson Chen, Heishiro Kanagawa, and Chris.~J. Oates.
+\newblock Reinforcement learning for adaptive {MCMC}, 2024.
+
+\bibitem[Wang et~al.(2017)Wang, Wang, and Lai]{wang2017nm5u}
+Jian{-}Cai Wang, Yao{-}Yu Wang, and Fujun Lai.
+\newblock Impact of power structure on supply chain performance and consumer surplus.
+\newblock \emph{International Transactions in Operational Research}, 26\penalty0 (5):\penalty0 1752--1785, 2017.
+\newblock \doi{10.1111/itor.62466}.
+
+\bibitem[Wang et~al.(2014)Wang, Waltenberger, Pferschy-Wenzig, Blunder, Liu, Malainer, Blazevic, Schwaiger, Rollinger, Heiss, et~al.]{wang2014ahrg}
+L.~Wang, B.~Waltenberger, E.M. Pferschy-Wenzig, M.~Blunder, X.~Liu, C.~Malainer, T.~Blazevic, S.~Schwaiger, J.M. Rollinger, E.H. Heiss, et~al.
+\newblock Natural product agonists of peroxisome proliferator-activated receptor gamma ({PPARgamma}): A review.
+\newblock \emph{Biochemical Pharmacology}, 92:\penalty0 73--89, 2014.
+\newblock \doi{10.1016/j.bcp.2014.07.018}.
+
+\bibitem[Yi et~al.(2024)Yi, Pan, Li, Li, Wang, Mao, Jung, and Zhang]{yi2024japm}
+Shushu Yi, Xiurui Pan, Qiao Li, Qiang Li, Chenxi Wang, Bo~Mao, Myoungsoo Jung, and Jie Zhang.
+\newblock {SEQ}-{ALIGN}: Self-supervised image representation learning from multi-sequence {MRI}.
+\newblock In \emph{Proceedings of the 2024 USENIX Annual Technical Conference, USENIX ATC 2024, Santa Clara, CA, USA, July 10-12, 2024}, pages 141--156. IEEE, 2024.
+
+\bibitem[Zhang and Carin(2012)]{zhang20127ir5}
+XianXing Zhang and Lawrence Carin.
+\newblock Information-theoretic lower bounds for distributed statistical estimation with communication constraints.
+\newblock In \emph{Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States}, pages 1565--1573, 2012.
+
+\bibitem[Zhou et~al.(2025)Zhou, Gu, Chiang, Xiang, and Su]{zhou2025sruh}
+Yuchen Zhou, Jiayuan Gu, Tung~Yen Chiang, Fanbo Xiang, and Hao Su.
+\newblock Point-{SAM} promptable 3d segmentation model for point clouds.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\end{thebibliography}

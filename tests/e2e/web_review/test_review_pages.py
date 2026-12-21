@@ -63,7 +63,7 @@ def test_run_navigation_marks_the_review_page(worlds: Worlds) -> None:
     issues = sum(1 for i in report.result.issues if i.severity is not Severity.OFF)
     text, _ = page(worlds.client, f"/runs/{rid}/issues")
     assert (
-        f'<a href="/runs/{rid}/issues" aria-current="page">Issues</a><span class="count">{issues}</span>'
+        f'<a href="/runs/{rid}/issues" aria-current="page">Issues<span class="count">{issues}</span></a>'
         in text
     )
     text, _ = page(worlds.client, f"/runs/{rid}/corrections")

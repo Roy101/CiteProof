@@ -1,0 +1,13 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 3,
+ "queries": [
+  "https://www.rfc-editor.org/rfc-index.xml",
+  "https://api.crossref.org/works?filter=prefix:10.6028,type:report,from-pub-date:2023,until-pub-date:2026&rows=100&sort=published&order=asc&select=DOI,title,subtitle,author,editor,issued,container-title,short-container-title,volume,issue,page,type,license,publisher,ISBN,ISSN,reference"
+ ],
+ "request_failures": [],
+ "requests_sent": 21,
+ "skipped": [],
+ "source": "standards",
+ "works": 29
+}

@@ -23,13 +23,14 @@ FAMILIES = {
     "duplicates",
     "engine",
     "pdf",
+    "reflist",
     "snapshot",
     "stats",
     "suppression",
     "tex",
 }
 
-# Codes the specifications name explicitly (ARCHITECTURE.md, notes 08/09/11).
+# Codes the specifications name explicitly (ARCHITECTURE.md, docs/research/08, 09 and 11).
 SPEC_NAMED = [
     "approval.orphaned",
     "bbl.biblatex_version_unsupported",

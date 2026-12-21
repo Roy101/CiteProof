@@ -69,7 +69,10 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% block footer %}
 <ul class="footer-list">
 <li>CiteProof {{ shell.version }}</li>
-<li>Runs on {{ shell.where }}; only identifiers and titles are sent to registries, and nothing in offline mode.</li>
+<li>Runs on {{ shell.where }}. Only a DOI, or a title with author surnames and a year, goes to the registries.</li>
+{% if shell.can_delete_workspace %}
+<li>{{ shell.workspace_note }} <a href="/workspace/delete">Delete my checks now</a></li>
+{% endif %}
 <li><a href="/api/v1/openapi.json">REST API description</a></li>
 <li data-keys-item hidden><button type="button" class="link-button" data-keys-open aria-controls="keys-help">Keyboard shortcuts</button></li>
 </ul>

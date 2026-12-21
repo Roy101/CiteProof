@@ -1,7 +1,7 @@
 """Person (author/editor) name model.
 
 Parts follow BibTeX's First/von/Last/Jr split (bibtexparser ``SplitNameParts`` or
-pybtex ``Person`` produce them; both match ``format.name$``, research note 11 section 1.4).
+pybtex ``Person`` produce them; both match ``format.name$``, docs/research/11 section 1.4).
 Comparison keys (ASCII-folded family key with particles, initials) are derived in
 :mod:`citeproof.core.normalize.names`, not stored here, so the model stays a faithful
 record of the source.

@@ -3,7 +3,7 @@
 They assert tri-state invariants and the presence of mapped JSON paths only, never volatile
 metadata values. Keyless, paced and retried by the provider's own RateLimitPolicy through
 the real transport stack (Retrying over RateLimited over Httpx). The keyless pool answers
-429 most of the time (research note 03 section 2.2), so UNAVAILABLE(rate_limited) is an
+429 most of the time (docs/research/03 section 2.2), so UNAVAILABLE(rate_limited) is an
 accepted answer everywhere; NOT_FOUND must never come from a 429. Run with
 ``CITEPROOF_LIVE=1 .venv/bin/pytest -m network tests/live/providers_semanticscholar``.
 """

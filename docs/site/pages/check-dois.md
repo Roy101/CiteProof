@@ -5,9 +5,9 @@ To check the DOIs in a BibTeX file, resolve each DOI, compare the record it lead
 ## Steps
 
 {% if has_browser %}
-1. Open the [browser edition]({{ browser_href }}), drop your `.bib` file on the page and press **Check references**. Nothing is installed and the file is not uploaded.
+1. Open the [browser edition]({{ browser_href }}), drop your `.bib` file on the page and press **Start check**. Nothing is installed and the file is not uploaded.
 {% else %}
-1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop your `.bib` file on the page and press **Check references**.
+1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop your `.bib` file on the page and press **Start check**.
 {% endif %}
 2. Or, on the command line: `citeproof check refs.bib`. The report is `citeproof-out/report.html`.
 3. Read the findings of the rules below. Each one names the record the DOI resolved to, so you can compare it with the paper you meant to cite.
@@ -68,7 +68,8 @@ Only the DOI, or a title with up to ten author surnames and a year, is sent to t
 
 | Task | Guide |
 | --- | --- |
-| Invented references that do not exist | [Check a BibTeX file for fake references](fake-references.html) |
+| Fake or hallucinated citations | [Check a paper for fake or hallucinated citations](fake-references.html) |
+| A pasted list, or one in a `.txt`, `.docx` or `.odt` file | [Check a reference list](reference-lists.html) |
 | Retracted or withdrawn works in the reference list | [Find retracted papers in a reference list](retracted-references.html) |
 | A LaTeX paper or its PDF before submission | [Check LaTeX and PDF references before submission](latex-pdf-references.html) |
 | Duplicate entries, missing fields, broken syntax | [Find duplicate and incomplete BibTeX entries](bibtex-duplicates.html) |

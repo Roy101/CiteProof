@@ -37,6 +37,7 @@ from citeproof.model.matching import MatchResult
 from citeproof.model.metrics import MetricValue
 from citeproof.model.record import BibRecord, record_sort_key
 from citeproof.model.verdict import VerificationResult
+from citeproof.report.textsafe import escape_direction
 
 __all__ = [
     "COLUMNS",
@@ -232,7 +233,7 @@ def _cell(column: str, value: Cell) -> str:
         return ""
     if isinstance(value, int):
         return str(value)
-    return formula_guard(value)
+    return formula_guard(escape_direction(value))
 
 
 def _write(name: str, manifest: RunManifest, rows: Iterable[Sequence[Cell]]) -> bytes:

@@ -11,8 +11,8 @@ The built-in :class:`~citeproof.core.rules.registry.CheckRegistry` is assembled 
   sections 4.1 and 5.2): ``facts.stage_findings``, ``coverage.unresolved_keys``,
   ``coverage.citations_detectable``,
   ``duplicates.conflicting_near_duplicates``, ``duplicates.shared_identifier_conflicts``,
-  ``duplicates.related_records`` and
-  ``extraction.low_confidence``.
+  ``duplicates.related_records``,
+  ``extraction.low_confidence`` and ``extraction.read_tier``.
 
 Plugin checks (entry point group ``citeproof.checks``) are added per run with
 :func:`builtin_registry`. Nothing is registered globally: the registry is a value.
@@ -27,6 +27,7 @@ from typing import Final, Literal
 
 from pydantic import Field, field_validator
 
+from citeproof.core.refparse.reasons import DOI_ONLY_REASON
 from citeproof.core.rules.checks import (
     bibtex,
     common,
@@ -38,7 +39,7 @@ from citeproof.core.rules.checks import (
 )
 from citeproof.core.rules.registry import CheckRegistry, CheckSpec
 from citeproof.model.base import CPModel
-from citeproof.model.enums import Confidence, RecordSourceFormat, RelatedKind
+from citeproof.model.enums import Confidence, ReadTier, RecordSourceFormat, RelatedKind
 from citeproof.model.rules_context import CheckInput, CheckOutcome, SubFinding
 
 __all__ = [
@@ -78,6 +79,8 @@ STAGE_FINDING_CODES: Final[tuple[str, ...]] = (
     "engine.suppression_unjustified",
     "engine.suppression_unused",
     "extract.anchor_mismatch",
+    "extract.content_ignored",
+    "extract.segmentation_uncertain",
     "render.error",
     "render.unavailable",
 )
@@ -105,6 +108,10 @@ class _RelatedParams(CPModel):
 
 class _LowConfidenceParams(CPModel):
     below: Confidence
+
+
+class _ReadTierParams(CPModel):
+    tier: ReadTier
 
 
 def _stage_findings(subject: CheckInput, params: _StageFindingsParams) -> CheckOutcome:
@@ -195,6 +202,36 @@ def _low_confidence(subject: CheckInput, params: _LowConfidenceParams) -> CheckO
     )
 
 
+#: What a plain-text reference of each tier below READABLE gets, in the words of its finding:
+#: ``(list read in full, list whose style is checked by DOI only)``.
+_READ_TIER_OUTCOMES: Final[dict[ReadTier, tuple[str, str]]] = {
+    ReadTier.UNREADABLE: (
+        "could not be read reliably, so it was not checked; check its text and punctuation",
+        "has no DOI that could be read, and lists in this style are checked by DOI only, so it was "
+        "not checked; check it by hand or add its DOI",
+    ),
+    ReadTier.IDENTIFIER_ONLY: (
+        "was checked through its identifier only; its other fields could not be read reliably",
+        "was looked up by its DOI only, because lists in this style are checked by DOI only; its "
+        "other fields were not compared",
+    ),
+}
+
+
+def _read_tier(subject: CheckInput, params: _ReadTierParams) -> CheckOutcome:
+    """The reference was read at ``tier``; ``outcome`` says what that meant for it, and why
+    (a list whose style is checked by DOI only, extraction reason ``style_checked_by_doi_only``,
+    reads every reference without a clean DOI as unreadable and every other one by its DOI)."""
+    entry = subject.entry
+    if entry is None or entry.read_tier is None:
+        return CheckOutcome(value=None)
+    if entry.read_tier is not params.tier:
+        return CheckOutcome(value=False)
+    full, doi_only = _READ_TIER_OUTCOMES.get(params.tier, ("", ""))
+    outcome = doi_only if DOI_ONLY_REASON in entry.extraction_reasons else full
+    return CheckOutcome(value=True, message_args={"outcome": outcome})
+
+
 #: Fact projections owned by the engine (no check module of their own).
 FACT_CHECKS: Final[tuple[CheckSpec, ...]] = (
     CheckSpec(
@@ -243,6 +280,14 @@ FACT_CHECKS: Final[tuple[CheckSpec, ...]] = (
         params_model=_LowConfidenceParams,
         fn=_low_confidence,
         message_args=("confidence", "reasons"),
+    ),
+    CheckSpec(
+        name="extraction.read_tier",
+        version="1.0.0",
+        scope="entry",
+        params_model=_ReadTierParams,
+        fn=_read_tier,
+        message_args=("outcome",),
     ),
     CheckSpec(
         name="facts.stage_findings",

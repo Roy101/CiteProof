@@ -23,9 +23,12 @@ from decimal import ROUND_HALF_EVEN, Decimal
 from typing import Any, Final
 from urllib.parse import quote
 
+from markupsafe import Markup, escape
+
 from citeproof.report.html_report import FILTERS as REPORT_FILTERS
 from citeproof.report.html_report import VERDICT_LABEL, VERDICT_MEANING, RecordRef
 from citeproof.report.html_report import display_path as report_display_path
+from citeproof.report.textsafe import CONTROL_PATTERN, escape_controls, has_controls
 
 __all__ = [
     "RUN_STATUS_LABEL",
@@ -33,11 +36,14 @@ __all__ = [
     "VERDICT_LABEL_TEXT",
     "WEB_FILTERS",
     "correction_reason",
+    "data_text",
     "filesize",
+    "input_format_label",
     "plural",
     "record_url",
     "review_reason",
     "run_url",
+    "safe_output",
     "web_href",
     "when",
 ]
@@ -142,6 +148,8 @@ _GATE_TEXT: Final[Mapping[str, str]] = {
 #: Reasons an entry needs review by hand (``kind:value``).
 _REVIEW_TEXT: Final[Mapping[str, str]] = {
     "correction:pending": "a proposed correction waits for a decision",
+    "correction:in_list": "a change in the corrected list to look at",
+    "correction:by_hand": "a difference not written into the corrected list: compare by hand",
     "correction:shared_parent": "a change would affect every entry sharing the cross-referenced parent",
     "key:rename": "a key rename is proposed",
 }
@@ -252,6 +260,37 @@ def rule_summary(description: str | None) -> str:
     return text + "." if text else ""
 
 
+def data_text(value: Any) -> Markup:
+    """The user's own text where it is data rather than display (the corrected list to copy,
+    the ``data-*`` attributes it is rebuilt from, a paste shown again in its box): HTML-escaped,
+    with every direction control and control character written as a character reference
+    (``&#x200F;``). The browser reads the reference back to the same character, so the value
+    equals the user's text, and :func:`safe_output` (which shows those characters as codes in
+    displayed text, also inside macro output) has nothing to replace."""
+    text = "" if value is None else str(value)
+    escaped = str(escape(text))
+    if has_controls(escaped):
+        escaped = CONTROL_PATTERN.sub(lambda m: f"&#x{ord(m.group(0)):X};", escaped)
+    return Markup(escaped)  # noqa: S704 - escaped above
+
+
+#: How a reference list input is named, by file extension.
+_LIST_KINDS: Final[Mapping[str, str]] = {"txt": ".txt", "docx": ".docx", "odt": ".odt"}
+
+
+def input_format_label(artifact: Any) -> str:
+    """The format of an input as people name it: ``Reference list (pasted)``, ``Reference
+    list (.docx)``; other formats by their name (``bibtex``, ``latex``)."""
+    fmt = getattr(artifact.format, "value", str(artifact.format))
+    if fmt != "reflist":
+        return str(fmt)
+    path = str(artifact.path).replace("\\", "/")
+    if path.rsplit("/", 1)[-1] == "pasted-references.txt":
+        return "Reference list (pasted)"
+    suffix = path.rsplit(".", 1)[-1].lower() if "." in path else ""
+    return f"Reference list ({_LIST_KINDS[suffix]})" if suffix in _LIST_KINDS else "Reference list"
+
+
 #: Every filter of the web pages: the report filters plus the web-only ones.
 WEB_FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
     **REPORT_FILTERS,
@@ -269,6 +308,18 @@ WEB_FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
     "correction_reason": correction_reason,
     "review_reason": review_reason,
     "user_text": user_text,
+    "data_text": data_text,
+    "input_format_label": input_format_label,
     "percent": percent,
     "rule_summary": rule_summary,
 }
+
+
+def safe_output(value: Any) -> Any:
+    """Template ``finalize`` hook: every printed string shows direction controls and control
+    characters as codes (:func:`~citeproof.report.textsafe.escape_controls`); safe markup stays
+    safe markup. Other values are printed as they are."""
+    if isinstance(value, str) and has_controls(value):
+        escaped = escape_controls(value)
+        return Markup(escaped) if isinstance(value, Markup) else escaped  # noqa: S704 - codes only
+    return value

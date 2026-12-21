@@ -343,7 +343,8 @@ def test_found_arxiv_keeps_reported_casing() -> None:
     (call,) = _records("found_arxiv")
     (rec,) = call.result.records
     assert rec.identifiers.arxiv == "1706.03762"
-    assert rec.title == "Attention is All you Need"  # case-mangled, as reported (note 03 section 2.3)
+    # case-mangled, as reported (docs/research/03 section 2.3)
+    assert rec.title == "Attention is All you Need"
     assert len(rec.authors) == 8
 
 

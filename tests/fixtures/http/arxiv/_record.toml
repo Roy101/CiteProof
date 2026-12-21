@@ -17,7 +17,7 @@ name = "found_with_doi"
 kind = "found_with_doi"
 call = "lookup_by_id"
 identifier = { type = "arxiv", value = "hep-th/9711200" }
-note = "Old-style id with arxiv:journal_ref and arxiv:doi (the published version's DOI), note 04 section 2.3b."
+note = "Old-style id with arxiv:journal_ref and arxiv:doi (the published version's DOI), docs/research/04 section 2.3b."
 
 [[case]]
 name = "not_found"
@@ -33,7 +33,7 @@ derive_from = "found"
 expect = "unavailable"
 reason = "rate_limited"
 answers = [{ status = 429, headers = [["content-type", "text/html"]], body = "Rate exceeded." }]
-note = "The arXiv 429 observed live (note 04 section 2.1): text/html body 'Rate exceeded.', no Retry-After."
+note = "The arXiv 429 observed live (docs/research/04 section 2.1): text/html body 'Rate exceeded.', no Retry-After."
 
 [[case]]
 name = "server_error"
@@ -42,7 +42,7 @@ derive_from = "found"
 expect = "unavailable"
 reason = "server_error"
 answers = [{ status = 500, headers = [["content-type", "application/atom+xml; charset=utf-8"]], body_path = "tests/fixtures/http/arxiv/_bodies/error_500.xml" }]
-note = "HTTP 500 with the Atom error feed observed live for old-style versioned ids (note 04 section 2.3b)."
+note = "HTTP 500 with the Atom error feed observed live for old-style versioned ids (docs/research/04 section 2.3b)."
 
 [[case]]
 name = "error_entry"

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -62,13 +62,18 @@ class ApiWorld:
     services: LocalServices
     settings: ApiSettings
     base: Path
+    #: online runs send the requests of the version that made the recording (scenario.as_recorded)
+    recorded: AbstractContextManager[object]
 
     def close(self) -> None:
         self.client.close()
         self.services.close()
+        self.recorded.__exit__(None, None, None)
 
 
 def open_world(base: Path, *, settings: ApiSettings | None = None, roots: tuple[Path, ...] = ()) -> ApiWorld:
+    recorded = verify_bib.as_recorded()
+    recorded.__enter__()
     clock = FakeClock(verify_bib.START)
     env = RunEnvironment(
         clock=clock,
@@ -81,7 +86,7 @@ def open_world(base: Path, *, settings: ApiSettings | None = None, roots: tuple[
     services = LocalServices.open(roots=roots, workspace=workspace, env=env)
     cfg = settings if settings is not None else ApiSettings(workspace=workspace)
     app = create_app(cfg, services=services)
-    return ApiWorld(TestClient(app, base_url=BASE_URL), services, cfg, base)
+    return ApiWorld(TestClient(app, base_url=BASE_URL), services, cfg, base, recorded)
 
 
 def import_snapshot(store_path: Path, bundle_path: Path) -> str:

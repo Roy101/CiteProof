@@ -1,0 +1,107 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Abou Ghaida} et~al.(2014){Abou Ghaida}, Saoud, and Bulbul]{aboughaida2014uigi}
+R.~R. {Abou Ghaida}, R.~M. Saoud, and M.~Bulbul.
+\newblock Primary osteosarcoma in a bladder diverticulum.
+\newblock \emph{The Canadian journal of urology}, 21\penalty0 (4):\penalty0 7393--7395, 2014.
+
+\bibitem[Ahyad and Becker(2020)]{ahyad2020gauv}
+H.~Ahyad and M.~Becker.
+\newblock Vowel unpredictability in hijazi arabic monosyllabic verbs.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.814}.
+
+\bibitem[Alimisis et~al.(2021)Alimisis, Orvieto, B{\'e}cigneul, and Lucchi]{alimisis2021lyb3}
+F.~Alimisis, A.~Orvieto, G.~B{\'e}cigneul, and A.~Lucchi.
+\newblock Momentum improves optimization on riemannian manifolds.
+\newblock In \emph{The 24th International Conference on Artificial Intelligence and Statistics, AISTATS 2021, April 13-15, 2021, Virtual Event}, pages 1351--1359, 2021.
+
+\bibitem[Angelopoulos et~al.(2020)Angelopoulos, Collins, and Terzi]{angelopoulos2020j5oi}
+N.~Angelopoulos, C.~Collins, and A.~Terzi.
+\newblock Greek and english passives, and the role of by-phrases.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1185}.
+
+\bibitem[Ara{\'u}jo et~al.(2009)Ara{\'u}jo, Fran{\c{c}}a, Ara{\'u}jo, and Souza]{araujo2009oa5p}
+E.~R. d.~S. Ara{\'u}jo, K.~D.~L. Fran{\c{c}}a, E.~C.~d. Ara{\'u}jo, and H.~A.~d. Souza.
+\newblock A restaura{\c{c}}{\~a}o do teatro municipal de ouro preto - {MG}.
+\newblock \emph{Rem: Revista Escola de Minas}, 62\penalty0 (3):\penalty0 379--384, 2009.
+\newblock \doi{10.1590/s0370-44672009000300018}.
+
+\bibitem[Brodsky and Rinot(2017)]{brodsky2017mkrf}
+A.~M. Brodsky and A.~Rinot.
+\newblock A microscopic approach to souslin-tree constructions, part i.
+\newblock \emph{Annals of Pure and Applied Logic}, 168\penalty0 (11):\penalty0 1949--2007, 2017.
+\newblock \doi{10.1016/j.apal.2017.05.003}.
+
+\bibitem[Gholinejad et~al.(2019)Gholinejad, {Khadem Ansari}, and Rasmi]{gholinejad2019h37x}
+Z.~Gholinejad, M.~H. {Khadem Ansari}, and Y.~Rasmi.
+\newblock Titanium dioxide nanoparticles induce endothelial cell apoptosis via cell membrane oxidative damage and p38, pi3k/akt, nf-{\ensuremath{\kappa}}b signaling pathways modulation.
+\newblock \emph{Journal of Trace Elements in Medicine and Biology}, 54:\penalty0 27--35, 2019.
+\newblock \doi{10.1016/j.jtemb.2019.03.008}.
+
+\bibitem[Jaiswal et~al.(2023)Jaiswal, Liu, Chen, Ding, and Wang]{jaiswal2023jz2f}
+A.~K. Jaiswal, S.~Liu, T.~Chen, Y.~Ding, and Z.~Wang.
+\newblock Graph ladling: Shockingly simple parallel {GNN} training without intermediate communication.
+\newblock In \emph{International Conference on Machine Learning, ICML 2023, 23-29 July 2023, Honolulu, Hawaii, USA}, pages 14679--14690, 2023.
+
+\bibitem[Kamrin and Bouchbinder(2014)]{kamrin2014sxph}
+K.~Kamrin and E.~Bouchbinder.
+\newblock Two-temperature continuum thermomechanics of deforming amorphous solids.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 73:\penalty0 269--288, 2014.
+\newblock \doi{10.1016/j.jmps.2014.09.009}.
+
+\bibitem[Liu et~al.(2016)Liu, Beyer, and Aebersold]{liu201662jp}
+Y.~Liu, A.~Beyer, and R.~Aebersold.
+\newblock On the dependency of cellular protein levels on {mRNA} abundance.
+\newblock \emph{Cell}, 165\penalty0 (3):\penalty0 535--550, 2016.
+\newblock \doi{10.1016/j.cell.2016.03.014}.
+
+\bibitem[Melchor-Robles et~al.(2022)Melchor-Robles, Martinez-Reyes, Rodriguez-Rosales, Maldonado-Alvarez, {De Moure Flores}, and {De La Luz Olvera-Amador}]{melchorrobles2022zmst}
+J.~A. Melchor-Robles, J.~Martinez-Reyes, K.~Rodriguez-Rosales, A.~Maldonado-Alvarez, F.~J. {De Moure Flores}, and M.~{De La Luz Olvera-Amador}.
+\newblock Nanostructured films of bi2seo5 deposited by pulsed laser ablation.
+\newblock In \emph{2022 19th International Conference on Electrical Engineering, Computing Science and Automatic Control (CCE)}, pages 1--6. IEEE, 2022.
+\newblock \doi{10.1109/cce56709.2022.9975862}.
+
+\bibitem[Mumtaz et~al.(2009)Mumtaz, Marques, Gameiro, and Rodriguez]{mumtaz20093swa}
+S.~Mumtaz, P.~Marques, A.~Gameiro, and J.~Rodriguez.
+\newblock Application of game theory in ad-hoc opportunistic radios.
+\newblock In \emph{2009 Eighth International Conference on Networks}, pages 46--51. IEEE, 2009.
+\newblock \doi{10.1109/icn.2009.9}.
+
+\bibitem[Na et~al.(2023)Na, Ahn, and Moon]{na20235d7z}
+H.~Na, J.~Ahn, and I.-C. Moon.
+\newblock Weapon{\textendash}target assignment by reinforcement learning with pointer network.
+\newblock \emph{Journal of Aerospace Information Systems}, 20\penalty0 (1):\penalty0 53--59, 2023.
+\newblock \doi{10.2514/1.i011150}.
+
+\bibitem[Olesen(2004)]{olesen2004vqus}
+J.~Olesen.
+\newblock Preface to the second edition.
+\newblock \emph{Cephalalgia}, 24\penalty0 (1\_suppl):\penalty0 9--10, 2004.
+\newblock \doi{10.1111/j.1468-2982.2003.00824.x}.
+
+\bibitem[Russo and Ulfsbjorninn(2020)]{russo2020bkhx}
+M.~Russo and S.~Ulfsbjorninn.
+\newblock Initial lenition and strength alternations (v/b) in neapolitan: A laryngeal branchingness condition.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.534}.
+
+\bibitem[Samuelsen et~al.(2010)Samuelsen, Kopperud, Holme, Dragland, Christensen, and Dahl]{samuelsen2010zhwf}
+J.~T. Samuelsen, H.~M. Kopperud, J.~A. Holme, I.~S. Dragland, T.~Christensen, and J.~E. Dahl.
+\newblock Role of thiol{-}complex formation in 2{-}hydroxyethyl{-} methacrylate{-}induced toxicity in vitro.
+\newblock \emph{Journal of Biomedical Materials Research Part A}, 96A\penalty0 (2):\penalty0 395--401, 2010.
+\newblock \doi{10.1002/jbm.a.32993}.
+
+\bibitem[Silveira(2009)]{silveira2009e4yp}
+E.~Silveira.
+\newblock A arte do encontro: a educa{\c{c}}{\~a}o eest{\'e}tica ambiental atuando com o teatro do oprimido.
+\newblock \emph{Educa{\c{c}}{\~a}o em Revista}, 25\penalty0 (3):\penalty0 369--394, 2009.
+\newblock \doi{10.1590/s0102-46982009000300018}.
+
+\end{thebibliography}

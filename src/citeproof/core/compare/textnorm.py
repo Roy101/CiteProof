@@ -3,7 +3,7 @@
 """Two comparison levels: strict (NFKC + quote/dash/space folding) for style findings and loose
 (+casefold, diacritics, DOI canonicalization) for identity.
 
-Implements the ``normalize()`` of research note 09 section 4.5 (order matters, every step
+Implements the ``normalize()`` of docs/research/09 section 4.5 (order matters, every step
 deterministic):
 
 1. NFKC: ligatures ``ﬁ`` -> ``fi``, NBSP (``~``) -> space, full-width forms.

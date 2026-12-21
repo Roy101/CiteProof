@@ -114,6 +114,7 @@ def _bodies(as_of: str) -> dict[tuple[str, str], Body]:
 _NO_ID_BODY = frozenset(
     {
         ("POST", f"{API}/projects"),
+        ("DELETE", f"{API}/workspace"),
         ("DELETE", f"{API}/projects/{{project_id}}/suppressions/{{sid}}"),
         ("POST", f"{API}/rules/validate"),
         ("POST", f"{API}/snapshots/import"),
@@ -126,6 +127,7 @@ _NO_ID_BODY = frozenset(
         ("POST", "/settings"),
         ("POST", "/snapshots/import"),
         ("POST", "/snapshots/{snapshot_id}/remove"),
+        ("POST", "/workspace/delete"),
     }
 )
 
@@ -340,6 +342,27 @@ def test_the_queue_page_never_names_the_check_someone_else_is_running(server: Se
             del worker._tickets[job.ticket]
 
 
+def test_a_check_the_server_does_not_know_says_so_plainly(server: Server) -> None:
+    """After a restart a waiting check is gone: its page says to start it again. Someone
+    else's waiting check gets the very same answer."""
+    alice, bob = server.people["alice"], server.people["bob"]
+    worker = server.world.services.worker
+    job = _fake_job(worker, "000000aliceswait", alice.ids["project_id"], -1)
+    try:
+        lost = bob.client.get("/queue/000000restarted")
+        theirs = bob.client.get("/queue/000000aliceswait")
+        assert lost.status_code == theirs.status_code == 404
+        assert lost.text == theirs.text
+        assert "The server was restarted before your check started. Nothing was checked." in lost.text
+        assert "not_found" not in lost.text and "Status 404" not in lost.text
+        status = bob.client.get("/queue/000000restarted/status.json")
+        assert status.status_code == 404 and status.headers["content-type"] == "application/json"
+        assert status.json()["status"] == "lost" and status.json()["href"] == "/"
+        assert status.text == bob.client.get("/queue/000000aliceswait/status.json").text
+    finally:
+        del worker._tickets[job.ticket]
+
+
 def test_one_person_cannot_fill_the_shared_queue(server: Server) -> None:
     alice, bob = server.people["alice"], server.people["bob"]
     assert alice.code is not None
@@ -392,7 +415,7 @@ def test_people_see_their_own_lists(server: Server) -> None:
     # the pages say that checks run on the server, not on the reader's computer
     assert '<span class="muted account-label" title="Signed in as alice">' in home.text
     assert "server-label" not in home.text
-    assert "Runs on this server;" in home.text and "on this computer" not in home.text
+    assert "Runs on this server." in home.text and "on this computer" not in home.text
     assert bob.ids["project_id"] not in home.text
 
 
@@ -665,7 +688,7 @@ def test_private_sessions_hide_the_settings(sessions: tuple[Any, dict[str, Perso
     home = first.client.get("/")
     assert "Private session" in home.text and 'href="/settings"' not in home.text
     assert '<span class="muted account-label">Private session</span>' in home.text
-    assert "Runs on this server;" in home.text and "on this computer" not in home.text
+    assert "Runs on this server." in home.text and "on this computer" not in home.text
 
 
 def test_the_new_check_form_works_in_a_private_session(sessions: tuple[Any, dict[str, Person]]) -> None:

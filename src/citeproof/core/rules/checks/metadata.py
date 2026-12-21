@@ -27,7 +27,8 @@ Checks:
 Comparators (each a fixed, versioned procedure; a change bumps the check's minor version):
 
 ``title``
-    ``normalize.title_key@1`` on both sides (LaTeX decoded for the entry, markup stripped
+    ``normalize.title_key@1`` on both sides, ``&`` and ``and`` counted as one word
+    (``normalize.title_and@1``) (LaTeX decoded for the entry, markup stripped
     for the record, retraction stamps removed, case, diacritics, punctuation and whitespace
     folded). Any remaining token difference, a missing subtitle included, is a difference.
     One case is unknown rather than a difference: the entry title is the record title plus
@@ -68,7 +69,14 @@ from pydantic import Field
 from citeproof.core.normalize.names import GERMAN_TRANSLITERATION, fold_name
 from citeproof.core.normalize.pages import Pages, pages_equal, parse_pages
 from citeproof.core.normalize.text import fold_dashes, fold_quotes
-from citeproof.core.normalize.titles import TitleSource, decode_title, fold_key, strip_markup, title_key
+from citeproof.core.normalize.titles import (
+    TitleSource,
+    and_key,
+    decode_title,
+    fold_key,
+    strip_markup,
+    title_key,
+)
 from citeproof.core.normalize.venues import (
     SERIES_CONTAINER_FLAG,
     is_entry_series,
@@ -278,12 +286,13 @@ def _missing(ff: FieldFacts | None) -> bool | None:
 
 # --------------------------------------------------------------------------- comparators
 def titles_equal(entry: str, entry_source: TitleSource, record: str) -> bool | None:
-    """``title`` comparator: equal ``normalize.title_key@1`` keys (record values are markup)."""
+    """``title`` comparator: equal ``normalize.title_key@1`` keys (record values are markup);
+    ``&`` and the word ``and`` are one word written two ways (``normalize.title_and@1``)."""
     a = title_key(entry, entry_source)
     b = title_key(record, TitleSource.MARKUP)
     if not a or not b:
         return None
-    return a == b
+    return a == b or and_key(a) == and_key(b)
 
 
 def _subtitle_only(entry: str, entry_source: TitleSource, record: str) -> bool:

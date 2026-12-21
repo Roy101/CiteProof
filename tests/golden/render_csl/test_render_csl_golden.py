@@ -2,7 +2,7 @@
 # ruff: noqa: RUF001
 """Golden renderings of the 12 CSL styles of the SPEC style table, with pandoc and citeproc-py.
 
-The items are the three test entries of research note 09 (``refs.bib``) in the note's
+The items are the three test entries of docs/research/09 (``refs.bib``) in its
 citation order. Each golden file holds the stable part of the ``RenderResult`` (engine name
 and version, status, entries with label, plain text and engine markup, findings and the
 suppressed gap categories). Rewrite with ``CITEPROOF_UPDATE_GOLDEN=1`` and review the diff.
@@ -22,7 +22,7 @@ from tests.support.golden import assert_golden
 
 EXPECTED = Path(__file__).parent / "expected"
 
-#: pandoc 3.9 output of research note 09 section 5.3 ("label text" for numeric styles).
+#: pandoc 3.9 output of docs/research/09 section 5.3 ("label text" for numeric styles).
 NOTE_PANDOC: dict[str, tuple[str, ...]] = {
     "association-for-computing-machinery": (
         "[1] Kurt Gödel, José Müller, and Seán O’Brien. 2020. On Bayesian inference for sorting & search. J. Mach. Learn. Res. 21, 4 (March 2020), 101–115. https://doi.org/10.1007/978-3-030-00000-0_7",

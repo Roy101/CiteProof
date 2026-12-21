@@ -43,7 +43,7 @@ class MetricTerm(CPModel):
 
 
 class MetricDefinition(CPModel):
-    """One document per metric under ``citeproof/data/metrics/`` (research note 10 section 9.2)."""
+    """One document per metric under ``citeproof/data/metrics/`` (docs/research/10 section 9.2)."""
 
     key: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     name: str

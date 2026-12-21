@@ -1,0 +1,229 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bautista et~al.(2013)Bautista, Fivet, Quinet, Dunn, Kallman, and Mendoza]{bautista2013b4xc}
+Manuel~A. Bautista, Vanessa Fivet, Pascal Quinet, Jay Dunn, Theodore R. Gull. Timothy~R. Kallman, and Claudio Mendoza.
+\newblock Uncertainties in atomic data and their propagation through spectral models. i, 2013.
+
+\bibitem[Beri et~al.(2014)Beri, Jain, Paul, and Raichur]{beri2014jn6k}
+A.~Beri, C.~Jain, B.~Paul, and H.~Raichur.
+\newblock Torque reversals and pulse profile of the pulsar 4u 1626-67.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 439\penalty0 (2):\penalty0 1940--1947, 2014.
+\newblock \doi{10.1093/mnras/stu087}.
+
+\bibitem[Bilyk and Matzke(2018)]{bilyk2018zynw}
+Dmitriy Bilyk and Ryan~W Matzke.
+\newblock On the fejes t{\'o}th problem about the sum of angles between lines, 2018.
+
+\bibitem[Bocek(2010)]{bocek2010bwe3}
+Thomas Bocek.
+\newblock \emph{{PeerCollaboration}: A peer-to-peer collaboration application for large-scale systems}.
+\newblock PhD thesis, University of Zurich, Z{\"u}rich, Switzerland, 2010.
+
+\bibitem[Bonham-Carter(2006)]{bonhamcarter2006ukni}
+G.~Bonham-Carter.
+\newblock Editorial.
+\newblock \emph{Computers \& Geosciences}, 32\penalty0 (5):\penalty0 561--566, 2006.
+\newblock \doi{10.1016/j.cageo.2006.01.003}.
+
+\bibitem[Calude and Chitescu(1983)]{calude1983p2dd}
+Cristian Calude and Ion Chitescu.
+\newblock On representability of p. martin-l{\"o}f tests.
+\newblock \emph{Kybernetika}, 19\penalty0 (1):\penalty0 42--47, 1983.
+
+\bibitem[Carvalhinho et~al.(2012)Carvalhinho, Costa, Coelho, Martins, and Sampaio]{carvalhinho2012kgjn}
+Sara Carvalhinho, Ana~Margarida Costa, Ana~Cl{\'a}udia Coelho, Eug{\'e}nio Martins, and Ana Sampaio.
+\newblock Susceptibilities of candida albicans mouth isolates to antifungal agents, essentials oils and mouth rinses.
+\newblock \emph{Mycopathologia}, 174:\penalty0 69--76, 2012.
+\newblock \doi{10.1007/s11046-012-9520-4}.
+
+\bibitem[de~Nivelle(2001)]{denivelle2001vequ}
+Hans de~Nivelle.
+\newblock Splitting through new proposition symbols.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 172--185. Springer Berlin Heidelberg, 2001.
+\newblock ISBN 9783540429579.
+\newblock \doi{10.1007/3-540-45653-8_12}.
+
+\bibitem[Derman et~al.(2021)Derman, Dalal, and Mannor]{derman2021rbtc}
+Esther Derman, Gal Dalal, and Shie Mannor.
+\newblock Analysis of flash {ADC} loading on the performance of a continuous-time pipelined {ADC}.
+\newblock In \emph{9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021}. IEEE, 2021.
+
+\bibitem[Dey et~al.(2014)Dey, Shankar, Zeng, Mehta, Agcayazi, Eriksen, Daftry, Hebert, and Bagnell]{dey2014srvh}
+Debadeepta Dey, Kumar~Shaurya Shankar, Sam Zeng, Rupesh Mehta, M.~Talha Agcayazi, Christopher Eriksen, Shreyansh Daftry, Martial Hebert, and J.~Andrew Bagnell.
+\newblock Vision and learning for deliberative monocular cluttered flight, 2014.
+
+\bibitem[Fornasier et~al.(2016)Fornasier, Lantz, Perna, Campins, Barucci, and Nesvorny]{fornasier2016emid}
+S.~Fornasier, C.~Lantz, D.~Perna, H.~Campins, M.A. Barucci, and D.~Nesvorny.
+\newblock Spectral variability on primitive asteroids of the themis and beagle families: Space weathering effects or parent body heterogeneity?
+\newblock \emph{Icarus}, 269:\penalty0 1--14, 2016.
+\newblock \doi{10.1016/j.icarus.2016.01.003}.
+
+\bibitem[Georgiadis(2002)]{georgiadis2002ulj4}
+Christos~K. Georgiadis.
+\newblock \emph{{A}{\ensuremath{\sigma}}{\ensuremath{\varphi}}{\ensuremath{\acute\alpha}}{\ensuremath{\lambda}}{\ensuremath{\varepsilon}}{\ensuremath{\iota}}{\ensuremath{\alpha}} {\ensuremath{\pi}}{\ensuremath{\lambda}}{\ensuremath{\eta}}{\ensuremath{\rho}}{o}{\ensuremath{\varphi}}{o}{\ensuremath{\rho}}{\ensuremath{\iota}}{\ensuremath{\alpha}}{\ensuremath{\kappa}}{\ensuremath{\acute\omega}}{\ensuremath{\nu}} {\ensuremath{\sigma}}{\ensuremath{\upsilon}}{\ensuremath{\sigma}}{\ensuremath{\tau}}{\ensuremath{\eta}}{\ensuremath{\mu}}{\ensuremath{\acute\alpha}}{\ensuremath{\tau}}{\ensuremath{\omega}}{\ensuremath{\nu}} {\ensuremath{\kappa}}{\ensuremath{\alpha}}{\ensuremath{\iota}} {\ensuremath{\varepsilon}}{\ensuremath{\varphi}}{\ensuremath{\alpha}}{\ensuremath{\rho}}{\ensuremath{\mu}}{o}{\ensuremath{\gamma}}{\ensuremath{\acute\epsilon}}{\ensuremath{\varsigma}} {\ensuremath{\sigma}}{\ensuremath{\tau}}{o}{\ensuremath{\nu}} {\ensuremath{\acute\epsilon}}{\ensuremath{\lambda}}{\ensuremath{\varepsilon}}{\ensuremath{\gamma}}{\ensuremath{\chi}}{o} {\ensuremath{\pi}}{\ensuremath{\rho}}{o}{\ensuremath{\sigma}}{\ensuremath{\pi}}{\ensuremath{\acute\epsilon}}{\ensuremath{\lambda}}{\ensuremath{\alpha}}{\ensuremath{\sigma}}{\ensuremath{\eta}}{\ensuremath{\varsigma}} {\ensuremath{\iota}}{\ensuremath{\alpha}}{\ensuremath{\tau}}{\ensuremath{\rho}}{\ensuremath{\iota}}{\ensuremath{\kappa}}{\ensuremath{\acute\omega}}{\ensuremath{\nu}} {\ensuremath{\beta}}{\ensuremath{\acute\alpha}}{\ensuremath{\sigma}}{\ensuremath{\varepsilon}}{\ensuremath{\omega}}{\ensuremath{\nu}} {\ensuremath{\delta}}{\ensuremath{\varepsilon}}{\ensuremath{\delta}}{o}{\ensuremath{\mu}}{\ensuremath{\acute\epsilon}}{\ensuremath{\nu}}{\ensuremath{\omega}}{\ensuremath{\nu}} {\ensuremath{\mu}}{\ensuremath{\acute\epsilon}}{\ensuremath{\sigma}}{\ensuremath{\omega}} internet}.
+\newblock PhD thesis, Aristotle University Of Thessaloniki, Greece, 2002.
+
+\bibitem[Groff(2006)]{groff2006cges}
+Elizabeth Groff.
+\newblock \emph{Exploring the Geography of Routine Activity Theory: A Spatio-Temporal Test Using Street Robbery}.
+\newblock PhD thesis, University of Maryland, College Park, MD, USA, 2006.
+
+\bibitem[Hansen and Arslan(1995)]{hansen19957kun}
+J.H.L. Hansen and L.M. Arslan.
+\newblock Robust feature-estimation and objective quality assessment for noisy speech recognition using the credit card corpus.
+\newblock \emph{IEEE Transactions on Speech and Audio Processing}, 3\penalty0 (3):\penalty0 169--184, 1995.
+\newblock \doi{10.1109/89.388143}.
+
+\bibitem[{Kam Ho} and Jacquet(2014)]{kamho201465z5}
+Tin {Kam Ho} and Philippe Jacquet.
+\newblock Overview.
+\newblock \emph{Bell Labs Technical Journal}, 18\penalty0 (4):\penalty0 1--2, 2014.
+\newblock \doi{10.1002/bltj.21641}.
+
+\bibitem[Klimeck and Vasileska(2010)]{klimeck2010665e}
+Gerhard Klimeck and Dragica Vasileska.
+\newblock a {TCAD} lab, 2010.
+
+\bibitem[Laino et~al.(2014)Laino, Iezzi, Piattelli, Muzio, and Cicci{\`u}]{laino2014ww7t}
+L.~Laino, G.~Iezzi, A.~Piattelli, L.L. Muzio, and M.~Cicci{\`u}.
+\newblock Vertical ridge augmentation of the atrophic posterior mandible with sandwich technique: Bone block from the chin area versus corticocancellous bone block allograft{\textemdash}clinical and histological prospective randomized controlled study.
+\newblock \emph{BioMed Research International}, 2014:\penalty0 982104, 2014.
+\newblock \doi{10.1155/2014/982104}.
+
+\bibitem[Long and Dziurlaj(2023)]{long2023ofxr}
+Benjamin Long and John Dziurlaj.
+\newblock Ballot definition common data format specification.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Lu et~al.(2012)Lu, Koike, Yang, Hu, Xu, Rasmy, Kuria, and Tamagawa]{lu2012nt7s}
+Hui Lu, Toshio Koike, Kun Yang, Zeyong Hu, Xiangde Xu, Mohamed Rasmy, David Kuria, and Katsunori Tamagawa.
+\newblock Improving land surface soil moisture and energy flux simulations over the tibetan plateau by the assimilation of the microwave remote sensing data and the {GCM} output into a land surface model.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17:\penalty0 43--54, 2012.
+\newblock \doi{10.1016/j.jag.2011.09.006}.
+
+\bibitem[Ma et~al.(2025)Ma, Shang, Chen, Qin, Luo, Xu, Pan, Fan, Yu, and Chen]{ma2025h52a}
+Da~Ma, Gonghu Shang, Zhi Chen, Libo Qin, Yijie Luo, Hongshen Xu, Lei Pan, Shuai Fan, Kai Yu, and Lu~Chen.
+\newblock Few-shot learning via dirichlet tessellation ensemble.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Ned(2023)]{ned2023oqhc}
+Goren Ned.
+\newblock Blockchain-based secure software assets management ({BloSS}@m): Blockchain-based secure software assets management ({BloSS}@m): Authorization to operate.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Newman(2020)]{newman2020ra7e}
+Elise Newman.
+\newblock Facilitator effects in middles and more.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.990}.
+
+\bibitem[Panyakeow et~al.(2013)Panyakeow, {Ran Dai}, and Mesbahi]{panyakeow2013sdnd}
+Prachya Panyakeow, {Ran Dai}, and Mehran Mesbahi.
+\newblock Optimal trajectory for network establishment of remote {UAVs}.
+\newblock In \emph{2013 American Control Conference}, pages 4623--4628. IEEE, 2013.
+\newblock \doi{10.1109/acc.2013.6580553}.
+
+\bibitem[Pham()]{phamndxiy6}
+Thi Ngoc~Diep Pham.
+\newblock \emph{Towards security and privacy for emerging wireless networks}.
+\newblock PhD thesis, Nanyang Technological University.
+
+\bibitem[Phan et~al.(2015)Phan, Lindenbergh, and Menenti]{phan2015qupl}
+Vu~Hien Phan, Roderik Lindenbergh, and Massimo Menenti.
+\newblock Ratio weighted and condition weighted medical image fusion based on contourlet transformation coefficients.
+\newblock \emph{International Journal of Knowledge-based and Intelligent Engineering Systems}, 19\penalty0 (3):\penalty0 191--198, 2015.
+
+\bibitem[Polyak and Friedman(2009)]{polyak2009mjvt}
+Boris Polyak and Gary Friedman.
+\newblock Magnetic targeting for site-specific drug delivery: applications and clinical potential.
+\newblock \emph{Expert Opinion on Drug Delivery}, 6:\penalty0 53--70, 2009.
+\newblock \doi{10.1517/17425240802662795}.
+
+\bibitem[Ranganath et~al.(2016)Ranganath, Tran, and Blei]{ranganath2016xlwt}
+Rajesh Ranganath, Dustin Tran, and David~M. Blei.
+\newblock Hierarchical variational models.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 324--333, 2016.
+
+\bibitem[Rashidian et~al.(2017)Rashidian, Hadji, Marzban, Gholipour, Rahimi-Movaghar, Kamangar, Malekzadeh, Weiderpass, Rezaianzadeh, Moradi, Babhadi-Ashar, Ghiasvand, Khavari-Daneshvar, Haghdoost, and Zendehdel]{rashidian2017jqof}
+Hamideh Rashidian, Maryam Hadji, Maryam Marzban, Mahin Gholipour, Afarin Rahimi-Movaghar, Farin Kamangar, Reza Malekzadeh, Elisabete Weiderpass, Abbas Rezaianzadeh, Abdolvahab Moradi, Nima Babhadi-Ashar, Reza Ghiasvand, Hossein Khavari-Daneshvar, Ali~Akbar Haghdoost, and Kazem Zendehdel.
+\newblock Sensitivity of self-reported opioid use in case-control studies: Healthy individuals versus hospitalized patients.
+\newblock \emph{PLOS ONE}, 12\penalty0 (8):\penalty0 e0183017, 2017.
+\newblock \doi{10.1371/journal.pone.0183018}.
+
+\bibitem[Sauron et~al.(2024)Sauron, Lazarus, Fournier, Kurtz, and Cloppet]{sauron20243iec}
+Thibault Sauron, Carole Lazarus, Laure Fournier, Camille Kurtz, and Florence Cloppet.
+\newblock {SEQ}-{ALIGN}: Self-supervised image representation learning from multi-sequence {MRI}.
+\newblock In \emph{2024 IEEE International Symposium on Biomedical Imaging (ISBI)}, pages 1--4. IEEE, 2024.
+\newblock \doi{10.1109/isbi56570.2024.10635498}.
+
+\bibitem[{Selkirk, ElisabethCaroline F{\'e}ryGisbert Fanselow}(2008)]{selkirkelisabethcaro2008zqmu}
+{Selkirk, ElisabethCaroline F{\'e}ryGisbert Fanselow}.
+\newblock Contrastive focus, givenness and the unmarked status of {\textquotedblleft}discourse-new{\textquotedblright}.
+\newblock \emph{Acta Linguistica Hungarica}, 55:\penalty0 331, 2008.
+\newblock \doi{10.1556/aling.55.2008.3-4.8}.
+
+\bibitem[Shudo et~al.(2014)Shudo, Hanada, Okushima, and Ikeda]{shudo2014dn6h}
+Akira Shudo, Yasutaka Hanada, Teruaki Okushima, and Kensuke~S Ikeda.
+\newblock Instanton-noninstanton transition in nonintegrable tunneling processes: A renormalized perturbation approach.
+\newblock \emph{Europhysics Letters}, 108\penalty0 (5):\penalty0 108\_50004, 2014.
+\newblock \doi{10.1209/0295-5075/108/50004}.
+
+\bibitem[Str{\"o}mer(1999)]{stromer1999tiis}
+Tobias~H. Str{\"o}mer.
+\newblock \emph{Online-Recht - Rechtsfragen im Internet (2. Aufl.)}.
+\newblock dpunkt, 1999.
+\newblock ISBN 978-3-932588-25-9.
+
+\bibitem[Stroobandt et~al.(2000)Stroobandt, Verplaetse, and van Campenhout]{stroobandt2000f44j}
+D.~Stroobandt, P.~Verplaetse, and J.~van Campenhout.
+\newblock Generating synthetic benchmark circuits for evaluating {CAD} tools.
+\newblock \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, 19\penalty0 (9):\penalty0 1011--1022, 2000.
+\newblock \doi{10.1109/43.863641}.
+
+\bibitem[Tse et~al.(2011)Tse, Wirth, and Abidi]{tse20114rlg}
+D.N.C. Tse, Gilson Wirth, and Azza Abidi.
+\newblock Investigating deep learning and image-encoded time series approaches for backpropagation through embedded optimization layers.
+\newblock \emph{Empirical Software Engineering}, 27\penalty0 (1):\penalty0 59--67, 2011.
+\newblock \doi{10.1007/s10664-011-95817-7}.
+
+\bibitem[van Zelst et~al.(2017)van Zelst, Bolt, Hassani, van Dongen, and van~der Aalst]{vanzelst2017bb3x}
+Sebastiaan~J. van Zelst, Alfredo Bolt, Marwan Hassani, Boudewijn~F. van Dongen, and Wil M.~P. van~der Aalst.
+\newblock Online conformance checking: relating event streams to process models using prefix-alignments.
+\newblock \emph{International Journal of Data Science and Analytics}, 8\penalty0 (3):\penalty0 269--284, 2017.
+\newblock \doi{10.1007/s41060-017-0078-6}.
+
+\bibitem[Wang et~al.(2022)Wang, Vaze, and Han]{wang2022sq42}
+Hongjun Wang, Sagar Vaze, and Kai Han.
+\newblock {SPTNet}: An efficient alternative framework for generalized category discovery with spatial prompt tuning.
+\newblock In \emph{2022 IEEE Sensors}, pages 1--4, 2022.
+\newblock \doi{10.1109/sensors52175.2022.9967357}.
+
+\bibitem[Wen et~al.(2013)Wen, Chui, Ong, Lim, and Chang]{wen2013cqll}
+Rong Wen, Chee-Kong Chui, Sim-Heng Ong, Kah-Bin Lim, and Stephen Kin-Yong Chang.
+\newblock Projection-based visual guidance for robot-aided {RF} needle insertion.
+\newblock \emph{International Journal of Computer Assisted Radiology and Surgery}, 8:\penalty0 1015--1025, 2013.
+\newblock \doi{10.1007/s11548-013-0897-4}.
+
+\bibitem[Wu et~al.(2013)Wu, Augstein, and {Figueira de Morisson Faria}]{wu201346ed}
+J.~Wu, B.~B. Augstein, and C.~{Figueira de Morisson Faria}.
+\newblock Bohmian-trajectory analysis of high-order-harmonic generation: Ensemble averages, nonlocality, and quantitative aspects.
+\newblock \emph{Physical Review A}, 88\penalty0 (6):\penalty0 063416, 2013.
+\newblock \doi{10.1103/physreva.88.063416}.
+
+\bibitem[Yang et~al.(2020)Yang, Zhu, and Chen]{yang2020dqty}
+Taojiannan Yang, Sijie Zhu, and Chen Chen.
+\newblock Multivariate time series imputation based on residual {GRU} and {AANN}.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}. ACM, 2020.
+
+\bibitem[Zhang and Grastien(2023)]{zhang2023vuas}
+Xiaodi Zhang and Alban Grastien.
+\newblock Link prediction with label noise: a sparse approach.
+\newblock \emph{Proceedings of the International Symposium on Combinatorial Search}, 16\penalty0 (1):\penalty0 110--118, 2023.
+\newblock \doi{10.1609/socs.v16i1.24475}.
+
+\end{thebibliography}

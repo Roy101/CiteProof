@@ -7,7 +7,7 @@ Shared by extract.pdf (PDF references) and formats.bbl (hand-written thebibliogr
 \\bibitem); input is the reference texts, output is fields with spans, rule ids and
 confidence.
 
-**Features** (research note 06 section 5), computed per reference by fixed regular
+**Features** (docs/research/06 section 5), computed per reference by fixed regular
 expressions and the author FSM:
 
 * ``label``: ``[12]`` (bracket), ``12.`` (dot), ``[Knu84]`` (alpha) or none;
@@ -60,6 +60,7 @@ from citeproof.core.refparse.authors import (
 from citeproof.core.refparse.numeric import (
     GENERIC_NUMERIC,
     NUMERIC_GRAMMARS,
+    PlainText,
     StyleGrammar,
     body_boundaries,
     parse_with,
@@ -381,11 +382,14 @@ def _quality(p: ParsedReference) -> tuple[int, int]:
     return core, confident
 
 
-def parse_reference(text: str, detection: StyleDetection | str | None = None) -> ParsedReference:
+def parse_reference(
+    text: str, detection: StyleDetection | str | None = None, *, plain: PlainText | None = None
+) -> ParsedReference:
     """Parse one reference with a detected style, a style id, or (``None``) the style detected
     from this single text. An entry the style grammar reads with fewer core fields (authors,
     title, year) than the family's generic grammar is taken from the generic grammar, with
-    ``style_undetected``. Never raises."""
+    ``style_undetected``. ``plain``: the reference was typed or pasted as plain text
+    (:class:`~citeproof.core.refparse.numeric.PlainText`). Never raises."""
     if detection is None:
         detection = detect_style([text])
     if isinstance(detection, str):
@@ -395,10 +399,10 @@ def parse_reference(text: str, detection: StyleDetection | str | None = None) ->
         grammar = detection.grammar
         undetected = "style_undetected" in detection.reasons
     extra = ("style_undetected",) if undetected else ()
-    parsed = parse_with(text, grammar, extra_reasons=extra)
+    parsed = parse_with(text, grammar, extra_reasons=extra, plain=plain)
     generic = GENERIC_AUTHOR_YEAR if grammar.family == "author-year" else GENERIC_NUMERIC
     if grammar is not generic and _quality(parsed)[0] < 3:
-        other = parse_with(text, generic, extra_reasons=("style_undetected",))
+        other = parse_with(text, generic, extra_reasons=("style_undetected",), plain=plain)
         if _quality(other)[0] > _quality(parsed)[0]:
             return other
     return parsed
@@ -450,16 +454,17 @@ def _fill_repeat(p: ParsedReference, previous: AuthorList) -> ParsedReference:
 
 
 def parse_reference_list(
-    texts: Sequence[str], detection: StyleDetection | str | None = None
+    texts: Sequence[str], detection: StyleDetection | str | None = None, *, plain: PlainText | None = None
 ) -> tuple[ParsedReference, ...]:
     """Parse a whole reference list: detect the style once (unless given), parse each entry,
-    and resolve repeat dashes to the previous entry's authors. Never raises."""
+    and resolve repeat dashes to the previous entry's authors. ``plain`` as in
+    :func:`parse_reference`. Never raises."""
     if detection is None:
         detection = detect_style(texts)
     out: list[ParsedReference] = []
     previous: AuthorList | None = None
     for text in texts:
-        p = parse_reference(text, detection)
+        p = parse_reference(text, detection, plain=plain)
         if p.authors is not None and p.authors.repeat_previous and previous is not None:
             p = _fill_repeat(p, previous)
         if p.authors is not None and p.authors.persons:

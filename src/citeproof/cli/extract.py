@@ -30,9 +30,10 @@ __all__ = ["EXTRACT_HELP", "extract", "register"]
 
 EXTRACT_HELP: Final = """Read the reference list of a PDF or .bbl file and write it as BibTeX.
 
-INPUTS are PDF files, .bbl files, or .tex files with a thebibliography environment (folders
-work too). Add the .bib file to reuse its keys for the entries it matches. Nothing is looked
-up online and nothing is corrected: every entry is marked with its confidence.
+INPUTS are PDF files, .bbl files, .tex files with a thebibliography environment (folders
+work too), or a reference list (.txt, .docx, .odt, or - for standard input). Add the .bib
+file to reuse its keys for the entries it matches. Nothing is looked up online and nothing
+is corrected: every entry is marked with its confidence.
 
 \b
 Examples:
@@ -40,6 +41,7 @@ Examples:
   citeproof extract paper.bbl --min-confidence high
   citeproof extract paper.pdf refs.bib --format json,html
   citeproof extract paper.pdf --dry-run > extracted.bib
+  citeproof extract references.docx
 
 Entries below --min-confidence go to review-required.bib instead of extracted.bib; none is
 dropped. Levels: exact, high, medium, low, unknown.
@@ -63,7 +65,9 @@ def extract(
     inputs: Annotated[
         list[str] | None,
         typer.Argument(
-            help="PDF, .bbl or .tex files (or folders).", metavar="PDF|BBL...", show_default=False
+            help="PDF, .bbl or .tex files (or folders), or reference lists (.txt, .docx, .odt).",
+            metavar="PDF|BBL|TXT|DOCX...",
+            show_default=False,
         ),
     ] = None,
     min_confidence: Annotated[

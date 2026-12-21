@@ -12,9 +12,10 @@ sandbox failure that the user asked to be fatal; 5 snapshot/replay error; 6 stor
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import ClassVar, Final
 
 __all__ = [
+    "LEGACY_DOCUMENT_HINT",
     "CiteProofError",
     "ConfigError",
     "DeterminismViolation",
@@ -34,6 +35,9 @@ __all__ = [
     "UnsupportedFormatError",
     "UsageError",
 ]
+
+#: What to do with a word-processor file that is not read (``.doc``, ``.rtf``, ``.pages``).
+LEGACY_DOCUMENT_HINT: Final = "Save the file as .docx, or paste the reference list as text."
 
 
 class CiteProofError(Exception):

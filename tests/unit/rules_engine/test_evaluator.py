@@ -177,7 +177,7 @@ def test_similarity_semantics() -> None:
         },
         s,
     )
-    assert v is True and "score=0.774194" in e.trace[0].detail  # note 10 section 8.3
+    assert v is True and "score=0.774194" in e.trace[0].detail  # docs/research/10 section 8.3
     assert val(
         {"similarity": {"ref": "entry.fields.title", "other": "evidence.crossref.title", "gte": 0.5}}, s
     )

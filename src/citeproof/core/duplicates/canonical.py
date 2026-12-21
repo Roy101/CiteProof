@@ -1,4 +1,4 @@
-"""Canonical member selection (research note 11 section 5.1; ARCHITECTURE.md section 23 step 4).
+"""Canonical member selection (docs/research/11 section 5.1; ARCHITECTURE.md section 23 step 4).
 
 The canonical member of a group maximizes this lexicographic order:
 

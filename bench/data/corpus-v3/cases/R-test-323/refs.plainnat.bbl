@@ -1,0 +1,202 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abiteboul and Scholl(1988)]{abiteboul19886kjf}
+Serge Abiteboul and Michel Scholl.
+\newblock From simple to sophisticate languages for complex objects.
+\newblock \emph{IEEE Data Eng. Bull.}, 11\penalty0 (3):\penalty0 15--22, 1988.
+
+\bibitem[Alimisis et~al.(2021)Alimisis, Orvieto, B{\'e}cigneul, and Lucchi]{alimisis2021um5c}
+Foivos Alimisis, Antonio Orvieto, Gary B{\'e}cigneul, and Aur{\'e}lien Lucchi.
+\newblock Momentum improves optimization on riemannian manifolds.
+\newblock In \emph{The 24th International Conference on Artificial Intelligence and Statistics, AISTATS 2021, April 13-15, 2021, Virtual Event}, pages 1351--1359, 2021.
+
+\bibitem[Baker and Gondo(2020)]{baker2020xp5l}
+Mark~C. Baker and Bleu~Gildas Gondo.
+\newblock Possession and nominalization in dan: Evidence for a general theory of categories.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1018}.
+
+\bibitem[Bisnovatyi-Kogan and Ikhsanov(2014)]{bisnovatyikogan20142gqw}
+G.~S. Bisnovatyi-Kogan and N.~R. Ikhsanov.
+\newblock A new look at anomalous x-ray pulsars, 2014.
+
+\bibitem[Blionas et~al.(2002)Blionas, Masselos, Dre, Drosos, Ieromnimon, Pagonis, Pneymatikakis, Tatsaki, Trimis, Vontzalidis, and Metafas]{blionas2002l6e2}
+S.~Blionas, K.~Masselos, C.~Dre, C.~Drosos, F.~Ieromnimon, T.~Pagonis, A.~Pneymatikakis, A.~Tatsaki, T.~Trimis, A.~Vontzalidis, and D.~Metafas.
+\newblock A {HIPERLAN}/2 {\textemdash} {IEEE} 802.11a reconfigurable system-on-chip.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 1080--1083. Springer Berlin Heidelberg, 2002.
+\newblock ISBN 9783540441083.
+\newblock \doi{10.1007/3-540-46117-5_112}.
+
+\bibitem[Blume(2008)]{blume2008ym7a}
+Rosvitha~Friesen Blume.
+\newblock Kassandra em conto e teatro na virada do s{\'e}culo {XXI}: reescrituras e leituras do mito.
+\newblock \emph{Revista Estudos Feministas}, 16\penalty0 (3):\penalty0 1125--1129, 2008.
+\newblock \doi{10.1590/s0104-026x2008000300031}.
+
+\bibitem[Boersma and Hayes(2004)]{boersma2004fmkp}
+Paul Boersma and Bruce Hayes.
+\newblock Long{-}distance agreement in hindi: Some theoretical implications.
+\newblock \emph{Studia Linguistica}, 58\penalty0 (1):\penalty0 23--36, 2004.
+
+\bibitem[Budi{\v{s}}i{\'c} and Thiffeault(2015)]{budisic2015vry7}
+Marko Budi{\v{s}}i{\'c} and Jean-Luc Thiffeault.
+\newblock Finite-time braiding exponents.
+\newblock \emph{Chaos: An Interdisciplinary Journal of Nonlinear Science}, 25\penalty0 (8):\penalty0 087407, 2015.
+\newblock \doi{10.1063/1.4927438}.
+
+\bibitem[Chang et~al.(2014)Chang, Lee, Ann, Kum, and Kim]{chang2014o6tp}
+Seok-Woo Chang, So-Youn Lee, Hyo-Jung Ann, Kee-Yeon Kum, and Eun-Cheol Kim.
+\newblock Effects of calcium silicate endodontic cements on biocompatibility and mineralization-inducing potentials in human dental pulp cells.
+\newblock \emph{Journal of Endodontics}, 40:\penalty0 1194--1200, 2014.
+\newblock \doi{10.1016/j.joen.2014.01.001}.
+
+\bibitem[Chen and Chen(2017)]{chen2017rgyh}
+Huibin Chen and Zhiqi Chen.
+\newblock Notes on "einstein metrics on compact simple lie groups attached to standard triples", 2017.
+
+\bibitem[Chen et~al.(2015)Chen, Zhou, Gu, and Zhang]{chen20153ka5}
+Wei-Bin Chen, Lai Zhou, Hong-Bin Gu, and Xin Zhang.
+\newblock Ratio weighted and condition weighted medical image fusion based on contourlet transformation coefficients.
+\newblock \emph{International Journal of Knowledge-based and Intelligent Engineering Systems}, 19\penalty0 (3):\penalty0 191--198, 2015.
+\newblock \doi{10.3233/kes-150315}.
+
+\bibitem[collaboration et~al.(2018)collaboration, Aaij, Beteta, Adeva, Adinolfi, Aidala, Ajaltouni, Akar, Albicocco, Albrecht, et~al.]{collaboration2018aqbt}
+LHCb collaboration, R.~Aaij, C.~Abell{\'a}n Beteta, B.~Adeva, M.~Adinolfi, C.~A. Aidala, Z.~Ajaltouni, S.~Akar, P.~Albicocco, J.~Albrecht, et~al.
+\newblock Search for the rare decay \$b\textasciicircum{}+ rightarrow {\ensuremath{\mu}}\textasciicircum{}+{\ensuremath{\mu}}\textasciicircum{}-{\ensuremath{\mu}}\textasciicircum{}+{\ensuremath{\nu}}\_{\ensuremath{\mu}}\$, 2018.
+
+\bibitem[Cremer et~al.(2017)Cremer, Morris, and Duvenaud]{cremer20177x37}
+Chris Cremer, Quaid Morris, and David Duvenaud.
+\newblock Reinterpreting importance-weighted autoencoders.
+\newblock In \emph{5th International Conference on Learning Representations, ICLR 2017, Toulon, France, April 24-26, 2017, Workshop Track Proceedings}, 2017.
+
+\bibitem[Dawsey(2009)]{dawsey2009extz}
+John~C. Dawsey.
+\newblock Por uma antropologia benjaminiana: repensando paradigmas do teatro dram{\'a}tico.
+\newblock \emph{Mana}, 15\penalty0 (2):\penalty0 349--376, 2009.
+\newblock \doi{10.1590/s0104-93132009000200002}.
+
+\bibitem[Druskinis et~al.(2023)Druskinis, Araya-Martinez, Lambrecht, B{\o}gh, and de~Figueiredo]{druskinis20233cjf}
+Valdas Druskinis, Jose~Moises Araya-Martinez, Jens Lambrecht, Simon B{\o}gh, and Rui~Pimentel de~Figueiredo.
+\newblock A hybrid approach for accurate 6d pose estimation of textureless objects from monocular images.
+\newblock In \emph{2023 IEEE 28th International Conference on Emerging Technologies and Factory Automation (ETFA)}, pages 1--8. FapUNIFESP (SciELO), 2023.
+\newblock \doi{10.1109/etfa54631.2023.10275651}.
+
+\bibitem[Ekstrand and Kluver(2018)]{ekstrand2018chcr}
+Michael~D. Ekstrand and Daniel Kluver.
+\newblock Exploring author gender in book rating and recommendation, 2018.
+
+\bibitem[Filoche et~al.(2005)Filoche, Soma, and Sissons]{filoche2005xwcg}
+S.~K. Filoche, K.~Soma, and C.~H. Sissons.
+\newblock Antimicrobial effects of essential oils in combination with chlorhexidine digluconate.
+\newblock \emph{Oral Microbiology and Immunology}, 20:\penalty0 221--225, 2005.
+\newblock \doi{10.1111/j.1399-302x.2005.00216.x}.
+
+\bibitem[Jin et~al.(2016)Jin, Li, Isella, Li, and Ji]{jin2016zuwj}
+Sheng Jin, Shengtai Li, Andrea Isella, Hui Li, and Jianghui Ji.
+\newblock Modeling dust emission of {HL} tau disk based on planet-disk interactions, 2016.
+
+\bibitem[Kalinin(2020)]{kalinin2020tg47}
+Aleksandr Kalinin.
+\newblock On the syntax of object pronouns in old english and early middle english.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+
+\bibitem[Liu et~al.(2016)Liu, Beyer, and Aebersold]{liu2016ndte}
+Yansheng Liu, Andreas Beyer, and Ruedi Aebersold.
+\newblock On the dependency of cellular protein levels on {mRNA} abundance.
+\newblock \emph{Cell}, 165\penalty0 (3):\penalty0 535--550, 2016.
+\newblock \doi{10.1016/j.cell.2016.03.014}.
+
+\bibitem[Mathur et~al.(2013)Mathur, Dota, Dharmadhikari, and Dharmadhikari]{mathur2013rwns}
+D.~Mathur, K.~Dota, A.~K. Dharmadhikari, and J.~A. Dharmadhikari.
+\newblock Carrier-envelope-phase effects in ultrafast strong-field ionization dynamics of multielectron systems: Xe {andCS2}.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (8):\penalty0 083602, 2013.
+\newblock \doi{10.1103/physrevlett.110.083602}.
+
+\bibitem[McCarthy et~al.(2023)McCarthy, Li-Baboud, Brule, and Meldorf]{mccarthy2023wmdx}
+James McCarthy, Ya-Shian Li-Baboud, Joseph Brule, and Karri Meldorf.
+\newblock Foundational {PNT} profile :: applying the cybersecurity framework for the responsible use of positioning, navigation, and timing ({PNT}) services.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 2023.
+
+\bibitem[Michel et~al.(2023)Michel, Nikolentzos, Lutzeyer, and Vazirgiannis]{michel20235t6z}
+Gaspard Michel, Giannis Nikolentzos, Johannes Lutzeyer, and Michalis Vazirgiannis.
+\newblock Path neural networks: Expressive and accurate graph neural networks, 2023.
+
+\bibitem[Nedossekina et~al.(2010)Nedossekina, Wang, Clark, Akkala, and Kisseberth]{nedossekina2010cw2g}
+Alissa Nedossekina, Xufeng Wang, Steven Clark, Arun Akkala, and Nicholas Kisseberth.
+\newblock nicktest title update3334, 2010.
+
+\bibitem[Palamides and Maras(2007)]{palamides2007v2ki}
+Alex Palamides and Andreas Maras.
+\newblock Particle filtering to combat inter-carrier interference in mobile communications.
+\newblock \emph{Wireless Personal Communications}, 43\penalty0 (2):\penalty0 645--654, 2007.
+\newblock \doi{10.1007/s11277-007-9269-0}.
+
+\bibitem[Popov(2015)]{popov2015me3a}
+A.~Popov.
+\newblock Prohibiting {RC4} cipher suites.
+\newblock Technical report, RFC Editor, 2015.
+
+\bibitem[Sheikh et~al.(2019)Sheikh, Hamdan, Abdallah, Glogauer, and Grynpas]{sheikh2019h4ha}
+Zeeshan Sheikh, Nader Hamdan, Mohamed-Nur Abdallah, Michael Glogauer, and Marc Grynpas.
+\newblock Natural and synthetic bone replacement graft materials for dental and maxillofacial applications.
+\newblock In \emph{Advanced Dental Biomaterials}, pages 347--376. Elsevier, 2019.
+\newblock ISBN 9780081024768.
+\newblock \doi{10.1016/j.socnet.2021.12.007}.
+
+\bibitem[Simonelli et~al.(2015)Simonelli, Mizokawa, Sala, Takeya, Mizuguchi, Takano, Garbarino, Monaco, and Saini]{simonelli2015jahp}
+L.~Simonelli, T.~Mizokawa, M.~Moretti Sala, H.~Takeya, Y.~Mizuguchi, Y.~Takano, G.~Garbarino, G.~Monaco, and N.~L. Saini.
+\newblock Temperature dependence of iron local magnetic moment in phase-separated superconducting chalcogenide, 2015.
+
+\bibitem[Slattery et~al.(2006)Slattery, Curtin, Wolff, Ma, Sweeney, Murtaugh, Potter, Levin, and Samowitz]{slattery20065x75}
+Martha~L. Slattery, Karen Curtin, Roger Wolff, Khe~Ni Ma, Carol Sweeney, Maureen Murtaugh, John~D. Potter, Theodore~R. Levin, and Wade Samowitz.
+\newblock Magnetic targeting for site-specific drug delivery: applications and clinical potential.
+\newblock \emph{Cancer Causes \& Control}, 17\penalty0 (3):\penalty0 239--249, 2006.
+
+\bibitem[Smyth(2013)]{smyth2013urme}
+Brendan~M. Smyth.
+\newblock \emph{Visions of Sovereignty: Indigenous Narratives of Resistance in a Neoliberal Age}.
+\newblock PhD thesis, University of Alberta Library, 2013.
+
+\bibitem[Wang et~al.(2021)Wang, Wan, Yang, and Zhang]{wang2021i7ig}
+Guanghui Wang, Yuanyu Wan, Tianbao Yang, and Lijun Zhang.
+\newblock Online convex optimization with continuous switching constraint, 2021.
+
+\bibitem[{Wendtland, AntjeSimin KarimiVida SamiianDonald Stilo}(2009)]{wendtlandantjesimink20094scc}
+{Wendtland, AntjeSimin KarimiVida SamiianDonald Stilo}.
+\newblock \emph{Aspects of Iranian linguistics}.
+\newblock 2009.
+
+\bibitem[Wennrich(1990)]{wennrich1990sop7}
+Peter Wennrich.
+\newblock \emph{Dictionary of electronics and information processing 1, English - German, A - Z}.
+\newblock Saur, 1990.
+\newblock ISBN 3598108869.
+
+\bibitem[Williams and Baldwin(2017)]{williams2017wmw7}
+Laurie Williams and Doug Baldwin.
+\newblock Highlights of the {ACM} student research competition.
+\newblock \emph{Communications of the ACM}, 60\penalty0 (11), 2017.
+\newblock \doi{10.1145/3145811}.
+
+\bibitem[Zhang and Cao(2025)]{zhang2025tlov}
+Ni~Zhang and Zhiguang Cao.
+\newblock Hybrid-balance {GFlowNet} for solving vehicle routing problems.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Zhao et~al.(2018)Zhao, Gao, Hiraishi, Burrow, Duangthip, Mei, Lo, and Chu]{zhao2018tqmn}
+Irene~Shuping Zhao, Sherry~Shiqian Gao, Noriko Hiraishi, Michael~Francis Burrow, Duangporn Duangthip, May~Lei Mei, Edward Chin-Man Lo, and Chun-Hung Chu.
+\newblock Mechanisms of silver diamine fluoride on arresting caries: a literature review.
+\newblock \emph{International Dental Journal}, 68\penalty0 (2):\penalty0 67--76, 2018.
+\newblock \doi{10.1111/idj.52320}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Yang, Tang, Zhou, and Yang]{zheng2023lrll}
+Ge~Zheng, Bin Yang, Jiajin Tang, Hong-Yu Zhou, and Sibei Yang.
+\newblock {DDCoT}: Duty-distinct chain-of-thought prompting for multimodal reasoning in language models.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\end{thebibliography}

@@ -1,4 +1,4 @@
-"""Pair classification (research note 11 sections 2.5 and 3.6; ARCHITECTURE.md section 23 step 2).
+"""Pair classification (docs/research/11 sections 2.5 and 3.6; ARCHITECTURE.md section 23 step 2).
 
 A candidate pair of :class:`DupRecord`\\ s is classified by the first rule that applies:
 

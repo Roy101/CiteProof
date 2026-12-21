@@ -12,7 +12,7 @@ from tests.unit.report_html.helpers import CSS_PATH, TEMPLATE_DIR, template_file
 
 #: The light page surfaces: white, the two cool greys and the state tints. Text in any text
 #: colour of the palette must reach 4.5:1 on each of them.
-BACKGROUNDS = ("#ffffff", "#f6f7f9", "#f1f3f6", "#fdecee", "#fdf3dc", "#e8f5ee", "#e8efff")
+BACKGROUNDS = ("#ffffff", "#f6f7f9", "#f1f3f6", "#fdecee", "#fef6f7", "#fdf3dc", "#e8f5ee", "#e8efff")
 #: Token name -> colour (ARCHITECTURE.md section 19). Rules use the tokens only.
 TOKENS = {
     "--ink": "#15171c",
@@ -31,6 +31,7 @@ TOKENS = {
     "--accent-tint": "#e8efff",
     "--error": "#c8102e",
     "--error-tint": "#fdecee",
+    "--error-wash": "#fef6f7",
     "--warning": "#8a5300",
     "--warning-band": "#f2b200",
     "--warning-line": "#d99a00",
@@ -220,8 +221,27 @@ def test_warning_rows_are_a_thin_band_not_a_filled_row() -> None:
     assert root_tokens(text)["--band"] in ("4px", "6px", "8px")
     # amber is never a text colour
     assert "color: var(--warning-band)" not in text
-    # the error row is the one solid field of the board
-    assert "background-color: var(--error)" in rule_body(text, ".tally-row.is-error")
+    # the error row: a red band on the page's white (quiet: no tint, never a solid red field)
+    error = rule_body(text, ".tally-row.is-error")
+    assert "border-left: var(--band) solid var(--error)" in error
+    assert "background" not in error
+    assert "background-color: var(--error);" not in rule_body(text, ".tally-row.is-error > span")
+    # red is kept for likely fabricated: another error verdict takes the amber band and ink
+    other = '.tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"]))'
+    assert "border-left: var(--band) solid var(--warning-band)" in rule_body(text, other)
+    assert "color: var(--ink)" in rule_body(text, other + " > a,\n" + other + " > span")
+    # a chip: solid red only for likely fabricated; a retracted work, the error severity and
+    # every other error chip are ink on white with the amber band
+    chip = rule_body(
+        text,
+        '.badge.tone-error:not([data-verdict="LIKELY_FABRICATED"]):not([data-state="likely_fabricated"])',
+    )
+    assert "color: var(--ink)" in chip and "background-color: var(--paper)" in chip
+    assert "border-left: var(--band) solid var(--warning-band)" in chip
+    # likely fabricated table rows: a pale wash under the chip, its text keeps AA contrast
+    tokens = root_tokens(text)
+    for name in ("--error", "--slate", "--ink"):
+        assert contrast(tokens[name], tokens["--error-wash"]) >= 4.5, name
 
 
 # ----------------------------------------------------------------------------- shape and type
@@ -337,16 +357,41 @@ def test_report_footer_and_meta_stay_out_of_hashed_outputs() -> None:
     from tests.unit.report_html.sample import sample_report
 
     html = render_sample().decode("utf-8")
-    line = (
-        '<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span>'
-        '<span class="visually-hidden">love</span> for researchers around the world</p>'
-    )
+    from citeproof.branding import tagline_html
+
+    line = f'<p class="tagline">{tagline_html()}</p>'
     footer = html[html.index('<footer class="site-footer">') :]
     assert html.count(line) == 1 and line in footer
     meta = f'<meta name="generator-id" content="{hashing._DS_TAG.hex()}">'
     assert html.count(meta) == 1 and html.index(meta) < html.index("</head>")
     # neither appears in the machine-readable report
     text = json_report(sample_report()).decode("utf-8")
-    assert "researchers around the world" not in text
+    assert "researchers around the world" not in text and "Palash Roy" not in text
     assert hashing._DS_TAG.hex() not in text
     assert json.loads(text)
+
+
+def test_red_marks_likely_fabricated_only_among_the_verdicts() -> None:
+    """An identifier that points elsewhere is an error verdict, but its chip is an ink outline
+    with the amber band, as its row on the numbers board and its block on the strip; so is every
+    other error chip (a retracted work, the error severity): only LIKELY_FABRICATED keeps the
+    solid red chip."""
+    text = css_without_comments()
+    chip = re.search(
+        r'\.badge\.tone-error:not\(\[data-verdict="LIKELY_FABRICATED"\]\)'
+        r':not\(\[data-state="likely_fabricated"\]\)\s*\{([^}]*)\}',
+        text,
+    )
+    assert chip is not None
+    assert "color: var(--ink)" in chip.group(1) and "background-color: var(--paper)" in chip.group(1)
+    assert "border-left: var(--band) solid var(--warning-band)" in chip.group(1)
+    assert re.search(r'\.strip \.s-error\[data-code\]:not\(\[data-code="LIKELY_FABRICATED"\]\)', text)
+    assert re.search(
+        r'\.tally-row\.is-error:has\(> \[data-code\]:not\(\[data-code="LIKELY_FABRICATED"\]\)\)', text
+    )
+    # every surface that draws a verdict chip gives the stylesheet its code
+    pages = TEMPLATE_DIR / "pages"
+    findings = (pages / "_findings.html.j2").read_text(encoding="utf-8")
+    assert "ui.badge(f.tone, f.label, f.code)" in findings
+    overview = (pages / "run_overview.html.j2").read_text(encoding="utf-8")
+    assert 'data-verdict="{{ row.code }}"' in overview

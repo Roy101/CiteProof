@@ -35,6 +35,11 @@ Plan order (section 9):
 6. **Search** (:func:`plan_search`), only when no identifier produced a validated identifier
    match, in the per-work-kind provider order of section 9.2, with the fields each provider
    receives.
+
+A reference of a plain-text list that was not read reliably is not looked up the same way
+(VERIFICATION_PROTOCOL.md section 7.3): read tier ``unreadable`` -> nothing at all (no
+doi.org/ra reading, no identifier route, no search); ``identifier_only`` -> its identifiers
+only, never a search.
 7. At most one **relation lookup** per entry (:func:`plan_relation_lookup`, section 9.3), in
    ``RetrievalMode.RELATION``.
 """
@@ -55,6 +60,7 @@ from citeproof.core.normalize.titles import SEARCH_MAX_LENGTH
 from citeproof.model.enums import (
     IdentifierType,
     Outcome,
+    ReadTier,
     RetrievalMode,
     UnavailableReason,
     WorkKind,
@@ -280,8 +286,9 @@ def chunk_identifiers(
 
 
 def run_doi_readings(entries: Iterable[WorkView]) -> tuple[str, ...]:
-    """Every DOI reading of the run, de-duplicated and sorted (section 9.1 step 1)."""
-    return tuple(sorted({d for e in entries for d in e.dois}))
+    """Every DOI reading of the run, de-duplicated and sorted (section 9.1 step 1); unreadable
+    references are left out."""
+    return tuple(sorted({d for e in entries if e.read_tier is not ReadTier.UNREADABLE for d in e.dois}))
 
 
 def plan_ra_batches(
@@ -326,7 +333,10 @@ def _arxiv_covered_by_doi(entry: WorkView) -> bool:
 def plan_identifier_phase(
     entry: WorkView, ra_answers: Mapping[str, RaAnswer], settings: PlanSettings
 ) -> IdentifierPlan:
-    """Phase I for one entry (section 9.1), given doi.org/ra's answers by reading."""
+    """Phase I for one entry (section 9.1), given doi.org/ra's answers by reading. Empty for an
+    unreadable reference."""
+    if entry.read_tier is ReadTier.UNREADABLE:
+        return IdentifierPlan()
     requests: list[PlannedRequest] = []
     unrouted: list[str] = []
     not_registered: list[str] = []
@@ -418,6 +428,7 @@ def search_surnames(entry: WorkView, limit: int = SEARCH_MAX_SURNAMES) -> tuple[
     return tuple(out)
 
 
+_NO_SEARCH_TIERS: Final = frozenset({ReadTier.UNREADABLE, ReadTier.IDENTIFIER_ONLY})
 _BOOLEAN_OPS_RE: Final = re.compile(r"\b(AND|OR|NOT)\b")
 
 
@@ -456,7 +467,10 @@ def search_order(work_kind: WorkKind, settings: PlanSettings) -> tuple[str, ...]
 def plan_search(entry: WorkView, settings: PlanSettings) -> tuple[PlannedRequest, ...]:
     """Section 9.2: one search per provider in the work kind's order. Without a title at
     ``privacy.min_title_confidence`` and without blocking reasons, every search is
-    ``UNAVAILABLE(privacy_blocked)`` and nothing is sent (rule A1)."""
+    ``UNAVAILABLE(privacy_blocked)`` and nothing is sent (rule A1). Nothing is planned for a
+    plain-text reference that was not read reliably (tier ``unreadable`` or ``identifier_only``)."""
+    if entry.read_tier in _NO_SEARCH_TIERS:
+        return ()
     out: list[PlannedRequest] = []
     for provider in search_order(entry.work_kind, settings):
         query = _search_query(provider, entry)

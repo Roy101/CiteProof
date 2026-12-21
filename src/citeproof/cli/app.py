@@ -10,14 +10,13 @@ accepted before and after the command name; ``--as-of`` (default: today's UTC da
 from __future__ import annotations
 
 import importlib
-import sys
 from collections.abc import Callable
 from typing import Annotated, Any, Final, TextIO
 
 import typer
 from typer.core import TyperGroup
 
-from citeproof import __version__
+from citeproof import __version__, branding
 from citeproof.cli.common import configure_stdio, root_callback
 from citeproof.report.build_info import build_note
 
@@ -56,12 +55,13 @@ COMMAND_MODULES: Final[tuple[str, ...]] = (
     "users",
 )
 
-_HELP: Final = """Check a bibliography against the scholarly registries.
+_HELP: Final = """Check the references of a paper against the scholarly registries.
 
 CiteProof verifies every reference against Crossref, DataCite, OpenAlex, DBLP, arXiv,
 PubMed and other registries, flags likely fabricated, misidentified and retracted works,
 proposes corrections backed by registry evidence, and checks citations, duplicates and
-citation style. It never changes your files.
+citation style. It reads .bib, LaTeX and PDF files and reference lists in any style
+(a .txt, .docx or .odt file, or pasted on standard input). It never changes your files.
 
 Examples:
 
@@ -73,6 +73,10 @@ Examples:
 
   citeproof check paper.pdf --format html,csv
 
+  citeproof check refs.txt
+
+  citeproof check -        (paste the list, then Ctrl-D; on Windows Ctrl-Z, Enter)
+
   citeproof check refs.bib main.tex --format sarif --fail-on error --baseline .citeproof/baseline.json
 
 Global options can be given before or after the command; 'citeproof COMMAND --help'
@@ -81,22 +85,17 @@ lists them. Exit codes: 0 ok, 1 findings at or above --fail-on, 2 usage or confi
 """
 
 
-#: The closing line of ``--version`` and of the root ``--help`` (U+2665 U+FE0E: a text heart).
-TAGLINE: Final = "Made with \u2665\ufe0e for researchers around the world"
+#: The closing line of ``--version``, of the root ``--help`` and of a check's summary
+#: (:data:`citeproof.branding.TAGLINE_TEXT` with U+2665 U+FE0E: a text heart).
+TAGLINE: Final = branding.TAGLINE_TERMINAL
 #: :data:`TAGLINE` for terminals whose encoding has no heart.
-TAGLINE_ASCII: Final = "Made with <3 for researchers around the world"
+TAGLINE_ASCII: Final = branding.TAGLINE_ASCII
 
 
 def tagline(stream: TextIO | None = None) -> str:
     """:data:`TAGLINE`, or :data:`TAGLINE_ASCII` when ``stream`` (default: standard output)
     cannot encode it."""
-    target = stream if stream is not None else sys.stdout
-    encoding = getattr(target, "encoding", None) or "ascii"
-    try:
-        TAGLINE.encode(encoding)
-    except (UnicodeEncodeError, LookupError):
-        return TAGLINE_ASCII
-    return TAGLINE
+    return branding.terminal_tagline(stream)
 
 
 def _print_version() -> None:
@@ -122,7 +121,8 @@ class _RootGroup(TyperGroup):
     def format_epilog(self, ctx: Any, formatter: Any) -> None:
         super().format_epilog(ctx, formatter)
         formatter.write_paragraph()
-        formatter.write_text(tagline())
+        # one line, never wrapped: the closing line is a credit, not help text
+        formatter.write(f"{'':>{formatter.current_indent}}{tagline()}\n")
 
 
 def _root(

@@ -1,0 +1,269 @@
+{
+ "fabricated": {
+  "canonical_field_order": "100/100",
+  "entries": 100,
+  "entry_types": {
+   "article": "87/100",
+   "inproceedings": "13/100"
+  },
+  "fields": {
+   "author": "100/100",
+   "booktitle": "13/100",
+   "doi": "51/100",
+   "journal": "87/100",
+   "note": "5/100",
+   "number": "79/100",
+   "pages": "85/100",
+   "publisher": "4/100",
+   "title": "100/100",
+   "volume": "81/100",
+   "year": "100/100"
+  },
+  "key_pattern": "100/100"
+ },
+ "genuine_broken_doi": {
+  "canonical_field_order": "39/39",
+  "entries": 39,
+  "entry_types": {
+   "article": "29/39",
+   "book": "1/39",
+   "incollection": "1/39",
+   "inproceedings": "5/39",
+   "misc": "1/39",
+   "phdthesis": "1/39",
+   "techreport": "1/39"
+  },
+  "fields": {
+   "author": "39/39",
+   "booktitle": "6/39",
+   "doi": "39/39",
+   "institution": "1/39",
+   "isbn": "2/39",
+   "journal": "29/39",
+   "number": "27/39",
+   "pages": "34/39",
+   "publisher": "8/39",
+   "school": "1/39",
+   "title": "39/39",
+   "volume": "29/39",
+   "year": "38/39"
+  },
+  "key_pattern": "38/39"
+ },
+ "genuine_clean": {
+  "canonical_field_order": "521/521",
+  "entries": 521,
+  "entry_types": {
+   "article": "236/521",
+   "book": "26/521",
+   "incollection": "24/521",
+   "inproceedings": "108/521",
+   "misc": "73/521",
+   "phdthesis": "28/521",
+   "techreport": "26/521"
+  },
+  "fields": {
+   "archiveprefix": "20/521",
+   "author": "519/521",
+   "booktitle": "132/521",
+   "doi": "419/521",
+   "editor": "2/521",
+   "eprint": "20/521",
+   "institution": "26/521",
+   "isbn": "49/521",
+   "journal": "236/521",
+   "number": "200/521",
+   "pages": "325/521",
+   "publisher": "155/521",
+   "school": "28/521",
+   "series": "2/521",
+   "title": "521/521",
+   "volume": "238/521",
+   "year": "512/521"
+  },
+  "key_pattern": "512/521"
+ },
+ "genuine_correctable": {
+  "canonical_field_order": "122/122",
+  "entries": 122,
+  "entry_types": {
+   "article": "96/122",
+   "book": "1/122",
+   "incollection": "1/122",
+   "inproceedings": "15/122",
+   "misc": "4/122",
+   "phdthesis": "2/122",
+   "techreport": "3/122"
+  },
+  "fields": {
+   "author": "122/122",
+   "booktitle": "17/122",
+   "doi": "98/122",
+   "institution": "3/122",
+   "isbn": "2/122",
+   "journal": "96/122",
+   "number": "26/122",
+   "pages": "98/122",
+   "publisher": "14/122",
+   "school": "2/122",
+   "title": "122/122",
+   "volume": "88/122",
+   "year": "122/122"
+  },
+  "key_pattern": "122/122"
+ },
+ "genuine_identity_error": {
+  "canonical_field_order": "109/109",
+  "entries": 109,
+  "entry_types": {
+   "article": "78/109",
+   "book": "8/109",
+   "incollection": "2/109",
+   "inproceedings": "8/109",
+   "misc": "7/109",
+   "phdthesis": "4/109",
+   "techreport": "2/109"
+  },
+  "fields": {
+   "archiveprefix": "2/109",
+   "author": "109/109",
+   "booktitle": "12/109",
+   "doi": "86/109",
+   "eprint": "2/109",
+   "institution": "2/109",
+   "isbn": "5/109",
+   "journal": "85/109",
+   "number": "40/109",
+   "pages": "83/109",
+   "publisher": "11/109",
+   "school": "4/109",
+   "series": "1/109",
+   "title": "109/109",
+   "url": "2/109",
+   "volume": "79/109",
+   "year": "109/109"
+  },
+  "key_pattern": "109/109"
+ },
+ "genuine_unindexed": {
+  "canonical_field_order": "47/47",
+  "entries": 47,
+  "entry_types": {
+   "book": "45/47",
+   "misc": "2/47"
+  },
+  "fields": {
+   "address": "14/47",
+   "author": "47/47",
+   "edition": "2/47",
+   "editor": "3/47",
+   "pages": "22/47",
+   "publisher": "12/47",
+   "title": "47/47",
+   "year": "45/47"
+  },
+  "key_pattern": "45/47"
+ },
+ "hybrid": {
+  "canonical_field_order": "70/70",
+  "entries": 70,
+  "entry_types": {
+   "article": "51/70",
+   "inproceedings": "19/70"
+  },
+  "fields": {
+   "author": "70/70",
+   "booktitle": "19/70",
+   "doi": "18/70",
+   "journal": "51/70",
+   "number": "45/70",
+   "pages": "59/70",
+   "publisher": "9/70",
+   "title": "70/70",
+   "volume": "50/70",
+   "year": "70/70"
+  },
+  "key_pattern": "70/70"
+ },
+ "identifier_conflict": {
+  "canonical_field_order": "27/27",
+  "entries": 27,
+  "entry_types": {
+   "article": "17/27",
+   "incollection": "3/27",
+   "inproceedings": "3/27",
+   "misc": "1/27",
+   "phdthesis": "1/27",
+   "techreport": "2/27"
+  },
+  "fields": {
+   "archiveprefix": "27/27",
+   "author": "27/27",
+   "booktitle": "6/27",
+   "doi": "27/27",
+   "eprint": "27/27",
+   "institution": "2/27",
+   "isbn": "3/27",
+   "journal": "17/27",
+   "number": "12/27",
+   "pages": "22/27",
+   "publisher": "7/27",
+   "school": "1/27",
+   "title": "27/27",
+   "volume": "16/27",
+   "year": "27/27"
+  },
+  "key_pattern": "27/27"
+ },
+ "version_mismatch": {
+  "canonical_field_order": "10/10",
+  "entries": 10,
+  "entry_types": {
+   "article": "2/10",
+   "inproceedings": "3/10",
+   "misc": "5/10"
+  },
+  "fields": {
+   "archiveprefix": "4/10",
+   "author": "10/10",
+   "booktitle": "3/10",
+   "doi": "10/10",
+   "eprint": "4/10",
+   "journal": "2/10",
+   "number": "2/10",
+   "pages": "5/10",
+   "publisher": "4/10",
+   "title": "10/10",
+   "volume": "2/10",
+   "year": "10/10"
+  },
+  "key_pattern": "10/10"
+ },
+ "wrong_doi": {
+  "canonical_field_order": "93/93",
+  "entries": 93,
+  "entry_types": {
+   "article": "71/93",
+   "book": "3/93",
+   "incollection": "7/93",
+   "inproceedings": "6/93",
+   "misc": "1/93",
+   "techreport": "5/93"
+  },
+  "fields": {
+   "author": "93/93",
+   "booktitle": "13/93",
+   "doi": "93/93",
+   "institution": "5/93",
+   "isbn": "10/93",
+   "journal": "71/93",
+   "number": "58/93",
+   "pages": "74/93",
+   "publisher": "17/93",
+   "title": "93/93",
+   "volume": "71/93",
+   "year": "91/93"
+  },
+  "key_pattern": "91/93"
+ }
+}

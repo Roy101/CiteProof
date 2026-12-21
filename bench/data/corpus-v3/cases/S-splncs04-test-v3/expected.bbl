@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{bernardes2005qdic}
+Bernardes, M.M.R., Lopes, G.T., Santos, T.C.F.: O cotidiano das enfermeiras do ex{\'e}rcito na for{\c{c}}a expedicion{\'a}ria brasileira ({FEB}) no teatro de opera{\c{c}}{\~o}es da 2{\textordfeminine} guerra mundial, na it{\'a}lia (1942-1945). Revista Latino-Americana de Enfermagem  \textbf{13}(3),  314--321 (2005). \doi{10.1590/s0104-11692005000300005}
+
+\bibitem{byma20175grz}
+Byma, S., Whitlock, S., Flueratoru, L., Tseng, E., Kozyrakis, C., Bugnion, E., Larus, J.R.: Persona: A high-performance bioinformatics framework. In: Proceedings of the 2017 USENIX Annual Technical Conference, USENIX ATC 2017, Santa Clara, CA, USA, July 12-14, 2017. pp. 153--165 (2017)
+
+\bibitem{czekala2016lh37}
+Czekala, I., Andrews, S.M., Torres, G., Jensen, E.L.N., Stassun, K.G., Wilner, D.J., Latham, D.W.: A {DISK}-{BASED} {DYNAMICAL} {CONSTRAINT} {ON} {THE} {MASS} {OF} {THE} {YOUNG} {BINARY} {DQ} {TAU}. The Astrophysical Journal  \textbf{818}(2), ~156 (2016). \doi{10.3847/0004-637x/818/2/156}
+
+\bibitem{dabrowski2022dtmu}
+D{\k{a}}browski, J., Letier, E., Perini, A., Susi, A.: Correction to: Analysing app reviews for software engineering: a systematic literature review. Empirical Software Engineering  \textbf{27}(2), ~58 (2022). \doi{10.1007/s10664-022-10135-4}
+
+\bibitem{elamvazhuthi2018ciml}
+Elamvazhuthi, K., Biswal, S., Berman, S.: Mean-field stabilization of robotic swarms to probability distributions with disconnected supports. In: 2018 Annual American Control Conference (ACC). pp. 885--892. IEEE (2018). \doi{10.23919/acc.2018.8431780}
+
+\bibitem{kim2019bxdv}
+Kim, H., Hong, I., Jung, W.S.: Measuring national capability over big science{\textquoteright}s multidisciplinarity: A case study of nuclear fusion research. PLOS ONE  \textbf{14}(2),  e0211963 (2019). \doi{10.1371/journal.pone.0211963}
+
+\bibitem{kneip2014lwd5}
+Kneip, L., Li, H.: Efficient computation of relative pose for multi-camera systems. In: 2014 IEEE Conference on Computer Vision and Pattern Recognition. pp. 446--453. IEEE (2014). \doi{10.1109/cvpr.2014.64}
+
+\bibitem{liu2020jnsb}
+Liu, C.S.L.: A morpheme introducing degrees and its impact on argument structure: The taiwanese southern min u-. Glossa: a journal of general linguistics  \textbf{5}(1) (2020). \doi{10.5334/gjgl.1021}
+
+\bibitem{ma2022d57a}
+Ma, C., Huang, Z., Gao, M., Xu, J.: Few-shot learning via dirichlet tessellation ensemble. In: The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022 (2022)
+
+\bibitem{olteanu20226mbx}
+Olteanu, A.L., Meyer, P.: Inferring a hierarchical majority-rule sorting model. Computers \& Operations Research  \textbf{146},  105888 (2022). \doi{10.1016/j.cor.2022.105888}
+
+\bibitem{rajabov2018vqbz}
+RAJABOV, B.A.: Zonal and associated functions on so{\ensuremath{_0}} (p , q) groups. TWMS Journal of Applied and Engineering Mathematics pp. 1--12 (2018). \doi{10.26837/jaem.377600}
+
+\bibitem{ranganath2016qmtr}
+Ranganath, R., Tran, D., Blei, D.M.: Hierarchical variational models. In: Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016. pp. 324--333 (2016)
+
+\bibitem{rejaiendqeya}
+Rejaie, R.: On design of adaptive internet streaming applications: an architectural perspective. In: 2000 IEEE International Conference on Multimedia and Expo. ICME2000. Proceedings. Latest Advances in the Fast Changing World of Multimedia (Cat. No.00TH8532). vol.~1, pp. 327--330. IEEE. \doi{10.1109/icme.2000.869607}
+
+\bibitem{teixeira2018bagy}
+Teixeira, M.A.S., Santos, H.B., Dalmedico, N., de~Arruda, L.V.R., Neves, F., de~Oliveira, A.S.: Intelligent environment recognition and prediction for {NDT} inspection through autonomous climbing robot. Journal of Intelligent \& Robotic Systems  \textbf{92}(2),  323--342 (2018). \doi{10.1007/s10846-017-0764-6}
+
+\bibitem{wang2025n4ev}
+Wang, X., Li, Y., Fu, C., Zhang, Y., Shen, Y., Xie, L., Li, K., Sun, X., Ma, L.: Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen {LLM}. In: Forty-second International Conference on Machine Learning, ICML 2025, Vancouver, BC, Canada, July 13-19, 2025 (2025)
+
+\end{thebibliography}

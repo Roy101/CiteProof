@@ -278,13 +278,19 @@ def provider_classes(plugins: PluginSet = _NO_PLUGINS) -> dict[str, type]:
     return dict(sorted(out.items()))
 
 
-def provider_context(config: CiteProofConfig, name: str) -> ProviderContext:
-    """Non-secret facts for one provider, from the configuration (identical live and on replay)."""
+def provider_context(
+    config: CiteProofConfig, name: str, *, tool_version: str = __version__
+) -> ProviderContext:
+    """Non-secret facts for one provider, from the configuration (identical live and on replay).
+
+    ``tool_version`` is the version that sends the requests: this one, or on replay the version
+    that recorded the snapshot (its manifest), so that a request that names the version (DBLP's
+    ``app=CiteProof_<major.minor>``) is the one that was recorded."""
     pc = config.providers.get(name)
     return ProviderContext(
         has_api_key=pc is not None and pc.api_key is not None,
         has_contact_email=config.network.contact_email is not None,
-        tool_version=__version__,
+        tool_version=tool_version,
         timeout_s=pc.timeout_s if pc is not None else 20.0,
         search_rows=pc.search_rows if pc is not None else None,
         max_pages=pc.max_pages if pc is not None else None,
@@ -463,9 +469,10 @@ def build_wiring(
     http: dict[str, Provider] = {}
     datasets: dict[str, DatasetProvider] = {}
     capabilities: dict[str, ProviderCapabilities] = {}
+    sender_version = replay.manifest.tool_version if replay is not None else __version__
     for name in enabled:
         cls: Any = classes[name]
-        ctx = provider_context(config, name)
+        ctx = provider_context(config, name, tool_version=sender_version)
         if issubclass(cls, DatasetProvider):
             dp = cls(dataset_index, ctx)
             datasets[name] = dp

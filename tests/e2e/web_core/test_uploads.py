@@ -109,7 +109,9 @@ def test_a_member_that_inflates_beyond_its_declared_size_is_stopped() -> None:
     [
         ("style.bst", "citation style"),
         ("style.csl", "citation style"),
-        ("paper.docx", "not a supported input"),
+        ("paper.doc", "cannot be read"),
+        ("paper.rtf", "cannot be read"),
+        ("paper.md", "not a supported input"),
     ],
 )
 def test_unsupported_files_are_refused(name: str, message: str) -> None:

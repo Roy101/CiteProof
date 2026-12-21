@@ -8,5 +8,5 @@ bibliographic facts and are distributed under the project's MIT licence.
 - `detect/minimal.pdf` is a 335-byte single-page PDF written by hand in a text editor
   (catalog, page tree and one empty page, no fonts or content stream). It only exercises
   format detection by magic bytes.
-- `messy_note06.bib` reproduces the malformed-input patterns catalogued in research note 06
+- `messy_note06.bib` reproduces the malformed-input patterns catalogued in docs/research/06
   with invented entries.

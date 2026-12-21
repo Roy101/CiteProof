@@ -22,6 +22,12 @@ server's user store, read-only; evidence and caches go to the person's own store
 
 The ``.users`` and ``.sessions`` folders are kept readable by the server's owner only.
 
+A private session's workspace lasts :attr:`Tenancy.lifetime` after its last use (two hours on a
+server other computers reach, :data:`DEFAULT_SESSION_DAYS` days otherwise); the server deletes
+older ones itself (:meth:`Tenancy.sweep`), but never while one of their checks is waiting or
+running. Workspaces of accounts are never deleted on their own. Anyone can delete their own
+workspace at once (:meth:`Tenancy.delete_workspace`).
+
 Project folders named when the server was started are visible to administrators (accounts
 with ``admin = true``). With ``share_projects`` they are also visible to everyone, read-only:
 requests that change data get services that do not know these projects.
@@ -31,14 +37,17 @@ The delivery layers (``api``, ``web``) use this module only through :class:`Tena
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import hmac
 import secrets
+import shutil
 import threading
-from collections import OrderedDict
-from collections.abc import Sequence
+from collections import Counter, OrderedDict
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
-from datetime import timedelta
+from datetime import datetime, timedelta
 from enum import StrEnum
 from pathlib import Path
 from typing import Final, Literal
@@ -48,17 +57,29 @@ from citeproof.adapters.accounts import (
     SESSIONS_DIR,
     Account,
     UsersFile,
+    empty_trash,
+    expired,
+    forget_revocations,
     load_users,
+    move_to_trash,
     new_session_id,
     private_folder,
+    revoke_session,
+    session_folder,
+    session_folders,
     session_key,
+    session_revoked,
     session_tenant_id,
     sign_session,
     signed_session_id,
     touch_session,
+    write_session_lifetime,
 )
 from citeproof.adapters.clock import Clock, SystemClock
+from citeproof.adapters.http.ratelimit import share_pacing_across_runs
+from citeproof.errors import UsageError
 from citeproof.pipeline.service_impl import (
+    HostedLimits,
     LocalApprovalService,
     LocalProjectService,
     LocalRunQueryService,
@@ -66,29 +87,47 @@ from citeproof.pipeline.service_impl import (
     LocalSuppressionService,
     NotFoundError,
     ProjectRegistry,
+    WorkspaceBusyError,
+    stop_interrupted_runs,
 )
 
 __all__ = [
     "ACCOUNT_COOKIE",
     "ACCOUNT_SESSION_IDLE",
     "DEFAULT_SESSION_DAYS",
+    "EXPOSED_SESSION_HOURS",
     "MAX_PENDING_RUNS",
     "PRIVATE_COOKIE",
     "Tenancy",
     "TenancyMode",
     "Tenant",
+    "WorkspaceDeletion",
+    "cookie_name",
+    "lifetime_text",
+    "session_touch_interval",
 ]
 
 #: Cookie of a signed-in account (a random session id kept in the server's memory).
 ACCOUNT_COOKIE: Final = "citeproof_account"
 #: Cookie of a private session (the session id; its folder name is a hash of it).
 PRIVATE_COOKIE: Final = "citeproof_private"
+#: Prefix of the name of every cookie a server sets over HTTPS (or with ``--secure-cookies``):
+#: a browser accepts such a cookie only from this very host, over HTTPS, for ``Path=/`` and
+#: without a ``Domain``, so another host of the same domain or a plain-HTTP answer cannot plant
+#: one (a session it knows) in a visitor's browser.
+HOST_COOKIE_PREFIX: Final = "__Host-"
 #: An account session ends after this long without a request (and when the server stops).
 ACCOUNT_SESSION_IDLE: Final = timedelta(hours=12)
 #: Days a private-session cookie lasts after its last use (and the default of the cleanup).
 DEFAULT_SESSION_DAYS: Final = 90
+#: Hours a private workspace lasts after its last use on a server other computers reach.
+EXPOSED_SESSION_HOURS: Final = 2
+#: Seconds between two sweeps for expired private workspaces started by requests.
+SWEEP_EVERY_S: Final = 60.0
 #: Checks one person may have waiting or running at once on the shared run worker.
 MAX_PENDING_RUNS: Final = 3
+#: Shortest time the mark of a deleted private session is kept (its cookie is refused).
+REVOKED_KEEP: Final = timedelta(days=7)
 #: Tenant services kept ready at once (older ones are rebuilt on their next request).
 _CACHE_SIZE: Final = 256
 #: Bearer tokens remembered after a successful check (so the scrypt check runs once).
@@ -117,6 +156,46 @@ class Tenant:
     admin: bool = False
 
 
+@dataclass(frozen=True)
+class WorkspaceDeletion:
+    """What :meth:`Tenancy.delete_workspace` removed."""
+
+    #: Whether there was a workspace folder at all.
+    existed: bool
+    projects: int
+    runs: int
+
+
+def cookie_name(name: str, *, secure: bool) -> str:
+    """The name a cookie is set and read under: with the ``__Host-`` prefix when the cookie is
+    ``Secure`` (:data:`HOST_COOKIE_PREFIX`); a server that sets ``Secure`` cookies reads only the
+    prefixed name, never the plain one another host could have set."""
+    return f"{HOST_COOKIE_PREFIX}{name}" if secure else name
+
+
+def lifetime_text(lifetime: timedelta) -> str:
+    """A lifetime as people say it: ``2 hours``, ``1 hour``, ``90 days``."""
+    seconds = int(lifetime.total_seconds())
+    if seconds % 86400 == 0:
+        days = seconds // 86400
+        return f"{days} day{'s' if days != 1 else ''}"
+    hours = max(1, round(seconds / 3600))
+    return f"{hours} hour{'s' if hours != 1 else ''}"
+
+
+def session_touch_interval(lifetime: timedelta) -> timedelta:
+    """How often the use of a private session is recorded: once an hour, or more often for a
+    short lifetime (a 24th of it), so that a workspace in use is never taken for an idle one."""
+    return min(timedelta(hours=1), lifetime / 24)
+
+
+def _remove(folder: Path) -> None:
+    """Delete a folder moved out of view; a part that cannot be deleted now is left for the
+    next sweep (:func:`~citeproof.adapters.accounts.empty_trash`)."""
+    with contextlib.suppress(OSError):
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 @dataclass
 class _AccountSession:
     name: str
@@ -141,6 +220,8 @@ class Tenancy:
         share_projects: bool = False,
         users_file: Path | None = None,
         clock: Clock | None = None,
+        lifetime: timedelta = timedelta(days=DEFAULT_SESSION_DAYS),
+        hosted: HostedLimits | None = None,
     ) -> None:
         if mode is TenancyMode.SINGLE:
             raise ValueError("a single-user server has no tenants")
@@ -153,13 +234,34 @@ class Tenancy:
         self.share_projects = share_projects
         self.users_file = users_file
         self.clock: Clock = clock if clock is not None else SystemClock()
+        if lifetime <= timedelta(0):
+            raise UsageError("the private-session lifetime must be positive")
+        #: How long a private workspace lasts after its last use (also the cookie's lifetime).
+        self.lifetime = lifetime
+        #: Limits of a server many people use (private sessions on a public server).
+        self.hosted = hosted
+        if hosted is not None:
+            base.worker.keep_results = False
+            base.worker.max_pending = hosted.max_pending
+            # one polite client of each registry for the whole server, not one per visitor
+            share_pacing_across_runs(True)
+        self._last_sweep: float | None = None
         self._lock = threading.Lock()
         self._services: OrderedDict[tuple[str, bool, bool], LocalServices] = OrderedDict()
         self._sessions: dict[str, _AccountSession] = {}
         self._bearers: OrderedDict[bytes, tuple[str, str]] = OrderedDict()
+        #: requests under way per tenant, and the tenants whose workspace is being deleted
+        self._active: Counter[str] = Counter()
+        self._deleting: set[str] = set()
         self._key = secrets.token_bytes(32)
         private_folder(workspace / (ACCOUNTS_DIR if mode is TenancyMode.ACCOUNTS else SESSIONS_DIR))
         self._session_key = session_key(workspace) if mode is TenancyMode.PRIVATE else b""
+        if mode is TenancyMode.PRIVATE:
+            # serve-cleanup (cron) reads it, so that it deletes nothing the server still keeps
+            write_session_lifetime(workspace, lifetime)
+            # a check that was running when the server stopped is recorded as stopped
+            for found in session_folders(workspace):
+                stop_interrupted_runs(found.path / "projects", self.clock)
         self._users = UsersFile()
         self._users_stamp: tuple[int, int] | None = None
         self.anonymous = self._build(None, write=False)
@@ -183,6 +285,9 @@ class Tenancy:
                 dataset_store=datasets,
                 queue_owner=tenant.tenant_id,
                 queue_limit=MAX_PENDING_RUNS,
+                hosted=self.hosted if tenant.kind == "session" else None,
+                workspace_folder=tenant.folder if tenant.kind == "session" else None,
+                tenant_folder=tenant.folder,
             )
         worker = self.base.worker
         runs = LocalRunQueryService(registry, env, worker)
@@ -333,10 +438,16 @@ class Tenancy:
         if self.mode is not TenancyMode.PRIVATE:
             return None, None
         sid = signed_session_id(self._session_key, value) if value else None
+        if sid is not None and session_revoked(self.workspace, session_tenant_id(sid)):
+            sid = None  # its workspace was deleted: the old cookie opens nothing again
         if sid is not None:
             tenant = self._session_tenant(sid)
-            renewed = touch_session(tenant.folder, self.clock.now())
-            return tenant, (value if renewed else None)
+            every = session_touch_interval(self.lifetime)
+            renewed = touch_session(tenant.folder, self.clock.now(), every=every)
+            # while a check of theirs waits or runs, every request renews the cookie: the
+            # sweeper keeps such a workspace (and records its use), so its cookie must last too
+            busy = not renewed and tenant.tenant_id in self.base.worker.busy_owners()
+            return tenant, (value if renewed or busy else None)
         if not may_create:
             return None, None
         sid = new_session_id()
@@ -346,8 +457,155 @@ class Tenancy:
         ident = session_tenant_id(sid)
         return Tenant(tenant_id=f"s-{ident}", kind="session", folder=self.workspace / SESSIONS_DIR / ident)
 
+    # ------------------------------------------------------------------------- requests
+    def enter_request(self, tenant: Tenant) -> bool:
+        """Count a request of ``tenant`` as under way (until :meth:`leave_request`); False (not
+        counted) while the tenant's workspace is being deleted: the request must be refused."""
+        with self._lock:
+            if tenant.tenant_id in self._deleting:
+                return False
+            self._active[tenant.tenant_id] += 1
+        return True
+
+    def leave_request(self, tenant: Tenant) -> None:
+        """The request of ``tenant`` counted by :meth:`enter_request` has been answered."""
+        with self._lock:
+            self._active[tenant.tenant_id] -= 1
+            if self._active[tenant.tenant_id] <= 0:
+                del self._active[tenant.tenant_id]
+
     # ------------------------------------------------------------------------- folders
     def account_folder(self, name: str) -> Path | None:
         """Where the account ``name`` keeps its projects (``None``: there is no such account)."""
         account = self.users().get(name)
         return None if account is None else account.folder(self.workspace)
+
+    # ------------------------------------------------------------------------- deletion
+    def _forget_services(self, tenant_id: str) -> None:
+        with self._lock:
+            for key in [k for k in self._services if k[0] == tenant_id]:
+                del self._services[key]
+
+    def _check_folder(self, tenant: Tenant) -> Path:
+        """The folder of ``tenant``, checked to be its own private folder below the workspace."""
+        kind_dir = ACCOUNTS_DIR if tenant.kind == "account" else SESSIONS_DIR
+        root = (self.workspace / kind_dir).resolve()
+        folder = tenant.folder
+        if folder.is_symlink() or folder.resolve().parent != root:
+            raise UsageError(f"{folder} is not a private workspace of this server")
+        inside = [r for r in self.shared_roots if r == folder.resolve() or folder.resolve() in r.parents]
+        if inside:
+            raise UsageError("this workspace holds a project folder the server shares: it is not deleted")
+        return folder
+
+    @contextmanager
+    def _deleting_workspace(self, tenant_id: str, own_requests: int) -> Iterator[None]:
+        """Refuse new requests of ``tenant_id`` while its workspace is deleted; refused
+        (:class:`~citeproof.pipeline.service_impl.WorkspaceBusyError`) while another of its
+        requests is under way (it could write into the folder after the deletion)."""
+        with self._lock:
+            if tenant_id in self._deleting or self._active.get(tenant_id, 0) > own_requests:
+                raise WorkspaceBusyError(
+                    "another page or request of yours is still being answered: try again in a moment"
+                )
+            self._deleting.add(tenant_id)
+        try:
+            yield
+        finally:
+            with self._lock:
+                self._deleting.discard(tenant_id)
+
+    def delete_workspace(
+        self, tenant: Tenant, services: LocalServices | None = None, *, own_requests: int = 0
+    ) -> WorkspaceDeletion:
+        """Delete everything ``tenant`` keeps on the server at once: projects, runs, uploads,
+        reports, evidence and caches (their whole folder), and the services kept for them.
+
+        The folder is first moved out of view in one step (:func:`move_to_trash`), then
+        deleted; a part that cannot be deleted at once is deleted by a later sweep, and is never
+        shown again. ``own_requests``: requests of ``tenant`` counted by :meth:`request` that
+        belong to the caller (1 for the request that asks for the deletion). The project
+        folders named when the server was started are never touched. Their waiting checks are
+        dropped and a running one is stopped first. A deleted private session is refused from
+        then on (its cookie opens nothing again). Raises
+        :class:`~citeproof.pipeline.service_impl.WorkspaceBusyError` (nothing was deleted) when
+        their running check does not stop in time, while another request of theirs is under
+        way, or when the folder cannot be moved."""
+        folder = self._check_folder(tenant)
+        empty_trash(folder.parent)  # what an earlier deletion could not remove at once
+        own = services if services is not None else self.services_for(tenant, write=True)
+        with (
+            self._deleting_workspace(tenant.tenant_id, own_requests),
+            self.base.worker.closing(tenant.tenant_id, stop_checks=True) as closing,
+        ):
+            projects = runs = 0
+            existed = folder.is_dir()
+            if existed:
+                mine = [
+                    info.project_id for info in own.projects.projects() if not self.is_shared(info.project_id)
+                ]
+                projects = len(mine)
+                runs = sum(len(own.runs.runs(pid)) for pid in mine)
+                self._forget_services(tenant.tenant_id)
+                try:
+                    trash = move_to_trash(folder)
+                except OSError as exc:
+                    raise WorkspaceBusyError(
+                        "your checks could not be deleted just now (nothing was deleted): try again"
+                    ) from exc
+                closing.deleted = True
+                _remove(trash)  # out of view already; what is left goes at the next sweep
+            else:
+                closing.deleted = True
+            if tenant.kind == "session":
+                revoke_session(self.workspace, tenant.folder.name, self.clock.now())
+            self._forget_services(tenant.tenant_id)
+        return WorkspaceDeletion(existed=existed, projects=projects, runs=runs)
+
+    def sweep_due(self) -> bool:
+        """True when a request should start a sweep (at most one every :data:`SWEEP_EVERY_S`)."""
+        if self.mode is not TenancyMode.PRIVATE:
+            return False
+        now = self.clock.monotonic()
+        with self._lock:
+            if self._last_sweep is not None and now - self._last_sweep < SWEEP_EVERY_S:
+                return False
+            self._last_sweep = now
+        return True
+
+    def sweep(self, now: datetime | None = None) -> tuple[str, ...]:
+        """Delete the private workspaces not used for longer than :attr:`lifetime`; returns the
+        names of the folders deleted, in name order.
+
+        A workspace with a check waiting or running is kept, and its use is recorded, so that it
+        lasts its full lifetime after the check has finished (also for ``serve-cleanup``)."""
+        if self.mode is not TenancyMode.PRIVATE:
+            return ()
+        when = now if now is not None else self.clock.now()
+        empty_trash(self.workspace / SESSIONS_DIR)
+        forget_revocations(self.workspace, when, keep=max(self.lifetime, REVOKED_KEEP))
+        busy = self.base.worker.busy_owners()
+        removed: list[str] = []
+        for found in session_folders(self.workspace):
+            tenant_id = f"s-{found.path.name}"
+            if tenant_id in busy:
+                touch_session(found.path, when, every=timedelta(0))
+                continue
+            if not expired((found,), when, lifetime=self.lifetime):
+                continue
+            try:
+                with self._deleting_workspace(tenant_id, 0), self.base.worker.closing(tenant_id) as closing:
+                    if not found.path.is_dir() or not expired(
+                        (session_folder(found.path),), when, lifetime=self.lifetime
+                    ):
+                        continue  # used in the meantime
+                    self._forget_services(tenant_id)
+                    trash = move_to_trash(found.path)
+                    closing.deleted = True
+                    revoke_session(self.workspace, found.path.name, when)
+                    self._forget_services(tenant_id)
+                _remove(trash)
+            except (WorkspaceBusyError, OSError, UsageError):
+                continue
+            removed.append(found.path.name)
+        return tuple(removed)

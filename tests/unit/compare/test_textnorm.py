@@ -1,6 +1,6 @@
 # Unicode look-alike characters (dashes, quotes, full-width forms) are the subject matter here.
 # ruff: noqa: RUF001
-"""Unit tests for ``core.compare.textnorm`` (research note 09 section 4.5)."""
+"""Unit tests for ``core.compare.textnorm`` (docs/research/09 section 4.5)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ NOTE09_INPUT = (
 
 
 def test_note09_normalize_example() -> None:
-    # note 09 section 4.5, verified output
+    # docs/research/09 section 4.5, verified output
     assert loose(NOTE09_INPUT) == (
         'proceedings of the first "workshop" - lodz, godel & erdos, pp. 12-15, https://doi.org/10.1/abc'
     )
@@ -41,7 +41,7 @@ def test_loose_doi_canonicalization() -> None:
     assert loose("http://dx.doi.org/10.1000/XYZ") == "doi:10.1000/xyz"
     assert loose("DOI: 10.1000/x") == "doi:10.1000/x"
     assert loose("doi:doi:10.1000/x") == "doi:10.1000/x"
-    # elsarticle-harv emits \DOIprefix\doi{...} -> "doi:doi:..." (note 09 section 4.4)
+    # elsarticle-harv emits \DOIprefix\doi{...} -> "doi:doi:..." (docs/research/09 section 4.4)
     assert loose("DOI: doi: 10.1000/x") == "doi:10.1000/x"
     assert canonicalize_dois("https://doi.org/10.1/x") == "https://doi.org/10.1/x"  # needs 10.NNNN/
 

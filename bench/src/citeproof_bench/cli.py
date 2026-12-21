@@ -34,6 +34,8 @@ COMMAND_MODULES: Final[tuple[str, ...]] = (
     "citeproof_bench.report",
     "citeproof_bench.adjudicate",
     "citeproof_bench.freeze",
+    "citeproof_bench.stress",
+    "citeproof_bench.score.paste_diag",
 )
 
 #: Shared command groups and their help texts.

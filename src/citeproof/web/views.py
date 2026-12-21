@@ -51,21 +51,37 @@ from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, PackageLoader, StrictUndefined
+from markupsafe import Markup
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData, UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from citeproof import __version__
-from citeproof.config.models import RunOptions
+from citeproof.branding import PASTE_HINT, PASTE_SCOPE, tagline_html
+from citeproof.config.models import InputConfig, RunOptions
 from citeproof.errors import CiteProofError, InputError, UsageError
-from citeproof.model.enums import ApprovalState, RecordSourceFormat, RunMode, Severity, Verdict
+from citeproof.model.enums import ApprovalState, InputFormat, RecordSourceFormat, RunMode, Severity, Verdict
 from citeproof.model.manifest import Report
 from citeproof.pipeline.project_admin import AdminServices
-from citeproof.pipeline.service_impl import INTERNAL_RUN_ERROR, NotFoundError, parse_run_id
-from citeproof.pipeline.tenancy import ACCOUNT_COOKIE, Tenancy, TenancyMode, Tenant
+from citeproof.pipeline.service_impl import (
+    INTERNAL_RUN_ERROR,
+    MAX_PASTED_BYTES,
+    RETRY_AFTER_S,
+    NotFoundError,
+    parse_run_id,
+)
+from citeproof.pipeline.tenancy import (
+    ACCOUNT_COOKIE,
+    Tenancy,
+    TenancyMode,
+    Tenant,
+    cookie_name,
+    lifetime_text,
+)
 from citeproof.report.html_report import (
     GENERATOR_ID,
+    NOT_CHECKED_WITH_UNREADABLE,
     VERDICT_LABEL,
     VERDICT_ORDER,
     PublicationRow,
@@ -74,8 +90,10 @@ from citeproof.report.html_report import (
     build_view,
     record_label,
 )
-from citeproof.web.filters import WEB_FILTERS, record_url, run_url
+from citeproof.report.reflist_exports import list_file_names
+from citeproof.web.filters import WEB_FILTERS, record_url, run_url, safe_output
 from citeproof.web.overview import build_overview, fold_findings
+from citeproof.web.samples import SAMPLE_LIST, SAMPLE_PLACEHOLDER
 from citeproof.web.uploads import UploadBatch, UploadLimits, collect_uploads, project_name_for
 
 if TYPE_CHECKING:
@@ -85,20 +103,27 @@ __all__ = [
     "CSRF_COOKIE",
     "CSRF_FIELD",
     "NOTICES",
+    "READ_AS_CHOICES",
     "STYLE_CHOICES",
     "TEMPLATES",
     "LoadedRun",
     "NavItem",
     "Shell",
+    "cookie_secure_flag",
     "csrf_token",
     "load_run",
+    "paste_limit_text",
+    "read_form",
     "register",
+    "render_error",
     "render_page",
     "require_csrf",
+    "require_form_cookie",
     "router",
     "run_nav",
     "services_of",
     "tenant_of",
+    "workspace_note",
 ]
 
 router = APIRouter(include_in_schema=False)
@@ -132,6 +157,20 @@ STYLE_CHOICES: Final[tuple[tuple[str, str], ...]] = (
     ("csl:nlm-citation-sequence", "Vancouver (CSL)"),
 )
 _STYLE_NAME: Final = re.compile(r"^(csl:)?[A-Za-z0-9_][A-Za-z0-9_.\-]{0,127}$")
+#: How a reference list (pasted, .txt, .docx, .odt) is read: ``(input.reflist_style, label)``.
+READ_AS_CHOICES: Final[tuple[tuple[str, str], ...]] = (
+    ("detect", "Detect the style"),
+    ("apa", "APA"),
+    ("harvard", "Harvard"),
+    ("chicago", "Chicago author-date"),
+    ("mla", "MLA"),
+    ("ieee", "IEEE"),
+    ("vancouver", "Vancouver"),
+)
+#: Form field of the paste box.
+PASTE_FIELD: Final = "pasted"
+#: Name of a new project made from a pasted list alone.
+PASTED_PROJECT_NAME: Final = "pasted-references"
 
 #: Fixed messages shown after a redirect (``?notice=<code>``); nothing else is ever echoed.
 NOTICES: Final[Mapping[str, tuple[str, str]]] = {
@@ -155,6 +194,12 @@ def _environment() -> Environment:
     )
     env.filters.update(WEB_FILTERS)
     env.globals["generator_id"] = GENERATOR_ID
+    env.globals["tagline_html"] = Markup(tagline_html())  # noqa: S704 - built from constants
+    env.globals["paste_sample"] = SAMPLE_LIST
+    env.globals["paste_placeholder"] = SAMPLE_PLACEHOLDER
+    env.globals["paste_hint"] = PASTE_HINT
+    env.globals["paste_scope"] = PASTE_SCOPE
+    env.finalize = safe_output
     return env
 
 
@@ -190,6 +235,10 @@ class Shell:
     #: Where checks run, as the pages say it: "this computer", or "this server" when people on
     #: other computers use it (accounts, private sessions or a bearer token).
     where: str = "this computer"
+    #: Whether this person has a private workspace they can delete at once (accounts and private
+    #: sessions), and how long the server keeps it (shown in the footer).
+    can_delete_workspace: bool = False
+    workspace_note: str | None = None
 
 
 #: Global navigation: ``(title, path)``; an entry is shown only when the app serves its path.
@@ -212,6 +261,11 @@ _RUN_NAV: Final[tuple[tuple[str, str, str | None], ...]] = (
     ("Statistics", "/stats", None),
     ("Diagnostics", "/diagnostics", "diagnostics"),
 )
+
+#: Count key set when every reference of a run comes from a plain-text list (pasted, .txt,
+#: .docx, .odt): the run has no citations and no rendered style to show.
+LIST_ONLY: Final = "list_only"
+_NOT_FOR_LISTS: Final = frozenset({"/citations", "/style"})
 
 _PARAM: Final = re.compile(r"\{[^}]+\}")
 
@@ -296,6 +350,23 @@ def _account(request: Request) -> tuple[str | None, bool]:
     return (tenant.name, tenant.admin)
 
 
+def paste_limit_text(limits: InputConfig) -> str:
+    """The one sentence every surface gives for the size of a pasted list:
+    ``Up to 500 references or 200,000 characters.`` (from the configured limits)."""
+    return f"Up to {limits.max_reflist_references:,} references or {limits.max_reflist_chars:,} characters."
+
+
+def workspace_note(request: Request) -> str | None:
+    """How long the server keeps the work of this person, as the footer says it (``None`` on a
+    server with one shared workspace)."""
+    tenancy, tenant = _tenancy(request), tenant_of(request)
+    if tenancy is None or tenant is None:
+        return None
+    if tenant.kind == "account":
+        return "Your checks are kept until you delete them."
+    return f"Your checks are deleted about {lifetime_text(tenancy.lifetime)} after your last visit."
+
+
 def _where(request: Request) -> str:
     """Where the checks of this server run, as the pages name it."""
     shared = _tenancy(request) is not None or getattr(_settings(request), "token", None) is not None
@@ -320,11 +391,18 @@ def run_nav(request: Request, run_id: str, active: str, counts: Mapping[str, int
     shapes = _route_shapes(request.app)
     base = run_url(run_id)
     out: list[NavItem] = []
+    list_only = bool(counts.get(LIST_ONLY))
     for title, suffix, count_key in _RUN_NAV:
         if f"/runs/{{}}{suffix}" not in shapes:
             continue
+        if list_only and suffix in _NOT_FOR_LISTS:
+            continue
         count = counts.get(count_key) if count_key is not None else None
-        out.append(NavItem(title, base + suffix, suffix == active, count))
+        href = base + suffix
+        if list_only and suffix == "/corrections":
+            # a reference list's changes are in its corrected list, on the overview
+            href, title = base + "#reference-list", "Corrected list"
+        out.append(NavItem(title, href, suffix == active, count))
     if "/projects/{}/suppressions" in shapes:
         project_id = run_id.rsplit("-", 1)[0]
         href = f"/projects/{quote(project_id, safe='')}/suppressions"
@@ -339,7 +417,7 @@ def _csrf_secret(request: Request) -> bytes:
 
 
 def _browser_id(request: Request) -> str:
-    sid = request.cookies.get(CSRF_COOKIE, "")
+    sid = request.cookies.get(_cookie(request, CSRF_COOKIE), "")
     if re.fullmatch(r"[0-9a-f]{32}", sid):
         return sid
     new: str | None = getattr(request.state, "new_browser_id", None)
@@ -355,9 +433,18 @@ def csrf_token(request: Request) -> str:
     return hmac.new(_csrf_secret(request), sid.encode("ascii"), hashlib.sha256).hexdigest()
 
 
+def require_form_cookie(request: Request) -> None:
+    """Refuse a form before its body is read when the browser has no form cookie (``403``): a
+    form of this server always comes with one, so a large upload from elsewhere is refused
+    before the server stores any of it."""
+    sid = request.cookies.get(_cookie(request, CSRF_COOKIE), "")
+    if not re.fullmatch(r"[0-9a-f]{32}", sid):
+        raise StarletteHTTPException(403, "This form has expired. Reload the page and submit it again.")
+
+
 def require_csrf(request: Request, form: FormData | Mapping[str, Any]) -> None:
     """Refuse a form whose CSRF token does not belong to this browser (``403``)."""
-    sid = request.cookies.get(CSRF_COOKIE, "")
+    sid = request.cookies.get(_cookie(request, CSRF_COOKIE), "")
     given = form.get(CSRF_FIELD)
     if not isinstance(given, str) or not re.fullmatch(r"[0-9a-f]{32}", sid):
         raise StarletteHTTPException(403, "This form has expired. Reload the page and submit it again.")
@@ -371,11 +458,21 @@ def _secure(request: Request) -> bool:
     return request.url.scheme == "https" or bool(getattr(settings, "secure_cookies", False))
 
 
+def _cookie(request: Request, name: str) -> str:
+    """The name of cookie ``name`` for ``request`` (``__Host-`` prefixed when ``Secure``)."""
+    return cookie_name(name, secure=_secure(request))
+
+
 def _set_browser_cookie(request: Request, response: Response) -> None:
     new = getattr(request.state, "new_browser_id", None)
     if new is not None:
         response.set_cookie(
-            CSRF_COOKIE, new, httponly=True, samesite="strict", secure=_secure(request), path="/"
+            _cookie(request, CSRF_COOKIE),
+            new,
+            httponly=True,
+            samesite="strict",
+            secure=_secure(request),
+            path="/",
         )
 
 
@@ -417,6 +514,12 @@ def render_page(
         account_name=account[0],
         account_admin=account[1],
         where=_where(request),
+        can_delete_workspace=(
+            _tenancy(request) is not None
+            and tenant_of(request) is not None
+            and "/workspace/delete" in _route_shapes(request.app)
+        ),
+        workspace_note=workspace_note(request),
     )
     html = TEMPLATES.get_template(template).render(
         {
@@ -484,14 +587,20 @@ class LoadedRun:
     def counts(self) -> dict[str, int]:
         """Counts shown next to the run navigation."""
         result = self.report.result
-        return {
+        listed = sum(rl.counts["changed"] for rl in self.view.reference_lists)
+        out = {
             "references": len(self.view.publications),
             "issues": sum(1 for i in result.issues if i.severity is not Severity.OFF),
             "duplicates": len(result.duplicate_groups),
-            "corrections": sum(1 for c in result.corrections if c.record_id in self._bib_ids()),
+            "corrections": sum(1 for c in result.corrections if c.record_id in self._bib_ids()) + listed,
             "citations": len(result.citations),
             "diagnostics": len(result.diagnostics),
         }
+        if result.records and all(
+            r.source_format is RecordSourceFormat.TEXT_REFERENCE for r in result.records
+        ):
+            out[LIST_ONLY] = 1
+        return out
 
     def _bib_ids(self) -> frozenset[str]:
         bib = (RecordSourceFormat.BIBTEX_ENTRY, RecordSourceFormat.BIBLATEX_ENTRY)
@@ -545,12 +654,16 @@ class CheckOptions:
 
     style: str
     offline: bool
+    read_as: str = "detect"
 
     def run_options(self) -> RunOptions:
         return RunOptions(command="check", mode=RunMode.OFFLINE if self.offline else RunMode.ONLINE)
 
     def overrides(self) -> tuple[str, ...]:
-        return (f"style.style={self.style}",) if self.style else ()
+        out: tuple[str, ...] = (f"style.style={self.style}",) if self.style else ()
+        if self.read_as != "detect":
+            out += (f"input.reflist_style={self.read_as}",)
+        return out
 
 
 def _form_text(form: FormData, name: str, limit: int = 200) -> str:
@@ -565,7 +678,10 @@ def _check_options(request: Request, form: FormData) -> CheckOptions:
             f"{style!r} is not a style name: use a .bst name such as IEEEtran or a CSL name such as csl:apa"
         )
     offline = bool(getattr(_settings(request), "offline", False)) or form.get("offline") == "1"
-    return CheckOptions(style=style, offline=offline)
+    read_as = _form_text(form, "read_as") or "detect"
+    if read_as not in {value for value, _ in READ_AS_CHOICES}:
+        raise UsageError(f"{read_as!r} is not a reference style: choose one from the list")
+    return CheckOptions(style=style, offline=offline, read_as=read_as)
 
 
 def _upload_limits(services: LocalServices, settings: Any) -> UploadLimits:
@@ -578,11 +694,49 @@ def _upload_limits(services: LocalServices, settings: Any) -> UploadLimits:
     )
 
 
+async def read_form(request: Request) -> FormData:
+    """The fields of a form the pages send (multipart or URL-encoded; refused otherwise)."""
+    return await _read_form(request)
+
+
+def cookie_secure_flag(request: Request) -> bool:
+    """Whether cookies set or cleared for ``request`` carry the ``Secure`` flag."""
+    return _secure(request)
+
+
 async def _read_form(request: Request) -> FormData:
     content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if content_type not in ("multipart/form-data", "application/x-www-form-urlencoded"):
         raise UsageError("send the form as multipart/form-data")
-    return await request.form(max_files=500, max_fields=100)
+    require_form_cookie(request)
+    return await request.form(max_files=500, max_fields=100, max_part_size=MAX_PASTED_BYTES)
+
+
+def _pasted(form: FormData) -> str:
+    """The text of the paste box ("" when it is empty or holds only white space)."""
+    value = form.get(PASTE_FIELD)
+    return value if isinstance(value, str) and value.strip() else ""
+
+
+def _has_files(form: FormData) -> bool:
+    return any(
+        isinstance(item, UploadFile) and (item.filename or item.size) for item in form.getlist("files")
+    )
+
+
+#: What the forms say when neither a list was pasted nor a file chosen.
+NOTHING_GIVEN: Final = "paste a reference list or add at least one file"
+
+
+async def _form_inputs(form: FormData, limits: UploadLimits) -> tuple[UploadBatch | None, str]:
+    """The uploaded files (None when no file was chosen) and the pasted list ("" when none).
+    Both may be given: a pasted list and files are checked together."""
+    text = _pasted(form)
+    if not _has_files(form):
+        if not text:
+            raise InputError(NOTHING_GIVEN)
+        return None, text
+    return await _uploaded(form, limits), text
 
 
 async def _uploaded(form: FormData, limits: UploadLimits) -> UploadBatch:
@@ -613,6 +767,8 @@ def _style_context(request: Request, options: CheckOptions | None = None) -> dic
         "style_choices": STYLE_CHOICES,
         "chosen_style": style if style in known else "",
         "other_style": "" if style in known else style,
+        "read_as_choices": READ_AS_CHOICES,
+        "chosen_read_as": options.read_as if options is not None else "detect",
         # a new form starts from the user's choice; a form shown again keeps what was submitted
         "offline_chosen": options.offline if options is not None else _offline_by_default(request),
     }
@@ -657,18 +813,21 @@ def _projects_page(
     hint: str | None = None,
     options: CheckOptions | None = None,
     name: str = "",
+    pasted: str = "",
     status_code: int = 200,
 ) -> HTMLResponse:
     services = services_of(request)
     rows = _project_rows(services)
     context = {
         "projects": rows,
+        "pasted": pasted,
         "workspace": None if services.registry.workspace is None else services.registry.workspace.as_posix(),
         "error": error,
         "hint": hint,
         "name": name,
         "server_offline": bool(getattr(_settings(request), "offline", False)),
         "max_upload": _upload_limits(services, _settings(request)).max_total_bytes,
+        "paste_limit": paste_limit_text(services.projects.reflist_limits()),
         **_style_context(request, options),
     }
     return render_page(
@@ -730,15 +889,29 @@ def _start_check(
     return _queue_url(job.ticket)
 
 
-def _new_check(services: LocalServices, batch: UploadBatch, name: str, options: CheckOptions) -> str:
-    """Create a project for the upload, store the files and start the check; the page to go to.
+def _store_inputs(services: LocalServices, project_id: str, batch: UploadBatch | None, pasted: str) -> None:
+    """Store a pasted list and the uploaded files of one form in the project."""
+    if pasted:
+        services.projects.check_paste(project_id, pasted)  # refuse before writing a file
+    if batch is not None:
+        services.projects.store_uploads(project_id, batch.files, with_list=bool(pasted))
+    if pasted:
+        services.projects.store_paste(project_id, pasted)
+
+
+def _new_check(
+    services: LocalServices, batch: UploadBatch | None, pasted: str, name: str, options: CheckOptions
+) -> str:
+    """Create a project for the upload, store the files and the pasted list and start the
+    check; the page to go to.
 
     A place in the person's run queue is held first, so that a full queue refuses the upload
     before a project is created or a file is written."""
+    wanted = name or (project_name_for(batch) if batch is not None else PASTED_PROJECT_NAME)
     with services.projects.reserve_queue_place():
-        info = services.projects.create_project(_unique_name(services, name or project_name_for(batch)))
+        info = services.projects.create_project(_unique_name(services, wanted))
         try:
-            services.projects.store_uploads(info.project_id, batch.files)
+            _store_inputs(services, info.project_id, batch, pasted)
         except BaseException:
             services.projects.discard_if_empty(info.project_id)
             raise
@@ -761,12 +934,20 @@ async def new_check(request: Request) -> Response:
                     "this server has no folder for new projects: start it with --workspace DIR "
                     "(or add files to an existing project)"
                 )
-            batch = await _uploaded(form, _upload_limits(services, _settings(request)))
-            target = await run_in_threadpool(_new_check, services, batch, name, options)
+            batch, pasted = await _form_inputs(form, _upload_limits(services, _settings(request)))
+            target = await run_in_threadpool(_new_check, services, batch, pasted, name, options)
         except (CiteProofError, ValidationError) as exc:
             message, hint = _error_text(exc)
-            page = partial(_projects_page, request, error=message, hint=hint, options=options, name=name)
-            return await run_in_threadpool(page, status_code=_status_of(exc))
+            page = partial(
+                _projects_page,
+                request,
+                error=message,
+                hint=hint,
+                options=options,
+                name=name,
+                pasted=_pasted(form),
+            )
+            return _busy_page(await run_in_threadpool(page, status_code=_status_of(exc)))
     finally:
         await form.close()
     return _see_other(target)
@@ -789,7 +970,16 @@ def _status_of(exc: Exception) -> int:
         return 404
     if isinstance(exc, CiteProofError) and exc.code == "queue_full":
         return 429
+    if isinstance(exc, CiteProofError) and exc.code == "server_busy":
+        return 503
     return 400
+
+
+def _busy_page(response: HTMLResponse) -> HTMLResponse:
+    """A refused check page: "busy" answers (429, 503) say when to try again."""
+    if response.status_code in (429, 503):
+        response.headers["Retry-After"] = str(RETRY_AFTER_S)
+    return response
 
 
 def _project_page(
@@ -800,6 +990,7 @@ def _project_page(
     hint: str | None = None,
     options: CheckOptions | None = None,
     error_lead: str = "The check was not started:",
+    pasted: str = "",
     status_code: int = 200,
 ) -> HTMLResponse:
     services = services_of(request)
@@ -817,8 +1008,11 @@ def _project_page(
             "error": error,
             "hint": hint,
             "error_lead": error_lead,
+            "pasted": pasted,
+            "lists_only": bool(inputs) and all(a.format is InputFormat.REFLIST for a in inputs),
             "server_offline": bool(getattr(_settings(request), "offline", False)),
             "max_upload": _upload_limits(services, _settings(request)).max_total_bytes,
+            "paste_limit": paste_limit_text(services.projects.reflist_limits()),
             "suppressions_href": f"/projects/{quote(project_id, safe='')}/suppressions"
             if has_suppressions
             else None,
@@ -855,7 +1049,7 @@ async def run_again(request: Request, project_id: str) -> Response:
                 raise
             message, hint = _error_text(exc)
             page = partial(_project_page, request, project_id, error=message, hint=hint, options=options)
-            return await run_in_threadpool(page, status_code=_status_of(exc))
+            return _busy_page(await run_in_threadpool(page, status_code=_status_of(exc)))
     finally:
         await form.close()
     return _see_other(target)
@@ -870,8 +1064,8 @@ async def add_files(request: Request, project_id: str) -> Response:
         require_csrf(request, form)
         await run_in_threadpool(services.registry.root, project_id)
         try:
-            batch = await _uploaded(form, _upload_limits(services, _settings(request)))
-            await run_in_threadpool(services.projects.store_uploads, project_id, batch.files)
+            batch, pasted = await _form_inputs(form, _upload_limits(services, _settings(request)))
+            await run_in_threadpool(_store_inputs, services, project_id, batch, pasted)
         except CiteProofError as exc:
             message, hint = _error_text(exc)
             page = partial(
@@ -880,9 +1074,10 @@ async def add_files(request: Request, project_id: str) -> Response:
                 project_id,
                 error=message,
                 hint=hint,
-                error_lead="The files were not added:",
+                error_lead="Nothing was added:",
+                pasted=_pasted(form),
             )
-            return await run_in_threadpool(page, status_code=_status_of(exc))
+            return _busy_page(await run_in_threadpool(page, status_code=_status_of(exc)))
     finally:
         await form.close()
     return _see_other(f"/projects/{quote(project_id, safe='')}?notice=added")
@@ -969,6 +1164,12 @@ def _queue_running_href(state: QueueState) -> str | None:
     return f"{run_url(state.running)}/progress" if state.running else None
 
 
+#: What the queue page and its status say about a queued check the server does not know.
+QUEUE_LOST_TEXT: Final = (
+    "The server was restarted before your check started. Nothing was checked. Start it again."
+)
+
+
 def _queue_state(services: LocalServices, ticket: str) -> QueueState:
     """Where a queued check is; unknown to these services when its project is not theirs."""
     state = services.worker.queue_state(ticket)
@@ -987,7 +1188,14 @@ def _queue_state(services: LocalServices, ticket: str) -> QueueState:
 async def queue_page(request: Request, ticket: str) -> Response:
     """A check that waits for an earlier one; once it has started, a redirect to its progress."""
     services = services_of(request)
-    state = await run_in_threadpool(_queue_state, services, ticket)
+    try:
+        state = await run_in_threadpool(_queue_state, services, ticket)
+    except NotFoundError:
+        # waiting checks are not kept across a restart; any unknown ticket (or one of
+        # someone else) gets the same page
+        return render_page(
+            request, "pages/queue_lost.html.j2", {}, title="This check did not start", status_code=404
+        )
     if state.status == "started" and state.run_id is not None:
         return _see_other(f"{run_url(state.run_id)}/progress")
     info = await run_in_threadpool(services.projects.project, state.project_id)
@@ -1022,8 +1230,16 @@ async def queue_page(request: Request, ticket: str) -> Response:
 
 @router.get("/queue/{ticket}/status.json")
 async def queue_json(request: Request, ticket: str) -> Response:
-    """Where a queued check is, for ``progress.js`` (``finished`` = it has started)."""
-    state = await run_in_threadpool(_queue_state, services_of(request), ticket)
+    """Where a queued check is, for ``progress.js`` (``finished`` = it has started; ``lost``
+    = not known, the page then shows why)."""
+    try:
+        state = await run_in_threadpool(_queue_state, services_of(request), ticket)
+    except NotFoundError:
+        return JSONResponse(
+            {"status": "lost", "done": 0, "total": 0, "text": QUEUE_LOST_TEXT, "href": "/"},
+            status_code=404,
+            headers={"Cache-Control": "no-store"},
+        )
     started = state.status == "started" and state.run_id is not None
     return JSONResponse(
         {
@@ -1048,6 +1264,8 @@ _EXPORTS: Final[tuple[tuple[str, str, bool], ...]] = (
     ("bib-review", "Entries to review (.bib)", True),
     ("diff", "Changes (diff)", True),
 )
+#: Downloads about .bib entries, empty for a run that read only plain-text lists.
+_BIB_ONLY_EXPORTS: Final = frozenset({"bib-corrected", "bib-review", "diff"})
 
 
 def _overview(request: Request, run_id: str) -> Response:
@@ -1057,12 +1275,27 @@ def _overview(request: Request, run_id: str) -> Response:
     report = loaded.report
     view = loaded.view
     exports: tuple[tuple[str, str], ...] = ()
+    reflist_base: str | None = None
     if has_page(request, "/api/v1/runs/{}/exports/{}"):
         base = f"/api/v1/runs/{quote(run_id, safe='')}/exports/"
         check = report.manifest.command == "check"
+        list_only = bool(loaded.counts().get(LIST_ONLY))
         exports = tuple(
-            (base + fmt, label) for fmt, label, needs_check in _EXPORTS if check or not needs_check
+            (base + fmt, label)
+            for fmt, label, needs_check in _EXPORTS
+            if (check or not needs_check) and not (list_only and fmt in _BIB_ONLY_EXPORTS)
         )
+        if view.reference_lists:
+            reflist_base = base + "reflist"
+            names = list_file_names(view.reference_lists)
+            if len(names) == 1:
+                _corrected, annotated, bib = names[0]
+                exports = (
+                    *exports,
+                    (f"{reflist_base}?file={quote(annotated, safe='')}", "Annotated reference list (.txt)"),
+                    (f"{reflist_base}?file={quote(bib, safe='')}", "Reference list as .bib"),
+                )
+            exports = (*exports, (reflist_base + "?archive=true", "Reference list files (zip)"))
     return render_page(
         request,
         "pages/run_overview.html.j2",
@@ -1074,8 +1307,13 @@ def _overview(request: Request, run_id: str) -> Response:
             "other_fold": fold_findings(view.other_findings, view.stages),
             "manifest": report.manifest,
             "exports": exports,
+            "exports_base": reflist_base,
+            "reflist_files": list_file_names(view.reference_lists),
+            "not_checked_with_unreadable": NOT_CHECKED_WITH_UNREADABLE,
+            "evidence_base": "/evidence/" if has_page(request, "/evidence/{}") else None,
         },
         title=f"Run {loaded.number} of {loaded.project_name}",
+        scripts=("reflist.js",) if view.reference_lists else (),
         current="/",
         run_items=run_nav(request, run_id, "", loaded.counts()),
         breadcrumbs=loaded.breadcrumbs(),
@@ -1372,7 +1610,12 @@ async def login(request: Request) -> Response:
             )
         response = _see_other(target)
         response.set_cookie(
-            ACCOUNT_COOKIE, sid, httponly=True, samesite="lax", secure=_secure(request), path="/"
+            _cookie(request, ACCOUNT_COOKIE),
+            sid,
+            httponly=True,
+            samesite="lax",
+            secure=_secure(request),
+            path="/",
         )
         return response
     expected: str | None = getattr(request.app.state, "web_session", None)
@@ -1385,7 +1628,12 @@ async def login(request: Request) -> Response:
         )
     response = _see_other(target)
     response.set_cookie(
-        _SESSION_COOKIE, expected, httponly=True, samesite="strict", secure=_secure(request), path="/"
+        _cookie(request, _SESSION_COOKIE),
+        expected,
+        httponly=True,
+        samesite="strict",
+        secure=_secure(request),
+        path="/",
     )
     return response
 
@@ -1400,17 +1648,17 @@ async def logout(request: Request) -> Response:
         await form.close()
     accounts = _accounts(request)
     if accounts is not None:
-        accounts.logout(request.cookies.get(ACCOUNT_COOKIE, ""))
+        accounts.logout(request.cookies.get(_cookie(request, ACCOUNT_COOKIE), ""))
         response = _see_other("/login")
         response.delete_cookie(
-            ACCOUNT_COOKIE, path="/", httponly=True, samesite="lax", secure=_secure(request)
+            _cookie(request, ACCOUNT_COOKIE), path="/", httponly=True, samesite="lax", secure=_secure(request)
         )
         return response
     if _settings(request).token is None:
         return _see_other("/")
     response = _see_other("/login")
     response.delete_cookie(
-        _SESSION_COOKIE, path="/", httponly=True, samesite="strict", secure=_secure(request)
+        _cookie(request, _SESSION_COOKIE), path="/", httponly=True, samesite="strict", secure=_secure(request)
     )
     return response
 

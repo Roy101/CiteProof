@@ -69,7 +69,7 @@ def test_no_gutter_on_single_column_text() -> None:
 
 
 def test_no_gutter_with_too_few_rows() -> None:
-    # 3 rows per side: a short table, not columns (note 08 section 2.3)
+    # 3 rows per side: a short table, not columns (docs/research/08 section 2.3)
     assert find_gutter(_two_column_words(rows=3), PAGE_W) is None
 
 

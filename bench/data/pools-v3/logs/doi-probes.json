@@ -1,0 +1,11 @@
+{
+ "answered": 8,
+ "asked": 8,
+ "queries": [
+  "https://doi.org/ra/"
+ ],
+ "request_failures": [],
+ "requests_sent": 1,
+ "rows": 13338,
+ "source": "doi-probes"
+}

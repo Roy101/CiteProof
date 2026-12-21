@@ -1,4 +1,4 @@
-"""Field-level consolidation of a duplicate group (research note 11 section 5.2).
+"""Field-level consolidation of a duplicate group (docs/research/11 section 5.2).
 
 The canonical member keeps its values; nothing is dropped. For every field that occurs in a
 member's own fields (inherited crossref/xdata values stay with their parent):

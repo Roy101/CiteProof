@@ -11,7 +11,8 @@ of the files the page loads: "" or the address of the site's own domain), noinde
 structured data at the end of the head), counting, count_endpoint, count_script, inline_css
 (the stylesheets as text, for the page served at any address; its hash is in csp),
 theme_color, author_name, touch_icon, web_manifest, preload_font (the main font, preloaded
-when the stylesheets are linked), markdown_href (the page's Markdown copy, or None).
+when the stylesheets are linked), markdown_href (the page's Markdown copy, or None),
+handoff_script (the home page's paste-box script, or None).
 Blocks: layout_class (extra class of the page frame: "docs" for a page with a contents
 list beside it, "catalogue" for a page whose contents list leads), toc (contents list,
 optional), content.
@@ -78,6 +79,9 @@ optional), content.
 {% if count_endpoint %}
 <script src="{{ asset_root }}{{ count_script }}" data-endpoint="{{ count_endpoint }}" defer></script>
 {% endif %}
+{% if handoff_script %}
+<script src="{{ asset_root }}{{ handoff_script }}" defer></script>
+{% endif %}
 {% if structured_data %}
 <script type="application/ld+json">{{ structured_data | safe }}</script>
 {% endif %}
@@ -98,7 +102,7 @@ rows of their own under the name, every page kept. -#}
 </nav>
 <span class="header-meta">
 {% if repository %}<a class="muted repo-link" href="{{ repository.url }}">Source code</a>{% endif %}
-{% if has_browser %}<a class="button primary small" href="{{ root }}{{ browser_href }}">Open in browser</a>{% endif %}
+{% if has_browser and current != "index.html" %}<a class="button primary small" href="{{ root }}{{ browser_href }}">Open in browser</a>{% endif %}
 </span>
 </header>
 <div class="layout{% block layout_class %}{% endblock %}">
@@ -125,7 +129,7 @@ This website counts nothing and sets no cookies.
 {% endif %}</li>
 <li>{% if repository %}<a href="{{ repository.url }}">Source code</a> (MIT licence){% else %}MIT licence{% endif %}. Plain-text version of these pages: <a href="{{ root }}llms.txt">llms.txt</a>.</li>
 </ul>
-<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+<p class="tagline">{{ tagline_html }}</p>
 </footer>
 </body>
 </html>

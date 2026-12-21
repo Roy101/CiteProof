@@ -14,6 +14,9 @@ Determinism contract (ARCHITECTURE.md section 11):
 * Fields annotated with :data:`PRIVATE` (host name) are never exported by default:
   :meth:`CPModel.export_json` drops them; reports use ``export_json``, not
   ``canonical_json`` (storage only).
+* Fields declared with :data:`OMIT_IF_NONE` (``Field(exclude_if=OMIT_IF_NONE)``) are left out
+  of every serialization while they are ``None``. Optional fields added after a release use
+  it, so the bytes (and hashes) of results that do not use them stay what they were.
 * Floats are only allowed through :data:`Score` (rounded to 6 decimal places, range
   0..1). Weights are integers (milli-bits); PDF coordinates are signed integer
   centipoints (glyphs outside the visible page box have negative coordinates); sizes are
@@ -34,6 +37,7 @@ from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 from pydantic_core import to_jsonable_python
 
 __all__ = [
+    "OMIT_IF_NONE",
     "PRIVATE",
     "VOLATILE",
     "CPModel",
@@ -59,6 +63,12 @@ __all__ = [
 VOLATILE: Final[dict[str, Any]] = {"citeproof_volatile": True}
 #: ``json_schema_extra`` marker for fields that are volatile AND never exported by default (host).
 PRIVATE: Final[dict[str, Any]] = {"citeproof_volatile": True, "citeproof_private": True}
+
+
+def OMIT_IF_NONE(value: Any) -> bool:
+    """``exclude_if`` predicate: the field is not serialized while it is ``None``."""
+    return value is None
+
 
 #: Run-specific noise that must never reach a hashed text field. A ``0x...`` right after a
 #: slash is part of an identifier (the DOI ``10.1553/0x0031aefb``), not an object address.
@@ -143,6 +153,12 @@ def _is_private(field: Any) -> bool:
     return isinstance(extra, dict) and bool(extra.get("citeproof_private"))
 
 
+def _omitted(field: Any, value: Any) -> bool:
+    """True when ``value`` of ``field`` is left out of serializations (``exclude_if``)."""
+    predicate = getattr(field, "exclude_if", None)
+    return predicate is not None and bool(predicate(value))
+
+
 def export_jsonable(value: Any, *, include_private: bool = False) -> Any:
     """JSON-compatible data with every field (VOLATILE included) except PRIVATE ones."""
     if isinstance(value, CPModel):
@@ -150,7 +166,10 @@ def export_jsonable(value: Any, *, include_private: bool = False) -> Any:
         for name, field in type(value).model_fields.items():
             if _is_private(field) and not include_private:
                 continue
-            out[field.alias or name] = export_jsonable(getattr(value, name), include_private=include_private)
+            item = getattr(value, name)
+            if _omitted(field, item):
+                continue
+            out[field.alias or name] = export_jsonable(item, include_private=include_private)
         return out
     if isinstance(value, (list, tuple)):
         return [export_jsonable(v, include_private=include_private) for v in value]
@@ -166,7 +185,10 @@ def stable_jsonable(value: Any) -> Any:
         for name, field in type(value).model_fields.items():
             if _is_volatile(field):
                 continue
-            out[field.alias or name] = stable_jsonable(getattr(value, name))
+            item = getattr(value, name)
+            if _omitted(field, item):
+                continue
+            out[field.alias or name] = stable_jsonable(item)
         return out
     if isinstance(value, (list, tuple)):
         return [stable_jsonable(v) for v in value]

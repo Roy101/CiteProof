@@ -1,7 +1,7 @@
 """Semantic Scholar Academic Graph API: paper by id, ``/paper/search/match`` and ``POST
 /paper/batch``. Works with or without a key; without one it is slow and low priority.
 
-Requests (research note 03 section 2):
+Requests (docs/research/03 section 2):
 
 * **Lookup** ``GET https://api.semanticscholar.org/graph/v1/paper/{id}?fields=<FIELDS>``
   where ``{id}`` is ``DOI:<doi>``, ``ARXIV:<id>``, ``PMID:<n>``, ``PMCID:<n>``,
@@ -15,12 +15,12 @@ Requests (research note 03 section 2):
 * **Search** ``GET https://api.semanticscholar.org/graph/v1/paper/search/match?query=
   <title>&fields=<FIELDS>``. Only the title is sent (:func:`match_query`: hyphens and
   dashes become spaces, as S2 does not match hyphenated terms). No ``year`` or ``venue``
-  filters: those are exactly the values that may be wrong in a citation (note 03 section
+  filters: those are exactly the values that may be wrong in a citation (docs/research/03 section
   2.4). The answer is the single best hit; ``matchScore`` is not used (CiteProof re-scores
   locally).
 * **Credentials** are slots, never values: ``x-api-key`` (header) only when the user
   configured a key. Without a key S2 shares one global pool and answers 429 most of the
-  time (note 03 section 2.2), so the keyless pacing is slow (one request per 3 s, at most
+  time (docs/research/03 section 2.2), so the keyless pacing is slow (one request per 3 s, at most
   two retries); with a key it is the introductory 1 request/s.
 
 Outcomes (tri-state, ``providers/base.py``):
@@ -28,7 +28,7 @@ Outcomes (tri-state, ``providers/base.py``):
 * 200 JSON paper object (lookup) or ``{"data": [paper]}`` (match) or an aligned array
   (batch): FOUND.
 * 404 JSON ``{"error": "Paper with id <id> not found"}`` on a lookup: NOT_FOUND under
-  ``semanticscholar.404_paper@1``. S2 has real coverage gaps (note 03 correction
+  ``semanticscholar.404_paper@1``. S2 has real coverage gaps (docs/research/03 correction
   3), so this is a coverage fact for S2 only and never a fabrication signal by itself.
 * 404 JSON ``{"error": "Title match not found"}`` on a match search: NOT_FOUND under
   ``semanticscholar.404_title_match@1`` (an answered search without a candidate).
@@ -39,7 +39,7 @@ Outcomes (tri-state, ``providers/base.py``):
 
 Mapping (``normalize.provider_kind@1``, S2 row in VERIFICATION_PROTOCOL.md): titles
 and names are kept as reported (only :func:`~citeproof.core.normalize.text.clean`). S2
-titles are often case-mangled and given names abbreviated (note 03 section 2.3), so S2 is
+titles are often case-mangled and given names abbreviated (docs/research/03 section 2.3), so S2 is
 used for existence, identifiers and year/venue corroboration. S2 has no retraction field
 and no relations. ``externalIds`` fill the identifier set (DOI, arXiv, PMID, PMCID, DBLP,
 CorpusId) next to the paper id. The year set holds ``year`` and the year of
@@ -107,7 +107,7 @@ __all__ = [
 API_BASE: Final = "https://api.semanticscholar.org/graph/v1"
 LOOKUP_NOT_FOUND_RULE: Final = "semanticscholar.404_paper@1"
 SEARCH_NOT_FOUND_RULE: Final = "semanticscholar.404_title_match@1"
-#: Documented limit of ``POST /paper/batch`` (note 03 section 2.6).
+#: Documented limit of ``POST /paper/batch`` (docs/research/03 section 2.6).
 MAX_BATCH: Final = 500
 
 #: The fixed ``fields`` list (every field the mapping reads, nothing else: no abstract, no
@@ -452,7 +452,7 @@ class SemanticScholarProvider(Provider):
 
     def capabilities(self) -> ProviderCapabilities:
         if self.context.has_api_key:
-            # introductory key rate: 1 request/s on all endpoints (note 03 section 2.2)
+            # introductory key rate: 1 request/s on all endpoints (docs/research/03 section 2.2)
             pacing = RateLimitPolicy(
                 min_interval_ms=1100,
                 max_concurrency=1,

@@ -27,7 +27,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 {% set hl = overview.headline %}
 <div class="board">
 <section class="section summary" aria-labelledby="summary-title">
-{% set key_class = {"error": "headline-key", "calm": "headline-calm"}.get(hl.tone) %}
+{% set key_class = {"error": "headline-key", "warning": "headline-warn", "calm": "headline-calm"}.get(hl.tone) %}
 <h2 id="summary-title" class="headline"><span{% if key_class %} class="{{ key_class }}"{% endif %}>{{ hl.key }}</span></h2>
 {% if hl.rest %}<p class="headline-rest">{{ hl.rest }}</p>{% endif %}
 {{ lead }}
@@ -46,6 +46,9 @@ every screen; on a wide screen the board is placed in the left column. -#}
 {{ findings_tables }}
 </section>
 {% endif %}
+{% if view.reference_lists %}
+{% include "pages/_reference_list.html.j2" %}
+{% endif %}
 <div class="grid">
 <section class="section" aria-labelledby="verdicts-title">
 <h2 id="verdicts-title">Verdicts</h2>
@@ -61,7 +64,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 </thead>
 <tbody>
 {% for row in nonzero %}
-<tr><th scope="row"><a class="badge-link" href="{{ run.run_id | run_url }}/references?verdict={{ row.code }}">{{ ui.badge("corrected" if row.code == "VERIFIED_WITH_CORRECTIONS" else row.tone, row.label) }}</a></th><td class="muted hide-narrow">{{ row.code | verdict_meaning_code }}</td>{{ ui.num(row.publications) }}</tr>
+<tr><th scope="row"><a class="badge-link" href="{{ run.run_id | run_url }}/references?verdict={{ row.code }}"><span class="badge tone-{{ 'corrected' if row.code == 'VERIFIED_WITH_CORRECTIONS' else row.tone }}" data-verdict="{{ row.code }}">{{ row.label }}</span></a></th><td class="muted hide-narrow">{% if row.code == "NOT_CHECKED" and view.unreadable %}{{ not_checked_with_unreadable }}{% else %}{{ row.code | verdict_meaning_code }}{% endif %}</td>{{ ui.num(row.publications) }}</tr>
 {% endfor %}
 {% if unverified_publications %}
 <tr><th scope="row">{{ ui.badge("neutral", "Not verified") }}</th><td class="muted hide-narrow">No verification result for this publication.</td>{{ ui.num(unverified_publications) }}</tr>

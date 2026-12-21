@@ -15,7 +15,7 @@ kind = "found"
 call = "lookup_by_id"
 identifier = { type = "doi", value = "10.1016/s0140-6736(97)11096-0" }
 expect = "found"
-note = "Wakefield 1998 by DOI: one MED record, pubTypeList with 'Retracted Publication', commentCorrectionList with 'Retraction in' and 'Expression of concern in' links (note 07 section A.4)."
+note = "Wakefield 1998 by DOI: one MED record, pubTypeList with 'Retracted Publication', commentCorrectionList with 'Retraction in' and 'Expression of concern in' links (docs/research/07 section A.4)."
 
 [[case]]
 name = "found_pmid"
@@ -31,7 +31,7 @@ kind = "found_pmcid"
 call = "lookup_by_id"
 identifier = { type = "pmcid", value = "PMC7255293" }
 expect = "found"
-note = "Surgisphere 2020 by PMCID: isOpenAccess 'Y' with no licence (not a reuse licence, note 07 section A.4); erratum, expression of concern and retraction links."
+note = "Surgisphere 2020 by PMCID: isOpenAccess 'Y' with no licence (not a reuse licence, docs/research/07 section A.4); erratum, expression of concern and retraction links."
 
 [[case]]
 name = "not_found"

@@ -21,7 +21,7 @@ from citeproof.snapshot.recorder import RecordingTransport, SnapshotBuilder
 from tests.support.factories import make_doi_query, make_request, make_response
 from tests.unit.http_transport.conftest import T0, Answer, ScriptedTransport
 
-#: Shape of the DBLP Anubis challenge recorded live in research note 04, section 1.1.
+#: Shape of the DBLP Anubis challenge recorded live in docs/research/04, section 1.1.
 ANUBIS_HTML = (
     b'<!doctype html><html lang="en"><head><title>Making sure you&#39;re not a bot!</title>'
     b'<script id="anubis_challenge" type="application/json">{"rules":{"algorithm":"metarefresh",'

@@ -7,7 +7,7 @@ Words are built from the normalized glyphs of :mod:`citeproof.extract.pdf.chars`
 2. Glyphs are grouped into rows by chaining their ``top`` within ``y_tolerance`` (the
    pdfplumber default, 3 pt), in the total order ``(top, x0, index)``.
 3. Inside a row, glyphs are taken in ``(x0, index)`` order and a new word starts when the
-   horizontal gap exceeds ``x_tolerance_ratio`` x the font size (0.15, research note 08
+   horizontal gap exceeds ``x_tolerance_ratio`` x the font size (0.15, docs/research/08
    section 2.1), when the glyph steps back left by more than that tolerance, or when the
    font or size changes.
 

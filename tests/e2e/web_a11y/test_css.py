@@ -64,7 +64,7 @@ def test_every_declared_colour_pair_meets_wcag_aa() -> None:
         assert colour in texts, colour
     # text set in a state colour without a ground of its own is checked on every page surface
     on = {p.background for p in pairs if p.kind == "text" and p.selector == ".muted"}
-    assert {"#ffffff", "#f1f3f6", "#fdecee"} <= on
+    assert {"#ffffff", "#f1f3f6", "#fef6f7"} <= on
     # the coloured fields: white on the accent (primary action), on the error field, on the bar
     for background in ("#0057ff", "#c8102e", "#15171c"):
         assert any(p.foreground == "#ffffff" and p.background == background and p.ok for p in pairs)

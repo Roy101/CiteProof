@@ -27,6 +27,11 @@ Format names (``--format``, ``report.formats``):
 * ``migration-map``: ``migration-map.json`` and ``migration-map.csv``;
 * ``suggestions``: ``suggestions.json``, ``suggestions.csv`` and ``suggestions.md``;
 * ``duplicates``: ``duplicates.json``;
+* ``reflist``: for a run that read a plain-text reference list (pasted text, ``.txt``,
+  ``.docx``, ``.odt``): ``references.corrected.txt`` (the list with the changes found,
+  paste-back ready), ``references.annotated.txt`` (every reference with its result and
+  evidence), ``reference-list.json``, ``reference-list.csv`` and ``references.bib``
+  (:mod:`citeproof.report.reflist_exports`); nothing for other runs;
 * ``all``: every format above.
 
 Every output is a pure function of the report, the input bytes and the evidence records, so a
@@ -55,7 +60,7 @@ from citeproof.model.manifest import Report
 from citeproof.pipeline.context import RunContext
 from citeproof.pipeline.stages.corrections import apply_corrections
 from citeproof.pipeline.stages.stats import load_metric_definitions
-from citeproof.report import bib_exports
+from citeproof.report import bib_exports, reflist_exports
 from citeproof.report.csv_report import csv_reports
 from citeproof.report.diff import FileChange, diff_report
 from citeproof.report.html_report import render_html
@@ -92,6 +97,7 @@ FORMATS: Final[tuple[str, ...]] = (
     "migration-map",
     "suggestions",
     "duplicates",
+    "reflist",
 )
 
 #: Names that stand for several formats.
@@ -123,6 +129,7 @@ FORMAT_FILES: Final[Mapping[str, tuple[str, ...]]] = {
     "migration-map": ("migration-map.csv", "migration-map.json"),
     "suggestions": ("suggestions.csv", "suggestions.json", "suggestions.md"),
     "duplicates": ("duplicates.json",),
+    "reflist": (),
 }
 
 
@@ -286,6 +293,8 @@ def _format_outputs(fmt: str, inp: ReportIn, sources: Mapping[str, bytes]) -> di
         }
     if fmt == "duplicates":
         return {"duplicates.json": duplicates_json(report)}
+    if fmt == "reflist":
+        return reflist_exports.export_files(report)
     raise InternalError(f"report format {fmt!r} has no writer")  # pragma: no cover - FORMATS is closed
 
 

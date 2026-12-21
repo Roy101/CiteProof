@@ -16,9 +16,14 @@ This is the only network code path of CiteProof (ARCHITECTURE.md sections 9 and 
   by ``REDACTED`` in the response body and headers, raw and URL-encoded, before the response
   leaves this module, so it reaches no cache, evidence store, report or snapshot.
 * **Redirects** are followed by hand (at most ``max_redirects``) so that credentials are
-  dropped when a redirect leaves the original host and a redirect to a non-``https`` URL
+  dropped when a redirect leaves the original host. A redirect to a non-``https`` URL, or to
+  a host that is neither the registry's own host nor one of its subdomains or parent domain,
   is not followed (the 3xx is returned; providers map it to
-  ``UNAVAILABLE(unexpected_response)``). 301/302/303 turn a POST into a body-less GET.
+  ``UNAVAILABLE(unexpected_response)``): CiteProof talks to the registries only, never to
+  an address a DOI's owner chose. 301/302/303 turn a POST into a body-less GET.
+* **Paths.** A request whose path has a ``.`` or ``..`` segment or a backslash (an
+  identifier such as ``10.9999/../../x`` would move it to another path of the registry
+  host) is not sent: ``TransportError(UNSUPPORTED)``.
 * **Responses.** Header names are lower-cased and only ``RESPONSE_HEADER_ALLOWLIST``
   headers are kept (``filter_response_headers``), so a live run and its replay see the
   same headers. Bodies are decoded (gzip/deflate) and bounded by ``max_body_bytes``.
@@ -43,7 +48,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from types import TracebackType
 from typing import Final
-from urllib.parse import quote, quote_plus
+from urllib.parse import quote, quote_plus, unquote, urlsplit
 
 import httpx
 from pydantic import SecretStr
@@ -61,6 +66,8 @@ __all__ = [
     "PROJECT_URL",
     "USER_AGENT",
     "HttpxTransport",
+    "safe_request_path",
+    "same_registry_host",
     "user_agent",
 ]
 
@@ -106,6 +113,26 @@ def redact_bytes(data: bytes, secrets: Iterable[str]) -> bytes:
     for form in _secret_forms(secrets):
         data = data.replace(form.encode("utf-8"), REDACTED.encode("ascii"))
     return data
+
+
+def safe_request_path(url: str) -> bool:
+    """False when the path of ``url`` has a ``.`` or ``..`` segment (also percent-encoded) or a
+    backslash: such a path would be resolved to another path of the host."""
+    path = urlsplit(url).path
+    if "\\" in path:
+        return False
+    return all(unquote(segment).strip() not in (".", "..") for segment in path.split("/"))
+
+
+def same_registry_host(origin: str, target: str) -> bool:
+    """True when a redirect from host ``origin`` to host ``target`` stays with the registry:
+    the same host, a subdomain of it, or its parent domain (``api.example.org`` and
+    ``example.org``), never a public suffix alone."""
+    a, b = origin.lower().rstrip("."), target.lower().rstrip(".")
+    if a == b:
+        return True
+    shorter, longer = (a, b) if len(a) < len(b) else (b, a)
+    return shorter.count(".") >= 1 and longer.endswith("." + shorter)
 
 
 class HttpxTransport:
@@ -196,6 +223,12 @@ class HttpxTransport:
     # ------------------------------------------------------------------ send
 
     def send(self, request: HttpRequest) -> HttpResponse:
+        if not safe_request_path(request.url):
+            raise TransportError(
+                UnavailableReason.UNSUPPORTED,
+                f"{request.provider}: the identifier would change the request path; nothing was sent",
+                retrieved_at=self._clock.now(),
+            )
         fp = request.fingerprint()
         cred_headers, cred_params = self._credential_parts(request)
         headers = httpx.Headers(list(request.headers))
@@ -207,12 +240,13 @@ class HttpxTransport:
         url = httpx.URL(request.url, params=list(request.sorted_params()) + cred_params)
         timeout = httpx.Timeout(request.timeout_s)
         start = self._clock.monotonic()
+        origin = url.host
         try:
             for hop in range(self._max_redirects + 1):
                 status, raw_headers, content, location = self._exchange(method, url, headers, body, timeout)
                 if status in _REDIRECT_STATUSES and location is not None and hop < self._max_redirects:
                     nxt = url.join(location)
-                    if nxt.scheme != "https":
+                    if nxt.scheme != "https" or not same_registry_host(origin, nxt.host):
                         break
                     if nxt.host != url.host:
                         for k, _ in cred_headers:

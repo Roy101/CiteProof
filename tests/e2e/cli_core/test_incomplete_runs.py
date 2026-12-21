@@ -195,6 +195,9 @@ def test_key_with_a_line_break_is_a_finding_not_a_crash(
     [
         ("nips_2017.sty", ".sty files are not supported inputs"),
         ("plain2.bst", "give it with --style plain2.bst"),
+        ("refs.doc", ".doc files cannot be read"),
+        ("refs.rtf", ".rtf files cannot be read"),
+        ("refs.pages", ".pages files cannot be read"),
     ],
 )
 def test_unsupported_files_are_refused(
@@ -206,6 +209,8 @@ def test_unsupported_files_are_refused(
     done = _check(project, env, monkeypatch, name)
     assert done.exit_code == 3, done.output
     assert fragment in done.stderr
+    if "cannot be read" in fragment:
+        assert "Save the file as .docx, or paste the reference list as text." in done.stderr
 
 
 def test_utf16_bib_says_what_to_do(

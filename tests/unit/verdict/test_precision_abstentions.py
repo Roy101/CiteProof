@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+import pytest
+
 from citeproof.core.matching.comparators import families_compatible
 from citeproof.core.matching.constraints import locators_conflict, title_contained, title_numbers_differ
 from citeproof.core.matching.resolver import AGREEMENT_RULE, VERSION_TIE_RULE, may_stop_search
@@ -884,3 +886,51 @@ def test_a_cut_reading_of_a_confirmed_doi_points_nowhere() -> None:
     plain.ra(doi, Outcome.FOUND, agency="Crossref")
     plain.lookup("crossref", doi_id(doi), Outcome.FOUND, article)
     assert plain.decide().verdict is Verdict.VERIFIED
+
+
+# -- title.slip@1 --------------------------------------------------------------------------------
+
+
+def _slip(entry_title: str, *, with_doi: bool) -> VerificationResult:
+    doi = "10.9999/brothers.1982.0001"
+    fields = {
+        "author": "Aschheim, Steven E.",
+        "title": entry_title,
+        "year": "1982",
+        "journal": "Jewish Studies",
+    }
+    if with_doi:
+        fields["doi"] = doi
+    rec = entry(fields)
+    published = provider_record(
+        "crossref",
+        doi,
+        title="Brothers and strangers: the East European Jew in German and German-Jewish consciousness",
+        authors="Steven E. Aschheim",
+        year=1982,
+        doi=doi,
+        container="Jewish Studies",
+    )
+    run = Run(rec, WorkKind.JOURNAL_ARTICLE)
+    if with_doi:
+        run.ra(doi, Outcome.FOUND, agency="Crossref")
+        run.lookup("crossref", doi_id(doi), Outcome.FOUND, published)
+    else:
+        run.search("crossref", Outcome.FOUND, published)
+    return run.decide()
+
+
+@pytest.mark.parametrize("with_doi", [True, False], ids=["by-doi", "by-venue"])
+def test_a_title_one_letter_off_the_record_is_a_correctable_slip(with_doi: bool) -> None:
+    """A typing slip on either side ("Germany" for the record's "German") with every author,
+    the year and the DOI or the venue agreeing is no identity difference (``title.slip@1``)."""
+    res = _slip(
+        "Brothers and strangers: the East European Jew in Germany and German-Jewish consciousness",
+        with_doi=with_doi,
+    )
+    assert res.verdict is Verdict.VERIFIED_WITH_CORRECTIONS, res.verdict
+
+
+def test_a_title_several_words_off_the_record_stays_a_mismatch() -> None:
+    res = _slip("Brothers and strangers: the Jews of Germany and their consciousness", with_doi=True)
+    assert res.verdict is Verdict.METADATA_MISMATCH, res.verdict

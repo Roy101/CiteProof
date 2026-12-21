@@ -1,0 +1,18 @@
+E. Aprile et al. [XENON Collaboration], Nature 568(7753), 532 (2019). https://doi.org/10.1038/s41586-019-1124-4
+A.P. Meshik, C.M. Hohenberg, O.V. Pravdivtseva, Y.S. Kapusta, Phys. Rev. C 64, 035205 (2001).
+S.S. Ratkevich, A.M. Gangapshev, Y.M. Gavrilyuk, F.F. Karpeshin, V.V. Kazalov, V.V. Kuzminov, S.I. Panasenko, M.B. Trzhaskovskaya, S.P. Yakimenko, Phys. Rev. C 96(6), 065502 (2017).
+R.G. Winter, Phys. Rev. 100, 142 (1955). https://doi.org/10.1103/PhysRev.100.142
+M. Doi, T. Kotani, Prog. Theor. Phys. 89(1), 139 (1993). https://doi.org/10.1143/ptp/89.1.139
+K. Blaum, S. Eliseev, F.A. Danevich, V.I. Tretyak, S. Kovalenko, M.I. Krivoruchenko, Y.N. Novikov, J.T. Suhonen, Rev. Mod. Phys. 92, 045007 (2020). https://doi.org/10.1103/RevModPhys.92.045007
+H.M. Georgi, S.L. Glashow, S. Nussinov, Nucl. Phys. B 193, 297 (1981). https://doi.org/10.1016/0550-3213(81)90336-9
+J. Bernabeu, A. De Rujula, C. Jarlskog, Nucl. Phys. B 223, 15 (1983). https://doi.org/10.1016/0550-3213(83)90089-5
+K.H. Ackermann et al. [Gerda Collaboration], Eur. Phys. J. C 73(3), 2330 (2013).
+M. Agostini et al. [Gerda Collaboration], Phys. Rev. Lett. 125(25), 252502 (2020).
+V. Tretyak, Y. Zdesenko, Atom. Data Nucl. Data Tables 61, 43 (1995). https://doi.org/10.1016/S0092-640X(95)90011-X
+M. Wang, W.J. Huang, F.G. Kondev, G. Audi, S. Naimi, Chin. Phys. C 45(3), 030003 (2021). https://doi.org/10.1088/1674-1137/abddaf
+M. Agostini et al. [Gerda Collaboration], Eur. Phys. J. C 76(12), 652 (2016).
+M.G. Dunford, A search for the neutrinoles double electron capture of $$^{36}$$Ar and a measurement of the specific activity of $$^{39}$$Ar in atmospheric argon with the DEAP-3600 detector. Ph.D. thesis (2018). https://doi.org/10.22215/etd/2018-13483
+M. Agostini et al. [Gerda Collaboration], Eur. Phys. J. C 78(5), 388 (2018).
+M. Agostini et al. [Gerda Collaboration], Science 365, 1445 (2019).
+K.T. Knöpfle, B. Schwingenheuer, JINST 17(02), P02038 (2022). https://doi.org/10.1088/1748-0221/17/02/P02038
+A. Lubashevskiy et al., Eur. Phys. J. C 78(1), 15 (2018).

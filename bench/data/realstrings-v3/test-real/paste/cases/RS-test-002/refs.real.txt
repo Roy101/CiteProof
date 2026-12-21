@@ -1,0 +1,18 @@
+Pilat N, Sprent J. Treg therapies revisited: tolerance beyond deletion. Front Immunol. 2021;11:622810.
+Romano M, Fanelli G, Albany CJ, Giganti G, Lombardi G. Past, present, and future of regulatory T cell therapy in transplantation and autoimmunity. Front Immunol. 2019;10:43.
+Joffre O, Santolaria T, Calise D, Al ST, Hudrisier D, Romagnoli P, et al. Prevention of acute and chronic allograft rejection with CD4 +CD25+Foxp3+ regulatory T lymphocytes. Nat Med. 2008;14:88–92.
+Golshayan D, Jiang S, Tsang J, Garin MI, Mottet C, Lechler RI. In vitro-expanded donor alloantigen-specific CD4+CD25+ regulatory T cells promote experimental transplantation tolerance. Blood. 2007;109:827–35.
+Taylor PA, Panoskaltsis-Mortari A, Swedin JM, Lucas PJ, Gress RE, Levine BL, et al. L-selectinhi but not the L-selectinlo CD4 +25+ T-regulatory cells are potent inhibitors of GVHD and BM graft rejection. Blood. 2004;104:3804–12.
+Ulbar F, Montemurro T, Jofra T, Capri M, Comai G, Bertuzzo V, et al. Regulatory T cells from patients with end-stage organ disease can be isolated, expanded and cryopreserved according good manufacturing practice improving their function. J Transl Med. 2019;17:250.
+Di Ianni M, Falzetti F, Carotti A, Terenzi A, Castellino F, Bonifacio E, et al. Tregs prevent GVHD and promote immune reconstitution in HLA-haploidentical transplantation. Blood. 2011;117:3921–8.
+Lee K, Nguyen V, Lee KM, Kang SM, Tang Q. Attenuation of donor-reactive T cells allows effective control of allograft rejection using regulatory T cell therapy. Am J Transplant. 2014;14:27–38.
+Zhang H, Guo H, Lu L, Zahorchak AF, Wiseman RW, Raimondi G, et al. Sequential monitoring and stability of ex vivo -expanded autologous and nonautologous regulatory T cells following infusion in nonhuman primates. Am J Transplant. 2015;15:1253–66.
+Brunstein CG, Miller JS, Cao Q, McKenna DH, Hippen KL, Curtsinger J, et al. Infusion of ex vivo expanded T regulatory cells in adults transplanted with umbilical cord blood: safety profile and detection kinetics. Blood. 2011;117:1061–70.
+MacDonald KN, Piret JM, Levings MK. Methods to manufacture regulatory T cells for cell therapy. Clin Exp Immunol. 2019;197:52–63.
+Fan Z, Spencer JA, Lu Y, Pitsillides CM, Singh G, Kim P, et al. In vivo tracking of “color-coded” effector, natural and induced regulatory T cells in the allograft response. Nat Med. 2010;16:718–22.
+Ezzelarab MB, Thomson AW. Adoptive cell therapy with Tregs to improve transplant outcomes: the promise and the stumbling blocks. Curr Transplant Reports. 2016;3:265–74.
+Ng WF, Duggan PJ, Ponchel F, Matarese G, Lombardi G, David Edwards A, et al. Human CD4+CD25+ cells: a naturally occurring population of regulatory T cells. Blood. 2001;98:2736–44.
+Alsuliman A, Appel SH, Beers DR, Basar R, Shaim H, Kaur I, et al. A robust, good manufacturing practice–compliant, clinical-scale procedure to generate regulatory T cells from patients with amyotrophic lateral sclerosis for adoptive cell therapy. Cytotherapy. 2016;18:1312–24.
+Voskens CJ, Fischer A, Roessner S, Lorenz C, Hirschmann S, Atreya R, et al. Characterization and expansion of autologous GMP-ready regulatory T cells for TREG-based cell therapy in patients with ulcerative colitis. Inflamm Bowel Dis. 2017;23:1348–59.
+Seay HR, Putnam AL, Cserny J, Posgai AL, Rosenau EH, Wingard JR, et al. Expansion of human Tregs from cryopreserved umbilical cord blood for GMP-compliant autologous adoptive cell transfer therapy. Mol Ther Methods Clin Dev [Internet]. 2017;4:178–91.
+Battaglia M, Stabilini A, Roncarolo MG. Rapamycin selectively expands CD4+CD25+FoxP3 + regulatory T cells. Blood. 2005;105:4743–8.

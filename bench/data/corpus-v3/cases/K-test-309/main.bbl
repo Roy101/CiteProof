@@ -1,0 +1,130 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bathla et~al.(2018)Bathla, Fry, and Majumdar]{bathla2018n5wp}
+S.~Bathla, R.~Fry, and K.~Majumdar.
+\newblock Maxillary sinus augmentation.
+\newblock \emph{Journal of Indian Society of Periodontology}, 22\penalty0 (6):\penalty0 468, 2018.
+\newblock \doi{10.4103/jisp.jisp_236_18}.
+
+\bibitem[Belle and Juba(2019)]{belle2019u5xx}
+V.~Belle and B.~Juba.
+\newblock Implicitly learning to reason in first-order logic.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 3376--3386, 2019.
+
+\bibitem[Bou{\'e} et~al.(2015)Bou{\'e}, Talikka, Westra, Hayes, {Di Fabio}, Park, Schlage, Sewer, Fields, Ansari, Martin, Veljkovic, Kenney, Peitsch, and Hoeng]{boue2015svrc}
+S.~Bou{\'e}, M.~Talikka, J.~W. Westra, W.~Hayes, A.~{Di Fabio}, J.~Park, W.~K. Schlage, A.~Sewer, B.~Fields, S.~Ansari, F.~Martin, E.~Veljkovic, R.~Kenney, M.~C. Peitsch, and J.~Hoeng.
+\newblock Causal biological network database: a comprehensive platform of causal biological network models focused on the pulmonary and vascular systems.
+\newblock \emph{Database}, 2015, 2015.
+\newblock \doi{10.1093/database/bav030}.
+
+\bibitem[Canellas et~al.(2019)Canellas, Medeiros, Figueredo, Fischer, and Ritto]{canellas2019oa42}
+J.~V. d.~S. Canellas, P.~J.~D. Medeiros, C.~M. d.~S. Figueredo, R.~G. Fischer, and F.~G. Ritto.
+\newblock Platelet-rich fibrin in oral surgical procedures: a systematic review and meta-analysis.
+\newblock \emph{International Journal of Oral and Maxillofacial Surgery}, 48\penalty0 (3):\penalty0 395--414, 2019.
+\newblock \doi{10.1016/j.ijom.2018.07.007}.
+
+\bibitem[Druskinis et~al.(2023)Druskinis, Araya-Martinez, Lambrecht, B{\o}gh, and de~Figueiredo]{druskinis2023oipc}
+V.~Druskinis, J.~M. Araya-Martinez, J.~Lambrecht, S.~B{\o}gh, and R.~P. de~Figueiredo.
+\newblock A hybrid approach for accurate 6d pose estimation of textureless objects from monocular images.
+\newblock In \emph{2023 IEEE 28th International Conference on Emerging Technologies and Factory Automation (ETFA)}, pages 1--8. IEEE, 2023.
+\newblock \doi{10.1109/etfa54631.2023.10275651}.
+
+\bibitem[Ekstrand et~al.(2018)Ekstrand, Tian, Kazi, Mehrpouyan, and Kluver]{ekstrand2018zvlv}
+M.~D. Ekstrand, M.~Tian, M.~R.~I. Kazi, H.~Mehrpouyan, and D.~Kluver.
+\newblock Exploring author gender in book rating and recommendation.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Recommender Systems}, pages 242--250. ACM, 2018.
+\newblock \doi{10.1145/3240323.3240373}.
+
+\bibitem[FAYSAL and FREIHA(1981)]{faysal19815zin}
+M.~H. FAYSAL and F.~S. FREIHA.
+\newblock Primary neoplasm in vesical diverticula: A report of 12 cases.
+\newblock \emph{British Journal of Urology}, 53\penalty0 (2):\penalty0 141--143, 1981.
+\newblock \doi{10.1111/j.1464-410x.1981.tb03153.x}.
+
+\bibitem[Gupta and Jain(2015)]{gupta2015cj6y}
+D.~Gupta and A.~Jain.
+\newblock Effect of cinnamon extract and chlorhexidine gluconate (0.2\%) on the clinical level of dental plaque and gingival health: A 4-week, triple-blind randomized controlled trial.
+\newblock \emph{Journal of the International Academy of Periodontology}, 17\penalty0 (3):\penalty0 91--98, 2015.
+
+\bibitem[Hernandez et~al.(2017)Hernandez, Garimella, Eltorai, and Daniels]{hernandez2017w3tq}
+D.~Hernandez, R.~Garimella, A.~E.~M. Eltorai, and A.~H. Daniels.
+\newblock Computer{-}assisted orthopaedic surgery.
+\newblock \emph{Orthopaedic Surgery}, 9\penalty0 (2):\penalty0 152--158, 2017.
+\newblock \doi{10.1111/os.12323}.
+
+\bibitem[Jandl et~al.(2016)Jandl, Stacher, B{\'a}lint, Sturm, Maric, Peinhaupt, Luschnig, Aringer, Fauland, Konya, et~al.]{jandl2016r57k}
+K.~Jandl, E.~Stacher, Z.~B{\'a}lint, E.~M. Sturm, J.~Maric, M.~Peinhaupt, P.~Luschnig, I.~Aringer, A.~Fauland, V.~Konya, et~al.
+\newblock Activated prostaglandin d2 receptors on macrophages enhance neutrophil recruitment into the lung.
+\newblock \emph{Journal of Allergy and Clinical Immunology}, 137\penalty0 (3):\penalty0 833--843, 2016.
+\newblock \doi{10.1016/j.jaci.2015.11.012}.
+
+\bibitem[Liu et~al.(2014)Liu, Zakamska, and Greene]{liu2014clr3}
+G.~Liu, N.~L. Zakamska, and J.~E. Greene.
+\newblock Similarity of ionized gas nebulae around unobscured and obscured quasars★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 442\penalty0 (2):\penalty0 1303--1318, 2014.
+\newblock \doi{10.1093/mnras/stu974}.
+
+\bibitem[MacRoberts and MacRoberts(1989)]{macroberts1989ujt7}
+M.~H. MacRoberts and B.~R. MacRoberts.
+\newblock Problems of citation analysis: A critical review.
+\newblock \emph{JASIS}, 40\penalty0 (5):\penalty0 342--349, 1989.
+
+\bibitem[Ohno et~al.(2007)Ohno, Sakamoto, Kurosawa, Dakeishi, Iwata, and Murata]{ohno20077ixu}
+Tomoko Ohno, Mineshi Sakamoto, Tomoko Kurosawa, Miwako Dakeishi, Toyoto Iwata, and Katsuyuki Murata.
+\newblock Total mercury levels in hair, toenail, and urine among women free from occupational exposure and their relations to renal tubular function.
+\newblock \emph{Environmental Research}, 103\penalty0 (2):\penalty0 191--197, 2007.
+\newblock \doi{10.1016/j.envres.2006.06.009}.
+
+\bibitem[Pain and Gilleron(2012)]{pain2012qhen}
+J.~C. Pain and F.~Gilleron.
+\newblock Description of anomalous zeeman patterns in stellar astrophysics.
+\newblock \emph{EAS Publications Series}, 58:\penalty0 69--73, 2012.
+\newblock \doi{10.1051/eas/1258010}.
+
+\bibitem[Sabatino et~al.(2019)Sabatino, Ziccardi, Cerchia, Muccillo, Piemontese, Loiodice, Colantuoni, Lupo, and Lavecchia]{sabatino2019k7f5}
+L.~Sabatino, P.~Ziccardi, C.~Cerchia, L.~Muccillo, L.~Piemontese, F.~Loiodice, V.~Colantuoni, A.~Lupo, and A.~Lavecchia.
+\newblock Chiral phenoxyacetic acid analogues inhibit colon cancer cell proliferation acting as ppar{\ensuremath{\gamma}} partial agonists.
+\newblock \emph{Scientific Reports}, 9\penalty0 (1):\penalty0 5434, 2019.
+\newblock \doi{10.1038/s41598-019-41765-2}.
+
+\bibitem[Shirmohammadi et~al.(2003)Shirmohammadi, {El Saddik}, Georganas, and Steinmetz]{shirmohammadi2003al25}
+S.~Shirmohammadi, A.~{El Saddik}, N.~D. Georganas, and R.~Steinmetz.
+\newblock {JASMINE}: A java tool for multimedia collaboration on the internet.
+\newblock \emph{Multimedia Tools and Applications}, 19\penalty0 (1):\penalty0 5--28, 2003.
+\newblock \doi{10.1023/a:1021120828421}.
+
+\bibitem[Tlili et~al.(2017)Tlili, Jabiol, Behra, Gil-Allu{\'e}, and Gessner]{tlili2017zudr}
+A.~Tlili, J.~Jabiol, R.~Behra, C.~Gil-Allu{\'e}, and M.~O. Gessner.
+\newblock Chronic exposure effects of silver nanoparticles on stream microbial decomposer communities and ecosystem functions.
+\newblock \emph{Environmental Science \& Technology}, 51\penalty0 (4):\penalty0 2447--2455, 2017.
+\newblock \doi{10.1021/acs.est.6b05508}.
+
+\bibitem[Tong and Xu(2014)]{tong20146xh5}
+H.~Tong and R.~X. Xu.
+\newblock Wind braking of magnetars: To understand magnetars' multiwave radiation properties.
+\newblock \emph{Astronomische Nachrichten}, 335\penalty0 (6-7):\penalty0 757--762, 2014.
+\newblock \doi{10.1002/asna.201412105}.
+
+\bibitem[Wang et~al.(2025)Wang, Chen, Kanagawa, and Oates]{wang2025y4cr}
+C.~Wang, W.~Y. Chen, H.~Kanagawa, and C.~J. Oates.
+\newblock Reinforcement learning for adaptive {MCMC}.
+\newblock In \emph{International Conference on Artificial Intelligence and Statistics, AISTATS 2025, Mai Khao, Thailand, 3-5 May 2025}, pages 640--648, 2025.
+
+\bibitem[Yang et~al.(2022)Yang, Lai, and Zhang]{yang2022polo}
+J.~Yang, X.~Lai, and L.~Zhang.
+\newblock Multivariate time series imputation based on residual {GRU} and {AANN}.
+\newblock In \emph{2022 The 6th International Conference on Compute and Data Analysis}, pages 49--52. ACM, 2022.
+\newblock \doi{10.1145/3523089.3523098}.
+
+\bibitem[Zotos(2014)]{zotos2014y3bt}
+E.~E. Zotos.
+\newblock Classifying orbits in the classical h{\'e}non{\textendash}heiles hamiltonian system.
+\newblock \emph{Nonlinear Dynamics}, 79\penalty0 (3):\penalty0 1665--1677, 2014.
+\newblock \doi{10.1007/s11071-014-1766-6}.
+
+\end{thebibliography}

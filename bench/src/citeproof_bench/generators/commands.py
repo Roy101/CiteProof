@@ -13,6 +13,7 @@ __all__ = ["DEFAULT_DATA", "register"]
 #: ``bench/data`` of the source tree.
 DEFAULT_DATA: Final = pathlib.Path(__file__).resolve().parents[3] / "data"
 
+EXIT_USAGE: Final = 2
 EXIT_INTEGRITY: Final = 3
 EXIT_DETERMINISM: Final = 70
 
@@ -42,11 +43,19 @@ def _source(
         typer.Option("--pools", help="Pool folder to write (default: bench/data/pools)."),
     ] = None,
     pool_generation: Annotated[
-        int, typer.Option("--pool-generation", help="Pool generation: 1 (benchmark v1) or 2 (new items).")
+        int,
+        typer.Option(
+            "--pool-generation",
+            help="Pool generation: 1 (benchmark v1), 2 or 3 (new items for benchmarks v2 and v3).",
+        ),
     ] = 1,
     exclude: Annotated[
-        pathlib.Path | None,
-        typer.Option("--exclude", help="Pool folder of an earlier generation whose works are left out."),
+        list[pathlib.Path] | None,
+        typer.Option(
+            "--exclude",
+            help="Pool folder of an earlier generation whose works are left out (repeat it for "
+            "every earlier generation).",
+        ),
     ] = None,
 ) -> None:
     """Create one genuine pool from its open-licensed source (network; politely paced)."""
@@ -60,7 +69,7 @@ def _source(
         offline=offline,
         requests=requests,
         pool_generation=pool_generation,
-        exclude=exclude,
+        exclude=exclude or None,
     )
     count = log.get("works", log.get("rows"))
     failures = len(cast(list[object], log["request_failures"]))
@@ -88,8 +97,8 @@ def _build(
         int,
         typer.Option(
             "--benchmark",
-            help="Benchmark major version: 1 (v1 pilot) or 2 (held-out test release: split v2, "
-            "realistic fake DOIs, donors from the item's split).",
+            help="Benchmark major version: 1 (v1 pilot), 2 or 3 (held-out test releases: split "
+            "v2, realistic fake DOIs, donors from the item's split).",
         ),
     ] = 1,
     splits: Annotated[
@@ -98,33 +107,99 @@ def _build(
     pools: Annotated[
         pathlib.Path | None, typer.Option("--pools", help="Pool folder (default: bench/data/pools).")
     ] = None,
+    track: Annotated[
+        str,
+        typer.Option(
+            "--track",
+            help="'corpus' (the corpus from the pools) or 'paste' (the pasted reference lists of a "
+            "built corpus's reference cases, EVALUATION.md 2.17).",
+        ),
+    ] = "corpus",
+    corpus: Annotated[
+        pathlib.Path | None,
+        typer.Option("--corpus", help="--track paste: the built corpus (default: by --benchmark)."),
+    ] = None,
+    freeze: Annotated[
+        pathlib.Path | None,
+        typer.Option(
+            "--freeze",
+            help="--track paste --benchmark 2 or 3: the freeze record; the build runs only when "
+            "'freeze --check' against it passes (held-out guard).",
+        ),
+    ] = None,
+    case: Annotated[
+        str, typer.Option("--case", help="--track paste: comma-separated case ids (default: all).")
+    ] = "",
 ) -> None:
     """Generate the corpus from the pools and the seed (offline, deterministic)."""
     from citeproof_bench.generators.build import (
-        AS_OF_DEFAULT,
-        AS_OF_V2,
-        SUITE_SEED_V2,
+        AS_OF_BY_MAJOR,
+        CORPUS_BY_MAJOR,
+        SUITE_SEED_BY_MAJOR,
         BuildOptions,
         build_corpus,
     )
-    from citeproof_bench.seeds import SUITE_SEED_V1
 
-    if benchmark not in (1, 2):
-        raise typer.BadParameter("--benchmark must be 1 or 2")
-    default_seed = SUITE_SEED_V1 if benchmark == 1 else SUITE_SEED_V2
+    if benchmark not in CORPUS_BY_MAJOR:
+        raise typer.BadParameter("--benchmark must be 1, 2 or 3")
+    if track == "paste":
+        _build_paste(out, data, benchmark, splits, seed, corpus, freeze, case)
+        return
+    if track != "corpus":
+        raise typer.BadParameter("--track must be corpus or paste")
     options = BuildOptions(
         data=data,
-        out=out if out is not None else data / ("corpus" if benchmark == 1 else "corpus-v2"),
-        seed=seed if seed is not None else default_seed,
+        out=out if out is not None else data / CORPUS_BY_MAJOR[benchmark],
+        seed=seed if seed is not None else SUITE_SEED_BY_MAJOR[benchmark],
         suites=tuple(s.strip().upper() for s in suite.split(",") if s.strip()),
         compile_tex=compile_tex,
         deposit=deposit,
-        as_of=AS_OF_DEFAULT if benchmark == 1 else AS_OF_V2,
+        as_of=AS_OF_BY_MAJOR[benchmark],
         version=benchmark,
         splits=tuple(s.strip() for s in splits.split(",") if s.strip()),
         pools=pools,
     )
     summary = build_corpus(options)
+    for line in summary.lines():
+        typer.echo(line)
+
+
+def _build_paste(
+    out: pathlib.Path | None,
+    data: pathlib.Path,
+    benchmark: int,
+    splits: str,
+    seed: int | None,
+    corpus: pathlib.Path | None,
+    freeze: pathlib.Path | None,
+    case: str,
+) -> None:
+    from citeproof_bench.generators.build import (
+        CORPUS_BY_MAJOR,
+        PasteBuildOptions,
+        PasteBuildRefused,
+        build_paste_track,
+    )
+
+    if out is None:
+        raise typer.BadParameter(
+            "--track paste needs --out (a deposit folder; the built lists are not committed)"
+        )
+    default_splits = "dev,validation" if benchmark == 1 else "test"
+    options = PasteBuildOptions(
+        corpus=corpus if corpus is not None else data / CORPUS_BY_MAJOR.get(benchmark, "corpus"),
+        out=out,
+        benchmark=benchmark,
+        splits=tuple(s.strip() for s in (splits or default_splits).split(",") if s.strip()),
+        seed=seed,
+        freeze=freeze,
+        cases=tuple(c.strip() for c in case.split(",") if c.strip()),
+    )
+    try:
+        summary = build_paste_track(options)
+    except PasteBuildRefused as exc:
+        typer.echo(f"error: {exc}", err=True)
+        sys.exit(EXIT_USAGE)
     for line in summary.lines():
         typer.echo(line)
 
@@ -151,7 +226,65 @@ def _verify(
         sys.exit(EXIT_INTEGRITY)
 
 
+def _real_strings(
+    raw: Annotated[
+        pathlib.Path,
+        typer.Option("--raw", help="Directory for the HTTP cache (outside the repository)."),
+    ],
+    dev_out: Annotated[pathlib.Path, typer.Option("--dev-out", help="Folder of the dev half.")],
+    test_out: Annotated[pathlib.Path, typer.Option("--test-out", help="Folder of the test half.")],
+    data: Annotated[pathlib.Path, typer.Option("--data", help="bench/data directory.")] = DEFAULT_DATA,
+    offline: Annotated[bool, typer.Option("--offline", help="Use only the HTTP cache.")] = False,
+) -> None:
+    """Sample real reference strings from Crossref deposits and write the two halves
+    (EVALUATION.md 2.18; network, politely paced)."""
+    import json
+
+    from citeproof_bench.generators.sources import realstrings
+    from citeproof_bench.generators.sources.fetch import Fetcher
+
+    excluded = realstrings.excluded_identities(
+        data,
+        data.parents[1],
+        ("pools", "pools-v2", "pools-v3"),
+        ("corpus", "corpus-v2", "corpus-v3"),
+    )
+    # list queries that carry whole reference lists are heavy: ask Crossref slowly
+    fetcher = Fetcher(raw / "http-cache", offline=offline, intervals={"api.crossref.org": 1.2})
+    try:
+        got = realstrings.harvest(fetcher, excluded)
+    finally:
+        fetcher.close()
+    halves = realstrings.build_halves(got.refs)
+    log: dict[str, object] = {
+        "generator": realstrings.GENERATOR,
+        "excluded_identities": len(excluded),
+        "queries": got.queries,
+        "skipped": sorted([list(x) for x in got.skipped]),
+        "requests_sent": fetcher.requests,
+        "request_failures": sorted([list(f) for f in fetcher.failures]),
+    }
+    for half, out, prefix, split in (
+        ("dev", dev_out, "RS-dev", "dev"),
+        ("test", test_out, "RS-test", "test"),
+    ):
+        manifest = realstrings.write_half(out, half, halves[half], case_prefix=prefix, split=split)
+        log[f"{half}_counts"] = manifest["counts"]
+        # The dev half is shared; its log has counts only, so the sampling of the test half
+        # cannot be repeated from it.
+        shown = log if half == "test" else {"generator": log["generator"], "dev_counts": manifest["counts"]}
+        (out / "logs").mkdir(parents=True, exist_ok=True)
+        (out / "logs" / "real-strings.json").write_text(
+            json.dumps(shown, sort_keys=True, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        typer.echo(
+            f"{half}: {manifest['counts']['lists']} lists, {manifest['counts']['references']} references"
+        )
+    typer.echo(f"{fetcher.requests} requests, {len(fetcher.failures)} failures")
+
+
 def register(app: typer.Typer) -> None:
+    app.command("real-strings")(_real_strings)
     app.command("source")(_source)
     app.command("build")(_build)
     app.command("verify")(_verify)

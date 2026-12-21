@@ -468,3 +468,17 @@ def test_dblp_is_never_relevant_for_fabrication_coverage() -> None:
     table = YAML(typ="safe").load(path.read_text("utf-8"))
     assert set(table["relevant"]) == {k.value for k in WorkKind}
     assert all("dblp" not in providers for providers in table["relevant"].values())
+
+
+def test_a_replay_sends_the_app_value_of_the_version_that_recorded_it() -> None:
+    """DBLP's ``app=`` names the version, so a snapshot recorded by 0.1 is replayed with the
+    requests 0.1 sent (pipeline.wiring.provider_context), not with this version's."""
+    from citeproof import __version__
+    from citeproof.config.models import CiteProofConfig
+    from citeproof.pipeline.wiring import provider_context
+    from citeproof.providers.dblp import app_value
+
+    config = CiteProofConfig()
+    assert provider_context(config, "dblp").tool_version == __version__
+    recorded = provider_context(config, "dblp", tool_version="0.1.0")
+    assert app_value(recorded.app_name, recorded.tool_version) == "CiteProof_0.1"

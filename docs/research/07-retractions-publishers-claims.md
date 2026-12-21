@@ -1,6 +1,6 @@
 # 07: Retraction detection, publisher and other permitted sources, evidence-grounded claim verification
 
-> **Superseded in part by the owner decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
+> **Superseded in part by the design decisions of 2026-12-11** (`docs/SPEC.md`, REQUIREMENTS.md §2, ARCHITECTURE.md ADR-001/002/004). There is no AI/ML at runtime: GROBID, CERMINE, AnyStyle, PyMuPDF/pymupdf4llm, embeddings, NLI and LLMs are excluded, and the "claims" extra (semantic claim verification) is dropped. PDF extraction is the deterministic pdfplumber + pypdfium2 path of note 08 only; hishel, aiolimiter, unidecode and pybtex-as-`.bst`-renderer are not used. Where this note says otherwise, it is kept only as background evidence.
 
 Research date: 2026-12-11. Live tests ran from the lab machine with `User-Agent: CiteProof/0.1 (https://github.com/citeproof/citeproof)`. No personal email was sent anywhere. The one Unpaywall test used the placeholder `citeproof-test@example.org`.
 
@@ -164,9 +164,9 @@ Caution: `isOpenAccess: "Y"` with `license: null` (Surgisphere) is a free-to-rea
 | Source | Key? | Live result | Limits | Terms summary | CiteProof role |
 |---|---|---|---|---|---|
 | **Crossref** | No (mailto optional, Plus paid) | 200 [LIVE] | see A.1 | Metadata is mostly facts; abstracts may carry publisher copyright | **Core** |
-| **OpenAlex** | Free key strongly recommended since 2026-02-13 | 200 keyless [LIVE] | $0.10/day keyless per IP, $1/day free key | Data is CC0 [UNVERIFIED in this session; widely documented] | Optional, key-gated (keyless singleton fallback) |
+| **OpenAlex** | Free key strongly recommended since 2026-02-13 | 200 keyless [LIVE] | $0.10/day keyless per IP, $1/day free key | Data is CC0 [UNVERIFIED at the time of writing; widely documented] | Optional, key-gated (keyless singleton fallback) |
 | **PubMed E-utilities** | Optional `api_key` | 200 [LIVE] | 3/s, or 10/s with key [DOCS via search] | NLM terms; PubMed metadata free | **Core for biomedical** |
-| **Europe PMC REST** | No | 200 [LIVE] | not documented in this session [UNVERIFIED] | EMBL-EBI terms; full text only for OA subset | **Core for biomedical** |
+| **Europe PMC REST** | No | 200 [LIVE] | not found in the documentation [UNVERIFIED] | EMBL-EBI terms; full text only for OA subset | **Core for biomedical** |
 | **PMC Article Datasets (AWS S3)** | No | 200 [LIVE] | S3 open data | per-article `license_code`; acknowledge NLM | Optional full-text source |
 | **OpenCitations Index v2 / Meta v1** | Optional access token (`authorization` header) | 200 [LIVE] | 180 req/min/IP [DOCS https://api.opencitations.net/index/v2] | **Data CC0** [DOCS https://opencitations.net/about] | Optional: citation counts and existence cross-check |
 | **Semantic Scholar Graph API** | Optional key (keyed intro limit 1 RPS) | DOI lookup 200; snippet search **429** keyless [LIVE] | keyless shared pool, throttled | License requires "Semantic Scholar" attribution; no API redistribution; data CC BY-NC/ODC-BY per dataset [DOCS https://www.semanticscholar.org/product/api/license] | Optional |
@@ -193,7 +193,7 @@ GET https://api.elsevier.com/content/abstract/doi/10.1016/S0140-6736(20)31180-6 
 200, x-els-status: WARNING - Unauthorized request results in minimized metadata response.
 {"abstracts-retrieval-response":{"coredata":{"eid":"2-s2.0-85084991704","pii":"S0140673620311806","prism:url":"...scopus_id/85084991704","link":[...]}}}
 ```
-Keyed: header `X-ELS-APIKey: <key>` (and `X-ELS-Insttoken` for off-campus entitlement) [UNVERIFIED in this session].
+Keyed: header `X-ELS-APIKey: <key>` (and `X-ELS-Insttoken` for off-campus entitlement) [UNVERIFIED at the time of writing].
 
 **OpenCitations** [VERIFIED-LIVE]:
 ```
@@ -325,7 +325,7 @@ If the cited work is retracted or pulled, the claim check should still run, but 
 
 Added in the completeness review of 2026-12-11.
 
-1. **Part B table, OpenAlex row.** "Data is CC0 [UNVERIFIED in this session]" was already verified in 03 §1.1 [VERIFIED-DOCS https://help.openalex.org/access/pricing.md]. OpenAlex data is CC0.
+1. **Part B table, OpenAlex row.** "Data is CC0 [UNVERIFIED at the time of writing]" was already verified in 03 §1.1 [VERIFIED-DOCS https://help.openalex.org/access/pricing.md]. OpenAlex data is CC0.
 2. **§A.3, "Filters on `doi:`, `pmid:` also bring them back".** Confirmed live. A `filter=doi:A|B` list call **without** `include_pulled` returned the pulled Wakefield work (`is_pulled: true`) [VERIFIED-LIVE]. File 03 has been annotated to match.
 3. **§A.1, re-verified today.** Wakefield's `updated-by` is still `[correction/retraction-watch/17269, retraction/retraction-watch/4036]`. The public-pool headers are as stated [VERIFIED-LIVE].
 4. **§A.2.** The GitLab CSV HEAD still returns 200 with `content-length: 68817920` and an `etag` [VERIFIED-LIVE].

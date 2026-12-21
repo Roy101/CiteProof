@@ -29,6 +29,7 @@ import re
 import shutil
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
+from fractions import Fraction
 from typing import Any, Final
 
 from citeproof_bench import __version__
@@ -56,17 +57,35 @@ from citeproof_bench.gold import (
     GoldExtraction,
     GoldFields,
     GoldIssue,
+    GoldPasteDocument,
+    GoldPasteEntry,
     GoldReference,
     Provenance,
     acceptability,
     dumps_lines,
     json_schemas,
+    load_gold,
+    paste_json_schemas,
 )
 from citeproof_bench.pools import PoolWork, initials_of, load_surnames, load_works, pool_set_hash
-from citeproof_bench.seeds import derive, item_rng, item_seed, rank, shuffled
+from citeproof_bench.seeds import SUITE_SEED_V1, derive, item_rng, item_seed, rank, shuffled
 from citeproof_bench.splits import SPLITS, SplitScheme
 
-__all__ = ["AS_OF_DEFAULT", "SIZES", "BuildOptions", "BuildSummary", "build_corpus", "tree_files"]
+__all__ = [
+    "AS_OF_BY_MAJOR",
+    "AS_OF_DEFAULT",
+    "CORPUS_BY_MAJOR",
+    "SIZES",
+    "SUITE_SEED_BY_MAJOR",
+    "BuildOptions",
+    "BuildSummary",
+    "PasteBuildOptions",
+    "PasteBuildRefused",
+    "build_corpus",
+    "build_paste_track",
+    "paste_leakage_table",
+    "tree_files",
+]
 
 #: The reference date of benchmark v1 for generated years (F-FUTURE, Y-FUTURE, F-TOTAL years).
 AS_OF_DEFAULT: Final = "2026-12-11"
@@ -77,6 +96,12 @@ BENCHMARK_VERSION_V2: Final = "2.0.0-test"
 SUITE_SEED_V2: Final = 20261216
 #: The reference date of benchmark v2.
 AS_OF_V2: Final = "2026-12-16"
+#: Benchmark v3: the second held-out test release (pool generation 3, built like v2).
+BENCHMARK_VERSION_V3: Final = "3.0.0-test"
+#: The suite seed of benchmark v3.
+SUITE_SEED_V3: Final = 20261219
+#: The reference date of benchmark v3.
+AS_OF_V3: Final = "2026-12-19"
 
 #: Requested sizes of the synthetic suites (items; the built sizes are in the manifest).
 SIZES: Final[dict[str, int]] = {
@@ -103,6 +128,18 @@ SIZES_V2: Final[dict[str, int]] = {
 }
 #: Benchmark v2 case numbers start after this offset, so no v2 case id equals a v1 case id.
 CASE_OFFSET_V2: Final = 200
+#: Benchmark v3 case numbers start after this offset (no v3 case id equals a v1 or v2 case id).
+CASE_OFFSET_V3: Final = 300
+#: Per benchmark major: corpus folder, suite seed, reference date, version string, case offset.
+CORPUS_BY_MAJOR: Final[dict[int, str]] = {1: "corpus", 2: "corpus-v2", 3: "corpus-v3"}
+SUITE_SEED_BY_MAJOR: Final[dict[int, int]] = {1: SUITE_SEED_V1, 2: SUITE_SEED_V2, 3: SUITE_SEED_V3}
+AS_OF_BY_MAJOR: Final[dict[int, str]] = {1: AS_OF_DEFAULT, 2: AS_OF_V2, 3: AS_OF_V3}
+VERSION_BY_MAJOR: Final[dict[int, str]] = {
+    1: BENCHMARK_VERSION,
+    2: BENCHMARK_VERSION_V2,
+    3: BENCHMARK_VERSION_V3,
+}
+CASE_OFFSET_BY_MAJOR: Final[dict[int, int]] = {1: 0, 2: CASE_OFFSET_V2, 3: CASE_OFFSET_V3}
 CASE_SIZE: Final = 40
 BBL_STYLES: Final[tuple[str, ...]] = ("IEEEtran", "plainnat")
 #: Styles whose output does not contain the ``doi`` field.
@@ -140,7 +177,7 @@ class BuildOptions:
 
     @property
     def case_offset(self) -> int:
-        return 0 if self.version == 1 else CASE_OFFSET_V2
+        return CASE_OFFSET_BY_MAJOR[self.version]
 
     def wants(self, suite: str) -> bool:
         return not self.suites or suite in self.suites
@@ -1080,7 +1117,7 @@ def build_corpus(
         path.write_bytes(data)
     th = tree_hash(w.files)
     manifest: dict[str, Any] = {
-        "benchmark_version": BENCHMARK_VERSION if options.version == 1 else BENCHMARK_VERSION_V2,
+        "benchmark_version": VERSION_BY_MAJOR[options.version],
         "builder": f"citeproof-bench {__version__}",
         "suite_seed": options.seed,
         "split_salt": scheme.salt,
@@ -1170,3 +1207,287 @@ def _counts(gold: dict[str, list[Any]], works: Iterable[PoolWork]) -> dict[str, 
     c["cases"] = len(gold["cases"])
     c["pool.works"] = len(list(works))
     return dict(sorted(c.items()))
+
+
+# -- the paste track (EVALUATION.md section 2.17) ------------------------------------------------------
+
+
+class PasteBuildRefused(Exception):
+    """``build --track paste`` refuses to run (held-out guard, unknown split, missing corpus)."""
+
+
+@dataclass(frozen=True)
+class PasteBuildOptions:
+    """Options of ``build --track paste``.
+
+    ``benchmark`` 1 renders the dev and validation cases of the v1 corpus (never its test split,
+    which was scored repeatedly). ``benchmark`` 2 renders the held-out test cases of the v2 corpus
+    and runs only after a passing ``freeze --check`` of ``freeze`` against that corpus.
+    """
+
+    corpus: pathlib.Path
+    out: pathlib.Path
+    benchmark: int = 1
+    splits: tuple[str, ...] = ("dev", "validation")
+    seed: int | None = None
+    freeze: pathlib.Path | None = None
+    #: Only these cases (tests and calibration runs); empty: every reference case of the splits.
+    cases: tuple[str, ...] = ()
+
+
+#: Features of the leakage table of the paste track, computed from the gold of the built files.
+_LABEL_FORMS: Final = (
+    ("bracket", re.compile(r"^\[\d+\] ")),
+    ("bracket-glued", re.compile(r"^\[\d+\]\S")),
+    ("number-tab", re.compile(r"^\d+\.\t")),
+    ("number", re.compile(r"^\d+\. ")),
+    ("number-glued", re.compile(r"^\d+\.\S")),
+)
+_DOI_FORMS: Final = (
+    ("dx-url", re.compile(r"https?://dx\.doi\.org/", re.I)),
+    ("encoded", re.compile(r"doi\.org/10\.\d+%2F", re.I)),
+    ("url", re.compile(r"https?://doi\.org/", re.I)),
+    ("doi-colon", re.compile(r"\bdoi:\s?10\.", re.I)),
+)
+#: A feature whose share differs between two classes by more than this is listed as a warning.
+LEAKAGE_WARN: Final = Fraction(15, 100)
+
+
+def _paste_features(text: str, entry: GoldPasteEntry) -> dict[str, str]:
+    piece = text[entry.start : entry.end]
+    label = next((name for name, rx in _LABEL_FORMS if rx.match(piece)), "none")
+    doi = next((name for name, rx in _DOI_FORMS if rx.search(piece)), "none") if entry.doi_input else "none"
+    lines = entry.end_line - entry.line + 1
+    return {
+        "label_form": label,
+        "doi_form": doi,
+        "lines": str(lines) if lines < 3 else "3+",
+        "damaged": entry.damaged or "no",
+    }
+
+
+def paste_leakage_table(
+    features: Sequence[tuple[str, dict[str, str]]],
+) -> tuple[dict[str, Any], list[str]]:
+    """Per gold class, the shares (``numerator/denominator``) of the printed label form, DOI
+    form, line count and damage of the built entries, and the warnings: a feature value whose
+    share differs by more than :data:`LEAKAGE_WARN` between two classes with at least 50
+    entries. The generator never reads a class, so a difference comes from what the class
+    itself prints (a fabricated reference without a DOI prints no DOI form)."""
+    by_class: dict[str, list[dict[str, str]]] = {}
+    for cls, feats in features:
+        by_class.setdefault(cls, []).append(feats)
+    table: dict[str, Any] = {}
+    shares: dict[tuple[str, str], dict[str, Fraction]] = {}
+    for cls, rows in sorted(by_class.items()):
+        n = len(rows)
+        entry: dict[str, Any] = {"entries": n}
+        for name in ("label_form", "doi_form", "lines", "damaged"):
+            counts: dict[str, int] = {}
+            for r in rows:
+                counts[r[name]] = counts.get(r[name], 0) + 1
+            entry[name] = {k: f"{v}/{n}" for k, v in sorted(counts.items())}
+            if n >= 50:
+                for k, v in counts.items():
+                    shares.setdefault((name, k), {})[cls] = Fraction(v, n)
+        table[cls] = entry
+    big = sorted(c for c, rows in by_class.items() if len(rows) >= 50)
+    warnings: list[str] = []
+    for (name, value), per in sorted(shares.items()):
+        vals = [per.get(c, Fraction(0)) for c in big]
+        if vals and max(vals) - min(vals) > LEAKAGE_WARN:
+            warnings.append(
+                f"{name}={value}: share differs by {float(max(vals) - min(vals)):.3f} between classes"
+            )
+    return table, warnings
+
+
+def _freeze_guard(options: PasteBuildOptions) -> None:
+    """The held-out guard: benchmark 2 renders only after a passing ``freeze --check``."""
+    from citeproof_bench.freeze import freeze_differences, freeze_record
+
+    if options.freeze is None:
+        raise PasteBuildRefused(
+            "the held-out paste build needs --freeze FILE: run 'citeproof-bench freeze --corpus "
+            "<v2 corpus> --out FILE' first, after the scorer, targets and generator are final"
+        )
+    if not options.freeze.is_file():
+        raise PasteBuildRefused(f"no freeze record at {options.freeze}")
+    frozen = json.loads(options.freeze.read_text(encoding="utf-8"))
+    if frozen.get("corpus") != options.corpus.name:
+        raise PasteBuildRefused(f"the freeze record is for corpus {frozen.get('corpus')!r}")
+    diffs = freeze_differences(frozen, freeze_record(options.corpus))
+    if diffs:
+        raise PasteBuildRefused(
+            f"freeze --check fails ({len(diffs)} differences since the freeze, first: {diffs[0]})"
+        )
+
+
+def _check_paste_options(options: PasteBuildOptions) -> None:
+    if options.benchmark not in CORPUS_BY_MAJOR:
+        raise PasteBuildRefused("--benchmark must be 1, 2 or 3")
+    if options.benchmark > 1 and options.freeze is None:
+        # refused before any file of the held-out corpus is opened
+        _freeze_guard(options)
+    if not (options.corpus / "manifest.json").is_file():
+        raise PasteBuildRefused(f"no corpus at {options.corpus}")
+    major = int(
+        json.loads((options.corpus / "manifest.json").read_text(encoding="utf-8")).get("benchmark_major", 1)
+    )
+    if major != options.benchmark:
+        raise PasteBuildRefused(
+            f"{options.corpus.name} is a benchmark {major} corpus; give --benchmark {major}"
+            + (" (and --freeze, the held-out guard)" if major > 1 else "")
+        )
+    unknown = [s for s in options.splits if s not in SPLITS]
+    if unknown or not options.splits:
+        raise PasteBuildRefused(f"unknown splits {unknown}")
+    if options.benchmark == 1 and "test" in options.splits:
+        raise PasteBuildRefused(
+            "the v1 test split is not rendered: it was scored repeatedly (EVALUATION.md 2.17)"
+        )
+    if options.benchmark > 1:
+        if set(options.splits) != {"test"}:
+            raise PasteBuildRefused(f"benchmark {options.benchmark} has the test split only")
+        if options.seed is not None:
+            raise PasteBuildRefused(
+                f"the held-out paste build uses the suite seed of benchmark {options.benchmark}; "
+                "--seed is refused"
+            )
+        if options.cases:
+            raise PasteBuildRefused("the held-out paste build renders every test case; --case is refused")
+        _freeze_guard(options)
+
+
+def build_paste_track(options: PasteBuildOptions) -> BuildSummary:
+    """Render the paste track of a corpus (module :mod:`citeproof_bench.generators.paste`).
+
+    Writes ``<out>/cases/<case>/<file>``, ``gold/paste.jsonl``, ``schema/paste.schema.json``,
+    ``derived/leakage.json`` and ``manifest.json`` (generator, citeproc-py version, the sha256
+    of every CSL file, the corpus tree hash, every file's sha256). Raises
+    :class:`PasteBuildRefused` before reading any gold when the options are refused."""
+    from importlib.metadata import version as dist_version
+
+    from citeproof_bench.generators import paste
+
+    _check_paste_options(options)
+    corpus_manifest = json.loads((options.corpus / "manifest.json").read_text(encoding="utf-8"))
+    seed = options.seed if options.seed is not None else SUITE_SEED_BY_MAJOR[options.benchmark]
+    cases = [
+        c
+        for c in load_gold(options.corpus / "gold" / "cases.jsonl", "case")
+        if isinstance(c, GoldCase) and c.case_id.startswith("R-") and c.split in options.splits
+    ]
+    by_split: dict[str, list[str]] = {}
+    for c in cases:
+        by_split.setdefault(c.split, []).append(c.case_id)
+    # The plan is dealt over every case of the selected splits, so a build restricted to some
+    # cases writes exactly the files the full build writes for them.
+    plan = paste.plan_items(by_split, seed)
+    if options.cases:
+        cases = [c for c in cases if c.case_id in options.cases]
+    if not cases:
+        raise PasteBuildRefused("no reference case in the selected splits")
+    classes = {
+        (r.case_id, r.key): r.gold_class
+        for r in load_gold(options.corpus / "gold" / "references.jsonl", "reference")
+        if isinstance(r, GoldReference) and r.case_id in {c.case_id for c in cases}
+    }
+    w = _Writer()
+    docs: list[GoldPasteDocument] = []
+    features: list[tuple[str, dict[str, str]]] = []
+    for case in sorted(cases, key=lambda c: c.case_id):
+        bib = (options.corpus / "cases" / case.case_id / "refs.bib").read_bytes()
+        if hashlib.sha256(bib).hexdigest() != case.inputs["refs.bib"]:
+            raise PasteBuildRefused(f"{case.case_id}/refs.bib differs from its pinned sha256")
+        for f in paste.build_case_files(
+            case.case_id, case.split, bib.decode("utf-8"), plan[case.case_id], seed
+        ):
+            w.put(f"cases/{case.case_id}/{f.name}", f.data)
+            docs.append(f.gold)
+            text = _paste_reader_text(f)
+            for e in f.gold.entries:
+                features.append((classes[(case.case_id, e.key)], _paste_features(text, e)))
+    docs.sort(key=lambda d: d.document_id)
+    w.put("gold/paste.jsonl", dumps_lines(docs))
+    for name, schema in paste_json_schemas().items():
+        w.put(f"schema/{name}.schema.json", _pretty_json(schema))
+    table, warnings = paste_leakage_table(features)
+    w.put("derived/leakage.json", _pretty_json({"classes": table, "warnings": warnings}))
+    counts: dict[str, int] = {"documents": len(docs), "entries": sum(len(d.entries) for d in docs)}
+    for d in docs:
+        for k in (f"track.{d.track}", f"noise.{d.noise}", f"layout.{d.layout}", f"split.{d.split}"):
+            counts[k] = counts.get(k, 0) + 1
+    if options.out.exists():
+        shutil.rmtree(options.out)
+    for rel, data in sorted(w.files.items()):
+        path = options.out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    th = tree_hash(w.files)
+    csl = {s.style_id: hashlib.sha256(s.path.read_bytes()).hexdigest() for s in paste.STYLES}
+    manifest: dict[str, Any] = {
+        "benchmark_major": options.benchmark,
+        "builder": f"citeproof-bench {__version__}",
+        "citeproc_py": dist_version("citeproc-py"),
+        "corpus": options.corpus.name,
+        "corpus_tree_hash": corpus_manifest.get("tree_hash"),
+        "counts": dict(sorted(counts.items())),
+        "csl_sha256": csl,
+        "files": {rel: hashlib.sha256(data).hexdigest() for rel, data in sorted(w.files.items())},
+        "generator": paste.GENERATOR_ID,
+        "gold_rules": paste.GOLD_RULES,
+        "leakage_warnings": len(warnings),
+        "python": ".".join(platform.python_version_tuple()[:2]),
+        "seed": seed,
+        "splits": sorted(options.splits),
+        "tree_hash": th,
+    }
+    (options.out / "manifest.json").write_bytes(_pretty_json(manifest))
+    summary = BuildSummary(counts=manifest["counts"], tree_hash=th)
+    summary.notes += [f"leakage warning: {x}" for x in warnings]
+    if options.benchmark > 1 and options.freeze is not None:
+        earlier = _log_heldout_build(options.freeze.parent / HELDOUT_BUILD_LOG, options, th)
+        if earlier:
+            summary.notes.append(
+                f"held-out paste build number {earlier + 1}: an earlier build is logged in "
+                f"{HELDOUT_BUILD_LOG}; a scoring of this build is a disclosed later scoring"
+            )
+    return summary
+
+
+#: Append-only log of the held-out paste builds, next to the freeze record (in the deposit).
+HELDOUT_BUILD_LOG: Final = "heldout-paste-builds.jsonl"
+
+
+def _log_heldout_build(log: pathlib.Path, options: PasteBuildOptions, tree: str) -> int:
+    """Append one line for this held-out build and return how many builds were logged before."""
+    from datetime import UTC, datetime
+
+    earlier = 0
+    if log.is_file():
+        earlier = sum(1 for line in log.read_text(encoding="utf-8").splitlines() if line.strip())
+    row = {
+        "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "corpus": options.corpus.name,
+        "freeze_sha256": hashlib.sha256(options.freeze.read_bytes()).hexdigest() if options.freeze else None,
+        "number": earlier + 1,
+        "out": str(options.out),
+        "tree_hash": tree,
+    }
+    with log.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, sort_keys=True) + "\n")
+    return earlier
+
+
+def _paste_reader_text(f: Any) -> str:
+    """The text the reader reads from a built paste file (for the leakage table)."""
+    from citeproof_bench.generators import paste
+
+    if f.gold.encoding != "docx":
+        return paste.reader_text(f.data, f.gold.encoding)
+    from citeproof.adapters.fs.office import read_office_parts
+    from citeproof.formats.reflist.docx import office_text
+
+    parts = read_office_parts(f.data, "docx", f.name)
+    return "\n".join(p.text for p in office_text(parts.main, "docx", parts.numbering).paragraphs) + "\n"

@@ -1,0 +1,101 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abiteboul and Scholl(1988)]{abiteboul19883pzg}
+S.~Abiteboul and M.~Scholl.
+\newblock From simple to sophisticate languages for complex objects.
+\newblock \emph{IEEE Data Eng. Bull.}, 11\penalty0 (3):\penalty0 15--22, 1988.
+
+\bibitem[Barros et~al.(2014)Barros, Sinkovits, and Luijten]{barros2014q7gv}
+K.~Barros, D.~Sinkovits, and E.~Luijten.
+\newblock Efficient and accurate simulation of dynamic dielectric objects.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 064903, 2014.
+\newblock \doi{10.1063/1.4863451}.
+
+\bibitem[Corton et~al.(2017)Corton, Peters, and Klaunig]{corton2017irrl}
+J.~C. Corton, J.~M. Peters, and J.~E. Klaunig.
+\newblock The ppar{\ensuremath{\alpha}}-dependent rodent liver tumor response is not relevant to humans: addressing misconceptions.
+\newblock \emph{Archives of Toxicology}, 92\penalty0 (1):\penalty0 83--119, 2017.
+\newblock \doi{10.1007/s00204-017-2094-7}.
+
+\bibitem[Dolezal(1981)]{dolezal198124d5}
+J.~Dolezal.
+\newblock On the solution of optimal control problems involving parameters and general boundary conditions.
+\newblock \emph{Kybernetika}, 17\penalty0 (1):\penalty0 71--81, 1981.
+
+\bibitem[Huck et~al.(2017)Huck, Al-Hashemi, Poidevin, Poch, Davideau, Tenenbaum, and Amar]{huck2017zhjx}
+O.~Huck, J.~Al-Hashemi, L.~Poidevin, O.~Poch, J.-L. Davideau, H.~Tenenbaum, and S.~Amar.
+\newblock Identification and characterization of {MicroRNA} differentially expressed in macrophages exposed to porphyromonas gingivalis infection.
+\newblock \emph{Infect Immun}, 85\penalty0 (3):\penalty0 e00771--16, 2017.
+\newblock \doi{10.1128/iai.00771-16}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Liang, Lu, and Suo]{jiang20253xgo}
+H.~Jiang, Z.~Liang, L.~Lu, and S.~Suo.
+\newblock Unlocking npu performance: A comparative analysis of framework-hardware interaction on ascend.
+\newblock In \emph{2025 IEEE International Conference on High Performance Computing and Communications (HPCC)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/hpcc67675.2025.00020}.
+
+\bibitem[Kamrin and Bouchbinder(2014)]{kamrin2014jufp}
+K.~Kamrin and E.~Bouchbinder.
+\newblock Two-temperature continuum thermomechanics of deforming amorphous solids.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 73:\penalty0 269--288, 2014.
+\newblock \doi{10.1016/j.jmps.2014.09.009}.
+
+\bibitem[Kotropoulos et~al.(2003)Kotropoulos, Pitas, and Petropulu]{kotropoulos20035yar}
+C.~Kotropoulos, I.~Pitas, and A.~Petropulu.
+\newblock Preface.
+\newblock \emph{Pattern Recognition Letters}, 24\penalty0 (4-5):\penalty0 633--635, 2003.
+\newblock \doi{10.1016/s0167-8655(02)00171-x}.
+
+\bibitem[Matsudaira(2017)]{matsudaira2017sdpn}
+K.~Matsudaira.
+\newblock Breadth and depth.
+\newblock \emph{Communications of the ACM}, 60\penalty0 (11):\penalty0 44--45, 2017.
+\newblock \doi{10.1145/3132267}.
+
+\bibitem[Phan et~al.(2012)Phan, Lindenbergh, and Menenti]{phan2012nt65}
+V.~H. Phan, R.~Lindenbergh, and M.~Menenti.
+\newblock {ICESat} derived elevation changes of tibetan lakes between 2003 and 2009.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17:\penalty0 12--22, 2012.
+\newblock \doi{10.1016/j.jag.2011.09.015}.
+
+\bibitem[Russo and Ulfsbjorninn(2020)]{russo2020ihy6}
+M.~Russo and S.~Ulfsbjorninn.
+\newblock Initial lenition and strength alternations (v/b) in neapolitan: A laryngeal branchingness condition.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.534}.
+
+\bibitem[Sethuraman and Fekri(2025)]{sethuraman2025dnyo}
+M.~G. Sethuraman and F.~Fekri.
+\newblock Differentiable cyclic causal discovery under unmeasured confounders.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Su et~al.(2019)Su, Li, Tang, Zha, Xiang, and Gao]{su2019ueep}
+Y.~Su, X.~Li, W.~Tang, D.~Zha, J.~Xiang, and N.~Gao.
+\newblock Personalized point-of-interest recommendation on ranking with poisson factorization.
+\newblock In \emph{2019 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2019.
+\newblock \doi{10.1109/ijcnn.2019.8852462}.
+
+\bibitem[Wang et~al.(2014)Wang, Guo, Qiu, and McDonnell]{wang2014a2bm}
+S.~Wang, W.~Guo, S.~Qiu, and M.~D. McDonnell.
+\newblock Performance of macro-scale molecular communications with sensor cleanse time.
+\newblock In \emph{2014 21st International Conference on Telecommunications (ICT)}, pages 363--368. IEEE, 2014.
+\newblock \doi{10.1109/ict.2014.6845140}.
+
+\bibitem[Wu et~al.(2013)Wu, Li, Du, Jiang, and Zhu]{wu2013ptzr}
+T.-t. Wu, L.-f. Li, R.~Du, L.~Jiang, and Y.-Q. Zhu.
+\newblock Hydrogen peroxide induces apoptosis in human dental pulp cells via caspase-9 dependent pathway.
+\newblock \emph{Journal of Endodontics}, 39\penalty0 (9):\penalty0 1151--1155, 2013.
+\newblock \doi{10.1016/j.joen.2013.06.006}.
+
+\bibitem[Zaccour(2008)]{zaccour2008ln5b}
+G.~Zaccour.
+\newblock Time consistency in cooperative differential games: A tutorial.
+\newblock \emph{INFOR: Information Systems and Operational Research}, 46\penalty0 (1):\penalty0 81--92, 2008.
+\newblock \doi{10.3138/infor.46.1.81}.
+
+\end{thebibliography}

@@ -143,7 +143,7 @@ def test_raw_case_recorded_through_stack(
     mock_http.handler = _json_response
     assert rf.main([str(_spec(tmp_path, RAW_FOUND))]) == 0
     (sent,) = mock_http.seen
-    assert sent.headers["user-agent"] == "CiteProof/0.1 (+https://citeproof.palashroy.me/)"
+    assert sent.headers["user-agent"] == "CiteProof/0.2 (+https://citeproof.palashroy.me/)"
     assert "@" not in sent.headers["user-agent"] and "mailto" not in str(sent.url)
     case = load_case(tmp_path / "out" / "found")
     (ans,) = case.exchanges[0].answers

@@ -20,7 +20,7 @@ from citeproof.core.normalize.records import normalize_records
 from citeproof.core.normalize.titles import TitleSource, notice_kind, title_key
 from citeproof.core.normalize.venues import is_preprint_venue
 from citeproof.model.document import Document
-from citeproof.model.enums import Confidence, RecordSourceFormat, WorkKind
+from citeproof.model.enums import PRINTED_SOURCE_FORMATS, Confidence, WorkKind
 from citeproof.model.fields import FieldValue
 from citeproof.model.record import BibRecord
 from citeproof.pipeline.context import RunContext
@@ -124,7 +124,7 @@ def _is_preprint(record: BibRecord) -> bool:
 
 def entry_work_kind(record: BibRecord) -> WorkKind:
     """The work kind of an entry (VERIFICATION_PROTOCOL.md section 1.1, first row wins)."""
-    if record.source_format is RecordSourceFormat.PDF_REFERENCE:
+    if record.source_format in PRINTED_SOURCE_FORMATS:
         u = record.view_uncertainty.get("entry_type")
         if u is not None and u.confidence.rank < Confidence.HIGH.rank:
             return WorkKind.UNKNOWN

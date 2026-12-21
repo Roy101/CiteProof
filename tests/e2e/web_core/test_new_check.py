@@ -99,13 +99,15 @@ def test_style_option_reaches_the_run(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("files", "status", "message"),
     [
-        ([("notes.txt", b"hello")], 422, "notes.txt is not a supported input"),
+        ([("notes.md", b"hello")], 422, "notes.md is not a supported input"),
+        ([("refs.doc", b"\xd0\xcf\x11\xe0")], 422, "refs.doc: .doc files cannot be read"),
+        ([("refs.rtf", b"{\\rtf1 x}")], 422, "refs.rtf: .rtf files cannot be read"),
         ([("plain.bst", b"ENTRY")], 422, "is a citation style, not an input"),
         ([("evil.zip", zip_bytes([("../../etc/x.bib", b"@misc{a}")]))], 422, "points outside the archive"),
         ([("abs.zip", zip_bytes([("/etc/x.bib", b"@misc{a}")]))], 422, "has an absolute path"),
         ([("figs.zip", zip_bytes([("a.png", b"x")]))], 422, "contains no .bib"),
         ([("broken.zip", b"PK not really")], 422, "is not a readable .zip archive"),
-        ([("", b"")], 422, "no files were uploaded"),
+        ([("", b"")], 422, "paste a reference list or add at least one file"),
     ],
 )
 def test_bad_uploads_show_the_form_again_with_the_reason(
@@ -241,7 +243,7 @@ def test_add_files_and_run_again(tmp_path: Path) -> None:
             files=[("files", ("x.docx", b"PK", "application/octet-stream"))],
             follow_redirects=False,
         )
-        assert bad.status_code == 422 and "The files were not added:" in bad.text
+        assert bad.status_code == 422 and "Nothing was added:" in bad.text
 
         again = world.client.post(
             f"/projects/{pid}/runs", data={"csrf_token": token, "offline": "1"}, follow_redirects=False

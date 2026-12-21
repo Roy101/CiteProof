@@ -91,8 +91,43 @@ __all__ = [
     "is_list_request",
     "parse_duration_s",
     "parse_retry_after",
+    "share_pacing_across_runs",
     "utc_day",
 ]
+
+
+class _Pacing:
+    """When a provider was last asked, until when it asked to be left alone, and the day its
+    budget was seen spent: the part of :class:`GateState` that a server shares across runs."""
+
+    __slots__ = ("blocked_until", "budget_spent_day", "last_list_start", "last_start")
+
+    def __init__(self) -> None:
+        self.last_start: float | None = None
+        self.last_list_start: float | None = None
+        self.blocked_until = -math.inf
+        self.budget_spent_day: str | None = None
+
+
+_shared_pacing: dict[str, _Pacing] | None = None
+_shared_lock = threading.Lock()
+
+
+def share_pacing_across_runs(on: bool = True) -> None:
+    """Make every later run of this process share each provider's pacing (minimum interval,
+    ``Retry-After`` blocks and a spent budget), so that a server many people use stays one
+    polite client of each registry. Off (the default), each run paces itself."""
+    global _shared_pacing
+    with _shared_lock:
+        _shared_pacing = {} if on else None
+
+
+def _pacing_for(provider: str) -> _Pacing:
+    with _shared_lock:
+        if _shared_pacing is None:
+            return _Pacing()
+        return _shared_pacing.setdefault(provider, _Pacing())
+
 
 #: (meaning, action) pairs this layer implements.
 SUPPORTED_HEADER_RULES: frozenset[tuple[str, str]] = frozenset(
@@ -208,11 +243,9 @@ class GateState:
         self.search_min_interval_s = (policy.min_interval_ms if base_search is None else base_search) / 1000.0
         self.max_concurrency = policy.max_concurrency
         self.in_flight = 0
-        self.last_start: float | None = None
-        self.last_list_start: float | None = None
-        self.blocked_until = -math.inf
-        #: The UTC day on which the provider budget was seen spent (None: not spent).
-        self.budget_spent_day: str | None = None
+        #: last starts, ``blocked_until`` and the day the budget was seen spent (None: not
+        #: spent); shared by the runs of a server (:func:`share_pacing_across_runs`)
+        self._pacing = _pacing_for(provider)
         #: The last price of a list request (``cost`` header rules), once one was seen.
         self.list_cost: float | None = None
         self.budget_checked_day: str | None = None
@@ -222,6 +255,38 @@ class GateState:
         # the run once too many did (see ``adapters.http.retry``).
         self.failed_requests: dict[bool, int] = {}
         self.tripped: dict[bool, UnavailableReason] = {}
+
+    @property
+    def last_start(self) -> float | None:
+        return self._pacing.last_start
+
+    @last_start.setter
+    def last_start(self, value: float | None) -> None:
+        self._pacing.last_start = value
+
+    @property
+    def last_list_start(self) -> float | None:
+        return self._pacing.last_list_start
+
+    @last_list_start.setter
+    def last_list_start(self, value: float | None) -> None:
+        self._pacing.last_list_start = value
+
+    @property
+    def blocked_until(self) -> float:
+        return self._pacing.blocked_until
+
+    @blocked_until.setter
+    def blocked_until(self, value: float) -> None:
+        self._pacing.blocked_until = value
+
+    @property
+    def budget_spent_day(self) -> str | None:
+        return self._pacing.budget_spent_day
+
+    @budget_spent_day.setter
+    def budget_spent_day(self, value: str | None) -> None:
+        self._pacing.budget_spent_day = value
 
     # The methods below must be called with ``cond`` held.
 

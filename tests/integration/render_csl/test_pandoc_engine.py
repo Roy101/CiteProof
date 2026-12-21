@@ -34,7 +34,7 @@ from tests.integration.render_csl.helpers import (
 
 engine_marks = [pytest.mark.integration, pytest.mark.sandbox, pytest.mark.pandoc]
 
-#: pandoc 3.9 output for the note 09 items (research note 09 section 5.3), label + text.
+#: pandoc 3.9 output for the docs/research/09 items (docs/research/09 section 5.3), label + text.
 NOTE_IEEE = (
     "[1] A. Vaswani et al., “Attention is all you need,” in Advances in Neural Information Processing "
     "Systems, Red Hook, NY: Curran Associates, Inc., 2017, pp. 5998–6008.",

@@ -6,7 +6,7 @@ parsed reference list, hyperref link merging rules.
 The body text (every line outside the reference section, display maths skipped) is joined per
 page with :func:`~citeproof.extract.pdf.joiner.join_lines`, so a citation broken across a line
 is found whole. Each citation keeps its page, the printed page label and the boxes of the
-words it covers (research note 08 section 2.8):
+words it covers (docs/research/08 section 2.8):
 
 * **Numeric.** ``[n]``, ``[n, m]``, ``[n–m]``, optionally with a locator (``[3, p. 5]``).
   Ranges are expanded (``[1–4]`` gives 1, 2, 3, 4). A group is a citation only when every

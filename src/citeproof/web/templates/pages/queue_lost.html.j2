@@ -1,0 +1,13 @@
+{#- A queued check the server does not know (most often: the server was restarted before the
+check started, and waiting checks are not kept across a restart). No context of its own. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title">
+<h1>This check did not start</h1>
+</div>
+<p>The server was restarted before your check started. Nothing was checked.</p>
+<p>Start it again: paste the list or add the files once more.</p>
+<p class="actions">{{ ui.button_link("Start a new check", "/") }}</p>
+{% endblock %}

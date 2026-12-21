@@ -38,15 +38,16 @@ def detectable_on_track(it: ScoredRef) -> bool:
     """EVALUATION.md section 6.3 for one track instance: the item is detectable by design (gold
     flag: a syntactically valid, unregistered DOI and at least two relevant search registries for
     its work kind), *and* (a) the rendered input of this track carries the DOI (IEEEtran and
-    some entry types in plainnat do not print it), *and* (c) on the bbl and pdf tracks the
-    record's title was read with ``high`` or ``exact`` confidence (the corpus has no per-track
+    some entry types in plainnat do not print it; on the paste track the generator's
+    ``doi_input``), *and* (c) on the bbl, pdf and paste tracks the record's title was read with
+    ``high`` or ``exact`` confidence (the corpus has no per-track
     extraction gold, so the confidence the parser reports for the input record is used; a
     reference the PDF path did not extract is not detectable)."""
     if not it.gold.get("detectable_by_design"):
         return False
     if it.doi_in_input is not True:
         return False
-    if it.track in ("bbl", "pdf"):
+    if it.track in ("bbl", "pdf", "paste", "docx"):
         return it.title_confidence in ("high", "exact")
     return True
 

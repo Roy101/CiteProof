@@ -1,0 +1,95 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Bosetti and Posch(2014)}]{bosetti2014ugdr}
+\bibinfo{author}{Bosetti, H.}, \bibinfo{author}{Posch, H.A.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{``What does dynamical systems theory teach us about fluids?}''
+\newblock \bibinfo{journal}{Communications in Theoretical Physics} \bibinfo{volume}{62}, \bibinfo{pages}{451--468}.
+\newblock \DOIprefix\doi{10.1088/0253-6102/62/4/03}.
+%Type = Article
+\bibitem[{{De Bastiani} and Hinterh{\"o}lzl(2020)}]{debastiani2020dec5}
+\bibinfo{author}{{De Bastiani}, C.}, \bibinfo{author}{Hinterh{\"o}lzl, R.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{On the syntax of object pronouns in old english and early middle english}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{5}.
+\newblock \DOIprefix\doi{10.5334/gjgl.890}.
+%Type = Inproceedings
+\bibitem[{Colgan et~al.(2013)Colgan, Emmanouilidou and Pindzola}]{colgan2013pq4q}
+\bibinfo{author}{Colgan, J.}, \bibinfo{author}{Emmanouilidou, A.}, \bibinfo{author}{Pindzola, M.S.}, \bibinfo{year}{}. (2013)
+\newblock \bibinfo{title}{Evidence for at-shape break-up pattern in the triple photoionization of li}.
+\newblock \bibinfo{journal}{Physical Review Letters} \bibinfo{volume}{110}, \bibinfo{pages}{063001}.
+\newblock \DOIprefix\doi{10.1103/physrevlett.110.063001}.
+%Type = Article
+\bibitem[{Ekstrand et~al.(2018)Ekstrand, Tian, Kazi, Mehrpouyan and Kluver}]{ekstrand2018cp5y}
+\bibinfo{author}{Ekstrand, M.D.}, \bibinfo{author}{Tian, M.}, \bibinfo{author}{Kazi, M.R.I.}, \bibinfo{author}{Mehrpouyan, H.}, \bibinfo{author}{Kluver, D.}, \bibinfo{year}{}. (2018)
+\newblock \bibinfo{title}{Exploring author gender in book rating and recommendation}, in: \bibinfo{booktitle}{Proceedings of the 12th ACM Conference on Recommender Systems}, \bibinfo{publisher}{ACM}. pp. \bibinfo{pages}{242--250}.
+\newblock \DOIprefix\doi{10.1145/3240323.3240373}.
+%Type = Article
+\bibitem[{Fechner(2005)}]{fechner2005xi3n}
+\bibinfo{author}{Fechner, W.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{On functions with the cauchy difference bounded by a functional. part {II}}.
+\newblock \bibinfo{journal}{International Journal of Mathematics and Mathematical Sciences} \bibinfo{volume}{2005}, \bibinfo{pages}{1889--1898}.
+\newblock \DOIprefix\doi{10.1155/ijmms.2005.1889}.
+%Type = Article
+\bibitem[{Issah and Smith(2020)}]{issah2020jdkh}
+\bibinfo{author}{Issah, S.A.}, \bibinfo{author}{Smith, P.W.}, \bibinfo{year}{}. (2020)
+\newblock \bibinfo{title}{Subject and non-subject ex-situ focus in dagbani}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{5}.
+\newblock \DOIprefix\doi{10.5334/gjgl.664}.
+%Type = Inproceedings
+\bibitem[{Li and Li(2025)}]{li2025apcb}
+\bibinfo{author}{Li, W.}, \bibinfo{author}{Li, Y.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Process reward model with q-value rankings}, in: \bibinfo{booktitle}{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}.
+%Type = Inproceedings
+\bibitem[{Li et~al.(2021)Li, Pontes and Lucey}]{li2021zcvs}
+\bibinfo{author}{Li, X.}, \bibinfo{author}{Pontes, J.K.}, \bibinfo{author}{Lucey, S.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Neural scene flow prior}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pp. \bibinfo{pages}{7838-7851}.
+%Type = Article
+\bibitem[{Lu et~al.(2012)Lu, Koike, Yang, Hu, Xu, Rasmy, Kuria and Tamagawa}]{lu2012zg23}
+\bibinfo{author}{Lu, H.}, \bibinfo{author}{Koike, T.}, \bibinfo{author}{Yang, K.}, \bibinfo{author}{Hu, Z.}, \bibinfo{author}{Xu, X.}, \bibinfo{author}{Rasmy, M.}, \bibinfo{author}{Kuria, D.}, \bibinfo{author}{Tamagawa, K.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Improving land surface soil moisture and energy flux simulations over the tibetan plateau by the assimilation of the microwave remote sensing data and the {GCM} output into a land surface model}.
+\newblock \bibinfo{journal}{International Journal of Applied Earth Observation and Geoinformation} \bibinfo{volume}{17}, \bibinfo{pages}{43--54}.
+\newblock \DOIprefix\doi{10.1016/j.jag.2011.09.006}.
+%Type = Inproceedings
+\bibitem[{Manzano et~al.(2024)Manzano, Gu{\'e}gan, {Le Breton}, Devigne and Babel}]{manzano2024gdow}
+\bibinfo{author}{Manzano, M.}, \bibinfo{author}{Gu{\'e}gan, S.}, \bibinfo{author}{{Le Breton}, R.}, \bibinfo{author}{Devigne, L.}, \bibinfo{author}{Babel, M.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Force-triggered Control Design for User Intent-driven Assistive Upper-limb Robots}, in: \bibinfo{booktitle}{2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{135--140}.
+\newblock \DOIprefix\doi{10.1109/iros58592.2024.10801685}.
+%Type = Inproceedings
+\bibitem[{Martin et~al.(2007)Martin, Wright and Sheppard}]{martin2007qrg7}
+\bibinfo{author}{Martin, S.R.}, \bibinfo{author}{Wright, S.E.}, \bibinfo{author}{Sheppard, J.W.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Offline and online evolutionary bi-directional {RRT} algorithms for efficient re-planning in dynamic environments}, in: \bibinfo{booktitle}{2007 IEEE International Conference on Automation Science and Engineering}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{1131--1136}.
+\newblock \DOIprefix\doi{10.1109/coase.2007.4341761}.
+%Type = Article
+\bibitem[{RAJABOV(2018)}]{rajabov2018o4qa}
+\bibinfo{author}{RAJABOV, B.A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Zonal and associated functions on so{\ensuremath{_0}} (p , q) groups}.
+\newblock \bibinfo{journal}{TWMS Journal of Applied and Engineering Mathematics} , \bibinfo{pages}{1--12}\DOIprefix\doi{10.26837/jaem.377600}.
+%Type = Article
+\bibitem[{Ribeiro and Giannakis(2006)}]{ribeiro2006wih7}
+\bibinfo{author}{Ribeiro, A.}, \bibinfo{author}{Giannakis, G.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{``Bandwidth-constrained distributed estimation for wireless sensor networks-part {II}: unknown probability density function}.''
+\newblock \bibinfo{journal}{IEEE Transactions on Signal Processing} \bibinfo{volume}{54}, \bibinfo{pages}{2784--2796}.
+\newblock \DOIprefix\doi{10.1109/tsp.2006.874366}.
+%Type = Inproceedings
+\bibitem[{Sethuraman and Fekri(2025)}]{sethuraman2025liqs}
+\bibinfo{author}{Sethuraman, M.G.}, \bibinfo{author}{Fekri, F.}, \bibinfo{year}{2025},
+\newblock \bibinfo{title}{Differentiable cyclic causal discovery under unmeasured confounders}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}.
+%Type = Article
+\bibitem[{Simionovski et~al.(2015)Simionovski, Vaz, Gon{\c{c}}alez and Wirth}]{simionovski2015okoq}
+\bibinfo{author}{Simionovski, A.}, \bibinfo{author}{Vaz, R.G.}, \bibinfo{author}{Gon{\c{c}}alez, O.L.}, \bibinfo{author}{Wirth, G.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Impact of total ionizing dose on bulk built-in current sensors with dynamic storage cell}.
+\newblock \bibinfo{journal}{Journal of Electronic Testing} \bibinfo{volume}{31}, \bibinfo{pages}{411--417}.
+\newblock \DOIprefix\doi{10.1007/s10836-015-5537-1}.
+
+\end{thebibliography}

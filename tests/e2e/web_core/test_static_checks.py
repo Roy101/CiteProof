@@ -178,7 +178,7 @@ def test_app_css_shapes_and_motion() -> None:
 
 # ----------------------------------------------------------------------------- mounting and filters
 def test_web_modules_are_mounted_from_a_fixed_tuple() -> None:
-    assert app_module.WEB_MODULES == ("views", "views_review", "views_more")
+    assert app_module.WEB_MODULES == ("views", "views_review", "views_more", "views_workspace")
 
 
 def test_display_path_and_filesize() -> None:

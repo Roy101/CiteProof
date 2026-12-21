@@ -14,7 +14,7 @@ rules:
     message: "'${key}' was identified, but identity-relevant metadata differs from the registry record."
     conditions:
       equals: {ref: entry.verdict, value: METADATA_MISMATCH}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [verdict]
     precision: high
@@ -37,7 +37,7 @@ rules:
     required_evidence:
       - {source: any, fields: [title]}
     correction_policy: {mode: suggest, field: title, from_ref: evidence.best.title}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [title]
     precision: high
@@ -61,7 +61,7 @@ rules:
     required_evidence:
       - {source: any, fields: [author_families]}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [authors]
     precision: high
@@ -85,7 +85,7 @@ rules:
     required_evidence:
       - {source: any, fields: [year]}
     correction_policy: {mode: suggest, field: year, from_ref: evidence.best.year}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.1.0"
     tags: [dates]
     precision: high
@@ -105,7 +105,7 @@ rules:
     required_evidence:
       - {source: any, fields: [container_title]}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [venue, abbreviations]
     precision: high
@@ -126,7 +126,7 @@ rules:
     required_evidence:
       - {source: any, fields: [volume]}
     correction_policy: {mode: autofix, field: volume, from_ref: evidence.best.volume, basis: identifier_lookup}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [volume]
     precision: very-high
@@ -153,7 +153,7 @@ rules:
     required_evidence:
       - {source: any, fields: [doi]}
     correction_policy: {mode: suggest, field: doi, from_ref: evidence.best.doi}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.1.0"
     tags: [doi, completeness]
     precision: high
@@ -175,7 +175,7 @@ rules:
     required_evidence:
       - {source: any, fields: [work_kind]}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [types]
     precision: medium
@@ -189,7 +189,7 @@ rules:
     message: "year ${original} of '${key}' is later than the reference date of this run."
     conditions:
       compare: {ref: entry.year, op: gt, other: ctx.as_of_year}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [dates]
     precision: very-high
@@ -210,7 +210,7 @@ rules:
     required_evidence:
       - {source: any, fields: [container_title]}
     correction_policy: {mode: suggest, field: journal, from_ref: evidence.best.container_title}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [venue]
     precision: high
@@ -231,7 +231,7 @@ rules:
     required_evidence:
       - {source: any, fields: [container_title]}
     correction_policy: {mode: suggest, field: booktitle, from_ref: evidence.best.container_title}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [venue]
     precision: high
@@ -252,7 +252,7 @@ rules:
     required_evidence:
       - {source: any, fields: [issue]}
     correction_policy: {mode: autofix, field: number, from_ref: evidence.best.issue, basis: identifier_lookup}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [issue]
     precision: very-high
@@ -275,7 +275,7 @@ rules:
     required_evidence:
       - {source: any, fields: [pages]}
     correction_policy: {mode: autofix, field: pages, from_ref: evidence.best.pages, basis: identifier_lookup}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [pages]
     precision: very-high
@@ -298,7 +298,7 @@ rules:
     required_evidence:
       - {source: any, fields: [author_families]}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [authors]
     precision: high
@@ -319,7 +319,7 @@ rules:
     required_evidence:
       - {source: any, fields: [publisher]}
     correction_policy: {mode: suggest, field: publisher, from_ref: evidence.best.publisher}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [publisher]
     precision: medium

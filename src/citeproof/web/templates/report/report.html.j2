@@ -16,6 +16,7 @@ evidence_base (None in the static file). -#}
 <h1>{{ view.title }}</h1>
 <p class="muted">Result <span class="mono hash">{{ manifest.result_hash }}</span></p>
 {% include "report/_summary.html.j2" %}
+{% include "report/_reference_list.html.j2" %}
 {% include "report/_references.html.j2" %}
 {% include "report/_issues.html.j2" %}
 {% include "report/_corrections.html.j2" %}

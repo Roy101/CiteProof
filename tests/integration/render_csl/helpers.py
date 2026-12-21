@@ -46,7 +46,7 @@ STYLES: tuple[str, ...] = (
     "springer-lecture-notes-in-computer-science",
 )
 
-#: Citation order of research note 09 (section 2.4 / 5.1).
+#: Citation order of docs/research/09 (section 2.4 / 5.1).
 KEYS: tuple[str, ...] = ("vaswani2017", "goedel2020", "knuth1984")
 
 
@@ -158,7 +158,7 @@ def golden_view(result: RenderResult) -> str:
 
 
 def seed_probe() -> bytes:
-    """Both engines' renderings of the note 09 items (all 12 styles), for seed-independence runs."""
+    """Both engines' renderings of the docs/research/09 items (all 12 styles), for seed-independence runs."""
     import tempfile
 
     from citeproof.model.base import canonical_dumps

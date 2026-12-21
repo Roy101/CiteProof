@@ -1,0 +1,20 @@
+van den Brink H, Doubal FN, Duering M. Advanced MRI in cerebral small vessel disease. Int J Stroke Off J Int Stroke Soc. 2023;18(1):28–35.
+Chojdak-Łukasiewicz J, Dziadkowiak E, Zimny A, Paradowski B. Cerebral small vessel disease: a review. Adv Clin Exp Med Off Organ Wroclaw Med Univ. 2021;30(3):349–56.
+Bhuiyan MIH, Habib K, Sultan MT, et al. SPAK inhibitor ZT-1a attenuates reactive astrogliosis and oligodendrocyte degeneration in a mouse model of vascular dementia. CNS Neurosci Ther. 2024;30(3):e14654.
+Rajeev V, Chai YL, Poh L, et al. Chronic cerebral hypoperfusion: a critical feature in unravelling the etiology of vascular cognitive impairment. Acta Neuropathol Commun. 2023;11(1):93.
+Bhatia P, Kaur G, Singh N. Ozagrel a thromboxane A2 synthase inhibitor extenuates endothelial dysfunction, oxidative stress and neuroinflammation in rat model of bilateral common carotid artery occlusion induced vascular dementia. Vascul Pharmacol. 2021;137:106827.
+Li L, He G, Shi M, et al. Edaravone dexborneol ameliorates cognitive impairment by regulating the NF-κB pathway through AHR and promoting microglial polarization towards the M2 phenotype in mice with bilateral carotid artery stenosis (BCAS). Eur J Pharmacol. 2023;957:176036.
+Ishikawa H, Shindo A, Mizutani A, Tomimoto H, Lo EH, Arai K. A brief overview of a mouse model of cerebral hypoperfusion by bilateral carotid artery stenosis. J Cereb Blood Flow Metabol Off J Int Soc Cereb Blood Flow Metab. 2023;43(2suppl):18–36.
+Khoshneviszadeh M, Henneicke S, Pirici D, et al. Microvascular damage, neuroinflammation and extracellular matrix remodeling in Col18a1 knockout mice as a model for early cerebral small vessel disease. Matrix Biol J Int Soc Matrix Biol. 2024;128:39–64.
+Hainsworth AH, Markus HS, Schneider JA. Cerebral small vessel disease, hypertension, and vascular contributions to cognitive impairment and dementia. Hypertens (Dallas Tex : 1979). 2024;81(1):75–86.
+Carlsson R, Enström A, Paul G. Molecular regulation of the response of brain pericytes to hypoxia. Int J Mol Sci. 2023;24(6):5671.
+Roth M, Enström A, Aghabeick C, Carlsson R, Genové G, Paul G. Parenchymal pericytes are not the major contributor of extracellular matrix in the fibrotic scar after stroke in male mice. J Neurosci Res. 2020;98(5):826–42.
+Yang AC, Vest RT, Kern F, et al. A human brain vascular atlas reveals diverse mediators of Alzheimer’s risk. Nature. 2022;603(7903):885–92.
+Dias DO, Kalkitsas J, Kelahmetoglu Y, et al. Pericyte-derived fibrotic scarring is conserved across diverse central nervous system lesions. Nat Commun. 2021;12(1):5501.
+Nakamura K, Ago T. Pericyte-mediated molecular mechanisms underlying tissue repair and functional recovery after ischemic stroke. J Atheroscler Thromb. 2023;30(9):1085–94.
+Zhong Y, Wei B, Wang W, et al. Single-cell RNA-Sequencing identifies bone marrow-derived progenitor cells as a main source of Extracellular Matrix-Producing cells across multiple organ-based Fibrotic diseases. Int J Biol Sci. 2024;20(13):5027–42.
+Holl D, Göritz C. Decoding fibrosis in the human central nervous system. Am J Physiol Cell Physiol. 2023;325(6):C1415–20.
+Rentsch NH, Rust R. Scary’ pericytes: the fibrotic scar in brain and spinal cord lesions. Trends Neurosci. 2022;45(1):6–7.
+Bucki R, Iwamoto DV, Shi X, et al. Extracellular vimentin is sufficient to promote cell attachment, spreading, and motility by a mechanism involving N-acetyl glucosamine-containing structures. J Biol Chem. 2023;299(8):104963.
+O’Reilly S. Interleukin-11 and its eminent role in tissue fibrosis: a possible therapeutic target. Clin Exp Immunol. 2023;214(2):154–61.
+Song T, Gu Y, Hui W, Yang X, Liu Y, Chen X. Oxygen-glucose deprivation promoted fibroblast senescence and collagen expression via IL11. Int J Mol Sci. 2022;23(20):12090.

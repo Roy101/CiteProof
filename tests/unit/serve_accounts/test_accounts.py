@@ -501,3 +501,48 @@ def test_tenancy_needs_a_mode_with_tenants(tmp_path: Path, base: LocalServices) 
         Tenancy(mode=TenancyMode.SINGLE, base=base, workspace=tmp_path)
     with pytest.raises(ValueError):
         Tenancy(mode=TenancyMode.ACCOUNTS, base=base, workspace=tmp_path)
+
+
+# ----------------------------------------------------------------------------- expiry in hours
+def test_expiry_in_hours(tmp_path: Path) -> None:
+    root = tmp_path / SESSIONS_DIR
+    stale, fresh = root / ("e" * 32), root / ("f" * 32)
+    for folder, age in ((stale, timedelta(hours=2, seconds=1)), (fresh, timedelta(hours=1, minutes=59))):
+        folder.mkdir(parents=True)
+        assert touch_session(folder, NOW - age, every=timedelta(0))
+    folders = list(session_folders(tmp_path))
+    assert [f.path.name for f in expired(folders, NOW, lifetime=timedelta(hours=2))] == ["e" * 32]
+    assert expired(folders, NOW, 1) == ()  # days still work
+    with pytest.raises(UsageError):
+        expired(folders, NOW)
+
+
+def test_a_closing_workspace_takes_no_new_check() -> None:
+    services = LocalServices.open(roots=(), workspace=None, env=RunEnvironment())
+    worker = services.worker
+    env = RunEnvironment(queue_owner="s-closing", queue_limit=MAX_PENDING_RUNS)
+    try:
+        with worker.closing("s-closing"):
+            assert "s-closing" not in worker.busy_owners()
+            with pytest.raises(QueueFullError, match="being deleted"), worker.reserve(env):
+                pass
+        with worker.reserve(env):
+            assert "s-closing" in worker.busy_owners()
+            # a place held for a check counts as a check: the workspace stays
+            with pytest.raises(UsageError, match="still waiting or running"), worker.closing("s-closing"):
+                pass
+        job = QueuedRun(ticket="t1", project_id="p" * 16, position=1, owner="s-closing", future=Future())
+        worker._tickets["t1"] = job
+        with pytest.raises(UsageError, match="still waiting or running"), worker.closing("s-closing"):
+            pass
+        assert job.future is not None
+        job.future.set_result(None)
+        with worker.closing("s-closing"):
+            pass
+        # a workspace that was kept (the block did not delete it) keeps its finished checks
+        assert "t1" in worker._tickets
+        with worker.closing("s-closing") as closing:
+            closing.deleted = True
+        assert "t1" not in worker._tickets  # finished checks are forgotten with the workspace
+    finally:
+        services.close()

@@ -1,0 +1,116 @@
+{
+ "additionalProperties": false,
+ "description": "One ``citeproof`` run: the input files (relative path -> SHA-256) and the case facts.",
+ "properties": {
+  "case_id": {
+   "minLength": 1,
+   "title": "Case Id",
+   "type": "string"
+  },
+  "controls": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Controls",
+   "type": "array"
+  },
+  "entries": {
+   "minimum": 0,
+   "title": "Entries",
+   "type": "integer"
+  },
+  "generator": {
+   "minLength": 1,
+   "title": "Generator",
+   "type": "string"
+  },
+  "inputs": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Inputs",
+   "type": "object"
+  },
+  "pdf": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "file name of the compiled PDF in the release deposit",
+   "title": "Pdf"
+  },
+  "seed": {
+   "title": "Seed",
+   "type": "integer"
+  },
+  "split": {
+   "enum": [
+    "dev",
+    "validation",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "style": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Style"
+  },
+  "suite": {
+   "enum": [
+    "G",
+    "F",
+    "C",
+    "W",
+    "H",
+    "D",
+    "E",
+    "S",
+    "K",
+    "X"
+   ],
+   "title": "Suite",
+   "type": "string"
+  },
+  "tracks": {
+   "items": {
+    "enum": [
+     "bib",
+     "bbl",
+     "pdf",
+     "tex"
+    ],
+    "type": "string"
+   },
+   "minItems": 1,
+   "title": "Tracks",
+   "type": "array"
+  }
+ },
+ "required": [
+  "case_id",
+  "suite",
+  "split",
+  "tracks",
+  "inputs",
+  "entries",
+  "generator",
+  "seed"
+ ],
+ "title": "GoldCase",
+ "type": "object"
+}

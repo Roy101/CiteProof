@@ -1,6 +1,6 @@
 # Unicode look-alike characters (dashes, quotes, full-width forms) are the subject matter here.
 # ruff: noqa: RUF001
-"""Unit tests for ``core.compare.tokendiff`` (research note 09 section 4.5)."""
+"""Unit tests for ``core.compare.tokendiff`` (docs/research/09 section 4.5)."""
 
 from __future__ import annotations
 
@@ -15,13 +15,13 @@ from citeproof.core.compare.tokendiff import (
     tokens,
 )
 
-# IEEEtran rendering of vaswani2017 (note 09 section 4.4)
+# IEEEtran rendering of vaswani2017 (docs/research/09 section 4.4)
 VASWANI = (
     "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, "
     "“Attention is all you need,” Advances in Neural Information Processing Systems, vol. 30, "
     "pp. 5998–6008, 2017."
 )
-# The same reference with a dropped author and a transposed page number (note 09 section 4.5)
+# The same reference with a dropped author and a transposed page number (docs/research/09 section 4.5)
 INJECTED = (
     "A. Vaswani, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, "
     "“Attention is all you need,” Advances in Neural Information Processing Systems, vol. 30, "

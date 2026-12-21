@@ -10,6 +10,7 @@ from citeproof.adapters.clock import FakeClock
 from citeproof.adapters.pdf import pdfium as pdfium_reader
 from citeproof.adapters.pdf import plumber
 from citeproof.adapters.pdf.plumber import PdfReadLimits, read_pdf
+from citeproof.adapters.run_guard import guarded
 from citeproof.core.diagnostics import render
 from citeproof.extract.pdf.raw import LinkKind, PageStatus, PdfStatus, RawPdf
 from tests.integration.pdf_adapters.corpus_support import FIXTURES
@@ -413,3 +414,62 @@ def test_reading_is_deterministic_in_process() -> None:
     assert [d.name for d in first.destinations] == ["a", "b"]
     for _ in range(3):
         assert read_pdf(data).canonical_json() == first.canonical_json()
+
+
+# -- a server many people use ------------------------------------------------------------------
+
+
+def _shared_stream_pdf(pages: int) -> bytes:
+    """A PDF whose pages all draw one and the same content stream."""
+    stream = b"BT /F1 12 Tf 72 700 Td (Shared page) Tj ET"
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids ["
+        + " ".join(f"{5 + i} 0 R" for i in range(pages)).encode()
+        + b"] /Count "
+        + str(pages).encode()
+        + b" >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    objs += [
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 3 0 R "
+        b"/Resources << /Font << /F1 4 0 R >> >> >>"
+    ] * pages
+    pdf = bytearray(b"%PDF-1.7\n")
+    offsets = []
+    for i, obj in enumerate(objs):
+        offsets.append(len(pdf))
+        pdf += f"{i + 1} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(pdf)
+    pdf += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
+    pdf += b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    pdf += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(pdf)
+
+
+def test_a_check_on_a_shared_server_has_one_pdf_budget() -> None:
+    with guarded(lambda: False, pdf_seconds=0.0):
+        raw = read_pdf(_three_pages())
+    assert [p.status for p in raw.pages] == [PageStatus.TIME_BUDGET_EXCEEDED] * 3
+    with guarded(lambda: False, pdf_seconds=600.0):
+        assert [p.status for p in read_pdf(_three_pages()).pages] == [PageStatus.OK] * 3
+
+
+def test_pages_sharing_slow_content_are_read_once_on_a_shared_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FakeClock(datetime(2026, 12, 12, tzinfo=UTC))
+    original = plumber._interpret
+
+    def slow(*args: object, **kwargs: object) -> list[bool]:
+        done = original(*args, **kwargs)  # type: ignore[arg-type]
+        clock.sleep(30.0)  # just over half the page budget below
+        return done
+
+    monkeypatch.setattr(plumber, "_interpret", slow)
+    data = _shared_stream_pdf(3)
+    limits = PdfReadLimits(page_time_budget_s=50.0)
+    # the command line reads every page (no shared server)
+    assert [p.status for p in read_pdf(data, limits=limits, clock=clock).pages] == [PageStatus.OK] * 3
+    with guarded(lambda: False):
+        raw = read_pdf(data, limits=limits, clock=clock)
+    assert [p.status for p in raw.pages] == [PageStatus.OK] + [PageStatus.TIME_BUDGET_EXCEEDED] * 2

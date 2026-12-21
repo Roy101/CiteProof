@@ -24,7 +24,8 @@ __all__ = ["VERIFY_HELP", "register", "verify"]
 
 VERIFY_HELP: Final = """Verify each reference against the registries and grade it.
 
-INPUTS are .bib, .tex, .aux, .bcf, .bbl or .pdf files, or folders that contain them.
+INPUTS are .bib, .tex, .aux, .bcf, .bbl or .pdf files, or folders that contain them, or a
+reference list (.txt, .docx, .odt, or - for standard input).
 
 \\b
 Examples:

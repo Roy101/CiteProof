@@ -1,0 +1,214 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahyad and Becker(2020)]{ahyad2020fp2r}
+Honaida Ahyad and Michael Becker.
+\newblock Vowel unpredictability in hijazi arabic.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.814}.
+
+\bibitem[Barros et~al.(2014)Barros, Sinkovits, and Luijten]{barros2014paw7}
+Kipton Barros, Daniel Sinkovits, and Erik Luijten.
+\newblock Efficient and accurate simulation of dynamic dielectric objects.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 064903, 2014.
+\newblock \doi{10.1063/1.4863451}.
+
+\bibitem[Belle and Juba(2019)]{belle2019dttl}
+Vaishak Belle and Brendan Juba.
+\newblock Implicitly learning to reason in first-order logic, 2019.
+
+\bibitem[Bos(2013)]{bos20136wo2}
+Wouter Van~Den Bos.
+\newblock Probabilistic learning task data, 2013.
+
+\bibitem[Bozzon et~al.(2012)Bozzon, Brambilla, Ceri, and Mauri]{bozzon2012m52c}
+Alessandro Bozzon, Marco Brambilla, Stefano Ceri, and Andrea Mauri.
+\newblock Extending search to crowds: A model-driven approach.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 207--222. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642342127.
+\newblock \doi{10.1007/978-3-642-34213-4_14}.
+
+\bibitem[Corrales et~al.(2018)Corrales, Izquierdo-Lahuerta, and Medina-G{\'o}mez]{corrales20186g3d}
+Patricia Corrales, Adriana Izquierdo-Lahuerta, and Gema Medina-G{\'o}mez.
+\newblock Elucidating the beneficial role of {PPAR} agonists in cardiac diseases.
+\newblock \emph{International Journal of Molecular Sciences}, 19\penalty0 (11):\penalty0 3464, 2018.
+
+\bibitem[Corton et~al.(2017)Corton, Peters, and Klaunig]{corton2017ysbz}
+J.~Christopher Corton, Jeffrey~M. Peters, and James~E. Klaunig.
+\newblock The ppar{\ensuremath{\alpha}}-dependent rodent liver tumor response is not relevant to humans: addressing dakota, 2017.
+
+\bibitem[Cruz-Camacho et~al.(2023)Cruz-Camacho, Amer, Kopsaftopoulos, and Varela]{cruzcamacho2023sqoz}
+Elkin Cruz-Camacho, Ahmad Amer, Fotis Kopsaftopoulos, and Carlos~A. Varela.
+\newblock Formal safety envelopes for provably accurate state classification by data-driven flight models.
+\newblock \emph{Journal of Aerospace Information Systems}, 20\penalty0 (1):\penalty0 3--16, 2023.
+\newblock \doi{10.2514/1.i011150}.
+
+\bibitem[Derman et~al.(2021)Derman, Dalal, and Mannor]{derman2021q7dz}
+Esther Derman, Gal Dalal, and Shie Mannor.
+\newblock Acting in delayed environments with non-stationary markov policies, 2021.
+
+\bibitem[Dong et~al.(2022)Dong, Zhang, Li, and Chen]{dong2022p4do}
+Zehao Dong, Muhan Zhang, Fuhai Li, and Yixin Chen.
+\newblock {PACE}: A parallelizable computation encoder for directed acyclic graphs, 2022.
+
+\bibitem[Ekstrand and {G{\'o}mez-P{\'e}rez Jos{\'e} Manuel}(2024)]{ekstrand2024mpyp}
+Michael~D. Ekstrand and {G{\'o}mez-P{\'e}rez Jos{\'e} Manuel}.
+\newblock Statistical disclosure limitation for the resource public key infrastructure ({RPKI}).
+\newblock In \emph{Proceedings of the 2024 USENIX Annual Technical Conference, USENIX ATC 2024, Santa Clara, CA, USA, July 10-12, 2024}, pages 142--152, 2024.
+
+\bibitem[Garellek(2015)]{garellek2015up2o}
+Marc Garellek.
+\newblock Phonetics and phonology of schwa insertion in central yiddish.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2015.
+\newblock \doi{10.5334/gjgl.1141}.
+
+\bibitem[Gast et~al.(2024)Gast, Czerny, Juffinger, Rauscher, Franza, and Gruss]{gast20244hcg}
+Stefan Gast, Roland Czerny, Jonas Juffinger, Fabian Rauscher, Simone Franza, and Daniel Gruss.
+\newblock {SnailLoad}: Exploiting remote network latency measurements without {JavaScript}.
+\newblock In \emph{33rd USENIX Security Symposium, USENIX Security 2024, Philadelphia, PA, USA, August 14-16, 2024}, 2024.
+
+\bibitem[Guidobaldi et~al.(2014)Guidobaldi, Jeyaram, Berdakin, Moshchalkov, Condat, Marconi, Giojalas, and Silhanek]{guidobaldi2014vm3q}
+A.~Guidobaldi, Y.~Jeyaram, I.~Berdakin, V.~V. Moshchalkov, C.~A. Condat, V.~I. Marconi, L.~Giojalas, and A.~V. Silhanek.
+\newblock Geometrical guidance and trapping transition of human sperm cells.
+\newblock \emph{Physical Review E}, 89\penalty0 (3):\penalty0 032720, 2014.
+\newblock \doi{10.1103/physreve.89.032720}.
+
+\bibitem[Hammer et~al.(2022)Hammer, P{\"o}tz, and Arnold]{hammer20223gpu}
+Ren{\'e} Hammer, Walter P{\"o}tz, and Anton Arnold.
+\newblock Corrigendum to {\textquotedblleft}single-cone real-space finite difference scheme for the time-dependent dirac equation{\textquotedblright} [j. comput. phys. 265 (2014) 50{\textendash}70].
+\newblock \emph{Journal of Computational Physics}, 457:\penalty0 111118, 2022.
+\newblock \doi{10.1016/j.jcp.2022.111118}.
+
+\bibitem[Hesterberg et~al.(2018)Hesterberg, Cleveland, and Epling-Burnette]{hesterberg2018erye}
+Rebecca Hesterberg, John Cleveland, and Pearlie Epling-Burnette.
+\newblock Role of polyamines in immune cell functions.
+\newblock \emph{Medical Sciences}, 6\penalty0 (1), 2018.
+\newblock \doi{10.3390/medsci6010022}.
+
+\bibitem[Kamrin and Bouchbinder(2014)]{kamrin2014qtfh}
+Ken Kamrin and Eran Bouchbinder.
+\newblock Two-temperature continuum thermomechanics of deforming amorphous solids.
+\newblock \emph{Journal of the Mechanics and Physics of Solids}, 73:\penalty0 269--288, 2014.
+\newblock \doi{10.1016/j.jmps.2014.09.009}.
+
+\bibitem[Komacek and Showman(2016)]{komacek2016xket}
+Thaddeus~D. Komacek and Adam~P. Showman.
+\newblock {ATMOSPHERIC} {CIRCULATION} {OF} {HOT} {JUPITERS}: {DAYSIDE}{\textendash}{NIGHTSIDE} {TEMPERATURE} {DIFFERENCES}.
+\newblock \emph{The Astrophysical Journal}, 821\penalty0 (1):\penalty0 16, 2016.
+\newblock \doi{10.3847/0004-637x/821/1/16}.
+
+\bibitem[Lall(2020)]{lall2020pq5q}
+Marie Lall.
+\newblock \emph{Myanmar{\textquoteright}s Education Reforms A pathway to social justice?}
+\newblock UCL Press, 2020.
+\newblock ISBN 9781787353695.
+\newblock \doi{10.14324/111.9781787353695}.
+
+\bibitem[{LHCb Collaboration} et~al.(2019){LHCb Collaboration}, Aaij, Beteta, Adeva, Adinolfi, Aidala, Ajaltouni, Akar, Albicocco, Albrecht, et~al.]{lhcbcollaboration2019ybtv}
+{LHCb Collaboration}, R.~Aaij, C.~Abell{\'a}n Beteta, B.~Adeva, M.~Adinolfi, C.~A. Aidala, Z.~Ajaltouni, S.~Akar, P.~Albicocco, J.~Albrecht, et~al.
+\newblock Search for the rare decay \$\$b \textasciicircum{}+ !rightarrow mu \textasciicircum{}+ mu \textasciicircum{}- mu \textasciicircum{}+ upnu \_mu \$\$.
+\newblock \emph{The European Physical Journal C}, 79\penalty0 (8):\penalty0 675, 2019.
+\newblock \doi{10.1140/epjc/s10052-019--
+7112-x}.
+
+\bibitem[Luo et~al.(2024)Luo, Abdelaziz, M{\'e}ndez, and Rzayev]{luo2024owwz}
+Weizhou Luo, Mark Abdelaziz, Juli{\'a}n M{\'e}ndez, and Rufat Rzayev.
+\newblock Between pages and reality: Exploring a book metaphor for unfolding data-driven storytelling in immersive environments.
+\newblock In \emph{2024 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)}, pages 333--334. IEEE, 2024.
+\newblock \doi{10.1109/ismar-adjunct64951.2024.00077}.
+
+\bibitem[Ma et~al.(2022)Ma, Huang, and Xu]{ma2022yovs}
+Chunwei Ma, Ziyun Huang, and Jinhui Xu.
+\newblock Few-shot learning via dirichlet tessellation ensemble.
+\newblock In \emph{The Tenth International Conference on Learning Representations, ICLR 2022, Virtual Event, April 25-29, 2022}, 2022.
+
+\bibitem[McCarthy et~al.(2023)McCarthy, Li-Baboud, Brule, and Meldorf]{mccarthy2023crax}
+James McCarthy, Ya-Shian Li-Baboud, Joseph Brule, and Karri Meldorf.
+\newblock Foundational {PNT} profile :: applying the cybersecurity framework for the responsible use of positioning, navigation, and timing ({PNT}) services.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 2023.
+
+\bibitem[moroni et~al.(2019)moroni, Ramapriyan, Peng, Hobbs, Goldstein, Downs, Wolfe, Shie, Merchant, Bourassa, et~al.]{moroni2019zrff}
+david~f. moroni, Hampapuram Ramapriyan, Ge~Peng, Jonathan Hobbs, Justin Goldstein, Robert Downs, Robert Wolfe, Chung-Lin Shie, Christopher~J Merchant, Mark Bourassa, et~al.
+\newblock Understanding the various perspectives of earth science observational data uncertainty.
+\newblock Technical report, ESIP, 2019.
+
+\bibitem[Mount(2004)]{mount2004rxts}
+David~W. Mount.
+\newblock \emph{Bioinformatics - sequence and genome analysis (2. ed.)}.
+\newblock Cold Spring Harbor Laboratory Press, 2004.
+\newblock ISBN 978-0-87969-687-0.
+
+\bibitem[{Mousavi Jazi} et~al.(2015){Mousavi Jazi}, {Sadeghi Pour Rodsari}, and Mirmiran]{mousavijazi2015bude}
+M~{Mousavi Jazi}, H~R {Sadeghi Pour Rodsari}, and F~Mirmiran.
+\newblock Level of oxidative stress markers in peri-implant crevicular fluid and their correlation with clinical parameters.
+\newblock \emph{Journal of dentistry (Tehran, Iran)}, 12:\penalty0 340--346, 2015.
+
+\bibitem[Nabhan et~al.(2018)Nabhan, Parsad, Mato, and Feinberg]{nabhan2018fzer}
+Chadi Nabhan, Sandeep Parsad, Anthony~R. Mato, and Bruce~A. Feinberg.
+\newblock Biosimilars in oncology in the united states: A review.
+\newblock \emph{JAMA Oncology}, 4:\penalty0 241--7, 2018.
+\newblock \doi{10.1001/jamaoncol.2017.2004}.
+
+\bibitem[Panahi et~al.(2017)Panahi, Dubhashi, Johansson, and Bhattacharyya]{panahi2017otxu}
+Ashkan Panahi, Devdatt~P. Dubhashi, Fredrik~D. Johansson, and Chiranjib Bhattacharyya.
+\newblock Clustering by sum of norms: Stochastic incremental algorithm, convergence and cluster recovery.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine Learning, ICML 2017, Sydney, NSW, Australia, 6-11 August 2017}, pages 2769--2777, 2017.
+
+\bibitem[{Parker, DanMichael ShvartsmanJulie Van DykeLinda EscobarVicen{\c{c}} TorrensTeresa Parodi}(2017)]{parkerdanmichaelshva20175hsz}
+{Parker, DanMichael ShvartsmanJulie Van DykeLinda EscobarVicen{\c{c}} TorrensTeresa Parodi}.
+\newblock \emph{Language Processing and Disorders}.
+\newblock 2017.
+
+\bibitem[Pauly et~al.(2011)Pauly, Fritz, et~al.]{pauly2011bp2c}
+Katherine Pauly, Kymberly Fritz, et~al.
+\newblock Insulin-like growth factor 1 and transforming growth factor-{\ensuremath{\beta}} stimulate cystine/glutamate exchange activity in dental pulp cells.
+\newblock \emph{Journal of Endodontics}, 37\penalty0 (7):\penalty0 943--947, 2011.
+\newblock \doi{10.1016/j.joen.2011.03.031}.
+
+\bibitem[RAJABOV(2019)]{rajabov2019tzq5}
+Bala~Ali RAJABOV.
+\newblock Equilibrium time-correlation functions of the long-range interacting fermi{\textendash}pasta{\textendash}ulam model.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 52\penalty0 (27):\penalty0 274001, 2019.
+
+\bibitem[Seong and Mishra(2008)]{seong2008o2br}
+Seok-Won Seong and Prabhat Mishra.
+\newblock Bitmask-based code compression for embedded systems.
+\newblock \emph{IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst.}, 27\penalty0 (4):\penalty0 673--685, 2008.
+\newblock \doi{10.1109/tcad.2008.917563}.
+
+\bibitem[TALLERMAN(2009)]{tallerman2009vo72}
+MAGGIE TALLERMAN.
+\newblock A restaura{\c{c}}{\~a}o do teatro municipal de ouro preto - {MG}.
+\newblock \emph{Journal of Linguistics}, 45\penalty0 (1):\penalty0 167--201, 2009.
+
+\bibitem[Toma{\v{s}}ovi{\v{c}}ov{\'a} et~al.(2013)Toma{\v{s}}ovi{\v{c}}ov{\'a}, Timko, Mitr{\'o}ov{\'a}, Konerack{\'a}, Raj{\v{n}}ak, {\'E}ber, T{\'o}th-Katona, Chaud, Jadzyn, and Kop{\v{c}}ansk{\'y}]{tomasovicova2013yrn4}
+Nat{\'a}lia Toma{\v{s}}ovi{\v{c}}ov{\'a}, Milan Timko, Zuzana Mitr{\'o}ov{\'a}, Martina Konerack{\'a}, Michal Raj{\v{n}}ak, N{\'a}ndor {\'E}ber, Tibor T{\'o}th-Katona, Xavier Chaud, Jan Jadzyn, and Peter Kop{\v{c}}ansk{\'y}.
+\newblock Capacitance changes in ferronematic liquid crystals induced by low magnetic fields.
+\newblock \emph{Physical Review E}, 87\penalty0 (1):\penalty0 014501, 2013.
+\newblock \doi{10.1103/physreve.87.014501}.
+
+\bibitem[Wang et~al.(2025)Wang, Zhang, Wang, Zhang, Shan, Zhang, Xiao, Cao, Zhang, Ma, Yang, and Li]{wang2025x322}
+Shuai Wang, Malu Zhang, Jingya Wang, Dehao Zhang, Yimeng Shan, Jieyuan Zhang, Yichen Xiao, Honglin Cao, Haonan Zhang, Zeyu Ma, Yang Yang, and Haizhou Li.
+\newblock Bipolar self-attention for spiking transformers.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Wang et~al.(2024)Wang, Li, Fu, Shen, Xie, Li, Sun, and Ma]{wang2024udq5}
+Xiong Wang, Yangze Li, Chaoyou Fu, Yunhang Shen, Lei Xie, Ke~Li, Xing Sun, and Long Ma.
+\newblock Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen {LLM}, 2024.
+
+\bibitem[Woodard et~al.(2015)Woodard, Walters, and Koehler]{woodard2015jvo3}
+H.~G. Woodard, K.~U. Walters, and Z.~Q. Koehler.
+\newblock Prevalence and determinants of preterm birth in patients with heart failure.
+\newblock \emph{Journal of Oral Biology and Craniofacial Research}, 7\penalty0 (9):\penalty0 197--221, 2015.
+\newblock \doi{10.1016/j.jobcr.2015.01.056}.
+
+\bibitem[Yang et~al.(2020)Yang, Zhu, and Chen]{yang2020oplx}
+Taojiannan Yang, Sijie Zhu, and Chen Chen.
+\newblock {GradAug}: A new regularization method for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\end{thebibliography}

@@ -1,4 +1,4 @@
-# ReDoS fixture (research note 10 section 7.4): '^(a+)+$' backtracks exponentially in
+# ReDoS fixture (docs/research/10 section 7.4): '^(a+)+$' backtracks exponentially in
 # Python's 're' on "a"*n + "b"; RE2 matches it in linear time.
 rules:
   - id: REDOS-SYN-001

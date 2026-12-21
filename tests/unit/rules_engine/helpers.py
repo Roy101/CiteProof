@@ -131,7 +131,7 @@ def _value(s: CheckInput, ref: str) -> str | None:
 
 
 def page_range_valid(s: CheckInput, p: RefParams) -> CheckOutcome:
-    """Research note 10 section 7.2 prototype (single page or ascending range)."""
+    """docs/research/10 section 7.2 prototype (single page or ascending range)."""
     import re2
 
     v = _value(s, p.ref)
@@ -144,7 +144,7 @@ def page_range_valid(s: CheckInput, p: RefParams) -> CheckOutcome:
 
 
 def year_plausible(s: CheckInput, p: YearParams) -> CheckOutcome:
-    """Research note 10 section 7.2 prototype, reading ctx.as_of_year (never the clock)."""
+    """docs/research/10 section 7.2 prototype, reading ctx.as_of_year (never the clock)."""
     import re2
 
     v = _value(s, p.ref)

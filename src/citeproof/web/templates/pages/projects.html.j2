@@ -1,5 +1,6 @@
 {#- Projects page and New check form. Context: projects (views.ProjectRow), workspace, error, hint, name,
-server_offline, max_upload, style_choices, chosen_style, other_style, offline_chosen. -#}
+pasted, paste_limit, server_offline, max_upload, style_choices, chosen_style, other_style,
+offline_chosen, read_as_choices, chosen_read_as. -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_forms.html.j2" as forms %}
@@ -8,41 +9,44 @@ server_offline, max_upload, style_choices, chosen_style, other_style, offline_ch
 <div class="page-grid{% if not projects %} single{% endif %}">
 <section class="section new-check" aria-labelledby="new-check-title">
 <h1 id="new-check-title">New check</h1>
-<p class="section-intro">Check a bibliography against the registries: add the paper's files, choose the options and start. Nothing else is needed.</p>
+<p class="section-intro">Paste a reference list or add the paper's files, then start the check.</p>
 {{ forms.error_box(error, hint) }}
 {% if workspace is none %}
 <p class="empty">This server has no folder for new projects. Start it with <span class="mono">citeproof serve --workspace DIR</span>, or add files to one of the projects below.</p>
 {% else %}
-<form class="check-form" method="post" action="/checks" enctype="multipart/form-data">
+<form class="check-form" method="post" action="/checks" enctype="multipart/form-data" data-require-input>
 {{ forms.csrf(csrf_token, csrf_field) }}
-{{ forms.file_drop("new", max_upload) }}
+{{ forms.reference_inputs("new", max_upload, pasted, paste_limit, read_as_choices=read_as_choices, chosen_read_as=chosen_read_as) }}
 <div class="field">
 <label for="new-name">Project name <span class="muted">(optional)</span></label>
-<input id="new-name" name="name" type="text" value="{{ name }}" maxlength="120" placeholder="taken from the file names" aria-describedby="new-name-help">
-<p class="help" id="new-name-help">The files are copied into a new project folder on {{ shell.where }}; the originals are not changed.</p>
+<input id="new-name" name="name" type="text" value="{{ name }}" maxlength="120" placeholder="e.g. Thesis chapter 2" aria-describedby="new-name-help">
+<p class="help" id="new-name-help">Copied into a new project folder on {{ shell.where }}; your originals are not changed.</p>
 </div>
 {{ forms.check_options("new", style_choices, chosen_style, other_style, offline_chosen, server_offline) }}
 <div class="actions">
-<button type="submit" class="primary">Start check</button>
+<button type="submit" class="primary" data-busy-text="Starting the check...">Start check</button>
 </div>
 </form>
 {% endif %}
 </section>
 <section class="section" aria-labelledby="projects-title">
+<div class="section-head">
 <h2 id="projects-title">Recent projects</h2>
+{% if shell.can_delete_workspace and projects %}<a class="delete-link" href="/workspace/delete">Delete my checks now</a>{% endif %}
+</div>
 {% if projects %}
 <div class="table-wrap">
 <table class="data" data-sortable data-keynav>
 <caption class="visually-hidden">Projects and their latest run</caption>
 <thead>
-<tr><th scope="col">Project</th><th scope="col" class="num">Inputs</th><th scope="col" class="num">Runs</th><th scope="col">Latest run</th><th scope="col">Started</th></tr>
+<tr><th scope="col">Project</th><th scope="col" class="num hide-narrow">Inputs</th><th scope="col" class="num hide-narrow">Runs</th><th scope="col">Latest run</th><th scope="col">Started</th></tr>
 </thead>
 <tbody>
 {% for p in projects %}
 <tr>
 <th scope="row"><a href="/projects/{{ p.project_id | urlencode }}">{{ p.name }}</a></th>
-{{ ui.num(p.inputs) }}
-{{ ui.num(p.runs) }}
+<td class="num hide-narrow{% if p.inputs == 0 %} zero{% endif %}">{{ p.inputs }}</td>
+<td class="num hide-narrow{% if p.runs == 0 %} zero{% endif %}">{{ p.runs }}</td>
 <td>{% if p.queued %}{{ ui.badge("neutral", "Queued") }} <span class="muted">waits for an earlier check</span>{% elif p.latest %}{{ ui.badge(p.latest.status | run_status_tone, p.latest.status | run_status_label) }} <a href="{{ p.latest.run_id | run_url }}{% if p.latest.status != 'finished' %}/progress{% endif %}">Run {{ p.latest.run_id.rsplit("-", 1)[-1] }}</a> <span class="muted">{{ p.latest.command }}, {{ p.latest.mode.value }}</span>{% else %}<span class="muted">not run yet</span>{% endif %}</td>
 <td class="nowrap" data-sort="{{ p.latest.started_at.isoformat() if p.latest else '' }}">{% if p.latest %}{{ p.latest.started_at | when }}{% else %}<span class="muted">none</span>{% endif %}</td>
 </tr>
@@ -54,7 +58,7 @@ server_offline, max_upload, style_choices, chosen_style, other_style, offline_ch
 {% if workspace is none %}
 <p class="empty">No projects yet. To check an existing project folder, start the server with <span class="mono">citeproof serve --project DIR</span>.</p>
 {% else %}
-{{ ui.empty_next("No projects yet. Start a check to create one.", "Choose the paper's files", "#new-files") }}
+{{ ui.empty_next("No projects yet. Start a check to create one.", "Paste a reference list", "#new-pasted") }}
 {% endif %}
 {% endif %}
 </section>

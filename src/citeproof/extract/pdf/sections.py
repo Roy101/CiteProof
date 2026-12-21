@@ -1,7 +1,7 @@
 """Reference-section location: i18n heading regex table (last match wins), end by heading style,
 font filter, caption/table filter.
 
-Research note 08 section 2.5, over the reading-ordered lines of
+As in docs/research/08 section 2.5, over the reading-ordered lines of
 :class:`~citeproof.extract.pdf.layout.DocumentLayout`:
 
 * **Start.** A line whose whole text is a reference heading in one of the supported

@@ -1,0 +1,125 @@
+{
+ "note": "Canonical bytes of pasted text (hex), shared by citeproof.formats.reflist.canonical and site/browser/canonical.js.",
+ "cases": [
+  {
+   "input": "",
+   "bytes": ""
+  },
+  {
+   "input": "\n",
+   "bytes": ""
+  },
+  {
+   "input": "\n\n\n",
+   "bytes": ""
+  },
+  {
+   "input": "\r\n\r\n",
+   "bytes": ""
+  },
+  {
+   "input": "\ufeff",
+   "bytes": ""
+  },
+  {
+   "input": "a",
+   "bytes": "610a"
+  },
+  {
+   "input": "a\n",
+   "bytes": "610a"
+  },
+  {
+   "input": "a\n\n",
+   "bytes": "610a"
+  },
+  {
+   "input": "a\r\n",
+   "bytes": "610a"
+  },
+  {
+   "input": "a\r",
+   "bytes": "610a"
+  },
+  {
+   "input": "\ufeffa\r\nb\rc\n",
+   "bytes": "610a620a630a"
+  },
+  {
+   "input": "Smith, J. (2019). A title. Journal, 1(2), 3-4. https://doi.org/10.1234/abc\n[1] J. Smith, \"A title,\" Journal, vol. 1, no. 2, pp. 3-4, 2019.",
+   "bytes": "536d6974682c204a2e202832303139292e2041207469746c652e204a6f75726e616c2c20312832292c20332d342e2068747470733a2f2f646f692e6f72672f31302e313233342f6162630a5b315d204a2e20536d6974682c202241207469746c652c22204a6f75726e616c2c20766f6c2e20312c206e6f2e20322c2070702e20332d342c20323031392e0a"
+  },
+  {
+   "input": "Smith, J. (2019). A title. Journal, 1(2), 3-4. https://doi.org/10.1234/abc\r\n[1] J. Smith, \"A title,\" Journal, vol. 1, no. 2, pp. 3-4, 2019.\r\n",
+   "bytes": "536d6974682c204a2e202832303139292e2041207469746c652e204a6f75726e616c2c20312832292c20332d342e2068747470733a2f2f646f692e6f72672f31302e313233342f6162630a5b315d204a2e20536d6974682c202241207469746c652c22204a6f75726e616c2c20766f6c2e20312c206e6f2e20322c2070702e20332d342c20323031392e0a"
+  },
+  {
+   "input": "\ufeffSmith, J. (2019). A title. Journal, 1(2), 3-4. https://doi.org/10.1234/abc\r\n\r\n\r\n",
+   "bytes": "536d6974682c204a2e202832303139292e2041207469746c652e204a6f75726e616c2c20312832292c20332d342e2068747470733a2f2f646f692e6f72672f31302e313233342f6162630a"
+  },
+  {
+   "input": "  leading spaces kept\n",
+   "bytes": "20206c656164696e6720737061636573206b6570740a"
+  },
+  {
+   "input": "trailing spaces kept   \n",
+   "bytes": "747261696c696e6720737061636573206b6570742020200a"
+  },
+  {
+   "input": "trailing spaces then line ends   \n\n",
+   "bytes": "747261696c696e6720737061636573207468656e206c696e6520656e64732020200a"
+  },
+  {
+   "input": "\ttab\tinside\n",
+   "bytes": "0974616209696e736964650a"
+  },
+  {
+   "input": "M\u00fcller, K. (2020). \u00dcber Stra\u00dfen. Zeitschrift, 3, 1\u20139.\n",
+   "bytes": "4dc3bc6c6c65722c204b2e202832303230292e20c39c6265722053747261c39f656e2e205a656974736368726966742c20332c2031e28093392e0a"
+  },
+  {
+   "input": "Cafe\u0301 is not normalized\n",
+   "bytes": "43616665cc81206973206e6f74206e6f726d616c697a65640a"
+  },
+  {
+   "input": "\u5c71\u7530\u592a\u90ce (2021). \u65e5\u672c\u8a9e\u306e\u984c\u540d.\n",
+   "bytes": "e5b1b1e794b0e5a4aae9838e202832303231292e20e697a5e69cace8aa9ee381aee9a18ce5908d2e0a"
+  },
+  {
+   "input": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u202eRLO kept\u202c\n",
+   "bytes": "d8a7d984d8b9d8b1d8a8d98ad8a920e280ae524c4f206b657074e280ac0a"
+  },
+  {
+   "input": "zero\u200bwidth and soft\u00adhyphen\n",
+   "bytes": "7a65726fe2808b776964746820616e6420736f6674c2ad68797068656e0a"
+  },
+  {
+   "input": "a\ufeffb keeps an inner byte-order mark\n",
+   "bytes": "61efbbbf62206b6565707320616e20696e6e657220627974652d6f72646572206d61726b0a"
+  },
+  {
+   "input": "emoji \ud83d\ude00 and math \ud835\udc9c\n",
+   "bytes": "656d6f6a6920f09f988020616e64206d61746820f09d929c0a"
+  },
+  {
+   "input": "lone high \ud800 surrogate\n",
+   "bytes": "6c6f6e65206869676820efbfbd20737572726f676174650a"
+  },
+  {
+   "input": "lone low \udc80 surrogate\n",
+   "bytes": "6c6f6e65206c6f7720efbfbd20737572726f676174650a"
+  },
+  {
+   "input": "a\n\nb\n\n\nc\r\n\r\n",
+   "bytes": "610a0a620a0a0a630a"
+  },
+  {
+   "input": "\r\r\rx\r\r",
+   "bytes": "0a0a0a780a"
+  },
+  {
+   "input": "no final line end, then CR\r",
+   "bytes": "6e6f2066696e616c206c696e6520656e642c207468656e2043520a"
+  }
+ ]
+}

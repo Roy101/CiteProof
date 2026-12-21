@@ -5,9 +5,9 @@ To find retracted papers in a reference list, identify each cited work in the re
 ## Steps
 
 {% if has_browser %}
-1. Open the [browser edition]({{ browser_href }}), drop your `.bib`, `.tex`, `.bbl` or PDF file on the page and press **Check references**.
+1. Open the [browser edition]({{ browser_href }}), drop your `.bib`, `.tex`, `.bbl` or PDF file on the page and press **Start check**.
 {% else %}
-1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop your `.bib`, `.tex`, `.bbl` or PDF file on the page and press **Check references**.
+1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop your `.bib`, `.tex`, `.bbl` or PDF file on the page and press **Start check**.
 {% endif %}
 2. Or install CiteProof ([Quick start](quick-start.html)), download the Retraction Watch dataset once, and check the file:
 
@@ -74,7 +74,8 @@ Yes: corrections and errata ([CP-STAT-005](rules.html#CP-STAT-005)), expressions
 
 | Task | Guide |
 | --- | --- |
-| Invented references that do not exist | [Check a BibTeX file for fake references](fake-references.html) |
+| Fake or hallucinated citations | [Check a paper for fake or hallucinated citations](fake-references.html) |
+| A pasted list, or one in a `.txt`, `.docx` or `.odt` file | [Check a reference list](reference-lists.html) |
 | A DOI that points to another paper, or does not exist | [Check the DOIs in a BibTeX file](check-dois.html) |
 | A LaTeX paper or its PDF before submission | [Check LaTeX and PDF references before submission](latex-pdf-references.html) |
 | Duplicate entries, missing fields, broken syntax | [Find duplicate and incomplete BibTeX entries](bibtex-duplicates.html) |

@@ -4,7 +4,7 @@
 J_Medline) supplied as data by the caller; ISO-4 style checks only if the user fetched the LTWA.
 
 Implements VERIFICATION_PROTOCOL.md section 8.3 (``normalize.venue@1``, ``venue.equivalence@1``)
-and the venue-list design of research note 11 section 4:
+and the venue-list design of docs/research/11 section 4:
 
 * :func:`normalize_venue` decodes and folds a venue exactly like the title key (section 8.1
   steps 1 and 3-6, :func:`citeproof.core.normalize.titles.fold_key`), and derives the *core
@@ -15,7 +15,7 @@ and the venue-list design of research note 11 section 4:
   pure: the caller reads the files and passes their text (:meth:`VenueIndex.from_files`).
 * :func:`venues_equivalent` is the equivalence test of section 8.3 step 3 (a)-(d).
 * :class:`LtwaTable` and :func:`iso4_abbreviate` implement the ISO 4 word abbreviation check
-  against the ISSN LTWA. The LTWA is never vendored (its terms are unclear, note 11 section
+  against the ISSN LTWA. The LTWA is never vendored (its terms are unclear, docs/research/11 section
   4): it is fetched only by the user (``citeproof data fetch ltwa``) and is never used for
   equivalence.
 """
@@ -202,10 +202,21 @@ def normalize_venue(raw: str, source: TitleSource = TitleSource.LATEX) -> Normal
     )
 
 
+#: A leading "Preprint" word, as reference styles print it before the server (Chicago
+#: "Preprint, arXiv"), or the word alone.
+_PREPRINT_MARKER_RE: Final = re.compile(r"^preprint(?:\s+|$)")
+
+
 def is_preprint_venue(raw: str, source: TitleSource = TitleSource.LATEX) -> bool:
     """True when the venue matches the preprint-venue grammar (``arXiv preprint``, ``CoRR``,
-    ``bioRxiv``, ``SSRN``, ...)."""
-    return _PREPRINT_KEY_RE.match(venue_key(raw, source)) is not None
+    ``bioRxiv``, ``SSRN``, ...). A leading ``Preprint`` (``Preprint, arXiv``) is a preprint
+    marker: the rest is tested, and ``Preprint`` alone is a preprint venue."""
+    key = venue_key(raw, source)
+    marker = _PREPRINT_MARKER_RE.match(key)
+    if marker is not None:
+        rest = key[marker.end() :]
+        return not rest or _PREPRINT_KEY_RE.match(rest) is not None
+    return _PREPRINT_KEY_RE.match(key) is not None
 
 
 # -- vendored abbreviation lists -------------------------------------------------------------

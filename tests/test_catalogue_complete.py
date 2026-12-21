@@ -27,6 +27,7 @@ _DUP = "unit/duplicates/test_stage_rules.py"
 _SUPP = "unit/rules_engine/test_suppressions_baseline.py"
 _CLEAN_ENG = "integration/pipeline_verify/test_engine_rules_clean_run.py::test_engine_rule_is_evaluated_and_silent_on_a_clean_run"
 _EXT = "integration/extraction/test_extraction_rules.py"
+_TXT = "integration/extraction/test_parse_reflist.py"
 _INT = "unit/rulepack_syntax_integrity/test_integrity_pack.py"
 _META = "unit/rulepack_metadata_status/test_metadata_pack.py"
 _STAT = "unit/rulepack_metadata_status/test_status_pack.py"
@@ -89,6 +90,21 @@ FIXTURE_TESTS: dict[str, tuple[str, str]] = {
     "CP-EXT-003": (
         f"{_EXT}::test_anchors_disagreeing_with_a_stale_bbl_are_reported",
         f"{_EXT}::test_consistent_anchors_are_not_reported",
+    ),
+    **{
+        rid: (
+            f"{_TXT}::test_unreadable_and_identifier_only_references_are_reported",
+            f"{_TXT}::test_readable_references_are_not_reported",
+        )
+        for rid in ("CP-EXT-004", "CP-EXT-005")
+    },
+    "CP-EXT-006": (
+        f"{_TXT}::test_list_that_cannot_be_split_is_reported",
+        f"{_TXT}::test_readable_references_are_not_reported",
+    ),
+    "CP-EXT-007": (
+        f"{_TXT}::test_heading_and_leading_text_are_reported",
+        f"{_TXT}::test_readable_references_are_not_reported",
     ),
     # reference integrity
     **{

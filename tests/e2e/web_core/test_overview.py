@@ -76,7 +76,7 @@ def test_the_sentence_of_a_typical_run() -> None:
         (
             [row("ID_POINTS_ELSEWHERE", 1)],
             "1 reference has an identifier that points to a different work.",
-            "error",
+            "warning",  # red marks only a likely fabricated reference
         ),
         (
             [row("LIKELY_FABRICATED", 1), row("ID_POINTS_ELSEWHERE", 2)],
@@ -145,7 +145,7 @@ def test_build_overview_of_the_sample() -> None:
     assert sum(n for _, n in overview.headline.parts) == overview.total
     # no verdict asks for a look, but there is an issue of error severity: the sentence is not
     # the calm one and the action names it
-    assert overview.headline.tone == "error"
+    assert overview.headline.tone == "warning"
     assert overview.headline.key == "1 issue of error severity needs attention."
     assert overview.action is not None
     assert overview.action.href == "/runs/x/issues?severity=error"
@@ -300,12 +300,19 @@ def test_state_chips_on_the_overview(finished: tuple[ApiWorld, str]) -> None:
     world, rid = finished
     text, _ = page(world.client, f"/runs/{rid}")
     # only error states use the solid chip; warnings are tints, corrections a tinted outline
-    assert '<span class="badge tone-error">Likely fabricated</span>' in text
-    assert '<span class="badge tone-warning">Hybrid suspected</span>' in text
-    assert '<span class="badge tone-warning">Metadata mismatch</span>' in text
-    assert '<span class="badge tone-corrected">Verified with corrections</span>' in text
-    assert '<span class="badge tone-verified">Verified</span>' in text
-    assert '<span class="badge tone-neutral">Unverified</span>' in text
+    # each chip carries its verdict code (data-verdict) or finding (data-state) for the stylesheet
+    for tone, label in (
+        ("error", "Likely fabricated"),
+        ("warning", "Hybrid suspected"),
+        ("warning", "Metadata mismatch"),
+        ("corrected", "Verified with corrections"),
+        ("verified", "Verified"),
+        ("neutral", "Unverified"),
+    ):
+        assert re.search(
+            rf'<span class="badge tone-{tone}"(?: data-(?:verdict|state)="[A-Za-z_]+")?>{label}</span>', text
+        ), label
+    assert '<span class="badge tone-error" data-verdict="LIKELY_FABRICATED">Likely fabricated</span>' in text
     assert re.search(r'<th scope="col" class="num"><span class="badge tone-info" data-severity="info">', text)
     # board rows: one kind per state, error rows first
     kinds = re.findall(r'class="tally-row is-([a-z]+)"', text)

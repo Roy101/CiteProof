@@ -442,6 +442,7 @@ def entry_facts(
         authors_corporate_only=corporate_only(record.authors),
         extraction_confidence=record.uncertainty.confidence,
         extraction_reasons=tuple(sorted(record.uncertainty.reasons)),
+        read_tier=record.read_tier,
         verdict=verification.verdict if verification is not None else None,
         work_kind=verification.work_kind if verification is not None else None,
         retraction_status=retraction,

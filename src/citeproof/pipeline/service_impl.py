@@ -29,15 +29,22 @@ directory) and the local run number of that project's store. They never enter re
 from __future__ import annotations
 
 import contextlib
+import gc
 import hashlib
 import os
 import re
 import secrets
+import shutil
 import sqlite3
+import stat
+import sys
 import threading
+import time
+from collections import Counter
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
@@ -45,8 +52,9 @@ from typing import Any, Final
 
 from citeproof import __version__
 from citeproof.adapters.clock import Clock, Sleeper, SystemClock
-from citeproof.adapters.fs.inputs import DEFAULT_LIMITS, InputLimits, decode_text, read_inputs
+from citeproof.adapters.fs.inputs import DEFAULT_LIMITS, InputLimits, read_inputs
 from citeproof.adapters.fs.outputs import OutputDir
+from citeproof.adapters.run_guard import guarded
 from citeproof.adapters.storage.dataset_index import open_dataset_reader
 from citeproof.adapters.storage.evidence_store import EvidenceStore
 from citeproof.adapters.storage.project_store import ProjectInfo, ProjectStore, RuleConfigEntry, RunRecord
@@ -58,7 +66,7 @@ from citeproof.adapters.storage.sqlite import (
     project_store_path,
 )
 from citeproof.config.loader import ConfigLayer, LoadedConfig, load_config, parse_set_override
-from citeproof.config.models import CiteProofConfig, RulesConfig, RunOptions
+from citeproof.config.models import CiteProofConfig, InputConfig, RulesConfig, RunOptions
 from citeproof.core.diagnostics import render as render_diagnostic
 from citeproof.core.rules.baseline import dump_baseline
 from citeproof.core.rules.checks import builtin_registry
@@ -72,13 +80,14 @@ from citeproof.errors import (
 )
 from citeproof.formats.detect import detect_format
 from citeproof.formats.latex.scanner import scan_tex
+from citeproof.formats.reflist import ReflistLimits, limit_problem
+from citeproof.formats.reflist.canonical import PASTED_FILE_NAME, canonical_bytes
 from citeproof.model.base import canonical_dumps
 from citeproof.model.correction import Correction
 from citeproof.model.document import InputArtifact
 from citeproof.model.enums import (
     ApprovalState,
     EvidenceKind,
-    InputFormat,
     Outcome,
     ProviderRole,
     RunMode,
@@ -91,7 +100,7 @@ from citeproof.model.manifest import Report, RunManifest, StateHashes
 from citeproof.pipeline.context import RunContext
 from citeproof.pipeline.orchestrator import RunOutcome, Runtime, run_pipeline
 from citeproof.pipeline.stages import report as report_stage
-from citeproof.pipeline.stages.ingest import include_candidates
+from citeproof.pipeline.stages.ingest import artifact_encoding, include_candidates
 from citeproof.pipeline.stages.report import ALIASES, expand_formats, output_directory
 from citeproof.pipeline.wiring import ReplayInput, load_relevance_table, provider_classes
 from citeproof.plugins import PluginSet
@@ -101,13 +110,22 @@ from citeproof.snapshot.bundle import read_bundle
 
 __all__ = [
     "DEFAULT_BASELINE_FILE",
+    "MAX_PASTED_BYTES",
+    "PASTED_FILE_NAME",
+    "REFLIST_UPLOAD_SUFFIXES",
     "REMOTE_OVERRIDE_PREFIXES",
+    "RETRY_AFTER_S",
     "RULE_CONFIG_LABEL",
     "SNAPSHOT_SUFFIX",
     "SOURCE_FORMATS",
+    "STOP_DELETED",
+    "STOP_RESTART",
     "UPLOAD_FOLDER",
     "UPLOAD_SUFFIXES",
+    "VISITOR_ADDRESS",
     "WINDOWS_RESERVED_NAMES",
+    "ClosingWorkspace",
+    "HostedLimits",
     "LocalApprovalService",
     "LocalProjectService",
     "LocalRunQueryService",
@@ -122,25 +140,33 @@ __all__ = [
     "RunRequest",
     "RunResult",
     "RunStatus",
+    "RunStoppedError",
     "RunWorker",
+    "ServerBusyError",
     "TexBibliography",
+    "WorkspaceBusyError",
     "apply_rule_config",
     "baseline_bytes",
+    "canonical_bytes",
     "check_input_content",
     "check_remote_overrides",
+    "check_room",
     "diagnostic_message",
     "evaluate_run_gate",
     "execute_run",
+    "folder_bytes",
     "format_run_id",
     "is_reserved_windows_name",
     "known_provider_names",
     "load_project_config",
     "parse_run_id",
+    "pasted_list_bytes",
     "project_id_for",
     "project_rule_config",
     "provider_roles",
     "report_files",
     "restrict_providers",
+    "stop_interrupted_runs",
     "tex_bibliography",
     "user_store_path",
 ]
@@ -149,8 +175,17 @@ __all__ = [
 SNAPSHOT_SUFFIX: Final = ".cpsnap"
 #: Folder of uploaded inputs inside a project.
 UPLOAD_FOLDER: Final = "uploads"
-#: File name suffixes that :meth:`LocalProjectService.store_uploads` accepts.
-UPLOAD_SUFFIXES: Final[tuple[str, ...]] = (".aux", ".bbl", ".bcf", ".bib", ".pdf", ".tex")
+#: File name suffixes that :meth:`LocalProjectService.store_uploads` accepts: the inputs of a
+#: folder scan, plus reference lists (``.txt``, ``.docx``, ``.odt``), which are read only when
+#: uploaded by name (never taken from a folder or an archive).
+UPLOAD_SUFFIXES: Final[tuple[str, ...]] = (
+    ".aux", ".bbl", ".bcf", ".bib", ".docx", ".odt", ".pdf", ".tex", ".txt",
+)  # fmt: skip
+#: Most bytes of a pasted reference list in one form field or on standard input: the longest
+#: list the reader ever accepts (1,000,000 characters, ``input.max_reflist_chars``) in UTF-8.
+MAX_PASTED_BYTES: Final = 4 * 1_000_000 + 4
+#: Suffixes of reference lists among :data:`UPLOAD_SUFFIXES`.
+REFLIST_UPLOAD_SUFFIXES: Final[tuple[str, ...]] = (".docx", ".odt", ".txt")
 #: Shortest accepted prefix of a snapshot id given on the command line.
 _MIN_ID_PREFIX: Final = 8
 #: The project's baseline file when the configuration names none (relative to the project root).
@@ -169,6 +204,145 @@ class QueueFullError(UsageError):
     """A person already has as many checks waiting or running as a shared server allows."""
 
     code = "queue_full"
+
+
+class WorkspaceBusyError(UsageError):
+    """A person's workspace cannot be deleted now: one of their checks is waiting or running,
+    another request of theirs is under way, or the folder could not be moved away (nothing was
+    deleted in each case)."""
+
+    code = "workspace_busy"
+
+
+class ServerBusyError(UsageError):
+    """A shared server refuses new work for now: too many checks are waiting on the whole
+    server, or its storage is nearly full. Nothing was written."""
+
+    code = "server_busy"
+
+
+class RunStoppedError(CiteProofError):
+    """A check was stopped before it finished: its owner deleted their checks, the server is
+    stopping, or the check ran longer than a shared server allows."""
+
+    code = "run.stopped"
+
+
+#: Seconds a client told "busy" (HTTP 429 or 503 from CiteProof itself) waits before it tries again.
+RETRY_AFTER_S: Final = 120
+
+#: The network address of the visitor of the request being handled, as an opaque key (a keyed
+#: hash, never the address itself; kept in memory only, never logged or stored). Set by the
+#: server for a request a reverse proxy on the same machine passed on (``X-Real-IP``);
+#: ``None`` elsewhere, and then no per-address limit applies.
+VISITOR_ADDRESS: ContextVar[str | None] = ContextVar("citeproof_visitor_address", default=None)
+
+
+@dataclass
+class _Reservation:
+    """A queue place held by :meth:`RunWorker.reserve` (``used`` once a run took it over)."""
+
+    owner: str
+    address: str | None
+    used: bool = False
+
+
+#: What a stopped check says, by reason.
+STOP_DELETED: Final = "The check was stopped because its checks were deleted."
+STOP_RESTART: Final = "The server was restarted while this check ran. Start the check again."
+
+
+@dataclass(frozen=True)
+class HostedLimits:
+    """Limits of a server that many people use at once (``citeproof serve`` with private
+    sessions). They keep one visitor from holding the shared run worker, the memory or the disk
+    for everyone else; the reference-list and upload limits come on top of them."""
+
+    #: Checks waiting or running on the whole server; above it new checks are refused.
+    max_pending: int = 30
+    #: Checks waiting or running from one network address (as the reverse proxy on the same
+    #: machine reports it, see :data:`VISITOR_ADDRESS`), so that one person cannot fill the
+    #: whole queue with throwaway sessions. A lab or campus behind one address shares it.
+    max_per_address: int = 10
+    #: Longest time one check may run (seconds, wall clock); it is stopped after that. A list
+    #: of 500 references takes about 15 minutes at the registries' polite pace.
+    run_seconds: float = 20 * 60.0
+    #: Time all the PDF files of one check may take to read together (seconds, wall clock);
+    #: pages left after it are reported as over their time budget.
+    pdf_seconds: float = 90.0
+    #: Projects (checks) one private workspace may hold.
+    max_projects: int = 20
+    #: Bytes one private workspace may hold (uploads, reports, evidence).
+    max_workspace_bytes: int = 200 * 1024 * 1024
+    #: Free bytes the data volume must keep; below it new checks and uploads are refused.
+    min_free_bytes: int = 1024 * 1024 * 1024
+
+
+def folder_bytes(folder: Path) -> int:
+    """Bytes of the regular files below ``folder`` (symbolic links are not followed)."""
+    total = 0
+    for dirpath, _dirs, files in os.walk(folder):
+        for name in files:
+            with contextlib.suppress(OSError):
+                st = os.lstat(os.path.join(dirpath, name))
+                if stat.S_ISREG(st.st_mode):
+                    total += st.st_size
+    return total
+
+
+def _existing(path: Path) -> Path:
+    while not path.exists() and path.parent != path:
+        path = path.parent
+    return path
+
+
+def check_room(env: RunEnvironment, *, adding: int = 0, new_project: bool = False) -> None:
+    """Refuse new work on a shared server (:attr:`RunEnvironment.hosted`) before anything is
+    written: :class:`ServerBusyError` when the data volume is nearly full, :class:`InputError`
+    when the person's own workspace would grow past its quota."""
+    limits, folder = env.hosted, env.workspace_folder
+    if limits is None or folder is None:
+        return
+    try:
+        free = shutil.disk_usage(_existing(folder)).free
+    except OSError:
+        free = 0
+    if free - adding < limits.min_free_bytes:
+        raise ServerBusyError(
+            "the server's storage is nearly full just now: try again later",
+            hint="Nothing was saved. Checks of other people are deleted within a few hours.",
+        )
+    if not folder.is_dir():
+        if adding > limits.max_workspace_bytes:
+            raise InputError(_quota_text(0, limits))
+        return
+    if new_project:
+        projects = folder / "projects"
+        count = sum(1 for p in projects.iterdir() if p.is_dir()) if projects.is_dir() else 0
+        if count >= limits.max_projects:
+            raise InputError(
+                f"you already keep {count} checks on this server (at most {limits.max_projects})",
+                hint="Delete your checks (at the foot of every page), then start a new one.",
+            )
+    used = folder_bytes(folder)
+    if used + adding > limits.max_workspace_bytes:
+        raise InputError(_quota_text(used, limits))
+
+
+def _quota_text(used: int, limits: HostedLimits) -> str:
+    mib = 1024 * 1024
+    return (
+        f"your checks on this server would hold more than {limits.max_workspace_bytes // mib} MiB "
+        f"(now {-(-used // mib)} MiB): delete your checks (at the foot of every page), then start again"
+    )
+
+
+@dataclass
+class ClosingWorkspace:
+    """State of one :meth:`RunWorker.closing` block: set :attr:`deleted` once the workspace is
+    gone, so that the worker forgets the owner's finished checks when the block ends."""
+
+    deleted: bool = False
 
 
 # ----------------------------------------------------------------------------- configuration
@@ -442,6 +616,18 @@ class RunEnvironment:
     dataset_store: Path | None = None
     queue_owner: str | None = None
     queue_limit: int | None = None
+    #: The reference list limits of the server (``input.max_reflist_references`` and
+    #: ``input.max_reflist_chars``); a project's own configuration cannot raise or change them.
+    #: None reads them from the server's own configuration (user file and environment).
+    reflist_limits: InputConfig | None = None
+    #: Limits of a server many people use at once (``None``: a server of one person).
+    hosted: HostedLimits | None = None
+    #: The private folder of the person a run belongs to (quota; a run whose folder was
+    #: deleted stops instead of writing it again).
+    workspace_folder: Path | None = None
+    #: The private folder of the person on a shared server: project folders are shown
+    #: relative to it, never as a path of the server.
+    tenant_folder: Path | None = None
 
 
 @dataclass(frozen=True)
@@ -672,6 +858,12 @@ def baseline_bytes(outcome: RunOutcome) -> bytes:
 
 
 # ----------------------------------------------------------------------------- run worker
+#: Longest wait of a deletion for a check of the same person that was asked to stop.
+STOP_WAIT_S: Final = 20.0
+#: Longest single sleep of a stoppable run: a long registry pause is cut into such steps.
+_SLEEP_STEP_S: Final = 1.0
+
+
 @dataclass
 class QueuedRun:
     """A run handed to the worker. ``run_id`` is set once the run is recorded in its project
@@ -682,10 +874,19 @@ class QueuedRun:
     project_id: str
     position: int
     owner: str | None = None
+    #: the visitor's network address key (:data:`VISITOR_ADDRESS`), for the per-address limit
+    address: str | None = None
     future: Future[RunResult] | None = None
     run_id: str | None = None
     started: threading.Event = field(default_factory=threading.Event)
     counts: list[int] = field(default_factory=lambda: [0, 0])
+    #: set to stop the run at its next check point (between lookups, during registry pauses)
+    stop: threading.Event = field(default_factory=threading.Event)
+    stop_reason: str = STOP_DELETED
+    deadline: float | None = None
+    request: RunRequest | None = field(default=None, repr=False)
+    env: RunEnvironment | None = field(default=None, repr=False)
+    on_started: Callable[[str], None] | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -702,31 +903,113 @@ class QueueState:
     error: BaseException | None
 
 
+def _checkpoint(job: QueuedRun, folder: Path | None) -> None:
+    """Stop the run of ``job`` (:class:`RunStoppedError`) when it was asked to stop, ran past
+    its deadline, or its owner's folder is gone (the run must not write it again)."""
+    if job.stop.is_set():
+        raise RunStoppedError(job.stop_reason)
+    if job.deadline is not None and time.monotonic() > job.deadline:
+        raise RunStoppedError(
+            "This check ran longer than this server allows for one check and was stopped. "
+            "Check a shorter list, or run CiteProof on your own computer."
+        )
+    if folder is not None and not folder.is_dir():
+        raise RunStoppedError(STOP_DELETED)
+
+
+class _StoppableSleeper:
+    """The run's sleeper (registry pauses), cut into short steps that check whether the run
+    must stop."""
+
+    def __init__(self, inner: Sleeper, job: QueuedRun, folder: Path | None) -> None:
+        self._inner = inner
+        self._job = job
+        self._folder = folder
+
+    def sleep(self, seconds: float) -> None:
+        left = seconds
+        while True:
+            _checkpoint(self._job, self._folder)
+            if left <= 0:
+                return
+            step = min(left, _SLEEP_STEP_S)
+            self._inner.sleep(step)
+            left -= step
+
+
+def _release_memory() -> None:
+    """Give the memory of a finished check back to the system (a server many people use)."""
+    gc.collect()
+    if sys.platform.startswith("linux"):
+        with contextlib.suppress(Exception):
+            import ctypes
+
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+
+
 class RunWorker:
     """Executes runs one at a time in a single background thread (one SQLite writer).
 
     :meth:`enqueue` returns at once, so a request never waits for another run; :meth:`submit`
-    waits until the run is recorded (the REST API answers with its run id).
+    waits until the run is recorded (the REST API answers with its run id). Waiting runs are
+    started in turns by queue owner (round robin), so one person's long queue never holds up
+    the first check of another. ``keep_results=False`` (a server many people use) keeps only
+    the status of a finished run in memory; its results are read from the project store.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *, keep_results: bool = True, max_pending: int | None = None) -> None:
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="citeproof-run")
         self._lock = threading.Lock()
         self._jobs: dict[str, QueuedRun] = {}  # by run id
         self._tickets: dict[str, QueuedRun] = {}
         self._submitted = 0
         self._reserved: dict[str, int] = {}  # places held by :meth:`reserve`, by queue owner
+        self._reserved_addresses: Counter[str] = Counter()  # the same places, by address key
+        self._held = threading.local()  # this thread's open reservations (innermost last)
+        self._closing: set[str] = set()  # queue owners whose workspace is being deleted
+        self._pending: list[QueuedRun] = []  # waiting to start
+        self._running: QueuedRun | None = None
+        self._turns: dict[str | None, int] = {}  # owner -> turn of its last start
+        self._turn = 0
+        self._stopping = False
+        self.keep_results = keep_results
+        #: checks waiting or running on the whole worker (``None``: no limit)
+        self.max_pending = max_pending
+        #: longest wait of a deletion for its owner's checks to stop
+        self.stop_wait_s = STOP_WAIT_S
 
-    def _check_room(self, env: RunEnvironment, *, held: int = 0) -> None:
-        """Raise :class:`QueueFullError` when the queue owner of ``env`` has no free place; the
-        caller holds the lock. ``held`` places reserved by the caller itself are not counted."""
+    def _check_room(self, env: RunEnvironment, address: str | None, *, held: int = 0) -> None:
+        """Raise :class:`QueueFullError` when the queue owner of ``env`` (or the network
+        ``address`` on a shared server) has no free place, and :class:`ServerBusyError` when the
+        whole server has none; the caller holds the lock. ``held`` places reserved by the
+        caller itself are not counted."""
+        if self._stopping:
+            raise ServerBusyError("the server is restarting: start the check again in a minute")
+        limit = self.max_pending
+        if env.hosted is not None:
+            limit = env.hosted.max_pending if limit is None else min(limit, env.hosted.max_pending)
+        if limit is not None:
+            total = len(self._pending) + (self._running is not None) + sum(self._reserved.values()) - held
+            if total >= limit:
+                raise ServerBusyError(
+                    f"the server is busy: {total} checks are waiting or running. Try again in a few minutes",
+                    hint="Nothing was saved.",
+                )
+        if env.hosted is not None and address is not None:
+            mine = sum(1 for j in self._tickets.values() if j.address == address and not _done(j))
+            mine += self._reserved_addresses.get(address, 0) - held
+            if mine >= env.hosted.max_per_address:
+                raise QueueFullError(
+                    f"{mine} checks from your network are already waiting or running on this server "
+                    f"(at most {env.hosted.max_per_address} at a time): start this one when one of them "
+                    "has finished",
+                    hint="Nothing was saved.",
+                )
         if env.queue_owner is None or env.queue_limit is None:
             return
-        pending = sum(
-            1
-            for j in self._tickets.values()
-            if j.owner == env.queue_owner and (j.future is None or not j.future.done())
-        )
+        if env.queue_owner in self._closing:
+            raise QueueFullError("your checks are being deleted: start a new check in a moment")
+        pending = sum(1 for j in self._tickets.values() if j.owner == env.queue_owner and not _done(j))
         pending += self._reserved.get(env.queue_owner, 0) - held
         if pending >= env.queue_limit:
             raise QueueFullError(
@@ -734,49 +1017,70 @@ class RunWorker:
                 f"(at most {env.queue_limit}): start another one when one of them has finished"
             )
 
+    @staticmethod
+    def _address(env: RunEnvironment) -> str | None:
+        return VISITOR_ADDRESS.get() if env.hosted is not None else None
+
+    def _release(self, place: _Reservation) -> None:
+        """Give back a place held by :meth:`reserve`; the caller holds the lock."""
+        left = self._reserved[place.owner] - 1
+        if left:
+            self._reserved[place.owner] = left
+        else:
+            del self._reserved[place.owner]
+        if place.address is not None:
+            self._reserved_addresses[place.address] -= 1
+            if self._reserved_addresses[place.address] <= 0:
+                del self._reserved_addresses[place.address]
+
     @contextmanager
     def reserve(self, env: RunEnvironment) -> Iterator[None]:
         """Hold one queue place of the owner of ``env`` while a new project is prepared, so that
         a request that would be refused is refused before it writes anything. Inside the block,
-        pass ``reserved=True`` to :meth:`enqueue`; the place is released when the block ends."""
+        pass ``reserved=True`` to :meth:`enqueue` (in the same thread): the run takes the place
+        over in one step, so it is never counted twice. A place no run took is released when
+        the block ends."""
         owner = env.queue_owner
         if owner is None or env.queue_limit is None:
             yield
             return
+        address = self._address(env)
         with self._lock:
-            self._check_room(env)
+            self._check_room(env, address)
             self._reserved[owner] = self._reserved.get(owner, 0) + 1
+            if address is not None:
+                self._reserved_addresses[address] += 1
+            place = _Reservation(owner, address)
+        stack: list[_Reservation] = self._held.__dict__.setdefault("places", [])
+        stack.append(place)
         try:
             yield
         finally:
+            stack.remove(place)
             with self._lock:
-                left = self._reserved[owner] - 1
-                if left:
-                    self._reserved[owner] = left
-                else:
-                    del self._reserved[owner]
+                if not place.used:
+                    self._release(place)
+
+    def _held_place(self, owner: str | None) -> _Reservation | None:
+        """The innermost unused place this thread holds for ``owner``."""
+        stack: list[_Reservation] = self._held.__dict__.get("places", [])
+        return next((p for p in reversed(stack) if p.owner == owner and not p.used), None)
 
     def enqueue(self, request: RunRequest, env: RunEnvironment, *, reserved: bool = False) -> QueuedRun:
         """Queue a run and return at once; see :meth:`queue_state` for where it is. With
         ``reserved``, the caller holds a place from :meth:`reserve` for this run."""
         if request.options.dry_run:
             raise UsageError("a run started through the service is always recorded: dry-run is not available")
-        with self._lock:
-            self._check_room(env, held=1 if reserved and env.queue_owner in self._reserved else 0)
-            self._submitted += 1
-            job = QueuedRun(
-                ticket=f"{self._submitted:06d}{secrets.token_hex(6)}",
-                project_id=project_id_for(request.project_root),
-                position=self._submitted,
-                owner=env.queue_owner,
-            )
-            self._tickets[job.ticket] = job
+        place = self._held_place(env.queue_owner) if reserved else None
         outer = env.on_progress
+        folder = env.workspace_folder
+        job: QueuedRun
 
         def on_progress(done: int, total: int) -> None:
             job.counts[0], job.counts[1] = done, total
             if outer is not None:
                 outer(done, total)
+            _checkpoint(job, folder)
 
         def on_started(run_id: str) -> None:
             with self._lock:
@@ -784,9 +1088,102 @@ class RunWorker:
                 self._jobs[run_id] = job
             job.started.set()
 
-        tracked = replace(env, on_progress=on_progress)
-        job.future = self._executor.submit(execute_run, request, tracked, on_started=on_started)
+        with self._lock:
+            address = place.address if place is not None else self._address(env)
+            self._check_room(env, address, held=1 if place is not None and not place.used else 0)
+            self._submitted += 1
+            job = QueuedRun(
+                ticket=f"{self._submitted:06d}{secrets.token_hex(6)}",
+                project_id=project_id_for(request.project_root),
+                position=self._submitted,
+                owner=env.queue_owner,
+                address=address,
+                future=Future(),
+            )
+            job.request = request
+            sleeper = _StoppableSleeper(env.sleeper, job, folder)
+            job.env = replace(env, on_progress=on_progress, sleeper=sleeper)
+            job.on_started = on_started
+            self._tickets[job.ticket] = job
+            self._pending.append(job)
+            if place is not None and not place.used:
+                # the reserved place becomes this waiting run in the same step
+                place.used = True
+                self._release(place)
+        try:
+            self._executor.submit(self._run_next)
+        except RuntimeError:  # the worker has been shut down
+            with self._lock:
+                self._pending.remove(job)
+            self._finish(job, RunStoppedError(STOP_RESTART))
         return job
+
+    def _order(self) -> list[QueuedRun]:
+        """The waiting runs in the order they will start: in turns by queue owner (the owner
+        whose last check started longest ago goes first), each owner's runs in the order
+        given. The caller holds the lock."""
+        turns = dict(self._turns)
+        turn = self._turn
+        left = sorted(self._pending, key=lambda j: j.position)
+        out: list[QueuedRun] = []
+        while left:
+            nxt = min(left, key=lambda j: (turns.get(j.owner, 0), j.position))
+            left.remove(nxt)
+            out.append(nxt)
+            turn += 1
+            turns[nxt.owner] = turn
+        return out
+
+    def _run_next(self) -> None:
+        with self._lock:
+            order = self._order()
+            if not order:
+                return
+            job = order[0]
+            self._pending.remove(job)
+            self._turn += 1
+            self._turns[job.owner] = self._turn
+            self._running = job
+            request, env, on_started = job.request, job.env, job.on_started
+            limits = env.hosted if env is not None else None
+            if limits is not None:
+                job.deadline = time.monotonic() + limits.run_seconds
+        assert request is not None and env is not None
+        outcome: RunResult | BaseException
+        folder = env.workspace_folder
+
+        def stopped() -> bool:
+            try:
+                _checkpoint(job, folder)
+            except RunStoppedError:
+                return True
+            return False
+
+        try:
+            _checkpoint(job, folder)
+            with guarded(stopped, pdf_seconds=limits.pdf_seconds if limits is not None else None):
+                outcome = execute_run(request, env, on_started=on_started)
+        except BaseException as exc:  # reported through the future (and the run's status)
+            outcome = exc
+        finally:
+            job.request = job.env = job.on_started = None
+            with self._lock:
+                self._running = None
+        self._finish(job, outcome)
+
+    def _finish(self, job: QueuedRun, outcome: RunResult | BaseException) -> None:
+        fut = job.future
+        assert fut is not None
+        if isinstance(outcome, BaseException):
+            if not self.keep_results:
+                outcome = outcome.with_traceback(None)  # the frames hold the run's data
+                outcome.__context__ = outcome.__cause__ = None
+            fut.set_exception(outcome)
+        else:
+            # a server many people use keeps no results in memory: they are in the project store
+            fut.set_result(outcome if self.keep_results else _without_results(outcome))
+        if not self.keep_results:
+            _release_memory()
 
     def submit(self, request: RunRequest, env: RunEnvironment, *, timeout_s: float = 600.0) -> str:
         """Queue a run and return its run id once the run is recorded in the project store.
@@ -822,12 +1219,18 @@ class RunWorker:
                 raise NotFoundError(
                     "this queued check is not known to the server (it may have been restarted)"
                 )
-            waiting = [
-                j
-                for j in self._tickets.values()
-                if j.position < job.position and j.future is not None and not j.future.done()
-            ]
-        running = next((j.run_id for j in sorted(waiting, key=lambda j: j.position) if j.run_id), None)
+            order = self._order()
+            running_job = self._running
+            if job in order:
+                ahead = order.index(job) + (running_job is not None)
+                running = running_job.run_id if running_job is not None else None
+            else:  # not handed to this worker's queue (bookkeeping only): by position
+                earlier = sorted(
+                    (j for j in self._tickets.values() if j.position < job.position and not _done(j)),
+                    key=lambda j: j.position,
+                )
+                ahead = len(earlier)
+                running = next((j.run_id for j in earlier if j.run_id), None)
         error: BaseException | None = None
         if job.run_id is not None:
             status = "started"
@@ -841,18 +1244,102 @@ class RunWorker:
             project_id=job.project_id,
             status=status,
             run_id=job.run_id,
-            ahead=len(waiting),
+            ahead=ahead,
             running=running,
             error=error,
         )
+
+    def _busy(self, owner: str) -> bool:
+        """True when ``owner`` has a check waiting or running, or holds a queue place; the
+        caller holds the lock."""
+        return owner in self._reserved or any(
+            j.owner == owner and not _done(j) for j in self._tickets.values()
+        )
+
+    def owner_checks(self, owner: str) -> tuple[int, int]:
+        """Checks of ``owner`` that are waiting or running, and how many of them are not yet
+        recorded in a project store (still waiting for their turn)."""
+        with self._lock:
+            active = [j for j in self._tickets.values() if j.owner == owner and not _done(j)]
+        return len(active), sum(1 for j in active if j.run_id is None)
+
+    def busy_owners(self) -> frozenset[str]:
+        """Queue owners with a check waiting or running (or a place held for one)."""
+        with self._lock:
+            owners = {j.owner for j in self._tickets.values() if not _done(j)}
+            owners.update(self._reserved)
+        return frozenset(o for o in owners if o is not None)
+
+    def _stop_owner(self, owner: str, reason: str) -> QueuedRun | None:
+        """Drop the waiting checks of ``owner`` and ask its running one to stop (returned);
+        the caller holds the lock."""
+        dropped = [j for j in self._pending if j.owner == owner]
+        for job in dropped:
+            self._pending.remove(job)
+        for job in dropped:
+            job.request = job.env = job.on_started = None
+            assert job.future is not None
+            job.future.set_exception(RunStoppedError(reason))
+        running = self._running
+        if running is not None and running.owner == owner:
+            running.stop_reason = reason
+            running.stop.set()
+            return running
+        return None
+
+    @contextmanager
+    def closing(self, owner: str, *, stop_checks: bool = False) -> Iterator[ClosingWorkspace]:
+        """Hold off new checks of ``owner`` while its workspace is deleted inside the block.
+
+        Raises :class:`WorkspaceBusyError` (nothing is held) when ``owner`` has a check waiting
+        or running: a workspace is never deleted under a running check. With ``stop_checks``
+        (the person asked to delete their checks), their waiting checks are dropped and their
+        running check is asked to stop first; the block waits up to :data:`STOP_WAIT_S` for it.
+        When the block ends after it set :attr:`ClosingWorkspace.deleted`, the worker forgets the
+        finished checks of ``owner`` (their results in memory too); a workspace that was kept
+        keeps them."""
+        stopping: list[QueuedRun] = []
+        with self._lock:
+            if owner in self._closing:
+                raise WorkspaceBusyError("your checks are already being deleted: wait a moment")
+            if stop_checks and owner not in self._reserved:
+                self._closing.add(owner)
+                self._stop_owner(owner, STOP_DELETED)
+                stopping = [j for j in self._tickets.values() if j.owner == owner and not _done(j)]
+            elif self._busy(owner):
+                raise WorkspaceBusyError(
+                    "a check of yours is still waiting or running: delete your checks once it has finished"
+                )
+            else:
+                self._closing.add(owner)
+        until = time.monotonic() + self.stop_wait_s
+        for job in stopping:
+            assert job.future is not None
+            with contextlib.suppress(BaseException):
+                job.future.exception(timeout=max(0.0, until - time.monotonic()))
+        if any(not _done(j) for j in stopping):
+            with self._lock:
+                self._closing.discard(owner)
+            raise WorkspaceBusyError(
+                "your running check is stopping: nothing was deleted yet. Try again in a minute"
+            )
+        state = ClosingWorkspace()
+        try:
+            yield state
+        finally:
+            with self._lock:
+                self._closing.discard(owner)
+                if state.deleted:
+                    for ticket in [t for t, j in self._tickets.items() if j.owner == owner]:
+                        job = self._tickets.pop(ticket)
+                        if job.run_id is not None:
+                            self._jobs.pop(job.run_id, None)
 
     def queued_projects(self) -> frozenset[str]:
         """Projects with a run that is waiting to start."""
         with self._lock:
             return frozenset(
-                j.project_id
-                for j in self._tickets.values()
-                if j.run_id is None and j.future is not None and not j.future.done()
+                j.project_id for j in self._tickets.values() if j.run_id is None and not _done(j)
             )
 
     def progress(self, run_id: str) -> tuple[int, int] | None:
@@ -862,6 +1349,11 @@ class RunWorker:
         with self._lock:
             job = self._jobs.get(run_id)
             return None if job is None else (job.counts[0], job.counts[1])
+
+    def knows(self, run_id: str) -> bool:
+        """True for a run started by this worker (since the server started)."""
+        with self._lock:
+            return run_id in self._jobs
 
     def future(self, run_id: str) -> Future[RunResult] | None:
         with self._lock:
@@ -883,7 +1375,31 @@ class RunWorker:
         return fut.result(timeout=timeout_s)
 
     def shutdown(self) -> None:
+        """Stop the worker. A server of one person finishes the checks it was given first. A
+        server many people use (``keep_results=False``) drops the waiting checks and asks the
+        running one to stop, so that it stops within seconds; both are recorded as stopped by a
+        restart."""
+        if not self.keep_results:
+            with self._lock:
+                self._stopping = True
+                for job in list(self._pending):
+                    self._pending.remove(job)
+                    job.request = job.env = job.on_started = None
+                    assert job.future is not None
+                    job.future.set_exception(RunStoppedError(STOP_RESTART))
+                if self._running is not None:
+                    self._running.stop_reason = STOP_RESTART
+                    self._running.stop.set()
         self._executor.shutdown(wait=True)
+
+
+def _done(job: QueuedRun) -> bool:
+    return job.future is not None and job.future.done()
+
+
+def _without_results(result: RunResult) -> RunResult:
+    """A finished run's record without its outcome (findings, evidence, reports in memory)."""
+    return replace(result, outcome=None)  # type: ignore[arg-type]
 
 
 # ----------------------------------------------------------------------------- projects
@@ -945,6 +1461,7 @@ REMOTE_OVERRIDE_PREFIXES: Final[tuple[tuple[str, ...], ...]] = (
     ("style", "locale"),
     ("style", "require_engine"),
     ("style", "style"),
+    ("input", "reflist_style"),
     ("verdict",),
 )
 
@@ -962,7 +1479,8 @@ def check_remote_overrides(overrides: Sequence[str]) -> None:
                 "set it in citeproof.toml or the user configuration instead",
                 hint="Allowed: ci.*, duplicates.*, manuscript.*, matching.*, pdf.*, report.formats, "
                 "rules.builtin, rules.disabled, rules.severity_overrides, style.style, style.locale, "
-                "style.csl_engine_order, style.require_engine, verdict.*, providers.<name>.enabled.",
+                "style.csl_engine_order, style.require_engine, input.reflist_style, verdict.*, "
+                "providers.<name>.enabled.",
             )
 
 
@@ -1000,9 +1518,26 @@ def _upload_relpath(rel: str) -> str:
     return "/".join(parts)
 
 
+def pasted_list_bytes(text: str, limits: InputConfig) -> bytes:
+    """The stored bytes of a pasted reference list (its canonical form), after the list limits
+    of ``limits`` (the server's, never a project's) are checked: an empty paste or a list over
+    the limits is refused here, before anything is written or looked up."""
+    data = canonical_bytes(text)
+    if not data.strip():
+        raise InputError("the pasted text is empty: paste the reference list, or add a file")
+    problem = limit_problem(
+        data.decode("utf-8"),
+        ReflistLimits(max_references=limits.max_reflist_references, max_chars=limits.max_reflist_chars),
+    )
+    if problem is not None:
+        message, _, hint = problem.partition(". ")
+        raise InputError(message, hint=hint or None)
+    return data
+
+
 def _require_bibliography(root: Path, paths: Sequence[str]) -> None:
     """Refuse ``.tex`` uploads that cite references when nothing in the upload holds them."""
-    if any(p.lower().endswith((".bib", ".bbl", ".pdf")) for p in paths):
+    if any(p.lower().endswith((".bib", ".bbl", ".pdf", *REFLIST_UPLOAD_SUFFIXES)) for p in paths):
         return
     for rel in paths:
         if not rel.lower().endswith(".tex"):
@@ -1111,6 +1646,28 @@ def _project_store(root: Path, clock: Clock) -> Iterator[ProjectStore]:
         yield ProjectStore(conn, clock=clock)
 
 
+def stop_interrupted_runs(projects: Path, clock: Clock) -> int:
+    """Record as failed every run still marked running in the project folders directly below
+    ``projects``: called when a server many people use starts, so a check that was running
+    when the server stopped (killed, out of memory, restarted) says so instead of running
+    forever. Returns how many runs were changed; folders that cannot be read are skipped."""
+    changed = 0
+    if not projects.is_dir() or projects.is_symlink():
+        return 0
+    for root in sorted(projects.iterdir()):
+        if root.is_symlink() or not project_store_path(root).is_file():
+            continue
+        try:
+            with _project_store(root, clock) as store:
+                for rec in store.runs():
+                    if rec.status == "running":
+                        store.fail_run(rec.run_id)
+                        changed += 1
+        except (CiteProofError, OSError, sqlite3.Error):
+            continue
+    return changed
+
+
 class LocalProjectService:
     """:class:`~citeproof.pipeline.services.ProjectService` over local project directories."""
 
@@ -1131,12 +1688,18 @@ class LocalProjectService:
         root = self.registry.root(project_id)
         with _project_store(root, self.env.clock) as store:
             info = store.project(project_id)
-        return info if info is not None else ProjectInfo(project_id, root.name, root.as_posix())
+        info = info if info is not None else ProjectInfo(project_id, root.name, root.as_posix())
+        folder = self.env.tenant_folder
+        if folder is not None and root.is_relative_to(folder):
+            # a shared server never shows its own paths (or a private folder's name)
+            return replace(info, root=root.relative_to(folder).as_posix())
+        return info
 
     def projects(self) -> tuple[ProjectInfo, ...]:
         return tuple(self.project(pid) for pid in self.registry.ids())
 
     def create_project(self, name: str) -> ProjectInfo:
+        check_room(self.env, new_project=True)
         return self.project(self.registry.create(name))
 
     def inputs(self, project_id: str) -> tuple[InputArtifact, ...]:
@@ -1151,7 +1714,7 @@ class LocalProjectService:
         artifacts: list[InputArtifact] = []
         for raw in raws:
             detection = detect_format(raw.data, raw.rel_path)
-            encoding = None if detection.format is InputFormat.PDF else decode_text(raw.data).encoding
+            encoding = artifact_encoding(raw.data, detection)
             artifacts.append(
                 InputArtifact(
                     artifact_id=raw.artifact_id,
@@ -1189,7 +1752,9 @@ class LocalProjectService:
         self.registry.forget(project_id)
         return True
 
-    def store_uploads(self, project_id: str, files: Sequence[tuple[str, bytes]]) -> tuple[str, ...]:
+    def store_uploads(
+        self, project_id: str, files: Sequence[tuple[str, bytes]], *, with_list: bool = False
+    ) -> tuple[str, ...]:
         """Write one batch of uploaded files into the project and register them as inputs.
 
         ``files`` are ``(relative path, bytes)``: a file name, or the path of a file inside an
@@ -1198,8 +1763,9 @@ class LocalProjectService:
         ``\\bibliography`` and ``\\input`` commands of a LaTeX project still find their files.
         Every path and every file's content is checked before anything is written; a batch
         whose ``.tex`` files cite references but whose bibliography is neither in the batch nor
-        named by a file in it is refused, and the files it wrote are removed again. Returns the
-        project-relative paths of the registered inputs, sorted.
+        named by a file in it is refused (unless ``with_list``: a pasted reference list comes
+        with the batch), and the files it wrote are removed again. Returns the project-relative
+        paths of the registered inputs, sorted.
         """
         if not files:
             raise InputError("no files were uploaded: add a .bib, .tex, .bbl, .aux or .pdf file")
@@ -1210,6 +1776,7 @@ class LocalProjectService:
                 raise InputError(f"{rel}: the upload contains this file twice")
             check_input_content(data, path.rsplit("/", 1)[-1])
             clean[path] = data
+        check_room(self.env, adding=sum(len(d) for d in clean.values()))
         digest = hashlib.sha256()
         for path in sorted(clean):
             digest.update(path.encode("utf-8") + b"\x00" + hashlib.sha256(clean[path]).digest())
@@ -1227,7 +1794,8 @@ class LocalProjectService:
                 if not existed:
                     created.append(target)
             stored = tuple(f"{folder}/{path}" for path in sorted(clean))
-            _require_bibliography(root, stored)
+            if not with_list:
+                _require_bibliography(root, stored)
             self.add_inputs(project_id, stored)
         except BaseException:
             for target in created:
@@ -1241,7 +1809,75 @@ class LocalProjectService:
             raise
         return stored
 
+    def store_paste(self, project_id: str, text: str) -> str:
+        """Store a pasted reference list in the project and register it as an input.
+
+        The list is kept in its canonical form (:func:`pasted_list_bytes`, checked against the
+        server's list limits) as ``pasted-references.txt`` in the project folder: the same name
+        as on the command line (``citeproof check -``) and in the browser edition, so the same
+        paste gives the same artifact id and result hash everywhere. A project holds one pasted
+        list; a different one is refused (start a new check for it). Returns the path."""
+        data = self.check_paste(project_id, text)
+        check_room(self.env, adding=len(data))
+        root = self.registry.root(project_id)
+        target = OutputDir(root).target(PASTED_FILE_NAME)
+        created = False
+        if not (target.exists() or target.is_symlink()):
+            OutputDir(root).write_bytes(PASTED_FILE_NAME, data)
+            created = True
+        try:
+            self.add_inputs(project_id, (PASTED_FILE_NAME,))
+        except BaseException:
+            if created:
+                with contextlib.suppress(OSError):
+                    target.unlink()
+            raise
+        return PASTED_FILE_NAME
+
+    def check_paste(self, project_id: str, text: str) -> bytes:
+        """The canonical bytes :meth:`store_paste` would store, or the :class:`InputError` it
+        would raise (over the list limits, or another pasted list already in the project),
+        without writing anything: a form or request that also uploads files checks its list
+        first, so a refused request leaves nothing behind."""
+        data = pasted_list_bytes(text, self.reflist_limits())
+        target = OutputDir(self.registry.root(project_id)).target(PASTED_FILE_NAME)
+        if (target.exists() or target.is_symlink()) and not (
+            target.is_file() and not target.is_symlink() and target.read_bytes() == data
+        ):
+            raise InputError(
+                "this project already holds another pasted reference list",
+                hint="Start a new check to check a different list.",
+            )
+        return data
+
+    def reflist_limits(self) -> InputConfig:
+        """The reference-list settings of this server: the user configuration and the
+        environment of the server process, never a project's ``citeproof.toml``. A project file
+        cannot raise the limits of a server (:meth:`_config` applies these). A run environment
+        that sets :attr:`RunEnvironment.reflist_limits` gives them directly."""
+        if self.env.reflist_limits is not None:
+            return self.env.reflist_limits
+        loaded = load_config(
+            project_root=Path.cwd(),
+            known_providers=known_provider_names(self.env.plugins),
+            project_file=None,
+        )
+        return loaded.config.input
+
     def _config(self, root: Path, overrides: Sequence[str]) -> CiteProofConfig:
+        """The run configuration (:meth:`_project_config`) with the server's reference-list
+        limits (:meth:`reflist_limits`) in place of any the project sets."""
+        config = self._project_config(root, overrides)
+        server = self.reflist_limits()
+        limits = {
+            "max_reflist_chars": server.max_reflist_chars,
+            "max_reflist_references": server.max_reflist_references,
+        }
+        if all(getattr(config.input, k) == v for k, v in limits.items()):
+            return config
+        return config.model_copy(update={"input": config.input.model_copy(update=limits)})
+
+    def _project_config(self, root: Path, overrides: Sequence[str]) -> CiteProofConfig:
         """The run configuration. A project with an active baseline in its state and no
         ``rules.baseline_file`` compares its runs with :data:`DEFAULT_BASELINE_FILE`."""
         if self._config_loader is not None:
@@ -1268,6 +1904,7 @@ class LocalProjectService:
         ``overrides`` come from a client of the service, so only the settings listed in
         :data:`REMOTE_OVERRIDE_PREFIXES` may be changed (:func:`check_remote_overrides`).
         """
+        check_room(self.env)
         return self.worker.submit(self._run_request(project_id, options, overrides), self.env)
 
     def queue_run(
@@ -1276,12 +1913,15 @@ class LocalProjectService:
         """Like :meth:`start_run`, but returns at once with the queued run (the web pages use
         it so that a page never waits for another check to finish). With ``reserved``, the
         caller holds a queue place from :meth:`reserve_queue_place`."""
+        check_room(self.env)
         request = self._run_request(project_id, options, overrides)
         return self.worker.enqueue(request, self.env, reserved=reserved)
 
     def reserve_queue_place(self) -> contextlib.AbstractContextManager[None]:
         """Hold a place in the run queue while a new project is prepared (see
-        :meth:`RunWorker.reserve`); raises :class:`QueueFullError` when there is none."""
+        :meth:`RunWorker.reserve`); raises :class:`QueueFullError` when there is none, and
+        :class:`ServerBusyError` when the server is full."""
+        check_room(self.env)
         return self.worker.reserve(self.env)
 
     def _run_request(self, project_id: str, options: RunOptions, overrides: Sequence[str]) -> RunRequest:
@@ -1343,6 +1983,14 @@ class LocalRunQueryService:
     def _status(self, project_id: str, rec: RunRecord) -> RunStatus:
         run_id = format_run_id(project_id, rec.run_id)
         err = self.worker.error(run_id) if self.worker is not None else None
+        if (
+            err is None
+            and rec.status == "failed"
+            and self.env.hosted is not None
+            and self.worker is not None
+            and not self.worker.knows(run_id)
+        ):
+            err = RunStoppedError(STOP_RESTART)  # recorded as failed when the server started again
         return RunStatus(
             run_id=run_id,
             project_id=project_id,

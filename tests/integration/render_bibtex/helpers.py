@@ -23,7 +23,7 @@ from citeproof.render.styles import StyleResolver
 FIXTURES = Path(__file__).parent / "fixtures"
 SAMPLE = Path(__file__).parents[2] / "golden" / "render_bst" / "inputs" / "sample.bib"
 
-#: Citation order of research note 09 section 2.4.
+#: Citation order of docs/research/09 section 2.4.
 KEYS: tuple[str, ...] = ("vaswani2017", "goedel2020", "knuth1984")
 
 

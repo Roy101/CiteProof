@@ -15,8 +15,8 @@ Each normalizer has a versioned transform id (``normalize.<name>@<n>``) in
 :data:`TRANSFORM_IDS`, which callers record in ``Provenance.transforms``. A change in the
 behaviour of a transform bumps its version.
 
-Sources: research note 09 section 4.5 (dash and quote tables, non-decomposable letters),
-note 06 section 6 (anyascii instead of the GPL unidecode, ADR-017), RULE_SPECIFICATION.md
+Sources: docs/research/09 section 4.5 (dash and quote tables, non-decomposable letters),
+docs/research/06 section 6 (anyascii instead of the GPL unidecode, ADR-017), RULE_SPECIFICATION.md
 section 3.5 (the ``casefold``, ``nfkc_casefold`` and ``ascii_fold`` rule normalizations).
 """
 
@@ -88,12 +88,12 @@ RULE_ASCII_FOLD: Final = "normalize.rule_ascii_fold@1"
 
 # -- tables ----------------------------------------------------------------------------------
 
-#: Hyphens, dashes and minus signs folded to ASCII ``-`` (note 09 section 4.5, plus the
+#: Hyphens, dashes and minus signs folded to ASCII ``-`` (docs/research/09 section 4.5, plus the
 #: small/full-width hyphen-minus forms that NFKC leaves alone or maps to U+2010).
 DASH_CHARS: Final = "‐‑‒–—―−⁃﹘﹣－"
 _DASH_TABLE: Final = dict.fromkeys(map(ord, DASH_CHARS), "-")
 
-#: Single and double quotation marks folded to ASCII ``'`` and ``"`` (note 09 section 4.5).
+#: Single and double quotation marks folded to ASCII ``'`` and ``"`` (docs/research/09 section 4.5).
 _SINGLE_QUOTES: Final = "‘’‚‛′´`"
 _DOUBLE_QUOTES: Final = "“”„‟″«»"
 _QUOTE_TABLE: Final = {
@@ -119,7 +119,7 @@ LIGATURES: Final[Mapping[str, str]] = MappingProxyType(
 _LIGATURE_TABLE: Final = str.maketrans(dict(LIGATURES))
 
 #: Letters with no canonical decomposition, folded explicitly before diacritic stripping
-#: (note 09 section 4.5). NFKD would leave them unchanged.
+#: (docs/research/09 section 4.5). NFKD would leave them unchanged.
 NON_DECOMPOSABLE: Final[Mapping[str, str]] = MappingProxyType(
     {
         "ł": "l",
@@ -226,7 +226,7 @@ def fold_dashes(text: str) -> str:
 
 def fold_quotes(text: str) -> str:
     """Map typographic quotes to ASCII ``'`` and ``"`` and TeX quote pairs ````` and ``''``
-    to ``"`` (note 09 section 4.5)."""
+    to ``"`` (docs/research/09 section 4.5)."""
     text = nfc(text).translate(_QUOTE_TABLE)
     # The backtick is folded to "'" above, so a TeX opening `` is now ''.
     while "''" in text:

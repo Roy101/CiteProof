@@ -9,6 +9,10 @@
   root defaults to the folder that holds the inputs, and the reports go to
   ``citeproof-out/`` there (JSON and HTML unless ``--format`` or the configuration says
   otherwise).
+* **Reference lists.** A plain-text reference list (``.txt``) or a Word / OpenDocument file
+  (``.docx``, ``.odt``) is read when it is named on the command line; a folder scan never
+  picks one up (a ``notes.txt`` next to the paper is not a bibliography). ``-`` reads the list
+  from standard input (:func:`stage_stdin`).
 * **Run options.** :func:`prepare_run` turns the global options into the validated
   configuration (:func:`~citeproof.pipeline.service_impl.load_project_config`) and
   :class:`~citeproof.config.models.RunOptions`. ``--as-of`` defaults to today's UTC date from
@@ -17,7 +21,9 @@
 * **Output.** The terminal summary leads with the findings that need attention (likely
   fabricated references, identifiers that point to another work, retracted works, cited keys
   missing from the bibliography and uncited entries), then a compact summary and the report
-  paths. ``--verbose`` lists every reference and finding, ``--quiet`` prints errors only.
+  paths, and ends with the closing line of :mod:`citeproof.branding` (``<3`` for the heart
+  where the terminal cannot print it). ``--verbose`` lists every reference and finding,
+  ``--quiet`` prints errors only.
   Colour is used only on a terminal, never when ``NO_COLOR`` is set or ``--no-color`` is
   given, and always next to a text label.
 * **Exit codes** (ARCHITECTURE.md section 16): every :class:`~citeproof.errors.CiteProofError`
@@ -27,29 +33,38 @@
 
 from __future__ import annotations
 
+import atexit
 import contextlib
 import copy
 import functools
+import hashlib
 import inspect
 import os
 import re
+import shutil
 import sys
+import tempfile
 import time
 import traceback
 import typing
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
-from typing import Annotated, Any, Final, Literal, TextIO
+from typing import Annotated, Any, BinaryIO, Final, Literal, TextIO
 
 import typer
 from pydantic import ValidationError
 
 from citeproof import __version__
+from citeproof.adapters.accounts import private_folder
 from citeproof.adapters.clock import SystemClock, today_utc
+from citeproof.adapters.fs.inputs import decode_text
+from citeproof.adapters.fs.outputs import OutputDir
+from citeproof.branding import terminal_tagline
 from citeproof.config.loader import SECRET_ENV_EMAIL, LoadedConfig, default_user_config_path
 from citeproof.config.models import CiteProofConfig, RunOptions
 from citeproof.errors import (
+    LEGACY_DOCUMENT_HINT,
     CiteProofError,
     ConfigError,
     GateFailed,
@@ -60,7 +75,7 @@ from citeproof.errors import (
     StorageError,
     UsageError,
 )
-from citeproof.model.enums import RunMode, Severity
+from citeproof.model.enums import ReadTier, RunMode, Severity
 from citeproof.model.issue import Issue, issue_sort_key
 from citeproof.model.record import BibRecord
 from citeproof.pipeline.attention import (
@@ -73,9 +88,12 @@ from citeproof.pipeline.attention import (
 )
 from citeproof.pipeline.folders import skipped_note, split_folder_pdfs
 from citeproof.pipeline.service_impl import (
+    MAX_PASTED_BYTES,
+    PASTED_FILE_NAME,
     RunEnvironment,
     RunRequest,
     RunResult,
+    canonical_bytes,
     execute_run,
     load_project_config,
     tex_bibliography,
@@ -87,9 +105,12 @@ from citeproof.report.html_report import (
     VERDICT_ORDER,
     format_location,
 )
+from citeproof.report.reflist_exports import DOI_ONLY_REASON
 
 __all__ = [
     "INPUT_SUFFIXES",
+    "REFLIST_SUFFIXES",
+    "STDIN_INPUT",
     "Console",
     "GlobalOptions",
     "PreparedRun",
@@ -102,16 +123,26 @@ __all__ = [
     "print_summary",
     "root_callback",
     "run_and_report",
+    "stage_stdin",
 ]
 
 #: File suffixes a folder given as input contributes (case-insensitive).
 INPUT_SUFFIXES: Final[tuple[str, ...]] = (".aux", ".bbl", ".bcf", ".bib", ".pdf", ".tex")
+#: Reference lists (plain text, Word, OpenDocument): read only when named, never by a folder scan.
+REFLIST_SUFFIXES: Final[tuple[str, ...]] = (".txt", ".docx", ".odt")
+#: The input name that reads a reference list from standard input.
+STDIN_INPUT: Final = "-"
+#: Most bytes read from standard input (the longest list the reader ever accepts).
+MAX_STDIN_BYTES: Final = MAX_PASTED_BYTES
+#: Inputs of a check, as named in messages.
+_INPUTS_TEXT: Final = ".bib, .tex, .aux, .bcf, .bbl or .pdf files, or folders that contain them"
 #: Folders never searched when a folder is given as input.
 _SKIP_DIRS: Final[frozenset[str]] = frozenset({"citeproof-out", "node_modules", "__pycache__", "_minted"})
 #: Upper bound on the files one folder input contributes.
 MAX_FOLDER_FILES: Final = 500
-#: Formats written when neither ``--format`` nor the configuration chooses any.
-DEFAULT_CLI_FORMATS: Final[tuple[str, ...]] = ("json", "html")
+#: Formats written when neither ``--format`` nor the configuration chooses any (``reflist``
+#: writes files only for a run that read a plain-text reference list).
+DEFAULT_CLI_FORMATS: Final[tuple[str, ...]] = ("json", "html", "reflist")
 #: Findings listed in the default summary before "... and N more".
 _ATTENTION_LIMIT: Final = 12
 _GLOBAL_PANEL: Final = "Global options"
@@ -255,8 +286,9 @@ _GLOBAL_PARAMS: Final[tuple[tuple[str, str, Any], ...]] = (
             str | None,
             _opt(
                 "--format",
-                help="Report formats, comma-separated (default: json,html): json, csv, sarif, html, diff, "
-                "suggestions, bib-corrected, bib-extracted, bib-review, migration-map, duplicates; "
+                help="Report formats, comma-separated (default: json,html,reflist): json, csv, sarif, html, "
+                "diff, suggestions, bib-corrected, bib-extracted, bib-review, migration-map, duplicates, "
+                "reflist (corrected, annotated and .bib files of a pasted or .txt/.docx/.odt list); "
                 "bib = the three bib-* formats, all = every format.",
                 metavar="LIST",
             ),
@@ -588,7 +620,10 @@ def expand_inputs(
     """Absolute paths of the input files; a folder contributes its input files (recursively,
     skipping hidden folders, report folders and ``skip``)."""
     if not inputs:
-        raise UsageError("no input given: name a .bib, .tex, .bbl or .pdf file, or a folder")
+        raise UsageError(
+            "no input given: name a .bib, .tex, .bbl or .pdf file, a reference list (.txt, .docx, .odt), "
+            "or a folder"
+        )
     skipped = {p.resolve() for p in skip}
     out: dict[str, Path] = {}
     for raw in inputs:
@@ -615,9 +650,9 @@ def expand_inputs(
 #: Suffixes of files that belong to a LaTeX project but are never inputs of a check.
 _NOT_INPUT_SUFFIXES: Final[frozenset[str]] = frozenset(
     {
-        ".blg", ".cfg", ".clo", ".cls", ".def", ".doc", ".docx", ".dtx", ".eps", ".fdb_latexmk", ".fls",
-        ".gif", ".gz", ".idx", ".ind", ".ins", ".jpeg", ".jpg", ".lof", ".log", ".lot", ".odt", ".out",
-        ".png", ".ps", ".sty", ".svg", ".synctex", ".toc", ".xdv", ".zip",
+        ".blg", ".cfg", ".clo", ".cls", ".def", ".dtx", ".eps", ".fdb_latexmk", ".fls", ".gif", ".gz",
+        ".idx", ".ind", ".ins", ".jpeg", ".jpg", ".lof", ".log", ".lot", ".out", ".png", ".ps", ".sty",
+        ".svg", ".synctex", ".toc", ".xdv", ".zip",
     }
 )  # fmt: skip
 
@@ -627,12 +662,15 @@ def _check_suffix(path: Path, raw: str) -> None:
     if suffix in (".bst", ".csl"):
         raise InputError(
             f"{raw} is a citation style, not an input: give it with --style {raw}",
-            hint="Inputs are .bib, .tex, .aux, .bcf, .bbl or .pdf files, or folders that contain them.",
+            hint=f"Inputs are {_INPUTS_TEXT}, or a reference list (.txt, .docx, .odt).",
         )
+    if suffix in (".doc", ".rtf", ".pages"):
+        raise InputError(f"{raw}: {suffix} files cannot be read", hint=LEGACY_DOCUMENT_HINT)
     if suffix in _NOT_INPUT_SUFFIXES:
         raise InputError(
             f"{raw}: {suffix} files are not supported inputs",
-            hint="Give the .bib, .tex, .aux, .bcf, .bbl or .pdf files of the paper, or its folder.",
+            hint="Give the .bib, .tex, .aux, .bcf, .bbl or .pdf files of the paper, its folder, or its "
+            "reference list (.txt, .docx, .odt).",
         )
 
 
@@ -708,7 +746,7 @@ def _with_bibliography(
     file included by another input is never blamed for a missing bibliography: its root
     document names the bibliography, or is the file the error is about. ``from_folder`` (the
     inputs came from a folder) drops the hint to check the whole folder."""
-    if any(f.suffix.lower() in (".bib", ".bbl", ".pdf") for f in files):
+    if any(f.suffix.lower() in (".bib", ".bbl", ".pdf", *REFLIST_SUFFIXES) for f in files):
         return files
     out = list(files)
     texs = [f for f in files if f.suffix.lower() == ".tex"]
@@ -744,6 +782,43 @@ def _with_bibliography(
             hint=hint,
         )
     return tuple(sorted(set(out), key=lambda p: os.path.normcase(str(p))))
+
+
+def stage_stdin(stream: BinaryIO, env: Mapping[str, str] | None = None, *, keep: bool = True) -> Path:
+    """Store a reference list read from ``stream`` (standard input) and return its file.
+
+    The text is decoded like a text input (UTF-8, else Windows-1252 / Latin-1), put in the
+    canonical form of pasted text (:func:`~citeproof.formats.reflist.canonical.canonical_bytes`:
+    no byte-order mark, LF line ends, one final line end) and written as
+    ``pasted-references.txt`` into ``<user cache>/pasted/<16 hex digits of its SHA-256>/``, a
+    private folder that serves as the run's project folder. Nothing is written into the
+    current folder, and the same list always gives the same file, artifact id and project.
+    Without ``keep`` (``--no-store``) the folder is a temporary one, removed when the command
+    ends.
+    """
+    data = stream.read(MAX_STDIN_BYTES + 1)
+    if len(data) > MAX_STDIN_BYTES:
+        raise InputError(
+            "the reference list on standard input is longer than 1,000,000 characters",
+            hint="Split it into parts and check each part.",
+        )
+    stored = canonical_bytes(decode_text(data).text)
+    if not stored.strip():
+        raise InputError(
+            "standard input is empty: there is no reference list to check",
+            hint="Pipe the list in (for example: pbpaste | citeproof check -), or name a .txt file.",
+        )
+    name = hashlib.sha256(stored).hexdigest()[:16]
+    if keep:
+        folder = private_folder(user_store_path(env).parent / "pasted" / name)
+    else:
+        temporary = Path(tempfile.mkdtemp(prefix="citeproof-pasted-"))
+        atexit.register(shutil.rmtree, temporary, ignore_errors=True)
+        folder = private_folder(temporary / name)
+    target = folder / PASTED_FILE_NAME
+    if not (target.is_file() and target.read_bytes() == stored):
+        OutputDir(folder).write_bytes(PASTED_FILE_NAME, stored)
+    return target
 
 
 # ----------------------------------------------------------------------------- run preparation
@@ -811,6 +886,7 @@ def prepare_run(
     path_flags: Callable[[Path, Path], Mapping[str, Any]] | None = None,
     follow_bibliography: bool = True,
     require_bibliography: bool = False,
+    stdin: BinaryIO | None = None,
 ) -> PreparedRun:
     """Validate the invocation and build the run request (nothing runs yet).
 
@@ -822,9 +898,27 @@ def prepare_run(
     (files named on the command line become project-relative paths). ``configure`` derives
     further flag values from the loaded configuration (``verify --providers`` needs to know
     which providers are enabled).
+
+    The input ``-`` reads a reference list from ``stdin`` (default: standard input) and checks
+    it on its own (:func:`stage_stdin`); the reports then go to ``citeproof-out`` in the current
+    folder unless ``--out`` says otherwise.
     """
     console = Console.for_options(g)
     here = cwd if cwd is not None else Path.cwd()
+    staged: Path | None = None
+    if STDIN_INPUT in inputs:
+        if len(inputs) > 1:
+            raise UsageError(
+                "'-' (standard input) cannot be combined with other inputs",
+                hint="Save the list as a .txt file next to the other files and name that file instead.",
+            )
+        if g.project_root is not None:
+            raise UsageError("--project-root cannot be used with '-' (standard input)")
+        if stdin is None and sys.stdin.isatty():
+            console.note("Paste the reference list, then press Ctrl-D (on Windows Ctrl-Z, Enter).")
+        staged = stage_stdin(stdin if stdin is not None else sys.stdin.buffer, env, keep=not g.no_store)
+        inputs = (str(staged),)
+        g = replace(g, out=g.out if g.out is not None else here / "citeproof-out")
     if g.project_root is not None:
         root_path = _resolve_cli_path(g.project_root, here)
         if not root_path.is_dir():
@@ -842,6 +936,8 @@ def prepare_run(
         files = _with_bibliography(
             files, console, here, require=require_bibliography, from_folder=from_folder
         )
+    if staged is not None:
+        root = staged.parent.resolve()
     if root is None:
         root = find_project_root(files, here)
     paths = _relative_inputs(files, root)
@@ -1248,6 +1344,19 @@ def print_summary(
         elif others:
             listing += f" (+{others} more in {_rel(result.output_dir, prepared.cwd)})"
         c.out(f"  {'Reports':<11} {listing}")
+        doi_only = any(DOI_ONLY_REASON in r.uncertainty.reasons for r in res.records)
+        partly_read = any(r.read_tier is ReadTier.IDENTIFIER_ONLY for r in res.records)
+        if doi_only:
+            corrected_note = "(your list; checked by DOI only, so no detail is written in)"
+        elif partly_read:
+            corrected_note = (
+                "(your list, with the details found to differ written in; "
+                "partly read references are left as given: compare by hand)"
+            )
+        else:
+            corrected_note = "(your list, with the details found to differ written in)"
+        for name in sorted(n for n in result.written if n.endswith("references.corrected.txt")):
+            c.out(f"  {'Corrected':<11} {_rel(result.output_dir / name, prepared.cwd)} {corrected_note}")
     elif prepared.request.options.dry_run:
         c.out(f"  {'Reports':<11} none written (--dry-run)")
 
@@ -1257,6 +1366,9 @@ def print_summary(
     if gate_line:
         c.out("")
         c.out(c.style(gate_line, gate_tone or ("error" if gate_failed else "verified")))
+
+    c.out("")
+    c.out(c.style(terminal_tagline(), "muted"))
 
 
 def _print_details(prepared: PreparedRun, result: RunResult) -> None:

@@ -30,8 +30,8 @@ from tests.unit.formats_bbl.fixtures import (
 )
 
 # apacite's \APACaddressPublisher{address}{publisher} prints "address: publisher"
-# (apacite.sty, \DeclareRobustCommand{\APACaddressPublisher}). The prototype in research note
-# 09 dropped the colon and listed that as a known defect ("loses the colon"); the decoder
+# (apacite.sty, \DeclareRobustCommand{\APACaddressPublisher}). The prototype in docs/research/09
+# dropped the colon and listed that as a known defect ("loses the colon"); the decoder
 # implements the macro's definition, so this one reference text differs from the note.
 APACITE_CORRECTION = {
     ("apacite", "knuth1984"): "Knuth, D. E. (1984). The TeXbook. Reading, MA: Addison-Wesley.",
@@ -46,7 +46,7 @@ def _note09_cases() -> list[tuple[str, str, str | None, str]]:
     return cases
 
 
-# -- acceptance: decoded text equals the reference outputs of note 09 section 4.4 ------------------
+# -- acceptance: decoded text equals the reference outputs of docs/research/09 section 4.4 ------------------
 
 
 def test_note09_covers_at_least_eight_styles() -> None:

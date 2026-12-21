@@ -151,6 +151,49 @@ def test_verify_replay_matches_cli(page: tuple[Chrome, float], tmp_path: Path) -
     assert got["hash"] == expected
 
 
+def test_pasted_list_replay_matches_cli(page: tuple[Chrome, float], tmp_path: Path) -> None:
+    """A list pasted into the page (as a browser keeps it: any line ends, a byte-order mark,
+    blank lines at the end) gives the result hash of ``citeproof check -`` with that text."""
+    from tests.browser.test_runner_reflist import PASTES, _snapshot_of
+
+    chrome, _ = page
+    text = PASTES[4]  # CRLF line ends and non-ASCII text
+    snapshot = _snapshot_of(tmp_path / "record", text)
+    project = tmp_path / "cli"
+    project.mkdir()
+    out = tmp_path / "cli-out"
+    exe = Path(sys.executable).with_name("citeproof")
+    proc = subprocess.run(
+        [str(exe), "check", "-", "--replay", str(snapshot), "--out", str(out), "--format", "json"],
+        cwd=project,
+        input=text.encode("utf-8"),
+        capture_output=True,
+        timeout=600,
+        check=False,
+    )
+    assert (out / "report.json").is_file(), proc.stdout + proc.stderr
+    expected = json.loads((out / "report.json").read_text(encoding="utf-8"))["manifest"]["result_hash"]
+    chrome.evaluate(
+        "document.getElementById('clear-files').click();"
+        "document.getElementById('command-check').click();"
+        "document.getElementById('mode-replay').click();"
+        "document.getElementById('strict').checked = false;"
+        f"const box = document.getElementById('pasted'); box.value = {json.dumps(text)};"
+        "box.dispatchEvent(new Event('input')); true"
+    )
+    chrome.set_files("#snapshot", [str(snapshot)])
+    chrome.wait_for("!document.getElementById('run-button').disabled", timeout=30)
+    chrome.evaluate("document.getElementById('run-button').click(); true")
+    chrome.wait_for("document.body.dataset.state === 'running'", timeout=30)
+    state = chrome.wait_for(
+        "['done', 'error'].includes(document.body.dataset.state) && document.body.dataset.state",
+        timeout=RUN_TIMEOUT,
+    )
+    assert state == "done", chrome.evaluate("document.getElementById('run-error').textContent")
+    assert chrome.evaluate("document.getElementById('result-hash').textContent") == expected
+    chrome.evaluate("document.getElementById('pasted').value = ''; true")
+
+
 @pytest.mark.network
 def test_online_snapshot_replays_in_cli(page: tuple[Chrome, float], tmp_path: Path) -> None:
     """A live online run in the browser, exported as a snapshot, replays to the same hash in the CLI."""

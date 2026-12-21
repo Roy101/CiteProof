@@ -25,14 +25,14 @@ from citeproof.core.normalize.latex import (
 
 R = LatexProfile.RENDERED
 
-# The .bst macro table of research note 09 section 4.3 (owned by formats.bbl; reproduced here
+# The .bst macro table of docs/research/09 section 4.3 (owned by formats.bbl; reproduced here
 # only to show that the decoder reproduces the note's examples when given that table).
 BST_MACROS = (
     LatexMacro("bibinfo", "{{", "%(2)s"),
     LatexMacro("BIBand", "", " and "),
 )
 
-# Research note 09 section 4.3, ``test_l2t.py`` (pylatexenc 2.11, verified live).
+# docs/research/09 section 4.3, ``test_l2t.py`` (pylatexenc 2.11, verified live).
 NOTE09_CASES = [
     ('G{\\"o}del', "G\u00f6del"),
     ('G\\"odel', "G\u00f6del"),
@@ -84,7 +84,7 @@ def test_rendered_profile_keeps_tex_comments() -> None:
 
 
 def test_field_profile_math_verbatim_note11() -> None:
-    # VERIFICATION_PROTOCOL.md 8.1 step 1 / note 11 section 1.2: math kept verbatim
+    # VERIFICATION_PROTOCOL.md 8.1 step 1 / docs/research/11 section 1.2: math kept verbatim
     result = decode_latex(r"The {\em Effect} of $\alpha$-decay on \textbf{X} \& Y")
     assert result.text == r"The Effect of $\alpha$-decay on X & Y"
     assert result.transforms == (DECODE,)
@@ -92,7 +92,7 @@ def test_field_profile_math_verbatim_note11() -> None:
 
 
 def test_note06_gotcha_dois_and_urls_survive() -> None:
-    # bibtexparser's LatexDecodingMiddleware cut these at '%' (note 06 section 1.1.6)
+    # bibtexparser's LatexDecodingMiddleware cut these at '%' (docs/research/06 section 1.1.6)
     assert decode_field("url", "https://x.org/a_b%20c").text == "https://x.org/a_b%20c"
     assert decode_field("doi", "10.1000/a%b_c").text == "10.1000/a%b_c"
     assert decode_field("DOI", "10.1000/a%b_c").transforms == (VERBATIM,)

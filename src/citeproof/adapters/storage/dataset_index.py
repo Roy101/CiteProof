@@ -1,6 +1,6 @@
 """SQLite ``DatasetIndex`` (``providers.base.DatasetIndex``) and the Retraction Watch CSV import.
 
-The Retraction Watch database (``retraction_watch.csv``, research notes 02 section 5.4 and 07
+The Retraction Watch database (``retraction_watch.csv``, docs/research/02 section 5.4 and 07
 section A.2) is downloaded only by the explicit ``citeproof data fetch retraction-watch``
 command into the user cache. :func:`import_retraction_watch` indexes it into the user store
 (ARCHITECTURE.md section 21):
@@ -65,7 +65,7 @@ __all__ = [
 
 RETRACTION_WATCH = "retraction_watch"
 
-#: Header of ``retraction_watch.csv`` (verified live, research note 07 section A.2). The file
+#: Header of ``retraction_watch.csv`` (verified live, docs/research/07 section A.2). The file
 #: ends every line with a comma, i.e. an unnamed empty last column, which is ignored.
 RW_COLUMNS: tuple[str, ...] = (
     "Record ID",

@@ -1,0 +1,94 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Akerlund and de~Forcrand(2016)]{akerlund20164mwb}
+Oscar Akerlund and Philippe de~Forcrand.
+\newblock Mean distribution approach to spin and gauge theories.
+\newblock \emph{Nuclear Physics B}, 905:\penalty0 1--15, 2016.
+\newblock \doi{10.1016/j.nuclphysb.2016.02.006}.
+
+\bibitem[Akerlund et~al.(2016)Akerlund, de~Forcrand, and Rindlisbacher]{akerlund201636jt}
+Oscar Akerlund, Philippe de~Forcrand, and Tobias Rindlisbacher.
+\newblock Oscillating propagators in heavy-dense {QCD}.
+\newblock \emph{J. High Energ. Phys.}, 2016\penalty0 (10):\penalty0 55, 2016.
+\newblock \doi{10.1007/jhep10(2016)055}.
+
+\bibitem[Argyros(1999)]{argyros1999tcdy}
+Ioannis~K. Argyros,
+\newblock Results on newton methods. part 1: A unified approach for constructing perturbed newton-like methods in banach space and their applications.
+\newblock \emph{Applied Mathematics and Computation}, 102\penalty0 (2-3):\penalty0 203--222, 1999.
+\newblock \doi{10.1016/s0096-3003(98)10017-6}.
+
+\bibitem[Calude and Chitescu(1983)]{calude1983t3hv}
+Cristian Calude and Ion Chitescu.
+\newblock On representability of p. martin-l{\"o}f tests.
+\newblock \emph{Kybernetika}, 19\penalty0 (1):\penalty0 42--47, 1983.
+
+\bibitem[Lallement et~al.(2014)Lallement, Bertaux, Qu{\'e}merais, and Sandel]{lallement2014khq4}
+R.~Lallement, J.~L. Bertaux, E.~Qu{\'e}merais, and B.~R. Sandel.
+\newblock Galactic cosmic rays measured by {UVS} on voyager 1 and the end of the modulation: Is the upwind heliopause a collapsed charge-exchange layer?
+\newblock \emph{Astronomy \& Astrophysics}, 563:\penalty0 A108, 2014.
+\newblock \doi{10.1051/0004-6361/201322705}.
+
+\bibitem[Lei and Wang(2008)]{lei2008x7ou}
+Jin-Zhi Lei and Chang-Yi Wang.
+\newblock On the reducibility of compartmental matrices.
+\newblock \emph{Computers in Biology and Medicine}, 38\penalty0 (8):\penalty0 881--885, 2008.
+\newblock \doi{10.1016/j.compbiomed.2008.05.004}.
+
+\bibitem[Manzano et~al.(2024)Manzano, Gu{\'e}gan, {Le Breton}, Devigne, and Babel]{manzano2024gbk4}
+Maxime Manzano, Sylvain Gu{\'e}gan, Ronan {Le Breton}, Louise Devigne, and Marie Babel.
+\newblock Force-triggered control design for user intent-driven assistive upper-limb robots.
+\newblock In \emph{2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 135-140. IEEE, 2024.
+\newblock \doi{10.1109/iros58592.2024.10801685}.
+
+\bibitem[{Ning Zhang} et~al.(2006){Ning Zhang}, Ozsu, Aboulnaga, and Ilyas]{ningzhang2006qnac}
+{Ning Zhang}, M.T. Ozsu, A.~Aboulnaga, and I.F. Ilyas.
+\newblock {XSEED}: Accurate and fast cardinality estimation for {XPath} queries.
+\newblock In \emph{22nd International Conference on Data Engineering (ICDE'06)}, pages 61--61. IEEE, 2006.
+\newblock \doi{10.1109/icde.2006.178}.
+
+\bibitem[Raja et~al.(2019)Raja, Subramanian, Ingale, and Ramesh]{raja2019wfly}
+K.~Sasikumar Raja, Prasad Subramanian, Madhusudan Ingale, and R.~Ramesh.
+\newblock Dissipation scale lengths of solar wind turbulence.
+\newblock \emph{The Astrophysical Journal}, 872\penalty0 (1):\penalty0 77, 2019.
+\newblock \doi{10.3847/1538-4357/aafd33}.
+
+\bibitem[Rine(1975)]{rine1975pnrp}
+David~C. Rine,
+\newblock Multivalued logic in programming and flowcharting.
+\newblock \emph{Aust. Comput. J.}, 7\penalty0 (2):\penalty0 75--79, 1975.
+
+\bibitem[Sterling and Stark(2009)]{sterling2009j6a3}
+T.~Sterling and D.~Stark.
+\newblock A high-performance computing forecast: Partly cloudy.
+\newblock \emph{Computing in Science \& Engineering}, 11\penalty0 (4):\penalty0 42--49, 2009.
+\newblock \doi{10.1109/mcse.2009.111}.
+
+\bibitem[Villa-Garc{\'\i}a and {Gonz{\'a}lez Rodr{\'\i}guez}(2020)]{villagarcia20206yfv}
+Julio Villa-Garc{\'\i}a and Raquel {Gonz{\'a}lez Rodr{\'\i}guez}.
+\newblock Dialectal variation in the expression of que in s{\'\i}-que {\textquoteleft}yes that{\textquoteright} contexts across spanish: The case of some latin american spanish varieties.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1186}.
+
+\bibitem[Wang et~al.(2023)Wang, Trach, Fu, Behrens, Schwender, Liu, Lei, Vafeiadis, H{\"a}rtig, and Chen]{wang202375a2}
+Jiawei Wang, Bohdan Trach, Ming Fu, Diogo Behrens, Jonathan Schwender, Yutao Liu, Jitang Lei, Viktor Vafeiadis, Hermann H{\"a}rtig, and Haibo Chen.
+\newblock {BWoS}: Formally verified block-based work stealing for parallel processing.
+\newblock In \emph{17th USENIX Symposium on Operating Systems Design and Implementation, OSDI 2023, Boston, MA, USA, July 10-12, 2023}, pages 833--850, 2023.
+
+\bibitem[Wu et~al.(2020)Wu, He, Tan, Chen, Yang, and Wen]{wu202037qd}
+Wenhao Wu, Dongliang He, Xiao Tan, Shifeng Chen, Yi~Yang, and Shilei Wen.
+\newblock Dynamic inference: A new approach toward efficient video action recognition.
+\newblock In \emph{2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)}, pages 2890--2898. IEEE, 2020.
+\newblock \doi{10.1109/cvprw50498.2020.00346}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Li, Pan, Chang, Ge, and Su]{zhang2020ox7x}
+Miao Zhang et~al.
+\newblock Differentiable neural architecture search in equivalent space with exploration enhancement.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\end{thebibliography}

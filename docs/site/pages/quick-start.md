@@ -9,7 +9,7 @@ There are four ways to run CiteProof. They give the same results for the same fi
 | You already use Docker, or you want every feature without installing TeX | [Docker](#docker) |
 | You use Python or want the command line (scripts, CI) | [Python package](#python-package) |
 
-Every edition except the browser edition opens the same web interface: a page in your browser that runs on your own computer. Drop your `.bib`, `.tex` or PDF files on it and press **Check**.
+Every edition except the browser edition opens the same web interface: a page in your browser that runs on your own computer. Paste your reference list or drop your `.bib`, `.tex` or PDF files on it and press **Start check**.
 
 ## Browser edition
 
@@ -21,7 +21,7 @@ Works on any system with an up-to-date browser (Chrome, Edge, Firefox or Safari)
 1. Open the browser edition from the CiteProof website (it is not part of this build of the website).
 {% endif %}
 2. Wait until the page says it is ready. The first visit downloads the program once (some tens of megabytes); later visits start quickly from your browser's cache.
-3. Drag your `.bib`, `.tex`, `.aux`, `.bbl` or PDF files onto the page and press **Check**.
+3. Paste your reference list, or drag your `.bib`, `.tex`, `.aux`, `.bbl` or PDF files onto the page, and press **Start check**.
 4. Read the report on the page and save the files you need.
 
 Your files never leave your browser. Only the minimum needed to look a reference up is sent to the registries (see [Privacy](privacy.html)). A browser cannot run TeX or other programs, so rendering with a BibTeX `.bst` style and pandoc output are shown as "unavailable: needs TeX"; every other check works.
@@ -148,13 +148,21 @@ citeproof check refs.bib
 citeproof check paper.tex
 # the PDF of a paper
 citeproof check paper.pdf
+# a reference list in any style: APA, MLA, IEEE, Harvard, Vancouver, Chicago and others (.txt, .docx, .odt)
+citeproof check refs.txt
+# a reference list typed or pasted into the terminal: paste the list, then Ctrl-D; on Windows Ctrl-Z, Enter
+citeproof check -
+# a reference list from the clipboard on macOS (on Linux: xclip -selection clipboard -o | citeproof check -)
+pbpaste | citeproof check -
 # the web interface, at http://127.0.0.1:8000/
 citeproof serve
 ```
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof --help` lists every command.
 
-What to look for in the report, task by task: [fake or hallucinated references](fake-references.html), [DOIs](check-dois.html), [retracted papers](retracted-references.html), [a LaTeX paper or its PDF before submission](latex-pdf-references.html), and [duplicate or incomplete entries](bibtex-duplicates.html).
+In version 0.2.0 a pasted reference list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago author-date is checked in full, with or without a DOI; a list read as any other style is checked by DOI only. A reference that cannot be read reliably is never accused or changed, and one that cannot be read at all is listed as not checked. A `.bib` file, LaTeX source or PDF is checked in full in every style. See [Check a reference list](reference-lists.html) and [How accurate is CiteProof?](accuracy.html).
+
+What to look for in the report, task by task: [a pasted reference list](reference-lists.html), [fake or hallucinated citations](fake-references.html), [DOIs](check-dois.html), [retracted papers](retracted-references.html), [a LaTeX paper or its PDF before submission](latex-pdf-references.html), and [duplicate or incomplete entries](bibtex-duplicates.html).
 
 `pip install citeproof` works too, preferably inside a virtual environment.
 

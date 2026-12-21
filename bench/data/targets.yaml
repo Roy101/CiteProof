@@ -1,5 +1,5 @@
 # Acceptance targets (EVALUATION.md section 10). Fixed before the first test-split scoring.
-# Loosening a target needs a recorded owner decision (EVALUATION.md section 11).
+# Loosening a target needs a recorded project decision (EVALUATION.md section 11).
 #
 # Each target is a list of checks on metric rows of the bench report. A check selects rows by
 # suite, split, stratum (or stratum_regex with an optional min_denominator: every selected row
@@ -23,11 +23,34 @@
 # corrects its scope, none loosens a threshold): T1 bounds the FAR with the reference as the
 # unit; T3 stratifies by the DOI of the rendered input; T1-T3, T25 and T28 require at least one
 # accusation to be informative; T13-T16 use the test split and leave out the six documents the
-# extractor was developed on (research note 08); T4 also reports the FIER with the reference as
+# extractor was developed on; T4 also reports the FIER with the reference as
 # the unit (a reference flagged on any track; tracked, the gate keeps the pooled definition);
 # the smoke gate has its own checks.
+#
+# Version 3 (CiteProof 0.2.0, paste track, EVALUATION.md section 2.17): adds the `paste`
+# section, targets T-P1 to T-P12 for `gate --level paste`, evaluated on each of its splits
+# (dev and validation for the development scoring; the held-out scoring of benchmark 2 uses the
+# test split of the paste build of corpus-v2). T-P11 compares the rows of T1-T6 with the report
+# of the previous release (`gate --level paste --baseline <report>`). T1-T28 and the smoke
+# targets are unchanged. Thresholds are those set for 0.2.0; they may be tightened on the
+# validation split only, before the freeze, and never loosened without a recorded project decision.
+#
+# Version 3, review of the dev and validation scoring (EVALUATION.md section 13.28), before the
+# freeze: T-P13 (no integrity verdict on a genuine reference with a right identifier, unaligned
+# and merged records included; a hard gate) and the reported false METADATA_MISMATCH rates;
+# T-P2 also counts METADATA_MISMATCH; T-P1 counts every integrity verdict on an unaligned or
+# merged record; the reference-unit bound of T-P1 is decided on the held-out (test) split only
+# and reported on dev and validation, where it cannot be reached (at least 598 genuine
+# references are needed; dev is never pooled into a gate decision). `gate --level paste` also
+# fails when a paste partition failed or fewer documents were scored than the build wrote, and
+# measures T-P11 with `--corpus-report` (corpus tracks, new code) against `--baseline`.
+#
+# Version 3, before the corpus-v3 scoring (EVALUATION.md section 2.17, project decision of
+# 2026-12-19): T-P4 sets `empty_stratum: pass_reported`. A style and noise stratum with no
+# readable reference (0/0) counts as passed and is listed under `empty_strata`; its non-readable
+# share is reported by T-P7 and the paste report. Written before any corpus-v3 scoring.
 
-version: 2
+version: 3
 split: test
 
 targets:
@@ -305,3 +328,127 @@ smoke:
       level: gate
       checks:
         - {suite: repro, split: all, stratum: all, metric: reproducibility_rate, field: value, op: "==", threshold: "1"}
+
+paste:
+  # Splits of the paste build scored by `gate --level paste` (suite P); the gate evaluates the
+  # splits a report scored. `test` is the held-out paste scoring of corpus-v2 (EVALUATION.md
+  # section 2.17). Values confirmed on the v1 validation paste scoring (section 13.27); the
+  # review of that scoring (section 13.28) added T-P13, extended T-P2 to METADATA_MISMATCH and
+  # T-P1 to every integrity verdict on unaligned and merged records, and decides the
+  # reference-unit bound of T-P1 on the held-out split alone (never on dev, never pooled).
+  splits: [dev, validation, test]
+  targets:
+    - id: T-P1
+      title: No false accusation on pasted text (unaligned and merged records included)
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: far_with_unaligned, field: numerator, op: "==", threshold: 0}
+        # The reference-unit bound needs at least 598 genuine references without error; dev (450)
+        # and validation (299) cannot reach it, so it is reported there and decided on test only.
+        - {suite: P, stratum: unit=reference, metric: far_with_unaligned, field: ub95, op: "<=", threshold: "0.005", splits: [test]}
+        - {suite: P, stratum: unit=reference, metric: far_with_unaligned, field: ub95, op: report, level: tracked, splits: [dev, validation]}
+        - {suite: P, stratum: all, metric: accusations_any_class, field: numerator, op: report, level: tracked}
+
+    - id: T-P2
+      title: No accusing verdict or metadata mismatch on a reference not read reliably (read tier and identity fields)
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: accusing_unreliable, field: numerator, op: "==", threshold: 0}
+
+    - id: T-P3
+      title: No silent DOI error on a genuine reference
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: silent_doi_genuine, field: numerator, op: "==", threshold: 0}
+
+    - id: T-P4
+      title: Readable but a core field wrong, per style (clean and word)
+      level: gate
+      checks:
+        - {suite: P, stratum_regex: "^style=[^|]+\\|noise=(clean|word)$", metric: readable_core_wrong, field: value, op: "<=", threshold: "0.005", empty_stratum: pass_reported}
+        # T-P4s pre-registered 2026-12-20, before any corpus-v3 scoring: the same
+        # limit for family names compared with particles and compound words kept (rule
+        # strict-authors@1 of the scorer; EVALUATION.md section 2.17)
+        - {suite: P, stratum_regex: "^style=[^|]+\\|noise=(clean|word)$", metric: readable_authors_strict_wrong, field: value, op: "<=", threshold: "0.005", empty_stratum: pass_reported}
+
+    - id: T-P5
+      title: No merged entry read as readable
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: merged_readable, field: numerator, op: "==", threshold: 0}
+
+    - id: T-P6
+      title: Segmentation (E2 strict)
+      level: gate
+      checks:
+        - {suite: P, stratum: noise=clean, metric: segmentation_strict, field: value, op: ">=", threshold: "0.99"}
+        - {suite: P, stratum: noise=word, metric: segmentation_strict, field: value, op: ">=", threshold: "0.99"}
+        - {suite: P, stratum: noise=clean|family=numbered, metric: segmentation_strict, field: value, op: ">=", threshold: "0.99"}
+        - {suite: P, stratum: noise=indent, metric: segmentation_strict, field: value, op: ">=", threshold: "0.99"}
+        - {suite: P, stratum: noise=pdfcopy|family=author-date, metric: segmentation_strict, field: value, op: ">=", threshold: "0.95"}
+
+    - id: T-P7
+      title: Unreadable rate per style (clean)
+      level: gate
+      checks:
+        - {suite: P, stratum_regex: "^style=[^|]+\\|noise=clean$", metric: unreadable_rate, field: value, op: "<=", threshold: "0.05"}
+
+    - id: T-P8
+      title: Identity resolution, strict, G and C, clean
+      level: gate
+      checks:
+        - {suite: P, stratum: noise=clean|suite=G+C, metric: identity_precision_strict, field: value, op: ">=", threshold: "0.99"}
+        - {suite: P, stratum: noise=clean|suite=G+C, metric: identity_f05_strict, field: value, op: ">=", threshold: "0.95"}
+
+    - id: T-P9
+      title: Corrected list, no harmful change and change precision
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: harmful_patches, field: numerator, op: "==", threshold: 0}
+        - {suite: P, stratum: all, metric: patch_precision, field: value, op: ">=", threshold: "0.95"}
+        # pre-registered 2026-12-20, before any corpus-v3 scoring: applied changes
+        # to a field the gold holds no value for are counted and reported (target 0)
+        - {suite: P, stratum: all, metric: patches_unjudged, field: numerator, op: report, level: tracked}
+
+    - id: T-P10
+      title: Pasted text and Word file give the same result (clean)
+      level: gate
+      checks:
+        - {suite: P, stratum: noise=clean, metric: docx_parity_mismatches, field: numerator, op: "==", threshold: 0}
+
+    - id: T-P11
+      title: Corpus-track results unchanged (T1-T6 rows equal to the previous release)
+      level: gate
+      baseline_targets: [T1, T2, T3, T4, T5, T6]
+      checks: []
+
+    - id: T-P12
+      title: Fabricated recall, recall at design and not verified for any reason, per style and noise
+      level: tracked
+      checks:
+        - {suite: P, stratum: all, metric: fabricated_recall, field: value, op: report}
+        - {suite: P, stratum: all, metric: fabricated_recall_at_design, field: value, op: report}
+        - {suite: P, stratum: all, metric: not_verified_any_reason_rate, field: value, op: report}
+        - {suite: P, stratum_regex: "^(style|noise)=[^|]+$", metric: fabricated_recall, field: value, op: report}
+        - {suite: P, stratum_regex: "^(style|noise)=[^|]+$", metric: fabricated_recall_at_design, field: value, op: report}
+        - {suite: P, stratum_regex: "^(style|noise)=[^|]+$", metric: not_verified_any_reason_rate, field: value, op: report}
+
+    - id: T-P13
+      title: No integrity verdict on a genuine reference with a right identifier (FIER), unaligned and merged records included
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: false_integrity_with_unaligned, field: numerator, op: "==", threshold: 0}
+        - {suite: P, stratum: all, metric: false_mm_genuine_clean, field: value, op: report, level: tracked}
+        - {suite: P, stratum: all, metric: false_mm_genuine, field: value, op: report, level: tracked}
+        - {suite: P, stratum_regex: "^style=[^|]+$", metric: false_mm_genuine_clean, field: value, op: report, level: tracked}
+
+    # T-P14 pre-registered 2026-12-20, before any corpus-v3 scoring
+    # (EVALUATION.md section 2.17): the rule forbids every accusing verdict and every
+    # METADATA_MISMATCH on a real reference, not only the integrity verdicts of T-P13.
+    - id: T-P14
+      title: No accusing verdict or METADATA_MISMATCH on any genuine reference the gold does not accept it for (ACC-gen), unaligned and merged records included; no false METADATA_MISMATCH on genuine_clean
+      level: gate
+      checks:
+        - {suite: P, stratum: all, metric: accusing_gen, field: numerator, op: "==", threshold: 0}
+        - {suite: P, stratum: all, metric: false_mm_genuine_clean, field: numerator, op: "==", threshold: 0}
+        - {suite: P, stratum_regex: "^style=[^|]+$", metric: accusing_gen, field: numerator, op: report, level: tracked}

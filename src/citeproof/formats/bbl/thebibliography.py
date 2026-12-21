@@ -1,7 +1,7 @@
 r"""``thebibliography`` reader: ``\bibitem[label]{key}`` items decoded to Unicode, and records.
 
 A ``thebibliography`` environment is what bibtex writes into a ``.bbl`` file and what authors
-type by hand into a ``.tex`` file. This module (research note 09 section 4):
+type by hand into a ``.tex`` file. This module (docs/research/09 section 4):
 
 * **Splits** the environment into items with a brace-aware scanner. TeX comments are removed
   with TeX semantics (``%`` to the end of the line, together with the line break and the

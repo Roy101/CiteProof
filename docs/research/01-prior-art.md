@@ -400,7 +400,7 @@ Evaluation methodology for our benchmark. [VERIFIED-DOCS https://www.crossref.or
   - Crossref concurrency per tier: public 1, polite 3, Plus 50. It honours `x-concurrency-limit`.
   - On HTTP 429: exponential backoff with full jitter (base 1 s, cap 60 s), dropping to concurrency 1.
   - On 10k PDFs: polite tier 17 s/doc with 4.7% failures; Plus 4.3 s/doc with 0.85% failures.
-- **Classic record linkage** (Fellegi–Sunter probabilistic linkage, blocking, Jaro-Winkler for names): standard background, not re-verified this session [UNVERIFIED]. SBMV is effectively a hand-tuned Fellegi–Sunter-style weighted agreement score with a blocking step done by the search engine.
+- **Classic record linkage** (Fellegi–Sunter probabilistic linkage, blocking, Jaro-Winkler for names): standard background, not re-verified for this note [UNVERIFIED]. SBMV is effectively a hand-tuned Fellegi–Sunter-style weighted agreement score with a blocking step done by the search engine.
 
 ---
 

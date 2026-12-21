@@ -1,4 +1,4 @@
-"""Deterministic blocking keys and candidate pairs (research note 11 section 2.3).
+"""Deterministic blocking keys and candidate pairs (docs/research/11 section 2.3).
 
 Two records become a candidate pair when they share any blocking key:
 
@@ -30,7 +30,7 @@ from citeproof.core.duplicates.linkage import DupRecord, marker_of
 
 __all__ = ["DEFAULT_WINDOW", "blocking_keys", "candidate_pairs"]
 
-#: Sorted-neighbourhood window (research note 11 section 2.3).
+#: Sorted-neighbourhood window (docs/research/11 section 2.3).
 DEFAULT_WINDOW: Final = 3
 _PREFIX_LEN: Final = 12
 

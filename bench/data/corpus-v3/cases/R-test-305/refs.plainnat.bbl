@@ -1,0 +1,210 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ali et~al.(2016)Ali, Becker, Ballard, Magee, and Magee]{ali2016emip}
+V.~Ali, L.~K. Becker, Q.~F. Ballard, S.~C. Magee, and R.~K. Magee.
+\newblock Efficient proofs in wireless sensor networks: provable neural ranking.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17\penalty0 (4):\penalty0 23--38, 2016.
+
+\bibitem[Blackwell et~al.(1998)Blackwell, Morgan, and DiGioia]{blackwell19986rdu}
+Mike Blackwell, Fritz Morgan, and Anthony~M. DiGioia.
+\newblock Augmented reality and its future in orthopaedics.
+\newblock \emph{Clinical Orthopaedics and Related Research}, 354:\penalty0 111--122, 1998.
+\newblock \doi{10.1097/00003086-199809000-00015}.
+
+\bibitem[{Boeckx, Cedric}(2004)]{boeckxcedric2004uqs4}
+{Boeckx, Cedric}.
+\newblock Long{-}distance agreement in hindi: Some theoretical implications.
+\newblock \emph{Studia Linguistica}, 58:\penalty0 23, 2004.
+\newblock \doi{10.1111/j.0039-3193.2004.00108.x}.
+
+\bibitem[Bross and Fraser(2020)]{bross2020xta7}
+Fabian Bross and Katherine Fraser.
+\newblock Contrastive focus reduplication and the modification puzzle.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1075}.
+
+\bibitem[Bruce et~al.(2020)Bruce, Harding, and Mayer]{bruce2020hsgx}
+O.~B. Bruce, A.~J. Harding, and H.~V. Mayer.
+\newblock Serum ferritin as a predictor of preterm birth in primary care patients.
+\newblock \emph{Journal of Managed Care \& Specialty Pharmacy}, 23\penalty0 (8):\penalty0 428--439, 2020.
+\newblock \doi{10.18553/jmcp.2020.79485}.
+
+\bibitem[Christie and Atkins(2024)]{christie2024hflu}
+C.~U. Christie and M.~O. Atkins.
+\newblock Signatures of superconductivity in precision spectroscopy.
+\newblock \emph{Nonlinear Dynamics}, 79\penalty0 (3):\penalty0 1666--1678, 2024.
+
+\bibitem[Connors et~al.(2023)Connors, Fleming, and Francisco]{connors2023doml}
+L.~Connors, O.~Fleming, and B.~Francisco.
+\newblock Prevalence and determinants of renal function decline in pregnant women.
+\newblock \emph{Corrosion}, 71\penalty0 (12):\penalty0 1147--1168, 2023.
+\newblock \doi{10.5006/8331}.
+
+\bibitem[Elamvazhuthi et~al.(2018)Elamvazhuthi, Biswal, and Berman]{elamvazhuthi20182goi}
+Karthik Elamvazhuthi, Shiba Biswal, and Spring Berman.
+\newblock Mean-field stabilization of robotic swarms to probability distributions with disconnected supports.
+\newblock In \emph{2018 Annual American Control Conference (ACC)}, pages 885--892. IEEE, 2018.
+\newblock \doi{10.23919/acc.2018.8431780}.
+
+\bibitem[Faghiri and Samvelian(2020)]{faghiri2020umvr}
+Pegah Faghiri and Pollet Samvelian.
+\newblock Word order preferences and the effect of phrasal length in {SOV} languages: evidence from sentence production in persian.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1078}.
+
+\bibitem[Fredriksson et~al.(2025)Fredriksson, Bai, Saradagi, and Nikolakopoulos]{fredriksson2025hjjj}
+Scott Fredriksson, Yifan Bai, Akshit Saradagi, and George Nikolakopoulos.
+\newblock Multi-agent path finding using conflict-based search and structural-semantic topometric maps.
+\newblock In \emph{2025 IEEE International Conference on Robotics and Automation (ICRA)}, pages 4229--4235. IEEE, 2025.
+\newblock \doi{10.1109/icra55743.2025.11128758}.
+
+\bibitem[GOLIJANIN et~al.(2003)GOLIJANIN, YOSSEPOWITCH, BECK, SOGANI, and DALBAGNI]{golijanin2003dqwk}
+DRAGAN GOLIJANIN, OFER YOSSEPOWITCH, STEPHEN~D. BECK, PRAMOD SOGANI, and GUIDO DALBAGNI.
+\newblock Carcinoma in a bladder diverticulum: Presentation and treatment outcome.
+\newblock \emph{Journal of Urology}, 170\penalty0 (5):\penalty0 1761--1764, 2003.
+\newblock \doi{10.1097/01.ju.0000091800.15-
+071.52}.
+
+\bibitem[Howell(2023)]{howell20235l6l}
+Gema Howell.
+\newblock Implementation guidance for {VVSG} 2.0:: Auditing.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Jabbari et~al.(2015)Jabbari, Rogers, Roth, and Wu]{jabbari20157dld}
+Shahin Jabbari, Ryan Rogers, Aaron Roth, and Zhiwei~Steven Wu.
+\newblock Learning from rational behavior: Predicting solutions to unknown linear programs, 2015.
+
+\bibitem[Jaiswal et~al.(2023)Jaiswal, Liu, Chen, Ding, and Wang]{jaiswal2023ymn2}
+Ajay Jaiswal, Shiwei Liu, Tianlong Chen, Ying Ding, and Zhangyang Wang.
+\newblock Graph ladling: Shockingly simple parallel {GNN} training without intermediate communication, 2023.
+
+\bibitem[Jha et~al.(2017)Jha, Ryu, Choi, and Kaushik]{jha2017haqn}
+Nayansi Jha, Jae~Jun Ryu, Eun~Ha Choi, and Nagendra~Kumar Kaushik.
+\newblock Generation and role of reactive oxygen and nitrogen species induced by plasma, lasers, chemical agents, and other systems in dentistry.
+\newblock \emph{Oxidative Medicine and Cellular Longevity}, 2017\penalty0 (1):\penalty0 7542540, 2017.
+\newblock \doi{10.1155/2017/7545540}.
+
+\bibitem[Jin et~al.(2023)Jin, Marshall, and Puskar]{jin2023hbvt}
+Sheng Jin, Jennifer Marshall, and Erik Puskar.
+\newblock A guide to united states personal protective equipment compliance requirements.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 2023.
+
+\bibitem[J{\"o}rz et~al.(2025)J{\"o}rz, H{\"o}reth, Jorba, and Brucherseifer]{jorz2025a47g}
+Sebastian J{\"o}rz, Stefan H{\"o}reth, Antonio Jorba, and Eva Brucherseifer.
+\newblock Bridging the syn-to-real gap in microorganism detection using blended synthetic data.
+\newblock In \emph{2025 29th International Conference Information Visualisation (IV)}, pages 296--304. IEEE, 2025.
+\newblock \doi{10.6028/nist.sp.1500-20}.
+
+\bibitem[Kalinin(2020)]{kalinin2020ht3y}
+Aleksandr Kalinin.
+\newblock Gapping is not only low coordination.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (4), 2020.
+\newblock \doi{10.5334/gjgl.1044}.
+
+\bibitem[Kim et~al.(2019)Kim, Hong, and Jung]{kim2019qgrz}
+Hyunuk Kim, Inho Hong, and Woo-Sung Jung.
+\newblock Measuring national capability over big science{\textquoteright}s multidisciplinarity: A case study of nuclear fusion research.
+\newblock \emph{PLOS ONE}, 14\penalty0 (2):\penalty0 e0211963, 2019.
+\newblock \doi{10.1371/journal.pone.0211963}.
+
+\bibitem[Klimeck and Li(2002)]{klimeck2002dxfj}
+Gerhard Klimeck and Chris~Junchi Li.
+\newblock Multivalued fundamental diagrams of traffic flow in quality, regulatory and clinical affairs to improve {MD}/{IVDD} safety and performance.
+\newblock In \emph{Machine Learning, Proceedings of the Nineteenth International Conference (ICML 2002), University of New South Wales, Sydney, Australia, July 8-12, 2002}, pages 140--164, 2002.
+
+\bibitem[Kurz et~al.(2016)Kurz, Stepan, Glazewski, Stevens, Doll, Kovacevich, et~al.]{kurz2016eacs}
+B.~A. Kurz, D.~J. Stepan, K.~A. Glazewski, B.~G. Stevens, T.~E. Doll, J.~T. Kovacevich, et~al.
+\newblock \emph{A Review of Bakken Water Management Practices and Potential outlook}.
+\newblock The Energy \& Environmental Research Center (EERC), Grand Forks, ND, 2016.
+
+\bibitem[{LHCb Collaboration} et~al.(2019){LHCb Collaboration}, Aaij, Beteta, Adeva, Adinolfi, Aidala, Ajaltouni, Akar, Albicocco, Albrecht, et~al.]{lhcbcollaboration2019xorn}
+{LHCb Collaboration}, R.~Aaij, C.~Abell{\'a}n Beteta, B.~Adeva, M.~Adinolfi, C.~A. Aidala, Z.~Ajaltouni, S.~Akar, P.~Albicocco, J.~Albrecht, et~al.
+\newblock Search for the rare decay \$\$b \textasciicircum{}+ !rightarrow mu \textasciicircum{}+ mu \textasciicircum{}- mu \textasciicircum{}+ upnu \_mu \$\$.
+\newblock \emph{The European Physical Journal C}, 79\penalty0 (8):\penalty0 675, 2019.
+\newblock \doi{10.1140/epjc/s10052-019-7112-x}.
+
+\bibitem[Liu et~al.(2004)Liu, Meng, and {Chao Hu}]{liu2004iqwq}
+P.X. Liu, M.~Meng, and {Chao Hu}.
+\newblock On-line data-driven fuzzy clustering with applications to real-time robotic tracking.
+\newblock In \emph{IEEE International Conference on Robotics and Automation, 2004. Proceedings. ICRA '04. 2004}, pages 5039--5044 Vol.5. IEEE, 2004.
+\newblock \doi{10.1109/robot.20-
+04.1302516}.
+
+\bibitem[Maeng et~al.(2010)Maeng, Lee, Jung, Bae, Park, Jeong, et~al.]{maeng2010mr44}
+JH~Maeng, DH~Lee, KH~Jung, YH~Bae, IS~Park, S~Jeong, et~al.
+\newblock Multifunctional doxorubicin loaded superparamagnetic iron oxide nanoparticles for chemotherapy and magnetic resonance imaging in liver cancer.
+\newblock \emph{Biomaterials}, 31:\penalty0 4995--5006, 2010.
+\newblock \doi{10.1016/j.biomaterials.2010.02.068}.
+
+\bibitem[Mathis et~al.(2019)Mathis, Byers, and Lilly]{mathis2019uomm}
+A.~A. Mathis, R.~Byers, and A.~U. Lilly.
+\newblock Effect of intermittent fasting on cognitive decline: a cross-sectional study.
+\newblock \emph{Journal of Neurochemistry}, 88\penalty0 (3):\penalty0 494--517, 2019.
+\newblock \doi{10.1046/j.1471-4159.2019.01803.x}.
+
+\bibitem[Nacev et~al.(2011)Nacev, Beni, Bruno, and Shapiro]{nacev2011hoap}
+A.~Nacev, C.~Beni, O.~Bruno, and B.~Shapiro.
+\newblock The behaviors of ferromagnetic nano-particles in and around blood vessels under applied magnetic fields.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 323\penalty0 (6):\penalty0 651--668, 2011.
+\newblock \doi{10.1590/s0104-026x2008000300031}.
+
+\bibitem[Oyekoya and Baffour(2025)]{oyekoya2025ocps}
+Oyewole Oyekoya and Kwame~Agyemang Baffour.
+\newblock \emph{Perception of head shape, texture fidelity and head orientation of the instructor{\textquoteright}s look-alike avatar}, volume~8.
+\newblock 2025.
+\newblock \doi{10.1016/j.cexr.2024.100091}.
+
+\bibitem[Ranganath et~al.(2016)Ranganath, Tran, and Blei]{ranganath20163scg}
+Rajesh Ranganath, Dustin Tran, and David~M. Blei.
+\newblock Hierarchical variational models.
+\newblock In \emph{33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 324--333, 2016.
+
+\bibitem[Song et~al.(2009)Song, Wang, and Wang]{song20092ift}
+Xin Song, Jinkuan Wang, and Bin Wang.
+\newblock Robust adaptive beamforming under quadratic constraint with recursive method implementation.
+\newblock \emph{Wireless Personal Communications}, 53\penalty0 (4):\penalty0 555--568, 2009.
+\newblock \doi{10.1007/s11277-009-9702-7}.
+
+\bibitem[{Szmrecsanyi, Benedikt}(2016)]{szmrecsanyibenedikt2016crrn}
+{Szmrecsanyi, Benedikt}.
+\newblock About text frequencies in historical linguistics: Disentangling environmental and grammatical change.
+\newblock \emph{Corpus Linguistics and Linguistic Theory}, 12, 2016.
+\newblock \doi{10.1515/cllt-2015-0068}.
+
+\bibitem[{Tallerman, Maggie}(2009)]{tallermanmaggie2009v5tc}
+{Tallerman, Maggie}.
+\newblock Phrase structure vs. dependency: The analysis of welsh syntactic soft mutation.
+\newblock \emph{Journal of Linguistics}, 45:\penalty0 167, 2009.
+\newblock \doi{10.1017/s0022226708005550}.
+
+\bibitem[V(2015)]{v2015zqb2}
+Saranya V.
+\newblock Invitro anti-mycotic activity of hydro alcoholic extracts of indian medicinal plants against fluconazole resistant candida albicans.
+\newblock \emph{JOURNAL OF CLINICAL AND DIAGNOSTIC RESEARCH}, 2015.
+\newblock \doi{10.7860/JCDR/2015/14178.6273}.
+
+\bibitem[Yang et~al.(2022)Yang, Lai, and Zhang]{yang2022oise}
+Jianming Yang, Xiaochen Lai, and Liyong Zhang.
+\newblock Multivariate time series imputation based on residual {GRU} and {AANN}.
+\newblock In \emph{2022 The 6th International Conference on Compute and Data Analysis}, pages 49--52. ACM, 2022.
+\newblock \doi{10.1145/3523089.3523098}.
+
+\bibitem[Zhang and Grastien(2023)]{zhang2023oioo}
+Xiaodi Zhang and Alban Grastien.
+\newblock Improvements to {CPCES}.
+\newblock \emph{Proceedings of the International Symposium on Combinatorial Search}, 16\penalty0 (1):\penalty0 110--118, 2023.
+\newblock \doi{10.1609/socs.v16i1.27289}.
+
+\bibitem[Zicari(2022)]{zicari2022jpib}
+Massimo Zicari.
+\newblock \emph{The Voice of the Century: The Culture of Italian Bel Canto in Luisa Tetrazzini{\textquoteright}s Recorded Interpretations}.
+\newblock Open Book Publishers, 2022.
+\newblock ISBN 9781800643321.
+\newblock \doi{10.11647/obp.0278}.
+
+\end{thebibliography}

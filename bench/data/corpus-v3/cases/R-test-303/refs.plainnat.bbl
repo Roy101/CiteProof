@@ -1,0 +1,275 @@
+\begin{thebibliography}{46}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Al-Habashna and Murdoch(2023)]{alhabashna2023ewss}
+Ala{\textquoteright}a Al-Habashna and Ryan Murdoch.
+\newblock Building height estimation from street-view imagery using deep learning, image processing and automated geospatial analysis.
+\newblock \emph{Multimedia Tools and Applications}, 83\penalty0 (17):\penalty0 53065--53093, 2023.
+\newblock \doi{10.1007/s11042-023-17363-w}.
+
+\bibitem[Angelopoulos and Terzi(2019)]{angelopoulos2019i53p}
+Nikos Angelopoulos and Arhonto Terzi.
+\newblock Greek and english passives, and the role of by-phrases.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.1185}.
+
+\bibitem[{Baker, CharlotteLynn A. Friedman}(1977)]{bakercharlottelynnaf1977d2wu}
+{Baker, CharlotteLynn A. Friedman}.
+\newblock \emph{On the other hand: New perspectives on American Sign Language}.
+\newblock 1977.
+
+\bibitem[Barros et~al.(2014)Barros, Sinkovits, and Luijten]{barros201443bf}
+Kipton Barros, Daniel Sinkovits, and Erik Luijten.
+\newblock Efficient and accurate simulation of dynamic dielectric objects.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 064903, 2014.
+\newblock \doi{10.1063/1.4869866}.
+
+\bibitem[Bautista et~al.(2021)Bautista, Inman, House, Parsons, and Duvall]{bautista2021k4dy}
+A.~Bautista, F.~R. Inman, U.~House, U.~Parsons, and X.~Duvall.
+\newblock Constraints on the neutrino mass hierarchy from precision spectroscopy.
+\newblock \emph{Journal of Dynamical and Control Systems}, 24\penalty0 (2):\penalty0 391--410, 2021.
+
+\bibitem[Blionas et~al.(2002)Blionas, Masselos, Dre, Drosos, Ieromnimon, Pagonis, Pneymatikakis, Tatsaki, Trimis, Vontzalidis, and Metafas]{blionas2002i2l3}
+S.~Blionas, K.~Masselos, C.~Dre, C.~Drosos, F.~Ieromnimon, T.~Pagonis, A.~Pneymatikakis, A.~Tatsaki, T.~Trimis, A.~Vontzalidis, and D.~Metafas.
+\newblock A {HIPERLAN}/2 {\textemdash} {IEEE} 802.11a reconfigurable system-on-chip.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 1080--1083. Springer Berlin Heidelberg, 2002.
+\newblock ISBN 9783540441083.
+\newblock \doi{10.1007/3-540-46117-5_112}.
+
+\bibitem[Bonham-Carter(2006)]{bonhamcarter2006cl4o}
+G.~Bonham-Carter.
+\newblock Editorial.
+\newblock \emph{Computers \& Geosciences}, 32\penalty0 (5):\penalty0 561--564, 2006.
+\newblock \doi{10.1016/j.cageo.2006.01.003}.
+
+\bibitem[Borys et~al.(2017)Borys, Maciejczyk, Kr{\c{e}}towski, Antonowicz, Ratajczak-Wrona, Jablonska, Zaleski, Waszkiel, Ladny, Zukowski, et~al.]{borys2017iibw}
+J.~Borys, M.~Maciejczyk, A.J. Kr{\c{e}}towski, B.~Antonowicz, W.~Ratajczak-Wrona, E.~Jablonska, P.~Zaleski, D.~Waszkiel, J.R. Ladny, P.~Zukowski, et~al.
+\newblock The redox balance in erythrocytes, plasma, and periosteum of patients with titanium fixation of the jaw.
+\newblock \emph{Frontiers in Physiology}, 8:\penalty0 386, 2017.
+\newblock \doi{10.3389/fphys.2017.00386}.
+
+\bibitem[Caba{\~n}a-Mu{\~n}oz et~al.(2019)Caba{\~n}a-Mu{\~n}oz, Parmigiani-Izquierdo, Alonso, and Merino]{cabanamunoz2019wqur}
+M.E. Caba{\~n}a-Mu{\~n}oz, J.M. Parmigiani-Izquierdo, F.C. Alonso, and J.~Merino.
+\newblock Increased systemic malondialdehyde levels and decreased mo/co, mo/hg2+, co/fe2+ ratios in patients with long-term dental titanium implants and amalgams.
+\newblock \emph{Journal of Clinical Medicine}, 8:\penalty0 86, 2019.
+\newblock \doi{10.3390/jcm8010086}.
+
+\bibitem[Corr{\^e}a et~al.(2015)Corr{\^e}a, Mori, Sanches, Cruz, Poiate, and Poiate]{correa2015snwe}
+Juliana~Mattos Corr{\^e}a, Matsuyoshi Mori, Helo{\'\i}sa~Lajas Sanches, Adriana Dibo~da Cruz, Edgard Poiate, and Isis Andr{\'e}a Venturini~Pola Poiate.
+\newblock Silver nanoparticles in dental biomaterials.
+\newblock \emph{International Journal of Biomaterials}, 2015:\penalty0 485275, 2015.
+\newblock \doi{10.1155/2015/485275}.
+
+\bibitem[Czekala et~al.(2016)Czekala, Andrews, Torres, Jensen, Stassun, Wilner, and Latham]{czekala2016cqqf}
+I.~Czekala, S.~M. Andrews, G.~Torres, E.~L.~N. Jensen, K.~G. Stassun, D.~J. Wilner, and D.~W. Latham.
+\newblock A {DISK}-{BASED} {DYNAMICAL} {CONSTRAINT} {ON} {THE} {MASS} {OF} {THE} {YOUNG} {BINARY} {DQ} {TAU}.
+\newblock \emph{The Astrophysical Journal}, 818\penalty0 (2):\penalty0 156, 2016.
+\newblock \doi{10.3847/0004-637x/818/1/76}.
+
+\bibitem[{De Bastiani} and Hinterh{\"o}lzl(2020)]{debastiani2020rxsi}
+Chiara {De Bastiani} and Roland Hinterh{\"o}lzl.
+\newblock On the syntax of object pronouns in old english and early middle english.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.890}.
+
+\bibitem[Ekstrand and Kluver(2021)]{ekstrand2021e5bx}
+Michael~D. Ekstrand and Daniel Kluver.
+\newblock Exploring author gender in book rating and recommendation.
+\newblock \emph{User Modeling and User-Adapted Interaction}, 31\penalty0 (3):\penalty0 377--420, 2021.
+\newblock \doi{10.1007/s11257-020-09284-2}.
+
+\bibitem[Garellek(2020)]{garellek20204uqi}
+Marc Garellek.
+\newblock Phonetics and phonology of schwa insertion in central yiddish.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1141}.
+
+\bibitem[{Ginzburg, JonathanIvan A. Sag}(2000)]{ginzburgjonathanivan2000ntie}
+{Ginzburg, JonathanIvan A. Sag}.
+\newblock \emph{Interrogative Investigations}.
+\newblock 2000.
+
+\bibitem[Gong and Tang()]{gongndri2n}
+Hua Gong and Lixin Tang.
+\newblock A two-stage flexible flowshop problem with deterioration.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 651--660. Springer Berlin Heidelberg.
+\newblock ISBN 9783540697329.
+\newblock \doi{10.1007/978-3-540-69733-6_64}.
+
+\bibitem[Jha et~al.(2017)Jha, Ryu, Choi, and Kaushik]{jha2017gl6g}
+Nayansi Jha, Jae~Jun Ryu, Eun~Ha Choi, and Nagendra~Kumar Kaushik.
+\newblock Generation and role of reactive oxygen and nitrogen species induced by plasma, lasers, chemical agents, and other systems in dentistry.
+\newblock \emph{Oxidative Medicine and Cellular Longevity}, 2017, 2017.
+\newblock \doi{10.1155/2017/7542540}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Liang, Lu, and Suo]{jiang2025yk4h}
+Hao Jiang, Zhihong Liang, Lu~Lu, and Siliang Suo.
+\newblock Unlocking {NPU} performance: A comparative analysis of framework-hardware interaction on ascend.
+\newblock In \emph{2025 IEEE International Conference on High Performance Computing and Communications (HPCC)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/hpcc67675.2025.00020}.
+
+\bibitem[Khasawneh et~al.()Khasawneh, Mayyas, Shalabi, and Haddad]{khasawnehnd3hmj}
+M.~Khasawneh, K.~Mayyas, R.M. Shalabi, and M.I. Haddad.
+\newblock A combined {TDA}/{FDA} adaptive schema for stereophonic acoustic echo cancellation.
+\newblock In \emph{2005 IEEE International Symposium on Circuits and Systems}, pages 1686--1689. IEEE.
+\newblock \doi{10.1109/iscas.2005.1464930}.
+
+\bibitem[Kim et~al.(2019)Kim, Hong, and Jung]{kim2019idd7}
+Hyunuk Kim, Inho Hong, and Woo-Sung Jung.
+\newblock Measuring national capability over big sciences multidisciplinarity: A case study of nuclear fusion research, 2019.
+
+\bibitem[Klimeck and Vasileska(2010)]{klimeck20103aet}
+Gerhard Klimeck and Dragica Vasileska.
+\newblock a {TCAD} lab, 2010.
+
+\bibitem[Kong et~al.(2026)Kong, Liu, and Zhu]{kong2026edgs}
+Xiangwei Kong, Shujie Liu, and Luhao Zhu.
+\newblock Correction to: Toward human-centered {XAI} in practice: A survey.
+\newblock \emph{Machine Intelligence Research}, 23\penalty0 (6):\penalty0 1453--1453, 2026.
+\newblock \doi{10.1007/s11633-026-1651-z}.
+
+\bibitem[Kush et~al.(2016)Kush, Lohndal, and Sprouse]{kush20163oba}
+Dave Kush, Terje Lohndal, and Jon Sprouse.
+\newblock On the timing of labeling: Deducing comp-trace effects, the subject condition, the adjunct condition, and tucking in from labeling.
+\newblock \emph{The Linguistic Review}, 33\penalty0 (1), 2016.
+
+\bibitem[Leidner(2019)]{leidner20192v3j}
+Daniel~Sebastian Leidner.
+\newblock \emph{Cognitive Reasoning for Compliant Robot Manipulation}.
+\newblock Springer International Publishing, 2019.
+\newblock ISBN 9783030048570.
+\newblock \doi{10.1007/978-3-030-04858-7}.
+
+\bibitem[Liu et~al.(2015)Liu, Mikami, Takahashi, Ishida, Kakeshita, Okazaki, Fujimori, and Uchida]{liu20157ihn}
+L.~Liu, T.~Mikami, M.~Takahashi, S.~Ishida, T.~Kakeshita, K.~Okazaki, A.~Fujimori, and S.~Uchida.
+\newblock Reversed anisotropy of the in-plane resistivity in the antiferromagnetic phase of iron tellurides.
+\newblock \emph{Physical Review B}, 91\penalty0 (13):\penalty0 134502, 2015.
+\newblock \doi{10.1103/physrevb.91.134502}.
+
+\bibitem[MacRoberts and MacRoberts(1989)]{macroberts19897cyw}
+Michael~H. MacRoberts and Barbara~R. MacRoberts.
+\newblock Problems of citation analysis: A critical review.
+\newblock \emph{JASIS}, 40\penalty0 (5):\penalty0 342--349, 1989.
+
+\bibitem[Mahankali et~al.(2024)Mahankali, Hashimoto, and Ma]{mahankali2024lqpb}
+Arvind~V. Mahankali, Tatsunori Hashimoto, and Tengyu Ma.
+\newblock One step of gradient descent is provably the optimal in-context learner with one layer of linear self-attention.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Malyshev(2014)]{malyshev20144jfd}
+K.~V. Malyshev.
+\newblock Similarity of ionized gas nebulae around unobscured and obscured quasars★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 442\penalty0 (2):\penalty0 1303--1318, 2014.
+
+\bibitem[Mokuwe et~al.(2020)Mokuwe, Burke, and Bosman]{mokuwe2020nm5u}
+Mamuku Mokuwe, Michael Burke, and Anna~Sergeevna Bosman.
+\newblock Black-box saliency map generation using bayesian optimisation.
+\newblock In \emph{2020 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. IEEE, 2020.
+\newblock \doi{10.48550/arxiv.2001.11366}.
+
+\bibitem[N{\'\i}mia et~al.(2019)N{\'\i}mia, Carvalho, Isaac, Souza, Gemperli, and Paggiaro]{nimia2019mvom}
+Heloisa~Helena N{\'\i}mia, Viviane~Fernandes Carvalho, Cesar Isaac, Francisley~{\'A}vila Souza, Rolf Gemperli, and Andr{\'e}~Oliveira Paggiaro.
+\newblock Comparative study of silver sulfadiazine with other materials for healing and infection prevention in burns: A systematic review and meta-analysis.
+\newblock \emph{Burns}, 45:\penalty0 282--292, 2019.
+\newblock \doi{10.1016/j.burns.2018.05.014}.
+
+\bibitem[Oyekoya and Baffour(2025)]{oyekoya2025uql7}
+Oyewole Oyekoya and Kwame~Agyemang Baffour.
+\newblock Perception of head shape, texture fidelity and head orientation of the instructor{\textquoteright}s look-alike avatar.
+\newblock \emph{Computers \& Education: X Reality}, 6:\penalty0 100091, 2025.
+\newblock \doi{10.1016/j.cexr.2025.100097}.
+
+\bibitem[Pall(1997)]{pall1997p6xn}
+G.~Pall.
+\newblock The {PPP} {NetBIOS} frames control protocol ({NBFCP}).
+\newblock Technical report, RFC Editor, 1997.
+
+\bibitem[Park(2002)]{park2002tuzc}
+Sehie Park.
+\newblock Remarks on acyclic versions of generalized von neumann and nash equilibrium theorems.
+\newblock \emph{Applied Mathematics Letters}, 15\penalty0 (5):\penalty0 641--647, 2002.
+\newblock \doi{10.1016/s0893-9659(03)80018-0}.
+
+\bibitem[Petri(2018)]{petri201846pq}
+Thomas Petri.
+\newblock Kliniken melden datenschutzverst{\"o}{\ss}e nach art. 33 {DSGVO} {\textemdash} erste erfahrungen einer aufsichtsbeh{\"o}rde.
+\newblock \emph{Datenschutz und Datensicherheit - DuD}, 42\penalty0 (12):\penalty0 753--757, 2018.
+\newblock \doi{10.1007/s11623-018-1039-5}.
+
+\bibitem[Pinho et~al.(2015)Pinho, Oliveira, J{\'a}come, Rodrigues, and Marques]{pinho2015qg46}
+C{\'a}tia Pinho, Ana Oliveira, Cristina J{\'a}come, Jo{\~a}o Rodrigues, and Alda Marques.
+\newblock Automatic crackle detection algorithm based on fractal dimension and box filtering.
+\newblock \emph{Procedia Computer Science}, 64:\penalty0 710--712, 2015.
+\newblock \doi{10.1016/j.procs.2015.08.592}.
+
+\bibitem[Polkowski and Mazurek(2000)]{polkowski2000qpp6}
+K~Polkowski and A~P Mazurek.
+\newblock Biological properties of genistein. a review of in vitro and in vivo data.
+\newblock \emph{Acta poloniae pharmaceutica}, 57:\penalty0 135--155, 2000.
+
+\bibitem[Saquib et~al.(2019)Saquib, AlQahtani, Ahmad, Kader, {Al Shahrani}, and Asiri]{saquib2019wttm}
+Shahabe~Abullais Saquib, Nabeeh~Abdullah AlQahtani, Irfan Ahmad, Mohammed~Abdul Kader, Sami~Saeed {Al Shahrani}, and Elyas~Ali Asiri.
+\newblock Evaluation and comparison of antibacterial efficacy of herbal extracts in combination with antibiotics on periodontal pathobionts: An in vitro microbiological study.
+\newblock \emph{Antibiotics}, 8:\penalty0 89, 2019.
+\newblock \doi{10.3390/antibiotics8030089}.
+
+\bibitem[Sell and Pinkwart(2016)]{sell2016rjhb}
+Johann Sell and Niels Pinkwart.
+\newblock Rambla: Supporting collaborative group creativity for the purpose of concept generation.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 81--97. Springer International Publishing, 2016.
+\newblock ISBN 9783319447988.
+\newblock \doi{10.1063/1.4927438}.
+
+\bibitem[Simonelli et~al.(2014)Simonelli, Mizokawa, Sala, Takeya, Mizuguchi, Takano, Garbarino, Monaco, and Saini]{simonelli2014pppd}
+L.~Simonelli, T.~Mizokawa, M.~Moretti Sala, H.~Takeya, Y.~Mizuguchi, Y.~Takano, G.~Garbarino, G.~Monaco, and N.~L. Saini.
+\newblock Temperature dependence of iron local magnetic moment in phase-separated superconducting chalcogenide.
+\newblock \emph{Physical Review B}, 90\penalty0 (21):\penalty0 214516, 2014.
+\newblock \doi{10.1103/physrevb.90.214516}.
+
+\bibitem[Sluka et~al.(2020)Sluka, Naenni, Jung, Attin, Schmidlin, and Sahrmann]{sluka2020pyjv}
+Benjamin Sluka, Nadja Naenni, Ronald~E. Jung, Thomas Attin, Patrick~R. Schmidlin, and Philipp Sahrmann.
+\newblock Changes of radiopacity around implants of different lengths: Five{-}year follow{-}up data of a randomized clinical trial.
+\newblock \emph{Clinical Oral Implants Research}, 31:\penalty0 488--494, 2020.
+\newblock \doi{10.1111/clr.13584}.
+
+\bibitem[Tatarenko(2017)]{tatarenko2017q3v2}
+Tatiana Tatarenko.
+\newblock \emph{Game-theoretic learning and distributed optimization in memoryless multi-agent systems}.
+\newblock PhD thesis, Darmstadt University of Technology, Germany, 2017.
+
+\bibitem[Tyagi et~al.(2011)Tyagi, Gupta, Saini, Kaushal, and Sharma]{tyagi2011tha4}
+Sandeep Tyagi, Paras Gupta, ArminderSingh Saini, Chaitnya Kaushal, and Saurabh Sharma.
+\newblock The peroxisome proliferator-activated receptor: A family of nuclear receptors role in various diseases.
+\newblock \emph{Journal of Advanced Pharmaceutical Technology \& Research}, 2\penalty0 (4):\penalty0 236, 2011.
+\newblock \doi{10.4103/2231-404-
+0.90879}.
+
+\bibitem[V{\'e}tois(2008)]{vetois2008j35c}
+Jacques V{\'e}tois.
+\newblock Que prouve la science-fiction ?
+\newblock \emph{Journal of Linguistics}, 101, 2008.
+\newblock \doi{10.4000/terminal.4760}.
+
+\bibitem[Wang et~al.(2023)Wang, Trach, Fu, Behrens, Schwender, Liu, Lei, Vafeiadis, H{\"a}rtig, and Chen]{wang2023taff}
+Jiawei Wang, Bohdan Trach, Ming Fu, Diogo Behrens, Jonathan Schwender, Yutao Liu, Jitang Lei, Viktor Vafeiadis, Hermann H{\"a}rtig, and Haibo Chen.
+\newblock {BWoS}: Formally verified block-based work stealing for parallel processing.
+\newblock In \emph{17th USENIX Symposium on Operating Systems Design and Implementation, OSDI 2023, Boston, MA, USA, July 10-12, 2023}, pages 833--857, 2023.
+
+\bibitem[Wu et~al.(2020)Wu, He, Tan, Chen, Yang, and Wen]{wu20205xpx}
+Wenhao Wu, Dongliang He, Xiao Tan, Shifeng Chen, Yi~Yang, and Shilei Wen.
+\newblock Dynamic inference: A new approach toward efficient video action recognition.
+\newblock In \emph{2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)}, pages 2890--2898. IEEE, 2020.
+\newblock \doi{10.1109/cvprw50498.2020.00346}.
+
+\bibitem[Zarate(2021)]{zarate2021w4ej}
+Soledad Zarate.
+\newblock \emph{Captioning and Subtitling for d/Deaf and Hard of Hearing Audiences}.
+\newblock UCL Press, 2021.
+\newblock ISBN 9781787357105.
+\newblock \doi{10.14324/111.9781787357103}.
+
+\end{thebibliography}

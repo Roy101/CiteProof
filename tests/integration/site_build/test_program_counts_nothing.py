@@ -31,6 +31,7 @@ PROGRAM: tuple[str, ...] = (
     "Dockerfile",
     "compose.yaml",
     "compose.sandbox.yaml",
+    "deploy",
     "hatch_build.py",
     "pyproject.toml",
 )
@@ -152,6 +153,7 @@ REFERENCE_HOSTS: frozenset[str] = frozenset(
         "mirror.ctan.org",
         "openalex.org",
         "purl.org",
+        "schemas.openxmlformats.org",  # the WordprocessingML namespace of .docx files
         "raw.githubusercontent.com",
         "scripts.sil.org",
         "sourceforge.net",
@@ -163,10 +165,17 @@ REFERENCE_HOSTS: frozenset[str] = frozenset(
         "www.semanticscholar.org",
         "www.w3.org",
         "x.org",  # an example in a docstring
+        # the three names of the closing line (citeproof/branding.py): links in a footer, never
+        # requested by the program
+        "palashroy.me",
+        "srlab.usask.ca",
+        "ise.usask.ca",
         # local addresses and placeholders
         "127.0.0.1",
         "localhost",
         "host",
+        "citeproof.example.org",  # an example server name in the docs
+        "citeproof.usask.ca",  # the hosted server named in deploy/ (no request goes there)
     }
 )
 

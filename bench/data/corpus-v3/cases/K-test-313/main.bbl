@@ -1,0 +1,137 @@
+\begin{thebibliography}{22}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Al-Habashna and Murdoch(2023)]{alhabashna2023fzkq}
+A.~Al-Habashna and R.~Murdoch.
+\newblock Building height estimation from street-view imagery using deep learning, image processing and automated geospatial analysis.
+\newblock \emph{Multimedia Tools and Applications}, 83\penalty0 (17):\penalty0 53065--53093, 2023.
+\newblock \doi{10.1007/s11042-023-17363-w}.
+
+\bibitem[Blackstone and {Fuhr JP Jr}(2012)]{blackstone2012bqeh}
+E.~A. Blackstone and {Fuhr JP Jr}.
+\newblock Innovation and competition: Will biosimilars succeed?: The creation of an {FDA} approval pathway for biosimilars is complex and fraught with hazard. yes, innovation and market competition are at stake. but so are efficacy and patient safety.
+\newblock \emph{Biotechnology healthcare}, 9\penalty0 (1):\penalty0 24--27, 2012.
+
+\bibitem[Caicedo-Ortiz et~al.(2015)Caicedo-Ortiz, Santiago-Cortes, L{\'o}pez-Bonilla, and Casta{\~n}eda]{caicedoortiz2015m7ma}
+H.~E. Caicedo-Ortiz, E.~Santiago-Cortes, J.~L{\'o}pez-Bonilla, and H.~O. Casta{\~n}eda.
+\newblock Fractal dimension and turbulence in giant {HII} regions.
+\newblock \emph{Journal of Physics: Conference Series}, 582\penalty0 (1):\penalty0 012049, 2015.
+\newblock \doi{10.1088/1742-6596/582/1/012049}.
+
+\bibitem[Chen and Liu(2022)]{chen2022jvu4}
+Y.~Chen and Y.~Liu.
+\newblock {NLI}-based filtering for data augmentation in topic classification.
+\newblock In \emph{2022 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)}, pages 103--110. IEEE, 2022.
+\newblock \doi{10.1109/wi-iat55865.2022.00024}.
+
+\bibitem[FAYSAL and FREIHA(1981)]{faysal1981mrir}
+M.~H. FAYSAL and F.~S. FREIHA.
+\newblock Primary neoplasm in vesical diverticula: A report of 12 cases.
+\newblock \emph{British Journal of Urology}, 53\penalty0 (2):\penalty0 141--143, 1981.
+\newblock \doi{10.1111/j.1464-410x.1981.tb03153.x}.
+
+\bibitem[Gupta and Jain(2015)]{gupta2015ru4p}
+D.~Gupta and A.~Jain.
+\newblock Effect of cinnamon extract and chlorhexidine gluconate (0.2\%) on the clinical level of dental plaque and gingival health: A 4-week, triple-blind randomized controlled trial.
+\newblock \emph{Journal of the International Academy of Periodontology}, 17\penalty0 (3):\penalty0 91--98, 2015.
+
+\bibitem[Hesterberg et~al.(2018)Hesterberg, Cleveland, and Epling-Burnette]{hesterberg2018a3r3}
+R.~Hesterberg, J.~Cleveland, and P.~Epling-Burnette.
+\newblock Role of polyamines in immune cell functions.
+\newblock \emph{Medical Sciences}, 6\penalty0 (1):\penalty0 22, 2018.
+\newblock \doi{10.3390/medsci6010022}.
+
+\bibitem[Huang et~al.(2010)Huang, Li, Lee, and Chang]{huang2010hxbo}
+F.~{-}. Huang, Y.~{-}. Li, S.~{-}. Lee, and Y.~{-}. Chang.
+\newblock Cytotoxicity of dentine bonding agents on human pulp cells is related to intracellular glutathione levels.
+\newblock \emph{International Endodontic Journal}, 43\penalty0 (12):\penalty0 1091--1097, 2010.
+\newblock \doi{10.1111/j.1365-2591.2010.01779.x}.
+
+\bibitem[Kaluarachchi et~al.(2016)Kaluarachchi, Boulang{\'e}, Garcia-Perez, Lindon, and Minet]{kaluarachchi2016w5x7}
+M.~R. Kaluarachchi, C.~L. Boulang{\'e}, I.~Garcia-Perez, J.~C. Lindon, and E.~F. Minet.
+\newblock Multiplatform serum metabolic phenotyping combined with pathway mapping to identify biochemical differences in smokers.
+\newblock \emph{Bioanalysis}, 8\penalty0 (19):\penalty0 2023--2043, 2016.
+\newblock \doi{10.4155/bio-2016-0108}.
+
+\bibitem[Khuchua et~al.(2018)Khuchua, Glukhov, Strauss, and Javadov]{khuchua2018vkfb}
+Z.~Khuchua, A.~I. Glukhov, A.~W. Strauss, and S.~Javadov.
+\newblock Elucidating the beneficial role of {PPAR} agonists in cardiac diseases.
+\newblock \emph{International Journal of Molecular Sciences}, 19\penalty0 (11):\penalty0 3464, 2018.
+\newblock \doi{10.3390/ijms19113464}.
+
+\bibitem[Komacek and Showman(2016)]{komacek2016776i}
+T.~D. Komacek and A.~P. Showman.
+\newblock {ATMOSPHERIC} {CIRCULATION} {OF} {HOT} {JUPITERS}: {DAYSIDE}{\textendash}{NIGHTSIDE} {TEMPERATURE} {DIFFERENCES}.
+\newblock \emph{The Astrophysical Journal}, 821\penalty0 (1):\penalty0 16, 2016.
+\newblock \doi{10.3847/0004-637x/821/1/16}.
+
+\bibitem[Lam(2011)]{lam20113ybw}
+H.~K. Lam.
+\newblock Polynomial fuzzy-model-based control systems: Stability analysis via piecewise-linear membership functions.
+\newblock \emph{IEEE Transactions on Fuzzy Systems}, 19\penalty0 (3):\penalty0 588--593, 2011.
+\newblock \doi{10.1109/tfuzz.2011.2118215}.
+
+\bibitem[Liu et~al.(2014)Liu, Zakamska, and Greene]{liu2014igt5}
+G.~Liu, N.~L. Zakamska, and J.~E. Greene.
+\newblock Similarity of ionized gas nebulae around unobscured and obscured quasars★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 442\penalty0 (2):\penalty0 1303--1318, 2014.
+\newblock \doi{10.1093/mnras/stu974}.
+
+\bibitem[Martin et~al.(2007)Martin, Wright, and Sheppard]{martin2007vfnh}
+S.~R. Martin, S.~E. Wright, and J.~W. Sheppard.
+\newblock Offline and online evolutionary bi-directional {RRT} algorithms for efficient re-planning in dynamic environments.
+\newblock In \emph{2007 IEEE International Conference on Automation Science and Engineering}, pages 1131--1136. IEEE, 2007.
+\newblock \doi{10.1109/coase.2007.4341761}.
+
+\bibitem[Meshkov and Abarzhi(2019)]{meshkov2019cb4i}
+E.~E. Meshkov and S.~I. Abarzhi.
+\newblock Group theory and jelly{\textquoteright}s experiment of rayleigh{\textendash}taylor instability and rayleigh{\textendash}taylor interfacial mixing.
+\newblock \emph{Fluid Dynamics Research}, 51\penalty0 (6):\penalty0 065502, 2019.
+\newblock \doi{10.1088/1873-7005/ab3e83}.
+
+\bibitem[Mumtaz et~al.(2009)Mumtaz, Marques, Gameiro, and Rodriguez]{mumtaz2009fu4j}
+S.~Mumtaz, P.~Marques, A.~Gameiro, and J.~Rodriguez.
+\newblock Application of game theory in ad-hoc opportunistic radios.
+\newblock In \emph{2009 Eighth International Conference on Networks}, pages 46--51. IEEE, 2009.
+\newblock \doi{10.1109/icn.2009.9}.
+
+\bibitem[Petri(2018)]{petri2018cvrj}
+T.~Petri.
+\newblock Kliniken melden datenschutzverst{\"o}{\ss}e nach art. 33 {DSGVO} {\textemdash} erste erfahrungen einer aufsichtsbeh{\"o}rde.
+\newblock \emph{Datenschutz und Datensicherheit - DuD}, 42\penalty0 (12):\penalty0 753--757, 2018.
+\newblock \doi{10.1007/s11623-018-1039-5}.
+
+\bibitem[Polkowski and Mazurek(2000)]{polkowski2000si3x}
+K.~Polkowski and A.~P. Mazurek.
+\newblock Biological properties of genistein. a review of in vitro and in vivo data.
+\newblock \emph{Acta poloniae pharmaceutica}, 57\penalty0 (2):\penalty0 135--155, 2000.
+
+\bibitem[Struchtemeyer et~al.(2012)Struchtemeyer, Morrison, and Elshahed]{struchtemeyer2012rxsz}
+C.~G. Struchtemeyer, M.~D. Morrison, and M.~S. Elshahed.
+\newblock A critical assessment of the efficacy of biocides used during the hydraulic fracturing process in shale natural gas wells.
+\newblock \emph{International Biodeterioration \& Biodegradation}, 71:\penalty0 15--21, 2012.
+\newblock \doi{10.1016/j.ibiod.2012.01.013}.
+
+\bibitem[Tong and Xu(2014)]{tong20146ii6}
+H.~Tong and R.~X. Xu.
+\newblock Wind braking of magnetars: To understand magnetars' multiwave radiation properties.
+\newblock \emph{Astronomische Nachrichten}, 335\penalty0 (6-7):\penalty0 757--762, 2014.
+\newblock \doi{10.1002/asna.201412105}.
+
+\bibitem[Tsai et~al.(2018)Tsai, Hsu, Lin, Yen, Chen, Chiu, and Hwang]{tsai2018m4vy}
+Ming-Hsien Tsai, Chen-Yang Hsu, Ming-Yen Lin, Ming-Fang Yen, Hsiu-Hsi Chen, Yueh-Hsia Chiu, and Shang-Jyh Hwang.
+\newblock Incidence, prevalence, and duration of chronic kidney disease in taiwan: Results from a community-based screening program of 106,094 individuals.
+\newblock \emph{Nephron}, 140\penalty0 (3):\penalty0 175--184, 2018.
+\newblock \doi{10.1159/000491708}.
+
+\bibitem[Wang et~al.(2014)Wang, Guo, Qiu, and McDonnell]{wang2014xf4l}
+S.~Wang, W.~Guo, S.~Qiu, and M.~D. McDonnell.
+\newblock Performance of macro-scale molecular communications with sensor cleanse time.
+\newblock In \emph{2014 21st International Conference on Telecommunications (ICT)}, pages 363--368. IEEE, 2014.
+\newblock \doi{10.1109/ict.2014.6845140}.
+
+\end{thebibliography}

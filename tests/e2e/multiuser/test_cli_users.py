@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sqlite3
 import time
 from pathlib import Path
 from typing import Any
@@ -121,8 +122,9 @@ def test_serve_on_another_address_without_a_token_is_private(
     monkeypatch.chdir(tmp_path)
     result = invoke(["serve", "--host", ALL], env)
     assert result.exit_code == 0, result.output
-    assert "Private sessions" in result.stderr and "serve-cleanup" in result.stderr
+    assert "Private sessions" in result.stderr and "2 hours after its last visit" in result.stderr
     assert rec.calls[-1][0].state.settings.tenancy_mode is TenancyMode.PRIVATE
+    assert rec.calls[-1][0].state.settings.session_hours == 2
     # a shared token keeps one shared workspace, and says so
     shared = invoke(["serve", "--host", ALL, "--token", "t0ken-value"], env)
     assert shared.exit_code == 0
@@ -189,3 +191,91 @@ def test_serve_cleanup(tmp_path: Path, env: dict[str, str]) -> None:
     nothing = invoke(["serve-cleanup", "--workspace", str(workspace)], env)
     assert nothing.exit_code == 0 and "No private session" in nothing.stdout
     assert invoke(["serve-cleanup", "--older-than", "0", "--workspace", str(workspace)], env).exit_code == 2
+
+
+def test_serve_session_hours(tmp_path: Path, env: dict[str, str], monkeypatch: pytest.MonkeyPatch) -> None:
+    rec = _Recorder()
+    monkeypatch.setattr(serve_cmd, "run_server", rec)
+    monkeypatch.chdir(tmp_path)
+    # this computer only: the day-based default stays
+    local = invoke(["serve", "--private-sessions"], env)
+    assert local.exit_code == 0, local.output
+    settings = rec.calls[-1][0].state.settings
+    assert settings.session_hours is None and settings.session_lifetime.days == 90
+    assert "90 days after its last visit" in local.stderr
+    # another address: 2 hours unless told otherwise
+    chosen = invoke(["serve", "--host", ALL, "--private-sessions", "--session-hours", "6"], env)
+    assert chosen.exit_code == 0, chosen.output
+    assert rec.calls[-1][0].state.settings.session_hours == 6
+    assert rec.calls[-1][0].state.tenancy.lifetime.total_seconds() == 6 * 3600
+    assert "6 hours after its last visit" in chosen.stderr
+    for bad in (["--session-hours", "0"], ["--session-hours", "9601"]):
+        assert invoke(["serve", "--host", ALL, "--private-sessions", *bad], env).exit_code == 2
+    # hours apply to private sessions only
+    shared = invoke(["serve", "--host", ALL, "--token", "t0ken-value", "--session-hours", "2"], env)
+    assert shared.exit_code == 2 and "private sessions only" in shared.output
+    # a proxy on this computer may pass its name on to a server on 127.0.0.1
+    proxied = invoke(["serve", "--private-sessions", "--allowed-host", "citeproof.example.org"], env)
+    assert proxied.exit_code == 0 and "that a proxy on this computer passes on" in proxied.stderr
+    assert rec.calls[-1][0].state.settings.allowed_hosts == ("citeproof.example.org",)
+
+
+def test_serve_cleanup_in_hours(tmp_path: Path, env: dict[str, str]) -> None:
+    workspace = tmp_path / "space"
+    stale, fresh = (workspace / SESSIONS_DIR / (c * 32) for c in "cd")
+    for folder in (stale, fresh):
+        folder.mkdir(parents=True)
+    now = time.time()
+    for folder, age in ((stale, 3 * 3600), (fresh, 3600)):
+        (folder / "last-used").write_text("", encoding="utf-8")
+        os.utime(folder / "last-used", (now - age, now - age))
+    dry = invoke(
+        ["serve-cleanup", "--older-than-hours", "2", "--workspace", str(workspace), "--dry-run"], env
+    )
+    assert dry.exit_code == 0, dry.output
+    assert "would remove " + "c" * 32 in dry.stdout and "d" * 32 not in dry.stdout and stale.is_dir()
+    done = invoke(["serve-cleanup", "--older-than-hours", "2", "--workspace", str(workspace)], env)
+    assert done.exit_code == 0, done.output
+    assert not stale.exists() and fresh.is_dir()
+    nothing = invoke(["serve-cleanup", "--older-than-hours", "2", "--workspace", str(workspace)], env)
+    assert "older than 2 hours" in nothing.stdout
+    assert (
+        invoke(["serve-cleanup", "--older-than-hours", "0", "--workspace", str(workspace)], env).exit_code
+        == 2
+    )
+    both = invoke(
+        ["serve-cleanup", "--older-than", "1", "--older-than-hours", "2", "--workspace", str(workspace)], env
+    )
+    assert both.exit_code == 2 and "not both" in both.output
+
+
+def _running_check(folder: Path) -> None:
+    """A project in ``folder`` whose store records a check as running."""
+    store = folder / "projects" / "paper" / ".citeproof" / "project.sqlite"
+    store.parent.mkdir(parents=True)
+    conn = sqlite3.connect(store)
+    conn.execute("CREATE TABLE runs (run_id INTEGER PRIMARY KEY, status TEXT NOT NULL)")
+    conn.execute("INSERT INTO runs (status) VALUES ('running')")
+    conn.commit()
+    conn.close()
+
+
+def test_serve_cleanup_keeps_a_workspace_whose_check_runs(tmp_path: Path, env: dict[str, str]) -> None:
+    workspace = tmp_path / "space"
+    busy, stuck, idle = (workspace / SESSIONS_DIR / (c * 32) for c in "efa")
+    now = time.time()
+    for folder, age in ((busy, 2.5 * 3600), (stuck, 4 * 3600), (idle, 3 * 3600)):
+        folder.mkdir(parents=True)
+        (folder / "last-used").write_text("", encoding="utf-8")
+        os.utime(folder / "last-used", (now - age, now - age))
+    _running_check(busy)
+    _running_check(stuck)  # marked running long after any check could still run
+    done = invoke(["serve-cleanup", "--older-than-hours", "2", "--workspace", str(workspace)], env)
+    assert done.exit_code == 0, done.output
+    assert "kept " + "e" * 32 + " (a check is running)" in done.stdout
+    assert busy.is_dir() and not stuck.exists() and not idle.exists()
+    assert "Removed 2 private sessions" in done.stderr
+    # the cookies of removed workspaces open nothing again (nothing is re-created through them)
+    for name in ("f" * 32, "a" * 32):
+        assert (workspace / SESSIONS_DIR / f".revoked-{name}").is_file()
+    assert not (workspace / SESSIONS_DIR / f".revoked-{'e' * 32}").exists()

@@ -33,19 +33,29 @@ from citeproof.adapters.fs.inputs import (
     read_inputs,
 )
 from citeproof.errors import InputError
-from citeproof.formats.detect import detect_format
+from citeproof.formats.detect import Detection, detect_format
 from citeproof.formats.latex.scanner import IncludeRef, scan_tex
 from citeproof.model.document import InputArtifact
 from citeproof.model.enums import InputFormat
 from citeproof.pipeline.context import RunContext
 
-__all__ = ["MAX_INCLUDED_FILES", "IngestIn", "IngestOut", "include_candidates", "run"]
+__all__ = [
+    "MAX_INCLUDED_FILES",
+    "IngestIn",
+    "IngestOut",
+    "artifact_encoding",
+    "artifact_text",
+    "include_candidates",
+    "run",
+]
 
 #: Upper bound on the files added by following LaTeX includes.
 MAX_INCLUDED_FILES: Final = 1000
 _INCLUDE_ONLY_TEX: Final = frozenset({"include", "includefrom", "subincludefrom"})
 _FROM_MAIN: Final = frozenset({"import", "inputfrom", "includefrom"})
 _FROM_INCLUDER: Final = frozenset({"subimport", "subinputfrom", "subincludefrom"})
+_BINARY_VARIANTS: Final = frozenset({"docx", "odt"})
+_UTF16_VARIANTS: Final = frozenset({"utf-16-le", "utf-16-be"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,6 +79,30 @@ def _relative(path: str) -> str | None:
     if norm in (".", "..") or norm.startswith("../"):
         return None
     return norm
+
+
+def artifact_encoding(data: bytes, detection: Detection) -> str | None:
+    """The text encoding recorded for an input: None for binary inputs (PDF, Word and
+    OpenDocument documents), the UTF-16 variant for UTF-16 text named ``.txt`` (also without
+    a byte-order mark), else the encoding :func:`decode_text` finds."""
+    if detection.format is InputFormat.PDF:
+        return None
+    if detection.format is InputFormat.REFLIST:
+        if detection.variant in _BINARY_VARIANTS:
+            return None
+        if detection.variant in _UTF16_VARIANTS:
+            return detection.variant
+    return decode_text(data).encoding
+
+
+def artifact_text(data: bytes, encoding: str | None) -> str:
+    """The text of a text input recorded with ``encoding`` (byte-order mark removed; never
+    raises: undecodable UTF-16 code units become U+FFFD)."""
+    if encoding in _UTF16_VARIANTS:
+        assert encoding is not None
+        body = data[2:] if data[:2] in (b"\xff\xfe", b"\xfe\xff") else data
+        return body.decode(encoding, errors="replace")
+    return decode_text(data).text
 
 
 def include_candidates(including: str, main_dir: str, inc: IncludeRef) -> tuple[str, ...]:
@@ -148,7 +182,7 @@ def run(ctx: RunContext, inp: IngestIn) -> IngestOut:
         if raw.artifact_id in contents:
             continue
         detection = detect_format(raw.data, raw.rel_path)
-        encoding = None if detection.format is InputFormat.PDF else decode_text(raw.data).encoding
+        encoding = artifact_encoding(raw.data, detection)
         artifacts.append(
             InputArtifact(
                 artifact_id=raw.artifact_id,

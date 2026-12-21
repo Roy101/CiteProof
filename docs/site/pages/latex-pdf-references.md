@@ -6,9 +6,9 @@ To check the references of a LaTeX paper before submission, check the `.tex` sou
 
 1. **Collect the paper's files.** For a LaTeX project, use its folder: the `.tex` files, the `.bib` file and, after a compile, the `.aux` and `.bbl` files. From Overleaf, download the project as a `.zip` (**Menu**, then **Download**, **Source**). For a finished paper, the PDF alone is enough.
 {% if has_browser %}
-2. **Open the [browser edition]({{ browser_href }})** and drop the files, the folder or the `.zip` on the page. Keep **Full check** and press **Check references**.
+2. **Open the [browser edition]({{ browser_href }})** and drop the files, the folder or the `.zip` on the page. Keep **Full check** and press **Start check**.
 {% else %}
-2. **Open the browser edition** on the CiteProof website (it is not part of this build of the website) and drop the files, the folder or the `.zip` on the page. Keep **Full check** and press **Check references**.
+2. **Open the browser edition** on the CiteProof website (it is not part of this build of the website) and drop the files, the folder or the `.zip` on the page. Keep **Full check** and press **Start check**.
 {% endif %}
 3. **Or use the command line** from the paper's folder (unpack a `.zip` first):
 
@@ -87,7 +87,8 @@ No. A `.tex` file brings in the bibliography it names. After a compile, the `.au
 
 | Task | Guide |
 | --- | --- |
-| Invented references that do not exist | [Check a BibTeX file for fake references](fake-references.html) |
+| Fake or hallucinated citations | [Check a paper for fake or hallucinated citations](fake-references.html) |
+| A pasted list, or one in a `.txt`, `.docx` or `.odt` file | [Check a reference list](reference-lists.html) |
 | A DOI that points to another paper, or does not exist | [Check the DOIs in a BibTeX file](check-dois.html) |
 | Retracted or withdrawn works in the reference list | [Find retracted papers in a reference list](retracted-references.html) |
 | Duplicate entries, missing fields, broken syntax | [Find duplicate and incomplete BibTeX entries](bibtex-duplicates.html) |

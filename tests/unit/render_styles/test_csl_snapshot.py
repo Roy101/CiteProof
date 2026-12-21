@@ -28,7 +28,7 @@ CSL = DATA_DIR / CSL_DIR
 NOT_LISTED = {"SOURCES.toml", "NOTICE"}
 STYLES_COMMIT = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
 LOCALES_COMMIT = "1d8cae8dcf374f0afc637d4b2085ccba99efde97"
-#: Research note 00 section 4: the CSL styles CiteProof ships.
+#: docs/research/00 section 4: the CSL styles CiteProof ships.
 EXPECTED_STYLES = {
     "apa",
     "association-for-computing-machinery",

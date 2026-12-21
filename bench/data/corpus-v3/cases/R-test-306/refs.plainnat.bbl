@@ -1,0 +1,184 @@
+\begin{thebibliography}{31}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bara{\~n}ano et~al.(2002)Bara{\~n}ano, Rao, Ferris, and Snyder]{baranano20024mdd}
+David~E. Bara{\~n}ano, Mahil Rao, Christopher~D. Ferris, and Solomon~H. Snyder.
+\newblock Biliverdin reductase: A major physiologic cytoprotectant.
+\newblock \emph{Proc. Natl. Acad. Sci. U.S.A.}, 99\penalty0 (25), 2002.
+\newblock \doi{10.1073/PNAS.252626999}.
+
+\bibitem[{Besnier, Niko}(2000)]{besnierniko2000646m}
+{Besnier, Niko}.
+\newblock \emph{Tuvaluan}.
+\newblock 2000.
+
+\bibitem[Clark et~al.(2000)Clark, Bishop-Bailey, Estrada-Hernandez, Hla, Puddington, and Padula]{clark2000pu7k}
+Robert~B Clark, David Bishop-Bailey, Tatiana Estrada-Hernandez, Timothy Hla, Lynn Puddington, and Steven~J Padula.
+\newblock The nuclear receptor {PPAR} gamma and immunoregulation: {PPAR} gamma mediates inhibition of helper t cell responses.
+\newblock \emph{The Journal of Immunology}, 164:\penalty0 1364--1371, 2000.
+\newblock \doi{10.4049/jimmunol.164.3.1364}.
+
+\bibitem[Duran and Vitorio(2017)]{duran20175ww2}
+Carlos Duran and Henrique Vitorio.
+\newblock Moving planes, jacobi curves and the dynamical approach to finsler geometry, 2017.
+
+\bibitem[Emtiaz et~al.(2006)Emtiaz, Noroozi, Caram{\^e}s, and Fonseca]{emtiaz2006mprw}
+S~Emtiaz, S~Noroozi, J~Caram{\^e}s, and L~Fonseca.
+\newblock Alveolar vertical distraction osteogenesis: historical and biologic review and case presentation.
+\newblock \emph{The International journal of periodontics \& restorative dentistry}, 26:\penalty0 529--541, 2006.
+
+\bibitem[Fujita(2019)]{fujita2019ciak}
+Kento Fujita.
+\newblock Uniform k-stability and plt blowups of log fano pairs.
+\newblock \emph{Kyoto Journal of Mathematics}, 59\penalty0 (2):\penalty0 399--418, 2019.
+\newblock \doi{10.1215/21562261-2019-0013}.
+
+\bibitem[Gibson(1989)]{gibson1989qphr}
+Martha~Claire. Gibson.
+\newblock \emph{English intonational 'accent' in Russian: an experimental study}.
+\newblock PhD thesis, University of Alberta Library, 1989.
+
+\bibitem[Guo et~al.(2017)Guo, Cui, Deng, Huang, Liu, Zhang, and Luo]{guo2017flvc}
+Xiali Guo, Meng Cui, Min Deng, Xueyong Huang, Xingxing Liu, Xinglei Zhang, and Liping Luo.
+\newblock Molecular differentiation of five cinnamomum camphora chemotypes using desorption atmospheric pressure chemical ionization mass spectrometry of raw leaves.
+\newblock \emph{Scientific Reports}, 7\penalty0 (1):\penalty0 46579, 2017.
+\newblock \doi{10.1038/srep46579}.
+
+\bibitem[Hayes and Boersma(2001)]{hayes2001g6d7}
+Bruce Hayes and Paul Boersma.
+\newblock Empirical tests of the gradual learning algorithm.
+\newblock \emph{Linguistic Inquiry}, 32\penalty0 (1):\penalty0 45--86, 2001.
+\newblock \doi{10.1162/002438901554586}.
+
+\bibitem[Huang et~al.(2010)Huang, Li, Lee, and Chang]{huang20107rmv}
+F.{-}M. Huang, Y.{-}C. Li, S.{-}S. Lee, and Y.{-}C. Chang.
+\newblock Cytotoxicity of dentine bonding agents on human pulp cells is related to intracellular glutathione levels.
+\newblock \emph{International Endodontic Journal}, 43\penalty0 (12):\penalty0 1091--1097, 2010.
+\newblock \doi{10.1111/j.1365-4591.2010.01779.x}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Mao, Huang, Ma, Lv, Shen, Zhao, and Zhou]{jiang2023qffv}
+Zeyinzi Jiang, Chaojie Mao, Ziyuan Huang, Ao~Ma, Yiliang Lv, Yujun Shen, Deli Zhao, and Jingren Zhou.
+\newblock Res-tuning: A flexible and efficient tuning paradigm via unbinding tuner from backbone.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[Khuchua et~al.(2018)Khuchua, Glukhov, Strauss, and Javadov]{khuchua2018dy45}
+Zaza Khuchua, Aleksandr~I. Glukhov, Arnold~W. Strauss, and Sabzali Javadov.
+\newblock Elucidating the beneficial role of {PPAR} agonists in cardiac diseases.
+\newblock \emph{International Journal of Molecular Sciences}, 19:\penalty0 3464, 2018.
+\newblock \doi{10.3390/ijms19113464}.
+
+\bibitem[Krishnamurthy and Rattani(2025)]{krishnamurthy2025mies}
+Bharath Krishnamurthy and Ajita Rattani.
+\newblock {ABRobOcular}: Adversarial benchmarking and robustness analysis of datasets and tools for ocular-based user recognition.
+\newblock \emph{Neurocomputing}, 640:\penalty0 130352, 2025.
+\newblock \doi{10.1016/j.neucom.2025.130352}.
+
+\bibitem[Kumar et~al.(2022)Kumar, Manivannan, and Pavan]{kumar2022ugjo}
+Chaitanya Kumar, Saravana Manivannan, and Shanthi Pavan.
+\newblock Analysis of flash {ADC} loading on the performance of a continuous-time pipelined {ADC}.
+\newblock In \emph{2022 IEEE International Symposium on Circuits and Systems (ISCAS)}, pages 2792--2796. IEEE, 2022.
+\newblock \doi{10.1109/iscas48785.2022.9937563}.
+
+\bibitem[Lastname(2024)]{lastname20243yuu}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2024.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Liu et~al.(2004)Liu, Meng, and {Chao Hu}]{liu2004pebu}
+P.X. Liu, M.~Meng, and {Chao Hu}.
+\newblock On-line data-driven fuzzy clustering with applications to real-time robotic tracking.
+\newblock In \emph{IEEE International Conference on Robotics and Automation, 2004. Proceedings. ICRA '04. 2004}, pages 5039--5044 Vol.5. IEEE, 2004.
+\newblock \doi{10.1109/robot.2004.1302516}.
+
+\bibitem[Maeng et~al.(2010)Maeng, Lee, Jung, Bae, Park, Jeong, Jeon, Shim, Kim, Kim, Lee, Lee, Kim, Kim, and Hong]{maeng2010yasv}
+Jin~Hee Maeng, Don-Haeng Lee, Kyung~Hee Jung, You-Han Bae, In-Suh Park, Seok Jeong, Yong-Sun Jeon, Chang-Koo Shim, Wooyoung Kim, Jungahn Kim, Jeongmi Lee, Yoon-Mi Lee, Ji-Hee Kim, Won-Hong Kim, and Soon-Sun Hong.
+\newblock Multifunctional doxorubicin loaded superparamagnetic iron oxide nanoparticles for chemotherapy and magnetic resonance imaging in liver cancer.
+\newblock \emph{Biomaterials}, 31\penalty0 (18):\penalty0 4995--5006, 2010.
+\newblock \doi{10.1016/j.biomaterials.2310.02.068}.
+
+\bibitem[Mbassi(2016)]{mbassi20164m7l}
+Wally Mbassi.
+\newblock \emph{{DISSERTATION} {FINAL} {VERSION}.pdf}.
+\newblock PhD thesis, figshare, 2016.
+
+\bibitem[Pain and Gilleron(2012)]{pain2012xwsc}
+J.-C. Pain and F.~Gilleron.
+\newblock Description of anomalous zeeman patterns in stellar astrophysics.
+\newblock \emph{EAS Publications Series}, 58:\penalty0 69--73, 2012.
+\newblock \doi{10.1051/eas/1258010}.
+
+\bibitem[Peric(2027)]{peric20274xha}
+Vedran Peric.
+\newblock \emph{Non-intrusive Methods for Mode Estimation in Power Systems using Synchrophasors}.
+\newblock PhD thesis, Delft University of Technology, Netherlands, 2027.
+
+\bibitem[Pinho et~al.(2015)Pinho, Oliveira, J{\'a}come, Rodrigues, and Marques]{pinho2015f7lc}
+C{\'a}tia Pinho, Ana Oliveira, Cristina J{\'a}come, Jo{\~a}o Rodrigues, and Alda Marques.
+\newblock Automatic crackle detection algorithm based on fractal dimension and box filtering.
+\newblock \emph{Procedia Computer Science}, 64:\penalty0 705--712, 2015.
+\newblock \doi{10.1162/0898929053747667}.
+
+\bibitem[Rahman et~al.(2006)Rahman, Biswas, and Kode]{rahman2006tf6o}
+Irfan Rahman, Saibal~K Biswas, and Aruna Kode.
+\newblock Oxidant and antioxidant balance in the airways and airway diseases.
+\newblock \emph{European Journal of Pharmacology}, 533\penalty0 (1{\textendash}3):\penalty0 222--239, 2006.
+\newblock \doi{10.1016/j.ejphar.2005.12.087}.
+
+\bibitem[RAJABOV(2018)]{rajabov2018gnue}
+Bala~Ali RAJABOV.
+\newblock Zonal and associated functions on so{\ensuremath{_0}} (p , q) groups.
+\newblock \emph{TWMS Journal of Applied and Engineering Mathematics}, pages 1--12, 2018.
+\newblock \doi{10.26837/jaem.377600}.
+
+\bibitem[Rezvani et~al.(2019)Rezvani, Rafferty, McGuinness, and Kennedy]{rezvani20196egn}
+Ehsan Rezvani, Aran Rafferty, Cormac McGuinness, and James Kennedy.
+\newblock Adverse effects of nanosilver on human health and the environment.
+\newblock \emph{Acta Biomaterialia}, 94:\penalty0 145--159, 2019.
+\newblock \doi{10.1016/j.actbio.2019.05.042}.
+
+\bibitem[Richards(2017)]{richards2017v2vu}
+Derek Richards.
+\newblock Effect of essential oil mouthwashes on plaque and gingivitis.
+\newblock \emph{Evidence-Based Dentistry}, 18:\penalty0 39--40, 2017.
+\newblock \doi{10.1038/sj.ebd.6401233}.
+
+\bibitem[Shirakura et~al.(2019)Shirakura, Ishiba, Kashio, Funatsu, Tanaka, Fukada, Ishimoto, Hino, Kondoh, Ago, Fujio, Yano, Doi, Aird, and Okada]{shirakura2019wczl}
+Keisuke Shirakura, Ryosuke Ishiba, Taito Kashio, Risa Funatsu, Toru Tanaka, So-ichiro Fukada, Kenji Ishimoto, Nobumasa Hino, Masuo Kondoh, Yukio Ago, Yasushi Fujio, Kiichiro Yano, Takefumi Doi, William~C. Aird, and Yoshiaki Okada.
+\newblock The robo4-{TRAF7} complex suppresses endothelial hyperpermeability in inflammation.
+\newblock \emph{Oxidative Medicine and Cellular Longevity}, 2019:\penalty0 1--15, 2019.
+\newblock \doi{10.1155/2019/2606120}.
+
+\bibitem[Struchtemeyer et~al.(2013)Struchtemeyer, Morrison, and Elshahed]{struchtemeyer2013eg2z}
+Christopher~G. Struchtemeyer, Michael~D. Morrison, and Mostafa~S. Elshahed.
+\newblock A critical assessment of the efficacy of biocides used during the hydraulic fracturing process in shale natural gas wells.
+\newblock \emph{Journal of Endodontics}, 39\penalty0 (9):\penalty0 1151--1155, 2013.
+\newblock \doi{10.1016/j.joen.2013.06.006}.
+
+\bibitem[Su et~al.(2019)Su, Li, Tang, Zha, Xiang, and Gao]{su2019bsau}
+Yijun Su, Xiang Li, Wei Tang, Daren Zha, Ji~Xiang, and Neng Gao.
+\newblock Extract and abstract with {BART} for clinical notes from doctor-patient conversations.
+\newblock In \emph{2019 International Joint Conference on Neural Networks (IJCNN)}, pages 1--8. ISCA, 2019.
+
+\bibitem[Teye et~al.(2018)Teye, Azizpour, and Smith]{teye2018y6fw}
+Mattias Teye, Hossein Azizpour, and Kevin Smith.
+\newblock Bayesian uncertainty estimation for batch normalized deep networks.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine Learning, ICML 2018, Stockholmsm{\"a}ssan, Stockholm, Sweden, July 10-15, 2018}, pages 4914--4923, 2018.
+
+\bibitem[V{\'e}tois(2008)]{vetois20087kvp}
+Jacques V{\'e}tois.
+\newblock Sociologia delle reti telematiche.
+\newblock \emph{Terminal}, 101, 2008.
+\newblock \doi{10.4000/terminal.4760}.
+
+\bibitem[Vickrey et~al.(2010)Vickrey, Lin, and Koller]{vickrey2010ebu2}
+David Vickrey, Cliff Chiung-Yu Lin, and Daphne Koller.
+\newblock Approximate query processing with verifiable representations.
+\newblock In \emph{Proceedings of the 27th International Conference on Machine Learning (ICML-10), June 21-24, 2010, Haifa, Israel}, pages 1103--1110, 2010.
+
+\end{thebibliography}

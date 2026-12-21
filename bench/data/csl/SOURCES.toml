@@ -1,0 +1,1085 @@
+# CSL styles used only by the benchmark to render pasted reference lists (generators/paste.py,
+# EVALUATION.md section 2.17, and the stress set, stress.py, section 2.18). They are never shipped
+# with CiteProof and never used by it. The other nine styles of the paste track are the ones
+# packaged with CiteProof (src/citeproof/data/csl/SOURCES.toml, same upstream commit). The
+# generators check the sha256 below before rendering, and bench/tests/corpus/test_paste_generator.py
+# and bench/tests/corpus/test_stress.py recompute it.
+#
+# Entries with use = "stress" are the style variants of the stress set: real journal and
+# publisher styles of the same upstream commit, vendored unchanged. Each names its reference
+# family, whether its lists are numbered, the reference grammar of CiteProof that should read it
+# (`grammar`; the generic grammars when no catalogue style matches its layout) and the paste-track
+# style it varies (`base_style`).
+
+[meta]
+schema = 1
+styles_repository = "https://github.com/citation-style-language/styles"
+styles_commit = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+retrieved = "2026-12-18"
+license = "CC-BY-SA-3.0"
+license_file = "../../../src/citeproof/data/csl/LICENSE-CC-BY-SA-3.0.txt"
+notice = "MLA Handbook 9th edition CSL style by Sebastian Karcher and Andrew Dunning (contributor Patrick O'Brien), Citation Style Language project, licensed under CC BY-SA 3.0; vendored unchanged. The stress-set styles (use = stress) are Citation Style Language project styles by their authors and contributors named in each file's info element, licensed under CC BY-SA 3.0; vendored unchanged."
+
+[[file]]
+path = "modern-language-association.csl"
+kind = "style"
+style = "mla9"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/modern-language-association.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 44381
+sha256 = "e1432698ef28938d044b06bd45ddcc57d6b974cec25f71007075646a11f99484"
+
+[[file]]
+path = "acm-sig-proceedings.csl"
+kind = "style"
+style = "acm-sig-proceedings"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ACM SIG Proceedings (\"et al.\" for 3+ authors)"
+family = "numeric"
+numbered = true
+grammar = "acm"
+base_style = "acm"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/acm-sig-proceedings.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6326
+sha256 = "8e316d5a7fc30b06e8eca5788570673ee64505521c03f3e4c6919195061bff62"
+
+[[file]]
+path = "acm-sigchi-proceedings.csl"
+kind = "style"
+style = "acm-sigchi-proceedings"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ACM SIGCHI Proceedings (2016)"
+family = "numeric"
+numbered = true
+grammar = "acm"
+base_style = "acm"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/acm-sigchi-proceedings.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6003
+sha256 = "bb132cbea372b5496341b99052eae5e35fe2412ee6db28d3be5c0e21ea3f1ab1"
+
+[[file]]
+path = "american-chemical-society.csl"
+kind = "style"
+style = "american-chemical-society"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ACS Guide 2026 revision"
+family = "numeric"
+numbered = true
+grammar = "generic-numeric"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-chemical-society.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 10783
+sha256 = "6dac0308d4c0e2b462ef4c7607b970fda9be9a730784c93568e6e3cc8639bce6"
+
+[[file]]
+path = "american-institute-of-physics.csl"
+kind = "style"
+style = "american-institute-of-physics"
+use = "stress"
+retrieved = "2026-12-19"
+title = "AIP Style Manual 4th edition"
+family = "numeric"
+numbered = true
+grammar = "ieee"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-institute-of-physics.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5788
+sha256 = "673dae8c6c921251e44fd9741728b98242d4c27f2d55ec8ba35369c1354c2c21"
+
+[[file]]
+path = "american-medical-association.csl"
+kind = "style"
+style = "american-medical-association"
+use = "stress"
+retrieved = "2026-12-19"
+title = "AMA Manual of Style 11th edition"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-medical-association.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 11575
+sha256 = "d70f843d93c2b1e8c59c0e26e2396bea4ed99fb4a1aac69b6dddc249a10fadf7"
+
+[[file]]
+path = "american-physics-society.csl"
+kind = "style"
+style = "american-physics-society"
+use = "stress"
+retrieved = "2026-12-19"
+title = "American Physical Society"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-physics-society.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8034
+sha256 = "cbe194ca976f7ca152b7e889dff8c261273754140ac6dafca47ce64eab6b54ba"
+
+[[file]]
+path = "american-political-science-association.csl"
+kind = "style"
+style = "american-political-science-association"
+use = "stress"
+retrieved = "2026-12-19"
+title = "APSA Style Manual revised 2018 edition"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-political-science-association.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8159
+sha256 = "ab2794dbdfcb4930044d03ee250d8fbb9a27c441b741b7b265c2b174008045a2"
+
+[[file]]
+path = "american-sociological-association.csl"
+kind = "style"
+style = "american-sociological-association"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ASA Style Guide 6th/7th edition"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/american-sociological-association.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 12848
+sha256 = "da8f401c2af2c405a1b58836089a7fe287311207028dd569070ed3f035521f1f"
+
+[[file]]
+path = "annual-reviews.csl"
+kind = "style"
+style = "annual-reviews"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Annual Reviews (sorted by order of appearance)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/annual-reviews.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8870
+sha256 = "b600e89b2fabad493b74d4448c3eaa2eaf0770fceecf4e6df45fede788852c12"
+
+[[file]]
+path = "annual-reviews-author-date.csl"
+kind = "style"
+style = "annual-reviews-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Annual Reviews (author-date)"
+family = "author-date"
+numbered = false
+grammar = "acl"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/annual-reviews-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 12847
+sha256 = "4712b136a6b395dbc8a6e3273752435247c90cf7bedd9c4718b3dd9fd9a315e1"
+
+[[file]]
+path = "apa-6th-edition.csl"
+kind = "style"
+style = "apa-6th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "APA Style 6th edition"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/apa-6th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 58681
+sha256 = "1de98b9a7c95e97551d6fd99a2f7f22fae20aca8df2e9544f68395f6b7d06eaa"
+
+[[file]]
+path = "apa-no-ampersand.csl"
+kind = "style"
+style = "apa-no-ampersand"
+use = "stress"
+retrieved = "2026-12-19"
+title = "APA Style 7th edition (no ampersand)"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/apa-no-ampersand.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 86010
+sha256 = "6646dc3ecd500035123ce3bcde7439ece175533b1e7abe170876de00ae93fd03"
+
+[[file]]
+path = "biomed-central.csl"
+kind = "style"
+style = "biomed-central"
+use = "stress"
+retrieved = "2026-12-19"
+title = "BioMed Central"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/biomed-central.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5916
+sha256 = "ae2c595d97fcb1fd59c96dca5963e3a5e1432e1713273f013f2f3564a6da537c"
+
+[[file]]
+path = "bmj.csl"
+kind = "style"
+style = "bmj"
+use = "stress"
+retrieved = "2026-12-19"
+title = "BMJ"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/bmj.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6486
+sha256 = "ec0ca3cbe28c7bd7ef086492bd9e508ccd1cc124f1b94354ff9bcc8b60221ccc"
+
+[[file]]
+path = "cambridge-university-press-author-date.csl"
+kind = "style"
+style = "cambridge-university-press-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Cambridge University Press, CambridgeB (author-date)"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/cambridge-university-press-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 18070
+sha256 = "9f41ac6ef36ce09174ac41e221b141deb3f27ef48f367cecf97c9db4ec7f05cc"
+
+[[file]]
+path = "cambridge-university-press-numeric.csl"
+kind = "style"
+style = "cambridge-university-press-numeric"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Cambridge University Press (numeric)"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/cambridge-university-press-numeric.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5390
+sha256 = "bd2958496822be2a4f7c45db21154559e2d0a8a5a7f6f67dd12f049150927294"
+
+[[file]]
+path = "cell.csl"
+kind = "style"
+style = "cell"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Cell"
+family = "numeric"
+numbered = true
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/cell.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5449
+sha256 = "2b51943c53a9d721dcac20e1657185ce19d368f281c4f3d3e0606fa9cbf68297"
+
+[[file]]
+path = "cell-numeric.csl"
+kind = "style"
+style = "cell-numeric"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Cell journals (numeric)"
+family = "numeric"
+numbered = true
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/cell-numeric.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 4480
+sha256 = "f9aef194d4b350b9944f3995736fca79862cbf6c4e9b974ccf0bfd0df09eef35"
+
+[[file]]
+path = "chicago-author-date-16th-edition.csl"
+kind = "style"
+style = "chicago-author-date-16th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Chicago Manual of Style 16th edition (author-date)"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/chicago-author-date-16th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 21677
+sha256 = "22519e6d130a36ca5eeab0c77e138ffe5ea5173bd6fdf483d568117f98017e2b"
+
+[[file]]
+path = "chicago-author-date-17th-edition.csl"
+kind = "style"
+style = "chicago-author-date-17th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Chicago Manual of Style 17th edition (author-date)"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/chicago-author-date-17th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 168904
+sha256 = "72e5568fe512aeb8fd608da4ee1989b4a53bc9d4814b3d34fe1b7cd7becca4e4"
+
+[[file]]
+path = "chicago-notes-bibliography-16th-edition.csl"
+kind = "style"
+style = "chicago-notes-bibliography-16th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Chicago Manual of Style 16th edition (notes and bibliography)"
+family = "author-first"
+numbered = false
+grammar = "mla"
+base_style = "chicago-nb"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/chicago-notes-bibliography-16th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 44837
+sha256 = "fef9a44fdcd673dd88633945a3f5e4d3b1dbe9659c682d76432aed5124682be9"
+
+[[file]]
+path = "chicago-notes-bibliography-17th-edition.csl"
+kind = "style"
+style = "chicago-notes-bibliography-17th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Chicago Manual of Style 17th edition (notes and bibliography)"
+family = "author-first"
+numbered = false
+grammar = "mla"
+base_style = "chicago-nb"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/chicago-notes-bibliography-17th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 244870
+sha256 = "8abfd3dfb798db2fa05d836d2794cdba0ae9ee30bdb376c7a75d6e1ae7062161"
+
+[[file]]
+path = "elife.csl"
+kind = "style"
+style = "elife"
+use = "stress"
+retrieved = "2026-12-19"
+title = "eLife"
+family = "author-date"
+numbered = false
+grammar = "acl"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/elife.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 7295
+sha256 = "7f5eb0c0a582dcca3bbb1f52332506c3f1ca63a8dba2d65b6fdcf5921984ef82"
+
+[[file]]
+path = "elsevier-vancouver.csl"
+kind = "style"
+style = "elsevier-vancouver"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Elsevier - NLM/Vancouver (citation-sequence)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/elsevier-vancouver.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5802
+sha256 = "005e915c3419eb2b84eb2b31bffc411dce3890619d3fd0ed23ac6591ac128335"
+
+[[file]]
+path = "elsevier-with-titles.csl"
+kind = "style"
+style = "elsevier-with-titles"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Elsevier (numeric, with titles)"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/elsevier-with-titles.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5260
+sha256 = "392ae4204ad19d6538437492889c899bede1f5935ef58c3ab0beebb247d16dd4"
+
+[[file]]
+path = "frontiers.csl"
+kind = "style"
+style = "frontiers"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Frontiers journals"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/frontiers.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6050
+sha256 = "84880864ece6e2088adbfe52f794991670dd2c7f8560b9b8b8a33dfae5c8f092"
+
+[[file]]
+path = "harvard-anglia-ruskin-university.csl"
+kind = "style"
+style = "harvard-anglia-ruskin-university"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Anglia Ruskin University (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "elsevier-harv"
+base_style = "elsevier-harv"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/harvard-anglia-ruskin-university.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 14532
+sha256 = "4b61efd38ecc3cbcd9e1f530b7fd0a67790a6f4843347b36b5539b803d07085f"
+
+[[file]]
+path = "harvard-cite-them-right-10th-edition.csl"
+kind = "style"
+style = "harvard-cite-them-right-10th-edition"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Cite Them Right 10th edition (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "harvard"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/harvard-cite-them-right-10th-edition.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 10347
+sha256 = "14a35d2515b0394b8a3f13c6d87536f9d3ecdb0439b1dfc13206049e18be7b22"
+
+[[file]]
+path = "harvard-kings-college-london.csl"
+kind = "style"
+style = "harvard-kings-college-london"
+use = "stress"
+retrieved = "2026-12-19"
+title = "King's College London (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "harvard"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/harvard-kings-college-london.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 9936
+sha256 = "2429820a0d8d8dc07d1cfdbcb3a092eeab5f72f4a6dcaf1b2a3865c3e17f1ea2"
+
+[[file]]
+path = "harvard-limerick.csl"
+kind = "style"
+style = "harvard-limerick"
+use = "stress"
+retrieved = "2026-12-19"
+title = "University of Limerick (Cite it Right) (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "harvard"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/harvard-limerick.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 9293
+sha256 = "1030db2d616d72c1c11004bc4adfe98a457eee79334b6424d43cd6af561c1dae"
+
+[[file]]
+path = "ieee-transactions-on-medical-imaging.csl"
+kind = "style"
+style = "ieee-transactions-on-medical-imaging"
+use = "stress"
+retrieved = "2026-12-19"
+title = "IEEE Transactions on Medical Imaging"
+family = "numeric"
+numbered = true
+grammar = "ieee"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/ieee-transactions-on-medical-imaging.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 11254
+sha256 = "6179becc552c63b79ec0e5b57cdea8e47d53967ab83ea4d959ad230880ea0f93"
+
+[[file]]
+path = "institute-of-physics-harvard.csl"
+kind = "style"
+style = "institute-of-physics-harvard"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Institute of Physics (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "generic-author-year"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/institute-of-physics-harvard.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5816
+sha256 = "aadd3e884d3cfdc7f66a7d62c27d3b635a54163fed7fb7952ba84bd7a8186e4e"
+
+[[file]]
+path = "institute-of-physics-numeric.csl"
+kind = "style"
+style = "institute-of-physics-numeric"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Institute of Physics (numeric)"
+family = "numeric"
+numbered = true
+grammar = "generic-numeric"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/institute-of-physics-numeric.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 4570
+sha256 = "a957e3320fc0e777c32974f54ff4df8f2239191a2c6fd93bdf7c76d31f32066e"
+
+[[file]]
+path = "iso690-author-date-en.csl"
+kind = "style"
+style = "iso690-author-date-en"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ISO-690 (author-date, English)"
+family = "author-date"
+numbered = false
+grammar = "generic-author-year"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/iso690-author-date-en.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 22736
+sha256 = "e7b28ecc92cfa2993a7b6bc3fd29c1c3c780ae3d38088cb003d6fe83022eb8e6"
+
+[[file]]
+path = "iso690-numeric-en.csl"
+kind = "style"
+style = "iso690-numeric-en"
+use = "stress"
+retrieved = "2026-12-19"
+title = "ISO-690 (numeric, English)"
+family = "numeric"
+numbered = true
+grammar = "generic-numeric"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/iso690-numeric-en.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 17509
+sha256 = "27635fde30896a748dcaaeaf29251b03c50acad0819f85257fa3d5988589bbf0"
+
+[[file]]
+path = "modern-language-association-no-url.csl"
+kind = "style"
+style = "modern-language-association-no-url"
+use = "stress"
+retrieved = "2026-12-19"
+title = "MLA Handbook 9th edition (in-text citations, without URLs)"
+family = "author-first"
+numbered = false
+grammar = "mla"
+base_style = "mla9"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/modern-language-association-no-url.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 43697
+sha256 = "4283d430b7fd23fa409e9099597bb87e34fdb2d1001c8a27e24d1a021d01d476"
+
+[[file]]
+path = "multidisciplinary-digital-publishing-institute.csl"
+kind = "style"
+style = "multidisciplinary-digital-publishing-institute"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Multidisciplinary Digital Publishing Institute"
+family = "numeric"
+numbered = true
+grammar = "generic-numeric"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/multidisciplinary-digital-publishing-institute.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 9534
+sha256 = "0ec985237c03bf6b1789230e6a6dacd96d143f9085323a359a81fb97bbac8bd8"
+
+[[file]]
+path = "nature.csl"
+kind = "style"
+style = "nature"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Nature"
+family = "numeric"
+numbered = true
+grammar = "lncs"
+base_style = "springer"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/nature.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6444
+sha256 = "15b1272a3c360168e0b51ab9257534b08ced67190ed57be7a1c32cea8fc87be8"
+
+[[file]]
+path = "nature-publishing-group-vancouver.csl"
+kind = "style"
+style = "nature-publishing-group-vancouver"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Nature Publishing Group - NLM/Vancouver"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/nature-publishing-group-vancouver.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5503
+sha256 = "ca1fdbdc3164193b707fdac6f1162e22c2b4743a3dfcf8d7cc6bd37ca5a7532e"
+
+[[file]]
+path = "nlm-citation-sequence-brackets.csl"
+kind = "style"
+style = "nlm-citation-sequence-brackets"
+use = "stress"
+retrieved = "2026-12-19"
+title = "NLM/Vancouver: Citing Medicine 2nd edition (citation-sequence, brackets)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/nlm-citation-sequence-brackets.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 18286
+sha256 = "a6eec81011d742f6478527e917d8c6b997014e7d35a3a0544f50adf09a8e53be"
+
+[[file]]
+path = "nlm-name-year.csl"
+kind = "style"
+style = "nlm-name-year"
+use = "stress"
+retrieved = "2026-12-19"
+title = "NLM/Vancouver: Citing Medicine 2nd edition (name-year)"
+family = "author-date"
+numbered = false
+grammar = "generic-author-year"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/nlm-name-year.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 19421
+sha256 = "f7cba050c0dc7f2358a1fa70221ea70649216537db114c453f07297fa8161e41"
+
+[[file]]
+path = "oxford-journals-scimed-author-date.csl"
+kind = "style"
+style = "oxford-journals-scimed-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Oxford University Press - Science and Medicine Journals (author-date)"
+family = "author-date"
+numbered = false
+grammar = "generic-author-year"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/oxford-journals-scimed-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 129660
+sha256 = "2dcab20654fd5836897f4ea00549d87b1ba963766f36bbfaf52f106877531aa2"
+
+[[file]]
+path = "oxford-journals-scimed-numeric.csl"
+kind = "style"
+style = "oxford-journals-scimed-numeric"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Oxford University Press - Science and Medicine Journals (numbered, square brackets)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/oxford-journals-scimed-numeric.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 105614
+sha256 = "7a379c453296f7efdd5f1ff2f1fcfab378b91909c36b0dc1eb15de979297c322"
+
+[[file]]
+path = "plos.csl"
+kind = "style"
+style = "plos"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Public Library of Science"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/plos.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 10357
+sha256 = "9e4e46b754097ccc48377aeeeccf28e1d58c3fac169a46cbc7ef8a5fad97c35f"
+
+[[file]]
+path = "pnas.csl"
+kind = "style"
+style = "pnas"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Proceedings of the National Academy of Sciences of the United States of America"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/pnas.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8390
+sha256 = "ab6da4e87c25d4c2fc49ac4dc6fa613215a9644d52b6d134845911e47e099afb"
+
+[[file]]
+path = "royal-society-of-chemistry-with-titles.csl"
+kind = "style"
+style = "royal-society-of-chemistry-with-titles"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Royal Society of Chemistry (with titles)"
+family = "numeric"
+numbered = true
+grammar = "generic-numeric"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/royal-society-of-chemistry-with-titles.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 7206
+sha256 = "dc4df8110f8d27c0b26ec01595a274f1819e6be9997f9211a5f56c293ee07ab9"
+
+[[file]]
+path = "sage-harvard.csl"
+kind = "style"
+style = "sage-harvard"
+use = "stress"
+retrieved = "2026-12-19"
+title = "SAGE (author-date/Harvard)"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "harvard"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/sage-harvard.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 10460
+sha256 = "46a6c286931d30437f91c6f033387a8a0b8cd4d2206df1a97dedcdb312de11b6"
+
+[[file]]
+path = "sage-vancouver.csl"
+kind = "style"
+style = "sage-vancouver"
+use = "stress"
+retrieved = "2026-12-19"
+title = "SAGE - NLM/Vancouver"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/sage-vancouver.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6668
+sha256 = "78c011c8cbf853f88e8dc51842d7ecb2d432625948e2782cbaf207366213b77a"
+
+[[file]]
+path = "sage-vancouver-brackets.csl"
+kind = "style"
+style = "sage-vancouver-brackets"
+use = "stress"
+retrieved = "2026-12-19"
+title = "SAGE - NLM/Vancouver (brackets)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/sage-vancouver-brackets.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6707
+sha256 = "1e6def76ea0421494e8835e5e79e83332e78112071159a75ad1297a8737463f7"
+
+[[file]]
+path = "science.csl"
+kind = "style"
+style = "science"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Science"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "ieee"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/science.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 7926
+sha256 = "90b515c57773a7d926ae596561a289710875cbb2ba5f5d857c62f39c63e1930e"
+
+[[file]]
+path = "springer-basic-author-date.csl"
+kind = "style"
+style = "springer-basic-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - Basic (author-date)"
+family = "author-date"
+numbered = false
+grammar = "apa"
+base_style = "apa7"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-basic-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 9797
+sha256 = "4d531a58f1c8a3ab3d6c7543ff5efe552d0e385e1d4fff50b476c4d4051eab38"
+
+[[file]]
+path = "springer-basic-brackets-no-et-al.csl"
+kind = "style"
+style = "springer-basic-brackets-no-et-al"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - Basic (numeric, brackets, no \"et al.\")"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "springer"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-basic-brackets-no-et-al.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8238
+sha256 = "2e714aaa1302bb3c0572f8a1ffa6492f3c089523f18ecc16a99553ebddb32b0b"
+
+[[file]]
+path = "springer-humanities-author-date.csl"
+kind = "style"
+style = "springer-humanities-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - Humanities (author-date)"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-humanities-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 15660
+sha256 = "6df541c3f67be380d7c0c821d9106bccf9ea97b6ade29c966afda09d42e254c5"
+
+[[file]]
+path = "springer-lecture-notes-in-computer-science.csl"
+kind = "style"
+style = "springer-lecture-notes-in-computer-science"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - Lecture Notes in Computer Science"
+family = "numeric"
+numbered = true
+grammar = "lncs"
+base_style = "springer"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-lecture-notes-in-computer-science.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5999
+sha256 = "2a39373f13af4ec0f5d5c1986e91c3312e1a5480457fef2604c7495fefd01d84"
+
+[[file]]
+path = "springer-mathphys-brackets.csl"
+kind = "style"
+style = "springer-mathphys-brackets"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - MathPhys (numeric, brackets)"
+family = "numeric"
+numbered = true
+grammar = "lncs"
+base_style = "springer"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-mathphys-brackets.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5804
+sha256 = "088df024ad6ad68d07948142cd7b2acd1e41bcf014fc596f34c8816cd2ae76cc"
+
+[[file]]
+path = "springer-physics-brackets.csl"
+kind = "style"
+style = "springer-physics-brackets"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - Physics (numeric, brackets)"
+family = "numeric"
+numbered = true
+grammar = "elsevier-num"
+base_style = "springer"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-physics-brackets.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 5688
+sha256 = "863583d0c2968d4ef03cefc5911862320a71a774172a1b6103f848f3d6b7dd98"
+
+[[file]]
+path = "springer-vancouver-brackets.csl"
+kind = "style"
+style = "springer-vancouver-brackets"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Springer - NLM/Vancouver (citation-sequence, brackets)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/springer-vancouver-brackets.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 9191
+sha256 = "6f5b471d4807b4d0926f1bc5cb7da1da64d16b16aab0296b3d468b397e7b06dc"
+
+[[file]]
+path = "taylor-and-francis-chicago-author-date.csl"
+kind = "style"
+style = "taylor-and-francis-chicago-author-date"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Taylor & Francis Journals Standard Reference Style Guide: Chicago author-date version 2.0"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/taylor-and-francis-chicago-author-date.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 168387
+sha256 = "244a0059f67da81036f76f1fd0fc83ca674e38938db1b5f44327d9835017cb74"
+
+[[file]]
+path = "taylor-and-francis-harvard-x.csl"
+kind = "style"
+style = "taylor-and-francis-harvard-x"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Taylor & Francis (author-date/Harvard) X"
+family = "author-date"
+numbered = false
+grammar = "elsevier-harv"
+base_style = "elsevier-harv"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/taylor-and-francis-harvard-x.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 10149
+sha256 = "d4f5d95aee74c9d8fb7787d76f37175804740af9e5cfa200d1ebc7ee4c45e36b"
+
+[[file]]
+path = "taylor-and-francis-national-library-of-medicine.csl"
+kind = "style"
+style = "taylor-and-francis-national-library-of-medicine"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Taylor & Francis - NLM/Vancouver (citation-sequence, brackets)"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/taylor-and-francis-national-library-of-medicine.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 8788
+sha256 = "18721ec64de932b5705cec8c14b8e6c6d25a32a94138e81edc23fec7692eeabb"
+
+[[file]]
+path = "the-lancet.csl"
+kind = "style"
+style = "the-lancet"
+use = "stress"
+retrieved = "2026-12-19"
+title = "The Lancet"
+family = "numeric"
+numbered = true
+grammar = "vancouver"
+base_style = "vancouver"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/the-lancet.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 6410
+sha256 = "327b4f4b08765ddc05a68cbaa1fe898442da9f0e669b0eae279cd75f631c412b"
+
+[[file]]
+path = "unified-style-sheet-for-linguistics.csl"
+kind = "style"
+style = "unified-style-sheet-for-linguistics"
+use = "stress"
+retrieved = "2026-12-19"
+title = "Unified style sheet for linguistics"
+family = "author-date"
+numbered = false
+grammar = "chicago"
+base_style = "chicago-ad"
+url = "https://raw.githubusercontent.com/citation-style-language/styles/26a1c55f49ab01e215f6cd1aff7ad756ba7f4209/unified-style-sheet-for-linguistics.csl"
+upstream_revision = "26a1c55f49ab01e215f6cd1aff7ad756ba7f4209"
+license = "CC-BY-SA-3.0"
+bytes = 14238
+sha256 = "104659e2275b46855714423d3fae0593fd4c961e48ed51ec091e4dcb5a45b86d"

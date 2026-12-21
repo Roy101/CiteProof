@@ -6,10 +6,17 @@ the Python interpreter used for sandboxed rendering) and the style renderers onc
 ``?refresh=true`` probes again. The provider listing reads the configuration of the user
 (defaults, the user configuration file and environment variables), or of one project with
 ``?project=<project_id>``.
+
+``DELETE /workspace`` erases the private workspace of the account or private session that sends
+it (a server with accounts or private sessions only): every project, run, upload, report and
+cache of that person, at once. Folders the server shares are never touched; in a private session
+the session cookie is cleared too.
 """
 
 from __future__ import annotations
 
+import os
+import shutil
 import threading
 from pathlib import Path
 from typing import Annotated, Any
@@ -21,7 +28,19 @@ from citeproof import __version__
 from citeproof.adapters.clock import SystemClock
 from citeproof.adapters.http.cache import OfflineTerminal
 from citeproof.adapters.sandbox.probe import ToolProbe, probe_all
-from citeproof.api.app import API_PREFIX, ApiSettings, get_services, get_settings, json_response
+from citeproof.api.app import (
+    API_PREFIX,
+    PROBLEM_MEDIA_TYPE,
+    ApiSettings,
+    cookie_secure,
+    get_services,
+    get_settings,
+    get_tenant,
+    is_loopback,
+    json_response,
+    problem_response,
+    request_cookie_name,
+)
 from citeproof.config.loader import load_config
 from citeproof.config.models import CiteProofConfig
 from citeproof.model.base import CPModel, export_jsonable
@@ -35,6 +54,7 @@ from citeproof.pipeline.service_impl import (
     load_project_config,
     provider_roles,
 )
+from citeproof.pipeline.tenancy import PRIVATE_COOKIE, Tenancy
 from citeproof.pipeline.wiring import NullDatasetIndex, provider_classes, provider_context, software_versions
 
 __all__ = [
@@ -44,6 +64,7 @@ __all__ = [
     "ProviderView",
     "ToolView",
     "VersionView",
+    "WorkspaceDeletedView",
     "router",
 ]
 
@@ -55,6 +76,17 @@ _REGISTRY_ROLES = (ProviderRole.SEARCH_REGISTRY, ProviderRole.ID_REGISTRY)
 class HealthView(CPModel):
     status: str
     version: str
+
+
+class WorkspaceDeletedView(CPModel):
+    """What ``DELETE /workspace`` erased."""
+
+    #: Whether the person had a workspace folder at all (false: nothing was kept).
+    deleted: bool
+    projects: int
+    runs: int
+    #: Private session (``session``) or account (``account``).
+    kind: str
 
 
 class VersionView(CPModel):
@@ -136,9 +168,28 @@ def _probe_engines() -> EnginesView:
 
 
 @router.get("/health")
-def health() -> Response:
-    """Liveness: answers without a token."""
+def health(request: Request) -> Response:
+    """Liveness: answers without a token. A server many people use answers ``503`` with
+    status ``degraded`` when its data folder cannot be written or is nearly full (a monitor
+    or Docker's health check then reports it)."""
+    tenancy: Tenancy | None = getattr(request.app.state, "tenancy", None)
+    limits = tenancy.hosted if tenancy is not None else None
+    if tenancy is not None and limits is not None:
+        try:
+            free = shutil.disk_usage(tenancy.workspace).free
+            writable = os.access(tenancy.workspace, os.W_OK)
+        except OSError:
+            free, writable = 0, False
+        if not writable or free < limits.min_free_bytes:
+            return json_response(HealthView(status="degraded", version=__version__), status_code=503)
     return json_response(HealthView(status="ok", version=__version__))
+
+
+def _host_name(request: Request) -> str:
+    host = request.headers.get("host", "")
+    if host.startswith("["):
+        return host[: host.find("]") + 1]
+    return host.rsplit(":", 1)[0] if host.count(":") == 1 else host
 
 
 @router.get("/version")
@@ -159,6 +210,14 @@ def engines(request: Request, refresh: bool = False) -> Response:
         if cache.value is None or refresh:
             cache.value = _probe_engines()
         value = cache.value
+    tenancy: Tenancy | None = getattr(request.app.state, "tenancy", None)
+    if tenancy is not None and not is_loopback(_host_name(request)):
+        # a shared server tells its visitors only what is available; versions, hashes and the
+        # sandbox level are for its operator (requests to 127.0.0.1 on the server itself)
+        value = EnginesView(
+            tools=tuple(ToolView(name=t.name, available=t.available) for t in value.tools),
+            renderers=tuple(EngineView(name=r.name, available=r.available) for r in value.renderers),
+        )
     return json_response(value)
 
 
@@ -232,3 +291,50 @@ def providers(
             )
         )
     return json_response({"items": views, "total": len(views)})
+
+
+_PROBLEM: dict[str, Any] = {"content": {PROBLEM_MEDIA_TYPE: {}}}
+
+
+@router.delete(
+    "/workspace",
+    tags=["workspace"],
+    summary="Delete my checks now",
+    responses={
+        200: {"model": WorkspaceDeletedView, "description": "The workspace was erased (or was empty)."},
+        401: {**_PROBLEM, "description": "A server with accounts: send your access code."},
+        404: {**_PROBLEM, "description": "This server keeps no private workspaces (one shared workspace)."},
+        409: {**_PROBLEM, "description": "A check of yours is still waiting or running; try again later."},
+    },
+)
+def delete_workspace(request: Request, services: Annotated[LocalServices, Depends(get_services)]) -> Response:
+    """Erase the caller's private workspace at once: every project, run, uploaded file, report,
+    piece of evidence and cache of the account or private session that sends the request. It
+    cannot be undone. Project folders the server shares are never touched. In a private session
+    the session cookie is cleared as well, so the next request starts a new, empty workspace.
+    Refused with ``409`` while one of the caller's checks is waiting or running."""
+    tenancy: Tenancy | None = getattr(request.app.state, "tenancy", None)
+    tenant = get_tenant(request)
+    path = f"{API_PREFIX}/workspace"
+    if tenancy is None or tenant is None:
+        return problem_response(
+            404,
+            "not_found",
+            "this server keeps no private workspaces: everyone who can reach it shares one",
+            instance=path,
+        )
+    done = tenancy.delete_workspace(tenant, services, own_requests=1)
+    view = WorkspaceDeletedView(
+        deleted=done.existed, projects=done.projects, runs=done.runs, kind=tenant.kind
+    )
+    response = json_response(view)
+    if tenant.kind == "session":
+        request.state.workspace_deleted = True
+        response.delete_cookie(
+            request_cookie_name(request, PRIVATE_COOKIE),
+            path="/",
+            httponly=True,
+            samesite="lax",
+            secure=cookie_secure(request),
+        )
+    return response

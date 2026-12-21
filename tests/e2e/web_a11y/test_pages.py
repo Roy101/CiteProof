@@ -24,6 +24,7 @@ from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
 from citeproof.api.app import ApiSettings
+from citeproof.branding import TAGLINE_LINKS
 from citeproof.model.enums import RunMode
 from citeproof.pipeline.service_impl import RunStatus
 from citeproof.web import views, views_more, views_review
@@ -176,7 +177,10 @@ def test_the_html_report_passes_the_audit(site: Site, which: str) -> None:
     assert response.status_code == 200
     html = response.text
     assert_passes(f"report of {which}", html)
-    # a single self-contained file: no external resources, no script, no form controls
+    # a single self-contained file: no external resources, no script, no form controls; the
+    # only links out are the three names of the closing line (plain <a> links, never loaded)
+    for link in TAGLINE_LINKS:
+        html = html.replace(f'<a href="{link.url}" rel="noopener">', "<a>")
     assert re.search(r'(?:src|href)="(?:https?:)?//', html) is None
     assert "<link" not in html and "<script" not in html
     assert re.search(r"<(?:input|select|textarea|button)\b", html) is None
@@ -184,7 +188,7 @@ def test_the_html_report_passes_the_audit(site: Site, which: str) -> None:
 
 # ----------------------------------------------------------------------------- states of the New check flow
 def test_new_check_refusals_pass_the_audit(site: Site) -> None:
-    for files in ([("notes.docx", b"PK\x03\x04")], [("paper.bst", b"ENTRY{}{}{}")]):
+    for files in ([("notes.doc", b"\xd0\xcf\x11\xe0")], [("paper.bst", b"ENTRY{}{}{}")]):
         response = start_check(site.client, files)
         assert response.status_code in (400, 413, 415, 422), response.status_code
         assert_passes("/checks (refused)", response.text)

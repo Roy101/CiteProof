@@ -27,7 +27,8 @@ What the factory sets up:
   also lets the pages read the API with ``GET``. Errors on web pages are shown as HTML pages
   when the web UI provides a renderer (``app.state.html_error``).
   While the server listens on a loopback address, requests must name a loopback host (no
-  DNS rebinding); on another address without a token, they must name one of
+  DNS rebinding) or one of :attr:`ApiSettings.allowed_hosts` (the name a reverse proxy on the
+  same machine passes on); on another address without a token, they must name one of
   :attr:`ApiSettings.allowed_hosts` when that list is given (a container publishing its port on
   127.0.0.1 only). State-changing requests from another origin are refused; ``Origin: null`` is
   accepted only with ``Sec-Fetch-Site: same-origin`` (a form of this server's own pages, which
@@ -51,17 +52,23 @@ PRIVATE field) and :func:`paginate` (sorted lists with opaque cursors).
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import binascii
+import contextlib
+import errno
 import hashlib
 import hmac
 import importlib
 import ipaddress
 import json
+import logging
 import os
+import secrets
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from datetime import timedelta
 from http import HTTPStatus
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, TypeVar
@@ -75,7 +82,9 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from citeproof import __version__
+from citeproof.adapters.accounts import form_key
 from citeproof.adapters.platform import SystemName, user_data_dir
+from citeproof.branding import SUMMARY
 from citeproof.errors import (
     CiteProofError,
     ConfigError,
@@ -88,6 +97,7 @@ from citeproof.errors import (
     UsageError,
 )
 from citeproof.model.base import canonical_dumps, export_jsonable
+from citeproof.pipeline.service_impl import RETRY_AFTER_S, VISITOR_ADDRESS, HostedLimits
 from citeproof.pipeline.services import open_services
 from citeproof.pipeline.tenancy import (
     ACCOUNT_COOKIE,
@@ -96,6 +106,7 @@ from citeproof.pipeline.tenancy import (
     Tenancy,
     TenancyMode,
     Tenant,
+    cookie_name,
 )
 
 if TYPE_CHECKING:
@@ -106,8 +117,13 @@ __all__ = [
     "API_PREFIX",
     "CONTENT_SECURITY_POLICY",
     "DEFAULT_LIMIT",
+    "GRACEFUL_SHUTDOWN_S",
+    "HOSTED_MAX_UPLOAD",
     "LOOPBACK_HOST",
     "MAX_LIMIT",
+    "MAX_SESSION_HOURS",
+    "OPENAPI_DESCRIPTION",
+    "PERMISSIONS_POLICY",
     "PROBLEM_MEDIA_TYPE",
     "ROUTE_MODULES",
     "WEB_LOGIN_PATH",
@@ -125,15 +141,25 @@ __all__ = [
     "get_tenant",
     "is_loopback",
     "json_response",
+    "log_server_error",
     "paginate",
     "problem_response",
     "problem_status",
+    "request_cookie_name",
     "serve",
+    "server_log_config",
+    "uvicorn_options",
+    "visitor_address",
     "web_session_value",
 ]
 
 #: Base path of every REST route.
 API_PREFIX: Final = "/api/v1"
+#: The OpenAPI description: the one-sentence description of CiteProof, then what the API covers.
+OPENAPI_DESCRIPTION: Final = (
+    f"{SUMMARY} This is its local REST API: projects (the paper's files or a pasted reference "
+    "list), runs, records, issues, evidence and exports."
+)
 #: Default listen address.
 LOOPBACK_HOST: Final = "127.0.0.1"
 #: Route modules of ``citeproof.api.routes`` in registration order (the 1.0 resource map).
@@ -155,7 +181,7 @@ ROUTE_MODULES: Final[tuple[str, ...]] = (
     "rules",
 )
 #: Web UI modules of ``citeproof.web``; each one that exposes ``router`` or ``register(app)`` is mounted.
-WEB_MODULES: Final[tuple[str, ...]] = ("views", "views_review", "views_more")
+WEB_MODULES: Final[tuple[str, ...]] = ("views", "views_review", "views_more", "views_workspace")
 #: Cookie that carries the web session when the server requires a token.
 WEB_SESSION_COOKIE: Final = "citeproof_session"
 #: Page that asks for the token (web UI).
@@ -174,18 +200,30 @@ _WEB_OPEN_PREFIXES: Final[tuple[str, ...]] = ("/static/", WEB_LOGIN_PATH)
 PROBLEM_MEDIA_TYPE: Final = "application/problem+json"
 #: Content security policy of every response (ARCHITECTURE.md section 14).
 CONTENT_SECURITY_POLICY: Final = (
-    "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'"
+    "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; "
+    "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 )
+#: Browser features no page of this server uses.
+PERMISSIONS_POLICY: Final = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 #: Page size of list endpoints when ``limit`` is not given, and its largest allowed value.
 DEFAULT_LIMIT: Final = 100
 MAX_LIMIT: Final = 1000
 #: Largest accepted upload (one file), in bytes.
 DEFAULT_MAX_UPLOAD: Final = 256 * 1024 * 1024
+#: Largest upload of one check on a server many people use (reference lists, .docx, .tex and
+#: .bib files are small; a long PDF fits).
+HOSTED_MAX_UPLOAD: Final = 32 * 1024 * 1024
+#: Seconds a stopping server waits for open requests before it closes them.
+GRACEFUL_SHUTDOWN_S: Final = 20
 #: Default size limit of request bodies other than file uploads (JSON requests; a 1 MiB rule
 #: file sent as JSON text fits).
 DEFAULT_MAX_BODY: Final = 2 * 1024 * 1024
 #: Allowance for multipart boundaries and part headers on top of the upload limit.
 _MULTIPART_OVERHEAD: Final = 1024 * 1024
+#: Longest private-session lifetime in hours (400 days, the longest cookie browsers keep).
+MAX_SESSION_HOURS: Final = 400 * 24
+#: Seconds between two sweeps for expired private workspaces while the server runs.
+SWEEP_INTERVAL_S: Final = 300.0
 #: Routes that never need the bearer token (liveness checks).
 _OPEN_PATHS: Final = frozenset({f"{API_PREFIX}/health"})
 _UNSAFE_METHODS: Final = frozenset({"POST", "PUT", "PATCH", "DELETE"})
@@ -245,6 +283,8 @@ class ApiSettings:
     #: Host names (without port) that requests may be addressed to when the server listens on a
     #: non-loopback address without a token, for example inside a container whose port is
     #: published on 127.0.0.1 only. Empty: no such check (a token or the loopback check applies).
+    #: On a loopback address, requests may name these hosts besides the loopback names (a
+    #: reverse proxy on the same machine that passes the visitor's ``Host`` on).
     allowed_hosts: tuple[str, ...] = ()
     #: Users file of a server with accounts: each account gets a private workspace.
     users_file: Path | None = None
@@ -255,8 +295,21 @@ class ApiSettings:
     share_projects: bool = False
     #: Mark the cookies ``Secure`` even on plain HTTP requests (a server behind an HTTPS proxy).
     secure_cookies: bool = False
-    #: Days a private-session cookie lasts after its last use.
+    #: Days a private-session cookie (and its workspace) lasts after its last use.
     session_days: int = DEFAULT_SESSION_DAYS
+    #: Hours instead of days (``citeproof serve --session-hours``); takes precedence when set.
+    session_hours: int | None = None
+    #: Limits of a server many people use at once (private sessions on a public server):
+    #: a cap on the checks waiting on the whole server, a time limit per check, a quota per
+    #: workspace and a free-space floor. ``None``: a server of one person or one group.
+    hosted: HostedLimits | None = None
+
+    @property
+    def session_lifetime(self) -> timedelta:
+        """How long a private workspace and its cookie last after their last use."""
+        if self.session_hours is not None:
+            return timedelta(hours=self.session_hours)
+        return timedelta(days=self.session_days)
 
     @property
     def tenancy_mode(self) -> TenancyMode:
@@ -284,6 +337,8 @@ class ApiSettings:
             raise UsageError("--users and --private-sessions do not go together: choose one of them")
         if not 1 <= self.session_days <= 400:
             raise UsageError("the session lifetime must be between 1 and 400 days")
+        if self.session_hours is not None and not 1 <= self.session_hours <= MAX_SESSION_HOURS:
+            raise UsageError(f"the session lifetime must be between 1 and {MAX_SESSION_HOURS} hours")
 
 
 def normalize_hosts(names: Sequence[str]) -> tuple[str, ...]:
@@ -340,6 +395,10 @@ def problem_status(exc: CiteProofError) -> int:
         return 404
     if exc.code == "queue_full":
         return 429
+    if exc.code == "workspace_busy":
+        return 409
+    if exc.code == "server_busy":
+        return 503
     if isinstance(exc, InputError):
         return 422
     if isinstance(exc, (UsageError, ConfigError)):
@@ -385,6 +444,32 @@ _INTERNAL_DETAIL: Final = (
     "CiteProof hit an internal error. Nothing was changed by this request; please report the "
     "problem together with the request that caused it."
 )
+_NO_SPACE_DETAIL: Final = (
+    "The server has no room for this upload just now (other uploads are under way). Nothing was "
+    "saved: try again in a minute."
+)
+#: Errors of the server itself: the exception type, the route and an incident number only,
+#: never the exception text or the request's data (it may hold a visitor's references).
+_log = logging.getLogger("citeproof.server")
+
+
+def _route_of(request: Request) -> str:
+    """The route template of a request (``/runs/{run_id}``), never its own path or data."""
+    route = request.scope.get("route")
+    return str(getattr(route, "path", "")) or "(no route)"
+
+
+def log_server_error(request: Request, exc: BaseException) -> str:
+    """Log an error of the server itself without any visitor data; returns the incident id."""
+    incident = secrets.token_hex(4)
+    _log.error(
+        "server error %s on %s %s (incident %s)",
+        type(exc).__name__,
+        request.method,
+        _route_of(request),
+        incident,
+    )
+    return incident
 
 
 def _html_error(request: Request, status: int, code: str, detail: str) -> Response | None:
@@ -402,11 +487,15 @@ def _html_error(request: Request, status: int, code: str, detail: str) -> Respon
 async def _citeproof_error(request: Request, exc: Exception) -> Response:
     assert isinstance(exc, CiteProofError)
     status = problem_status(exc)
+    if status >= 500 and status != 503:
+        log_server_error(request, exc)
     detail = _INTERNAL_DETAIL if isinstance(exc, InternalError) else str(exc) or exc.code
     page = _html_error(request, status, exc.code, detail)
-    if page is not None:
-        return page
-    return problem_response(status, exc.code, detail, instance=request.url.path)
+    if page is None:
+        page = problem_response(status, exc.code, detail, instance=request.url.path)
+    if status in (429, 503):
+        page.headers["Retry-After"] = str(RETRY_AFTER_S)
+    return page
 
 
 async def _validation_error(request: Request, exc: Exception) -> Response:
@@ -453,6 +542,14 @@ async def _http_error(request: Request, exc: Exception) -> Response:
 
 
 async def _unexpected_error(request: Request, exc: Exception) -> Response:
+    if isinstance(exc, OSError) and exc.errno == errno.ENOSPC:
+        # the upload spool or the data volume is full: a busy server, not a fault
+        log_server_error(request, exc)
+        page = _html_error(request, 503, "server_busy", _NO_SPACE_DETAIL)
+        if page is not None:
+            return page
+        return problem_response(503, "server_busy", _NO_SPACE_DETAIL, instance=request.url.path)
+    log_server_error(request, exc)
     page = _html_error(request, 500, "internal", _INTERNAL_DETAIL)
     if page is not None:
         return page
@@ -592,11 +689,15 @@ def _split_host_port(netloc: str, scheme: str) -> tuple[str, int | None]:
 
 
 def _same_origin(origin: str, request: Request) -> bool:
-    """True when ``origin`` has the scheme, host and port of the request itself."""
+    """True when ``origin`` has the scheme, host and port of the request itself. A server told
+    that it sits behind an HTTPS proxy (``--secure-cookies``) takes a plain HTTP request for the
+    HTTPS request the browser made to the proxy."""
     parts = urlsplit(origin)
     if not parts.netloc or parts.scheme not in _DEFAULT_PORTS:
         return False
     scheme = request.url.scheme
+    if scheme == "http" and cookie_secure(request):
+        scheme = "https"
     if parts.scheme != scheme:
         return False
     o_host, o_port = _split_host_port(parts.netloc, parts.scheme)
@@ -610,6 +711,8 @@ def _security_headers(response: Response, *, api: bool) -> None:
     response.headers.setdefault("Content-Security-Policy", CONTENT_SECURITY_POLICY)
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+    response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+    response.headers.setdefault("Permissions-Policy", PERMISSIONS_POLICY)
     if api:
         response.headers.setdefault("Cache-Control", "no-store")
 
@@ -619,6 +722,12 @@ def cookie_secure(request: Request) -> bool:
     was told it sits behind an HTTPS proxy)."""
     settings = getattr(request.app.state, "settings", None)
     return request.url.scheme == "https" or bool(getattr(settings, "secure_cookies", False))
+
+
+def request_cookie_name(request: Request, name: str) -> str:
+    """The name of cookie ``name`` for ``request``: ``__Host-`` prefixed when cookies are
+    ``Secure`` (:func:`citeproof.pipeline.tenancy.cookie_name`)."""
+    return cookie_name(name, secure=cookie_secure(request))
 
 
 def _not_found(request: Request, path: str) -> Response:
@@ -660,7 +769,7 @@ async def _enter_tenant(
             if tenant is None and not open_path:
                 return _auth_required(path), None
         else:
-            sid = request.cookies.get(ACCOUNT_COOKIE, "")
+            sid = request.cookies.get(request_cookie_name(request, ACCOUNT_COOKIE), "")
             tenant = tenancy.account_session(sid) if sid else None
             if tenant is None and not open_path:
                 if not api and reading:
@@ -679,7 +788,11 @@ async def _enter_tenant(
         # a request from another site that carries no cookie (an image, a script) must not
         # replace this browser's session cookie with a new one
         may_create = not open_path and (fetch_site in ("", "none", "same-origin") or navigate)
-        tenant, cookie = tenancy.private_session(request.cookies.get(PRIVATE_COOKIE), may_create=may_create)
+        if tenancy.sweep_due():
+            await run_in_threadpool(tenancy.sweep)
+        tenant, cookie = tenancy.private_session(
+            request.cookies.get(request_cookie_name(request, PRIVATE_COOKIE)), may_create=may_create
+        )
     request.state.tenant = tenant
     request.state.services = (
         tenancy.anonymous if tenant is None else tenancy.services_for(tenant, write=not reading)
@@ -687,6 +800,31 @@ async def _enter_tenant(
     if path in ADMIN_ONLY_PATHS and (tenant is None or not tenant.admin):
         return _not_found(request, path), None
     return None, cookie
+
+
+#: Key of the visitor-address hashes of this process (new at each start; never stored).
+_ADDRESS_KEY: Final = secrets.token_bytes(32)
+
+
+def visitor_address(request: Request) -> str | None:
+    """The opaque key of the visitor's network address on a server many people use: a keyed
+    hash of the ``X-Real-IP`` header that the reverse proxy on the same machine sets (the
+    nginx site file overwrites whatever a client sent). The header is trusted only from a
+    loopback or private address (nginx on this machine, or the Docker bridge in front of the
+    container); otherwise, and without the header, ``None``. The address itself is neither
+    kept nor logged."""
+    given = request.headers.get("x-real-ip", "").strip()
+    client = request.client.host if request.client is not None else ""
+    if not given or not client:
+        return None
+    try:
+        peer = ipaddress.ip_address(client)
+        ipaddress.ip_address(given)
+    except ValueError:
+        return None
+    if not (peer.is_loopback or peer.is_private):
+        return None
+    return hmac.new(_ADDRESS_KEY, given.encode("ascii"), hashlib.sha256).hexdigest()[:24]
 
 
 def _guard(
@@ -699,6 +837,8 @@ def _guard(
     # Without a token, a server on another address still answers only the named hosts (no DNS
     # rebinding: a web page on another site cannot reach it through a name of its own).
     allowed = frozenset(settings.allowed_hosts) if token is None and not loopback_only else frozenset()
+    # names a reverse proxy on this machine passes on to a server on a loopback address
+    proxied = frozenset(settings.allowed_hosts) if loopback_only else frozenset()
 
     async def guard(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         path = request.url.path
@@ -711,23 +851,46 @@ def _guard(
             loopback_only=loopback_only,
             session=session,
             allowed_hosts=allowed,
+            proxied_hosts=proxied,
         )
         cookie: str | None = None
         if response is None and tenancy is not None:
             response, cookie = await _enter_tenant(request, tenancy, path=path, api=api)
+        counted: Tenant | None = None
+        if response is None and tenancy is not None:
+            counted = getattr(request.state, "tenant", None)
+            if counted is not None and not tenancy.enter_request(counted):
+                counted = None
+                response = problem_response(
+                    409,
+                    "workspace_busy",
+                    "your checks are being deleted: try again in a moment",
+                    instance=path,
+                )
         if response is None:
-            response = await call_next(request)
-            if cookie is not None:
+            hosted = tenancy is not None and tenancy.hosted is not None
+            address = VISITOR_ADDRESS.set(visitor_address(request) if hosted else None)
+            try:
+                response = await call_next(request)
+            finally:
+                VISITOR_ADDRESS.reset(address)
+                if counted is not None and tenancy is not None:
+                    tenancy.leave_request(counted)
+            # a workspace deleted by this request ends its session: its cookie is not renewed
+            if cookie is not None and not getattr(request.state, "workspace_deleted", False):
                 response.set_cookie(
-                    PRIVATE_COOKIE,
+                    request_cookie_name(request, PRIVATE_COOKIE),
                     cookie,
-                    max_age=settings.session_days * 86400,
+                    max_age=int(settings.session_lifetime.total_seconds()),
                     httponly=True,
                     samesite="lax",
                     secure=cookie_secure(request),
                     path="/",
                 )
         _security_headers(response, api=api)
+        if path.startswith("/static/"):
+            # always revalidated (ETag): after an update no browser keeps the old style sheet
+            response.headers.setdefault("Cache-Control", "no-cache")
         return response
 
     return guard
@@ -737,7 +900,7 @@ def _has_session(request: Request, session: str | None) -> bool:
     """True when the request carries the web session cookie of this server."""
     if session is None:
         return False
-    given = request.cookies.get(WEB_SESSION_COOKIE, "")
+    given = request.cookies.get(request_cookie_name(request, WEB_SESSION_COOKIE), "")
     return hmac.compare_digest(given.encode("utf-8", "replace"), session.encode("ascii"))
 
 
@@ -760,9 +923,10 @@ def _check_request(
     loopback_only: bool,
     session: str | None = None,
     allowed_hosts: frozenset[str] = frozenset(),
+    proxied_hosts: frozenset[str] = frozenset(),
 ) -> Response | None:
     host = _host_name(request.headers.get("host", ""))
-    if loopback_only and not is_loopback(host):
+    if loopback_only and not is_loopback(host) and host.strip().lower().rstrip(".") not in proxied_hosts:
         return problem_response(
             400,
             "usage.host",
@@ -841,13 +1005,31 @@ def _replay(body: bytes, receive: Any) -> Any:
     return replay
 
 
+#: Largest body of a JSON or url-encoded request carrying a pasted reference list: the longest
+#: list a server accepts (``input.max_reflist_chars`` at most 1,000,000 characters) written
+#: with ``\\uXXXX\\uXXXX`` escapes (12 bytes a character), plus room for the rest of the body.
+PASTE_BODY_BYTES: Final = 12 * 1_000_000 + 64 * 1024
+
+
+def _pasted_list_body(path: str, content_type: str) -> bool:
+    if not (
+        content_type.startswith("application/json")
+        or content_type.startswith("application/x-www-form-urlencoded")
+    ):
+        return False
+    api_inputs = path.startswith(f"{API_PREFIX}/projects/") and path.endswith("/inputs")
+    web_inputs = path in WEB_UPLOAD_PATHS or (path.startswith("/projects/") and path.endswith("/inputs"))
+    return api_inputs or (web_inputs and content_type.startswith("application/x-www-form-urlencoded"))
+
+
 class BodyLimitMiddleware:
     """Refuse request bodies above their limit with ``413 input.too_large``.
 
     File uploads (multipart ``POST`` of project inputs and the snapshot import, through the API
     or the web pages, and the web UI's new check form) may be as long
     as ``max_upload_bytes`` in all (plus room for the multipart framing); every other body at
-    most ``max_body_bytes``. The ``Content-Length``
+    most ``max_body_bytes``, except a pasted reference list sent as JSON or a url-encoded form
+    (:data:`PASTE_BODY_BYTES`). The ``Content-Length``
     header is checked first, and the bytes actually received are counted, so a chunked body
     cannot pass the limit either; small bodies are read whole before the route sees them.
     """
@@ -866,6 +1048,10 @@ class BodyLimitMiddleware:
             or (multipart and path == "/snapshots/import")
         ):
             return self.settings.max_upload_bytes + _MULTIPART_OVERHEAD
+        if method == "POST" and _pasted_list_body(path, content_type):
+            # a pasted reference list in JSON or a url-encoded form: as long as the longest list a
+            # server may accept, so the list limits answer, not the body limit
+            return max(self.settings.max_body_bytes, PASTE_BODY_BYTES)
         return self.settings.max_body_bytes
 
     async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
@@ -993,6 +1179,20 @@ def _register(app: FastAPI, package: str, names: Sequence[str], *, prefix: str |
     return tuple(registered)
 
 
+async def _sweep_forever(tenancy: Tenancy) -> None:
+    """Delete expired private workspaces every :data:`SWEEP_INTERVAL_S` while the server runs
+    (also when no request comes in). An error never ends the sweeper: it is logged (its type
+    only) and the next sweep tries again."""
+    while True:
+        try:
+            await run_in_threadpool(tenancy.sweep)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            _log.error("sweep of expired workspaces failed: %s", type(exc).__name__)
+        await asyncio.sleep(SWEEP_INTERVAL_S)
+
+
 def create_app(settings: ApiSettings | None = None, *, services: LocalServices | None = None) -> FastAPI:
     """The FastAPI application.
 
@@ -1023,6 +1223,8 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
                 shared_roots=cfg.roots,
                 share_projects=cfg.share_projects,
                 users_file=cfg.users_file,
+                lifetime=cfg.session_lifetime,
+                hosted=cfg.hosted if mode is TenancyMode.PRIVATE else None,
             )
         except BaseException:
             if owned:
@@ -1031,16 +1233,25 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        sweeper = (
+            asyncio.create_task(_sweep_forever(tenancy))
+            if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE
+            else None
+        )
         try:
             yield
         finally:
+            if sweeper is not None:
+                sweeper.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await sweeper
             if owned:
                 svc.close()
 
     app = FastAPI(
         title="CiteProof",
         version=__version__,
-        description="Local REST API of CiteProof: projects, runs, records, issues and evidence.",
+        description=OPENAPI_DESCRIPTION,
         docs_url=None,
         redoc_url=None,
         swagger_ui_oauth2_redirect_url=None,
@@ -1062,7 +1273,55 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
     app.add_middleware(HeadAsGetMiddleware)
     app.state.api_routes = _register(app, "citeproof.api.routes", ROUTE_MODULES, prefix=API_PREFIX)
     app.state.web_modules = _register(app, "citeproof.web", WEB_MODULES, prefix=None)
+    if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE and app.state.web_modules:
+        # forms a visitor has open stay valid when the server restarts (an update)
+        app.state.web_csrf_secret = form_key(workspace)
     return app
+
+
+class _QuietTracebacks(logging.Filter):
+    """Drop the traceback uvicorn logs for an error a request raised: its text can hold a
+    visitor's data. The server logs such errors itself, without it (:func:`log_server_error`)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return not str(record.msg).startswith("Exception in ASGI application")
+
+
+def server_log_config() -> dict[str, Any]:
+    """Logging of ``citeproof serve``: warnings and errors only, one line each, no request data."""
+    return {
+        "version": 1,
+        "disable_existing_loggers": False,
+        "filters": {"quiet": {"()": _QuietTracebacks}},
+        "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s: %(message)s"}},
+        "handlers": {
+            "stderr": {
+                "class": "logging.StreamHandler",
+                "formatter": "plain",
+                "filters": ["quiet"],
+                "stream": "ext://sys.stderr",
+            }
+        },
+        "loggers": {
+            "uvicorn": {"handlers": ["stderr"], "level": "WARNING", "propagate": False},
+            "uvicorn.error": {"handlers": ["stderr"], "level": "WARNING", "propagate": False},
+            "uvicorn.access": {"handlers": [], "level": "CRITICAL", "propagate": False},
+            "citeproof": {"handlers": ["stderr"], "level": "WARNING", "propagate": False},
+        },
+    }
+
+
+def uvicorn_options() -> dict[str, Any]:
+    """The uvicorn settings of ``citeproof serve`` (no access log, no server header, proxy
+    headers ignored, a bounded graceful stop)."""
+    return {
+        "log_level": "warning",
+        "log_config": server_log_config(),
+        "access_log": False,
+        "server_header": False,
+        "proxy_headers": False,
+        "timeout_graceful_shutdown": GRACEFUL_SHUTDOWN_S,
+    }
 
 
 def serve(settings: ApiSettings, *, services: LocalServices | None = None) -> None:
@@ -1070,12 +1329,4 @@ def serve(settings: ApiSettings, *, services: LocalServices | None = None) -> No
     import uvicorn
 
     app = create_app(settings, services=services)
-    uvicorn.run(
-        app,
-        host=settings.host,
-        port=settings.port,
-        log_level="warning",
-        server_header=False,
-        proxy_headers=False,
-        access_log=False,
-    )
+    uvicorn.run(app, host=settings.host, port=settings.port, **uvicorn_options())

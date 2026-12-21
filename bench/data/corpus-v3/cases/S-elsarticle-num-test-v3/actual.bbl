@@ -1,0 +1,67 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{chandra2019ovkh}
+D.~Chandra, A.~Sen, A.~Thyagaraja, Numerical simulation of the effect of pellet injection on {ELMs}, Plasma Physics and Controlled Fusion 61~(8) (2019) 085019.
+\newblock \href {https://doi.org/10.1088/1361-6587/ab27e2} {\path{doi:10.1088/1361-6587/ab27e2}}.
+
+\bibitem{volkoff201846ox}
+T.~Volkoff, Linear bosonic quantum channels defined by superpositions, Quantum Information and Computation 18~(5\&6) (2018) 481-496.
+\newblock \href {https://doi.org/10.26421/qic18.5-6-5} {\path{doi:10.26421/qic18.5-6-5}}.
+
+\bibitem{toqueroperez20206v7s}
+L.~M. Toquero-P{\'e}rez, The semantics of spanish compounding: An analysis of {NN} compounds in the parallel architecture, Glossa: a journal of general linguistics 5~(1) (2020).
+\newblock \href {https://doi.org/10.5334/gjgl.901} {\path{doi:10.5334/gjgl.901}}.
+
+\bibitem{ranganath2016ilzd}
+R.~Ranganath, D.~Tran, D.~M. Blei, Hierarchical variational models, in: Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016, 2016, pp. 324-333.
+
+\bibitem{odavic2015k7s3}
+J.~Odavi{\'c}, P.~Mali, J.~Teki{\'c}, Farey sequence in the appearance of subharmonic shapiro steps, Physical Review E 91~(5) (2015) 052904.
+\newblock \href {https://doi.org/10.1103/physreve.91.052904} {\path{doi:10.1103/physreve.91.052904}}.
+
+\bibitem{park20033jbq}
+D.-J. Park, H.-J. Kim, An enhanced technique for k-nearest neighbor queries with non-spatial selection predicates, Multimedia Tools and Applications 19~(1) (2003) 79--103.
+\newblock \href {https://doi.org/10.1023/a:1021121030238} {\path{doi:10.1023/a:1021121030238}}.
+
+\bibitem{debastiani2020tzyv}
+C.~{De Bastiani}, R.~Hinterh{\"o}lzl, On the syntax of object pronouns in old english and early middle english, Glossa: a journal of general linguistics 5~(1) (2020).
+\newblock \href {https://doi.org/10.5334/gjgl.890} {\path{doi:10.5334/gjgl.890}}.
+
+\bibitem{park2002vbjw}
+S.~Park, Remarks on acyclic versions of generalized von neumann and nash equilibrium theorems, Applied Mathematics Letters 15~(5) (2002) 641--647.
+\newblock \href {https://doi.org/10.1016/s0893-9659(02)80018-0} {\path{doi:10.1016/s0893-9659(02)80018-0}}.
+
+\bibitem{islam2016acl3}
+M.~S. Islam et~al.
+\newblock \href {https://doi.org/10.1007/s00521-016-2435-0} {\path{doi:10.1007/s00521-016-2435-0}}.
+
+\bibitem{brodsky2017qjbu}
+A.~M. Brodsky, A.~Rinot, A microscopic approach to souslin-tree constructions, part i, Annals of Pure and Applied Logic ~(11) (2017) 1949--2007.
+\newblock \href {https://doi.org/10.1016/j.apal.2017.05.003} {\path{doi:10.1016/j.apal.2017.05.003}}.
+
+\bibitem{podobryaev2017myxs}
+A.~V. Podobryaev, Y.~L. Sachkov, Symmetric riemannian problem on the group of proper isometries of hyperbolic plane, Journal of Dynamical and Control Systems 24~(3) (2017) 391--423.
+\newblock \href {https://doi.org/10.1007/s10883-017-9383-6} {\path{doi:10.1007/s10883-017-9383-6}}.
+
+\bibitem{dabrowski2022zj2k}
+J.~D{\k{a}}browski et~al.
+\newblock \href {https://doi.org/10.1007/s10664-022-10135-4} {\path{doi:10.1007/s10664-022-10135-4}}.
+
+\bibitem{benthien2009ajqb}
+R.~F. Benthien, ``Em Busca de uma Sociedade do Espet{\'a}culo Perdida: Desafios da Hist{\'o}ria Social do Teatro Europeu, Revista de Sociologia e Pol{\'\i}tica 17~(33) (2009) 209--213.''
+\newblock \href {https://doi.org/10.1590/s0104-44782009000200015} {\path{doi:10.1590/s0104-44782009000200015}}.
+
+\bibitem{vetois2008wfkp}
+J.~V{\'e}tois, Que prouve la science-fiction ?, Terminal 101 (2008),
+\newblock \href {https://doi.org/10.4000/terminal.4760} {\path{doi:10.4000/terminal.4760}}.
+
+\bibitem{kneip20144c32}
+L.~Kneip, H.~Li, Efficient computation of relative pose for multi-camera systems, in: 2014 IEEE Conference on Computer Vision and Pattern Recognition, IEEE, 2014, pp. 446--453.
+\newblock \href {https://doi.org/10.1109/cvpr.2014.64} {\path{doi:10.1109/cvpr.2014.64}}.
+
+\end{thebibliography}

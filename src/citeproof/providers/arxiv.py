@@ -1,7 +1,7 @@
 """arXiv export API (Atom, 1 req/3 s, single connection); version handling; existence
 preferably via DataCite 10.48550.
 
-The OAI-PMH endpoint (research note 04 section 2.4) is not used: VERIFICATION_PROTOCOL.md
+The OAI-PMH endpoint (docs/research/04 section 2.4) is not used: VERIFICATION_PROTOCOL.md
 section 9.1 routes an arXiv id to DataCite and then to the export API ``id_list`` only.
 
 Role ``id_registry``: arXiv answers identifier lookups only and never counts towards search
@@ -11,7 +11,7 @@ item 3).
 
 Request: ``GET https://export.arxiv.org/api/query?id_list=<base id>``, one id per request,
 without version (a bare id returns the latest version; an old-style *versioned* id gave
-HTTP 500 live, research note 04 section 2.3b). The OutboundQuery carries the ``arxiv``
+HTTP 500 live, docs/research/04 section 2.3b). The OutboundQuery carries the ``arxiv``
 identifier, so the privacy guard refuses the request when the user removed ``arxiv`` from
 ``privacy.allowed_identifier_types`` (ADR-019). Pacing follows the arXiv terms of use: one
 request every 3 s on a single connection; arXiv's 429 ("Rate exceeded.", plain text, no

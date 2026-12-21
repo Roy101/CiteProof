@@ -192,3 +192,25 @@ def test_brace_protected_corporate_author_is_one_literal_name() -> None:
     gold = {"authors": [{"family": "Atlas Collaboration", "initials": "", "literal": True}]}
     assert diff_correct("author", "{{Atlas Collaboration}}", gold)
     assert not diff_correct("author", "Collaboration, Atlas", gold)
+
+
+def test_issue_adjudications_of_another_corpus_make_no_rows_and_no_stale_count() -> None:
+    issues: dict[str, list[dict[str, object]]] = {"R-dev-001": []}
+    entries = [
+        {"action": "add", "case_id": "R-dev-999", "procedure": "p@1", "row": {"code": "x"}},
+        {"action": "remove", "case_id": "R-dev-999", "procedure": "p@1", "gold_sha256": "0" * 64},
+    ]
+    counts = apply_issue_adjudications(issues, entries, cases={"R-dev-001"})
+    assert counts == {"applied": 0, "stale": 0}
+    assert set(issues) == {"R-dev-001"}
+
+
+def test_an_adjudication_tagged_with_another_corpus_is_left_out() -> None:
+    from citeproof_bench.adjudicate import for_corpus
+
+    entries = [
+        {"case_id": "a", "corpus": "corpus-v2"},
+        {"case_id": "b"},
+        {"case_id": "c", "corpus": "corpus-v3"},
+    ]
+    assert [e["case_id"] for e in for_corpus(entries, "corpus-v3")] == ["b", "c"]

@@ -19,12 +19,15 @@ from __future__ import annotations
 
 import os
 import sys
+from contextlib import AbstractContextManager
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest import mock
 
 from citeproof.adapters.clock import Clock, FakeClock, Sleeper, SystemClock
 from citeproof.config.models import CiteProofConfig, RunOptions
 from citeproof.model.enums import RunMode
+from citeproof.pipeline import wiring
 from citeproof.pipeline.orchestrator import RunOutcome, Runtime, run_pipeline
 from citeproof.pipeline.wiring import ReplayInput
 from citeproof.providers.transport import FixtureAnswer, FixtureTransport, HttpResponse
@@ -38,6 +41,7 @@ __all__ = [
     "GOLDEN_DIR",
     "SNAPSHOT",
     "START",
+    "as_recorded",
     "fixture_transport",
     "load_bundle",
     "online_result_json",
@@ -154,6 +158,14 @@ def fixture_transport(bundle: SnapshotBundle) -> FixtureTransport:
     return FixtureTransport(answers)
 
 
+def as_recorded() -> AbstractContextManager[object]:
+    """Online runs inside it send their requests as the version that made the recording did.
+
+    A request can name the version (DBLP's ``app=CiteProof_<major.minor>``), so an online run
+    of a newer version would not find its recorded answer in :func:`fixture_transport`."""
+    return mock.patch.object(wiring, "__version__", load_bundle().manifest.tool_version)
+
+
 def run_online(
     network: object,
     *,
@@ -172,7 +184,8 @@ def run_online(
         project_root=str(root),
         network=network,
     )
-    return run_pipeline((BIB,), config=config or CiteProofConfig(), options=options, runtime=runtime)
+    with as_recorded():
+        return run_pipeline((BIB,), config=config or CiteProofConfig(), options=options, runtime=runtime)
 
 
 def replay_result_json() -> bytes:

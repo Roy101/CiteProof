@@ -39,7 +39,9 @@ from citeproof.core.matching.comparators import (
     WorkView,
     compare_pages,
     family_overlap,
+    names_comparable_views,
     title_similarity,
+    titles_comparable,
     year_gap,
 )
 from citeproof.core.matching.scoring import SbmvResult
@@ -482,13 +484,19 @@ def resolves_to_other_work(entry: WorkView, cand: WorkView, cfg: MatchingConfig)
     names the cited work and only the entry's title field is malformed."""
     if not entry.title_keys or not _high(entry.title_confidence):
         return False
+    if not titles_comparable(entry, cand):
+        # ``match.script@1``: a translated title says nothing about the work
+        return False
     best = title_similarity(entry, cand)
     if best is None or best[0] >= cfg.title_similar:
         return False
     if title_contained(entry, cand):
         return False
     authors_usable = (
-        bool(entry.author_families) and bool(cand.author_families) and _high(entry.authors_confidence)
+        bool(entry.author_families)
+        and bool(cand.author_families)
+        and _high(entry.authors_confidence)
+        and names_comparable_views(entry, cand)
     )
     gap = year_gap(entry, cand)
     year_usable = gap is not None and _high(entry.year_confidence)

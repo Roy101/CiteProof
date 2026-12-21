@@ -1,7 +1,8 @@
 """/runs/{rid}/exports and /runs/{rid}/exports/{format}: the report files of a finished run.
 
 Formats: ``json``, ``csv``, ``sarif``, ``html``, ``bib-corrected``, ``bib-extracted``,
-``bib-review``, ``diff``, ``migration-map``, ``suggestions`` and ``duplicates``. The files are
+``bib-review``, ``diff``, ``migration-map``, ``suggestions``, ``duplicates`` and ``reflist``
+(the corrected, annotated and ``.bib`` forms of a pasted or ``.txt``/``.docx`` reference list). The files are
 produced from the stored report by the same report stage as ``citeproof check --format``, so
 they are byte-identical to the files of the command line for the same run.
 
@@ -52,6 +53,8 @@ from citeproof.pipeline.service_impl import LocalServices, NotFoundError
 from citeproof.pipeline.stages import report as report_stage
 from citeproof.pipeline.wiring import load_relevance_table
 from citeproof.report.bib_exports import bibliography_inputs, corrected_name
+from citeproof.report.reflist_exports import CSV_FILE, JSON_FILE, reference_lists
+from citeproof.report.reflist_exports import list_file_names as reflist_file_names
 
 __all__ = ["EXPORT_FORMATS", "MAIN_FILE", "ExportFormat", "ExportList", "router", "zip_archive"]
 
@@ -70,6 +73,7 @@ MAIN_FILE: Final[Mapping[str, str]] = {
     "migration-map": "migration-map.json",
     "suggestions": "suggestions.json",
     "duplicates": "duplicates.json",
+    "reflist": "references.corrected.txt",
 }
 _SOURCE_FORMATS: Final = frozenset({"bib-corrected", "diff"})
 _EVIDENCE_FILE: Final = "evidence.json"
@@ -81,6 +85,7 @@ _MEDIA: Final[Mapping[str, str]] = {
     ".bib": "application/x-bibtex; charset=utf-8",
     ".diff": "text/x-diff; charset=utf-8",
     ".md": "text/markdown; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
 }
 _ZIP_DATE: Final = (1980, 1, 1, 0, 0, 0)
 
@@ -231,15 +236,25 @@ def list_exports(run_id: str, services: Annotated[LocalServices, Depends(get_ser
     report = services.runs.report(run_id)
     bibs = tuple(sorted(corrected_name(a.path) for a in bibliography_inputs(report)))
     formats = []
+    lists = reflist_file_names(reference_lists(report))
+    listed = tuple(
+        sorted({name for names in lists for name in names} | ({JSON_FILE, CSV_FILE} if lists else set()))
+    )
     for fmt in EXPORT_FORMATS:
-        files = bibs if fmt == "bib-corrected" else tuple(sorted(report_stage.FORMAT_FILES[fmt]))
+        if fmt == "bib-corrected":
+            files, reason = bibs, "the run has no .bib input"
+        elif fmt == "reflist":
+            files, reason = listed, "the run read no pasted or .txt/.docx/.odt reference list"
+        else:
+            files, reason = tuple(sorted(report_stage.FORMAT_FILES[fmt])), "the run has no .bib input"
+        main = MAIN_FILE.get(fmt) if fmt != "reflist" or len(lists) == 1 else None
         formats.append(
             ExportFormat(
                 format=fmt,
                 files=files,
-                main_file=MAIN_FILE.get(fmt) or (files[0] if len(files) == 1 else None),
+                main_file=main or (files[0] if len(files) == 1 else None),
                 available=bool(files),
-                reason=None if files else "the run has no .bib input",
+                reason=None if files else reason,
             )
         )
     return json_response(ExportList(run_id=run_id, formats=tuple(formats)))

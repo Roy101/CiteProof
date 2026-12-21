@@ -1,7 +1,7 @@
 """doi.org/ra registration-agency resolver (batched); 'DOI does not exist' is the only NOT_FOUND.
 
 ``GET https://doi.org/ra/{doi1},{doi2},...`` answers HTTP 200 ``application/json`` with one
-object per DOI, in request order (research note 02 section 6, re-recorded for the fixtures):
+object per DOI, in request order (docs/research/02 section 6, re-recorded for the fixtures):
 
 * ``{"DOI": "10.1038/nature14539", "RA": "Crossref"}``: registered with that agency (FOUND);
 * ``{"DOI": "10.9999/x", "status": "DOI does not exist"}``: NOT_FOUND under the documented

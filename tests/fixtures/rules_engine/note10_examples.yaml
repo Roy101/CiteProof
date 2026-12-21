@@ -1,4 +1,4 @@
-# The example rule file of research note 10 section 7.1, translated to the 1.1.0 rule
+# The example rule file of docs/research/10 section 7.1, translated to the 1.1.0 rule
 # schema (RULE_SPECIFICATION.md). Semantics are unchanged; only these edits were needed:
 #   * the list is wrapped in the top-level key 'rules';
 #   * ids use the plugin prefix NOTE- ('CP-' is reserved for the built-in packs) and keep

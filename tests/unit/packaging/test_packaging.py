@@ -71,7 +71,7 @@ def test_urls_are_derived_from_the_repository() -> None:
         "Source": "https://github.com/Some-Owner/citeproof",
         "Issues": "https://github.com/Some-Owner/citeproof/issues",
         "Releases": "https://github.com/Some-Owner/citeproof/releases",
-        "Changelog": "https://github.com/Some-Owner/citeproof/releases",
+        "Changelog": "https://github.com/Some-Owner/citeproof/blob/main/CHANGELOG.md",
         "Documentation": "https://some-owner.github.io/citeproof/",
     }
     custom = hook.project_urls("https://github.com/o/citeproof/", "https://citeproof.example.org")

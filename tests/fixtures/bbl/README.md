@@ -15,7 +15,7 @@ project's MIT licence. No third-party document is included.
   in that order (`max_print_line=10000`). The `tex`-marked test
   `test_live_engines.py` regenerates them and checks they are unchanged.
 - `bibtex/note09_expected.json` holds, verbatim, the decoded plain text and raw labels listed
-  for these styles in research note 09, section 4.4 (`docs/research/09-bbl-bst-csl-rendering.md`).
+  for these styles in section 4.4 of `docs/research/09-bbl-bst-csl-rendering.md`.
 - `biblatex/sample.bib`, `biblatex/rich.bib` and `biblatex/doc.tex` were written for these
   tests (`rich.bib` is synthetic apart from the real-world names of organisations).
   `biblatex/numeric.bbl` is the output of `pdflatex doc && biber doc` (biblatex 3.22a,

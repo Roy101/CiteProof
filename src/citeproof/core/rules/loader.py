@@ -236,6 +236,39 @@ def _loc_text(loc: Sequence[int | str]) -> str:
     return "/".join(["rules", *parts])
 
 
+#: Deepest nesting a rule or suppression file may have (flow brackets, or indentation levels
+#: of two spaces); real files stay far below it. Deeper texts are refused before parsing: the
+#: YAML parser recurses once per level.
+MAX_YAML_DEPTH: Final = 50
+
+
+def yaml_depth_position(text: str) -> tuple[int, int] | None:
+    """``(line, column)`` (1-based) where a YAML text nests deeper than :data:`MAX_YAML_DEPTH`
+    (open ``[`` or ``{``, or indentation), else None. A cheap scan: quoted text and comments
+    are skipped."""
+    depth = 0
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        indent = len(line) - len(line.lstrip(" "))
+        if indent > 2 * MAX_YAML_DEPTH:
+            return lineno, indent + 1
+        quote = ""
+        for col, ch in enumerate(line, start=1):
+            if quote:
+                if ch == quote:
+                    quote = ""
+            elif ch in "\"'":
+                quote = ch
+            elif ch == "#" and (col == 1 or line[col - 2] in " \t"):
+                break
+            elif ch in "[{":
+                depth += 1
+                if depth > MAX_YAML_DEPTH:
+                    return lineno, col
+            elif ch in "]}":
+                depth = max(0, depth - 1)
+    return None
+
+
 def yaml_anchor_position(text: str) -> tuple[int, int] | None:
     """``(line, column)`` (1-based) of the first anchor or alias of a YAML text, else None.
 
@@ -251,6 +284,10 @@ def yaml_anchor_position(text: str) -> tuple[int, int] | None:
 
 
 def _parse(text: str, source: str) -> tuple[Any, list[_Err]]:
+    deep = yaml_depth_position(text)
+    if deep is not None:
+        line, col = deep
+        return None, [_Err(source, line, col, f"{source}:{line}:{col}: yaml: too deeply nested")]
     try:
         anchor = yaml_anchor_position(text)
         if anchor is not None:
@@ -259,6 +296,8 @@ def _parse(text: str, source: str) -> tuple[Any, list[_Err]]:
                 _Err(source, line, col, f"{source}:{line}:{col}: yaml: anchors and aliases are not allowed")
             ]
         doc = _yaml().load(text)
+    except RecursionError:
+        return None, [_Err(source, 1, 1, f"{source}:1:1: yaml: too deeply nested")]
     except MarkedYAMLError as exc:
         line, col = _mark(exc)
         problem = " ".join(str(exc.problem or exc.context or "invalid YAML").split())

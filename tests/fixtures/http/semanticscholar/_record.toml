@@ -2,7 +2,7 @@
 #   CITEPROOF_LIVE=1 .venv/bin/python scripts/record_fixtures.py tests/fixtures/http/semanticscholar/_record.toml --overwrite
 # Record WITHOUT CITEPROOF_SEMANTICSCHOLAR_API_KEY so the request shape is the keyless one the
 # tests rebuild (the x-api-key credential slot is not part of the fingerprint anyway). The keyless
-# pool answers 429 most of the time (research note 03 section 2.2): the live cases were recorded
+# pool answers 429 most of the time (docs/research/03 section 2.2): the live cases were recorded
 # through an httpx transport that re-sent a request after a 429 (only the final answer is kept).
 provider = "semanticscholar"
 output = "tests/fixtures/http/semanticscholar"
@@ -21,7 +21,7 @@ name = "found_arxiv"
 kind = "found_arxiv"
 call = "lookup_by_id"
 identifier = { type = "arxiv", value = "1706.03762" }
-note = "ARXIV:1706.03762 (Attention is All you Need): case-mangled title and abbreviated given names as reported (note 03 section 2.3)."
+note = "ARXIV:1706.03762 (Attention is All you Need): case-mangled title and abbreviated given names as reported (docs/research/03 section 2.3)."
 
 [[case]]
 name = "found_pmid"
@@ -67,7 +67,7 @@ kind = "search_empty"
 call = "search"
 title = "Quantum gradient flows for hyperbolic sheaf transformers in marine phenology"
 not_found_rule = "semanticscholar.404_title_match@1"
-note = "404 JSON {\"error\": \"Title match not found\"} (note 03 section 2.4): NOT_FOUND under semanticscholar.404_title_match@1, an answered search without a candidate."
+note = "404 JSON {\"error\": \"Title match not found\"} (docs/research/03 section 2.4): NOT_FOUND under semanticscholar.404_title_match@1, an answered search without a candidate."
 
 [[case]]
 name = "batch_found_and_null"
@@ -78,7 +78,7 @@ identifiers = [
   { type = "doi", value = "10.1038/nature14539" },
   { type = "arxiv", value = "1706.03762" },
 ]
-note = "POST /paper/batch: an array aligned with the sorted ids, null for 10.1038/nature14539 (a real S2 coverage gap, see research note 03). The null is never NOT_FOUND by itself: the id is re-tried singly, and that singleton 404 is the documented NOT_FOUND."
+note = "POST /paper/batch: an array aligned with the sorted ids, null for 10.1038/nature14539 (a real S2 coverage gap, see docs/research/03). The null is never NOT_FOUND by itself: the id is re-tried singly, and that singleton 404 is the documented NOT_FOUND."
 
 [[case]]
 name = "rate_limited"

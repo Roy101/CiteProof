@@ -104,7 +104,7 @@ def test_only_registered_diagnostics(path: Path) -> None:
     assert all(c in TEMPLATES for c in codes)
 
 
-# -- the messy sample of research note 06 section 1.1.2 ----------------------------------------
+# -- the messy sample of docs/research/06 section 1.1.2 ----------------------------------------
 
 
 def test_note06_messy_sample() -> None:
@@ -160,7 +160,7 @@ def test_macros_concatenation_and_case() -> None:
     assert [(d.code, d.args) for d in he.diagnostics] == [
         ("bib.duplicate_field", {"field": "title", "key": "He2016"})
     ]
-    # DOIs and URLs stay verbatim (note 06 1.1.6)
+    # DOIs and URLs stay verbatim (docs/research/06 1.1.6)
     assert he.fields["url"].raw == "{https://example.org/a_b%20c}"
     assert he.fields["doi"].raw == "{10.1000/a%b_c}"
     first = res.bib_file.blocks[0]

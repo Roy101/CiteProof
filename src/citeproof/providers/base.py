@@ -114,7 +114,7 @@ class RateHeaderRule(CPModel):
 
 
 class RateLimitPolicy(CPModel):
-    """Per-provider pacing. Values come from research notes 02-04 and may be tightened by config.
+    """Per-provider pacing. Values come from docs/research/02-04 and may be tightened by config.
 
     Examples: Crossref public = (min_interval_ms=200 single / 1000 list, max_concurrency=1);
     arXiv = (min_interval_ms=3000, max_concurrency=1); DBLP = (min_interval_ms=1500, 1).

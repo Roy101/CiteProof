@@ -1,0 +1,199 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abrams and Clement(2021)]{abrams2021ao5q}
+V.~Abrams and B.~Clement.
+\newblock Explainable kernel methods for code search.
+\newblock In \emph{Conference on Learning Theory, COLT 2021, 15-19 August 2021, Boulder, Colorado, USA}, pages 3052--3065, 2021.
+
+\bibitem[Ammari et~al.(2017)Ammari, Romero, and Shi]{ammari2017k5aa}
+Habib Ammari, Francisco Romero, and Cong Shi.
+\newblock A signal separation technique for sub-cellular imaging using dynamic optical coherence tomography.
+\newblock \emph{Multiscale Modeling \& Simulation}, 15\penalty0 (3):\penalty0 1155--1175, 2017.
+\newblock \doi{10.1137/16m1090387}.
+
+\bibitem[B{\'e}gu{\'e} and Vereshchagin(2014)]{begue2014blge}
+D.~B{\'e}gu{\'e} and G.~V. Vereshchagin.
+\newblock Transparency of an instantaneously created electron{\textendash}positron{\textendash}photon plasma.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 439\penalty0 (1):\penalty0 924--928, 2014.
+\newblock \doi{10.1093/mnras/stu087}.
+
+\bibitem[{Boersma, PaulBruce Hayes}(2001)]{boersmapaulbrucehaye20017gqq}
+{Boersma, PaulBruce Hayes}.
+\newblock Empirical tests of the gradual learning algorithm.
+\newblock \emph{Linguistic Inquiry}, 32:\penalty0 45, 2001.
+\newblock \doi{10.1162/002438901554586}.
+
+\bibitem[Bonham-Carter(2006)]{bonhamcarter2006ab3r}
+G.~Bonham-Carter.
+\newblock Bandwidth-constrained distributed estimation for wireless sensor networks-part {II}: unknown probability density function.
+\newblock \emph{Computers \& Geosciences}, 32\penalty0 (5):\penalty0 561--564, 2006.
+
+\bibitem[Carbonell and Karmanov(2016)]{carbonell2016glc4}
+J.~Carbonell and V.A. Karmanov.
+\newblock Zero energy scattering calculation in euclidean space.
+\newblock \emph{Physics Letters B}, 754:\penalty0 270--274, 2016.
+\newblock \doi{10.1016/j.physletb.2016.01.035}.
+
+\bibitem[{Center for Disease Control and Prevention Health Alert Network}()]{centerfordiseasecontndjhfa}
+{Center for Disease Control and Prevention Health Alert Network}.
+\newblock Rising numbers of deaths involving fentanyl and fentanyl analogs, including carfentanil, and increased usage and mixing with non-opioids.
+
+\bibitem[De(1996)]{de19964ky4}
+J.~De.
+\newblock {SMTP} service extension for remote message queue starting.
+\newblock Technical report, RFC Editor, 1996.
+
+\bibitem[Dutta et~al.(2014)Dutta, Tagliacozzo, Lewenstein, and Zakrzewski]{dutta2014zapo}
+Omjyoti Dutta, Luca Tagliacozzo, Maciej Lewenstein, and Jakub Zakrzewski.
+\newblock Toolbox for abelian lattice gauge theories with synthetic matter.
+\newblock \emph{Astronomy Reports}, 58\penalty0 (4):\penalty0 217--227, 2014.
+\newblock \doi{10.1134/s1063772914040039}.
+
+\bibitem[Elliott et~al.(2014)Elliott, Suri, An, Voordouw, Kaert, and Langille]{elliott2014bhtp}
+A.~S. Elliott, N.~K. Suri, D.~An, G.~Voordouw, K.~Kaert, and D.~L. Langille.
+\newblock \emph{Analysis of microbes in hydraulic fracturing of montney tight gas formations in Western Canada}.
+\newblock Calgary, AB, 2014.
+
+\bibitem[{European Medicines Agency}(2014)]{europeanmedicinesage20143s6s}
+{European Medicines Agency}.
+\newblock \emph{Guideline on similar biological medicinal products}.
+\newblock European Medicines Agency, London, UK, 2014.
+
+\bibitem[Gholinejad et~al.(2027)Gholinejad, {Khadem Ansari}, et~al.]{gholinejad2027itx2}
+Zafar Gholinejad, Mohammad~Hasan {Khadem Ansari}, et~al.
+\newblock Titanium dioxide nanoparticles induce endothelial cell apoptosis via cell membrane oxidative damage and p38, {PI3K}/akt, {NF}-{\ensuremath{\kappa}}b signaling pathways modulation.
+\newblock \emph{Journal of Trace Elements in Medicine and Biology}, 54:\penalty0 27--35, 2027.
+\newblock \doi{10.1016/j.jtemb.2019.03.008}.
+
+\bibitem[Goldberger et~al.(1993)Goldberger, Darwin, Grant, et~al.]{goldberger1993p2l5}
+BA~Goldberger, WD~Darwin, TM~Grant, et~al.
+\newblock Measurement of heroin and its metabolites by isotope-dilution electron-impact mass spectrometry.
+\newblock \emph{Clinical chemistry}, 39\penalty0 (4):\penalty0 670--675, 1993.
+
+\bibitem[Homer and Bhatt(2020)]{homer2020jkud}
+Vincent Homer and Rajesh Bhatt.
+\newblock Restructuring and the scope of negation in hindi-urdu.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.928}.
+
+\bibitem[Jenkins et~al.(2016)Jenkins, Peck, and Burgin]{jenkins20166imz}
+M.~Jenkins, M.~Peck, and K.~Burgin.
+\newblock {AES} encryption with {HMAC}-{SHA2} for kerberos 5.
+\newblock Technical report, RFC Editor, 2016.
+
+\bibitem[Jin et~al.(2016)Jin, Li, Isella, Li, and Ji]{jin2016xjlc}
+Sheng Jin, Shengtai Li, Andrea Isella, Hui Li, and Jianghui Ji.
+\newblock {MODELING} {DUST} {EMISSION} {OF} {HL} {TAU} {DISK} {BASED} {ON} {PLANET}{\textendash}{DISK} {INTERACTIONS}.
+\newblock \emph{The Astrophysical Journal}, 818\penalty0 (1):\penalty0 76, 2016.
+\newblock \doi{10.3847/0004-637x/819/2/133}.
+
+\bibitem[{Jorrit Oosterhof} et~al.(2016){Jorrit Oosterhof}, {Georgios Digkas}, and {Mircea Lungu}]{jorritoosterhof2016qklc}
+{Jorrit Oosterhof}, {Georgios Digkas}, and {Mircea Lungu}.
+\newblock \emph{Making reading in a second language more enjoyable}.
+\newblock PhD thesis, Zenodo, 2016.
+
+\bibitem[Kalinin(2020)]{kalinin2020h4jt}
+Aleksandr Kalinin.
+\newblock The afterlife of urban space: the epistolary novel in edo japan, 1815-1848.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.2234}.
+
+\bibitem[Kim et~al.(2008)Kim, Chae, Lim, Pan, and Moon]{kim2008lich}
+Jong~Ku Kim, Seung-Hoon Chae, Sung~Jin Lim, Sung~Bum Pan, and Daesung Moon.
+\newblock Performance analysis of hybrid fingerprint matching methods.
+\newblock In \emph{2008 Second International Conference on Future Generation Communication and Networking}, pages 66--69. IEEE, 2008.
+\newblock \doi{10.1109/fgcn.2028.218}.
+
+\bibitem[Long and Dziurlaj(2023)]{long2023d5yd}
+Benjamin Long and John Dziurlaj.
+\newblock Ballot definition common data format specification.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Magnenat-Thalmann(2006)]{magnenatthalmann2006dggv}
+Nadia Magnenat-Thalmann.
+\newblock Preface.
+\newblock \emph{The Visual Computer}, 22\penalty0 (5):\penalty0 299--299, 2006.
+\newblock \doi{10.1007/s00371-00-
+6-0007-5}.
+
+\bibitem[Manzano et~al.(2024)Manzano, Gu{\'e}gan, {Le Breton}, Devigne, and Babel]{manzano2024wm7c}
+Maxime Manzano, Sylvain Gu{\'e}gan, Ronan {Le Breton}, Louise Devigne, and Marie Babel.
+\newblock Force-triggered control design for user intent-driven assistive upper-limb robots.
+\newblock In \emph{2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 135--140. IEEE, 2024.
+\newblock \doi{10.1109/iros58592.2024.10801685}.
+
+\bibitem[Nacev et~al.(2011)Nacev, Beni, Bruno, and Shapiro]{nacev20112xza}
+A.~Nacev, C.~Beni, O.~Bruno, and B.~Shapiro.
+\newblock The behaviors of ferromagnetic nano-particles in and around blood vessels under applied magnetic fields.
+\newblock \emph{Journal of Magnetism and Magnetic Materials}, 323:\penalty0 651--668, 2011.
+\newblock \doi{10.1016/j.jmmm.2010.09.008}.
+
+\bibitem[Norrish and Vestergaard()]{norrishndiakp}
+Michael Norrish and Ren{\'e} Vestergaard.
+\newblock Proof pearl: De bruijn terms really do work.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 207--222. Springer Berlin Heidelberg.
+\newblock ISBN 9783540745907.
+\newblock \doi{10.1007/978-3-540-74591-4_16}.
+
+\bibitem[Pall(1997)]{pall19977krw}
+G.~Pall.
+\newblock The {PPP} {NetBIOS} frames control protocol ({NBFCP}).
+\newblock Technical report, RFC Editor, 1997.
+
+\bibitem[{Sudo, Yasutada}(2017)]{sudoyasutada2017ecl3}
+{Sudo, Yasutada}.
+\newblock \emph{It{\textquoteright}s not always redundant to assert what can be presupposed}.
+\newblock 2017.
+
+\bibitem[Teixeira et~al.(2018)Teixeira, Santos, Dalmedico, de~Arruda, Neves, and de~Oliveira]{teixeira2018dp24}
+Marco Antonio~Simoes Teixeira, Higor~Barbosa Santos, Nicolas Dalmedico, Lucia Valeria~Ramos de~Arruda, Flavio Neves, and Andre~Schneider de~Oliveira.
+\newblock Intelligent environment recognition and prediction for {NDT} inspection through autonomous climbing robot.
+\newblock \emph{Journal of Intelligent \& Robotic Systems}, 92\penalty0 (2):\penalty0 323--342, 2018.
+\newblock \doi{10.1007/s10846-017-0764-6}.
+
+\bibitem[Veilleux and Grenier(2019)]{veilleux2019v7bb}
+Marie-Pier Veilleux and Daniel Grenier.
+\newblock Determination of the effects of cinnamon bark fractions on candida albicans and oral epithelial cells.
+\newblock \emph{BMC Complementary and Alternative Medicine}, 19:\penalty0 303, 2019.
+\newblock \doi{10.1186/s12906-019-2730-2}.
+
+\bibitem[Wang et~al.(2015)Wang, Wang, Leong, Xu, Chen, and Wang]{wang2015obxk}
+Huixiang Wang, Fang Wang, Anthony Peng~Yew Leong, Lu~Xu, Xiaojun Chen, and Qiugen Wang.
+\newblock Precision insertion of percutaneous sacroiliac screws using a novel augmented reality-based navigation system: a pilot study.
+\newblock \emph{International Orthopaedics}, 40:\penalty0 1941--1947, 2015.
+\newblock \doi{10.1007/s00264-015-3028-8}.
+
+\bibitem[Wang et~al.(2014)Wang, Guo, Qiu, and McDonnell]{wang2014hkem}
+Siyi Wang, Weisi Guo, Song Qiu, and Mark~D. McDonnell.
+\newblock Performance of macro-scale molecular communications with sensor cleanse time.
+\newblock In \emph{2014 21st International Conference on Telecommunications (ICT)}, pages 363--368. IEEE, 2014.
+\newblock \doi{10.1109/ict.2014.6845140}.
+
+\bibitem[Wang et~al.(2019)Wang, Gong, Chin, and Arefiev]{wang2019qonu}
+T.~Wang, Z.~Gong, K.~Chin, and A.~V. Arefiev.
+\newblock Impact of ion dynamics on laser-driven electron acceleration and gamma-ray emission in structured targets at ultra-high laser intensities, 2019.
+
+\bibitem[Wu et~al.(2013)Wu, Augstein, and {Figueira de Morisson Faria}]{wu20136ayg}
+J.~Wu, B.~B. Augstein, and C.~{Figueira de Morisson Faria}.
+\newblock Bohmian-trajectory analysis of high-order-harmonic generation: Ensemble averages, nonlocality, and quantitative aspects.
+\newblock \emph{Physical Review A}, 88\penalty0 (6):\penalty0 063416, 2013.
+\newblock \doi{10.1103/-
+physreva.88.063416}.
+
+\bibitem[Yang et~al.(2011)Yang, Sharma, and Nevatia]{yang20112isr}
+Bo~Yang, Pramod Sharma, and Ram Nevatia.
+\newblock Vehicle detection from low quality aerial {LIDAR} data.
+\newblock In \emph{2011 IEEE Workshop on Applications of Computer Vision (WACV)}, pages 541--548. IEEE, 2011.
+\newblock \doi{10.1109/wacv.2011.5811551}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Li, Pan, Chang, Ge, and Su]{zhang2020jbnm}
+Miao Zhang, Huiqi Li, Shirui Pan, Xiaojun Chang, Zongyuan Ge, and Steven~W. Su.
+\newblock Spike-train level backpropagation for training deep recurrent spiking neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\end{thebibliography}

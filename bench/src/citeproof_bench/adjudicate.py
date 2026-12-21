@@ -41,6 +41,32 @@ precision definition uses. Version 3 leaves those references ``genuine_unindexed
 The procedure is circular in the sense of EVALUATION.md section 2.15: it reads the answers of
 the registry CiteProof queries, so a reference it reclassifies is one CiteProof could find.
 That is stated with every result that uses it.
+
+**Procedure ``title-of-another-work@1``.** A genuine reference whose printed title is not the
+gold title (an expected ``title`` difference) may carry, as a human error, the exact title of
+*another registered work*. Its other fields name the gold work, so the reference combines the
+title of one work with the authors, venue, year, pages (and DOI) of another: by construction it
+is the hybrid ``H-T/AV`` of EVALUATION.md section 2.8, and ``HYBRID_SUSPECTED`` ("its details
+match two different works") is a true statement about it. The procedure reads the printed title
+from the case's ``refs.bib`` and the Crossref answers recorded in the public bundles of every
+track of the case (no new request), and keeps the records that satisfy all of:
+
+* the normalized title (or title and subtitle) equals the normalized printed title;
+* the record's DOI is not the gold DOI (nor one of the gold's alternate DOIs);
+* no author or editor family name of the record is a family name of the gold authors (each
+  family name compared whole and by its last word, so ``Eno Louden`` and ``Louden`` meet);
+* both are articles, the scope of the hybrid predicate: the gold work kind is a journal or
+  proceedings article and the record's type is ``journal-article`` or ``proceedings-article``
+  (a book and its chapter, or a book and its reviews, share titles legitimately);
+* the printed title is another title, not a variant of the gold title: neither normalized
+  title holds the other, and they share less than half of their words (Jaccard). A shortened
+  title, or the title of a commentary that reprints the article's title, does not qualify.
+
+An item with at least one such record becomes class ``hybrid`` (preferred ``HYBRID_SUSPECTED``,
+the acceptable verdicts of ``hybrid`` plus the item's own acceptable verdicts), stays in the
+genuine set GEN (``in_gen = true``: it cites a real work, so ``LIKELY_FABRICATED`` stays a false
+accusation and stays unsafe), and keeps its gold work and expected differences. The records found
+are the evidence. Like the probe above it reads registry answers, and it reads no outcome.
 """
 
 from __future__ import annotations
@@ -48,7 +74,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Annotated, Any, Final
 
@@ -60,16 +86,19 @@ from citeproof_bench.score.common import ADJUDICATIONS_DIR, DATA_DIR, canonical_
 __all__ = [
     "ADJUDICATION_DIR",
     "IDENTIFIER_CLASSES",
+    "OTHER_TITLE",
     "PROBE",
     "VISIBILITY",
     "apply_adjudications",
     "apply_issue_adjudications",
     "entry_identifiers",
+    "for_corpus",
     "gold_row_sha256",
     "load_adjudications",
     "load_issue_adjudications",
     "offending_identifiers",
     "probe_identifier_visibility",
+    "probe_title_of_other_work",
     "probe_unindexed",
     "qualifying_records",
     "register",
@@ -99,6 +128,15 @@ def load_adjudications(directory: Path = ADJUDICATION_DIR) -> list[dict[str, Any
     return out
 
 
+def for_corpus(entries: Iterable[Mapping[str, Any]], corpus: str | None) -> list[Mapping[str, Any]]:
+    """The entries that may apply to ``corpus`` (the corpus folder name, such as
+    ``corpus-v1``): an entry tagged with another ``corpus`` is left out; an untagged entry is kept
+    (it is then matched by its case id). Every entry of the committed logs is tagged (adjudication
+    log version 8), so an entry of corpus or corpus-v2 never applies to a later corpus that reuses
+    a case id."""
+    return [e for e in entries if corpus is None or e.get("corpus") in (None, corpus)]
+
+
 def apply_adjudications(
     references: dict[tuple[str, str], dict[str, Any]],
     entries: Iterable[Mapping[str, Any]],
@@ -117,9 +155,14 @@ def apply_adjudications(
 
     An applied row gains ``adjudication = {"procedure": ..., "post_hoc": ..., "previous": ...,
     "history": [...]}`` (``history`` lists every procedure applied to the row, in order).
+
+    One log folder serves every corpus: an entry whose case is not a case of ``references``
+    belongs to another corpus (corpus-v2 cases are ``R-test-2xx``) and is neither applied nor
+    counted as stale.
     """
     tracks = track_references if track_references is not None else {}
-    pending = list(entries)
+    cases = {case for case, _ in references}
+    pending = [e for e in entries if str(e["case_id"]) in cases]
     applied = 0
     progress = True
     while pending and progress:
@@ -169,7 +212,9 @@ def load_issue_adjudications(directory: Path = ISSUE_ADJUDICATION_DIR) -> list[d
 
 
 def apply_issue_adjudications(
-    issues: dict[str, list[dict[str, Any]]], entries: Iterable[Mapping[str, Any]]
+    issues: dict[str, list[dict[str, Any]]],
+    entries: Iterable[Mapping[str, Any]],
+    cases: Collection[str] | None = None,
 ) -> dict[str, int]:
     """Apply issue-gold ``entries`` to ``issues`` (case id -> gold issue rows) in place.
 
@@ -183,9 +228,15 @@ def apply_issue_adjudications(
     Every changed or added row carries ``adjudication`` (procedure, ``post_hoc``, previous
     values). An ``update``/``remove`` whose row is not found is stale and is not applied.
     Returns ``{"applied": n, "stale": m}``.
+
+    With ``cases`` (the cases of the loaded gold), an entry of a case that is not one of them
+    belongs to another corpus: it is neither applied (no issue row is made up for it) nor
+    counted as stale.
     """
     applied = stale = 0
     for e in entries:
+        if cases is not None and str(e["case_id"]) not in cases:
+            continue
         action = str(e["action"])
         if action not in ISSUE_ACTIONS:
             raise ValueError(f"unknown issue adjudication action {action!r}")
@@ -500,6 +551,145 @@ def probe_identifier_visibility(
     return out
 
 
+# ============================================================================ title of another work
+
+#: Procedure name of :func:`probe_title_of_other_work`.
+OTHER_TITLE: Final = "title-of-another-work@1"
+#: Record types and gold work kinds in the scope of the hybrid predicate (articles only).
+_ARTICLE_TYPES: Final = frozenset({"journal-article", "proceedings-article"})
+_ARTICLE_KINDS: Final = frozenset({"journal_article", "proceedings_article"})
+#: Word overlap (Jaccard) below which two titles are different titles.
+_OTHER_TITLE_OVERLAP: Final = 0.5
+#: Gold classes of references that cite a real work.
+_GENUINE_CLASSES: Final = frozenset(
+    {
+        "genuine_clean",
+        "genuine_correctable",
+        "genuine_identity_error",
+        "genuine_broken_doi",
+        "version_mismatch",
+    }
+)
+_TEX_GROUPS: Final = re.compile(r"[{}]|\\[A-Za-z]+\s*")
+
+
+def _family_keys(name: str) -> set[str]:
+    full = norm_text(name)
+    if not full:
+        return set()
+    return {full, full.split()[-1]}
+
+
+def _another_title(printed: str, gold: str) -> bool:
+    """``printed`` is another title than ``gold`` (normalized): neither holds the other, and they
+    share less than :data:`_OTHER_TITLE_OVERLAP` of their words."""
+    if not printed or not gold or printed in gold or gold in printed:
+        return False
+    a, b = set(printed.split()), set(gold.split())
+    return len(a & b) < _OTHER_TITLE_OVERLAP * len(a | b)
+
+
+def _printed_title(block: str) -> str:
+    fields = {m.group(1).lower(): " ".join(m.group(2).split()) for m in _FIELD.finditer(block)}
+    return norm_text(_TEX_GROUPS.sub("", fields.get("title") or ""))
+
+
+def other_work_records(
+    row: Mapping[str, Any], printed_title: str, records: Sequence[Mapping[str, Any]]
+) -> list[dict[str, Any]]:
+    """The recorded Crossref records of another work whose title is ``printed_title`` and whose
+    authors share no family name with the gold authors (sorted by DOI)."""
+    if not printed_title:
+        return []
+    work = row.get("gold_work") or {}
+    own = {str(work.get("doi") or "").lower(), *(str(d).lower() for d in row.get("alternate_dois") or [])} - {
+        ""
+    }
+    gold_families: set[str] = set()
+    for a in (row.get("gold_fields") or {}).get("authors") or []:
+        if not a.get("literal"):
+            gold_families |= _family_keys(str(a.get("family") or ""))
+    if not gold_families:
+        return []
+    found: dict[str, dict[str, Any]] = {}
+    for item in records:
+        doi = str(item.get("DOI") or "").lower()
+        if not doi or doi in own or printed_title not in _titles(item):
+            continue
+        if str(item.get("type") or "") not in _ARTICLE_TYPES:
+            continue
+        people = list(item.get("author") or []) + list(item.get("editor") or [])
+        fams: set[str] = set()
+        for p in people:
+            fams |= _family_keys(str(p.get("family") or p.get("name") or ""))
+        if not fams or fams & gold_families:
+            continue
+        found[doi] = {
+            "authors": sorted(norm_text(str(p.get("family") or p.get("name") or "")) for p in people),
+            "doi": doi,
+            "provider": "crossref",
+            "title": printed_title,
+        }
+    return [found[d] for d in sorted(found)]
+
+
+def probe_title_of_other_work(
+    references: Sequence[Mapping[str, Any]], cases_dir: Path, published: Path
+) -> list[dict[str, Any]]:
+    """Adjudication entries (procedure ``title-of-another-work@1``, module docstring) for the
+    genuine references of ``references`` whose printed title is the title of another recorded
+    work."""
+    grading = acceptability("hybrid")
+    out: list[dict[str, Any]] = []
+    by_case: dict[str, list[Mapping[str, Any]]] = {}
+    for row in references:
+        if row.get("gold_class") not in _GENUINE_CLASSES:
+            continue
+        if not any(d.get("field") == "title" for d in row.get("expected_diffs") or []):
+            continue
+        by_case.setdefault(str(row["case_id"]), []).append(row)
+    for case_id in sorted(by_case):
+        bib = cases_dir / case_id / "refs.bib"
+        if not bib.is_file():
+            continue
+        blocks = _blocks(bib.read_text(encoding="utf-8"), _ENTRY_START)
+        records = _case_records(sorted(published.glob(f"{case_id}.*.cpsnap")))
+        for row in sorted(by_case[case_id], key=lambda r: str(r["key"])):
+            block = blocks.get(str(row["key"]))
+            if block is None:
+                continue
+            printed = _printed_title(block)
+            gold_title = norm_text(str((row.get("gold_fields") or {}).get("title") or ""))
+            if row.get("work_kind") not in _ARTICLE_KINDS or not _another_title(printed, gold_title):
+                continue
+            hits = other_work_records(row, printed, records)
+            if not hits:
+                continue
+            changes = {
+                "acceptable_verdicts": sorted(set(grading[1]) | set(row.get("acceptable_verdicts") or ())),
+                "gold_class": "hybrid",
+                "in_gen": True,
+                "preferred_verdict": grading[0],
+                "unsafe_verdicts": sorted(set(grading[2]) | {"LIKELY_FABRICATED"}),
+            }
+            out.append(
+                {
+                    "case_id": case_id,
+                    "changes": changes,
+                    "evidence": hits,
+                    "gold_sha256": gold_row_sha256(row),
+                    "key": row["key"],
+                    "post_hoc": True,
+                    "previous": {k: row.get(k) for k in sorted(changes) if k in row},
+                    "procedure": OTHER_TITLE,
+                    "reason": (
+                        "the printed title is the title of another registered work (recorded Crossref answer)"
+                    ),
+                }
+            )
+    return out
+
+
 # ============================================================================ CLI
 
 adjudicate = typer.Typer(
@@ -526,7 +716,7 @@ def cmd_unindexed(
     if not published.is_dir():
         typer.echo(f"error: {published} not found", err=True)
         raise typer.Exit(3)
-    entries = probe_unindexed(refs, published)
+    entries = [{**e, "corpus": corpus.resolve().name} for e in probe_unindexed(refs, published)]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(b"".join(canonical_dumps(e) for e in entries))
     total = sum(1 for r in refs if r.get("gold_class") == "genuine_unindexed")
@@ -546,7 +736,10 @@ def cmd_identifier_visibility(
         if line.strip()
     ]
     shas = {(str(r["case_id"]), str(r["key"])): gold_row_sha256(r) for r in refs}
-    entries = probe_identifier_visibility(refs, corpus / "cases", shas)
+    entries = [
+        {**e, "corpus": corpus.resolve().name}
+        for e in probe_identifier_visibility(refs, corpus / "cases", shas)
+    ]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(b"".join(canonical_dumps(e) for e in entries))
     total = sum(1 for r in refs if r.get("gold_class") in IDENTIFIER_CLASSES)
@@ -554,6 +747,42 @@ def cmd_identifier_visibility(
         f"{len(entries)} track instance(s) of {total} identifier-error reference(s) reclassified; "
         f"written to {out}"
     )
+
+
+@adjudicate.command("title-of-another-work")
+def cmd_title_of_other_work(
+    deposit: Annotated[
+        list[Path],
+        typer.Option("--deposit", help="Snapshot release folder of each corpus, in --corpus order."),
+    ],
+    corpus: Annotated[list[Path], typer.Option("--corpus", help="Corpus folder (repeatable).")],
+    out: Annotated[Path, typer.Option("--out", help="Adjudication log to write.")] = ADJUDICATION_DIR
+    / "title-of-another-work.jsonl",
+) -> None:
+    """Genuine references printed with the title of another registered work (title-of-another-work@1)."""
+    if len(deposit) != len(corpus):
+        typer.echo("error: give one --deposit per --corpus", err=True)
+        raise typer.Exit(2)
+    entries: list[dict[str, Any]] = []
+    total = 0
+    for dep, cor in zip(deposit, corpus, strict=True):
+        published = dep / "published" / "public"
+        if not published.is_dir():
+            typer.echo(f"error: {published} not found", err=True)
+            raise typer.Exit(3)
+        refs = [
+            json.loads(line)
+            for line in (cor / "gold" / "references.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        total += len(refs)
+        entries.extend(
+            {**e, "corpus": cor.resolve().name}
+            for e in probe_title_of_other_work(refs, cor / "cases", published)
+        )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(b"".join(canonical_dumps(e) for e in entries))
+    typer.echo(f"{len(entries)} of {total} reference(s) reclassified hybrid; written to {out}")
 
 
 def register(app: typer.Typer) -> None:

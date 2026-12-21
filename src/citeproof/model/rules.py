@@ -1,4 +1,4 @@
-"""Rule YAML schema: rule metadata + whitelisted condition AST (research note 10 section 7).
+"""Rule YAML schema: rule metadata + whitelisted condition AST (docs/research/10 section 7).
 
 This module defines the SHAPE of rules only. Load-time semantics live in
 :mod:`citeproof.core.rules`:
@@ -366,7 +366,7 @@ class Deprecation(_Op):
 
 
 RuleId = Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9]{1,9}-[A-Z]{2,8}-[0-9]{3}$")]
-Format = Literal["bibtex", "biblatex", "bbl", "latex", "pdf"]
+Format = Literal["bibtex", "biblatex", "bbl", "latex", "pdf", "text"]
 
 
 class Rule(_Op):

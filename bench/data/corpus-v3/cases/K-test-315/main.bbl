@@ -1,0 +1,113 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Almeida et~al.(2016)Almeida, Paula, Almeida, Williams, Hebling, and Cavalcanti]{almeida20166nnu}
+L.~d. F. D.~d. Almeida, J.~F.~d. Paula, R.~V. D.~d. Almeida, D.~W. Williams, J.~Hebling, and Y.~W. Cavalcanti.
+\newblock Efficacy of citronella and cinnamon essential oils oncandida albicansbiofilms.
+\newblock \emph{Acta Odontologica Scandinavica}, 74\penalty0 (5):\penalty0 393--398, 2016.
+\newblock \doi{10.3109/00016357.2016.1166261}.
+
+\bibitem[Brandt and Sulanke(1987)]{brandt19873k4m}
+A.~Brandt and H.~Sulanke.
+\newblock On the {GI}/m/infinity queue with batch arrivals of constant size and its application to a repairable standby system.
+\newblock \emph{J. Inf. Process. Cybern.}, 23\penalty0 (6):\penalty0 271, 1987.
+
+\bibitem[Choudhary et~al.(2015)Choudhary, Macdonald, and Alfantazi]{choudhary2015jf7u}
+L.~Choudhary, D.~D. Macdonald, and A.~Alfantazi.
+\newblock Role of thiosulfate in the corrosion of steels: A review.
+\newblock \emph{Corrosion}, 71\penalty0 (9):\penalty0 1147--1168, 2015.
+\newblock \doi{10.5006/1709}.
+
+\bibitem[Derman et~al.(2021)Derman, Dalal, and Mannor]{derman20215mnc}
+E.~Derman, G.~Dalal, and S.~Mannor.
+\newblock Acting in delayed environments with non-stationary markov policies.
+\newblock In \emph{9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021}, 2021.
+
+\bibitem[Duan et~al.(2005)Duan, Ivashchenko, Russell, Milstone, and Mortensen]{duan2005tdxe}
+S.~Z. Duan, C.~Y. Ivashchenko, M.~W. Russell, D.~S. Milstone, and R.~M. Mortensen.
+\newblock Cardiomyocyte-specific knockout and agonist of peroxisome proliferator{\textendash}activated receptor-{\ensuremath{\gamma}} both induce cardiac hypertrophy in mice.
+\newblock \emph{Circulation Research}, 97\penalty0 (4):\penalty0 372--379, 2005.
+\newblock \doi{10.1161/01.res.0000179226.34112.6d}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Mao, Huang, Ma, Lv, Shen, Zhao, and Zhou]{jiang2023j7ui}
+Z.~Jiang, C.~Mao, Z.~Huang, A.~Ma, Y.~Lv, Y.~Shen, D.~Zhao, and J.~Zhou.
+\newblock Res-tuning: A flexible and efficient tuning paradigm via unbinding tuner from backbone.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[{L. Lundstrom} et~al.(2011){L. Lundstrom}, Balgoma, {M. Wheelock}, {Z. Haeggstrom}, Dahlen, and {E. Wheelock}]{llundstrom2011uokv}
+S.~{L. Lundstrom}, D.~Balgoma, A.~{M. Wheelock}, J.~{Z. Haeggstrom}, S.-E. Dahlen, and C.~{E. Wheelock}.
+\newblock Lipid mediator profiling in pulmonary disease.
+\newblock \emph{Current Pharmaceutical Biotechnology}, 12\penalty0 (7):\penalty0 1026--1052, 2011.
+\newblock \doi{10.2174/138920111795909087}.
+
+\bibitem[Laino et~al.(2014)Laino, Iezzi, Piattelli, {Lo Muzio}, and Cicci{\`u}]{laino2014mqos}
+L.~Laino, G.~Iezzi, A.~Piattelli, L.~{Lo Muzio}, and M.~Cicci{\`u}.
+\newblock Vertical ridge augmentation of the atrophic posterior mandible with sandwich technique: Bone block from the chin area versus corticocancellous bone block allograft{\textemdash}clinical and histological prospective randomized controlled study.
+\newblock \emph{BioMed Research International}, 2014:\penalty0 1--7, 2014.
+\newblock \doi{10.1155/2014/982104}.
+
+\bibitem[Liu(2020)]{liu20205rnr}
+C.-S.~L. Liu.
+\newblock A morpheme introducing degrees and its impact on argument structure: The taiwanese southern min u-.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1021}.
+
+\bibitem[M{\"o}hler et~al.(2018)M{\"o}hler, Sim, Blaskovich, Cooper, and Ziora]{mohler2018g4ns}
+J.~S. M{\"o}hler, W.~Sim, M.~A.~T. Blaskovich, M.~A. Cooper, and Z.~M. Ziora.
+\newblock Silver bullets: A new lustre on an old antimicrobial agent.
+\newblock \emph{Biotechnology Advances}, 36\penalty0 (5):\penalty0 1391--1411, 2018.
+\newblock \doi{10.1016/j.biotechadv.2018.05.004}.
+
+\bibitem[Mones et~al.(2015)Mones, Czir{\'o}k, and Vicsek]{mones2015xsfw}
+E.~Mones, A.~Czir{\'o}k, and T.~Vicsek.
+\newblock Anomalous segregation dynamics of self-propelled particles.
+\newblock \emph{New Journal of Physics}, 17\penalty0 (6):\penalty0 063013, 2015.
+\newblock \doi{10.1088/1367-2630/17/6/063013}.
+
+\bibitem[N{\'\i}mia et~al.(2019)N{\'\i}mia, Carvalho, Isaac, Souza, Gemperli, and Paggiaro]{nimia2019baoz}
+H.~H. N{\'\i}mia, V.~F. Carvalho, C.~Isaac, F.~{\'A}. Souza, R.~Gemperli, and A.~O. Paggiaro.
+\newblock Comparative study of silver sulfadiazine with other materials for healing and infection prevention in burns: A systematic review and meta-analysis.
+\newblock \emph{Burns}, 45\penalty0 (2):\penalty0 282--292, 2019.
+\newblock \doi{10.1016/j.burns.2018.05.014}.
+
+\bibitem[Onnis et~al.(2005)Onnis, Monaghan, Richmond, and Chater]{onnis2005acgb}
+L.~Onnis, P.~Monaghan, K.~Richmond, and N.~Chater.
+\newblock Phonology impacts segmentation in online speech processing☆.
+\newblock \emph{Journal of Memory and Language}, 53\penalty0 (2):\penalty0 225--237, 2005.
+\newblock \doi{10.1016/j.jml.2005.02.011}.
+
+\bibitem[Richter and Spanier(2013)]{richter2013o6xl}
+S.~Richter and F.~Spanier.
+\newblock The radio morphology of a spatially resolved {SSC} model.
+\newblock \emph{EPJ Web of Conferences}, 61:\penalty0 05010, 2013.
+\newblock \doi{10.1051/epjconf/20136105010}.
+
+\bibitem[Rozenes et~al.(2014)Rozenes, Kukliansky, and Vitner]{rozenes2014cmlh}
+S.~Rozenes, I.~Kukliansky, and G.~Vitner.
+\newblock The impact of an enterprise resource planning implementation success on organisational performance.
+\newblock \emph{International Journal of Data Analysis Techniques and Strategies}, 6\penalty0 (4):\penalty0 348, 2014.
+\newblock \doi{10.1504/ijdats.2014.066597}.
+
+\bibitem[Sterling and Stark(2009)]{sterling2009t2ur}
+T.~Sterling and D.~Stark.
+\newblock A high-performance computing forecast: Partly cloudy.
+\newblock \emph{Computing in Science \& Engineering}, 11\penalty0 (4):\penalty0 42--49, 2009.
+\newblock \doi{10.1109/mcse.2009.111}.
+
+\bibitem[TALLERMAN(2009)]{tallerman2009adl5}
+M.~TALLERMAN.
+\newblock Phrase structure vs. dependency: The analysis of welsh syntactic soft mutation.
+\newblock \emph{Journal of Linguistics}, 45\penalty0 (1):\penalty0 167--201, 2009.
+\newblock \doi{10.1017/s0022226708005550}.
+
+\bibitem[Teixeira et~al.(2018)Teixeira, Santos, Dalmedico, de~Arruda, Neves, and de~Oliveira]{teixeira20184o3g}
+M.~A.~S. Teixeira, H.~B. Santos, N.~Dalmedico, L.~V.~R. de~Arruda, F.~Neves, and A.~S. de~Oliveira.
+\newblock Intelligent environment recognition and prediction for ndt inspection through autonomous climbing robot.
+\newblock \emph{Journal of Intelligent \& Robotic Systems}, 92\penalty0 (2):\penalty0 323--342, 2018.
+\newblock \doi{10.1007/s10846-017-0764-6}.
+
+\end{thebibliography}

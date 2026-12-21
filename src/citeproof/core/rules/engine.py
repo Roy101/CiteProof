@@ -89,7 +89,11 @@ SOURCE_FORMAT: Final[dict[RecordSourceFormat, str]] = {
     RecordSourceFormat.BIBLATEX_BBL_ENTRY: "bbl",
     RecordSourceFormat.LATEX_THEBIBLIOGRAPHY: "latex",
     RecordSourceFormat.PDF_REFERENCE: "pdf",
+    RecordSourceFormat.TEXT_REFERENCE: "text",
 }
+#: Rule format of an input format where the two names differ (group and document subjects
+#: take the formats of the run's inputs).
+_RULE_FORMAT_OF_INPUT: Final[dict[str, str]] = {"reflist": "text"}
 CITATION_FORMAT: Final[dict[CitationVia, str]] = {
     CitationVia.LATEX_COMMAND: "latex",
     CitationVia.AUX: "latex",
@@ -314,12 +318,17 @@ def _citation_subject(c: CitationSubject, ctx: CtxFacts, doc: DocumentFacts) -> 
     )
 
 
+def _run_formats(ctx: CtxFacts) -> tuple[str, ...]:
+    """The rule formats of the run's inputs (``applicable_formats`` vocabulary)."""
+    return tuple(_RULE_FORMAT_OF_INPUT.get(f, f) for f in ctx.input_formats)
+
+
 def _group_subject(g: GroupSubject, ctx: CtxFacts) -> _Subject:
     f = g.facts
     return _Subject(
         scope="group",
         check_input=CheckInput(scope="group", group=f, ctx=ctx),
-        formats=ctx.input_formats,
+        formats=_run_formats(ctx),
         record_id=None,
         record_ids=g.record_ids,
         key=f.canonical_key,
@@ -339,7 +348,7 @@ def _document_subject(doc: DocumentFacts, ctx: CtxFacts) -> _Subject:
     return _Subject(
         scope="document",
         check_input=CheckInput(scope="document", document=doc, ctx=ctx),
-        formats=ctx.input_formats,
+        formats=_run_formats(ctx),
         record_id=None,
         record_ids=(),
         key=None,

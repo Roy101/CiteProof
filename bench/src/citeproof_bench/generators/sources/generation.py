@@ -13,6 +13,11 @@ Pool generation 1 is the pool set of benchmark v1 (``bench/data/pools``). Genera
   that is related (preprint, published or extended version) to such a work, is skipped with
   the reason ``in pool generation 1``.
 
+Generation 3 draws the source items of the held-out test release of benchmark v3
+(``bench/data/pools-v3``) the same way: other queries and date windows again, rank salts
+prefixed with ``g3/``, and an exclusion of **every** earlier generation (``--exclude`` names
+each earlier pool folder: generations 1 and 2).
+
 A generation changes only what is asked for; the pool builders, the field mapping and the
 pool format are the same.
 """
@@ -63,11 +68,15 @@ class Exclusion:
     label: str = "in pool generation 1"
 
     @classmethod
-    def from_pools(cls, genuine_dir: pathlib.Path) -> Exclusion:
-        works = load_works(sorted(genuine_dir.glob("*.jsonl")))
+    def from_pools(cls, *genuine_dirs: pathlib.Path) -> Exclusion:
+        """The identities of the pool works in ``genuine_dirs`` (one ``genuine`` folder per
+        earlier generation)."""
         out = cls()
-        for w in works:
-            out.keys |= identity_keys(w)
+        for genuine_dir in genuine_dirs:
+            for w in load_works(sorted(genuine_dir.glob("*.jsonl"))):
+                out.keys |= identity_keys(w)
+        if len(genuine_dirs) > 1:
+            out.label = "in an earlier pool generation"
         return out
 
     def hits(self, work: PoolWork) -> bool:
@@ -195,7 +204,53 @@ GENERATION_2: Final = Generation(
     dblp_fraction_factor=3.0,
 )
 
-GENERATIONS: Final[dict[int, Generation]] = {1: GENERATION_1, 2: GENERATION_2}
+GENERATION_3: Final = Generation(
+    number=3,
+    pmc_queries=(
+        "urology",
+        "hematology",
+        "geriatrics",
+        "anesthesiology",
+        "otolaryngology",
+        "dentistry",
+        "toxicology",
+        "microbiology",
+        "orthopedics",
+        "sports medicine",
+    ),
+    physics_queries=(
+        "cat:hep-lat AND submittedDate:[201601010000 TO 201612312359]",
+        "cat:astro-ph.HE AND submittedDate:[201401010000 TO 201412312359]",
+        "cat:cond-mat.supr-con AND submittedDate:[201501010000 TO 201512312359]",
+        "cat:math.DG AND submittedDate:[201701010000 TO 201712312359]",
+        "cat:math.CA AND submittedDate:[201801010000 TO 201812312359]",
+        "cat:physics.atom-ph AND submittedDate:[201301010000 TO 201312312359]",
+        "cat:physics.plasm-ph AND submittedDate:[201901010000 TO 201912312359]",
+        "cat:cond-mat.soft AND submittedDate:[201401010000 TO 201412312359]",
+        "cat:astro-ph.EP AND submittedDate:[201601010000 TO 201612312359]",
+        "cat:nlin.CD AND submittedDate:[201501010000 TO 201512312359]",
+    ),
+    collaboration_query='au:"LHCb Collaboration" AND submittedDate:[201801010000 TO 201812312359]',
+    humanities_years=(2020, 2022),
+    book_years=(2019, 2022),
+    non_english_queries=(
+        ("10.1590", "teatro memoria", "es"),
+        ("10.4000", "art societe", "fr"),
+    ),
+    non_english_years=(2005, 2009),
+    datacite_queries=(
+        ("types.resourceTypeGeneral:Dissertation AND subjects.subject:Linguistics", "humanities", 12),
+        ("types.resourceTypeGeneral:Software AND publicationYear:[2010 TO 2015]", "cs", 12),
+        ("types.resourceTypeGeneral:Dataset AND subjects.subject:Neuroscience", "biomed", 10),
+        ("types.resourceTypeGeneral:Report AND subjects.subject:Geophysics", "physics", 6),
+    ),
+    rfc_years=(1995, 2025),
+    nist_years=(2023, 2026),
+    scale=1.15,
+    dblp_fraction_factor=5.0,
+)
+
+GENERATIONS: Final[dict[int, Generation]] = {1: GENERATION_1, 2: GENERATION_2, 3: GENERATION_3}
 
 
 def generation(number: int) -> Generation:

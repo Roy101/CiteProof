@@ -70,6 +70,7 @@ from citeproof.model.enums import (
     IdentifierType,
     MatchDecision,
     Outcome,
+    ReadTier,
     RetrievalMode,
     UnavailableReason,
     WorkKind,
@@ -265,7 +266,8 @@ class _Entry:
         self.record = record
         self.kind = entry_work_kind(record)
         self.view: WorkView = entry_view(record, self.kind)
-        self.ra = tuple(ra[d] for d in self.view.dois if d in ra)
+        unread = self.view.read_tier is ReadTier.UNREADABLE  # never looked up (section 7.3)
+        self.ra = () if unread else tuple(ra[d] for d in self.view.dois if d in ra)
         self.lookups: list[LookupResult] = []
         self.candidates: dict[str, Candidate] = {}
         self.states: dict[str, IdentifierState] = {}

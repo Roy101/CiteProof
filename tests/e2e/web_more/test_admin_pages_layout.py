@@ -46,12 +46,13 @@ def test_empty_next_links_the_next_step() -> None:
     assert render('{{ ui.empty_next("No runs yet.") }}') == '<p class="empty">No runs yet.</p>'
 
 
-def test_start_page_empty_state_points_to_the_file_picker(tmp_path: Path) -> None:
+def test_start_page_empty_state_points_to_the_paste_box(tmp_path: Path) -> None:
     with web_world(tmp_path) as world:
         text, _ = page(world.client, "/")
         assert 'class="page-grid single"' in text
         assert "No projects yet. Start a check to create one." in text
-        assert 'href="#new-files">Choose the paper&#39;s files</a>' in text
+        assert 'href="#new-pasted">Paste a reference list</a>' in text
+        assert 'id="new-pasted"' in text
         assert 'id="new-files"' in text
         # the New check section is the one place to act: one primary button
         assert 'class="section new-check"' in text
@@ -63,18 +64,18 @@ def test_project_without_inputs_makes_adding_files_the_primary_action(tmp_path: 
         info = world.services.projects.create_project("empty")
         text, _ = page(world.client, f"/projects/{info.project_id}")
         assert "0 input files, 0 runs." in text
-        assert "No runs yet. Add the paper&#39;s files first." in text
-        assert 'href="#add-title">Add files</a>' in text
+        assert "No runs yet. Add the paper&#39;s files or a reference list first." in text
+        assert 'href="#add-title">Add to the project</a>' in text
         assert 'href="#add-title">Add the paper&#39;s files</a>' in text
         # files already in the folder are not inputs until added or checked once
         assert "Files already in the project folder are not picked up by themselves" in text
         assert "(citeproof check FOLDER)" in text
-        assert '<h3 id="add-title">Add files</h3>' in text
+        assert '<h3 id="add-title">Add to the project</h3>' in text
         # Start check is disabled and is not the primary action; Add files is
         assert re.search(
             r'<button type="submit" disabled aria-describedby="again-needs-files">Start check</button>', text
         )
-        assert '<button type="submit" class="primary">Add files</button>' in text
+        assert '<button type="submit" class="primary">Add to project</button>' in text
         assert primaries(text) == 1
         assert 'class="section new-check"' not in text
 
@@ -88,8 +89,11 @@ def test_project_with_a_run_makes_running_again_the_primary_action(tmp_path: Pat
         assert '<div class="page-title">' in text
         assert "1 input file, 1 run. Latest: " in text and f'href="/runs/{rid}">Run 1</a>, finished.' in text
         assert 'class="section new-check" aria-labelledby="again-title"' in text
-        assert '<button type="submit" class="primary">Start check</button>' in text
-        assert '<button type="submit">Add files</button>' in text
+        assert (
+            '<button type="submit" class="primary" data-busy-text="Starting the check...">Start check</button>'
+            in text
+        )
+        assert '<button type="submit">Add to project</button>' in text
         assert primaries(text) == 1
         # the suppressions page: one primary action (taking a baseline is secondary)
         text, _ = page(world.client, f"/projects/{pid}/suppressions")

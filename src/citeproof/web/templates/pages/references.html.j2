@@ -8,7 +8,11 @@ has_unverified. -#}
 {% block page %}
 <div class="page-title">
 <h1>References</h1>
-<p class="muted">One row per publication. When a paper appears both in the .bib file and in the printed list (.bbl or PDF), its records are grouped and the most serious verdict is shown; open <em>records</em> to see each one.</p>
+{% if view.record_sources | length > 1 %}
+<p class="muted">One row per publication. When a paper appears both in the .bib file and in the printed list (.bbl or PDF), its records are grouped and the most serious verdict is shown. Open <em>records</em> to see each one.</p>
+{% else %}
+<p class="muted">One row per reference, with its verdict and the issues found.</p>
+{% endif %}
 </div>
 <form class="filter-bar" method="get" action="{{ run.run_id | run_url }}/references" role="search" aria-label="Filter references">
 <div class="field">
@@ -63,7 +67,7 @@ has_unverified. -#}
 <th scope="col" class="num" title="Warnings">{{ ui.badge("warning", "W") }}<span class="visually-hidden"> warnings</span></th>
 <th scope="col" class="num" title="Info">{{ ui.badge("info", "I") }}<span class="visually-hidden"> info</span></th>
 <th scope="col">Records</th>
-<th scope="col" class="num nowrap" title="Registries that found the work / did not / could not be reached">Found / not / unavail.</th>
+<th scope="col" class="num" title="Registries that found the work / did not find it / gave no answer">Registries<span class="visually-hidden">: </span><span class="th-detail">found / not found / no answer</span></th>
 <th scope="col">Retraction</th>
 <th scope="col" class="num">Fixes</th>
 </tr>
@@ -78,7 +82,7 @@ has_unverified. -#}
 {{ ui.num(pub.severity_counts[0]) }}
 {{ ui.num(pub.severity_counts[1]) }}
 {{ ui.num(pub.severity_counts[2]) }}
-<td class="records-cell" data-sort="{{ pub.members | length }}">{% if pub.members | length == 1 %}<span class="source-tag" title="{{ row.source }}">{{ pub.members[0].tag }}</span> <span class="mono muted"{% if row.record.location.path %} title="{{ row.record.location.path }}"{% endif %}>{{ ui.text_or_none(row.location | display_path) }}</span>{% else %}<details class="records">
+<td class="records-cell" data-sort="{{ pub.members | length }}">{% if pub.members | length == 1 %}<span class="source-tag" title="{{ row.source }}">{{ pub.members[0].tag }}</span> <span class="mono muted nowrap"{% if row.record.location.path %} title="{{ row.record.location.path }}"{% endif %}>{{ ui.text_or_none(row.location | display_path) }}</span>{% else %}<details class="records">
 <summary>{{ pub.members | length }} records <span class="muted">({{ pub.sources }})</span></summary>
 <ul class="record-list">
 {% for m in pub.members %}

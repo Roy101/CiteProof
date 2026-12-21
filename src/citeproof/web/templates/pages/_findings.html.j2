@@ -30,7 +30,7 @@ affected entries show the first 12 and keep the rest in a <details> element. -#}
 <tbody>
 {% for f in fold.shown %}
 <tr data-finding="{{ f.code }}">
-<th scope="row">{{ ui.badge(f.tone, f.label) }}<div class="muted">{{ f.explanation }}</div></th>
+<th scope="row">{{ ui.badge(f.tone, f.label, f.code) }}<div class="muted">{{ f.explanation }}</div></th>
 {{ ui.num(f.count) }}
 <td>{% for item in f.items[:12] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}{% if f.items | length > 12 %}
 <details class="more-items"><summary>and {{ f.items | length - 12 }} more</summary>{% for item in f.items[12:] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}</details>{% endif %}</td>

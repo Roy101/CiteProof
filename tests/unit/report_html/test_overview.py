@@ -14,6 +14,7 @@ from functools import cache
 import pytest
 
 from citeproof.adapters.templates import load_stylesheet, template_environment
+from citeproof.branding import TAGLINE_LINKS
 from citeproof.model.enums import Outcome, Verdict
 from citeproof.model.manifest import Report
 from citeproof.report.html_report import (
@@ -248,7 +249,7 @@ def test_a_run_whose_only_problem_is_a_retraction() -> None:
     rows = _rows(VERIFIED_WITH_CORRECTIONS=1, VERIFIED=3)
     findings = _key_findings(retracted=1)
     h = headline(rows, 4, findings, errors=1)
-    assert (h.key, h.tone) == ("1 cited work has been retracted or withdrawn.", "error")
+    assert (h.key, h.tone) == ("1 cited work has been retracted or withdrawn.", "warning")
     assert h.rest == "1 can be corrected from registry evidence. 3 are verified."
     assert sum(n for _, n in h.parts) == 4 and h.alerts == (("retracted", 1),)
     action = primary_action(rows, 1, "#issues", findings, lambda code: f"#finding-{code}")
@@ -296,11 +297,21 @@ def test_calm_only_without_error_findings_or_errors() -> None:
     assert headline(rows, 5).tone == "calm"
     assert headline(rows, 5, _key_findings(), errors=0).tone == "calm"
     errors = headline(rows, 5, _key_findings(), errors=2)
-    assert (errors.key, errors.tone) == ("2 issues of error severity need attention.", "error")
+    assert (errors.key, errors.tone) == ("2 issues of error severity need attention.", "warning")
     assert errors.alerts == (("errors", 2),)
     # a closer look still leads before generic errors, and is never calm
     closer = headline(_rows(AMBIGUOUS=1, VERIFIED=4), 5, _key_findings(), errors=2)
     assert (closer.key, closer.tone) == ("1 reference needs a closer look.", "")
+
+
+def test_the_headline_is_red_only_for_a_fabricated_reference() -> None:
+    """Red (tone ``error``) marks only a reference that looks fabricated; an identifier that
+    points elsewhere leads in amber (``warning``)."""
+    elsewhere = headline(_rows(ID_POINTS_ELSEWHERE=1, VERIFIED=5), 6)
+    assert elsewhere.tone == "warning"
+    assert elsewhere.key == "1 reference has an identifier that points to a different work."
+    both = headline(_rows(LIKELY_FABRICATED=1, ID_POINTS_ELSEWHERE=1, VERIFIED=5), 7)
+    assert both.tone == "error"
 
 
 def test_report_names_the_retraction_in_the_summary() -> None:
@@ -416,7 +427,9 @@ def test_report_makes_no_external_requests_and_needs_no_script() -> None:
         assert check_html(html.encode("utf-8")).errors == []
         assert "<script" not in html
         assert re.findall(r'\s(?:src|srcset|poster|data)="', html) == []
-        assert [h for h in re.findall(r'\shref="([^"]*)"', html) if not h.startswith("#")] == []
+        # the only links out are the names of the footer's closing line (followed, never loaded)
+        outside = [h for h in re.findall(r'\shref="([^"]*)"', html) if not h.startswith("#")]
+        assert outside == [link.url for link in TAGLINE_LINKS]
         style, csp = _style_and_csp(html)
         assert "url(" not in style and "@import" not in style and "@font-face" not in style
         assert "default-src 'none'" in csp and "font-src 'none'" in csp and "script-src 'none'" in csp

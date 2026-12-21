@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://api.crossref.org https://api.datacite.org https://api.openalex.org https://api.semanticscholar.org https://dblp.org https://doi.org https://eutils.ncbi.nlm.nih.gov https://www.ebi.ac.uk; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Check BibTeX, LaTeX and PDF references online, free and with no account: fake citations, wrong DOIs, retractions. Runs in your browser; no upload.">
+<meta name="description" content="Check BibTeX, LaTeX, PDF and pasted references online, free and with no account: fake citations, wrong DOIs, retractions. Runs in your browser; no upload.">
 <title>Check BibTeX references online in your browser | CiteProof</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/citeproof.css">
@@ -21,28 +21,24 @@
 <nav class="topnav" aria-label="Site">
 <ul>
 <li><a href="../">Home</a></li>
+<li><a href="../reference-lists.html">Reference lists</a></li>
 <li><a href="../quick-start.html">Quick start</a></li>
 <li><a href="../guides.html">Guides</a></li>
 <li><a href="../accuracy.html">Accuracy</a></li>
-<li><a href="../ci.html">Use in CI</a></li>
-<li><a href="../rules.html">Rules</a></li>
-<li><a href="../metrics.html">Metrics</a></li>
-<li><a href="../privacy.html">Privacy</a></li>
 <li><a href="../faq.html">FAQ</a></li>
 </ul>
 </nav>
 <span class="header-meta">
 <span class="badge tone-neutral status-chip" id="engine-status" aria-live="polite">Starting...</span>
-<a class="muted self-link" href="./" aria-current="page">Open in browser</a>
 </span>
 </header>
 <div class="layout">
 <main id="main" tabindex="-1">
 <div class="browser-grid">
 <div class="work-col">
-<form id="run-form" class="check-form" novalidate>
+<form id="run-form" class="check-form" method="get" novalidate>
 <h1 id="page-title">Check a bibliography in your browser</h1>
-<p class="section-intro">CiteProof runs inside this page: add the paper's files, choose the options and start. Nothing to install, no account. It looks up every reference in the scholarly registries and flags likely fabricated (hallucinated) references, DOIs that point to another paper, retracted works and duplicates; see <a href="../fake-references.html">how to check a BibTeX file for fake references</a>.</p>
+<p class="section-intro">CiteProof runs inside this page: paste your reference list or add the paper's files, choose the options and start. Nothing to install, no account. It looks up every reference in the scholarly registries and flags likely fabricated (hallucinated) references, DOIs that point to another paper, retracted works and duplicates; see <a href="../fake-references.html">how to check a paper for fake or hallucinated citations</a>.</p>
 
 <noscript>
 <div class="notice" role="alert">
@@ -58,12 +54,45 @@
 </section>
 
 <div class="form-step form-step-files">
-<h2 class="visually-hidden">Your files</h2>
+<h2 class="visually-hidden">Your references</h2>
+<fieldset class="source-picker" id="source-picker">
+<legend class="visually-hidden">How to add the references</legend>
+<div class="source-tabs">
+<input type="radio" class="source-radio" id="source-paste" name="source" value="paste" checked>
+<label for="source-paste" class="source-tab">Paste references</label>
+<input type="radio" class="source-radio" id="source-files" name="source" value="files">
+<label for="source-files" class="source-tab">Upload files<span class="source-count mono" id="files-tab-count"></span></label>
+</div>
+<div class="source-panel" data-source="paste">
+<div class="field paste-field">
+<p class="handover-note" id="handover-note" role="status" tabindex="-1" hidden>Your list from the home page is in the box below. When CiteProof has loaded, <a href="#run-button">press Start check</a>.</p>
+<div class="paste-head">
+<label for="pasted">Paste your reference list</label>
+<button type="button" class="link-button paste-sample" id="paste-sample" data-sample="LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539&#10;Shannon, C. E. (1948). A mathematical theory of communication. Bell System Technical Journal, 27(3), 379–423.&#10;Hirsch, J. E. (2005). An index to quantify an individual&#x27;s scientific research output. Proceedings of the National Academy of Sciences, 102(46), 16569–16572. https://doi.org/10.1073/pnas.0507655102&#10;He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep residual learning for image recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (pp. 770–778). https://doi.org/10.1109/CVPR.2016.90&#10;" hidden>Use a sample list</button>
+</div>
+<textarea id="pasted" name="pasted" class="paste-box mono" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pasted-help" placeholder="LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539"></textarea>
+<p class="help" id="pasted-help">Any style: APA, MLA, IEEE, Harvard, Vancouver, Chicago and others. One reference per line or paragraph. A list read as Harvard or Chicago author-date is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. Up to 500 references or 200,000 characters.</p>
+</div>
+<div class="field read-as-field">
+<label for="read-as">Style of the list</label>
+<select id="read-as" name="read_as" aria-describedby="read-as-help">
+<option value="detect" selected>Detect the style</option>
+<option value="apa">APA</option>
+<option value="harvard">Harvard</option>
+<option value="chicago">Chicago author-date</option>
+<option value="mla">MLA</option>
+<option value="ieee">IEEE</option>
+<option value="vancouver">Vancouver</option>
+</select>
+<p class="help" id="read-as-help">Leave it on Detect. Choose a style only if references are read wrongly.</p>
+</div>
+</div>
+<div class="source-panel" data-source="files">
 <div class="dropzone" id="dropzone">
 <p class="dropzone-title">Drop files or a folder here, or choose them</p>
-<p class="help" id="files-help">.bib, .tex, .bbl, .aux, .bcf or PDF files, or a .zip of the paper's folder.</p>
+<p class="help" id="files-help">.bib, .tex, .bbl, .aux, .bcf or PDF files, a reference list as .txt, .docx or .odt, or a .zip of the paper's folder.</p>
 <div class="file-buttons">
-<input id="files" name="files" type="file" class="file-input" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,application/pdf,application/zip" aria-describedby="files-help">
+<input id="files" name="files" type="file" class="file-input" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,.txt,.docx,.odt,application/pdf,application/zip,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" aria-describedby="files-help">
 <label for="files" class="button file-button">Choose files</label>
 <input id="folder" name="folder" type="file" class="file-input" webkitdirectory multiple aria-describedby="files-help">
 <label for="folder" class="button file-button">Choose a folder</label>
@@ -75,6 +104,8 @@
 <p class="file-actions"><button type="button" id="clear-files" class="link-button" hidden>Remove all files</button></p>
 </div>
 </div>
+</fieldset>
+</div>
 
 <div class="form-step form-step-options">
 <h2 class="options-title">Options</h2>
@@ -83,7 +114,7 @@
 <div class="field check">
 <input id="command-check" name="command" type="radio" value="check" checked aria-describedby="command-check-help">
 <label for="command-check">Full check</label>
-<p class="help" id="command-check-help">References, citations in the manuscript, duplicates, consistency and corrections.</p>
+<p class="help" id="command-check-help">References, duplicates, consistency and corrections; with a manuscript (.tex or PDF), also its citations.</p>
 </div>
 <div class="field check">
 <input id="command-verify" name="command" type="radio" value="verify" aria-describedby="command-verify-help">
@@ -145,13 +176,13 @@
 </div>
 
 <div class="form-error" role="alert" id="form-error" hidden></div>
-<p class="run-row"><button type="submit" class="primary" id="run-button" disabled>Check references</button> <span class="muted" id="run-hint">Loading CiteProof...</span></p>
+<p class="run-row"><button type="submit" class="primary" id="run-button" disabled>Start check</button> <span class="muted" id="run-hint">Loading CiteProof...</span></p>
 </form>
 
 <section class="progress-box" id="progress-panel" aria-labelledby="progress-title" hidden>
 <h2 id="progress-title">Checking</h2>
 <p id="progress-text" role="status" aria-live="polite"></p>
-<progress id="progress-bar" max="100" aria-labelledby="progress-text"></progress>
+<progress id="progress-bar" max="100" aria-labelledby="progress-title"></progress>
 <ol class="steps" id="progress-steps">
 <li data-stage="inputs">Reading the files</li>
 <li data-stage="analysis">Analysing</li>
@@ -171,12 +202,21 @@
 <p class="result-nav-title" id="result-nav-title">On this page</p>
 <ul>
 <li><a href="#result-overview">Overview</a></li>
+<li id="nav-corrected" hidden><a href="#corrected-title">Corrected list</a></li>
 <li><a href="#run-details-title">Run details</a></li>
 <li><a href="#downloads-title">Downloads</a></li>
 <li><a href="#report-details">Full report</a></li>
 </ul>
 </nav>
 <div class="result-overview" id="result-overview" hidden></div>
+<section class="corrected-box" id="corrected-box" aria-labelledby="corrected-title" hidden>
+<h3 id="corrected-title">Corrected list</h3>
+<p class="help">Same references, same order, ready to paste back into your document. Look at each change marked Review in the <a href="#report-details" data-open-details>full report</a>. Differences marked Not changed are not written in: compare them by hand. Nothing is removed: delete references you do not keep yourself.</p>
+<p class="actions corrected-actions"><button type="button" class="primary" id="copy-corrected">Copy corrected list</button> <button type="button" class="button" id="download-corrected">Download (.txt)</button></p>
+<p class="help" id="corrected-status" aria-live="polite"></p>
+<label class="visually-hidden" for="corrected-text">Corrected list</label>
+<textarea id="corrected-text" class="reflist-corrected mono" rows="8" readonly spellcheck="false"></textarea>
+</section>
 <div class="attention" id="attention" aria-live="polite" hidden></div>
 <div class="result-columns">
 <section class="run-details" aria-labelledby="run-details-title">
@@ -205,12 +245,12 @@
 <aside class="privacy-box" aria-labelledby="privacy-title">
 <div class="section">
 <h2 id="privacy-title">What leaves this computer</h2>
-<p>Your files stay on this computer: nothing from them leaves it except the lookups you start (a DOI, or a title with up to ten author surnames and a year), sent straight to the scholarly registries.</p>
+<p>Your files and pasted text stay on this computer: nothing from them leaves it except the lookups you start (a DOI, or a title with up to ten author surnames and a year), sent straight to the scholarly registries.</p>
 </div>
 <section class="section" aria-labelledby="limits-title">
 <h2 id="limits-title">What the browser edition cannot do</h2>
 <ul class="limits">
-<li>Citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded. See <a href="../latex-pdf-references.html#citation-styles">citation styles</a>.</li>
+<li>For LaTeX projects: citation styles are rendered with TeX (bibtex) or pandoc, which a browser does not have: the style comparison is reported as <em>unavailable</em>. A replayed snapshot still uses the renderings it recorded. See <a href="../latex-pdf-references.html#citation-styles">citation styles</a>.</li>
 <li>The arXiv API does not accept requests from web pages, so arXiv papers are looked up through their DataCite DOIs (10.48550).</li>
 <li>The Retraction Watch dataset is not installed here; retractions are still found through the Crossref, PubMed, Europe PMC and OpenAlex records. See <a href="../retracted-references.html">finding retracted papers</a>.</li>
 <li>API keys are not sent from the browser; Semantic Scholar is used without a key, so it is slower.</li>
@@ -232,7 +272,7 @@
 <li><a href="../usage.html">Usage</a></li>
 <li><a href="../deployment.html">Deployment</a></li>
 </ul>
-<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world by <a href="https://palashroy.me/" rel="noopener">Palash Roy</a> at the <a href="https://srlab.usask.ca/" rel="noopener">Software Research Lab</a> and the <a href="https://ise.usask.ca/" rel="noopener">Interactive Software Engineering Lab</a></p>
 </footer>
 </body>
 </html>

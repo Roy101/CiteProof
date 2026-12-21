@@ -11,23 +11,28 @@ private workspace:
   purpose.
 * Without a users file, ``citeproof serve --private-sessions`` gives each browser a private
   workspace kept by a cookie (this keeps browsers apart; it does not say who anyone is).
-  ``serve-cleanup`` deletes the workspaces of sessions that were not used for a number of days.
+  ``serve-cleanup`` deletes the workspaces of sessions older than their lifetime.
 """
 
 from __future__ import annotations
 
 import os
-from datetime import UTC
+from datetime import UTC, timedelta
 from pathlib import Path
 from typing import Annotated, Final
 
 import typer
 
 from citeproof.adapters.accounts import (
+    SESSIONS_DIR,
+    empty_trash,
     expired,
     load_users,
     new_account,
+    read_session_lifetime,
     remove_session_folder,
+    revoke_session,
+    runs_a_check,
     save_users,
     session_folders,
 )
@@ -36,7 +41,7 @@ from citeproof.adapters.platform import user_data_dir
 from citeproof.cli.common import Console, GlobalOptions, command
 from citeproof.cli.config import print_table
 from citeproof.errors import UsageError
-from citeproof.pipeline.tenancy import DEFAULT_SESSION_DAYS
+from citeproof.pipeline.tenancy import DEFAULT_SESSION_DAYS, lifetime_text
 
 __all__ = ["USERS_ENV", "USERS_HELP", "default_users_file", "register"]
 
@@ -62,17 +67,21 @@ Examples:
   citeproof users remove alice
 """
 
-CLEANUP_HELP: Final = f"""Delete the private-session workspaces that were not used for some days.
+CLEANUP_HELP: Final = f"""Delete expired private-session workspaces.
 
 A server started with --private-sessions keeps each browser's projects in a folder below the
-workspace. People who cleared their cookies cannot reach theirs again; this command removes
-the folders of sessions unused for more than --older-than days (default {DEFAULT_SESSION_DAYS}).
-With --dry-run it only lists them.
+workspace. The running server deletes them itself after their lifetime (--session-hours); this
+command does the same from a scheduled job, or after the server has stopped: it removes the
+folders of sessions unused for more than --older-than-hours hours, or --older-than days.
+Without either it uses the lifetime the server was last started with (recorded in the
+workspace), else {DEFAULT_SESSION_DAYS} days. With --dry-run it only lists them.
 
 \b
 Examples:
   citeproof serve-cleanup --dry-run
+  citeproof serve-cleanup --workspace /srv/citeproof/workspace
   citeproof serve-cleanup --older-than 30 --workspace /srv/citeproof
+  citeproof serve-cleanup --older-than-hours 2 --workspace /srv/citeproof
 """
 
 _FileOption = Annotated[
@@ -203,14 +212,34 @@ def _workspace(raw: Path | None) -> Path:
     return default_workspace(os.environ)
 
 
+#: How long past its lifetime serve-cleanup keeps a workspace whose check is marked running
+#: (longer than any check may run on a server many people use).
+_RUNNING_GRACE: Final = timedelta(hours=1)
+
+
 @command
 def serve_cleanup(
     older_than: Annotated[
-        int,
+        int | None,
         typer.Option(
-            "--older-than", help="Remove sessions unused for more than this many days.", metavar="DAYS"
+            "--older-than",
+            help=(
+                "Remove sessions unused for more than this many days (default: the lifetime the "
+                f"server was last started with, else {DEFAULT_SESSION_DAYS} days)."
+            ),
+            metavar="DAYS",
+            show_default=False,
         ),
-    ] = DEFAULT_SESSION_DAYS,
+    ] = None,
+    older_than_hours: Annotated[
+        int | None,
+        typer.Option(
+            "--older-than-hours",
+            help="Remove sessions unused for more than this many hours (instead of --older-than).",
+            metavar="HOURS",
+            show_default=False,
+        ),
+    ] = None,
     workspace: Annotated[
         Path | None,
         typer.Option(
@@ -223,25 +252,50 @@ def serve_cleanup(
     *,
     g: GlobalOptions,
 ) -> None:
-    """Delete private-session workspaces that were not used for some days."""
-    if older_than < 1:
+    """Delete expired private-session workspaces."""
+    if older_than is not None and older_than_hours is not None:
+        raise UsageError("give --older-than (days) or --older-than-hours, not both")
+    if older_than is not None and older_than < 1:
         raise UsageError("--older-than needs at least 1 day")
+    if older_than_hours is not None and older_than_hours < 1:
+        raise UsageError("--older-than-hours needs at least 1 hour")
     c = Console.for_options(g)
     space = _workspace(workspace)
+    if older_than_hours is not None:
+        lifetime = timedelta(hours=older_than_hours)
+    elif older_than is not None:
+        lifetime = timedelta(days=older_than)
+    else:
+        # the lifetime the server promises its visitors: never delete earlier than it would
+        recorded = read_session_lifetime(space)
+        lifetime = recorded if recorded is not None else timedelta(days=DEFAULT_SESSION_DAYS)
+    if not g.dry_run:
+        empty_trash(space / SESSIONS_DIR)
     now = SystemClock().now().astimezone(UTC)
-    old = expired(session_folders(space), now, older_than)
+    old = expired(session_folders(space), now, lifetime=lifetime)
     if not old:
-        c.out(f"No private session in {space} is older than {older_than} days.")
+        c.out(f"No private session in {space} is older than {lifetime_text(lifetime)}.")
         return
+    stamp = "%Y-%m-%d" if lifetime >= timedelta(days=1) else "%Y-%m-%d %H:%M UTC"
+    removed = 0
     for folder in old:
-        when = folder.last_used.strftime("%Y-%m-%d")
+        when = folder.last_used.strftime(stamp)
+        if folder.last_used >= now - lifetime - _RUNNING_GRACE and runs_a_check(folder.path):
+            # the server keeps a workspace with a running check in use; it removes it itself
+            # once the check has ended (a check left marked running by a server that stopped
+            # is removed after the grace time)
+            c.out(f"kept {folder.path.name} (a check is running)")
+            continue
+        removed += 1
         if g.dry_run:
             c.out(f"would remove {folder.path.name} (last used {when})")
         else:
+            # its cookie opens nothing again, and a request still under way re-creates nothing
+            revoke_session(space, folder.path.name, now)
             remove_session_folder(space, folder.path)
             c.out(f"removed {folder.path.name} (last used {when})")
     verb = "Would remove" if g.dry_run else "Removed"
-    c.note(f"{verb} {len(old)} private session{'s' if len(old) != 1 else ''} from {space}.")
+    c.note(f"{verb} {removed} private session{'s' if removed != 1 else ''} from {space}.")
 
 
 def register(app: typer.Typer) -> None:

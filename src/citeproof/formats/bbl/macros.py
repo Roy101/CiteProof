@@ -7,12 +7,12 @@ Bibliography styles emit macros that pylatexenc does not know: tagging wrappers 
 ``\natexlab``, IEEEtran's ``\BIBentryALTinterwordspacing``, the apacite family
 (``\APACrefatitle``, ``\BBA``, ``\BPGS``, ...) and the delimiter macros of biber output
 (``\bibnamedelima``, ``\bibinitperiod``, ``\bibrangedash``). Without rules for them pylatexenc
-drops the macro and keeps or loses its arguments arbitrarily (research note 09 section 4.2).
+drops the macro and keeps or loses its arguments arbitrarily (docs/research/09 section 4.2).
 
 This module holds:
 
 * :data:`BST_MACROS`: argument specification and text rule for every macro of the styles in
-  research note 09 section 4.4 (IEEEtran, ACM-Reference-Format, splncs04, elsarticle,
+  docs/research/09 section 4.4 (IEEEtran, ACM-Reference-Format, splncs04, elsarticle,
   apalike, apacite, plainnat, vancouver, plain, unsrt), the harvard package (agsm) and the
   common natbib-compatible ones.
   Used with the ``rendered`` decoding profile for typeset bibliography text.

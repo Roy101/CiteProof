@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-tb6G/WRHR9k5pW0ypolJx7lo7/XgV8+112pqiKO2tBA=&#39;; img-src &#39;none&#39;; font-src &#39;none&#39;; connect-src &#39;none&#39;; script-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-SzubQNDTOcOJ+RvdHHV1WX+cxoXgBOBhKyGryiLkkpM=&#39;; img-src &#39;none&#39;; font-src &#39;none&#39;; connect-src &#39;none&#39;; script-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
 <meta name="color-scheme" content="light">
 <meta name="generator-id" content="20195a013f1f0e06080d5e45144a00540f1f5e010b4d03104e7d1209115c1e113111400e0e03413b0154">
 <title>CiteProof report: check</title>
@@ -14,7 +14,9 @@
  * where something can be done: links, the primary action, the focus ring, the current tab.
  * It never marks a state. State colours (error crimson, warning amber, verified green, info
  * and neutral slate) always sit on or next to their words. Only error is a solid chip; every
- * other state is an outline or a tint, and warning rows are a thin amber band.
+ * other state is an outline or a tint, and warning rows are a thin amber band. Red marks
+ * likely fabricated references only as a field (the board row, the pale row ground); other
+ * error verdicts keep their red chip and sit on the amber band.
  *
  * Every colour below is a custom property of :root; rules use the tokens only.
  * Contrast (WCAG 2.x) is checked by scripts/check_contrast.py.
@@ -46,7 +48,8 @@
 
   /* states */
   --error: #c8102e; /* likely fabricated, error: the only solid chip (white text 5.88:1) */
-  --error-tint: #fdecee; /* likely fabricated rows */
+  --error-tint: #fdecee; /* error notices */
+  --error-wash: #fef6f7; /* likely fabricated rows: a pale ground under the red chip */
   --warning: #8a5300; /* warning as text, 6.33:1 on white, 5.74:1 on its tint */
   --warning-band: #f2b200; /* the amber band; never text (ink on it 9.51:1) */
   --warning-line: #d99a00; /* outline of warning chips */
@@ -73,9 +76,8 @@
   --text-md: 16px; /* h3, lead */
   --text-lg: 20px; /* h2 */
   --text-xl: 26px; /* h1 */
-  --text-2xl: 32px; /* the overview headline */
-  --text-figure: 48px; /* numbers board */
-  --text-figure-key: 60px; /* numbers board, the error row */
+  --text-figure: 32px; /* numbers board */
+  --text-figure-key: 36px; /* numbers board, the likely fabricated row */
   --stretch-text: 100%;
   --stretch-heading: 104%;
   --stretch-display: 110%; /* wordmark, headline and board figures */
@@ -84,7 +86,7 @@
   --row-height: 32px;
   --rule-strong: 4px; /* the rule above every section */
   --rule: 2px; /* table heads, fieldsets */
-  --band: 6px; /* the amber band of warning rows */
+  --band: 4px; /* the amber band of warning rows */
   --radius: 2px;
   --gutter: 24px;
 }
@@ -182,7 +184,7 @@ summary:focus-visible,
 
 .site-header .product {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   font-stretch: var(--stretch-display);
   letter-spacing: -0.01em;
   color: var(--bar-text);
@@ -276,7 +278,28 @@ main {
 .site-footer .tagline {
   margin: 8px 0 0;
   font-size: 12px;
+  line-height: 1.6;
   color: var(--slate);
+}
+
+/* the names in the closing line: links in the line's own muted colour, underlined */
+.site-footer .tagline a {
+  color: inherit;
+}
+
+/* a short line never breaks inside a link or leaves one word on its own (390px screens) */
+.site-footer .tagline,
+.site-footer .footer-list li {
+  text-wrap: pretty;
+}
+
+.site-footer .tagline a,
+.site-footer .footer-list a {
+  white-space: nowrap;
+}
+
+.site-footer .tagline a:hover {
+  color: var(--ink);
 }
 
 /* ---------------------------------------------------------------- type */
@@ -293,13 +316,13 @@ h4 {
 
 h1 {
   font-size: var(--text-xl);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 h2 {
   font-size: var(--text-lg);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h3 {
@@ -529,7 +552,7 @@ tbody tr:hover > td {
 
 /* likely fabricated references carry a pale red ground under their solid chip */
 tbody tr:has([data-verdict="LIKELY_FABRICATED"]) > * {
-  background-color: var(--error-tint);
+  background-color: var(--error-wash);
 }
 
 tfoot th,
@@ -574,6 +597,16 @@ td.wide {
   border-color: var(--error);
 }
 
+/* Red is kept for likely fabricated references. Every other error chip (an identifier that
+   points elsewhere, a retracted or withdrawn work, the error severity, an input that could not
+   be read) is an ink outline with the amber band, as its row on the board. */
+.badge.tone-error:not([data-verdict="LIKELY_FABRICATED"]):not([data-state="likely_fabricated"]) {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--warning-line);
+  border-left: var(--band) solid var(--warning-band);
+}
+
 .tone-warning {
   color: var(--warning);
   background-color: var(--warning-tint);
@@ -604,6 +637,11 @@ td.wide {
   color: var(--neutral);
   background-color: var(--paper);
   border-color: var(--neutral);
+}
+
+/* In the reference-list table a long result chip wraps, so the reference text keeps its width. */
+table.reflist .badge {
+  white-space: normal;
 }
 
 .badge-link {
@@ -685,7 +723,7 @@ td.wide {
   grid-template-columns: 88px minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  min-height: 56px;
+  min-height: 48px;
   padding: 4px 12px 4px 0;
   color: var(--ink);
   text-decoration: none;
@@ -693,7 +731,7 @@ td.wide {
 
 .tally-n {
   font-size: var(--text-figure);
-  font-weight: 800;
+  font-weight: 600;
   font-stretch: var(--stretch-display);
   line-height: 1;
   letter-spacing: -0.02em;
@@ -716,26 +754,39 @@ td.wide {
   text-decoration: underline;
 }
 
-/* error: the one solid field on the page */
+/* error: a red band and the figure and label in red, on the page's white: the most marked row
+   of the board, never a filled field. Red is kept for likely fabricated references; the other
+   error verdicts (an identifier that points elsewhere) take the amber band and ink. */
 .tally-row.is-error {
-  color: var(--paper);
-  background-color: var(--error);
-  border-bottom-color: var(--error);
+  border-left: var(--band) solid var(--error);
 }
 
 .tally-row.is-error > a,
-.tally-row.is-error > span,
+.tally-row.is-error > span {
+  padding-left: 0;
+  grid-template-columns: 84px minmax(0, 1fr);
+  color: var(--error);
+}
+
 .tally-row.is-error .tally-note {
-  color: var(--paper);
-  background-color: var(--error);
+  color: var(--slate);
 }
 
 .tally-row.is-error .tally-n {
   font-size: var(--text-figure-key);
 }
 
-.tally-row.is-error :focus-visible {
-  outline-color: var(--ink);
+.tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"])) {
+  border-left: var(--band) solid var(--warning-band);
+}
+
+.tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"])) > a,
+.tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"])) > span {
+  color: var(--ink);
+}
+
+.tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"])) .tally-n {
+  font-size: var(--text-figure);
 }
 
 /* warning: a thin amber band and graphite text, quieter than the error field */
@@ -746,7 +797,7 @@ td.wide {
 .tally-row.is-warning > a,
 .tally-row.is-warning > span {
   padding-left: 0;
-  grid-template-columns: 82px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr);
 }
 
 .tally-row.is-fix .tally-label,
@@ -776,6 +827,10 @@ td.wide {
   fill: var(--error);
 }
 
+.strip .s-error[data-code]:not([data-code="LIKELY_FABRICATED"]) {
+  fill: var(--warning-band);
+}
+
 .strip .s-warning {
   fill: var(--warning-band);
 }
@@ -792,31 +847,55 @@ td.wide {
   fill: var(--hairline);
 }
 
-/* the sentence: the worst finding first, in words */
+/* the sentence: the worst finding first, in words. Calm graphite text at the size of a
+   section heading; the counts are carried by the board and the verdict badges. A small square
+   marks the tone: red only when a reference looks fabricated, amber when the worst is an
+   identifier that points elsewhere or another error, none when nothing is wrong. */
 .headline {
-  max-width: 34ch;
-  margin: 0 0 12px;
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  font-stretch: var(--stretch-display);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  max-width: 72ch;
+  margin: 0 0 6px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-stretch: var(--stretch-text);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  color: var(--ink);
 }
 
-.headline-key {
-  color: var(--error);
+.headline-key,
+.headline-warn {
+  position: relative;
+  display: inline-block;
+  padding-left: 18px;
+  color: inherit;
+}
+
+.headline-key::before,
+.headline-warn::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 4px solid var(--error);
+}
+
+.headline-warn::before {
+  border: 4px solid var(--warning-band);
 }
 
 .headline-calm {
-  color: var(--verified);
+  color: inherit;
 }
 
 .headline-rest {
   display: block;
   max-width: 64ch;
   margin: 0 0 16px;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: var(--text-md);
+  font-weight: 400;
   font-stretch: var(--stretch-text);
   line-height: 1.4;
   letter-spacing: 0;
@@ -1035,7 +1114,7 @@ textarea {
   }
 
   .headline {
-    font-size: 24px;
+    font-size: var(--text-md);
   }
 
   .headline-rest {
@@ -1049,16 +1128,19 @@ textarea {
   }
 
   .tally-row.is-warning > a,
-  .tally-row.is-warning > span {
-    grid-template-columns: 58px minmax(0, 1fr);
+  .tally-row.is-warning > span,
+  .tally-row.is-error > a,
+  .tally-row.is-error > span {
+    grid-template-columns: 60px minmax(0, 1fr);
   }
 
   .tally-n {
-    font-size: 36px;
+    font-size: 28px;
   }
 
-  .tally-row.is-error .tally-n {
-    font-size: 44px;
+  .tally-row.is-error .tally-n,
+  .tally-row.is-error:has(> [data-code]:not([data-code="LIKELY_FABRICATED"])) .tally-n {
+    font-size: 28px;
   }
 }
 
@@ -1171,9 +1253,9 @@ textarea {
     border-left: var(--band) solid var(--error);
   }
 
-  .headline-key,
-  .headline-calm {
-    color: var(--ink);
+  .headline-key::before,
+  .headline-warn::before {
+    print-color-adjust: exact;
   }
 
   .badge,
@@ -1263,7 +1345,7 @@ textarea {
 <p class="muted">Result <span class="mono hash">6c3ecedba7c548d4cabfa7bfcc71308de8d8226c2c72446ae9cce4f5e5afb24f</span></p>
 <div class="board" id="summary">
 <section class="section summary" aria-labelledby="summary-title">
-<h2 id="summary-title" class="headline"><span class="headline-key">1 issue of error severity needs attention.</span></h2>
+<h2 id="summary-title" class="headline"><span class="headline-warn">1 issue of error severity needs attention.</span></h2>
 <p class="headline-rest">1 can be corrected from registry evidence. 1 is verified; 1 could not be confirmed in the reachable registries, which is not evidence of fabrication; 1 got no answer from any registry; 1 was not verified by this command.</p><p class="lead"><strong>5 publications</strong> from 6 records (5 .bib entries, 1 PDF reference). Issues: 1 error, 1 warning, 2 info; 1 suppressed.</p>
 <p class="primary-action"><a class="button primary" href="#issues" data-kind="error">Review 1 issue of error severity</a></p>
 
@@ -1271,13 +1353,13 @@ textarea {
 <section class="tally-col" aria-labelledby="board-title" data-total="5">
 <h2 id="board-title" class="tally-title">5 publications</h2>
 <ol class="tally">
-<li class="tally-row is-fix" data-count="1"><a href="#corrections"><span class="tally-n">1</span><span class="tally-label">Verified with corrections<span class="tally-note">2 proposed field changes</span></span></a></li>
-<li class="tally-row is-ok" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Verified</span></a></li>
-<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Unverified</span></a></li>
-<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Not checked</span></a></li>
-<li class="tally-row is-neutral" data-count="1"><a href="#references"><span class="tally-n">1</span><span class="tally-label">Not verified</span></a></li>
+<li class="tally-row is-fix" data-count="1"><a data-code="VERIFIED_WITH_CORRECTIONS" href="#corrections"><span class="tally-n">1</span><span class="tally-label">Verified with corrections<span class="tally-note">2 proposed field changes</span></span></a></li>
+<li class="tally-row is-ok" data-count="1"><a data-code="VERIFIED" href="#references"><span class="tally-n">1</span><span class="tally-label">Verified</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a data-code="UNVERIFIED" href="#references"><span class="tally-n">1</span><span class="tally-label">Unverified</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a data-code="NOT_CHECKED" href="#references"><span class="tally-n">1</span><span class="tally-label">Not checked</span></a></li>
+<li class="tally-row is-neutral" data-count="1"><a data-code="NONE" href="#references"><span class="tally-n">1</span><span class="tally-label">Not verified</span></a></li>
 </ol>
-<svg class="strip" viewBox="0 0 5 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s-fix" x="0" y="0" width="1" height="12"></rect><rect class="s-ok" x="1" y="0" width="1" height="12"></rect><rect class="s-neutral" x="2" y="0" width="1" height="12"></rect><rect class="s-neutral" x="3" y="0" width="1" height="12"></rect><rect class="s-neutral" x="4" y="0" width="1" height="12"></rect></svg>
+<svg class="strip" viewBox="0 0 5 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s-fix" data-code="VERIFIED_WITH_CORRECTIONS" x="0" y="0" width="1" height="12"></rect><rect class="s-ok" data-code="VERIFIED" x="1" y="0" width="1" height="12"></rect><rect class="s-neutral" data-code="UNVERIFIED" x="2" y="0" width="1" height="12"></rect><rect class="s-neutral" data-code="NOT_CHECKED" x="3" y="0" width="1" height="12"></rect><rect class="s-neutral" data-code="NONE" x="4" y="0" width="1" height="12"></rect></svg>
 </section>
 <div class="board-findings">
 <div class="table-wrap">
@@ -2577,7 +2659,7 @@ textarea {
 </div>
 <footer class="site-footer">
 CiteProof 0.1.0. Deterministic report: the same inputs, configuration, software versions and evidence snapshot give the same result hash (<span class="mono">6c3ecedba7c5</span>).
-<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world</p>
+<p class="tagline">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span><span class="visually-hidden">love</span> for researchers around the world by <a href="https://palashroy.me/" rel="noopener">Palash Roy</a> at the <a href="https://srlab.usask.ca/" rel="noopener">Software Research Lab</a> and the <a href="https://ise.usask.ca/" rel="noopener">Interactive Software Engineering Lab</a></p>
 </footer>
 </body>
 </html>

@@ -390,7 +390,14 @@ def _unzip(data: bytes) -> dict[str, bytes]:
         return {n: zf.read(n) for n in names}
 
 
-@pytest.mark.parametrize("fmt", [f for f in EXPORT_FORMATS])
+def test_reference_list_export_of_a_bib_run_is_not_found(world: ReviewWorld) -> None:
+    """The ``reflist`` format writes files only for a run that read a plain-text list
+    (tests/e2e/web_core/test_reference_list.py checks one that did)."""
+    response = world.client.get(f"{API}/runs/{world.paper_run}/exports/reflist")
+    assert response.status_code == 404
+
+
+@pytest.mark.parametrize("fmt", [f for f in EXPORT_FORMATS if f != "reflist"])
 def test_exports_equal_the_files_of_the_run(world: ReviewWorld, direct: RunOutcome, fmt: str) -> None:
     """Every format, through the API, equals the report files written for the same run."""
     from citeproof.pipeline.stages.report import FORMAT_FILES

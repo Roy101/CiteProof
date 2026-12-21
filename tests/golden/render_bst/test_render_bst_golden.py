@@ -1,7 +1,7 @@
 """Golden ``.bst`` renderings with the real bibtex: IEEEtran and splncs04 for the research-note keys.
 
 The input is ``inputs/sample.bib`` (three cited entries plus one uncited) and the citation order
-``vaswani2017 goedel2020 knuth1984`` of research note 09 section 2.4. ``expected/<style>.bbl``
+``vaswani2017 goedel2020 knuth1984`` of docs/research/09 section 2.4. ``expected/<style>.bbl``
 holds the exact ``.bbl`` bytes and ``expected/<style>.json`` the stable part of the
 ``RenderResult`` (entries with label, engine markup and decoded text, findings, status).
 Both are also checked against the output printed in the note. Rewrite with
@@ -23,7 +23,7 @@ from tests.support.golden import assert_golden
 
 EXPECTED = Path(__file__).parent / "expected"
 
-#: The ``.bbl`` body printed in research note 09 section 2.4, from the first ``\bibitem`` on.
+#: The ``.bbl`` body printed in docs/research/09 section 2.4, from the first ``\bibitem`` on.
 NOTE_ITEMS: dict[str, str] = {
     "IEEEtran": r"""\bibitem{vaswani2017}
 A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez, {\L}.~Kaiser, and I.~Polosukhin, ``Attention is all you need,'' \emph{Advances in Neural Information Processing Systems}, vol.~30, pp. 5998--6008, 2017.

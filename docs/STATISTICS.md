@@ -147,7 +147,7 @@ The cited set of an occurrence is `cited(o) = { π(r) : r ∈ o.resolved_record_
 3. Casefold.
 4. Remove every character that is not a Unicode letter or digit (categories `L*`, `N*`).
 
-`fold` does **not** transliterate. Non-Latin scripts are kept as they are (research note 11 §1.4, rule 4d: no romanization of CJK), and `anyascii` is not applied here. Person parts are already LaTeX-decoded in the `Person` model. The result depends on `unicodedata.unidata_version`, which is recorded in `SoftwareVersions.unicodedata`.
+`fold` does **not** transliterate. Non-Latin scripts are kept as they are ([`docs/research/11-duplicates-record-linkage.md`](research/11-duplicates-record-linkage.md) §1.4, rule 4d: no romanization of CJK), and `anyascii` is not applied here. Person parts are already LaTeX-decoded in the `Person` model. The result depends on `unicodedata.unidata_version`, which is recorded in `SoftwareVersions.unicodedata`.
 
 For a `Person p` with `is_others = false`:
 

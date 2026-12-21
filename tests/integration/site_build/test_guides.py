@@ -40,6 +40,40 @@ APPROVED_FIGURES = {
 #: Figures quoted on the accuracy page only, so that the correction figure is not read alone:
 #: the harmful corrections of 13.25 and the re-scoring of the released code in 13.26.
 ACCURACY_ONLY_FIGURES = {
+    # 13.25 harmful corrections and the 13.26 re-scoring; the pasted-list held-out results of
+    # 13.30 (corpus-v3: hard gates, per style misread / could not be read on clean text, the real
+    # lists, the lists read as another style) and the first paste test of 13.29
+    ("0", "968"),
+    ("0", "438"),
+    ("106", "14,301"),
+    ("67", "252"),
+    ("2,309", "18,770"),
+    ("151", "438"),
+    ("24", "1,059"),
+    ("141", "1,484"),
+    ("13", "1,062"),
+    ("134", "1,498"),
+    ("2", "1,282"),
+    ("96", "1,495"),
+    ("0", "1,275"),
+    ("94", "1,476"),
+    ("14", "1,086"),
+    ("167", "1,516"),
+    ("1", "1,207"),
+    ("164", "1,528"),
+    ("14", "1,280"),
+    ("72", "1,484"),
+    ("0", "1,264"),
+    ("153", "1,503"),
+    ("10", "1,132"),
+    ("152", "1,423"),
+    ("7", "1,129"),
+    ("144", "1,445"),
+    ("2", "51"),
+    ("5", "108"),
+    ("4", "54"),
+    ("2", "53"),
+    ("198", "15,499"),
     ("4", "1,158"),
     ("1,111", "1,128"),
 }
@@ -164,9 +198,17 @@ def test_new_pages_are_in_the_bar_or_the_footer(site: ModuleType, bundle: dict[s
         assert target in bar or target in footer, listed.file
     for name in GUIDES:
         assert name in footer, name
-    # the bar keeps its length: Usage and Deployment moved to the footer
-    assert len(_bar(home)) == 9
-    assert "usage.html" in footer and "deployment.html" in footer
+    # the bar holds six items; the reference pages and the project pages are in the footer
+    assert [label for _, label, _ in _bar(home)] == [
+        "Home",
+        "Reference lists",
+        "Quick start",
+        "Guides",
+        "Accuracy",
+        "FAQ",
+    ]
+    for name in ("privacy.html", "ci.html", "rules.html", "metrics.html", "usage.html", "deployment.html"):
+        assert name in footer, name
 
 
 def test_the_guides_item_of_the_bar_is_current_on_every_guide(bundle: dict[str, bytes]) -> None:
@@ -226,9 +268,14 @@ def test_home_links_every_guide_and_the_accuracy_page(bundle: dict[str, bytes]) 
     main = _main(_page(bundle, "index.html"))
     for name in NEW_PAGES:
         assert f'href="{name}"' in main, name
+    assert 'href="reference-lists.html"' in main
     intro = _text(re.search(r'<p class="section-intro">(.*?)</p>', main, re.S).group(1))  # type: ignore[union-attr]
-    assert intro.startswith("CiteProof checks every reference")
-    assert "fake or hallucinated citations" in intro and "wrong DOIs" in intro
+    assert intro.startswith("CiteProof checks every scholarly reference")
+    for registry in ("Crossref", "OpenAlex", "DBLP", "DataCite", "PubMed", "arXiv"):
+        assert registry in intro, registry
+    assert "no AI" in intro
+    text = _text(main)
+    assert "fake or hallucinated citations" in text and "DOIs that point to another paper" in text
 
 
 # ----------------------------------------------------------------------------- facts
@@ -257,8 +304,48 @@ def test_only_the_approved_benchmark_figures_appear(bundle: dict[str, bytes]) ->
         "not human-verified",
         "does not catch every fabricated reference",
         "section 13.26",
+        "Pasted reference lists in Harvard or Chicago author-date style: checked in full, with or without a DOI.",
+        "new input path, previously seen works",
+        "520 lists with 18,469 references",
+        "section 13.29",
     ):
         assert needle in accuracy, needle
+
+
+def test_accuracy_page_states_the_doi_only_styles(bundle: dict[str, bytes]) -> None:
+    """The page names the styles checked in full (the grammars outside ``DOI_ONLY_STYLES``) and
+    says every other style is checked by DOI only; if the cap list changes, this test fails until
+    the page says so."""
+    from citeproof.formats import reflist
+    from citeproof.report.reflist_exports import STYLE_NAMES
+
+    assert set(STYLE_NAMES) - reflist.DOI_ONLY_STYLES == {"chicago", "harvard"}
+    accuracy = _text(_main(_page(bundle, "accuracy.html")))
+    for needle in (
+        "checked in full, with or without a DOI, only in the Harvard and Chicago author-date styles",
+        "Lists in every other style are checked by DOI only in version 0.2.0",
+        "section 13.30",
+    ):
+        assert needle in accuracy, needle
+    page = (ROOT / "docs" / "site" / "pages" / "accuracy.md").read_text(encoding="utf-8")
+    # the key column comes second, so it stays on screen on a phone
+    rows = [[c.strip() for c in line.split("|")[1:-1]] for line in page.splitlines() if line.startswith("| ")]
+    full = {r[0] for r in rows if len(r) > 1 and r[1] == "Checked in full"}
+    capped = {r[0] for r in rows if len(r) > 1 and r[1] == "Checked by DOI only"}
+    assert full == {"Chicago (author-date)", "Harvard"}
+    assert capped == {
+        "ACM",
+        "APA 7",
+        "Chicago (notes and bibliography)",
+        "Elsevier Harvard",
+        "IEEE",
+        "MLA 9",
+        "Springer (numbered)",
+        "Vancouver",
+    }
+    evaluation = (ROOT / "EVALUATION.md").read_text(encoding="utf-8")
+    assert "### 13.30 Paste track: corpus-v3 held-out scoring, scored once (CiteProof 0.2.0)" in evaluation
+    assert "### 13.29 Paste track: held-out scoring, scored once (CiteProof 0.2.0)" in evaluation
 
 
 def test_figures_always_come_with_the_ground_truth_caveat_and_the_source(bundle: dict[str, bytes]) -> None:
@@ -339,3 +426,137 @@ def test_guide_commands_and_options_exist(bundle: dict[str, bytes]) -> None:
             known[key] = _help(*path)
         for option in re.findall(r"(?<!\S)(--[a-z][a-z-]*)", line):
             assert option in known[key], (line, option)
+
+
+# ----------------------------------------------------------------------------- reference lists
+#: The rows of the page's style table and what each gets in this version (DOI_ONLY_STYLES).
+STYLES = (
+    ("Harvard", "In full"),
+    ("Chicago author-date", "In full"),
+    ("Chicago notes-bibliography", "By DOI only"),
+    ("APA", "By DOI only"),
+    ("MLA", "By DOI only"),
+    ("IEEE", "By DOI only"),
+    ("Vancouver", "By DOI only"),
+    ("ACM", "By DOI only"),
+    ("Springer", "By DOI only"),
+    ("Elsevier", "By DOI only"),
+)
+
+
+def test_the_reference_list_page_covers_pasting_styles_not_checked_corrections_and_privacy(
+    site: ModuleType, bundle: dict[str, bytes]
+) -> None:
+    (listed,) = [p for p in site.PAGES if p.file == "reference-lists.html"]
+    assert listed.label == "Reference lists" and "reference-lists.html" in site.ARTICLE_PAGES
+    page = _page(bundle, "reference-lists.html")
+    (heading,) = re.findall(r"<h1[^>]*>([^<]*)</h1>", page)
+    assert heading == "Check a reference list"
+    (lead,) = re.findall(r'<p class="lead">(.*?)</p>', _main(page), re.S)
+    lead = _text(lead)
+    assert "CiteProof" in lead and "with or without a DOI" in lead and "no AI" in lead
+    heads = re.findall(r'<h2 id="([^"]+)">', page)
+    # one short page: no questions or related guides that repeat the page, the footer and the Guides page
+    assert heads == [
+        "steps",
+        "styles-it-reads",
+        "references-that-could-not-be-read",
+        "the-corrected-list-and-review-marks",
+        "limits",
+    ]
+    styles = page.split('id="styles-it-reads"', 1)[1].split("<h2", 1)[0]
+    rows = re.findall(r"<tr>\s*<td>([^<]+)</td>.*?<td>([^<]+)</td>\s*</tr>", styles, re.S)
+    assert [(name, checked) for name, checked in rows] == list(STYLES)
+    # the styles checked in full are exactly the grammars left out of the cap
+    from citeproof.core.refparse.reasons import DOI_ONLY_STYLES
+    from citeproof.report.reflist_exports import STYLE_NAMES
+
+    assert sorted(set(STYLE_NAMES) - DOI_ONLY_STYLES) == ["chicago", "harvard"]
+    text = _text(_main(page))
+    assert "not checked" in text and "marked Review" in text and "references.corrected.txt" in text
+    # the user's words, never the verdict codes
+    assert "LIKELY_FABRICATED" not in text and "UNVERIFIED" not in text
+    assert 'href="accuracy.html"' in page and 'href="privacy.html"' in page
+    assert f"<loc>https://{DOMAIN}/reference-lists.html</loc>" in bundle["sitemap.xml"].decode()
+    # the read-as styles named on the page are exactly those the program accepts
+    from citeproof.formats.reflist import READ_AS_STYLES
+
+    names = {
+        "apa": "APA",
+        "mla": "MLA",
+        "ieee": "IEEE",
+        "harvard": "Harvard",
+        "vancouver": "Vancouver",
+        "chicago": "Chicago author-date",
+    }
+    assert set(READ_AS_STYLES) == set(names)
+    assert (
+        "offers "
+        + ", ".join(names[k] for k in ("apa", "mla", "ieee", "harvard", "vancouver"))
+        + " and Chicago author-date"
+        in text
+    )
+
+
+def test_the_site_pages_say_which_lists_are_checked_by_doi_only(bundle: dict[str, bytes]) -> None:
+    """In 0.2.0 a list read as Harvard or Chicago author-date is checked in full and any other
+    list by DOI only: the pages about pasted lists say so in the same words, and none says that
+    every readable reference of any list is checked in full."""
+    from citeproof.branding import PASTE_SCOPE
+
+    for name in ("index.html", "reference-lists.html"):
+        assert PASTE_SCOPE in _text(bundle[name].decode("utf-8")), name
+    for name in ("faq.html", "quick-start.html", "accuracy.html"):
+        text = _text(bundle[name].decode("utf-8"))
+        assert "Harvard or Chicago author-date" in text and "by DOI only" in text, name
+    for name, data in bundle.items():
+        if name.endswith((".html", ".md", ".txt")):
+            text = _text(data.decode("utf-8"))
+            assert "Every reference that can be read is checked in full" not in text, name
+            assert "every change to a partly read reference" not in text, name
+
+
+def test_the_merged_guide_has_one_address(site: ModuleType, bundle: dict[str, bytes]) -> None:
+    """hallucinated-citations.html was never published, so the merged guide needs no moved page."""
+    assert not hasattr(site, "REDIRECTS")
+    assert "hallucinated-citations.html" not in bundle
+    guide = _page(bundle, "fake-references.html")
+    (heading,) = re.findall(r"<h1[^>]*>([^<]*)</h1>", guide)
+    assert heading == "How to check a paper for fake or hallucinated citations"
+    for needed in ("what-a-hallucinated-citation-looks-like", "steps", "what-citeproof-reports", "limits"):
+        assert f'<h2 id="{needed}">' in guide, needed
+
+
+def test_the_home_paste_box_hands_the_list_to_the_browser_edition_only(site: ModuleType) -> None:
+    """The home page's box has no name (the form submits nothing) and its script keeps the
+    list in the tab's session storage under the key the browser edition reads."""
+    browser = ROOT / "site" / "browser"
+    files = site.bundle_files(site.Settings(domain=DOMAIN, browser_dir=browser))
+    home = files["index.html"].decode()
+    form = home.split('<form id="paste-form"', 1)[1].split("</form>", 1)[0]
+    assert 'action="browser/" method="get"' in form
+    assert "<textarea" in form and " name=" not in form.split("<textarea", 1)[1].split(">", 1)[0]
+    assert '<label for="home-pasted">Paste your reference list</label>' in form
+    assert '<script src="assets/handoff.js" defer></script>' in home
+    csp = html.unescape(re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', home).group(1))  # type: ignore[union-attr]
+    assert "script-src 'self'" in csp and "form-action 'self'" in csp and "connect-src" not in csp
+    script = files["assets/handoff.js"].decode()
+    app = (browser / "app.js").read_text(encoding="utf-8")
+    assert 'const KEY = "citeproof.pasted"' in script and 'const HANDOVER_KEY = "citeproof.pasted"' in app
+    assert "fetch(" not in script and "XMLHttpRequest" not in script and "sendBeacon" not in script
+    # every other page still runs no script, and a build without the browser edition has no box
+    for name, data in files.items():
+        if name.endswith(".html") and not name.startswith("browser/") and name != "index.html":
+            assert 'handoff.js" defer' not in data.decode(), name
+    plain = site.bundle_files(site.Settings(domain=DOMAIN))
+    assert "assets/handoff.js" not in plain and "paste-form" not in plain["index.html"].decode()
+
+
+def test_the_home_example_draws_the_identifier_row_like_the_app(bundle: dict[str, bytes]) -> None:
+    """The example board carries each row's verdict code, so the shared stylesheet draws an
+    identifier that points elsewhere in amber on the home page as it does in the app."""
+    page = _page(bundle, "index.html")
+    assert re.search(r'<li class="tally-row is-error"[^>]*><span data-code="ID_POINTS_ELSEWHERE">', page)
+    assert re.search(r'<rect class="s-error" data-code="ID_POINTS_ELSEWHERE"', page)
+    assert re.search(r'<li class="tally-row is-error"[^>]*><span data-code="LIKELY_FABRICATED">', page)
+    assert 'data-state="id_points_elsewhere"' in page

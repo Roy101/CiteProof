@@ -74,9 +74,9 @@ def test_minimal_logs_validate(sarif_schema: SarifSchema) -> None:
     assert validate(log, sarif_schema) == ()
 
 
-# --------------------------------------------------------------------------- note 10 example
+# ------------------------------------------------------------------ docs/research/10 example
 def _note10_log() -> Log:
-    """The note 10 section 3.5 result in a run with the section 3.4 logical locations."""
+    """The docs/research/10 section 3.5 result in a run with the section 3.4 logical locations."""
     fx = json.loads((FIXTURES / "note10_section3_5.json").read_text(encoding="utf-8"))
     rules = [
         {"id": "CP-FMT-003", "shortDescription": {"text": "Page range format"}},

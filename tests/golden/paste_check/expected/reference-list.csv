@@ -1,0 +1,27 @@
+# citeproof reference-list layout 1
+# citeproof: 0.2.0
+# command: check
+# result_hash: 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3
+# config_hash: 28fca77b36e39b6b34482be1fa1ece38ab3e443c8db64339ffaf5e6787732b29
+# rules_hash: d199e9cac60d8ad00b98c7379a0857d97bf94fa7a3bdf311f4c29d054fd7f50e
+# suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+# approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# style: none
+# snapshot_id: 7636267308a47d440eec132e6b20bdf945fec38ccd2ca1b4899670b02ad27451
+# as_of_date: 2026-12-12
+# python: 3.12.15
+# unicodedata: 15.0.0
+# packages: anyascii==0.3.3 bibtexparser==2.1.0 charset-normalizer==3.5.3 citeproc-py==0.13.1 google-re2==1.1.20261208 latexcodec==3.0.1 lxml==6.2.1 pdfminer.six==20260107 pdfplumber==0.11.11 pybtex==0.26.1 pydantic==2.14.4 pydantic-core==2.50.5 pylatexenc==2.11 pypdfium2==5.15.2 rapidfuzz==3.14.7 ruamel.yaml==0.19.1
+# engines: none
+# plugins: none
+# data: csl=f8b9a63e922e9eed9cc4ceb7ee0b79d28c6d87e810ba93c8ebe4144650387baf csl_known_gaps.yaml=a9ebcbd5d89a9c5cf6462211be5e3e3b4ed09afab697331fccbda3aab63777bf metrics=e7a14f7f677a2de01884f145a3406fbe531ccf1ce217a70050c6321c75187bfb rules=b4df95e0e45468920c7d1358c3edae641ac5d11767d40c25f24c93f31e56de7f schemas=1cc7acf9a08da33a9ec956b445f6d2565c6076d99df79deaf2ab91e0607d41b8 venues=d73038a7500a7d29e512ac86185120e02052b6be6ead0aca3cb57249f7249496 verification=4572fbc2587affa4bfa670ade45eea3ea5fb4f5b56016f615d642712b497d959 wordlists=ecc183fd0a5c06297c02163773733e1ab9604685f04abd45cd5e9c2d6596643f
+# datasets: none
+list,number,lines,record_id,read_tier,verdict,result,status,rule_ids,changes,review,evidence,reference,corrected
+refs.txt,1,2,eb8633df1c1d3798:0,readable,VERIFIED,Verified,,CP-DUP-009,,,https://doi.org/10.9999/jfd.2019.0145,"1. Albrecht, K., & Moreno, P. (2019). Sediment transport in braided river channels. Journal of Fluvial Dynamics, 12(3), 145–167. https://doi.org/10.9999/jfd.2019.0145",
+refs.txt,2,3,eb8633df1c1d3798:1,readable,ID_POINTS_ELSEWHERE,Identifier points elsewhere,,CP-DUP-009 CP-INT-002,DOI: 10.9999/jfd.2019.0145 -> 10.9999/mel.2020.0201,yes,https://doi.org/10.9999/mel.2020.0201 evidence:7ae6d02048a0ba0d1393056e47d67aa63b8235aac5137aa77687b05462226dbc evidence:b3b2402892488c00f323cc14647ac2f5f0a0de83c536367ca78af5e96d011c23 evidence:bee9ce3be69ad4c5f3f916f786bf45d2175fc1e7a9cf971c66184e3319cb55b7,"2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/jfd.2019.0145","2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/mel.2020.0201"
+refs.txt,3,4,eb8633df1c1d3798:2,readable,VERIFIED_WITH_CORRECTIONS,Verified with corrections,,CP-META-004,,,https://doi.org/10.9999/jlv.2018.0077 evidence:156a0a162f4e0218c209707bb7b1b135e4a3ca001b8004fe739d3b28456c96e6 evidence:3b89d229fbb0a3d23164095e5fcee68390bda3bde1416819b9c303d44d7d8555,"3. Castellanos, D. (2017). Phonological drift in isolated island dialects. Journal of Language Variation, 30(1), 77–98. https://doi.org/10.9999/jlv.2018.0077",
+refs.txt,4,5,eb8633df1c1d3798:3,readable,VERIFIED_WITH_CORRECTIONS,Verified with corrections,,CP-META-013,pages: 512–533 -> 512–530,,https://doi.org/10.9999/miq.2021.0512 evidence:6262e10fa787e265279409abc214ecb1b0b20157590dee46daeaf713de92d486 evidence:ddfe0982119f3b11016d61f8b044947071df3fe6eb0c7a33b40004224c5b728e,"4. Dvorak, M., & Lindqvist, A. (2021). Grain boundary diffusion in sintered ceramics. Materials Interfaces Quarterly, 45(4), 512–533. https://doi.org/10.9999/miq.2021.0512","4. Dvorak, M., & Lindqvist, A. (2021). Grain boundary diffusion in sintered ceramics. Materials Interfaces Quarterly, 45(4), 512–530. https://doi.org/10.9999/miq.2021.0512"
+refs.txt,5,6,eb8633df1c1d3798:4,readable,VERIFIED_WITH_CORRECTIONS,Verified with corrections,,CP-META-007,,,https://doi.org/10.9999/jhe.2016.0033 evidence:6931ed815d7ea8e96dbd9dbc59914d39182afd19724aea83f14ba23f5a49ddf7,"5. Haddad, F., & Pritchard, O. (2016). Groundwater recharge beneath irrigated orchards. Journal of Hydrological Exchange, 21(2), 33–51.",
+refs.txt,6,7,eb8633df1c1d3798:5,readable,LIKELY_FABRICATED,Likely fabricated,,CP-INT-001 CP-INT-011,,,evidence:593413d919e48a4157a7225f2b55cb4805bad9f640731507d935136ebfed211d evidence:7498b87541fabc8812ca18005c5515c7f7a8ba0cb2f18fe93453ca6b33ab1d57 evidence:919304bcce289c3a22b0afecd243930cb79f0bffcc678cb1eeef31ab637656fd,"6. Kowalczyk, J., & Ferreira, M. (2022). Acoustic signatures of collapsing glacier caves. Journal of Cryosphere Acoustics, 4(1), 1–19. https://doi.org/10.9999/jca.2022.0001",
+refs.txt,7,8,eb8633df1c1d3798:6,unreadable,NOT_CHECKED,Not checked: could not be read,,CP-EXT-001 CP-EXT-004 CP-INT-014,,,,7. see also the notes from the 2019 workshop and the slides,

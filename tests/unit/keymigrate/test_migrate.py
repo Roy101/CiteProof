@@ -1,4 +1,4 @@
-r"""Key migration on LaTeX sources: the edge cases of research note 11 section 6.4 and more."""
+r"""Key migration on LaTeX sources: the edge cases of docs/research/11 section 6.4 and more."""
 
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ def test_case_only_rename_of_matching_text_is_no_edit() -> None:
     assert len(m.edits) == 1
 
 
-# -- note 11 section 6.4 edge cases ----------------------------------------------------------------
+# -- docs/research/11 section 6.4 edge cases -------------------------------------------------------
 
 
 @pytest.mark.parametrize(

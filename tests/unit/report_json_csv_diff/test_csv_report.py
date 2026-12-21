@@ -30,6 +30,7 @@ from citeproof.report.csv_report import (
     references_csv,
     related_csv,
 )
+from citeproof.report.textsafe import escape_direction
 from tests.unit.report_json_csv_diff.builders import base_report, with_result
 
 TRICKY_TITLE = 'Deep "Residual" Learning,\r\nfor Image Recognition — Ünïcödé'
@@ -354,7 +355,8 @@ def test_any_text_round_trips(title: str, key: str) -> None:
     assert _rewrite(rows) == data
     row = read_csv(data).dicts()[0]
     guarded = title.startswith(("=", "+", "-", "@", "\t", "\r"))
-    assert row["title"] == ("'" + title if guarded else title)
+    shown = escape_direction(title)  # direction controls are shown as codes
+    assert row["title"] == ("'" + shown if guarded else shown)
     assert row["key"] == ("'" + key if key.startswith("-") else key)
 
 

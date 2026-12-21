@@ -1,0 +1,15 @@
+{#- The pasted or .txt/.docx reference lists of the run (report.reflist_exports), when there are any. -#}
+{% import "_macros/reflist.html.j2" as reflist %}
+{% if view.reference_lists %}
+<section class="section" id="reference-list" aria-labelledby="reference-list-title">
+<h2 id="reference-list-title">Reference list</h2>
+{% for rl in view.reference_lists %}
+{% if view.reference_lists | length > 1 %}<h3>{{ rl.path | display_path }}</h3>{% endif %}
+{{ reflist.list_table(rl, loop.index, evidence_base=evidence_base) }}
+<details>
+<summary>Corrected list ({{ rl.counts.references }} references, {{ rl.counts.changed }} changed)</summary>
+<pre>{{ rl.corrected }}</pre>
+</details>
+{% endfor %}
+</section>
+{% endif %}

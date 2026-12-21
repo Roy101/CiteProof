@@ -139,3 +139,13 @@ attribution = "CiteProof benchmark authors"
 retrieved = "2026-12-15"
 note = "generated items reuse real metadata from the pools above under their licences"
 redistribution = "allowed"
+
+[[source]]
+id = "crossref-reference-strings"
+name = "Crossref REST API: deposited reference lists ('unstructured' text with a publisher-asserted DOI) of journal articles of 18 publisher prefixes, 2015-2026, and the registry records of the cited DOIs"
+url = "https://api.crossref.org/"
+licence = "facts"
+attribution = "Crossref metadata; reference strings as deposited by the publishers of the citing articles"
+retrieved = "2026-12-19"
+note = "real-strings@1.0 (generators/sources/realstrings.py): real-dev half outside the repository, test-real half of benchmark v3 in bench/data/realstrings-v3; pools-v3 (generation 3) is sourced with the sources above"
+redistribution = "pending a licence decision: reference strings of publishers that are not CC BY are used for evaluation and not published"

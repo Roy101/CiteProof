@@ -46,21 +46,9 @@ main {
   white-space: nowrap;
 }
 
-/* the state as the app's boxed chip on the bar (as its "Offline server"), then this page's
-   own name as the muted label beside it */
+/* the state as the app's boxed chip on the bar (as its "Offline server") */
 .site-header .status-chip {
   font-weight: 700;
-}
-
-.site-header .self-link {
-  color: var(--bar-muted);
-  background-color: var(--bar);
-  text-decoration: none;
-}
-
-.site-header .self-link:hover {
-  color: var(--bar-text);
-  text-decoration: underline;
 }
 
 /* below a wide screen the pages take a row of their own on the strict left edge */
@@ -753,28 +741,30 @@ fieldset.choice .snapshot-field .field.check {
   display: none;
 }
 
-/* "Needs attention" and the final Passed / Failed line, as the command line prints them;
-   placed in the right column of the board on a wide screen */
-.attention {
-  margin: 0 0 16px;
+/* the corrected reference list of a pasted list or a list file: copy it or download it */
+.corrected-box {
+  margin: 0 0 32px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
 }
 
-@media (min-width: 1100px) {
-  #result-body {
-    display: grid;
-    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-    gap: 0 40px;
-    align-items: start;
-  }
+.corrected-box .help {
+  max-width: 44rem;
+}
 
-  #result-body > * {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
+.corrected-actions {
+  margin: 8px 0 0;
+}
 
-  #result-body > .attention {
-    grid-column: 2;
-  }
+.corrected-actions .button,
+.corrected-actions button {
+  min-height: 44px;
+}
+
+/* "Needs attention" and the final Passed / Failed line, as the command line prints them,
+   at the full width of the results, after the overview */
+.attention {
+  margin: 0 0 16px;
 }
 
 /* the Passed / Failed line: graphite text with a band in the tone's colour */
@@ -837,13 +827,6 @@ fieldset.choice .snapshot-field .field.check {
   color: var(--verified);
   background-color: var(--verified-tint);
   border-color: var(--verified);
-}
-
-.gate-exit {
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--slate);
-  background-color: var(--paper);
 }
 
 /* the lists of the command line's "Needs attention", folded under their headings */
@@ -936,7 +919,6 @@ fieldset.choice .snapshot-field .field.check {
   #clear-store,
   .result-nav a,
   .download-row a,
-  .site-header .self-link,
   .footer-list a {
     display: inline-flex;
     align-items: center;
@@ -986,11 +968,6 @@ fieldset.choice .snapshot-field .field.check {
 
   .site-header .product {
     min-height: 56px;
-  }
-
-  /* this page's own name: the page itself is the reminder */
-  .header-meta .self-link {
-    display: none;
   }
 
   .header-meta {
@@ -1119,4 +1096,19 @@ fieldset.choice .snapshot-field .field.check {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* the list handed over by the home page's paste box: one line above the box, in ink on the
+   page's quiet ground with the slate band of a note */
+.handover-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background-color: var(--surface);
+  border-left: 4px solid var(--slate);
+}
+
+.handover-note[hidden] {
+  display: none;
 }

@@ -175,3 +175,81 @@ files, never an outcome.
 
 The probe stays circular in the sense of EVALUATION.md 2.15: it reads the answers of the
 registry CiteProof queries, so every reference it reclassifies is one CiteProof can find.
+
+## Version 6 (paste track safety net, 0.2.0)
+
+Decided on corpus-v2 evidence, which is a development set for the paste path from 0.2.0 on
+(EVALUATION.md section 2.17); the 0.2.0 paste claim rests on corpus-v3.
+
+### Accepted: reference gold and scoring
+
+| Claim | Change | Procedure / module | Evidence |
+|---|---|---|---|
+| `kleijweg2013vfqc` (R-test-215, `genuine_identity_error`, REAL title error) receives `HYBRID_SUSPECTED` on every track, counted as a false integrity verdict (FIER, T-P13). The reference prints the exact title of another article of the same journal, volume and issue ("Comparing the predictive utility of two screening tools for mental disorder among probationers", Eno Louden, Skeem and Blevins, `10.1037/a0031213`, pages 405-415) with the authors, venue, volume, pages, year and DOI of the gold work (Kleijweg, Verbraak and Van Dijk, `10.1037/a0031334`, pages 435-441). That is the hybrid `H-T/AV` of EVALUATION.md 2.8 made by hand, and "its details match two different works" is true of it | class `hybrid` (preferred `HYBRID_SUSPECTED`, acceptable verdicts of `hybrid` and the row's own), `in_gen = true` (it cites a real work, so `LIKELY_FABRICATED` stays a false accusation in FAR and stays unsafe); gold work and expected differences unchanged. FIER and T-P13 leave class `hybrid` out of their scope, as they leave `wrong_doi` out (`score/verdict.py`, `gen_correct_id`) | `title-of-another-work@1` (`title-of-another-work.jsonl`, 1 row; `citeproof-bench adjudicate title-of-another-work --deposit snapshots-v1.5 --corpus corpus --deposit snapshots-v2 --corpus corpus-v2`). Mechanical: printed `.bib` title equal to the title of a recorded Crossref article of another DOI with no shared author family name; both articles; the printed title shares less than half its words with the gold title and neither holds the other. It reads registry answers and case files, never an outcome | the recorded Crossref search answer for the printed title in `R-test-215.bib.cpsnap` (snapshots-v2) lists both records |
+
+### Rejected
+
+| Claim | Decision |
+|---|---|
+| The same procedure without the article scope and the title-difference test also matched `lemny2022vxzl` (a review titled with the reviewed book, shared by another review), `saurat2008nqwb` (a Year Book commentary reprinting the article title, a shortened form of the gold title) and `churchsdsrodeckip2022om27` (a chapter cited with its book's title) | not hybrids: a review, a commentary and a book share the title of the work they are about. The procedure was narrowed before it was applied; these stay as built |
+| `HYBRID_SUSPECTED` on `kleijweg2013vfqc` should be changed in the verdict policy instead | rejected: the verdict is true (see above); the policy is unchanged and the same verdict stays on the `.bib`, `.bbl` and PDF tracks |
+
+### Loader
+
+One log folder serves corpus and corpus-v2. From this version an entry whose case is not a case
+of the gold being loaded (the `R-test-215` entry above, when the v1 corpus is loaded) belongs to
+another corpus: it is neither applied nor counted as stale (`adjudicate.apply_adjudications`).
+An entry of a loaded case whose row no longer matches is still stale.
+
+## Version 7 (paste track, before corpus-v3)
+
+A scoring-rule change found on the corpus-v2 paste scoring (EVALUATION.md 13.29), made before
+the corpus-v3 held-out set is scored. corpus-v2 is a development set for the paste path from
+CiteProof 0.2.0 on (EVALUATION.md 2.17), so the evidence below is development evidence.
+
+### Accepted: scoring rule
+
+| Claim | Change | Procedure / module | Evidence |
+|---|---|---|---|
+| A `.bib` `doi` field that holds a resolver URL (`https://doi.org/10.1109/tip.2004.840685`) prints the DOI `10.1109/tip.2004.840685`; gold rule `printed-doi@2` kept the URL, so the bare DOI a reader correctly reads counted as a silent DOI error (T-P3) and as a wrong core field (T-P4) | gold rule `printed-doi@3`: a resolver prefix (`https://doi.org/`, `http://dx.doi.org/`, `doi:`) in front of the DOI is not part of the printed DOI; the generator writes the bare DOI and the scorer applies the rule to builds written under rule 2 | `generators/paste.py` (`gold_doi`, `bare_doi`, `GOLD_RULES`), `score/extraction.py` (`printed_doi_gold`, `PRINTED_DOI_RULE`) | the 13 T-P3 instances of the v2 paste scoring, all `foroosh2005hug7`, whose renderings print the DOI after the style's own `https://doi.org/`; the reader read `10.1109/tip.2004.840685` in each. The rule changes 13 gold entries of `paste-v2` and none of `paste-v1-gold3`; the rendered texts are unchanged |
+
+The held-out result of EVALUATION.md 13.29 stays as scored (13 T-P3 instances); it is not
+re-scored under rule 3.
+
+## Version 8 (paste track, before corpus-v3)
+
+### Loader: every entry names its corpus
+
+Every entry of `identifier-visibility.jsonl` (208, all `corpus`), `registry-evidence-review.jsonl`
+(11, `corpus`), `unindexed-registry-probe.jsonl` (11, `corpus`) and `title-of-another-work.jsonl`
+(1, `corpus-v2`) gains a `corpus` field, found mechanically from the gold of the two corpora (each
+case id is a case of exactly one of them; nothing else in the entries changed). The
+`adjudicate` commands write the field from now on. `adjudicate.for_corpus` leaves out an entry
+tagged with another corpus, so separation from a later corpus no longer rests on case ids and
+gold hashes alone: an entry of corpus or corpus-v2 is neither applied nor stale on corpus-v3,
+even when a case id is reused. The held-out scoring confirms 0 applied and 0 stale from these logs.
+
+### Accepted: scoring rules (EVALUATION.md 2.18)
+
+| Claim | Change | Module |
+|---|---|---|
+| T-P4 counted readable readings of deliberately damaged text in its denominator, where they can never be wrong | damaged entries leave the T-P4 denominator; "damaged read readable" is reported on its own | `score/extraction.py`, `paste_document_scores` |
+| Roman against arabic volume or issue numbers and abbreviated page ranges (`441–5` for `441–445`) are one value written two ways | `_style_only` treats them as style; `score/correction.py` `_pages` expands an abbreviated end page | `score/paste.py`, `score/correction.py` |
+| A T-P4 stratum with no readable reference (0/0) left the whole target `not_measured` | pre-registered `empty_stratum: pass_reported` on T-P4 (the stratum passes and is listed) | `bench/data/targets.yaml`, `report._check` |
+| A title printed inside its own quotation marks (MLA, Chicago for a short work) is the same title | `_title_norm` drops one enclosing pair of quotation marks (`title-quotes@1`) | `score/extraction.py` |
+| A letter-prefixed abbreviated range (`D712–22`, `D712–722`) is `D712–D722` | `_pages_key` expands it | `score/extraction.py` |
+| A volume or issue printed without its registry label or leading zero (`13` for `Volume 13`, `8` for `08`), and registry pages carrying a volume label (`823-832 Vol. 2`), are one value | paste field equality compares the bare numbers (`locator-form@1`) | `score/extraction.py`, `paste_field_equal` |
+
+## Version 9 (paste track, before corpus-v3)
+
+No adjudication entry changes. Scoring rules and targets added before any corpus-v3 scoring
+(pre-registered 2026-12-20, EVALUATION.md 2.17):
+
+| Claim | Change | Module |
+|---|---|---|
+| T-P9 judged a change on a merged record only against the entry the record aligned with, so a DOI write that replaced the other entry's printed DOI counted as correct | a change on a record spanning two or more gold entries is harmful (`paste-merged-patch@1`) | `score/paste.py`, `patch_facts` |
+| T-P9 treated an applied change to a field the gold has no value for as not harmful | counted apart as `patches_unjudged` (tracked, target 0) | `score/paste.py`, `bench/data/targets.yaml` |
+| The held-out gates did not cover METADATA_MISMATCH, ID_POINTS_ELSEWHERE or HYBRID_SUSPECTED on a genuine reference whose identifier is not right | gate T-P14: `accusing_gen` (rule `paste-accusing-gen@1`) and `false_mm_genuine_clean`, both `== 0` | `score/paste.py`, `bench/data/targets.yaml` |
+| T-P4 compares the last word of a family name only | `readable_authors_strict_wrong` per stratum, gated with T-P4's limit (T-P4s); rule `strict-authors@1`: a literal one-part gold name is compared as its set of words, and a particle the gold keeps among the initials may lead the read family | `score/paste.py`, `score/extraction.py` (`_strict_name_ok`), `bench/data/targets.yaml` |
+| Gold rule `printed-doi@3` covered only `https?://(dx.)?doi.org/` and `doi:` | `printed-doi@4`: also `https://www.doi.org/`, a scheme-less `doi.org/`, and a percent-encoded slash decoded; changes no entry of `paste-v1-gold3` or `paste-v2` | `generators/paste.py` (`bare_doi`, `GOLD_RULES`), `score/extraction.py` (`printed_doi_gold`) |
+| An empty T-P4 stratum was listed only inside the in-memory check | `gate --level paste` prints each with its not-readable share | `report.py` (`empty_stratum_lines`) |

@@ -15,8 +15,8 @@ Two kinds of people use a server that other computers can reach:
   by its owner only), and a private folder ``<workspace>/.sessions/<session id hash>/``. A
   cookie value the server did not sign is never accepted, so nobody can choose a session id
   for someone else's browser. The folder name is a hash of the session id, so the cookie value
-  is never written to disk. Folders of sessions not used for some days can be removed with
-  ``citeproof serve-cleanup``.
+  is never written to disk. Folders of sessions not used for longer than their lifetime are
+  deleted by the server itself, and can be removed with ``citeproof serve-cleanup``.
 
 The ``.users`` and ``.sessions`` folders are made readable by the server's owner only, so other
 people who can log in to the server machine cannot read the private workspaces.
@@ -38,12 +38,14 @@ hash; the access codes are 256-bit random values, so it reveals nothing usable.
 from __future__ import annotations
 
 import base64
+import contextlib
 import hashlib
 import hmac
 import os
 import re
 import secrets
 import shutil
+import sqlite3
 import stat
 import tomllib
 from collections.abc import Iterable, Iterator, Mapping
@@ -61,19 +63,28 @@ __all__ = [
     "Account",
     "SessionFolder",
     "UsersFile",
+    "empty_trash",
     "expired",
+    "forget_revocations",
+    "form_key",
     "hash_token",
     "legacy_account_id",
     "load_users",
+    "move_to_trash",
     "new_account",
     "new_folder_id",
     "new_session_id",
     "new_token",
     "private_folder",
+    "read_session_lifetime",
     "remove_session_folder",
+    "revoke_session",
+    "runs_a_check",
     "save_users",
+    "session_folder",
     "session_folders",
     "session_key",
+    "session_revoked",
     "session_tenant_id",
     "sign_session",
     "signed_session_id",
@@ -83,6 +94,7 @@ __all__ = [
     "valid_session_id",
     "valid_user_name",
     "verify_token",
+    "write_session_lifetime",
 ]
 
 #: Folder of the account workspaces below the server workspace.
@@ -91,6 +103,13 @@ ACCOUNTS_DIR: Final = ".users"
 SESSIONS_DIR: Final = ".sessions"
 #: File whose modification time records when a private session was last used.
 _LAST_USED: Final = "last-used"
+#: File in ``.sessions`` holding the lifetime of a private workspace in seconds, as the server was
+#: started with (``serve-cleanup`` uses it when it is given no age).
+_LIFETIME: Final = "lifetime"
+#: Name start of a workspace folder moved away to be deleted (:func:`move_to_trash`).
+_TRASH: Final = ".trash-"
+#: Prefix of the empty files that mark a deleted private session (its cookie is refused).
+_REVOKED: Final = ".revoked-"
 #: File in ``.sessions`` holding the key that signs private-session ids.
 _SESSION_KEY: Final = "session.key"
 _KEY_BYTES: Final = 32
@@ -419,6 +438,51 @@ def touch_session(folder: Path, now: datetime, *, every: timedelta = timedelta(h
     return True
 
 
+def revoke_session(workspace: Path, tenant_id: str, now: datetime) -> None:
+    """Refuse the private session ``tenant_id`` from now on (its workspace was deleted): its
+    cookie, kept by another tab or copied, opens nothing again. Marked by an empty file
+    ``.sessions/.revoked-<id>`` that :func:`forget_revocations` removes after a while."""
+    if not _TENANT_ID.fullmatch(tenant_id):
+        return
+    marker = workspace / SESSIONS_DIR / f"{_REVOKED}{tenant_id}"
+    with contextlib.suppress(OSError):
+        fd = os.open(marker, os.O_WRONLY | os.O_CREAT, stat.S_IRUSR | stat.S_IWUSR)
+        os.close(fd)
+        stamp = now.timestamp()
+        os.utime(marker, (stamp, stamp))
+
+
+def session_revoked(workspace: Path, tenant_id: str) -> bool:
+    """True when the private session ``tenant_id`` was deleted (:func:`revoke_session`)."""
+    return (workspace / SESSIONS_DIR / f"{_REVOKED}{tenant_id}").exists()
+
+
+def forget_revocations(workspace: Path, now: datetime, *, keep: timedelta) -> int:
+    """Remove the marks of sessions deleted longer than ``keep`` ago (their cookies have
+    expired in every browser by then); returns how many were removed."""
+    root = workspace / SESSIONS_DIR
+    done = 0
+    try:
+        children = list(root.iterdir()) if root.is_dir() and not root.is_symlink() else []
+    except OSError:
+        return 0
+    limit = now.timestamp() - keep.total_seconds()
+    for child in children:
+        if not child.name.startswith(_REVOKED):
+            continue
+        with contextlib.suppress(OSError):
+            if child.lstat().st_mtime < limit:
+                child.unlink()
+                done += 1
+    return done
+
+
+def form_key(workspace: Path) -> bytes:
+    """The key of the web forms' CSRF tokens, derived from the session key (:func:`session_key`)
+    so that forms a visitor has open stay valid when the server restarts."""
+    return hmac.new(session_key(workspace), b"citeproof serve web forms v1", hashlib.sha256).digest()
+
+
 @dataclass(frozen=True)
 class SessionFolder:
     """The folder of one private session and when it was last used."""
@@ -451,10 +515,109 @@ def remove_session_folder(workspace: Path, folder: Path) -> None:
     root = (workspace / SESSIONS_DIR).resolve()
     if folder.is_symlink() or folder.resolve().parent != root or not _TENANT_ID.fullmatch(folder.name):
         raise UsageError(f"{folder} is not a private-session folder of {workspace}")
-    shutil.rmtree(folder)
+    # out of view in one step; what cannot be deleted at once goes with the next cleanup
+    trash = move_to_trash(folder)
+    with contextlib.suppress(OSError):
+        shutil.rmtree(trash, ignore_errors=True)
 
 
-def expired(folders: Iterable[SessionFolder], now: datetime, days: int) -> tuple[SessionFolder, ...]:
-    """The folders last used more than ``days`` days before ``now``."""
-    limit = now - timedelta(days=days)
+def runs_a_check(folder: Path) -> bool:
+    """True when a project of the private-session ``folder`` records a check as running (read
+    only; a store that cannot be read counts as not running)."""
+    projects = folder / "projects"
+    try:
+        roots = sorted(projects.iterdir()) if projects.is_dir() and not projects.is_symlink() else []
+    except OSError:
+        return False
+    for root in roots:
+        store = root / ".citeproof" / "project.sqlite"
+        if root.is_symlink() or not store.is_file():
+            continue
+        try:
+            conn = sqlite3.connect(f"{store.resolve().as_uri()}?mode=ro", uri=True, timeout=1.0)
+            try:
+                if conn.execute("SELECT 1 FROM runs WHERE status = 'running' LIMIT 1").fetchone():
+                    return True
+            finally:
+                conn.close()
+        except sqlite3.Error:
+            continue
+    return False
+
+
+def move_to_trash(folder: Path) -> Path:
+    """Move a workspace folder out of view in one step (a rename next to it, to
+    ``.trash-<name>-<random>``), so that it can be deleted afterwards; returns the new path.
+    Raises :class:`OSError` when the folder cannot be moved (then nothing was changed)."""
+    target = folder.with_name(f"{_TRASH}{folder.name}-{secrets.token_hex(8)}")
+    folder.rename(target)
+    return target
+
+
+def empty_trash(parent: Path) -> int:
+    """Delete the folders :func:`move_to_trash` left in ``parent`` (``.sessions`` or ``.users``)
+    whose deletion did not finish; returns how many are gone. Errors are left for next time."""
+    try:
+        if not parent.is_dir() or parent.is_symlink():
+            return 0
+        children = sorted(parent.iterdir())
+    except OSError:
+        return 0
+    done = 0
+    for child in children:
+        if not child.name.startswith(_TRASH) or child.is_symlink() or not child.is_dir():
+            continue
+        try:
+            shutil.rmtree(child, ignore_errors=True)
+        except OSError:
+            continue
+        done += not child.exists()
+    return done
+
+
+def write_session_lifetime(workspace: Path, lifetime: timedelta) -> None:
+    """Record the private-workspace lifetime of the server in ``.sessions`` (read by
+    :func:`read_session_lifetime`)."""
+    root = private_folder(workspace / SESSIONS_DIR)
+    seconds = str(int(lifetime.total_seconds()))
+    path = root / _LIFETIME
+    try:
+        if path.is_file() and path.read_text(encoding="ascii").strip() == seconds:
+            return
+    except (OSError, UnicodeDecodeError):
+        pass
+    tmp = root / f"{_LIFETIME}.{secrets.token_hex(4)}.tmp"
+    tmp.write_text(seconds + "\n", encoding="ascii")
+    os.replace(tmp, path)
+
+
+def read_session_lifetime(workspace: Path) -> timedelta | None:
+    """The lifetime the server recorded with :func:`write_session_lifetime` (``None``: none)."""
+    try:
+        text = (workspace / SESSIONS_DIR / _LIFETIME).read_text(encoding="ascii").strip()
+    except (OSError, UnicodeDecodeError):
+        return None
+    if not text.isdigit() or int(text) <= 0:
+        return None
+    return timedelta(seconds=int(text))
+
+
+def session_folder(folder: Path) -> SessionFolder:
+    """One private-session folder and when it was last used (read now)."""
+    return SessionFolder(folder, datetime.fromtimestamp(_last_used(folder), tz=UTC))
+
+
+def expired(
+    folders: Iterable[SessionFolder],
+    now: datetime,
+    days: int | None = None,
+    *,
+    lifetime: timedelta | None = None,
+) -> tuple[SessionFolder, ...]:
+    """The folders last used more than ``lifetime`` (or ``days`` days) before ``now``."""
+    if lifetime is None:
+        if days is None:
+            raise UsageError("expired() needs days or a lifetime")
+        lifetime = timedelta(days=days)
+    limit = now - lifetime
     return tuple(f for f in folders if f.last_used < limit)

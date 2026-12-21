@@ -17,19 +17,20 @@ from dataclasses import dataclass, field
 from citeproof.core.matching.comparators import entry_view
 from citeproof.core.matching.resolver import Resolution
 from citeproof.core.normalize.venues import VenueIndex
-from citeproof.core.verdict.policy import VerdictInputs, decide
+from citeproof.core.verdict.policy import VerdictInputs, decide, identity_fields_high
 from citeproof.core.verdict.signals import RaReading
 from citeproof.model.document import Document
-from citeproof.model.enums import Outcome, ProviderRole, UnavailableReason, WorkKind
+from citeproof.model.enums import Outcome, ProviderRole, RecordSourceFormat, UnavailableReason, WorkKind
 from citeproof.model.evidence import Evidence
 from citeproof.model.matching import Candidate, MatchResult
 from citeproof.model.provider import NO_EVIDENCE_REASONS, LookupResult
+from citeproof.model.record import BibRecord
 from citeproof.model.rules_context import SubFinding
 from citeproof.model.verdict import VerificationResult
 from citeproof.pipeline.context import RunContext
 from citeproof.pipeline.stages.normalize import entry_work_kind
 
-__all__ = ["EntryCalls", "VerdictIn", "VerdictOut", "run"]
+__all__ = ["EntryCalls", "VerdictIn", "VerdictOut", "check_text_envelope", "run"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,7 +94,26 @@ def run(ctx: RunContext, inp: VerdictIn) -> VerdictOut:
                 relevance=ctx.relevance,
             )
         )
+        check_text_envelope(record, out[-1])
     return VerdictOut(verifications=tuple(out))
+
+
+def check_text_envelope(record: BibRecord, result: VerificationResult) -> None:
+    """The result of a plain-text reference states the record's own read tier and the
+    ``identity_fields_high`` recomputed from the record (VERIFICATION_PROTOCOL.md section 7.3).
+
+    The :class:`VerificationResult` validator enforces the envelope from the tier and flag the
+    result carries; this check ties them back to the record, so a result built with a missing
+    or wrong tier can never skip the envelope. Raises ``ValueError`` (the run fails)."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return
+    if result.read_tier is None or result.read_tier is not record.read_tier:
+        raise ValueError(
+            f"record {record.record_id}: the result's read tier {result.read_tier} is not the "
+            f"record's {record.read_tier}"
+        )
+    if result.identity_fields_high is not identity_fields_high(record):
+        raise ValueError(f"record {record.record_id}: identity_fields_high does not match the record")
 
 
 #: Reasons that do not mean an enabled provider failed: the provider is switched off, it

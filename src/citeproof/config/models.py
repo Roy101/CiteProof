@@ -42,6 +42,7 @@ __all__ = [
     "CiConfig",
     "CiteProofConfig",
     "DuplicatesConfig",
+    "InputConfig",
     "ManuscriptConfig",
     "MatchingConfig",
     "NetworkConfig",
@@ -266,6 +267,29 @@ class PdfConfig(CPModel):
     max_entry_chars: int = Field(default=450, ge=50)
 
 
+#: Reference styles a plain-text list may be read as (``input.reflist_style``); ``detect``
+#: decides from the text (core.refparse.detect).
+ReflistStyle = Literal["detect", "apa", "mla", "harvard", "chicago", "ieee", "vancouver"]
+
+
+class InputConfig(CPModel):
+    """How plain-text reference lists (pasted text, ``.txt``, ``.docx``/``.odt``) are read.
+
+    The limits are checked before anything is looked up; a longer list is refused with a
+    message that says how to split it.
+    """
+
+    reflist_style: ReflistStyle = Field(
+        default="detect", description="Read the list in this reference style instead of detecting it."
+    )
+    max_reflist_references: int = Field(
+        default=500, ge=1, le=5000, description="Most references in one list (at most 5000)."
+    )
+    max_reflist_chars: int = Field(
+        default=200_000, ge=1000, le=1_000_000, description="Most characters in one list (at most 1,000,000)."
+    )
+
+
 class ManuscriptConfig(CPModel):
     """Facts about the manuscript that cannot always be extracted (self-citation metric)."""
 
@@ -319,6 +343,7 @@ class CiteProofConfig(CPModel):
     manuscript: ManuscriptConfig = ManuscriptConfig()
     report: ReportConfig = ReportConfig()
     ci: CiConfig = CiConfig()
+    input: InputConfig = InputConfig()
 
     def stable_json(self) -> bytes:
         """Stable JSON with every secret field as ``null``: neither values nor presence are hashed."""

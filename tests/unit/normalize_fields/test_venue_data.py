@@ -16,7 +16,7 @@ from citeproof.core.normalize import venues
 VENUES_DIR = Path(__file__).resolve().parents[3] / "src" / "citeproof" / "data" / "venues"
 NOT_VENDORED = {"SOURCES.toml", "NOTICE"}
 ALLOWED_LICENSES = {"CC0-1.0", "MIT", "US-Government-Work"}
-#: JabRef lists generated from third-party sources must not be vendored (note 11 section 4).
+#: JabRef lists generated from third-party sources must not be vendored (docs/research/11 section 4).
 EXCLUDED_JABREF = {"aea", "astronomy", "entrez", "medicus", "mathematics", "ubc", "ieee_strings"}
 
 

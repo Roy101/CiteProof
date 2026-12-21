@@ -47,11 +47,13 @@ from typing import Final, Literal
 
 from citeproof.core.refparse.authors import (
     AUTHOR_GRAMMARS,
+    RULE_MONONYM,
     AuthorGrammar,
     AuthorList,
     ParsedField,
     ParsedReference,
     make_uncertainty,
+    mononym_author,
     parse_authors,
 )
 from citeproof.model.enums import Confidence
@@ -61,6 +63,7 @@ __all__ = [
     "GENERIC_NUMERIC",
     "MAX_PARSE_TEXT",
     "NUMERIC_GRAMMARS",
+    "PlainText",
     "StyleGrammar",
     "body_boundaries",
     "parse_numeric",
@@ -88,6 +91,55 @@ class StyleGrammar:
 
     def rule(self, name: str) -> str:
         return f"refparse.{self.module}.{name}@1"
+
+
+@dataclass(frozen=True, slots=True)
+class PlainText:
+    """Reading options for a reference typed or pasted as plain text (a reference list read by
+    :mod:`citeproof.formats.reflist`), never set for a PDF or a ``.bbl``.
+
+    With these options the title grammar also reads the shapes a pasted reference has once
+    italics and layout are lost:
+
+    * a **closing part** that cannot belong to a title ends it: an imprint (``Hogarth,
+      London``, ``London: Hogarth``, ``Guilford``, ``Oxford University Press``), a school
+      (``Bielefeld University``, ``University of Girona, Spain``), a repository (``arXiv``) or
+      a journal with its volume only (``First Monday 2``, ``The Lancet Global Health 7``)
+      printed as the last part of the reference. The title is then the part before it; when
+      more than one sentence stands before it, the title stays ambiguous (LOW);
+    * a repository name after a full stop starts a field (``... Networks. arXiv; 2013.``);
+    * a page note after the title (``Title (pp. 1–150). Publisher.``) ends the title;
+    * the dots of an abbreviated journal name before its volume (``J. Inf. Process. Cybern.,
+      8``) and of ``Messrs.``, ``Mme.`` and ``Mlle.`` are not sentence ends;
+    * a closing journal may print an article number after its volume (``The Astrophysical
+      Journal 818, 28``); with commas as field ends (Harvard) a closing imprint or school may
+      span several parts (``New York, NY: Guilford``, ``University of Girona, Spain``);
+    * a part that opens with the date right after the one part after the authors ends the title
+      there (``Oksvik. Harbour Lights. 2007.``, ``Förster, S. Title. 1997, pp. 1–150. School.``),
+      when no date was read after the authors; when the author list did not end at a strong
+      delimiter or that part reads like more names (``Chan, Li -Hua Zhou, and Dan Lee. 2018.``)
+      the title is a guess (``title_boundary_guessed``: never accused, never corrected);
+    * a meeting's name that opens with its year or number (``2021 10th Mediterranean
+      Conference``, ``26th USENIX Security Symposium``) is a container, not a locator;
+    * ``. Part I`` continues a title; a bracket of three or more words at the end of the
+      reference that describes nothing (``[Santiago Quechua: An Argentine linguistic
+      fortress]``) is a translated title and part of the title;
+    * a description in brackets after a quoted title (``“Title” [Preprint]. arXiv``) leaves the
+      title settled;
+    * a year that is part of a meeting's name or date or of a place note (``USENIX Security
+      2017``, ``August 16-18, 2017``, ``(Baltimore, Md. : 1950)``) is not the work's date when
+      another year stands on its own;
+    * names: one name word as the author (:func:`~citeproof.core.refparse.authors.mononym_author`),
+      initials without periods opening a direct name (``J Bowlby``), a capitalised particle
+      before the family name (``Barry D. Van Veen``), a particle after Vancouver initials
+      (``Silva MC da``), four Vancouver initials among shorter ones (``Kihlstrom JFJF``); a
+      single name of written-out words in a style that prints names inverted, read before a
+      date that ends the title, stays LOW (``Gallistel Randy Charles.``);
+    * ``final_stop_optional``: the list prints no full stop at the end of its references
+      (Springer), so a title that runs to the end of the reference is not cut short.
+    """
+
+    final_stop_optional: bool = False
 
 
 #: Grammars of numbered styles, keyed by style id.
@@ -191,10 +243,17 @@ _LABEL_ALPHA_RE: Final = re.compile(
     r"\s*\[([^\[\]\s\d][^\[\]\s]{0,23}|[^\[\]\s]{1,12}\s[^\[\]\s]{1,12})\]\s*"
 )
 
+#: The angle-bracket part of a SICI-style DOI and its ending (``055<0377:TROTTA>2.0.CO;2``,
+#: ``55:1<1::AID-JCLP1>3.0.CO;2-X``): AMS and pre-2005 Wiley DOIs hold ``<`` and ``>``. The
+#: check character after the last ``-`` is a digit, a capital letter or ``#``.
+SICI_PART: Final = r"(?:<[^\s\"<>]{1,60}>[0-9]\.[0-9]\.[A-Z]{2};[0-9](?:-[0-9A-Z#])?)"
+#: The slash after a DOI prefix, written plainly or percent-encoded (``10.1000%2Fxyz`` in a link).
+DOI_SLASH: Final = r"(?:/|%2[Ff])"
 _DOI_RE: Final = re.compile(
-    r"(?:https?://(?:dx\.)?doi\.org/|\bdoi:\s*|\bDOI:?\s*)?(?P<doi>10\.\d{4,9}/[^\s\"<>]+)", re.IGNORECASE
+    rf"(?:https?://(?:dx\.)?doi\.org/|\bdoi:\s*|\bDOI:?\s*)?(?P<doi>10\.\d{{4,9}}{DOI_SLASH}[^\s\"<>]+{SICI_PART}?)",
+    re.IGNORECASE,
 )
-_URL_RE: Final = re.compile(r"(?:https?|ftp)://[^\s\"<>]+")
+_URL_RE: Final = re.compile(rf"(?:https?|ftp)://[^\s\"<>]+{SICI_PART}?")
 _ARXIV_RE: Final = re.compile(
     r"\barXiv:\s*(?P<id>\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z.\-]*/\d{7}(?:v\d+)?)", re.IGNORECASE
 )
@@ -219,6 +278,8 @@ _YEAR_ND_RE: Final = re.compile(
 )
 _YEAR_ANY_RE: Final = re.compile(rf"(?<![\w/.\-]){_YEAR}(?P<s>[a-z])?(?![\w/\-]|\.\d)")
 
+#: ``in`` and a capital or a digit after a closing quotation mark: the container follows.
+_IN_CAPITAL_RE: Final = re.compile(r"in\s+[A-Z\d“\"‘']")
 _OPEN_TO_CLOSE: Final[Mapping[str, str]] = {
     "“": '”"',
     '"': '"”',
@@ -316,10 +377,34 @@ _VOLUME_RE: Final = re.compile(r"\b[Vv]ol(?:ume)?\.?\s*(?P<v>\d+[A-Za-z]?(?:[–
 _GROUPED = r"\d{1,3}(?:[ \u2009\u202f]\d{3})+(?!\d)"
 _GROUPED_PAGES_RE: Final = re.compile(rf"\b(?:pp?\.|pages?)\s*(?P<p>{_GROUPED}\s*[–—-]{{1,2}}\s*{_GROUPED})")
 _GROUP_SPACE_RE: Final = re.compile(r"(?<=\d)[ \u2009\u202f](?=\d{3}(?!\d))")
+#: ``Journal, 12(3), pp. 145-167`` (Harvard), ``Journal, 518, pp. 14-30``, ``Journal, 50(Suppl. 3),
+#: pp. 1-9``, ``Journal 78 (6), S. 648-654``: a volume with an optional issue right after the
+#: venue, then a page cue. The volume and issue are not part of the venue.
+_VOLUME_BEFORE_PAGE_CUE_RE: Final = re.compile(
+    r"(?:(?<=,)|(?<=[^\W\d_])(?=\s))\s*(?P<v>\d{1,5}[A-Za-z]?)"
+    r"\s*(?:\(\s*(?P<n>[^()]{1,14}?)\s*\))?\s*,\s*(?:pp?\.|S\.|pages?)\s*"
+    rf"(?P<p>{_RANGE})"
+)
+#: ``Journal 34, 211 (1948).`` (physics, Nature, APS, AIP): a volume, one number and the year
+#: with no pages after it. The number is the first page or an article number, never the issue
+#: (``numeric.physics_first_page@1``); which one is not certain, so it is read below HIGH.
+_PHYSICS_LOCATOR_RE: Final = re.compile(
+    rf"(?<![\d.–—-])(?<![\d.][,–—-]\s)(?P<v>\d+)\s*,\s*(?P<p>[A-Za-z]?\d+)"
+    rf"\s*\(\s*{_YEAR}[a-z]?\s*\)(?!\s*[:,]?\s*(?:pp?\.\s*)?[A-Za-z]?\d)"
+)
 _LOCATOR_PATTERNS: Final[tuple[tuple[re.Pattern[str], bool], ...]] = (
     (_VOLUME_RE, True),
-    (re.compile(r"\b(?:[Nn]o|[Nn]um|[Ii]ssue)\.?\s*(?P<n>\d+(?:[–/-]\d+)?)"), True),
+    # "21, no. 2" (Chicago): the volume printed before the issue cue is read with it
+    # (``numeric.volume_before_issue_cue@1``); a year is never read as the volume
+    (
+        re.compile(
+            r"(?:(?<![\d.])(?!(?:1[5-9]|20)\d\d\b)(?P<v>\d{1,4}),\s*)?"
+            r"\b(?:[Nn]o|[Nn]um|[Ii]ssue)\.?\s*(?P<n>\d+(?:[–/-]\d+)?)"
+        ),
+        True,
+    ),
     (_GROUPED_PAGES_RE, True),
+    (_VOLUME_BEFORE_PAGE_CUE_RE, True),
     (re.compile(rf"\b(?:pp?\.|pages?|S\.)\s*(?P<p>{_RANGE})"), True),
     (_SERIAL_LOCATOR_RE, True),
     (_ISSUE_ONLY_LOCATOR_RE, True),
@@ -343,16 +428,21 @@ _LOCATOR_PATTERNS: Final[tuple[tuple[re.Pattern[str], bool], ...]] = (
         ),
         True,
     ),
+    (_PHYSICS_LOCATOR_RE, True),
     (
         re.compile(
+            # ACM "Container 5, 2 (2019), 1–10", and "Container 166, (2017), 120–131" when the
+            # issue is missing (``numeric.acm_no_issue@1``)
             rf"(?<![\d.–—-])(?<![\d.][,–—-]\s)(?P<v>\d+)(?:\s*,\s*(?P<n>\d+))?"
-            rf"\s*(?:\(\s*(?P<n2>\d+)\s*\)\s*)?\(\s*{_YEAR}[a-z]?\s*\)"
+            rf"\s*,?\s*(?:\(\s*(?P<n2>\d+)\s*\)\s*)?\(\s*{_YEAR}[a-z]?\s*\)"
             rf"(?:\s*[:,]?\s*(?:pp?\.\s*)?(?P<p>{_RANGE}))?"
         ),
         True,
     ),
     (re.compile(rf"(?<![\d.])(?P<v>\d+)\.(?P<n>\d+),\s*pp?\.\s*(?P<p>{_RANGE})"), True),
-    (re.compile(rf"(?<![\d.:])(?P<v>\d+)\s*:\s*(?P<p>{_RANGE})"), True),
+    # "Systems 23: 24th Annual Conference" is a volume and an ordinal, not "23:24"
+    # (``numeric.colon_ordinal@1``)
+    (re.compile(rf"(?<![\d.:])(?P<v>\d+)\s*:\s*(?P<p>{_RANGE})(?!\w)"), True),
     (re.compile(rf"(?<![\d.])(?P<v>\d+)\.(?P<n>\d+)\s*\(\s*{_YEAR}[a-z]?\s*\)"), True),
     (
         # Unified Style Sheet for Linguistics: "Journal of Linguistics 49(3). 515-565.",
@@ -372,6 +462,10 @@ _LOCATOR_PATTERNS: Final[tuple[tuple[re.Pattern[str], bool], ...]] = (
 )
 
 _PLACE_PUBLISHER_RE: Final = re.compile(r"[A-Z][\w.'’ -]*(?:,\s*[A-Z][\w.'’ -]*)?\s*:\s*[A-Z][^:;()]*")
+#: A title read to the end of a reference that ends in comma-separated capitalised words
+#: ("... channels Earth Surface Notes, Springer, Cham"): a series, publisher or place may have
+#: run into it, so the end of the title stays a guess even in a list without final stops.
+_IMPRINT_TAIL_RE: Final = re.compile(r",\s*[A-Z][\w.'’&-]*(?:\s+[A-Z][\w.'’&-]*){0,3}\s*[.,;]?\s*$")
 _PUBLISHER_RE: Final = re.compile(
     r"(?P<addr>[A-Z][\w.'’ -]*?(?:,\s*[A-Z][\w.'’ -]*?)?)\s*:\s*(?P<pub>[A-Z][^:;()]*?)"
     rf"(?=\s*[;,]\s*{_YEAR}|\s*\(\s*{_YEAR}|\.\s*$|\s*$|\.\s+[A-Z])"
@@ -413,12 +507,18 @@ def _field(
 
 
 def _strip_doi(raw: str) -> str:
+    """The DOI without the punctuation printed after it: trailing stops, quotes and closing
+    brackets, and a closing parenthesis it does not open, in any order (``(https://doi.org/
+    10.1000/x.).`` gives ``10.1000/x``)."""
     out = raw
-    while out and out[-1] in ".,;:]}>'\"”’":
-        out = out[:-1]
-    while out.endswith(")") and out.count("(") < out.count(")"):
-        out = out[:-1]
-    return out
+    while True:
+        before = out
+        while out and out[-1] in ".,;:]}>'\"”’":
+            out = out[:-1]
+        while out.endswith(")") and out.count("(") < out.count(")"):
+            out = out[:-1]
+        if out == before:
+            return out
 
 
 # -- stages ----------------------------------------------------------------------------------------
@@ -450,6 +550,8 @@ def _identifiers(text: str, g: StyleGrammar) -> list[ParsedField]:
         s = m.start("doi")
         span = (s, s + len(value))
         doi_spans.append((m.start(), span[1]))
+        # a percent-encoded slash (``10.1000%2Fxyz`` in a link) is the DOI's own slash
+        value = re.sub(r"^(10\.\d{4,9})%2[Ff]", r"\1/", value)
         out.append(_field("doi", text, span, g.rule("doi"), value=value))
         break  # the first DOI is the reference's own; later ones are rare and listed by URL
     for m in _URL_RE.finditer(text):
@@ -478,8 +580,12 @@ def _prev_word(text: str, i: int, lo: int) -> str:
     return text[j:i]
 
 
-def _is_sentence_dot(text: str, i: int, lo: int) -> bool:
-    """Is the ``.`` at ``i`` the end of a sentence (not an initial or an abbreviation)?"""
+def _is_sentence_dot(text: str, i: int, lo: int, *, numeric: bool = False) -> bool:
+    """Is the ``.`` at ``i`` the end of a sentence (not an initial or an abbreviation)?
+
+    ``numeric``: a pasted reference read with a numbered grammar (:class:`PlainText`); then a
+    capital right after a digit (``AIX 5L.``) or a part number after ``Part``/``Volume``/...
+    (``Flows. Part I. SIAM Journal``) is not an initial (``numeric.plain_letter_stop@1``)."""
     word = _prev_word(text, i, lo)
     core = word.strip(".-")
     if not core:
@@ -491,10 +597,67 @@ def _is_sentence_dot(text: str, i: int, lo: int) -> bool:
         return True
     last = core.split(".")[-1]
     if len(last) == 1 and last.isupper():
-        return False  # initial
+        # an initial, unless a part number or a capital glued to a digit
+        return numeric and len(word) == len(last) and _letter_not_initial(text, i - len(word), lo)
     return last.lower() not in _ABBREVIATIONS
 
 
+#: Words before a single capital that make it a part or volume number, not an initial.
+_PART_WORD_BEFORE_RE: Final = re.compile(
+    r"(?:^|\s)(?:Part|Volume|Vol\.|Book|Chapter|Section|Phase|Stage|Appendix|Annex|Series)\s+$"
+)
+
+
+def _letter_not_initial(text: str, start: int, lo: int) -> bool:
+    """Is the single capital at ``start`` glued to a digit before it (``5L``) or a part number
+    (``Part I``)?"""
+    if start > lo and text[start - 1].isdigit():
+        return True
+    return _PART_WORD_BEFORE_RE.search(text, max(lo, start - 12), start) is not None
+
+
+#: Abbreviations a pasted title holds (``Messrs. Hartley, Pemberton, and Voss``).
+_PLAIN_ABBREVIATIONS: Final = frozenset({"messrs", "mme", "mlle", "mmes"})
+#: An abbreviated journal name up to its volume: ``Cybern., 8(10)``, ``Inform. 31``.
+_ABBREVIATED_VENUE_REST_RE: Final = re.compile(
+    r"\s+(?:[A-Z][\w’'-]{0,9}\.\s+){0,4}[A-Z][\w’'-]{0,9}\.,?\s+\d"
+)
+_SHORT_CAPITALISED_RE: Final = re.compile(r"[A-Z][\w’'-]{0,9}")
+
+
+def _plain_non_sentence_dot(text: str, i: int, lo: int) -> bool:
+    """In plain text (:class:`PlainText`): is the ``.`` at ``i`` inside an abbreviated journal
+    name (``J. Inf. Process. Cybern., 8(10)``, ``DTP-Anwendungen. Angew. Inform., 31(7)``: the
+    full stop after ``Process`` and after ``Angew``) or after an abbreviation of a title
+    (``Messrs.``)? A full stop inside a journal name is one after a short capitalised word that
+    follows another full stop and is followed by more abbreviated words and the volume."""
+    word = _prev_word(text, i, lo).strip(".-")
+    if word.lower() in _PLAIN_ABBREVIATIONS:
+        return True
+    if _SHORT_CAPITALISED_RE.fullmatch(word) is None:
+        return False
+    before = text[lo : i - len(word)].rstrip()
+    return (
+        before.endswith(".")
+        and len(before) >= 2
+        and before[-2].isalpha()
+        and _ABBREVIATED_VENUE_REST_RE.match(text, i + 1) is not None
+    )
+
+
+#: The name of a meeting that opens with its year and/or its ordinal number (``2021 10th
+#: Mediterranean Conference``, ``26th USENIX Security Symposium``, ``2006 International
+#: Conference of the IEEE ...``).
+_MEETING_NAME_RE: Final = re.compile(
+    rf"(?:{_YEAR}\s+(?:\d{{1,3}}(?:st|nd|rd|th)\s+)?|\d{{1,3}}(?:st|nd|rd|th)\s+)"
+    r"(?:(?:[A-Z][\w’'&-]*|of|on|for|and|the|in)\s+){0,8}?"
+    r"(?:Conference|Workshop|Symposium|Congress|Meeting|Colloquium)\b"
+)
+#: A description of the work in brackets at the start of a container (``[Preprint]``).
+_DESCRIPTOR_LEAD_RE: Final = re.compile(r"\[[A-Za-z][A-Za-z ’'-]{1,40}\][.,]?\s*")
+#: A part of a pasted reference that opens with its date (``2007.``, ``(2007)``, ``1997, pp.
+#: 1–150``), not with a volume (``2019;5(2)``) or a meeting's name (``2021 10th Conference``).
+_DATE_LED_SEGMENT_RE: Final = re.compile(rf"\s*\(?{_YEAR}[a-z]?\)?(?:[.,](?:\s|$)|\.?\s*$)")
 #: A capitalised abbreviation (``Conf.``, ``Comput.``, ``Vis.``) at the end of a string.
 _VENUE_ABBREV_RE: Final = re.compile(r"(?<![\w.])[A-Z][a-z]{1,8}\.$")
 #: The same, anywhere.
@@ -508,6 +671,225 @@ _DESCR_RE: Final = re.compile(
     r"\s+(?=\[[^\]]{2,80}\]|\((?:[Tt]ech|Technical|Report|Rep\.|Doctoral|Master|PhD|Ph\.|[Vv]ol|No\.|"
     r"\d+(?:st|nd|rd|th)\s+ed|Eds?\.|eds?\.|pp\.|Unpublished|[Pp]reprint|[Ii]n press)\b)"
 )
+
+#: Author-year, plain text: a full stop followed by a comma (``Title., in Proceedings``).
+_STOP_COMMA_RE: Final = re.compile(r"\.(?=,\s+\S)")
+#: Author-year, plain text: ``. n.p.`` / ``. s.l.`` / ``. s.n.`` ("no place", "no publisher")
+#: after a sentence: the imprint starts there (group 0 spans the full stop and the spaces).
+_NO_PLACE_RE: Final = re.compile(r"\.\s+(?=(?:n\.\s?p\.|s\.\s?l\.|s\.\s?n\.)[\s,:;]|\[s\.\s?l\.)")
+#: Author-year, plain text: a note in brackets right after the title that describes the work,
+#: not its title: an edition (``(2nd ed.)``, ``(Rev. ed.)``), a volume (``(Vol. 14, ...)``), an
+#: editor note (``(J. Cassidy & P. R. Shaver, eds.; ...)``), a publication or report number
+#: (``(Publication No. 3304185)``, ``(Publication)``, ``(Report No. 5)``) or a page note.
+_AY_NOTE = (
+    r"\((?:\d{1,3}(?:st|nd|rd|th)\.?\s+(?:ed|edn|rev)\b|[Rr]ev(?:ised)?\.?\s+ed\b"
+    r"|[Vv]ols?\.\s*[\dIVXLC]|[Pp]ublication\b|[Rr]eport\s+[Nn]o\b|[Aa]r[Xx]iv:\s*\d"
+    r"|[^()]{0,120}?\b[A-Z]\.\s*[A-Z][^()]{0,120}?\b[Ee]ds?\.\s*[;)]"
+    r"|pp?\.\s*[IVXLCivxlc\d])"
+)
+_AY_NOTE_BEFORE_RE: Final = re.compile(rf"\s+(?={_AY_NOTE})")
+_AY_NOTE_SEGMENT_RE: Final = re.compile(_AY_NOTE)
+
+
+#: The part of a work after its main title, with its own subtitle (``. Part I: Discrete time
+#: analysis``): the title goes on. Not ``. Part II, Lecture Notes in ...`` or ``. Part 2 of
+#: Collected Works`` (a series or a collection follows: the title ended at the full stop).
+_PART_AFTER_RE: Final = re.compile(r"\s+Part\s+(?:[IVXLC]{1,6}|\d{1,3})\s*:\s")
+#: A bracket at the end of a pasted reference (only its date may follow): ``Title [Translated
+#: title].``, ``Title [Translated title]. 1956.`` (group ``inner``: the bracket's content).
+_LAST_BRACKET_RE: Final = re.compile(
+    rf"\[(?P<inner>[^\[\]\d]{{1,300}})\]\.?(?:\s+\(?{_YEAR}[a-z]?\)?\.?)?\s*"
+)
+#: Words of a bracketed description of the work (``[Doctoral dissertation, ...]``,
+#: ``[Preprint]``, ``[Computer software]``, ``[In Spanish]``), not of a translated title.
+_DESCRIPTION_WORDS: Final = frozenset(
+    {
+        "abstract",
+        "app",
+        "audio",
+        "blog",
+        "brochure",
+        "cd-rom",
+        "code",
+        "comment",
+        "computer",
+        "conference",
+        "corrigendum",
+        "data",
+        "database",
+        "dataset",
+        "dissertation",
+        "dvd",
+        "edition",
+        "editorial",
+        "electronic",
+        "erratum",
+        "film",
+        "image",
+        "infographic",
+        "interview",
+        "lecture",
+        "letter",
+        "manuscript",
+        "map",
+        "material",
+        "microform",
+        "mobile",
+        "motion",
+        "note",
+        "online",
+        "original",
+        "paper",
+        "photograph",
+        "podcast",
+        "post",
+        "poster",
+        "preprint",
+        "presentation",
+        "press",
+        "program",
+        "published",
+        "release",
+        "reply",
+        "report",
+        "reprinted",
+        "retracted",
+        "retraction",
+        "review",
+        "session",
+        "sheet",
+        "slides",
+        "software",
+        "special",
+        "supplemental",
+        "supplementary",
+        "technical",
+        "television",
+        "thesis",
+        "transl",
+        "translated",
+        "translation",
+        "tweet",
+        "unpublished",
+        "version",
+        "video",
+        "web",
+        "webinar",
+        "website",
+        "working",
+        # an institution in brackets (APA 7 prints a thesis's school so)
+        "academy",
+        "archive",
+        "archives",
+        "center",
+        "centre",
+        "college",
+        "department",
+        "faculty",
+        "hochschule",
+        "institut",
+        "institute",
+        "library",
+        "polytechnic",
+        "school",
+        "universidad",
+        "universidade",
+        "università",
+        "universität",
+        "universite",
+        "université",
+        "university",
+        "universiteit",
+        "uniwersytet",
+        # descriptions in other languages and of talks
+        "address",
+        "diplomarbeit",
+        "dissertação",
+        "doctoral",
+        "doctorado",
+        "doktorarbeit",
+        "habilitationsschrift",
+        "inédita",
+        "inedita",
+        "inédito",
+        "inedito",
+        "keynote",
+        "maestría",
+        "maestria",
+        "masterarbeit",
+        "mémoire",
+        "memoire",
+        "mensaje",
+        "mestrado",
+        "plenary",
+        "talk",
+        "tesi",
+        "tese",
+        "tesis",
+        "thèse",
+        "these",
+    }
+)
+_BRACKET_WORD_RE: Final = re.compile(r"[^\W\d_][\w’'-]*")
+
+
+def _translated_title_last(text: str, start: int, hi: int) -> bool:
+    """Is the bracket at ``start`` the last part of a pasted reference (only the date may follow
+    it) and a translated title: three or more words, no digit and no word of a description
+    (:data:`_DESCRIPTION_WORDS`)? APA and others print ``Title [Translated title].``; the
+    bracket then belongs to the title."""
+    m = _LAST_BRACKET_RE.fullmatch(text, start, hi)
+    if m is None:
+        return False
+    inner = m.group("inner").strip()
+    words = _BRACKET_WORD_RE.findall(inner)
+    # a title starts with a capital and has a subtitle or four words or more; a comma marks a
+    # description with its place or institution ("[Keynote address, Lima]")
+    return (
+        inner[:1].isupper()
+        and "," not in inner
+        and (":" in inner or len(words) >= 4)
+        and not any(w.casefold() in _DESCRIPTION_WORDS for w in words)
+    )
+
+
+def _translation_bracket(segment: str) -> bool:
+    """``segment`` is ``[...]`` holding a translated title: it starts with a capital, holds two
+    or more words, no digit, no comma and no word of a description (:data:`_DESCRIPTION_WORDS`:
+    ``[Doctoral dissertation]``, ``[Keynote address]``)."""
+    if not (segment.startswith("[") and segment.endswith("]")):
+        return False
+    inner = segment[1:-1].strip()
+    words = _BRACKET_WORD_RE.findall(inner)
+    return (
+        inner[:1].isupper()
+        and len(words) >= 2
+        and "," not in inner
+        and not any(ch.isdigit() for ch in inner)
+        and not any(w.casefold() in _DESCRIPTION_WORDS for w in words)
+    )
+
+
+def _bracket_title_doubt(segment: str) -> bool:
+    """``segment`` is ``[...]`` that may be a translated title but is not read as one by
+    :func:`_translation_bracket` (a digit, a comma, a colon or a word of a description inside:
+    "[25 years of ...]", "[A note on ...]"): two or more words. Where the title ends is then a
+    guess (``numeric.translated_title@2``)."""
+    if not (segment.startswith("[") and segment.endswith("]")):
+        return False
+    inner = segment[1:-1].strip()
+    words = _BRACKET_WORD_RE.findall(inner)
+    return len(words) >= 2
+
+
+def _bracket_start(text: str, span: tuple[int, int]) -> int:
+    """Where the last bracket of the title at ``span`` opens (``span[1]`` when the title does
+    not end with a bracket)."""
+    s, e = span
+    if not text[s:e].endswith("]"):
+        return e
+    i = text.rfind("[", s, e)
+    return e if i < 0 else i
 
 
 def _abbreviated_venue_dot(text: str, pos: int, b: _Boundary) -> bool:
@@ -524,10 +906,17 @@ def _abbreviated_venue_dot(text: str, pos: int, b: _Boundary) -> bool:
     return _WORD_START_RE.match(text, b.rest) is not None
 
 
-def _starts_field(text: str, i: int, *, comma: bool) -> bool:
-    """Can a new field plausibly start at ``i`` (after a boundary)?"""
+def _starts_field(text: str, i: int, *, comma: bool, plain: bool = False, numeric: bool = False) -> bool:
+    """Can a new field plausibly start at ``i`` (after a boundary)? In plain text
+    (:class:`PlainText`) a repository name in lower case (``arXiv``) starts one too, and in a
+    pasted numbered reference (``numeric``) so does a place or publisher left out (``n.p.``,
+    ``s.l.``, ``s.n.``: ``numeric.plain_no_place@1``)."""
     if i >= len(text):
         return False
+    if plain and _REPOSITORY_START_RE.match(text, i) is not None:
+        return True
+    if numeric and _NO_PLACE_START_RE.match(text, i) is not None:
+        return True
     ch = text[i]
     if ch.isdigit() or ch in "“\"‘'«„([":
         return True
@@ -538,7 +927,49 @@ def _starts_field(text: str, i: int, *, comma: bool) -> bool:
     return _CUE_RE.match(text, i) is not None
 
 
-def _boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[_Boundary]:
+#: ``n.p.`` / ``s.l.`` / ``s.n.``: no place or no publisher printed.
+_NO_PLACE_START_RE: Final = re.compile(r"(?:n\.\s?p\.|s\.\s?l\.|s\.\s?n\.)")
+#: Ordinal words of a meeting's number (``The Tenth International Conference``).
+_ORDINAL_WORDS: Final = (
+    r"First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Thirteenth"
+    r"|Fourteenth|Fifteenth|Sixteenth|Seventeenth|Eighteenth|Nineteenth|Twentieth|Thirtieth|Fortieth"
+    r"|(?:Twenty|Thirty|Forty|Fifty|Sixty)[- ]?(?:[Ff]irst|[Ss]econd|[Tt]hird|[Ff]ourth|[Ff]ifth"
+    r"|[Ss]ixth|[Ss]eventh|[Ee]ighth|[Nn]inth)"
+)
+#: `` in `` and then the name of proceedings or a meeting (``Title in Advances in Neural
+#: Information Processing Systems 35``, ``Title in The Tenth International Conference on ...``,
+#: ``Title in Proceedings of ...``): the container starts at ``in`` (PNAS and Science print no
+#: delimiter there; ``numeric.plain_in_meeting@1``).
+_IN_MEETING_RE: Final = re.compile(
+    r"\s+(?=in\s+(?:the\s+)?(?:Proceedings\b|Proc\.\s"
+    r"|Advances\s+in\s+(?:[A-Z][\w’'&-]*\s+){2,}"
+    rf"|(?:The\s+)?(?:(?:{_YEAR}\s+)?\d{{1,3}}(?:st|nd|rd|th)|{_ORDINAL_WORDS}|{_YEAR})\s+"
+    r"(?:[A-Z][\w’'&-]*\s+|(?:on|of|for|and|in)\s+){0,8}?(?:Conference|Workshop|Symposium|Congress|Meeting|Track)\b"
+    rf"|[A-Z][A-Za-z]*[A-Z][A-Za-z]*\s+{_YEAR}\s+[-–—]\s+"
+    r"|(?:IEEE|ACM|IFIP|USENIX|AAAI|International|Annual)\s+"
+    r"(?:[A-Z][\w’'&-]*\s+|(?:on|of|for|and|in)\s+){0,8}?(?:Conference|Workshop|Symposium|Congress)\b))"
+)
+#: A semicolon before a capital: ACS and MDPI end a book title so (``Title; Publisher, 2010.``).
+_SEMI_FIELD_RE: Final = re.compile(r"(?<=\S);(?=\s+[A-Z])")
+#: An HTML character reference that ends at the semicolon (``&amp;``, ``&#39;``).
+_ENTITY_BEFORE_RE: Final = re.compile(r"&#?[0-9A-Za-z]{1,8}$")
+
+
+def _boundaries(
+    text: str,
+    lo: int,
+    hi: int,
+    mode: TitleMode,
+    *,
+    plain: bool = False,
+    numeric: bool = False,
+    author_year: bool = False,
+) -> list[_Boundary]:
+    """Candidate field boundaries in ``text[lo:hi]``. ``numeric``: a pasted reference read with
+    a numbered grammar, where `` in Proceedings ...`` and ``; Capital`` start a field too and a
+    part number or a capital after a digit ends a sentence (see :func:`_is_sentence_dot`).
+    ``author_year``: a pasted reference read with an author-year grammar (its own boundary
+    rules; the two flags never hold together)."""
     found: dict[int, _Boundary] = {}
 
     def skip_ws(i: int) -> int:
@@ -549,12 +980,25 @@ def _boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[_Boundary]
     for m in _SENT_RE.finditer(text, lo, hi):
         i = m.start()
         ch = text[i]
-        if ch == "." and not _is_sentence_dot(text, i, lo):
+        if ch == "." and not _is_sentence_dot(text, i, lo, numeric=numeric):
+            if plain and author_year and _initial_after_lower_word(text, i, lo):
+                # "... microbiome data in R. Briefings in Bioinformatics, 22(4)": a capital
+                # letter after a word in lower case may end the title (a candidate only)
+                rest = skip_ws(i + 1)
+                if _WORD_START_RE.match(text, rest) is not None:
+                    found.setdefault(i, _Boundary(i, rest))
             continue
+        if ch == "." and plain and _plain_non_sentence_dot(text, i, lo):
+            continue
+        if ch == "." and plain and _PART_AFTER_RE.match(text, i + 1) is not None:
+            continue  # "Stochastic gradient descent ... type. Part I: Discrete time analysis"
+
         rest = skip_ws(i + 1)
         if ch == "?" and text.startswith(",", i + 1):
             rest = skip_ws(i + 2)
-        if not _starts_field(text, rest, comma=mode == "comma"):
+        if not _starts_field(
+            text, rest, comma=mode == "comma" or (plain and author_year), plain=plain, numeric=numeric
+        ):
             continue
         end = i + 1 if ch in "?!" else i
         found.setdefault(end, _Boundary(end, rest))
@@ -569,8 +1013,39 @@ def _boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[_Boundary]
             found.setdefault(m.start(), _Boundary(m.start(), skip_ws(m.end())))
     for m in _SEMI_YEAR_RE.finditer(text, lo, hi):
         found.setdefault(m.start(), _Boundary(m.start(), skip_ws(m.end())))
+    if numeric:
+        for m in _SEMI_FIELD_RE.finditer(text, lo, hi):
+            if _ENTITY_BEFORE_RE.search(text, max(lo, m.start() - 9), m.start()) is None:
+                found.setdefault(m.start(), _Boundary(m.start(), skip_ws(m.end())))
+        for m in _IN_MEETING_RE.finditer(text, lo, hi):
+            found.setdefault(m.start(), _Boundary(m.start(), m.end()))
     for m in _DESCR_RE.finditer(text, lo, hi):
+        if plain and _translated_title_last(text, m.end(), hi):
+            continue  # "Reducto idiomático argentino [Santiago Quechua: ...]." (one title)
         found.setdefault(m.start(), _Boundary(m.start(), m.end()))
+    if plain:
+        for m in _PAGE_NOTE_BEFORE_RE.finditer(text, lo, hi):
+            found.setdefault(m.start(), _Boundary(m.start(), m.end()))
+    if plain and author_year:
+        # "Title., in Proceedings ...", "Title., (IEEE)": a full stop that ends a sentence and
+        # is followed by a comma (Frontiers prints the container so) ends the title
+        for m in _STOP_COMMA_RE.finditer(text, lo, hi):
+            i = m.start()
+            if len(_prev_word(text, i, lo).strip(".-")) < 2 or not _is_sentence_dot(text, i, lo):
+                continue  # "Jhin, S. yon ., Hyeong": a stray full stop after a name, not a title end
+            rest = skip_ws(i + 2)
+            if _starts_field(text, rest, comma=True, plain=True):
+                found.setdefault(i, _Boundary(i, rest))
+        # "Title. n.p., 2007.", "Title. n.p.: Publisher, 1995.": "no place" opens the imprint
+        for m in _NO_PLACE_RE.finditer(text, lo, hi):
+            found.setdefault(m.start(), _Boundary(m.start(), m.end()))
+        # "Title (Publication) [PhD thesis]", "Title (2nd ed.). Publisher.": a note in brackets
+        # that describes the work ends the title
+        for m in _AY_NOTE_BEFORE_RE.finditer(text, lo, hi):
+            found.setdefault(m.start(), _Boundary(m.start(), m.end()))
+    if plain and author_year:
+        # a field never ends inside a bracket: "Gelenkstudie (Panel: 2. Welle 1986)"
+        found = {k: b for k, b in found.items() if not _inside_bracket(text, lo, b.title_end)}
     out = sorted(found.values(), key=lambda b: (b.title_end, b.rest))
     # a later boundary must start after the previous one's rest
     clean: list[_Boundary] = []
@@ -579,6 +1054,27 @@ def _boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[_Boundary]
             continue
         clean.append(b)
     return clean
+
+
+def _initial_after_lower_word(text: str, i: int, lo: int) -> bool:
+    """Is the ``.`` at ``i`` after a single capital letter that follows a word in lower case
+    (``data in R.``, ``vitamin D.``), not a name's initial (``John F.``)?"""
+    if i - 2 < lo or not text[i - 1].isupper() or not text[i - 2].isspace():
+        return False
+    j = i - 2
+    while j > lo and text[j - 1].isspace():
+        j -= 1
+    k = j
+    while k > lo and text[k - 1].isalpha():
+        k -= 1
+    word = text[k:j]
+    return len(word) >= 2 and word.islower()
+
+
+def _inside_bracket(text: str, lo: int, i: int) -> bool:
+    """Is offset ``i`` inside a round or square bracket opened in ``text[lo:i]``?"""
+    seg = text[lo:i]
+    return seg.count("(") > seg.count(")") or seg.count("[") > seg.count("]")
 
 
 def body_boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[tuple[int, int]]:
@@ -591,13 +1087,33 @@ def body_boundaries(text: str, lo: int, hi: int, mode: TitleMode) -> list[tuple[
 @dataclass(frozen=True, slots=True)
 class _Anchor:
     index: int  # segment index (1-based: segment k starts at boundary k-1)
-    kind: Literal["cue", "start", "within"]
+    kind: Literal["cue", "start", "within", "closing", "date_only"]
     min_between: int
     max_between: int  # -1: unbounded
 
 
-def _segment_kind(text: str, s: int, e: int) -> tuple[Literal["cue", "start", "within"], int, int] | None:
+#: An article number that opens a locator segment: ``A60 (2013)``, ``e1234, 2019``.
+_ARTICLE_NUMBER_START_RE: Final = re.compile(r"[A-Za-z]\d{1,7}(?=\s*(?:\(|,|;|\.|$))")
+#: A segment that is only a year in brackets: ``(2025)``.
+_YEAR_ONLY_SEGMENT_RE: Final = re.compile(rf"\(\s*{_YEAR}[a-z]?\s*\)\.?")
+#: A segment that opens with the year and then a page note: ``2022. p. 1–5``.
+_YEAR_PAGES_SEGMENT_RE: Final = re.compile(rf"{_YEAR}[a-z]?[.,;:]?\s+(?:pp?\.|S\.)\s*[A-Za-z]?\d")
+
+
+def _segment_kind(
+    text: str, s: int, e: int, *, numeric: bool = False
+) -> tuple[Literal["cue", "start", "within"], int, int] | None:
+    """How the segment ``text[s:e]`` anchors the title (see :class:`_Anchor`). ``numeric``: a
+    pasted reference read with a numbered grammar, where an article number opens a locator
+    segment (``A&A 554, A60 (2013)``) and a year alone in brackets (``Title, (2025).``) may
+    follow the title directly or a container (``numeric.plain_locator_start@1``)."""
     seg = text[s:e]
+    if numeric and _YEAR_ONLY_SEGMENT_RE.fullmatch(seg.strip()) is not None:
+        return "start", 0, -1
+    if numeric and _YEAR_PAGES_SEGMENT_RE.match(seg) is not None:
+        # "Publisher; 2022. p. 1–5": the page note of a chapter or paper after a container and a
+        # publisher, not a journal's locator
+        return "start", 1, -1
     if _CUE_RE.match(seg) is not None:
         if _LINK_CUE_RE.match(seg) is not None:
             # "DOI:", "URL", "Available at": a link may follow the container and the
@@ -605,6 +1121,8 @@ def _segment_kind(text: str, s: int, e: int) -> tuple[Literal["cue", "start", "w
             return "cue", 0, -1
         return "cue", 0, 0
     starts_locator = seg[:1].isdigit() or seg.startswith(("(", "pp.", "p. ", "vol.", "Vol.", "no."))
+    if numeric and _ARTICLE_NUMBER_START_RE.match(seg) is not None:
+        starts_locator = True
     has_locator = _LOCATOR_RE.search(seg) is not None
     has_year = _STRONG_YEAR_RE.search(seg) is not None
     if starts_locator and (has_locator or has_year):
@@ -626,7 +1144,10 @@ class _TitleResult:
     anchor_kind: str | None
 
 
-def _quoted_title(text: str, pos: int, g: StyleGrammar) -> _TitleResult | None:
+def _quoted_title(text: str, pos: int, g: StyleGrammar, *, numeric: bool = False) -> _TitleResult | None:
+    """A title between quotation marks at ``pos``. ``numeric``: a pasted reference read with a
+    numbered grammar, where a closing mark followed by `` in `` and a capital ends the title
+    (``“Title” in Advances in ...``: Science; ``numeric.plain_quoted_in@1``)."""
     opener = text[pos]
     closers = _OPEN_TO_CLOSE.get(opener)
     if closers is None:
@@ -651,7 +1172,12 @@ def _quoted_title(text: str, pos: int, g: StyleGrammar) -> _TitleResult | None:
         if ch in closers:
             nxt = text[i + 1] if i + 1 < len(text) else ""
             after = text[i + 1 :].lstrip()
-            if nxt == ":" or (nxt.isspace() and text[i - 1] not in ",.?!" and after[:1].islower()):
+            if nxt == ":" or (
+                nxt.isspace()
+                and text[i - 1] not in ",.?!"
+                and after[:1].islower()
+                and not (numeric and _IN_CAPITAL_RE.match(after) is not None)
+            ):
                 # '"Hardly there": Orthodox daughters ...' and '“Losers” and “winners”: ...':
                 # a quotation inside the title, which goes on after the closing mark
                 inner = True
@@ -673,25 +1199,105 @@ def _quoted_title(text: str, pos: int, g: StyleGrammar) -> _TitleResult | None:
 
 
 def _title(
-    text: str, pos: int, limit: int, g: StyleGrammar, mode: TitleMode, *, has_authors: bool
+    text: str,
+    pos: int,
+    limit: int,
+    g: StyleGrammar,
+    mode: TitleMode,
+    *,
+    has_authors: bool,
+    plain: PlainText | None = None,
+    date_read: bool = False,
+    authors_closed: bool = True,
 ) -> _TitleResult:
     pos = _strip_span(text, pos, limit)[0]
     if pos >= limit:
         return _TitleResult(None, pos, (), None)
+    numeric = plain is not None and g.family == "numeric"
     if text[pos] in _OPEN_TO_CLOSE:
-        quoted = _quoted_title(text, pos, g)
+        quoted = _quoted_title(text, pos, g, numeric=numeric)
         if quoted is not None:
             return quoted
-    bounds = _boundaries(text, pos, limit, mode)
+    author_year = plain is not None and g.family == "author-year"
+    bounds = _boundaries(
+        text, pos, limit, mode, plain=plain is not None, numeric=numeric, author_year=author_year
+    )
+    closing_tail = False
+    if author_year and plain is not None and not plain.final_stop_optional:
+        # (a list without final stops may run a series into the imprint: "... Notes, Springer,
+        # Cham")
+        tail = _closing_tail(text, bounds[-1].rest if bounds else pos, limit)
+        if tail is not None:
+            # "Title, UCL Press.", "Title, New York: Springer.", "Title (MIT Press).": the last
+            # part ends with an imprint after a comma or in brackets; it starts a field
+            bounds = [*bounds, tail]
+            closing_tail = True
     m = len(bounds)
     seg_start = [pos] + [b.rest for b in bounds]
     seg_end = [b.title_end for b in bounds] + [limit]
     anchor: _Anchor | None = None
+    date_only_guessed = False
     for k in range(1, m + 1):
-        kind = _segment_kind(text, seg_start[k], seg_end[k])
+        if plain is not None and _PAGE_NOTE_SEGMENT_RE.match(text, seg_start[k], seg_end[k]) is not None:
+            # "Title (pp. 1–150). Bielefeld University.": the page note follows the title
+            anchor = _Anchor(k, "cue", 0, 0)
+            break
+        if (
+            author_year
+            and text[: seg_start[k]].rstrip()[-1:] not in (".", "?", "!")
+            and _AY_NOTE_SEGMENT_RE.match(text, seg_start[k], seg_end[k]) is not None
+        ):
+            # "Title (2nd ed.). Publisher.", "Title (Report No. 12). Office.": a note on the
+            # work follows the title directly
+            anchor = _Anchor(k, "cue", 0, 0)
+            break
+        if (
+            plain is not None
+            and not date_read
+            and k == 1
+            and text[bounds[0].title_end] == "."
+            and len(text[seg_start[0] : seg_end[0]].split()) >= 2
+            and _DATE_LED_SEGMENT_RE.match(text, seg_start[k], seg_end[k])
+        ):
+            # "Oksvik. Harbour Lights: Translating Coastal Cinema. 2007.", "Brandl, S. Lenkbarkeit
+            # ... Systeme. 1997, pp. 1–150. Bielefeld University.": after the authors, one part
+            # and then a part that opens with the date: that one part is the title
+            anchor = _Anchor(k, "date_only", 0, 0)
+            # the rule settles the title only after an author list that ended at a strong
+            # delimiter and when the one part read as the title holds no more names
+            # ("Chan, Li -Hua Zhou, and Dan Lee. 2018.", "Moore, T., PeterWalters, B. Grant,
+            # and Qlmnbrown. 2016."): otherwise that part may be the rest of the names, and
+            # the boundary is a guess (never accused, never corrected)
+            date_only_guessed = not authors_closed or _names_ahead(text, seg_start[0], seg_end[0])
+            break
+        kind = _segment_kind(text, seg_start[k], seg_end[k], numeric=numeric)
+        if (
+            kind is not None
+            and kind[0] == "start"
+            and plain is not None
+            and _MEETING_NAME_RE.match(text, seg_start[k], seg_end[k]) is not None
+        ):
+            # "2021 10th Mediterranean Conference on ... (MECO), 1--21", "26th USENIX Security
+            # Symposium, ...": a meeting's name that opens with its year or its number, not a
+            # volume or a date: the container, right after the title
+            kind = ("within", 0, 0)
         if kind is not None:
             anchor = _Anchor(k, kind[0], kind[1], kind[2])
             break
+    if closing_tail and anchor is None:
+        anchor = _Anchor(m, "closing", 0, -1)
+    if plain is not None and anchor is None and m >= 1 and _closing_part(text, seg_start[m], seg_end[m]):
+        # "Title. Hogarth, London.": the last part is an imprint, a school, a repository or a
+        # journal with its volume; the title is a part before it, one reading when only one
+        # part stands before it
+        anchor = _Anchor(m, "closing", 0, -1)
+    if plain is not None and anchor is None and mode == "comma":
+        # "Title. New York, NY: Guilford.", "Title. University of Girona, Spain.": with commas
+        # as field ends the closing part spans several parts; it starts after a full stop
+        for j in range(1, m):
+            if text[bounds[j - 1].title_end] == "." and _closing_part(text, seg_start[j], seg_end[m]):
+                anchor = _Anchor(j, "closing", 0, -1)
+                break
     if anchor is None:
         a, lo_b, hi_b = m + 1, 0, -1
     else:
@@ -707,10 +1313,20 @@ def _title(
         lo_t = hi_t = max(0, min(a - 1, m))
         fallback = True
     choices = list(range(lo_t, hi_t + 1))
+    if numeric:
+        semi = next((k for k in range(min(lo_t, m)) if text[bounds[k].title_end] == ";"), None)
+        if semi is not None:
+            # "Title; Series; Publisher, 1987" (ACS, MDPI): a semicolon ends the title in a
+            # numbered list, but the anchor wants the title to run past it: both readings
+            # stay (LOW); ``numeric.plain_semicolon_end@1``
+            choices = list(range(semi, hi_t + 1))
 
     def title_span(t: int) -> tuple[int, int]:
         end = bounds[t].title_end if t < m else limit
-        return _strip_span(text, pos, end, " \t\n\r,;:")
+        s, e = _strip_span(text, pos, end, " \t\n\r,;:")
+        if plain is not None and text[s:e].endswith("]."):
+            e -= 1  # "Title [Translated title]." (:func:`_translated_title_last`): not the stop
+        return s, e
 
     spans = [title_span(t) for t in choices]
     spans = [sp for sp in spans if sp[1] > sp[0]]
@@ -719,7 +1335,48 @@ def _title(
     confidence = Confidence.HIGH
     alternatives: list[Alternative] = []
     t0 = choices[0]
-    if len(spans) > 1:
+    translated = False
+    if plain is not None and len(spans) == 1:
+        b = _bracket_start(text, spans[0])
+        if (
+            spans[0][0] < b < spans[0][1]
+            and _translation_bracket(text[b : spans[0][1]])
+            and not _translated_title_last(text, b, limit)
+        ):
+            # "Qualité du sommeil [Sleep quality among nurses]. Journal ...": APA prints the
+            # translation of a title in brackets after it; it is not part of the title
+            # (``numeric.translated_title@1``), and where the title ends is a guess
+            spans = [_strip_span(text, spans[0][0], b)]
+            translated = spans[0][1] > spans[0][0]
+            if not translated:
+                return _TitleResult(None, pos, (), None)
+    if translated:
+        reasons.append("title_boundary_guessed")
+    elif date_only_guessed and len(spans) == 1:
+        reasons.append("title_boundary_guessed")
+        if author_year:
+            # an author-year reading: the part may be the rest of the names
+            # ("Lutz, M.F.M., Yonggoo Heo & Xiao-Yu Guo. 2018."); not read as the title
+            confidence = Confidence.MEDIUM
+    elif (
+        plain is not None
+        and len(spans) == 1
+        and _translated_title_last(text, _bracket_start(text, spans[0]), limit)
+    ):
+        # the title holds a bracket read as its translation: a guess, so the reference is
+        # never accused or corrected on it (an identity-unreliable reason)
+        reasons.append("title_boundary_guessed")
+    elif (
+        plain is not None
+        and len(spans) == 1
+        and spans[0][0] < _bracket_start(text, spans[0]) < spans[0][1]
+        and _bracket_title_doubt(text[_bracket_start(text, spans[0]) : spans[0][1]])
+    ):
+        # a bracket at the end of the title that may be its translation: the title is held
+        # below HIGH and never compared (``numeric.translated_title@2``)
+        confidence = Confidence.MEDIUM
+        reasons.append("title_boundary_guessed")
+    elif len(spans) > 1:
         confidence = Confidence.LOW
         reasons.append("field_boundary_ambiguous")
         for sp in spans[1:]:
@@ -728,7 +1385,16 @@ def _title(
     elif fallback:
         confidence = Confidence.MEDIUM
         reasons.append("missing_expected_delimiter")
-    elif t0 == m and anchor is None and not text[:limit].rstrip().endswith((".", "?", "!")):
+    elif (
+        t0 == m
+        and anchor is None
+        and not text[:limit].rstrip().endswith((".", "?", "!"))
+        and not (
+            plain is not None
+            and plain.final_stop_optional
+            and _IMPRINT_TAIL_RE.search(text, spans[0][0], spans[0][1]) is None
+        )
+    ):
         confidence = Confidence.MEDIUM
         reasons.append("title_boundary_guessed")
     elif anchor is not None and any(
@@ -745,6 +1411,18 @@ def _title(
         if first[1] > first[0]:
             reading = " ".join(text[first[0] : first[1]].split())
             alternatives.append(Alternative(reading=reading, field_assignments={"title": reading}))
+    if (
+        author_year
+        and confidence == Confidence.HIGH
+        and t0 == m
+        and anchor is None
+        and len(spans) == 1
+        and _runs_on(text, spans[0][0], spans[0][1])
+    ):
+        # the title runs to the end of the reference and holds what a title rarely holds there:
+        # an imprint after a comma, a locator, a year, a container cue or a closing bracket
+        confidence = Confidence.MEDIUM
+        reasons.append("title_boundary_guessed")
     if not has_authors and m >= 1:
         # without an author block the first segment may be a corporate author and the
         # second one the title
@@ -767,16 +1445,110 @@ def _title(
     return _TitleResult(fld, rest, between, anchor.kind if anchor is not None else None)
 
 
+#: Text before a year that makes it part of a date with a day (``August 16-18, 2017``,
+#: ``16-18 August 2017``), of a meeting's name (group ``word``: ``USENIX Security 2017``,
+#: ``FUZZ 2003``) or of a place note in brackets (``(Baltimore, Md. : 1950)``).
+_YEAR_IN_NAME_BEFORE_RE: Final = re.compile(
+    rf"(?:{_MONTH_WORD_RE.pattern}\s*\d{{1,2}}(?:\s*[–-]\s*\d{{1,2}})?,?"
+    rf"|\d{{1,2}}(?:\s*[–-]\s*\d{{1,2}})?\s+{_MONTH_WORD_RE.pattern}"
+    r"|(?<![\w.])(?P<word>[A-Z][A-Za-z&]*)\s"
+    r"|\([^()]{1,60}[A-Za-z][^()]{0,60}:)\s*$"
+)
+#: Words right before a year that make it the work's own date, not part of a name: a month or
+#: a season (``April 2017``, ``Winter 2008``) or a publisher (``MIT Press 2017``).
+_OWN_DATE_WORDS: Final = frozenset(
+    {
+        "autumn",
+        "fall",
+        "spring",
+        "summer",
+        "winter",
+        "press",
+        "publisher",
+        "publishers",
+        "publishing",
+        "publications",
+        "books",
+        "verlag",
+        "editions",
+        "edition",
+        "ed",
+        "copyright",
+        "published",
+        "reprinted",
+        "originally",
+        "in",
+        "and",
+        "the",
+        "of",
+        "or",
+        "from",
+        "since",
+        "until",
+    }
+)
+
+
+def _year_in_name(text: str, start: int, end: int) -> Literal["date", "name", "place"] | None:
+    """Is the year at ``text[start:end]`` part of a meeting's date (``"date"``) or name
+    (``"name"``) or of a place note (``"place"``) (:data:`_YEAR_IN_NAME_BEFORE_RE`), not printed
+    on its own (``None``)? A year in brackets alone (``(2017)``) is on its own; so is a year after
+    a month, a season or a publisher (:data:`_OWN_DATE_WORDS`)."""
+    if start > 0 and text[start - 1] == "(" and text[end : end + 1] == ")":
+        return None
+    before = text[max(0, start - 130) : start]
+    m = _YEAR_IN_NAME_BEFORE_RE.search(before)
+    if m is None or m.end() != len(before):
+        return None
+    if m.group(0)[:1] == "(":
+        return "place" if text[end : end + 1] == ")" else None
+    word = m.group("word")
+    if word is not None:
+        if word.casefold() in _OWN_DATE_WORDS or _MONTH_WORD_RE.fullmatch(word) is not None:
+            return None
+        return "name"
+    return "date"
+
+
 def _late_year(
-    text: str, lo: int, hi: int, protected: Sequence[tuple[int, int]], g: StyleGrammar
+    text: str,
+    lo: int,
+    hi: int,
+    protected: Sequence[tuple[int, int]],
+    g: StyleGrammar,
+    *,
+    plain: bool = False,
 ) -> tuple[ParsedField | None, str | None]:
     strong: list[tuple[int, int, str, str | None]] = []
-    for m in _STRONG_YEAR_RE.finditer(text, lo, hi):
+    name_doubt = False
+    start = lo
+    if plain:
+        # the rest may start right at the year ("Title. 2007."): let the strong form see the
+        # space and full stop before it
+        while start > 0 and lo - start < 3 and (text[start - 1].isspace() or text[start - 1] == "."):
+            start -= 1
+    for m in _STRONG_YEAR_RE.finditer(text, start, hi):
         for grp, sgrp in (("a", "sa"), ("b", "sb"), ("c", "sc")):
             if m.group(grp) is not None:
                 span = m.span(grp)
                 if not _overlaps(span, protected):
                     strong.append((span[0], span[1], m.group(grp), m.group(sgrp)))
+    if plain:
+        # a year that is part of a meeting's name or date, or of a journal's place note, is
+        # not the date of the work when another year is printed on its own
+        kinds = [_year_in_name(text, c[0], c[1]) for c in strong]
+        own = [c for c, k in zip(strong, kinds, strict=True) if k is None]
+        if own and len(own) < len(strong):
+            kept = {c[2] for c in own}
+            dated = {c[2] for c, k in zip(strong, kinds, strict=True) if k in ("date", "place")}
+            # a year dropped only as part of a meeting's name ("Proc. FUZZ 2003, ..., 2004") is a
+            # guess: when it differs from the year kept and no meeting date confirms it, the
+            # year is not settled
+            name_doubt = any(
+                k == "name" and c[2] not in kept and c[2] not in dated
+                for c, k in zip(strong, kinds, strict=True)
+            )
+            strong = own
     weak: list[tuple[int, int, str, str | None]] = []
     if not strong:
         for m in _YEAR_ANY_RE.finditer(text, lo, hi):
@@ -797,6 +1569,9 @@ def _late_year(
         conf = Confidence.LOW
         reasons.append("year_ambiguous")
         alternatives = [Alternative(reading=v) for v in values[1:]]
+    if name_doubt and conf.rank > Confidence.MEDIUM.rank:
+        conf = Confidence.MEDIUM
+        reasons.append("year_ambiguous")
     if chosen[3]:
         reasons.append("year_suffix_letter")
     fld = _field("year", text, (chosen[0], chosen[1]), g.rule(rule), conf, reasons, alternatives)
@@ -818,6 +1593,15 @@ def _locators(
     for rx, structured in _LOCATOR_PATTERNS:
         for m in rx.finditer(text, lo, hi):
             if _overlaps(m.span(), protected):
+                continue
+            if (
+                rx is _VOLUME_BEFORE_PAGE_CUE_RE
+                and m.group("n") is None
+                and not text[: m.start("v")].rstrip().endswith(",")
+            ):
+                # "In Advances in Neural Information Processing Systems 30, pages 1-9": a number
+                # after a space with no issue may belong to the venue's name; only "Venue, 12,
+                # pp." or "Venue 78 (6), S." splits the volume off
                 continue
             groups = {
                 k: v
@@ -842,7 +1626,9 @@ def _locators(
                         # or in "Journal, 2012(6):41"
                         continue
                     conf = Confidence.HIGH if structured else Confidence.MEDIUM
-                    reasons = () if structured else ("field_from_fallback_rule",)
+                    reasons: tuple[str, ...] = () if structured else ("field_from_fallback_rule",)
+                    if rx is _PHYSICS_LOCATOR_RE and name == "pages":
+                        conf, reasons = Confidence.MEDIUM, ("locator_role_uncertain",)
                     rule = "locator" if structured else "locator_bare"
                     value = None
                     if rx is _GROUPED_PAGES_RE:
@@ -854,6 +1640,21 @@ def _locators(
                     if f.span is not None:
                         used.append(f.span)
                 break
+    for name in ("volume", "number"):
+        lf = found.get(name)
+        if lf is None or lf.span is None or lf.confidence.rank <= Confidence.MEDIUM.rank:
+            continue
+        if _JOINT_BEFORE_RE.search(text[max(lo, lf.span[0] - 8) : lf.span[0]]) or _JOINT_AFTER_RE.match(
+            text, lf.span[1], hi
+        ):
+            # "613-614", "187-188:31-51", "7&8": a joint volume or issue of which one number
+            # was read; the value is not certain (``numeric.joint_locator@1``)
+            found[name] = replace(
+                lf,
+                uncertainty=make_uncertainty(
+                    Confidence.MEDIUM, (*lf.uncertainty.reasons, "field_boundary_ambiguous")
+                ),
+            )
     pages = found.get("pages")
     if pages is not None and pages.span is not None:
         tail = _ARTICLE_PAGES_RE.match(text, pages.span[1], hi)
@@ -887,7 +1688,22 @@ def _container(
             s, e = _strip_span(text, s, min(inside), " \t\n\r.,;:(")
         if e > s:
             name = "journal" if has_volume or len(title.between) == 1 else "booktitle"
-            out.append(_field(name, text, (s, e), g.rule("container_segment")))
+            serial = any(f.name in ("volume", "number") for f in locators)
+            if not serial and _SEMI_YEAR_AFTER_RE.match(text, e) is not None:
+                # "Title. Northfield Press; 2018. p. 1-18." (Vancouver): a name followed by
+                # "; year" with no volume or issue is where a publisher stands
+                out.append(
+                    _field(
+                        name,
+                        text,
+                        (s, e),
+                        g.rule("container_segment"),
+                        Confidence.MEDIUM,
+                        ("container_role_uncertain",),
+                    )
+                )
+            else:
+                out.append(_field(name, text, (s, e), g.rule("container_segment")))
         return out
     if title.anchor_kind not in ("cue", "within", "quoted"):
         return out
@@ -958,12 +1774,50 @@ def _container(
     name = "journal" if cue is None or in_journal else "booktitle"
     conf = Confidence.HIGH if end != hi or e - s > 0 else Confidence.MEDIUM
     reasons: tuple[str, ...] = ()
+    tail_doubt = False
+    dated = _MEETING_DATE_TAIL_RE.search(text, s, e)
+    if dated is not None and dated.start() > s:
+        # "Proc. ... (ICCS), Kyoto, Japan, Jun. 5-8": the meeting's date (and its place before
+        # it) is not part of the proceedings' name; where the place starts is not marked
+        e = _strip_span(text, s, dated.start(), " \t\n\r.,;:(")[1]
+        tail_doubt = True
+    year_tail = _PAREN_YEAR_TAIL_RE.search(text, s, e)
+    if year_tail is not None and year_tail.start() > s:
+        # "Journal Name (2015)." (ACM for an article with no volume yet), "Biochemia Medica
+        # (2016)": a year in brackets ends the venue; it is the date, not part of the name
+        # (``numeric.venue_year_tail@1``)
+        e = _strip_span(text, s, year_tail.start(), " \t\n\r.,;:(")[1]
+    cue_tail = _LOCATOR_CUE_TAIL_RE.search(text, s, e)
+    if cue_tail is not None and cue_tail.start() > s:
+        # "In: Proc. of ICML. pp 63-72" (Springer), "Journal of X, vol": the page or volume
+        # cue of the locator that follows is not part of the venue (``numeric.venue_cue_tail@1``)
+        e = _strip_span(text, s, cue_tail.start(), " \t\n\r.,;:(")[1]
+    loc_tail = _VENUE_LOCATOR_TAIL_RE.search(text, s, e)
+    if loc_tail is not None and not (
+        cue is not None and re.fullmatch(r"\s\d{1,5}[A-Za-z]?\s*", loc_tail.group()) is not None
+    ):
+        # "Physical Review D, 89(9)": a volume and an issue left at the end of the venue; the
+        # locator grammar did not take them, so the venue's end is not certain
+        tail_doubt = True
     if end == hi:
         conf, reasons = Confidence.MEDIUM, ("field_from_fallback_rule",)
     elif cue is None and not locators:
         # "Title. TPAMI, 2015." / "Title. University College London, 2017.": without a volume,
         # an issue or pages, the name after the title may be a journal, a publisher or a school
         conf, reasons = Confidence.MEDIUM, ("container_role_uncertain",)
+    elif cue is None and not serial and _SEMI_YEAR_AFTER_RE.match(text, e) is not None:
+        # "Title. Northfield Press; 2018. p. 1-18." (Vancouver): a name followed by "; year"
+        # with no volume or issue is where a publisher stands; a journal prints "Name. 2018;5(2)"
+        conf, reasons = Confidence.MEDIUM, ("container_role_uncertain",)
+    elif cue is not None and _EMPTY_CONTAINER_RE.match(text, cue.end()) is not None:
+        # "Title, in: . Northfield Press, pp. 1-18." (Elsevier Harvard with an empty book or
+        # proceedings title): what follows the empty slot is the publisher, or a venue
+        conf, reasons = Confidence.MEDIUM, ("container_role_uncertain",)
+    if tail_doubt and "container_role_uncertain" not in reasons:
+        # a field reason: the venue is not the basis of a mismatch or a change, the rest of the
+        # reference is judged on its own fields
+        conf = Confidence.MEDIUM if conf.rank > Confidence.MEDIUM.rank else conf
+        reasons = (*reasons, "container_role_uncertain")
     if cue is not None:
         cut = _imprint_tail(text, s, e)
         if cut is not None:
@@ -977,6 +1831,56 @@ def _container(
         _field(name, text, (s, e), g.rule("container_in" if cue else "container_locator"), conf, reasons)
     )
     return out
+
+
+#: A back-reference or citation note copied with a reference: ``(cited on pp. 12, 45)``,
+#: ``(cited in p. 3)``, ``← p. 18``, ``↑ 12, 45``, ``Cited by 12``.
+_BACKREF_TAIL_RE: Final = re.compile(
+    r"\(\s*(?:cited|quoted|referred\s+to)\s+(?:on|in)\s+(?:pp?\.|pages?)[^()]{0,60}\)"
+    r"|(?:\bcited|\bquoted)\s+on\s+(?:pp?\.|pages?)\s*[0-9][0-9,\s–—-]*"
+    r"|[←↩↑]\s*(?:pp?\.\s*)?[0-9][0-9,\s–—-]*"
+    r"|\bCited\s+by\s+[0-9]+",
+    re.IGNORECASE,
+)
+#: An access date: ``Accessed 5 May 2024``, ``Retrieved March 3, 2020``, ``(accessed Jan. 5,
+#: 2024)``, ``[cited 2024 May 5]``, ``Viewed 12 June 2019``.
+_ACCESS_DATE_RE: Final = re.compile(
+    rf"(?:\b(?:[Aa]ccessed|[Rr]etrieved|[Vv]iewed|[Cc]onsulted)(?:\s+on)?:?|\[\s*[Cc]ited)"
+    rf"[^;()\[\]]{{0,30}}?(?<![0-9]){_YEAR}(?![0-9])(?:\s+[A-Z][a-z]{{2,8}}\.?\s+[0-9]{{1,2}})?\]?"
+)
+#: ``; 2018`` right after a name (Vancouver prints a publisher this way).
+_SEMI_YEAR_AFTER_RE: Final = re.compile(rf"\s*;\s*{_YEAR}\b")
+#: An empty container slot after ``in:`` (``in: . Publisher``, ``in: , Publisher``).
+_EMPTY_CONTAINER_RE: Final = re.compile(r"\s*[.,;]")
+#: A meeting's date at the end of a proceedings name: ``, Jun. 5-8``, ``, 12-14 May``,
+#: ``, September 3``.
+_MEETING_DATE_TAIL_RE: Final = re.compile(
+    rf"(?:,\s*{_MONTH_WORD_RE.pattern}\s*\d{{1,2}}(?:\s*[–—-]{{1,2}}\s*\d{{1,2}})?"
+    rf"|,\s*\d{{1,2}}(?:\s*[–—-]{{1,2}}\s*\d{{1,2}})?\s+{_MONTH_WORD_RE.pattern})\s*[.,]?\s*$"
+)
+#: A volume, with or without an issue, at the end of a venue: ``Journal, 89(9)``, ``Journal 12``.
+#: A page or volume cue left at the end of a venue: ``Venue. pp``, ``Journal, vol``.
+_LOCATOR_CUE_TAIL_RE: Final = re.compile(r"[.,]?\s+(?:pp|vol)\.?\s*$")
+#: A year alone in brackets at the end of a venue (``Journal Name (2015)``).
+_PAREN_YEAR_TAIL_RE: Final = re.compile(r"\s\(\s*(?:1[5-9]|20)\d\d[a-z]?\s*\)\s*$")
+_VENUE_LOCATOR_TAIL_RE: Final = re.compile(
+    # "Physical Review D, 89(9)", "Chemosphere 166, (2017)" (ACM with no issue), "Journal, (49)"
+    r"(?:(?:,\s*|\s)\d{1,5}[A-Za-z]?\s*,?\s*(?:\([^()]{1,14}\))?"
+    r"|,\s*\(\d{1,5}\)"
+    # "Total Environment 613–" (a joint volume cut at its dash), "Letters A 377, nos", "24, no. none"
+    r"|\s\d{1,5}\s*[–—-]"
+    # "Computation 12, 7&" (a joint issue cut at its joining mark)
+    r"|(?:,\s*|\s)\d{1,5}(?:\s*,\s*\d{1,5})?\s*[–—&/-]"
+    r"|(?:,\s*|\s)\d{1,5}\s*,\s*nos?\.?(?:\s+\w+)?"
+    # "Journal of Studies, s8-I" (a series number)
+    r"|,\s*s\d{1,3}-[IVXLC\d]{1,6}"
+    r")\s*$"
+)
+
+
+#: A joint volume or issue around the number read: ``613–[614]``, ``[7]&8``, ``[2]/3``.
+_JOINT_BEFORE_RE: Final = re.compile(r"(?<![\d.:])\d{1,5}\s*[–—&/-]\s*$")
+_JOINT_AFTER_RE: Final = re.compile(r"\s*[–—&/-]\s*\d{1,5}(?![\d.:])(?!\s*[–—-])")
 
 
 #: The rest of an ``article:page–article:page`` range after its first article number.
@@ -1064,6 +1968,190 @@ def _degree_or_report(text: str, s: int, e: int) -> bool:
     return _TECHREP_RE.search(seg) is not None
 
 
+# -- plain text: the part that closes a reference (PlainText) -----------------------------------
+
+_REPOSITORY_NAMES: Final = (
+    r"arXiv|bioRxiv|medRxiv|chemRxiv|ChemRxiv|PsyArXiv|SocArXiv|TechRxiv|EarthArXiv|engrXiv"
+    r"|SSRN|Zenodo|figshare|Figshare|OSF(?:\s+Preprints)?|Research\s+Square|Preprints\.org"
+)
+#: A repository name that starts a field after a full stop (``... Networks. arXiv; 2013.``).
+_REPOSITORY_START_RE: Final = re.compile(rf"(?:{_REPOSITORY_NAMES})(?=[\s.,;:]|$)")
+#: A page note printed after a title: ``(pp. 1–150)``, ``(p. 132)``.
+_PAGE_NOTE = r"\(\s*pp?\.\s*[A-Za-z]?\d+(?:\s*[–—-]{1,2}\s*[A-Za-z]?\d+)?\s*\)"
+_PAGE_NOTE_BEFORE_RE: Final = re.compile(rf"\s+(?={_PAGE_NOTE})")
+_PAGE_NOTE_SEGMENT_RE: Final = re.compile(rf"{_PAGE_NOTE}")
+#: Publishers printed by a short name alone (``Hogarth``, ``Guilford``), which no other rule
+#: knows as a publisher.
+_PUBLISHER_SHORT_NAMES: Final = (
+    r"Hogarth|Guilford|Guiford|Sage|SAGE|Penguin|Norton|Macmillan|Palgrave(?:\s+Macmillan)?|Blackwell"
+    r"|Wiley-Blackwell|Erlbaum|Lawrence\s+Erlbaum(?:\s+Associates)?|Jossey-Bass|Plenum|Freeman|Harper"
+    r"|HarperCollins|Knopf|Vintage|Bloomsbury|Polity|Verso|Brill|Benjamins|John\s+Benjamins|Mouton"
+    r"|Hogrefe|Thieme|Karger|Lippincott|Mosby|Saunders|Humana|Cengage|Sinauer|Garland|Ashgate"
+    r"|Earthscan|Basic\s+Books|Free\s+Press|Edward\s+Elgar|Psychology\s+Press|Little,\s+Brown"
+    r"|O[’']Reilly(?:\s+Media)?|Apress|Packt|Manning|No\s+Starch|Pragmatic\s+Bookshelf|RFC\s+Editor"
+)
+#: An imprint: a publisher, a school or an archive, then up to two places
+#: (``Hogarth, London``, ``Guilford, New York, NY``, ``University of Girona, Spain``).
+_CLOSING_IMPRINT_RE: Final = re.compile(
+    r"(?:"
+    rf"(?:{_PUBLISHER_SHORT_NAMES})"
+    # a school: "Bielefeld University", "University of Paris-Saclay", "Darmstadt University
+    # of Technology", "IMT Atlantique"-like names are not known and stay ambiguous
+    r"|(?:[A-Z][\w'’.-]*\s+){0,3}(?:University|Universität|Université|Universidad|Universidade"
+    r"|Università|Universiteit|Polytechnic|Institute\s+of\s+Technology)"
+    r"(?:\s+(?:of|de|di|del|für|des)(?:\s+[A-Z][\w'’.-]*){1,3})?"
+    # an archive or an organisation that publishes ("GESIS Data Archive", "National Institute
+    # of Standards and Technology")
+    r"|(?:[A-Z][\w'’.-]*\s+){0,3}(?:Data\s+Archive|Archive|Institute|Agency|Office|Foundation)"
+    r"(?:\s+(?:of|for)(?:\s+(?:and|&|the)?\s*[A-Z][\w'’.-]*){1,5})?"
+    r")"
+    r"(?:,\s*(?:[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’.-]*){0,2}|[A-Z]{2,3})){0,2}"
+)
+#: Places of publication printed before a publisher (``London: Hogarth``, ``New York, NY:
+#: Guilford``): a known city, optionally with a state or country code.
+_CLOSING_PLACES: Final = (
+    r"Amsterdam|Ann\s+Arbor|Baltimore|Barcelona|Basel|Beijing|Berkeley|Berlin|Bern|Bologna|Boston"
+    r"|Boca\s+Raton|Bristol|Brussels|Cambridge|Cham|Chicago|Chichester|Cologne|Copenhagen|Dordrecht"
+    r"|Edinburgh|Florence|Frankfurt(?:\s+am\s+Main)?|Geneva|Göttingen|Hamburg|Heidelberg|Hillsdale"
+    r"|Hoboken|Leiden|Leipzig|Lisbon|London|Los\s+Angeles|Madrid|Mahwah|Malden|Manchester|Milan"
+    r"|Milton\s+Park|Montreal|Moscow|Munich|München|New\s+Brunswick|New\s+Delhi|New\s+Haven|New\s+York"
+    r"|Newbury\s+Park|Norwood|Oxford|Paris|Philadelphia|Princeton|Rome|San\s+Diego|San\s+Francisco"
+    r"|Sebastopol|Singapore|Stanford|Stockholm|Stuttgart|Sydney|Thousand\s+Oaks|Tokyo|Toronto"
+    r"|Upper\s+Saddle\s+River|Utrecht|Vienna|Warsaw|Warszawa|Washington(?:,?\s+D\.?C\.?)?|Wiesbaden"
+    r"|Zurich|Zürich"
+)
+#: ``Place: Publisher`` with a known place and a publisher in capitalised words
+#: (``London: Hogarth``, ``New York, NY: Guilford Press``); a subtitle such as ``Part I:
+#: Discrete time analysis`` is not an imprint.
+_CLOSING_PLACE_PUBLISHER_RE: Final = re.compile(
+    rf"(?:{_CLOSING_PLACES})(?:,\s*(?:[A-Z]{{2,3}}|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?))?\s*:\s*"
+    r"[A-Z][\w'’.&-]*(?:\s+(?:[A-Z][\w'’.&-]*|&|and|of|for|the)){0,6}"
+)
+#: A repository alone (``arXiv``, ``arXiv preprint``).
+_CLOSING_REPOSITORY_RE: Final = re.compile(rf"(?:{_REPOSITORY_NAMES})(?:\s+preprint)?")
+#: A journal printed with its volume only (``First Monday 2``, ``Proceedings of the National
+#: Academy of Sciences 110:``, ``The Lancet Global Health 7``, ``First Monday, 2(8)``): two or
+#: more words, then a number; not a part of a work (``Part 2``, ``Chapter 3``).
+_CLOSING_JOURNAL_RE: Final = re.compile(
+    r"(?!(?:Part|Chapter|Volume|Vol|Book|Section|Episode|Series|Edition|No|Number|Phase|Step|Stage|Level)\b)"
+    r"[A-Z][\w'’&-]*(?:\s+(?:[A-Z][\w'’&-]*|of|and|the|for|in|on|&)){1,9},?\s+\d{1,4}(?:\s*\(\d{1,4}\))?"
+    r"(?::|,\s*[A-Za-z]?\d{1,7})?"
+)
+
+
+def _closing_part(text: str, s: int, e: int) -> bool:
+    """Is ``text[s:e]``, the last part of a reference, a part no title ends with: an imprint, a
+    school, an archive, a repository or a journal with its volume only (:class:`PlainText`)?"""
+    s, e = _strip_span(text, s, e)
+    if e <= s:
+        return False
+    if _imprint_only(text, s, e):
+        return True
+    return any(
+        rx.fullmatch(text, s, e) is not None
+        for rx in (
+            _CLOSING_PLACE_PUBLISHER_RE,
+            _CLOSING_IMPRINT_RE,
+            _CLOSING_REPOSITORY_RE,
+            _CLOSING_JOURNAL_RE,
+        )
+    )
+
+
+#: Inside a title read to the end of an author-year reference: a comma and an imprint word
+#: (``, MIT Press``, ``, Springer``, ``, Cambridge: ...``), a ``Place:`` group, a container cue
+#: after a comma (``, in Proceedings``, ``, In: ...``) or a closing bracket of capitalised words.
+#: :func:`_runs_on` also counts a cue after any comma (``, PhD thesis``), a last part of
+#: capitalised words alone (``, IEEE Expert``), a locator and a year.
+_RUN_ON_RE: Final = re.compile(
+    r",\s+(?:[A-Z][\w'’.&-]*\s+){0,4}(?i:press|publishers?|publishing|verlag|editor|archive|institute"
+    r"|university|universit[äéà]|springer|elsevier|wiley|routledge|pearson|scientific|academic|books)\b"
+    r"|,\s+(?:[Ii]n:?\s|[A-Z][\w'’.-]+(?:\s+[A-Z][\w'’.-]+)?\s*:\s+[A-Z])"
+    r"|\([A-Z][\w'’.&-]*(?:\s+[\w'’.&-]+)+\)[.\s]*$"
+)
+
+
+#: A last part after a comma of one to four capitalised words and nothing else (``Title, IEEE
+#: Expert.``): a venue or a publisher more often than the end of a title.
+_CAPITALISED_LAST_PART_RE: Final = re.compile(r",\s+[A-Z][\w'’&.-]*(?:\s+[A-Z][\w'’&.-]*){0,3}\s*[.?!]?\s*$")
+
+
+def _runs_on(text: str, s: int, e: int) -> bool:
+    """Does the title ``text[s:e]``, read to the end of an author-year reference, hold a sign
+    that it ran on into the next field (:data:`_RUN_ON_RE`, a locator or a year)?"""
+    seg = text[s:e]
+    if _RUN_ON_RE.search(seg) is not None or _CAPITALISED_LAST_PART_RE.search(seg) is not None:
+        return True
+    if any(_CUE_RE.match(seg, m.end()) is not None for m in re.finditer(r",\s+", seg)):
+        return True  # "Title, PhD thesis.", "Title, In: ..."
+    return _LOCATOR_RE.search(seg) is not None or _STRONG_YEAR_RE.search(seg) is not None
+
+
+#: A comma or an opening bracket inside the last part of an author-year reference, then a
+#: capital (where an imprint may start).
+_TAIL_START_RE: Final = re.compile(r",\s+(?=[A-Z])|\s+\((?=[A-Z][^()]*\)[.\s]*$)")
+
+
+#: The end of a title with two or more capitalised words after a lower-case word.
+_SERIES_RUN_RE: Final = re.compile(r"\b[a-z][\w'’-]*\s+[A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)+\s*$")
+
+
+def _closing_tail(text: str, s: int, e: int) -> _Boundary | None:
+    """In the last part ``text[s:e]`` of an author-year reference read as plain text: the
+    boundary before a closing imprint printed after a comma or in brackets (``Title, UCL
+    Press.``, ``Title, Cambridge: Cambridge University Press.``, ``Title (MIT Press).``), when
+    exactly one place in the part starts one (:func:`_closing_part`). Several such places give
+    no boundary (the title would be a guess), and so does a capitalised part right before it."""
+    found: list[_Boundary] = []
+    stripped = text[s:e].rstrip(" .")
+    end = s + len(stripped)
+    for m in _TAIL_START_RE.finditer(text, s, end):
+        rest = m.end()
+        stop = end - 1 if m.group(0).lstrip().startswith("(") else end
+        if stop <= rest or rest - s < 3:
+            continue
+        if _closing_imprint(text, rest, stop):
+            found.append(_Boundary(m.start(), m.end() - (1 if m.group(0).lstrip().startswith("(") else 0)))
+    if len(found) != 1:
+        return None
+    # A capitalised part just before it (``Title, Cambridge, Cambridge University Press.``) may
+    # be a place printed after a comma: the title would end there or not, so no boundary.
+    if _CAPITALISED_LAST_PART_RE.search(text[s : found[0].title_end]) is not None:
+        return None
+    # capitalised words after a lower-case word at the end (``... river channels Earth Surface
+    # Notes, Springer``) may be a series printed without a stop: no boundary either
+    if _SERIES_RUN_RE.search(text, max(s, found[0].title_end - 200), found[0].title_end) is not None:
+        return None
+    return found[0]
+
+
+def _closing_imprint(text: str, s: int, e: int) -> bool:
+    """Is ``text[s:e]`` an imprint, a school, an archive or a repository (:func:`_closing_part`
+    without the journal with its volume)?"""
+    s, e = _strip_span(text, s, e)
+    if e <= s:
+        return False
+    if _imprint_only(text, s, e):
+        return True
+    return any(
+        rx.fullmatch(text, s, e) is not None
+        for rx in (
+            _CLOSING_PLACE_PUBLISHER_RE,
+            _CLOSING_IMPRINT_RE,
+            _CLOSING_REPOSITORY_RE,
+            _DATA_REPOSITORY_RE,
+        )
+    )
+
+
+#: Data repositories and archives printed as the publisher of a dataset (``PANGAEA``,
+#: ``Dryad``, ``Harvard Dataverse``).
+_DATA_REPOSITORY_RE: Final = re.compile(
+    r"PANGAEA|Dryad(?:\s+Digital\s+Repository)?|(?:Harvard\s+)?Dataverse|Mendeley\s+Data|ICPSR|GitHub"
+    r"|Software\s+Heritage|Zenodo|figshare|Figshare|OSF"
+)
+
+
 #: A field label that a reference manager prints before a colon (``Event-place: ...``).
 _FIELD_LABEL_RE: Final = re.compile(r"(?i)(?:event[- ]?)?(?:place|location|venue|date)")
 
@@ -1071,6 +2159,10 @@ _FIELD_LABEL_RE: Final = re.compile(r"(?i)(?:event[- ]?)?(?:place|location|venue
 def _publisher(
     text: str, lo: int, hi: int, protected: Sequence[tuple[int, int]], g: StyleGrammar
 ) -> list[ParsedField]:
+    if text.find(":", lo, hi) < 0:
+        # no "Place: Publisher" without a colon (and the address group would be tried from
+        # every capital to the end of the segment: quadratic in the length of a reference)
+        return []
     for m in _PUBLISHER_RE.finditer(text, lo, hi):
         if _overlaps(m.span(), protected):
             continue
@@ -1132,6 +2224,11 @@ def _after_authors_date(
         if m is None:
             continue
         reasons = ["year_suffix_letter"] if m.group("s") else []
+        tail_from = m.end("s") if m.group("s") else m.end("y")
+        if any(ch.isdigit() for ch in text[tail_from : m.end()]):
+            # "(1859/2009)", "(2019-2020)": an original and a later year, or a span of years;
+            # which one the registry holds is not known
+            reasons.append("year_ambiguous")
         fld = _field("year", text, m.span("y"), g.rule(rule), Confidence.HIGH, reasons)
         end = m.end()
         sep = None
@@ -1207,7 +2304,13 @@ def _title_year_tail(
 
 
 def _guard_fields(
-    text: str, fields: list[ParsedField], authors: AuthorList | None, title: _TitleResult, mode: TitleMode
+    text: str,
+    fields: list[ParsedField],
+    authors: AuthorList | None,
+    title: _TitleResult,
+    mode: TitleMode,
+    *,
+    plain: bool = False,
 ) -> list[ParsedField]:
     """Lower the confidence of fields whose reading the printed text does not settle.
 
@@ -1246,7 +2349,7 @@ def _guard_fields(
         and _GIVEN_OR_TITLE_RE.match(text, authors.span[0]) is not None
         and len(authors.persons) == 1
     ):
-        # "Nornes, Cinema Babel: Translating Global Cinema", "O’Keefe, Persuasion: Theory &
+        # "Oksvik, Harbour Lights: Translating Coastal Cinema", "O’Dwyer, Rhetoric: Method &
         # Research": a family name alone, then words that may be given names or the start of
         # the title
         lower(("author", "title"), Confidence.LOW, "field_boundary_ambiguous")
@@ -1270,8 +2373,12 @@ def _guard_fields(
         # "Streitberg Wilhelm, Gotisches Elementarbuch, 1920.": no title was found after a
         # list of written-out names, so the list may hold the title as one more "name"
         lower(("author", "editor"), Confidence.LOW, "field_boundary_ambiguous")
-    if authors is not None and any(
-        p.person.given is not None and _CAPS_WORD_RE.fullmatch(p.person.given) for p in authors.persons
+    if (
+        authors is not None
+        and any(
+            p.person.given is not None and _CAPS_WORD_RE.fullmatch(p.person.given) for p in authors.persons
+        )
+        and not (plain and _vancouver_initials_list(authors))
     ):
         # "Takao KUKI": four or more capitals read as initials are more likely a family name
         # set in capitals; which word is the family name is not settled
@@ -1323,7 +2430,11 @@ def _guard_fields(
         if f.name in containers and f.value and _ODD_CONTAINER_RE.search(f.value):
             # a container holding quotation marks, a bracket, an editor marker or starting in
             # lower case holds part of the title or of an editor list: a boundary was misread
-            lower((f.name, "title"), Confidence.LOW, "field_boundary_ambiguous")
+            # (pasted text: '“Title” [Preprint]. arXiv' -- the quotation marks end the title and
+            # the bracket is a description of the work, so only the container is unsure)
+            lead = _DESCRIPTOR_LEAD_RE.match(f.value) if plain and title.anchor_kind == "quoted" else None
+            settled = lead is not None and _ODD_CONTAINER_RE.search(f.value, lead.end()) is None
+            lower((f.name,) if settled else (f.name, "title"), Confidence.LOW, "field_boundary_ambiguous")
     has_volume = any(f.name == "volume" for f in fields)
     for f in fields:
         if f.name not in containers or not f.value or f.span is None:
@@ -1432,6 +2543,75 @@ def _written_out_given(given: str | None) -> bool:
     )
 
 
+#: Consonant pairs and triples a family name may start with (``SMITH``, ``CHEN``, ``STRAUSS``).
+_ONSET_TEXT: Final = (
+    "BL BR CH CL CR DR DZ FL FR GL GN GR KH KL KN KR PF PH PL PR PS SC SH SK SL SM SN SP ST SV "
+    "SW SZ TH TR TS TZ WH WR ZH ZW SCH SHR SPR STR THR"
+)
+_NAME_ONSETS: Final = frozenset(_ONSET_TEXT.split())
+
+
+def _stacked_initials(given: str) -> bool:
+    """Do four or more capitals look like initials (``JFJF``, ``KCAS``, ``MLLR``), not a family
+    name set in capitals (``KUKI``, ``SMITH``, ``TANAKA``)? Initials when the block has no vowel,
+    repeats one shorter block, or starts with consonants no name starts with."""
+    vowels = "AEIOUY"
+    if not any(c in vowels for c in given):
+        return True
+    n = len(given)
+    if any(n % k == 0 and given[:k] * (n // k) == given for k in range(1, n // 2 + 1)):
+        return True
+    first_vowel = next(i for i, c in enumerate(given) if c in vowels)
+    return first_vowel >= 2 and given[:first_vowel] not in _NAME_ONSETS
+
+
+def _vancouver_initials_list(authors: AuthorList) -> bool:
+    """A Vancouver list (``Family AB, Family C``) in which a name with four or more initials
+    (``Kihlstrom JFJF``) stands among names with one to three, and every such block looks like
+    stacked initials (:func:`_stacked_initials`): there the capitals are initials too. Not
+    ``Takao KUKI, Smith AB``: ``KUKI`` may be a family name set in capitals."""
+    return (
+        authors.grammar == "vancouver"
+        and len(authors.persons) >= 2
+        and any(
+            p.person.given is not None and 1 <= len(p.person.given) <= 3 and p.person.given.isupper()
+            for p in authors.persons
+        )
+        and all(
+            _stacked_initials(p.person.given)
+            for p in authors.persons
+            if p.person.given is not None and _CAPS_WORD_RE.fullmatch(p.person.given)
+        )
+    )
+
+
+def _full_word(word: str) -> bool:
+    """A given name written out (``Randy``, ``Min-jun``), not initials (``J.``, ``AB``)."""
+    return (
+        sum(1 for c in word if c.isalpha()) >= 2 and any(c.islower() for c in word) and not word.endswith(".")
+    )
+
+
+def _off_style_full_name(authors: AuthorList | None, g: StyleGrammar) -> bool:
+    """Names read as ``Given [Given] Family`` with every given name written out, in a style
+    that prints names inverted (``Gallistel Randy Charles.``, ``Wang Xiaoming, Li Hua.``,
+    ``Kim Min-jun, Park Ji-hoon.`` in a Vancouver, MLA or Chicago list): the family name may be
+    the first word as well as the last. Checked for a pasted reference whose title was read
+    before a date that ends it, and for any pasted Vancouver list (Vancouver prints initials,
+    never written-out given names)."""
+    return (
+        authors is not None
+        and authors.grammar == "direct"
+        and authors.rule_id != RULE_MONONYM
+        and g.authors[0] != "direct"
+        and bool(authors.persons)
+        and all(
+            p.person.given is not None and all(_full_word(w) for w in p.person.given.split())
+            for p in authors.persons
+        )
+    )
+
+
 #: A colon right after an author list.
 _COLON_AFTER_RE: Final = re.compile(r"\s*:")
 #: White space and then the full stop that ends a field: ``filling in the . arXiv``.
@@ -1484,6 +2664,43 @@ _TRAILING_VOLUME_RE: Final = re.compile(r"(?:[^\W\d_]\s\d{1,3}(?:/\d+)?|^\d+\(\d
 _ABBREVIATED_TAIL_RE: Final = re.compile(r"[.?!]\s+(?:[A-Z][\w’'-]{0,9}\.?\s+){0,2}[A-Z][\w’'-]{0,9}$")
 
 
+#: Styles that print a comma, not a full stop, after the author list (``A. B. Family, Title,``).
+_COMMA_AFTER_AUTHORS: Final = frozenset({"ieee", "elsevier-num", "siam"})
+_COMMA_NEXT_RE: Final = re.compile(r"\s*,")
+
+
+def _authors_closed(text: str, authors: AuthorList | None, g: StyleGrammar) -> bool:
+    """The author list ended at a strong delimiter: a full stop, a colon, a bracket, a quote or
+    the date (:func:`~citeproof.core.refparse.authors.parse_authors`), or the comma a style such
+    as IEEE prints after its author list."""
+    if authors is None or authors.terminator == "strong":
+        return True
+    return (g.style in _COMMA_AFTER_AUTHORS or g.title_mode == "comma") and _COMMA_NEXT_RE.match(
+        text, authors.end
+    ) is not None
+
+
+#: The end of a part that closes a list of names: ``..., and Dan Lee``, ``& Qlmnbrown``,
+#: ``, B. Grant``, ``, Li -Hua Zhou`` (a comma or ``and`` and then one to three capitalised
+#: name words or initials up to the end of the part).
+_NAME_LIST_TAIL_RE: Final = re.compile(
+    r"(?:,|\band|&)\s+(?:[A-Z\u00c0-\u024f]\.\s?(?:-?[A-Z]\.\s?)*)?"
+    r"-?[A-Z\u00c0-\u024f][\w'’\-]*(?:\s+-?[A-Z\u00c0-\u024f][\w'’\-]*\.?){0,2}\s*$"
+)
+
+
+def _names_ahead(text: str, s: int, e: int) -> bool:
+    """True when ``text[s:e]``, the part after an author list, reads like more names: it opens
+    like the rest of a name list or ends with ``, and Name`` after a comma
+    (:data:`_NAME_LIST_TAIL_RE`)."""
+    part = text[s:e].strip()
+    if _MORE_NAMES_RE.match(part) is not None or _NAMEY_TITLE_RE.match(part) is not None:
+        return True
+    if _NAMES_IN_TITLE_RE.match(part + ". ") is not None:
+        return True
+    return "," in part and _NAME_LIST_TAIL_RE.search(part) is not None
+
+
 def _unfinished_author_list(text: str, authors: AuthorList | None, title: ParsedField | None) -> bool:
     """True when the text after the author list, or the start of the title, is more names."""
     if authors is None or authors.repeat_previous or not authors.persons:
@@ -1495,10 +2712,19 @@ def _unfinished_author_list(text: str, authors: AuthorList | None, title: Parsed
     return _NAMEY_TITLE_RE.match(title.value) is not None or _NAMES_IN_TITLE_RE.match(title.value) is not None
 
 
-def parse_with(text: str, grammar: StyleGrammar, *, extra_reasons: Sequence[str] = ()) -> ParsedReference:
-    """Parse one reference with ``grammar`` (see the module docstring). Never raises."""
+def parse_with(
+    text: str,
+    grammar: StyleGrammar,
+    *,
+    extra_reasons: Sequence[str] = (),
+    plain: PlainText | None = None,
+) -> ParsedReference:
+    """Parse one reference with ``grammar`` (see the module docstring); ``plain``: the
+    reference was typed or pasted as plain text (:class:`PlainText`). Never raises."""
     if len(text) > MAX_PARSE_TEXT:
-        parsed = parse_with(text[:MAX_PARSE_TEXT], grammar, extra_reasons=(*extra_reasons, "entry_too_long"))
+        parsed = parse_with(
+            text[:MAX_PARSE_TEXT], grammar, extra_reasons=(*extra_reasons, "entry_too_long"), plain=plain
+        )
         return replace(parsed, raw_text=text)
     g = grammar
     fields: list[ParsedField] = []
@@ -1513,10 +2739,25 @@ def parse_with(text: str, grammar: StyleGrammar, *, extra_reasons: Sequence[str]
         protected.append(m.span())
     for m in _URL_RE.finditer(text):
         protected.append(m.span())
+    if plain is not None:
+        # a back-reference tail ("(cited on pp. 12, 45)", "← p. 18") and an access date
+        # ("Accessed 5 May 2024", "[cited 2024 May 5]") hold numbers that are no locator and a
+        # year that is no publication year (``numeric.masked_tails@1``)
+        for rx in (_BACKREF_TAIL_RE, _ACCESS_DATE_RE):
+            for m in rx.finditer(text, pos):
+                if not _overlaps(m.span(), protected):
+                    protected.append(m.span())
     limit = min([len(text), *[s for s, _ in protected if s >= pos]])
-    authors: AuthorList | None = parse_authors(text, pos, limit, prefer=g.authors)
+    authors: AuthorList | None = parse_authors(text, pos, limit, prefer=g.authors, plain=plain is not None)
     if authors is not None and authors.span[0] > pos + 2:
         authors = None
+    if authors is None and plain is not None:
+        # a pasted reference by one name word ("Oksvik. (2007).", "Oksvik. Harbour Lights ...")
+        authors = mononym_author(text, pos, limit, form="date")
+        if authors is None and g.title_mode == "sentence":
+            authors = mononym_author(text, pos, limit, form="sentence")
+        if authors is None and g.authors[0] == "direct":
+            authors = mononym_author(text, pos, limit, form="comma")
     if authors is not None:
         fields.append(authors.as_field())
         pos = authors.end
@@ -1527,7 +2768,17 @@ def parse_with(text: str, grammar: StyleGrammar, *, extra_reasons: Sequence[str]
         pos = pos2
         if sep == ",":
             mode = "comma"
-    title = _title(text, pos, limit, g, mode, has_authors=authors is not None)
+    title = _title(
+        text,
+        pos,
+        limit,
+        g,
+        mode,
+        has_authors=authors is not None,
+        plain=plain,
+        date_read=year is not None,
+        authors_closed=_authors_closed(text, authors, g),
+    )
     if year is None:
         title, trailing = _title_year_tail(text, title, limit, g)
         if trailing is not None:
@@ -1537,7 +2788,7 @@ def parse_with(text: str, grammar: StyleGrammar, *, extra_reasons: Sequence[str]
         fields.append(title.field)
     rest = title.rest
     if year is None:
-        late, suffix = _late_year(text, rest, len(text), protected, g)
+        late, suffix = _late_year(text, rest, len(text), protected, g, plain=plain is not None)
         if late is not None:
             year = late
             fields.append(late)
@@ -1549,7 +2800,16 @@ def parse_with(text: str, grammar: StyleGrammar, *, extra_reasons: Sequence[str]
     taken = [f.span for f in fields if f.span is not None]
     if not any(f.name == "journal" for f in fields):
         fields.extend(_publisher(text, container_end, limit, taken, g))
-    fields = _guard_fields(text, fields, authors, title, mode)
+    fields = _guard_fields(text, fields, authors, title, mode, plain=plain is not None)
+    if (
+        plain is not None
+        and (title.anchor_kind == "date_only" or g.authors[0] == "vancouver")
+        and _off_style_full_name(authors, g)
+    ):
+        fields = [
+            _capped(f, Confidence.LOW, "field_boundary_ambiguous") if f.name == "author" else f
+            for f in fields
+        ]
     fields.sort(key=lambda f: (f.span[0] if f.span else -1, f.name))
     entry_type = _entry_type(text, title, fields)
     # entry-level summary

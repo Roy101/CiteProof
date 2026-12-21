@@ -65,11 +65,15 @@ def _v(it: ScoredRef) -> str:
 
 
 def gen_correct_id(it: ScoredRef) -> bool:
+    """A genuine reference whose identifier is right (FIER scope). A genuine reference that a
+    ``title-of-another-work`` adjudication made class ``hybrid`` (it stays in GEN) is out of the
+    scope: an integrity verdict that it mixes two works is true of it."""
     return it.in_gen() and it.gold_class not in (
         "wrong_doi",
         "identifier_conflict",
         "genuine_broken_doi",
         "version_mismatch",
+        "hybrid",
     )
 
 

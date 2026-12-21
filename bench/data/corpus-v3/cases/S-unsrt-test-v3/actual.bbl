@@ -1,0 +1,78 @@
+\begin{thebibliography}{10}
+
+\bibitem{volkoff2018pcdi}
+T.J. Volkoff,
+\newblock Linear bosonic quantum channels defined by superpositions.
+\newblock {\em Quantum Information and Computation}, 18(5\&6):481-496, 2018.
+
+\bibitem{kim2021swdl}
+Jaehyeon Kim, Jungil Kong, and Juhee Son.
+\newblock Conditional variational autoencoder with adversarial learning for end-to-end text-to-speech.
+\newblock In {\em Proceedings of the 38th International Conference on Machine Learning, ICML 2021, 18-24 July 2021, Virtual Event}, pages 5530--5540, 2021.
+
+\bibitem{magnenatthalmann2006bp6h}
+Nadia Magnenat-Thalmann.
+\newblock Preface.
+\newblock {\em The Visual Computer}, 22(5):299-299, 2006.
+
+\bibitem{ivens2007pfwb}
+Maria Ivens.
+\newblock Une histoire ordinaire des artistes.
+\newblock {\em Marges}, 06:17--27, 2007.
+
+\bibitem{wang2025aqil}
+Xiong Wang, Yangze Li, Chaoyou Fu, Yike Zhang, Yunhang Shen, Lei Xie, Ke~Li, Xing Sun, and Long Ma.
+\newblock Freeze-omni: A smart and low latency speech-to-speech dialogue model with frozen {LLM}.
+\newblock In {\em Forty-second International Conference on Machine Learning, ICML 2025, Vancouver, BC, Canada, July 13-19, 2025}, 2025.
+
+\bibitem{kim20255srs}
+Minbeom Kim, Thibaut Thonet, Jos Rozen, Hwaran Lee, Kyomin Jung, \& Marc Dymetman.
+\newblock Guaranteed generation from large language models.
+\newblock In {\em The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem{mahankali202446dk}
+Arvind~V. Mahankali et~al,
+\newblock One step of gradient descent is provably the optimal in-context learner with one layer of linear self-attention.
+\newblock In {\em The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem{cruzcamacho2023zkwg}
+Elkin Cruz-Camacho, Ahmad Amer, Fotis Kopsaftopoulos, and Carlos~A. Varela.
+\newblock Formal safety envelopes for provably accurate state classification by data-driven flight models.
+\newblock {\em Journal of Aerospace Information Systems}, 20(1):3--16, 2023.
+
+\bibitem{roehri2021ad4g}
+Nicolas Roehri, Samuel {Medina Villalon}, Aude Jegou, Bruno Colombet, Bernard Giusiano, Aur{\'e}lie Ponz, Fabrice Bartolomei, and Christian-George B{\'e}nar.
+\newblock Transfer, collection and organisation of electrophysiological and imaging data for multicentre studies.
+\newblock {\em Neuroinformatics}, 19(4):639--647, 2021.
+
+\bibitem{cremer2017ueq6}
+Chris Cremer, Quaid Morris, and David Duvenaud.
+\newblock Reinterpreting importance-weighted autoencoders.
+\newblock In {\em 5th International Conference on Learning Representations, ICLR 2017, Toulon, France, April 24-26, 2017, Workshop Track Proceedings}, 2017.
+
+\bibitem{liu2004y4vo}
+P.X. Liu, M.~Meng, \& {Chao Hu}.
+\newblock On-line data-driven fuzzy clustering with applications to real-time robotic tracking.
+\newblock In {\em IEEE International Conference on Robotics and Automation, 2004. Proceedings. ICRA '04. 2004}, pages 5039--5044 Vol.5. IEEE, 2004.
+
+\bibitem{argyros19996igd}
+Ioannis~K. Argyros.
+\newblock Results on newton methods. part 1: A unified approach for constructing perturbed newton-like methods in banach space and their applications.
+\newblock {\em Applied Mathematics and Computation}, 102(2-3):203--222, 1999.
+
+\bibitem{polevoy2024lp3y}
+D.~V. Polevoy, D.~D. Kazimirov, M.~V. Chukalina, and D.~P. Nikolaev.
+\newblock Complexity-preserving transposition of summing algorithms: A data flow graph approach.
+\newblock {\em Problems of Information Transmission}, 60(4):344--362, 2024.
+
+\bibitem{henry2013vrb7}
+H.~Henry and M.~Adda-Bedia.
+\newblock Fractographic aspects of crack branching instability using a phase-field model.
+\newblock {\em Physical Review E}(6):060401, 2013.
+
+\bibitem{allers2016hgzg}
+K.~N. Allers, J.~F. Gallimore, Michael~C. Liu, and Trent~J. Dupuy.
+\newblock {THE} {RADIAL} {AND} {ROTATIONAL} {VELOCITIES} {OF} {PSO} j318.5338-22.8603, a {NEWLY} {CONFIRMED} {PLANETARY}-{MASS} {MEMBER} {OF} {THE} {\ensuremath{\beta}} {PICTORIS} {MOVING} {GROUP}.
+\newblock {\em The Astrophysical Journal}(2):133, 2016.
+
+\end{thebibliography}

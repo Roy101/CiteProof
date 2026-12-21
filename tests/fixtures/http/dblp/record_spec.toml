@@ -83,7 +83,7 @@ expect = "unavailable"
 reason = "anti_bot"
 derive_from = "search_found"
 answers = [{ status = 200, headers = [["content-type", "text/html; charset=utf-8"]], body_path = "tests/fixtures/http/dblp/_captured/anubis_202.html" }]
-note = "The same challenge page served with status 200 (reported by other projects, note 04 section 1.1): still anti_bot, never parsed."
+note = "The same challenge page served with status 200 (reported by other projects, docs/research/04 section 1.1): still anti_bot, never parsed."
 
 [[case]]
 name = "rate_limited"

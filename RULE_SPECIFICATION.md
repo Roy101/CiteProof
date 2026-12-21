@@ -83,7 +83,7 @@ Contents:
 | `conditions` | condition | yes | Violation test. `true` makes a *finding*. |
 | `required_evidence` | list of `{source, fields, min_sources}` | no, default `[]` | Evidence that must be present for the rule to be *evaluable* (section 7). |
 | `correction_policy` | `{mode, field, from_ref, requires_agreement, basis}` | no, default `{mode: none}` | Correction policy (section 6). |
-| `applicable_formats` | non-empty list of `bibtex`, `biblatex`, `bbl`, `latex`, `pdf` | yes | Input formats the subject must come from (section 3.6, step 2). |
+| `applicable_formats` | non-empty list of `bibtex`, `biblatex`, `bbl`, `latex`, `pdf`, `text` | yes | Input formats the subject must come from (section 3.6, step 2). |
 | `applicable_styles` | list of style names, or `"*"` | no, default `["*"]` | Style names (`IEEEtran`, `csl:apa`) the rule applies to; `*` means all. Style *classes* (numeric, author-year) are tested in `preconditions` through `ctx.*`, so that custom styles are covered. |
 | `version` | semver string | yes | Rule version (section 13). |
 | `deprecated` | `false`, `true` or `{message, deprecated_since, replaced_by, available_until}` | no, default `false` | Deprecation (section 13). |
@@ -206,7 +206,7 @@ Evaluation does **not** short-circuit: every node is evaluated, and each node's 
 
 For each enabled rule (effective severity not `off`, id not in `rules.disabled`, not deprecated) and each subject of its scope:
 
-1. **Format filter.** The subject's input format must be in `applicable_formats`: `RecordSourceFormat` `bibtex_entry`→`bibtex`, `biblatex_entry`→`biblatex`, `bbl_bibitem`/`biblatex_bbl_entry`→`bbl`, `latex_thebibliography`→`latex`, `pdf_reference`→`pdf`; `CitationVia` `latex_command`/`aux`/`bcf`→`latex`, `hyperref_link`/`pdf_text`→`pdf`; group and document subjects pass if any of `ctx.input_formats` is listed. Otherwise the subject is skipped and not counted.
+1. **Format filter.** The subject's input format must be in `applicable_formats`: `RecordSourceFormat` `bibtex_entry`→`bibtex`, `biblatex_entry`→`biblatex`, `bbl_bibitem`/`biblatex_bbl_entry`→`bbl`, `latex_thebibliography`→`latex`, `pdf_reference`→`pdf`, `text_reference`→`text` (plain-text reference lists: pasted text, `.txt`, `.docx`, `.odt`); `CitationVia` `latex_command`/`aux`/`bcf`→`latex`, `hyperref_link`/`pdf_text`→`pdf`; group and document subjects pass if any of `ctx.input_formats` is listed (the input format `reflist` counts as `text`). Otherwise the subject is skipped and not counted.
 2. **Style filter.** `applicable_styles` contains `*` or equals `ctx.style` exactly. Otherwise skipped and not counted. Subjects that pass 1 and 2 are counted in `RuleApplicability.evaluated`.
 3. **Preconditions.** Not `true` (that is, `false` or `unknown`) gives *not applicable*.
 4. **Required evidence.** Not met gives *not evaluable* (section 7).
@@ -227,7 +227,7 @@ A finding emits one issue per `SubFinding` collected from the check nodes of `co
 - identity: `key`, `logical_key` (`key:<casefold>[#n]`, `pdf:<hash>`, `label:<printed>`), `type`, `original_type`, `source_format`;
 - fields: `fields.<name>.{value, raw, confidence, inherited, delimiter}` (lower-case names; inherited crossref/xdata values carry `inherited = true`), `duplicate_field_names`, `unresolved_parents`;
 - identifiers and names: `doi`, `arxiv`, `year`, `author_families`, `author_count`, `authors_truncated`;
-- extraction: `extraction_confidence`, `extraction_reasons`;
+- extraction: `extraction_confidence`, `extraction_reasons`, `read_tier` (plain-text references only: `structured`, `readable`, `identifier_only`, `unreadable`; absent for other sources);
 - verification: `verdict`, `work_kind`, `retraction_status`, `signals` (codes from `model.verdict.SIGNAL_CATALOGUE` emitted for this entry), `published_version_doi`;
 - duplicates and relations: `duplicate_group_id`, `duplicate_class`, `is_canonical`, `related_as_source`, `related_keys.<RelatedKind>`, `conflicting_near_duplicates`, `shared_identifier_conflicts`;
 - citations: `cited`, `citation_count` (both null when no manuscript or `.aux` was given);
@@ -263,6 +263,8 @@ Some findings can only be computed by a stage over the whole run (parse failures
 | `render.error` | render stage (`ERROR`, `TIMEOUT`, `RESOURCE_LIMIT`) | CP-STYLE-011 |
 | `coverage.no_citations` | `core.consistency.coverage` | CP-COV-003 |
 | `extract.anchor_mismatch` | `core.consistency.alignment` (hyperref anchors vs labels) | CP-EXT-003 |
+| `extract.segmentation_uncertain` | parse stage (`reflist.segmentation_uncertain` diagnostics of `formats.reflist`) | CP-EXT-006 |
+| `extract.content_ignored` | parse stage (`reflist.content_ignored` diagnostics of `formats.reflist`) | CP-EXT-007 |
 | `engine.suppression_unjustified` | `core.rules.suppressions` | CP-ENG-001 |
 | `engine.suppression_unused` | `core.rules.suppressions` | CP-ENG-002 |
 | `engine.approval_orphaned` | `core.corrections.planner` | CP-ENG-003 |
@@ -344,6 +346,7 @@ Rules for check authors:
 | `duplicates.shared_identifier_conflicts` | entry | `shared_identifier_conflicts` is non-empty | none | `other_keys` | `entry.shared_identifier_conflicts` |
 | `duplicates.related_records` | entry | `related_keys` has one of `kinds` (with `side: source`, the kind must also be in `related_as_source`); one sub-finding per other key | `kinds: list[RelatedKind]`, `side: source or any` | `other_keys` | `entry.related_keys`, `entry.related_as_source` |
 | `extraction.low_confidence` | entry | `extraction_confidence` ranks below `below` | `below: Confidence` | `confidence` `reasons` | `entry.extraction_confidence`, `entry.extraction_reasons` |
+| `extraction.read_tier` | entry | the text reference was read at `tier`; `outcome` says what that meant, worded for a list whose style is checked by DOI only when the extraction reason `style_checked_by_doi_only` is present | `tier: ReadTier` | `outcome` | `entry.read_tier`, `entry.extraction_reasons` |
 | `facts.stage_findings` | document | `stage_findings[code]` is non-empty; its sub-findings are passed through | `code: str` (section 4.1) | `detail` | `document.stage_findings` |
 | `identifiers.arxiv_syntax` | entry | an arXiv id (eprint with archivePrefix arXiv, or `arxiv`) is malformed | none | none | `fields.eprint`, `arxiv` |
 | `identifiers.checksum` | entry | an ISBN-10/13 or ISSN fails its check digit; one sub-finding per identifier | `kinds: list of isbn, issn` | `kind` `identifier` | `fields.isbn`, `fields.issn` |
@@ -602,9 +605,9 @@ Missing *recommended* or *optional* fields that the matched record can supply ar
 
 ## 15. Rule catalogue
 
-The complete built-in catalogue, version 1.1.0 (94 rules). Columns:
+The complete built-in catalogue, version 1.1.0 (98 rules). Columns:
 
-- **Inputs**: applicable formats (`bib` = bibtex, `bib(latex)` = biblatex, `tex` = latex, `bbl`, `pdf`; `all` = all five), then the facts and checks the conditions read.
+- **Inputs**: applicable formats (`bib` = bibtex, `bib(latex)` = biblatex, `tex` = latex, `bbl`, `pdf`, `text` = plain-text reference lists; `all` = all six), then the facts and checks the conditions read.
 - **Styles**: `all`, or the `ctx` style facts required by the preconditions.
 - **Evidence required**: the `required_evidence` (`any[f]` = at least one lineage found with attribute `f`); `verdict` = the coverage rules of the verification result; `signal` = the signal's own evidence; `-` = the input alone.
 - **Correction**: the correction kind (section 6).
@@ -699,9 +702,13 @@ Every rule has at least one positive and one negative fixture test in the implem
 | CP-COV-001 | Cited reference missing from the bibliography (`cited-reference-missing`) | manuscript-coverage | citation | error | tex, pdf; `coverage.unresolved_keys` | all | - | suggest |
 | CP-COV-002 | Reference never cited (`uncited-reference`) | manuscript-coverage | entry | warning | all; `coverage.citations_detectable`, `entry.cited` | all | - | suggest |
 | CP-COV-003 | No citations detected in the manuscript (`no-citations-detected`) | manuscript-coverage | document | warning | tex, pdf; stage `coverage.no_citations` | all | - | none |
-| CP-EXT-001 | Extraction confidence below HIGH (`low-confidence-extraction`) | extraction-uncertainty | entry | info | bbl, tex, pdf; `extraction.low_confidence` | all | - | none |
-| CP-EXT-002 | Identity from printed label only (`label-only-identity`) | extraction-uncertainty | entry | info | bbl, tex, pdf; `entry.logical_key` (`label:`) | all | - | none |
+| CP-EXT-001 | Extraction confidence below HIGH (`low-confidence-extraction`) | extraction-uncertainty | entry | info | bbl, tex, pdf, text; `extraction.low_confidence` | all | - | none |
+| CP-EXT-002 | Identity from printed label only (`label-only-identity`) | extraction-uncertainty | entry | info | bbl, tex, pdf, text; `entry.logical_key` (`label:`) | all | - | none |
 | CP-EXT-003 | hyperref anchors disagree with the extraction (`hyperref-anchor-disagreement`) | extraction-uncertainty | document | warning | pdf; stage `extract.anchor_mismatch` | all | - | none |
+| CP-EXT-004 | Plain-text reference not read reliably (`unreadable-reference`) | extraction-uncertainty | entry | warning | text; `extraction.read_tier` unreadable | all | - | none |
+| CP-EXT-005 | Checked through the identifier only (`identifier-only-check`) | extraction-uncertainty | entry | info | text; `extraction.read_tier` identifier_only | all | - | none |
+| CP-EXT-006 | Reference list not split reliably (`list-segmentation-uncertain`) | extraction-uncertainty | document | warning | text; stage `extract.segmentation_uncertain` | all | - | none |
+| CP-EXT-007 | Text not read as references (`document-content-ignored`) | extraction-uncertainty | document | info | text; stage `extract.content_ignored` | all | - | none |
 | CP-ENG-001 | Suppression without justification (`suppression-without-justification`) | engine-diagnostics | document | warning | all; stage `engine.suppression_unjustified` | all | - | none |
 | CP-ENG-002 | Unused suppression (`unused-suppression`) | engine-diagnostics | document | info | all; stage `engine.suppression_unused` | all | - | none |
 | CP-ENG-003 | Orphaned approval (`orphaned-approval`) | engine-diagnostics | document | info | all; stage `engine.approval_orphaned` | all | - | none |
@@ -741,7 +748,7 @@ Notes on the catalogue:
 | Title capitalization issues / brace protection | CP-CONS-003, CP-CONS-005, CP-CONS-006 |
 | Author or year attribution mismatches | CP-CONS-004 |
 | Style compliance diffs (rendered vs extracted) | CP-STYLE-001, CP-STYLE-003, CP-STYLE-005, CP-STYLE-010, CP-STYLE-011, CP-STYLE-004 |
-| Explicit extraction uncertainty | CP-EXT-001..003 |
+| Explicit extraction uncertainty | CP-EXT-001..007 |
 | Suppression with justification, baselines, regression, dry-run, severity thresholds | sections 8, 11, 12; CP-ENG-001, -002, -005, -006 |
 | Stable rule identifiers, fingerprints | sections 9, 10, 13 |
 

@@ -98,7 +98,7 @@ _COMMIT_RE: Final = re.compile(r"^[0-9a-f]{40}$")
 _CSL_NS: Final = "http://purl.org/net/xbiblio/csl"
 _Q: Final = "{" + _CSL_NS + "}"
 
-#: Publisher ``.bst`` files that TeX Live does not ship (research note 09 section 1). When
+#: Publisher ``.bst`` files that TeX Live does not ship (docs/research/09 section 1). When
 #: ``kpsewhich`` cannot find one, the reason says where it comes from; nothing is substituted.
 KNOWN_UNDISTRIBUTED_BST: Final[frozenset[str]] = frozenset(
     {

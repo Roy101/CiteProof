@@ -10,7 +10,7 @@ through ``citeproof extract`` in a fresh process, once per condition:
 
 Gold is derived mechanically, never typed by hand:
 
-* **Hyperref oracle** (research note 08, appendix C). Every ``cite.<key>`` named destination
+* **Hyperref oracle**. Every ``cite.<key>`` named destination
   marks the start of one reference entry; every link annotation to such a destination is one
   printed citation, after merging the pieces of one citation (natbib ``\\citet`` name and
   year, a link broken across lines). Read with PDFium (destinations) and pdfplumber
@@ -48,6 +48,9 @@ Measured per document and condition (all counts are exact integers):
 * ``E7`` silent error rate: wrong fields reported at ``exact``/``high`` confidence divided by
   all fields reported at ``exact``/``high`` (fields with a gold value), plus the accuracy per
   confidence level.
+* paste track (EVALUATION.md section 2.17, :func:`paste_document_scores`): E1, E2 strict and
+  lenient over the generator's line spans, E4 and E7 against the *printed* fields of every
+  pasted entry, silent DOI errors, merged entries read as ``readable``.
 * run time: wall-clock and child CPU time of the ``citeproof`` process (volatile).
 
 Run as ``python -m citeproof_bench.score.extraction`` (``gold``, ``run``, ``score`` or
@@ -93,6 +96,7 @@ from pydantic import BaseModel, ConfigDict
 __all__ = [
     "CONDITIONS",
     "FIELDS",
+    "PRINTED_DOI_RULE",
     "Condition",
     "DocGold",
     "DocScore",
@@ -117,6 +121,9 @@ __all__ = [
     "jaccard",
     "main",
     "parse_prediction",
+    "paste_document_scores",
+    "paste_reading",
+    "printed_doi_gold",
     "run_extract",
     "score_document",
     "summary_markdown",
@@ -152,7 +159,7 @@ ANCHOR_ABOVE: Final = 1.0
 ANCHOR_BELOW: Final = 16.0
 ANCHOR_REACH: Final = 45.0
 
-#: Link merge geometry (research note 08 section 4 and appendix C), in points.
+#: Link merge geometry (see :func:`collapse_links`), in points.
 MERGE_SAME_LINE: Final = 3.0
 MERGE_GAP: Final = 40.0
 MERGE_NEXT_LINE: Final = 16.0
@@ -248,9 +255,13 @@ def _pages_key(text: str) -> tuple[str, str]:
     ]
     first = re.sub(r"\W", "", parts[0]).casefold() if parts else ""
     last = re.sub(r"\W", "", parts[-1]).casefold() if len(parts) > 1 else first
-    if first.isdigit() and last.isdigit() and len(last) < len(first):
-        # an abbreviated range: 583-9 is 583-589
-        last = first[: len(first) - len(last)] + last
+    head = re.fullmatch(r"([a-z]*)(\d+)", first)
+    if head is not None and last.isdigit() and len(last) < len(head.group(2)):
+        # an abbreviated range: 583-9 is 583-589, D712-22 is D712-D722
+        digits = head.group(2)
+        last = head.group(1) + digits[: len(digits) - len(last)] + last
+    elif head is not None and head.group(1) and last.isdigit() and len(last) == len(head.group(2)):
+        last = head.group(1) + last  # D712-722 is D712-D722
     return first, last
 
 
@@ -262,7 +273,24 @@ def _title_norm(text: str) -> str:
     """
     from citeproof.core.compare import textnorm
 
-    return textnorm.strict(text.strip().rstrip(".,;:").strip()).casefold()
+    t = text.strip().rstrip(".,;:").strip()
+    for a, b in _ENCLOSING_QUOTES:
+        if len(t) > 2 and t.startswith(a) and t.endswith(b) and a not in t[1:-1]:
+            # a title printed inside its own quotation marks (a single or double pair): the marks are
+            # the style's, not the title's (scoring rule ``title-quotes@1``)
+            t = t[1:-1].strip().rstrip(".,;:").strip()
+            break
+    return textnorm.strict(t).casefold()
+
+
+#: Quotation mark pairs a style may print around a whole title.
+_ENCLOSING_QUOTES: Final = (
+    ("\u201c", "\u201d"),
+    ('"', '"'),
+    ("\u00ab", "\u00bb"),
+    ("\u2018", "\u2019"),
+    ("'", "'"),
+)
 
 
 def fields_equal(name: str, predicted: Any, gold: Any) -> bool:
@@ -286,6 +314,316 @@ def fields_equal(name: str, predicted: Any, gold: Any) -> bool:
             r"v\d+$", "", str(gold).strip().casefold()
         )
     return _norm(str(predicted)) == _norm(str(gold))
+
+
+# -- paste track (EVALUATION.md section 2.17) -----------------------------------------------------
+
+#: Plain-text record field -> E4 field.
+PASTE_FIELDS: Final[dict[str, str]] = {
+    "title": "title",
+    "author": "authors",
+    "year": "year",
+    "journal": "container",
+    "booktitle": "container",
+    "volume": "volume",
+    "number": "issue",
+    "pages": "pages",
+    "doi": "doi",
+}
+#: E4 fields of the paste track (a pasted list prints no arXiv identifier field of its own).
+PASTE_E4: Final[tuple[str, ...]] = (
+    "title",
+    "authors",
+    "year",
+    "container",
+    "volume",
+    "issue",
+    "pages",
+    "doi",
+)
+#: The fields whose silent error can change a verdict (T-P4: HIGH but core wrong).
+PASTE_CORE: Final[tuple[str, ...]] = ("title", "authors", "year", "doi")
+#: The venue and locator fields an accusing verdict, ``METADATA_MISMATCH`` or a corrected-list
+#: change may also rest on (the text-basis fields beyond :data:`PASTE_CORE`): a second count,
+#: "readable with a text-basis field wrong" (development measurements, ``basis_wrong``).
+PASTE_BASIS: Final[tuple[str, ...]] = ("container", "volume", "issue", "pages")
+
+
+def fold_family_full(name: str) -> str:
+    """Strict comparison form of a family name: every word kept (particles included:
+    ``Van Damme`` is ``vandamme``, not ``damme``), ASCII-folded, letters only; the part before a
+    comma, a trailing generational suffix skipped. The secondary strict author metric."""
+    text = name.strip()
+    if "," in text:
+        text = text.split(",", 1)[0]
+    words = [w for w in re.split(r"[\s~]+", text.strip()) if w]
+    folded = ["".join(c for c in _strip_accents(w) if c.isalpha()).casefold() for w in words]
+    while len(folded) > 1 and folded[-1] in NAME_SUFFIXES:
+        folded.pop()
+    return "".join(folded)
+
+
+def _name_words(text: str) -> list[str]:
+    parts = re.split(r"[\s~,.\-]+", text)
+    words = ("".join(c for c in _strip_accents(x) if c.isalpha()).casefold() for x in parts)
+    return [w for w in words if w]
+
+
+def _strict_name_ok(read: str, gold: Mapping[str, Any]) -> bool:
+    """One family name read against one gold author under rule ``strict-authors@1``.
+
+    The strict family comparison (:func:`fold_family_full`) is the default. Two gold forms
+    cannot be compared that way, because the gold itself does not keep the boundary the printed
+    text shows: a literal one-part gold name (``{Kayne Richard}``) printed in direct order is
+    compared as the set of its words (the reading ``Richard, Kayne`` holds the same words); and
+    a gold name whose particle or first family word was stored among the initials (``Silva``
+    with initials ``M. C. d.`` for a printed ``da Silva``) accepts a read family that adds
+    words before the gold family whose first letters are the last gold initials."""
+    family = fold_family_full(read)
+    want = fold_family_full(str(gold.get("family") or ""))
+    if family == want:
+        return True
+    if gold.get("literal"):
+        return sorted(_name_words(read)) == sorted(_name_words(str(gold.get("family") or "")))
+    words = _name_words(read.split(",", 1)[0])
+    gold_words = _name_words(str(gold.get("family") or ""))
+    extra = len(words) - len(gold_words)
+    if extra < 1 or words[extra:] != gold_words:
+        return False
+    initials = [w[0] for w in _name_words(str(gold.get("initials") or ""))]
+    return [w[0] for w in words[:extra]] == initials[len(initials) - extra :]
+
+
+def _strict_authors_wrong(predicted: Any, gold: Any) -> bool:
+    """The family names read (the first ``len(read)`` of them, as :func:`paste_field_equal`
+    allows) differ from the printed ones under :func:`_strict_name_ok` (``gold`` is the gold
+    author list: ``family``, ``initials``, ``literal``)."""
+    if predicted is None or not gold:
+        return False
+    names = [str(x) for x in predicted]
+    if names and names[-1].strip().casefold() in ("others", "et al.", "et al"):
+        names = names[:-1]
+    if not names or len(names) > len(gold):
+        return bool(names)
+    return not all(_strict_name_ok(n, g) for n, g in zip(names, gold, strict=False))
+
+
+def paste_reading(fields: Mapping[str, Sequence[Any]]) -> dict[str, tuple[Any, str | None]]:
+    """E4 field -> (value, confidence) of one plain-text record (projection ``text.fields``).
+    Authors become the sequence of names (BibTeX ``and`` separated), the year an integer."""
+    out: dict[str, tuple[Any, str | None]] = {}
+    for name, pair in sorted(fields.items()):
+        target = PASTE_FIELDS.get(name)
+        if target is None or target in out or not pair or pair[0] is None:
+            continue
+        value: Any = str(pair[0])
+        conf = None if len(pair) < 2 or pair[1] is None else str(pair[1])
+        if target == "authors":
+            value = tuple(x.strip() for x in re.split(r"\s+and\s+", value) if x.strip())
+        elif target == "year":
+            m = re.search(r"\d{4}", value)
+            if m is None:
+                continue
+            value = int(m.group(0))
+        out[target] = (value, conf)
+    return out
+
+
+#: Gold rule of the printed DOI the scorer applies (EVALUATION.md section 2.17).
+PRINTED_DOI_RULE: Final = "printed-doi@4"
+_GOLD_RESOLVER: Final = re.compile(
+    r"^(?:(?:https?://)?(?:www\.|dx\.)?doi\.org/|doi:\s*)(?=10\.)", re.IGNORECASE
+)
+_GOLD_PCT_SLASH: Final = re.compile(r"%2f", re.IGNORECASE)
+
+
+def printed_doi_gold(value: Any) -> str | None:
+    """The gold DOI of a pasted entry under :data:`PRINTED_DOI_RULE`: a resolver prefix
+    (``https://doi.org/``, ``http://dx.doi.org/``, ``doi:``) in front of the DOI is not part of
+    it. Builds written under ``printed-doi@2`` kept the prefix when the ``.bib`` ``doi`` field
+    held a resolver URL; applied here, they are scored as a build written under rule 3 (whose
+    gold has no prefix, so the function changes nothing there). ``printed-doi@4``
+    (pre-registered before any corpus-v3 scoring) also removes ``https://www.doi.org/`` and a
+    scheme-less ``doi.org/`` and decodes a percent-encoded slash (``10.1234%2Fabc``), as the
+    reader does; no corpus-v1 or corpus-v2 gold entry has such a form."""
+    if value in (None, ""):
+        return None
+    v = _GOLD_RESOLVER.sub("", str(value).strip(), count=1)
+    return _GOLD_PCT_SLASH.sub("/", v) if v.startswith("10.") else v
+
+
+def _paste_gold_value(fields: Mapping[str, Any], name: str) -> Any:
+    if name == "authors":
+        names = tuple(str(a.get("family") or "") for a in fields.get("authors") or ())
+        return names or None
+    value = fields.get(name)
+    if name == "doi":
+        return printed_doi_gold(value)
+    return None if value in (None, "") else value
+
+
+def paste_field_equal(name: str, predicted: Any, gold: Any) -> bool:
+    """:func:`fields_equal` for a pasted entry. Authors: the predicted family-name sequence
+    is a non-empty prefix of the printed one; it must be complete unless the reading ends with
+    "et al." (``others``) or has at least three names (styles print the first names of a long
+    list and "et al.")."""
+    if name == "authors":
+        if predicted is None or gold is None:
+            return False
+        names = [str(x) for x in predicted]
+        etal = bool(names) and names[-1].strip().casefold() in ("others", "et al.", "et al")
+        if etal:
+            names = names[:-1]
+        p = tuple(fold_family(x) for x in names)
+        g = tuple(fold_family(x) for x in gold)
+        if not p or p != g[: len(p)]:
+            return False
+        return len(p) == len(g) or etal or len(p) >= 3
+    if name in ("volume", "issue") and predicted is not None and gold is not None:
+        return _locator_key(str(predicted)) == _locator_key(str(gold))
+    if name == "pages" and gold is not None:
+        gold = _PAGES_VOLUME_TAIL_RE.sub("", str(gold))
+    return fields_equal(name, predicted, gold)
+
+
+#: A volume label after the pages in a registry value: ``823-832 Vol. 2``.
+_PAGES_VOLUME_TAIL_RE: Final = re.compile(r"\s+Vol(?:ume)?\.?\s*\w+\s*$", re.IGNORECASE)
+
+
+def _locator_key(text: str) -> str:
+    """A volume or an issue without its label and leading zeros (scoring rule ``locator-form@1``):
+    ``Volume 13`` is ``13`` and ``08`` is ``8``; a list prints the number in its own form."""
+    t = re.sub(r"^(?:vol(?:ume)?|no|num(?:ber)?|issue)\.?\s*", "", text.strip(), flags=re.IGNORECASE)
+    t = re.sub(r"(?<!\d)0+(?=\d)", "", t)
+    return _norm(t)
+
+
+def _span(record: Mapping[str, Any]) -> tuple[int, int] | None:
+    t = record.get("text") or {}
+    if t.get("line") is None:
+        return None
+    return int(t["line"]), int(t.get("end_line") or t["line"])
+
+
+def paste_document_scores(
+    document: Mapping[str, Any], records: Sequence[Mapping[str, Any]], keymap: Mapping[str, str]
+) -> dict[str, Any]:
+    """E1, E2, E4 and E7 counts of one pasted document (EVALUATION.md section 2.17).
+
+    ``records`` are the projection's records, ``keymap`` the alignment ``record_id -> key``
+    (:func:`citeproof_bench.score.common.align_paste_records`). Gold values are the fields the
+    entry *prints* (a DOI only when the rendering carries it); entries the ``damaged`` profile
+    broke are left out of E4/E7. Returned keys:
+
+    * ``entries``, ``records``, ``count_exact`` (E1);
+    * ``strict`` (aligned records whose line span equals the entry's), ``lenient`` (aligned
+      records), ``merged`` (records whose span overlaps two or more entries; ``merged_readable``
+      those read as ``readable``), ``fragments`` (unaligned records inside one entry) (E2);
+    * ``fields``: E4 field -> ``[correct, predicted, gold]`` over aligned entries;
+    * ``asserted``: E4 field -> ``[wrong, asserted]`` at ``exact``/``high`` (E7);
+    * ``silent_doi``: keys whose DOI was read at ``exact``/``high`` and differs from the
+      printed DOI (or no DOI is printed);
+    * ``core_wrong``: keys read ``readable`` with a core field (title, authors, year, DOI)
+      asserted and wrong; ``readable``: keys read ``readable``."""
+    entries = sorted(document["entries"], key=lambda e: int(e["order"]))
+    by_key = {str(e["key"]): e for e in entries}
+    out: dict[str, Any] = {
+        "entries": len(entries),
+        "records": len(records),
+        "strict": 0,
+        "lenient": 0,
+        "merged": 0,
+        "merged_readable": 0,
+        "fragments": 0,
+        "fields": {f: [0, 0, 0] for f in PASTE_E4},
+        "asserted": {f: [0, 0] for f in PASTE_E4},
+        "silent_doi": [],
+        "core_wrong": [],
+        "basis_wrong": [],
+        "authors_strict_wrong": [],
+        "readable": [],
+        "damaged_readable": [],
+        "merged_keys": {},
+    }
+    out["count_exact"] = out["entries"] == out["records"]
+    for rec in records:
+        span = _span(rec)
+        tier = (rec.get("text") or {}).get("read_tier")
+        if span is None:
+            continue
+        hit = [e for e in entries if not (span[1] < int(e["line"]) or int(e["end_line"]) < span[0])]
+        rid = str(rec["record_id"])
+        if len(hit) >= 2:
+            # two entries under one record: a merge (the damaged profile prints two on one line)
+            out["merged"] += 1
+            out["merged_readable"] += int(tier == "readable")
+            out["merged_keys"][rid] = sorted(str(e["key"]) for e in hit)
+        if rid not in keymap:
+            if len(hit) == 1:
+                out["fragments"] += 1
+            continue
+        matched = by_key.get(keymap[rid])
+        if matched is None:
+            continue
+        out["lenient"] += 1
+        out["strict"] += int(span == (int(matched["line"]), int(matched["end_line"])))
+    recs = {str(r["record_id"]): r for r in records}
+    for rid, key in sorted(keymap.items()):
+        e = by_key.get(key)
+        aligned = recs.get(rid)
+        if e is None or aligned is None:
+            continue
+        rec = aligned
+        reading = paste_reading((rec.get("text") or {}).get("fields") or {})
+        gold = e.get("fields") or {}
+        readable = (rec.get("text") or {}).get("read_tier") == "readable"
+        doi = reading.get("doi")
+        printed_doi = printed_doi_gold(gold.get("doi")) if e.get("doi_input") else None
+        if doi is not None and doi[1] in ASSERTED and not fields_equal("doi", doi[0], printed_doi):
+            out["silent_doi"].append(key)
+        if e.get("damaged"):
+            # the damaged profile broke the printed text, so its fields are not checked: such an
+            # entry is not in the T-P4 denominator, and one read ``readable`` is counted apart
+            if readable:
+                out["damaged_readable"].append(key)
+            continue
+        if readable:
+            out["readable"].append(key)
+        core_bad = False
+        basis_bad = False
+        for name in PASTE_E4:
+            want = _paste_gold_value(gold, name)
+            got = reading.get(name)
+            ok = got is not None and want is not None and paste_field_equal(name, got[0], want)
+            cell = out["fields"][name]
+            cell[0] += int(ok)
+            cell[1] += int(got is not None)
+            cell[2] += int(want is not None)
+            if got is not None and got[1] in ASSERTED and (want is not None or name == "doi"):
+                out["asserted"][name][1] += 1
+                if not ok:
+                    out["asserted"][name][0] += 1
+                    core_bad = core_bad or name in PASTE_CORE
+                    basis_bad = basis_bad or (name in PASTE_BASIS and want is not None)
+        if readable and core_bad:
+            out["core_wrong"].append(key)
+        if readable and basis_bad:
+            out["basis_wrong"].append(key)
+        authors = reading.get("authors")
+        if (
+            readable
+            and authors is not None
+            and authors[1] in ASSERTED
+            and _strict_authors_wrong(authors[0], gold.get("authors"))
+        ):
+            out["authors_strict_wrong"].append(key)
+    for name in PASTE_E4:
+        # entries no record aligned with still count in the end-to-end denominator
+        missing = [e for e in entries if not e.get("damaged") and str(e["key"]) not in set(keymap.values())]
+        out["fields"][name][2] += sum(
+            1 for e in missing if _paste_gold_value(e.get("fields") or {}, name) is not None
+        )
+    return out
 
 
 # -- gold model -----------------------------------------------------------------------------------
@@ -558,7 +896,7 @@ def link_annotations(pdf_path: Path) -> tuple[LinkCitation, ...]:
 
 
 def collapse_links(links: Sequence[LinkCitation]) -> tuple[LinkCitation, ...]:
-    """Merge consecutive annotations of one printed citation (research note 08 section 4).
+    """Merge consecutive annotations of one printed citation.
 
     Two consecutive annotations to the same destination are one citation when they sit on
     the same line within 40 pt, or when the first ends at the right edge of its column and
@@ -1851,7 +2189,7 @@ def _macro(rows: Sequence[tuple[int, int]]) -> tuple[int, int] | None:
     return total.numerator, total.denominator
 
 
-#: The arXiv documents the PDF extractor was developed on (research note 08): three were tuned on
+#: The arXiv documents the PDF extractor was developed on: three were tuned on
 #: directly and three were held out but looked at while fixing issues. The ``*-heldout`` strata
 #: leave them out, so the gates are not scored on development data.
 DEVELOPMENT_DOCUMENTS: Final = frozenset(

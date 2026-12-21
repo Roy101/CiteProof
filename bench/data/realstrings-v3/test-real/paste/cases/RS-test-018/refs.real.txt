@@ -1,0 +1,20 @@
+Andreetti, G. D., Ungaro, R., and Pochini, A.: Crystal and molecular structure of cyclo{ quater[(5-t-butyl-2-hydroxy-1,3-phenylene)methylene]} toluene (1:1) clathrate, J. Chem. Soc. Chem. Commun., 1005, 10.1039/c39790001005, 1979.
+Ardenkjaer-Larsen, J. H.: On the present and future of dissolution-DNP, J. Magn. Reson., 264, 3–12, 10.1016/j.jmr.2016.01.015, 2016.
+Arputharaj, D. S., Hathwar, V. R., Guru Row, T. N., and Kumaradhas, P.: Topological Electron Density Analysis and Electrostatic Properties of Aspirin: An Experimental and Theoretical Study, Cryst. Growth Des., 12, 4357–4366, 2012.
+Barlow, M. J., Clough, S., Horsewill, A. J., and Mohammed, M. A.: Rotational frequencies of methyl group tunneling, Solid State Nucl. Mag. Res., 1, 197–204, 10.1016/S0926-2040(10)80004-9, 1992.
+Bertini, I., Luchinat, C., Parigi, G., and Pierattelli, R.: NMR Spectroscopy of Paramagnetic Metalloproteins, ChemBioChem, 6, 1536–1549, 2005.
+Dietrich, C., Wissel, J., Knoche, J., Lorenz, O., and Matysik, J.: Simple device for dissolution and sample transfer for applications in spin-hyperpolarization, Mol. Phys., 117, 2772–2776, 2019.
+Dietrich, C., Wissel, J., Lorenz, O., Khan, A. H., Bertmer, M., Khazaei, S., Sebastiani, D., and Matysik, J.: The Relation Between Crystal Structure and the Occurrence of Quantum-Rotor Induced Polarization, Zenodo [data set], 10.5281/zenodo.5078040, 2021.
+Duckett, S. B. and Mewis, R. E.: Application of Para hydrogen Induced Polarization Techniques in NMR Spectroscopy and Imaging, Acc. Chem. Res., 45, 1247–1257, 2012.
+Dumez, J.-N., Vuichoud, B., Mammoli, D., Bornet, A., Pinon, A. C., Stevanato, G., Meier, B., Bodenhausen, G., Jannin, S., and Levitt, M. H.: Dynamic Nuclear Polarization of Long-Lived Nuclear Spin States in Methyl Groups, J. Phys. Chem. Lett., 8, 3549–3555, 2017.
+Faber, A., Lemke, A., Spangenberg, B., and Bolte, M.: Three hydrohalogenides of organic nitrogen bases, Acta Crystallogr. C, 55, IUC9900156, 1999.
+Fairen-Jimenez, D., Moggach, S. A., Wharmby, M. T., Wright, P. A., Parsons, S., and Düren, T.: Opening the Gate: Framework Flexibility in ZIF-8 Explored by Experiments and Simulations, J. Am. Chem. Soc., 133, 8900–8902, 2011.
+Galigné, J. L., Mouvet, M., and Falgueirettes, J.: Nouvelle détermination de la structure cristalline de l'acétate de lithium dihydraté CH3COOLi.2H2O, Acta Crystallogr. B, 26, 368–372, 1970.
+Gangu, K. K., Maddila, S., Mukkamala, S. B., and Jonnalagadda, S. B.: A review on contemporary Metal–Organic Framework materials, Inorg. Chim. Acta, 446, 61–74, 10.1016/j.ica.2016.02.062, 2016.
+Gonzalez-Nelson, A., Coudert, F.-X., and van der Veen, M.: Rotational Dynamics of Linkers in Metal–Organic Frameworks, Nanomaterials, 9, 330, 10.3390/nano9030330, 2019.
+Gueron, M.: Nuclear relaxation in macromolecules by paramagnetic ions: a novel mechanism, J. Magn. Reson., 19, 58–66, 1975.
+Gutsche, C. D., Dhawan, B., No, K. H., and Muthukrishnan, R.: Calixarenes. 4. The synthesis, characterization, and properties of the calixarenes from p-tert-butylphenol, J. Am. Chem. Soc., 103, 3782–3792, 1981.
+Halse, M. E.: Perspectives for hyperpolarisation in compact NMR, Trends Anal. Chem., 83, 76–83, 10.1016/j.trac.2016.05.004, 2016.
+Haupt, J.: Experimental Results on the Dynamic Polarisation in a Solid by Variation of Temperature, Z. Naturforsch. A, 28, 98–104, 10.1515/zna-1973-0117, 1973.
+Hollenbach, J., Anger, B., and Matysik, J.: Chapter 9. Probing Exchange and Diffusion in Confined Systems by 129Xe NMR Spectroscopy, in: Diffusion NMR of Confined Systems: Fluid Transport in Porous Solids and Heterogeneous Materials, edited by: Valiullin, R., The Royal Society of Chemistry, 294–317, 2016.
+Horsewill, A. J.: Quantum tunnelling aspects of methyl group rotation studied by NMR, Prog. Nucl. Mag. Res. Sp., 35, 359–389, 1999.

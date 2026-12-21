@@ -12,7 +12,13 @@ from pydantic import SecretStr
 
 from citeproof import __version__
 from citeproof.adapters.clock import FakeClock
-from citeproof.adapters.http.httpx_transport import USER_AGENT, HttpxTransport, user_agent
+from citeproof.adapters.http.httpx_transport import (
+    USER_AGENT,
+    HttpxTransport,
+    safe_request_path,
+    same_registry_host,
+    user_agent,
+)
 from citeproof.config.models import CiteProofConfig, NetworkConfig, ProviderConfig
 from citeproof.model.enums import UnavailableReason
 from citeproof.model.snapshot import RESPONSE_HEADER_ALLOWLIST, is_allowed_response_header
@@ -257,10 +263,10 @@ def test_same_host_redirect_is_followed_with_credentials(clock: FakeClock, mock:
 def test_cross_host_redirect_drops_credentials(clock: FakeClock, mock: respx.MockRouter) -> None:
     mock.get(URL).mock(
         return_value=httpx.Response(
-            302, headers={"location": f"https://elsewhere.example.net/x?mailto={EMAIL}&k=v"}
+            302, headers={"location": f"https://crossref.example.org/x?mailto={EMAIL}&k=v"}
         )
     )
-    other = mock.get("https://elsewhere.example.net/x").mock(return_value=httpx.Response(200))
+    other = mock.get("https://crossref.example.org/x").mock(return_value=httpx.Response(200))
     t = _transport(clock, api_keys={"crossref": SecretStr(KEY)}, contact_email=SecretStr(EMAIL))
     assert t.send(make_request(credentials=(XKEY, BEARER, MAILTO))).status == 200
     sent = other.calls.last.request
@@ -268,6 +274,42 @@ def test_cross_host_redirect_drops_credentials(clock: FakeClock, mock: respx.Moc
     assert EMAIL not in str(sent.url)
     assert sent.url.params["k"] == "v"
     assert sent.headers["user-agent"] == USER_AGENT
+
+
+def test_redirect_away_from_the_registry_is_not_followed(clock: FakeClock, mock: respx.MockRouter) -> None:
+    """A DOI's landing page (or any other host) is never requested: the server talks to the
+    registries only."""
+    mock.get(URL).mock(
+        return_value=httpx.Response(302, headers={"location": "https://internal-service.example:9443/admin"})
+    )
+    other = mock.get("https://internal-service.example:9443/admin").mock(return_value=httpx.Response(200))
+    resp = _transport(clock).send(make_request())
+    assert resp.status == 302
+    assert not other.called
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["/works/10.9999/../../10.1000/182", "/works/10.9999/./x", "/works/10.9/%2E%2E/x", "/works/10.9/a\\b"],
+)
+def test_a_path_that_would_move_is_not_sent(clock: FakeClock, mock: respx.MockRouter, path: str) -> None:
+    route = mock.route().mock(return_value=httpx.Response(200))
+    req = make_request().model_copy(update={"url": "https://api.crossref.example.org" + path})
+    with pytest.raises(TransportError) as err:
+        _transport(clock).send(req)
+    assert err.value.reason is UnavailableReason.UNSUPPORTED
+    assert not route.called
+
+
+def test_registry_hosts() -> None:
+    assert same_registry_host("api.crossref.org", "api.crossref.org")
+    assert same_registry_host("dblp.org", "www.dblp.org")
+    assert same_registry_host("api.openalex.org", "openalex.org")
+    assert not same_registry_host("doi.org", "evil.example")
+    assert not same_registry_host("doi.org", "doi.org.evil.example")
+    assert not same_registry_host("www.ebi.ac.uk", "uk")
+    assert safe_request_path("https://doi.org/ra/10.1000/x.y..z")
+    assert not safe_request_path("https://doi.org/ra/10.1000/..")
 
 
 def test_redirect_to_plain_http_is_not_followed(clock: FakeClock, mock: respx.MockRouter) -> None:

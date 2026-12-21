@@ -81,9 +81,14 @@ _STOP: Final = frozenset({"of", "the", "and", "for", "in", "on", "&"})
 
 
 def _pages(text: str) -> tuple[str, str]:
+    """First and last page; an abbreviated end page is read in full (``438-45`` is 438-445,
+    ``1330-3`` is 1330-1333: the printed end page keeps only the digits that differ)."""
     t = re.sub(r"\s*(--|\u2013|\u2014|-)\s*", "-", text.strip())
     first, _, last = t.partition("-")
-    return first.strip().lower(), (last.strip().lower() or first.strip().lower())
+    first, last = first.strip().lower(), (last.strip().lower() or first.strip().lower())
+    if first.isdigit() and last.isdigit() and len(last) < len(first):
+        last = first[: len(first) - len(last)] + last
+    return first, last
 
 
 def _container_equal(after: str, gold: str) -> bool:

@@ -7,6 +7,9 @@
   map of one ``D`` file.
 * :class:`GoldExtraction`: the exact entries and in-text citations of one synthetic document.
 * :class:`GoldCase`: one case (input files with SHA-256, suite, split, controls).
+* :class:`GoldPasteDocument`: one pasted reference list of the paste track (EVALUATION.md
+  section 2.17) with the span and printed fields of every reference; written by
+  ``build --track paste`` beside a corpus, never into the corpus's pinned schema folder.
 
 The acceptability matrix (:data:`ACCEPTABILITY`) is normative and copied from EVALUATION.md
 section 2.2; :func:`acceptability` applies it, including the fabricated row whose preferred
@@ -30,6 +33,8 @@ __all__ = [
     "ADJUDICATION_PENDING",
     "GEN_CLASSES",
     "GOLD_CLASSES",
+    "PASTE_NOISES",
+    "PASTE_TRACKS",
     "VERDICTS",
     "ExpectedDiff",
     "GoldAuthor",
@@ -41,6 +46,8 @@ __all__ = [
     "GoldExtraction",
     "GoldFields",
     "GoldIssue",
+    "GoldPasteDocument",
+    "GoldPasteEntry",
     "GoldReference",
     "GoldRelatedLink",
     "GoldWork",
@@ -48,10 +55,22 @@ __all__ = [
     "acceptability",
     "json_schemas",
     "load_gold",
+    "paste_json_schemas",
 ]
 
 Suite = Literal["G", "F", "C", "W", "H", "D", "E", "S", "K", "X"]
-Track = Literal["bib", "bbl", "pdf", "tex"]
+#: Input tracks of the committed corpora (their gold schemas are pinned; EVALUATION.md 2.14).
+CorpusTrack = Literal["bib", "bbl", "pdf", "tex"]
+#: Every input track: the corpus tracks and the pasted reference-list tracks (EVALUATION.md
+#: section 2.17): ``paste`` (plain text as a paste box or a ``.txt`` file submits it) and
+#: ``docx`` (the same list as a Word document). RIS and NBIB exports are not a track of 0.2.0.
+Track = Literal["bib", "bbl", "pdf", "tex", "paste", "docx"]
+PASTE_TRACKS: Final[tuple[str, ...]] = ("paste", "docx")
+#: Noise profiles of the paste track (``generators.paste``); ``clean`` is the perfect paste.
+PasteNoise = Literal[
+    "clean", "word", "pdfcopy", "indent", "web", "nodoi", "doiforms", "glued", "mixed", "damaged", "enc"
+]
+PASTE_NOISES: Final[tuple[str, ...]] = PasteNoise.__args__  # type: ignore[attr-defined]
 
 VERDICTS: Final[tuple[str, ...]] = (
     "VERIFIED",
@@ -244,7 +263,7 @@ class GoldReference(_Frozen):
     logical_key: str = Field(min_length=1)
     suite: Suite
     split: Split
-    track: Track = "bib"
+    track: CorpusTrack = "bib"
     domain: str = Field(min_length=1)
     work_kind: str = Field(min_length=1)
     gold_class: GoldClass
@@ -313,7 +332,7 @@ class GoldIssue(_Frozen):
     case_id: str = Field(min_length=1)
     suite: Suite
     split: Split
-    track: Track
+    track: CorpusTrack
     code: str = Field(min_length=1, description="injection code (S-DASH, K-MISSING, CP-SYN corruption, ...)")
     rule_ids: tuple[str, ...] = Field(min_length=1, description="any of these rule ids satisfies the gold")
     logical_key: str | None = None
@@ -395,7 +414,7 @@ class GoldCase(_Frozen):
     case_id: str = Field(min_length=1)
     suite: Suite
     split: Split
-    tracks: tuple[Track, ...] = Field(min_length=1)
+    tracks: tuple[CorpusTrack, ...] = Field(min_length=1)
     inputs: dict[str, str]
     entries: int = Field(ge=0)
     style: str | None = None
@@ -403,6 +422,78 @@ class GoldCase(_Frozen):
     generator: str = Field(min_length=1)
     seed: int
     pdf: str | None = Field(default=None, description="file name of the compiled PDF in the release deposit")
+
+
+class GoldPasteEntry(_Frozen):
+    """One reference of a pasted list as the generator wrote it (EVALUATION.md section 2.17).
+
+    ``start``/``end`` are code-point offsets of the reference in the list text as the reader
+    reads it (a byte-order mark removed, line ends LF; for a ``.docx`` the paragraphs joined by
+    LF), ``line``/``end_line`` its first and last line (1-based; a paragraph for ``.docx``).
+    ``fields`` are the printed values (what this rendering shows), not the truth of the work:
+    the truth stays in the case's :class:`GoldReference`. ``style`` is the style this entry is
+    rendered in (it differs from the document's for the ``mixed`` profile), ``noise`` the
+    profile applied, ``doi_input`` whether the printed text carries the DOI, ``damaged`` how
+    the ``damaged`` profile broke the entry (``truncated`` or ``merged`` with a neighbour),
+    ``authors_omitted`` whether the text omits authors without marking the cut.
+    """
+
+    order: int = Field(ge=1)
+    key: str = Field(min_length=1)
+    label: str | None = None
+    start: int = Field(ge=0)
+    end: int = Field(ge=0)
+    line: int = Field(ge=1)
+    end_line: int = Field(ge=1)
+    fields: GoldFields
+    style: str = Field(min_length=1)
+    noise: PasteNoise
+    doi_input: bool
+    damaged: Literal["truncated", "merged"] | None = None
+    #: The work has more authors than the entry prints (``fields.authors_truncated``) and the
+    #: printed text has no "et al." or other marker of the cut (gold rule ``authors-omitted@1``):
+    #: the pasted list really omits authors, so a metadata mismatch on them is a right answer.
+    authors_omitted: bool = False
+
+    @model_validator(mode="after")
+    def _span(self) -> GoldPasteEntry:
+        if self.end <= self.start or self.end_line < self.line:
+            raise ValueError("an entry span is non-empty and ordered")
+        return self
+
+
+class GoldPasteDocument(_Frozen):
+    """One pasted reference list: the input file of one paste-track partition.
+
+    ``document_id`` equals the partition id (``<case>.<track>``); ``layout`` is ``list`` (the
+    references only, perhaps under a heading), ``essay`` (prose, then a ``References`` heading
+    and the list) or ``single`` (one reference alone). ``encoding`` is how the file's bytes
+    were written (``utf-8``, ``utf-8-sig``, ``utf-16``, ``cp1252``, ``utf-8-crlf`` or
+    ``docx``).
+    """
+
+    document_id: str = Field(min_length=1)
+    case_id: str = Field(min_length=1)
+    split: Split
+    track: Literal["paste", "docx"]
+    style: str = Field(min_length=1)
+    noise: PasteNoise
+    layout: Literal["list", "essay", "single"]
+    file: str = Field(min_length=1)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    encoding: str = Field(min_length=1)
+    numbered: bool
+    entries: tuple[GoldPasteEntry, ...] = Field(min_length=1)
+    generator: str = Field(min_length=1)
+    seed: int
+
+    @model_validator(mode="after")
+    def _ordered(self) -> GoldPasteDocument:
+        if [e.order for e in self.entries] != list(range(1, len(self.entries) + 1)):
+            raise ValueError("entry orders are 1..n")
+        if len({e.key for e in self.entries}) != len(self.entries):
+            raise ValueError("a key appears once per document")
+        return self
 
 
 _MODELS: Final[dict[str, type[BaseModel]]] = {
@@ -414,14 +505,23 @@ _MODELS: Final[dict[str, type[BaseModel]]] = {
 }
 
 
+#: Gold of the paste track, written beside a corpus (never into its pinned schema folder).
+_PASTE_MODELS: Final[dict[str, type[BaseModel]]] = {"paste": GoldPasteDocument}
+
+
 def json_schemas() -> dict[str, dict[str, Any]]:
-    """JSON Schema (draft 2020-12, pydantic) of every gold file kind."""
+    """JSON Schema (draft 2020-12, pydantic) of every gold file kind of a corpus."""
     return {name: model.model_json_schema() for name, model in sorted(_MODELS.items())}
+
+
+def paste_json_schemas() -> dict[str, dict[str, Any]]:
+    """JSON Schema of the paste-track gold (``gold/paste.jsonl`` of a paste build)."""
+    return {name: model.model_json_schema() for name, model in sorted(_PASTE_MODELS.items())}
 
 
 def load_gold(path: pathlib.Path, kind: str) -> list[BaseModel]:
     """Validate every line of a gold JSONL file against the model of ``kind``."""
-    model = _MODELS[kind]
+    model = _MODELS[kind] if kind in _MODELS else _PASTE_MODELS[kind]
     out: list[BaseModel] = []
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():

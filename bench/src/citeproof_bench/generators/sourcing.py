@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import pathlib
+from collections.abc import Sequence
 from typing import Final
 
 from citeproof_bench.generators.sources import dblp, domains
@@ -85,20 +86,27 @@ def run_source(
     offline: bool = False,
     requests: pathlib.Path | None = None,
     pool_generation: int = 1,
-    exclude: pathlib.Path | None = None,
+    exclude: pathlib.Path | Sequence[pathlib.Path] | None = None,
 ) -> dict[str, object]:
     """Run one builder; returns the log record that is also written to ``logs/<name>.json``.
 
     ``pool_generation`` selects the queries and rank salts
-    (:mod:`citeproof_bench.generators.sources.generation`); ``exclude`` is the pool folder of
-    an earlier generation whose works must not occur again (by work identity).
+    (:mod:`citeproof_bench.generators.sources.generation`); ``exclude`` is the pool folder (or
+    the pool folders) of the earlier generations whose works must not occur again (by work
+    identity).
     """
     if name not in SOURCES:
         raise ValueError(f"unknown source {name!r}; expected one of {', '.join(SOURCES)}")
     gen = generation(pool_generation)
     if gen.number > 1 and exclude is None and name not in ("surnames", "doi-probes"):
         raise ValueError("a pool generation after 1 needs --exclude POOLS (the earlier generation's pools)")
-    exclusion = Exclusion.from_pools(exclude / "genuine") if exclude is not None else None
+    excluded = [exclude] if isinstance(exclude, pathlib.Path) else list(exclude or ())
+    if gen.number > 2 and len(excluded) < gen.number - 1 and name not in ("surnames", "doi-probes"):
+        raise ValueError(
+            f"pool generation {gen.number} needs --exclude for every earlier generation "
+            f"({gen.number - 1} pool folders)"
+        )
+    exclusion = Exclusion.from_pools(*(e / "genuine" for e in excluded)) if excluded else None
     fetcher = Fetcher(raw_dir / "http-cache", offline=offline)
     inputs: dict[str, str] = {}
     try:

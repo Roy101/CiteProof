@@ -126,17 +126,17 @@ Evaluate:
 
 Compare different matching algorithms, rule configurations, and provider combinations through ablation experiments.
 
-### 10. Engineering workflow
+### 10. Engineering practice
 
-Before implementation, create REQUIREMENTS.md, ARCHITECTURE.md, RULE_SPECIFICATION.md, VERIFICATION_PROTOCOL.md, and EVALUATION.md.
+The design is written down in REQUIREMENTS.md, ARCHITECTURE.md, RULE_SPECIFICATION.md, VERIFICATION_PROTOCOL.md, and EVALUATION.md, and the code follows them.
 
-Review existing open-source tools and external API documentation. Reuse established libraries wherever appropriate.
+Existing open-source tools and the registries' API documentation were reviewed first. Established libraries are reused wherever appropriate.
 
-Implement the deterministic core before the frontend. Establish comprehensive unit, integration, regression, and end-to-end tests.
+The deterministic core comes before the user interfaces. Unit, integration, regression, and end-to-end tests cover it.
 
-Every implemented feature must be functional and tested. Do not substitute placeholder results, simulated verification, or hardcoded demonstration data for real functionality.
+Every feature is functional and tested. There are no placeholder results, simulated verification, or hardcoded demonstration data in place of real functionality.
 
-The final system must be explainable, reproducible, configurable, local-first, and independent of all AI services.
+The system must be explainable, reproducible, configurable, local-first, and independent of all AI services.
 
 ---
 

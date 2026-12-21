@@ -3,7 +3,7 @@ links) and as test oracle.
 
 hyperref writes one named destination ``cite.<key>`` (biblatex: ``cite.<refsection>@<key>``)
 per bibliography item and one ``/Link`` annotation per printed citation label. Both are
-author-generated, deterministic data, not inference (research note 08 section 4):
+author-generated, deterministic data, not inference (docs/research/08 section 4):
 
 * :func:`locate_anchors` maps every ``cite.*`` destination to the reference line it marks.
   hyperref raises the anchor by about one ``\\baselineskip`` above the item's first baseline,

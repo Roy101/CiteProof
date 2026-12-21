@@ -1,4 +1,4 @@
-"""Greedy constrained union-find (research note 11 section 2.4; ARCHITECTURE.md section 23 step 3).
+"""Greedy constrained union-find (docs/research/11 section 2.4; ARCHITECTURE.md section 23 step 3).
 
 Merge edges are the ``confirmed`` and ``probable`` pair decisions. They are processed in
 batches of equal strength ``(class rank, -weight)`` (confirmed before probable, stronger weight

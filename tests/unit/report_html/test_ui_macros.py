@@ -241,7 +241,8 @@ def test_tabs_mark_the_current_section_and_show_counts() -> None:
     well_formed(html)
     assert '<nav class="toc run-nav" aria-label="Run sections">' in html
     assert '<li><a href="/r" aria-current="page">Overview</a></li>' in html
-    assert '<li><a href="/r/references">References</a><span class="count">40</span></li>' in html
+    # the count is inside the link: the current-tab underline and the focus ring cover it
+    assert '<li><a href="/r/references">References<span class="count">40</span></a></li>' in html
 
 
 def test_data_table_shell() -> None:

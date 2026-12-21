@@ -67,7 +67,7 @@ from citeproof.core.refparse.reasons import checked_reasons
 from citeproof.model.base import CPModel
 from citeproof.model.citation import CitationOccurrence
 from citeproof.model.document import Document
-from citeproof.model.enums import Confidence, LinkMethod, RecordSourceFormat, WorkKind
+from citeproof.model.enums import PRINTED_SOURCE_FORMATS, Confidence, LinkMethod, RecordSourceFormat, WorkKind
 from citeproof.model.fields import Diagnostic, FieldValue, Uncertainty
 from citeproof.model.links import RecordLink
 from citeproof.model.matching import FieldComparison, TraceStep
@@ -567,7 +567,7 @@ def align_records(
     ordered = sorted(records, key=lambda r: (r.artifact_id, r.ordinal))
     sources = _by_artifact(r for r in ordered if r.source_format in SOURCES)
     keyed = _by_artifact(r for r in ordered if r.source_format in KEYED_RENDERINGS)
-    pdfs = _by_artifact(r for r in ordered if r.source_format is RecordSourceFormat.PDF_REFERENCE)
+    pdfs = _by_artifact(r for r in ordered if r.source_format in PRINTED_SOURCE_FORMATS)
     linker = _Linker()
     views: dict[str, WorkView] = {}
 
@@ -622,10 +622,12 @@ def resolve_citations(
 
 # -- extracted BibTeX export data ---------------------------------------------------------------
 
-#: Records whose fields were extracted (from a PDF or a ``.bbl``/``thebibliography`` text).
+#: Records whose fields were extracted (from a PDF, a ``.bbl``/``thebibliography`` text or a
+#: plain-text reference list).
 EXTRACTED_FORMATS: Final[frozenset[RecordSourceFormat]] = frozenset(
     {
         RecordSourceFormat.PDF_REFERENCE,
+        RecordSourceFormat.TEXT_REFERENCE,
         RecordSourceFormat.BBL_BIBITEM,
         RecordSourceFormat.BIBLATEX_BBL_ENTRY,
         RecordSourceFormat.LATEX_THEBIBLIOGRAPHY,

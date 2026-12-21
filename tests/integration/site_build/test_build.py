@@ -89,7 +89,9 @@ def test_browser_edition_copied_unchanged_and_linked(full_bundle: dict[str, byte
     assert "browser/app.js" in full_bundle
     index = full_bundle["index.html"].decode()
     assert 'href="browser/"' in index
-    assert "Open in browser" in index
+    # the home page's own paste box is the way in; every other page keeps the bar's chip
+    assert "Open in browser" not in index
+    assert "Open in browser" in full_bundle["quick-start.html"].decode()
     assert "not part of this build" not in index
 
 

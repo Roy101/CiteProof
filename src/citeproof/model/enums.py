@@ -5,6 +5,8 @@ from __future__ import annotations
 from enum import StrEnum
 
 __all__ = [
+    "KEYLESS_SOURCE_FORMATS",
+    "PRINTED_SOURCE_FORMATS",
     "ApprovalState",
     "BaselineState",
     "CitationVia",
@@ -27,6 +29,7 @@ __all__ = [
     "ProvenanceKind",
     "ProviderRole",
     "QueryField",
+    "ReadTier",
     "RecordSourceFormat",
     "RelatedKind",
     "RenderStatus",
@@ -60,6 +63,7 @@ class InputFormat(StrEnum):
     PDF = "pdf"
     BST = "bst"
     CSL = "csl"
+    REFLIST = "reflist"  # a plain-text reference list (.txt, pasted text, .docx/.odt)
 
 
 class InputRole(StrEnum):
@@ -78,6 +82,32 @@ class RecordSourceFormat(StrEnum):
     BIBLATEX_BBL_ENTRY = "biblatex_bbl_entry"  # biber-generated \\entry
     LATEX_THEBIBLIOGRAPHY = "latex_thebibliography"
     PDF_REFERENCE = "pdf_reference"
+    TEXT_REFERENCE = "text_reference"  # one reference of a plain-text list (pasted, .txt, .docx)
+
+
+#: Record sources without a citation key (identified by printed label and logical key).
+KEYLESS_SOURCE_FORMATS: frozenset[RecordSourceFormat] = frozenset(
+    {RecordSourceFormat.PDF_REFERENCE, RecordSourceFormat.TEXT_REFERENCE}
+)
+#: Record sources whose fields were read from printed reference text by the reference grammars.
+PRINTED_SOURCE_FORMATS: frozenset[RecordSourceFormat] = frozenset(
+    {RecordSourceFormat.PDF_REFERENCE, RecordSourceFormat.TEXT_REFERENCE}
+)
+
+
+class ReadTier(StrEnum):
+    """How reliably one reference was read (``BibRecord.read_tier``; text references only).
+
+    The tier bounds which verdicts the reference may receive (VERIFICATION_PROTOCOL.md
+    section 7.3): an ``unreadable`` reference is never looked up and is always NOT_CHECKED;
+    an ``identifier_only`` reference is looked up by its identifiers only and is never
+    accused; only a ``readable`` reference whose identity fields are all HIGH may be.
+    """
+
+    STRUCTURED = "structured"  # fields read verbatim from a structured record
+    READABLE = "readable"  # title, first author and year read at HIGH, boundary certain
+    IDENTIFIER_ONLY = "identifier_only"  # a clean identifier, but the text was not read reliably
+    UNREADABLE = "unreadable"  # not read reliably: reported, never looked up, never accused
 
 
 class Severity(StrEnum):
@@ -104,7 +134,7 @@ class RuleCategory(StrEnum):
     STYLE = "style"  # citation style compliance
     STATUS = "status"  # publication status (retraction, preprint superseded, ...)
     COVERAGE = "coverage"  # manuscript citation coverage (missing / uncited)
-    EXTRACTION = "extraction"  # explicit extraction uncertainty from PDF/BBL parsing
+    EXTRACTION = "extraction"  # explicit extraction uncertainty (PDF, BBL, pasted text)
     ENGINE = "engine"  # tool diagnostics (bad suppression, engine unavailable, ...)
 
 
@@ -187,6 +217,7 @@ class UnavailableReason(StrEnum):
     UNSUPPORTED = "unsupported"  # provider cannot answer this identifier/query type
     RUN_BUDGET_EXHAUSTED = "run_budget_exhausted"  # per-run request COUNT budget reached (deterministic)
     PRIVACY_BLOCKED = "privacy_blocked"  # query not permitted by [privacy] config; nothing was sent
+    INPUT_UNREADABLE = "input_unreadable"  # the reference could not be read reliably; nothing was sent
 
     @property
     def sends_request(self) -> bool:
@@ -203,6 +234,7 @@ _NO_REQUEST_REASONS: frozenset[UnavailableReason] = frozenset(
         UnavailableReason.UNSUPPORTED,
         UnavailableReason.RUN_BUDGET_EXHAUSTED,
         UnavailableReason.PRIVACY_BLOCKED,
+        UnavailableReason.INPUT_UNREADABLE,
     }
 )
 

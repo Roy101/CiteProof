@@ -4,7 +4,7 @@ Role ``id_registry`` (``model.verdict.PROVIDER_ROLES``): PubMed answers identifi
 only and never counts towards search coverage. It owns PMIDs, so a documented "no such
 PMID" answer is a NOT_FOUND fact about that identifier (VERIFICATION_PROTOCOL.md section 6).
 
-Request (research note 07 section A.4, note 00 section 2)::
+Request (docs/research/07 section A.4, 00 section 2)::
 
     GET https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi
         ?db=pubmed&id=<pmid>&retmode=json[&tool=<app name>][&email=<slot>][&api_key=<slot>]
@@ -455,7 +455,7 @@ class PubMedProvider(Provider):
             response_headers_read=("content-type",),
             key_requirement="optional",
             rate_limit=RateLimitPolicy(
-                # NCBI: 3 requests/s without a key, 10/s with one (note 07 section A.4);
+                # NCBI: 3 requests/s without a key, 10/s with one (docs/research/07 section A.4);
                 # the 429 carries Retry-After and x-ratelimit-remaining (observed live).
                 min_interval_ms=120 if keyed else 400,
                 max_concurrency=1,

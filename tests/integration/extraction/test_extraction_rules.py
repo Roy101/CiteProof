@@ -164,4 +164,4 @@ def test_consistent_anchors_are_not_reported() -> None:
 
 def test_rule_ids_in_the_pack() -> None:
     text = PACK.read_text(encoding="utf-8")
-    assert re.findall(r"id: (CP-EXT-\d+)", text) == ["CP-EXT-001", "CP-EXT-002", "CP-EXT-003"]
+    assert re.findall(r"id: (CP-EXT-\d+)", text) == [f"CP-EXT-00{n}" for n in range(1, 8)]

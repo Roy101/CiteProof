@@ -37,6 +37,7 @@ __all__ = [
     "input_doi_map",
     "load_relations",
     "namespace",
+    "paste_items",
     "reference_items",
     "source_file",
     "track_family",
@@ -53,13 +54,25 @@ def namespace(token: str) -> str:
     return token.split(":", 1)[0]
 
 
+#: Track families of the paste track (EVALUATION.md 2.17).
+PASTE_FAMILIES: Final = frozenset({"paste", "docx"})
+
+
 def track_family(track: str) -> str:
-    """``bib``, ``bbl``, ``pdf`` or ``tex`` for a partition track."""
+    """``bib``, ``bbl``, ``pdf``, ``tex``, ``paste`` or ``docx`` for a partition track."""
     if track.startswith("bbl"):
         return "bbl"
     if track.startswith("pdf"):
         return "pdf"
+    head = track.split("-", 1)[0]
+    if head in PASTE_FAMILIES:
+        return head
     return track
+
+
+def is_paste(p: Projection) -> bool:
+    """Whether a partition belongs to the paste track (scored by :func:`paste_items` only)."""
+    return track_family(p.track) in PASTE_FAMILIES
 
 
 @dataclass(frozen=True)
@@ -87,6 +100,14 @@ class ScoredRef:
     retrievals: tuple[str, ...]
     snapshot_id: str | None
     input_doi: str | None = None
+    #: Paste track only: the gold entry of the pasted document (printed fields, span, style,
+    #: noise, ``doi_input``, ``damaged``) with the document's ``layout``, ``track`` and
+    #: ``numbered``; the record's text facts (line span, read tier, field readings); the
+    #: verification's read tier and ``identity_fields_high``.
+    paste: Mapping[str, Any] | None = None
+    record_text: Mapping[str, Any] | None = None
+    read_tier: str | None = None
+    identity_fields_high: bool | None = None
     #: Whether the rendered input of this track (the ``.bib`` entry, or the ``.bbl`` item that
     #: the bbl and pdf tracks are built from) carries a DOI; ``None`` when not determined.
     doi_in_input: bool | None = None
@@ -224,7 +245,7 @@ def reference_items(
     items: list[ScoredRef] = []
     unaligned: list[dict[str, Any]] = []
     for p in projections:
-        if not p.case_id.startswith("R-") or not p.ok:
+        if not p.case_id.startswith("R-") or not p.ok or is_paste(p):
             continue
         golds = gold.references_of(p.case_id, p.track)
         keymap = record_key_map(p, gold)
@@ -249,6 +270,85 @@ def reference_items(
             v = verifs.get(rid_or_none) if rid_or_none is not None else None
             rec = recs.get(rid_or_none) if rid_or_none is not None else None
             items.append(_item(p, key, golds[key], v, rec, relations))
+    return items, unaligned
+
+
+#: Verdicts also right for a reference whose pasted text omits authors without a marker
+#: (gold rule ``authors-omitted@1``).
+OMITTED_AUTHORS_ACCEPTABLE: Final = ("METADATA_MISMATCH", "VERIFIED_WITH_CORRECTIONS")
+
+
+def paste_items(
+    projections: Iterable[Projection], gold: GoldSet, relations: Mapping[str, frozenset[str]]
+) -> tuple[list[ScoredRef], list[dict[str, Any]]]:
+    """(items, unaligned records) of the paste-track partitions (EVALUATION.md 2.17).
+
+    One item per reference of the pasted document (a single-reference file has one), aligned by
+    :func:`citeproof_bench.score.common.align_paste_records`; a reference no record aligned with
+    is kept with ``verdict = None`` (not extracted). Every record that aligns with no reference
+    of the document is returned as unaligned, with its verdict, read tier and
+    ``identity_fields_high``: an accusation among them counts as a false accusation."""
+    items: list[ScoredRef] = []
+    unaligned: list[dict[str, Any]] = []
+    for p in projections:
+        if not is_paste(p) or not p.ok:
+            continue
+        doc = gold.paste.get(p.partition_id)
+        if doc is None:
+            continue
+        golds = gold.references_of(p.case_id)
+        keymap = record_key_map(p, gold)
+        verifs = {str(v["record_id"]): v for v in p.data.get("verifications") or []}
+        recs = {str(r["record_id"]): r for r in p.data.get("records") or []}
+        by_key = {key: rid for rid, key in sorted(keymap.items())}
+        for rid in sorted(set(verifs) | set(recs)):
+            if rid in keymap:
+                continue
+            v = verifs.get(rid) or {}
+            rec = recs.get(rid) or {}
+            unaligned.append(
+                {
+                    "identity_fields_high": v.get("identity_fields_high"),
+                    "layout": doc["layout"],
+                    "numbered": doc["numbered"],
+                    "partition_id": p.partition_id,
+                    "read_tier": v.get("read_tier") or (rec.get("text") or {}).get("read_tier"),
+                    "record_id": rid,
+                    "span": [(rec.get("text") or {}).get("line"), (rec.get("text") or {}).get("end_line")],
+                    "style": doc["style"],
+                    "noise": doc["noise"],
+                    "title": rec.get("title"),
+                    "track": track_family(p.track),
+                    "verdict": v.get("verdict"),
+                }
+            )
+        facts = {"layout": doc["layout"], "numbered": doc["numbered"], "document_track": doc["track"]}
+        for entry in doc["entries"]:
+            key = str(entry["key"])
+            if key not in golds:
+                continue
+            aligned = by_key.get(key)
+            v = verifs.get(aligned) if aligned is not None else None
+            rec = recs.get(aligned) if aligned is not None else None
+            g = golds[key]
+            if entry.get("authors_omitted") and g.get("gold_class") not in ("fabricated", "hybrid"):
+                # gold rule ``authors-omitted@1``: the pasted text really omits authors without a
+                # marker, so a metadata mismatch (or a correction) on them is a right answer
+                extra = [
+                    x for x in OMITTED_AUTHORS_ACCEPTABLE if x not in (g.get("acceptable_verdicts") or [])
+                ]
+                g = {**g, "acceptable_verdicts": [*(g.get("acceptable_verdicts") or []), *extra]}
+            it = _item(p, key, g, v, rec, relations)
+            items.append(
+                dataclasses.replace(
+                    it,
+                    paste={**entry, **facts},
+                    record_text=None if rec is None else rec.get("text"),
+                    read_tier=None if v is None else v.get("read_tier"),
+                    identity_fields_high=None if v is None else v.get("identity_fields_high"),
+                    doi_in_input=bool(entry["doi_input"]),
+                )
+            )
     return items, unaligned
 
 

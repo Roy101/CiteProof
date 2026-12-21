@@ -61,6 +61,7 @@ from citeproof.model.location import SourceLocation
 from citeproof.model.manifest import Report, RunManifest
 from citeproof.model.record import BibRecord
 from citeproof.model.rules import SARIF_LEVEL, RuleDescriptor
+from citeproof.report.textsafe import escape_json_bytes
 
 __all__ = [
     "COLUMN_KIND",
@@ -567,4 +568,4 @@ def build_sarif(report: Report) -> dict[str, Any]:
 
 def to_sarif(report: Report) -> bytes:
     """Canonical bytes of :func:`build_sarif` (sorted keys, compact, UTF-8, trailing newline)."""
-    return canonical_dumps(build_sarif(report))
+    return escape_json_bytes(canonical_dumps(build_sarif(report)), visible=True)

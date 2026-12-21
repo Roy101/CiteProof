@@ -1,0 +1,20 @@
+Bang S, Korfiatis GP, Meng X (2005) Removal of arsenic from water by zero-valent iron. J Hazard Mater 121:61–67.
+Bhatnagar A, Sillanpää M (2011) A review of emerging adsorbents for nitrate removal from water. Chem Eng J 168:493–504.
+Bohdziewicz J, Bodzek M, Wqsik E (1999) The application of reverse osmosis and nanofiltration to the removal of nitrates from groundwater. Desalination 121:139–147.
+Cheng IF, Muftikian R, Fernando Q, Korte N (1997) Reduction of nitrate to ammonia by zero-valent iron. Chemosphere 35:2689–2695
+Choe S, Chang Y-Y, Hwang K-Y, Khim J (2000) Kinetics of reductive denitrification by nanoscale zero-valent iron. Chemosphere 41:1307–1311
+Choe S, Liljestrand HM, Khim J (2004) Nitrate reduction by zero-valent iron under different pH regimes. Appl Geochem 19:335–342.
+Choi K, Lee W (2012) Enhanced degradation of trichloroethylene in nano-scale zero-valent iron Fenton system with Cu(II). J Hazard Mater 211–212:146–153. https://doi.org/10.1016/j.jhazmat.2011.10.056
+Clouthier MP, Taveauc JR, Dastidard AG, Morrisone LS, Zaloshf RG, Ripleyg RC, Khanh FI, Amyotte PR (2019) Iron and aluminum powder explosibility in 20-L and 1-m3 chambers. J Loss Prev Process Ind 62:103927. https://doi.org/10.1016/j.jlp.2019.103927
+Eljamal O, Mokete R, Matsunaga N, Sugihara Y (2018) Chemical pathways of nanoscale zero-valent iron (NZVI) during its transformation in aqueous solutions. J Environ Chem Eng 6:6207–6220
+Fan X, Guan X, Ma J, Ai H (2009) Kinetics and corrosion products of aqueous nitrate reduction by iron powder without reaction conditions control. J Environ Sci 21:1028–1035
+Fu F, Dionysiou DD, Liu H (2014) The use of zero-valent iron for groundwater remediation and wastewater treatment: a review. J Hazard Mater 267:194–205
+Govindan K, Noel M, Mohan R (2015) Removal of nitrate ion from water by electrochemical approaches. J Water Process Eng 6:58–63
+Häyrynen K, Langwaldt J, Pongrácz E, Väisänen V, Mänttäri M, Keiski RL (2008) Separation of nutrients from mine water by reverse osmosis for subsequent biological treatment. Miner Eng 21:2–9.
+Häyrynen K, Pongrácz E, Väisänen V, Pap N, Mänttäri M, Langwaldt J, Keiski RL (2009) Concentration of ammonium and nitrate from mine water by reverse osmosis and nanofiltration. Desalination 240:280–289.
+Hekmatzadeh AA, Karimi-Jashni A, Talebbeydokhti N, Kløve B (2013) Adsorption kinetics of nitrate ions on ion exchange resin. Desalination 326:125–134
+Huang YH, Zhang TC (2004) Effects of low pH on nitrate reduction by iron powder. Water Res 38:2631–2642.
+Hwang Y-H, Kim D-G, Shin H-S (2011) Mechanism study of nitrate reduction by nano zero valent iron. J Hazard Mater 185:1513–1521
+Jeong J-Y, Kim H-K, Kim J-H, Park J-Y (2012) Electrochemical removal of nitrate using ZVI packed bed bipolar electrolytic cell. Chemosphere 89:172–178.
+Koren DW, Gould WD, Bédard P (2000) Biological removal of ammonia and nitrate from simulated mine and mill effluents. Hydrometallurgy 56:127–144
+Lai P, Zhao H-Z, Zeng M, Ni J-R (2009) Study on treatment of coking wastewater by biofilm reactors combined with zero-valent iron process. J Hazard Mater 162:1423–1429.

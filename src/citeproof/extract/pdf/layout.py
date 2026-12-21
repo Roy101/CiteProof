@@ -1,7 +1,7 @@
 """Header/footer removal, band XY-cut, whitespace-gutter column detection, same-gutter band merge;
 reading order with explicit uncertainty.
 
-The algorithms are those of research note 08 sections 2.2 and 2.3, on integer centipoints:
+The algorithms are those of docs/research/08 sections 2.2 and 2.3, on integer centipoints:
 
 1. **Gutter detection** (whitespace projection). The x coverage of words narrower than half
    the page is histogrammed at 1 pt resolution and searched in the 30-70 % width window. A
@@ -29,7 +29,7 @@ Reading order is never decided silently when the geometry is ambiguous. The reas
 ``column_order_uncertain`` is added to the lines concerned, and to the page, when
 
 * a spanning row sits between column rows of one band (a full-width object inside the
-  column flow, the R-CNN failure of note 08 section 2.3), or
+  column flow, the R-CNN failure of docs/research/08 section 2.3), or
 * in a multi-column document, a full-width block that holds a float caption or table rows
   interrupts the column flow (where the float belongs in the reading order is unknown).
   Such lines are also marked :attr:`~citeproof.extract.pdf.lines.Line.full_width_block`.

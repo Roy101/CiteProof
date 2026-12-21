@@ -1,5 +1,5 @@
 """Comparators (VERIFICATION_PROTOCOL.md section 10.2) and the measured comparator table of
-research note 11 section 1.3."""
+docs/research/11 section 1.3."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from citeproof.core.matching.comparators import (
     first_author_similarity,
     identifier_key,
     record_view,
+    unsplit_name_view,
     view_identifiers,
 )
 from citeproof.core.normalize.names import name_keys
@@ -50,10 +51,10 @@ def aview(names: str, *, truncated: bool = False) -> WorkView:
     )
 
 
-# -- note 11 section 1.3 -----------------------------------------------------------------------
+# -- docs/research/11 section 1.3 --------------------------------------------------------------
 
 NOTE11 = [
-    # (a, b, rapidfuzz ratio measured in note 11, expected level)
+    # (a, b, rapidfuzz ratio measured in docs/research/11, expected level)
     (
         "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
         "{BERT}: Pre-Training of Deep Bidirectional Transformers for Language Understanding",
@@ -391,3 +392,46 @@ def test_entry_view_never_parses_unexpanded_raw_authors() -> None:
     assert not view.has_corporate_author
     undefined = read_bib(b"@article{k, author = jsmith, title={T}}\n").records[0]
     assert entry_view(undefined, WorkKind.JOURNAL_ARTICLE).authors == ()
+
+
+# -- authors.unsplit_name@1 ----------------------------------------------------------------------
+
+
+def _ev(author: str) -> WorkView:
+    return entry_view(entry({"author": author, "title": "T"}), WorkKind.OTHER)
+
+
+def _unsplit_record(*families: str) -> WorkView:
+    from citeproof.core.normalize.names import person_from_parts
+
+    people = tuple(p for p in (person_from_parts(None, f, name=f) for f in families) if p)
+    return unsplit_name_view(provider_record("datacite", "d1", title="T", authors=people))
+
+
+def test_a_registry_name_held_whole_in_the_family_part_matches_its_last_word() -> None:
+    # DataCite ``familyName: "Ada Lovelace"`` with no given name
+    rv = _unsplit_record("Ada Lovelace", "Charles Babbage")
+    assert compare_authors(_ev("Lovelace, Ada and Babbage, Charles"), rv)[0] == "all_family"
+    assert compare_authors(_ev("Lovelace, A. and others"), rv)[0] == "all_family"
+
+
+def test_an_unsplit_registry_name_keeps_its_whole_key_first_and_other_names_still_differ() -> None:
+    rv = _unsplit_record("Ada Lovelace")
+    assert rv.author_families[0][0] == "adalovelace"
+    assert compare_authors(_ev("Babbage, Charles"), rv)[0] == "none"
+
+
+def test_matching_never_uses_the_unsplit_keys() -> None:
+    from citeproof.core.normalize.names import person_from_parts
+
+    people = tuple(p for p in (person_from_parts(None, "Ada Lovelace", name="Ada Lovelace"),) if p)
+    rv = record_view(provider_record("datacite", "d1", title="T", authors=people))
+    assert compare_authors(_ev("Lovelace, Ada"), rv)[0] == "none"
+
+
+def test_an_entry_name_is_never_resplit() -> None:
+    ev = _ev("Ada Lovelace")
+    # the entry side keeps the keys of section 8.2 only (primary and swapped)
+    assert ev.author_families == (
+        tuple(sorted({k.family for k in name_keys(ev.authors[0]).all if k.family})),
+    )

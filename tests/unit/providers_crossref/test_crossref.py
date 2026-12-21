@@ -158,7 +158,7 @@ def test_search_rows_from_context() -> None:
 
 
 def test_select_fields_cover_mapping_and_exclude_unselectable() -> None:
-    assert "subtype" not in SELECT_FIELDS  # not selectable on list routes (note 02 section 3.4)
+    assert "subtype" not in SELECT_FIELDS  # not selectable on list routes (docs/research/02 section 3.4)
     assert len(set(SELECT_FIELDS)) == len(SELECT_FIELDS)
     for needed in ("DOI", "title", "author", "issued", "updated-by", "update-to", "relation", "type"):
         assert needed in SELECT_FIELDS
@@ -570,7 +570,7 @@ def test_work_kind_table(
 def test_notice_needs_notice_title_and_update_to() -> None:
     assert crossref_work_kind("journal-article", None, "Retraction notice to: X", True)[0] is WorkKind.NOTICE
     assert crossref_work_kind("journal-article", None, "Erratum", True)[0] is WorkKind.NOTICE
-    # a retracted article carrying publisher update-to entries is not a notice (note 02 section 5.2)
+    # a retracted article carrying publisher update-to entries is not a notice (docs/research/02 section 5.2)
     assert crossref_work_kind("journal-article", None, "RETRACTED: X", True)[0] is WorkKind.JOURNAL_ARTICLE
     assert (
         crossref_work_kind("journal-article", None, "Retraction of X", False)[0] is WorkKind.JOURNAL_ARTICLE

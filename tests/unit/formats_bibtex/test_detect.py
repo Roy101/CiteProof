@@ -74,7 +74,7 @@ def test_inconclusive_content_uses_the_extension_hint() -> None:
 @pytest.mark.parametrize(
     ("data", "name"),
     [
-        ((DETECT / "unknown.txt").read_bytes(), "unknown.txt"),
+        ((DETECT / "unknown.txt").read_bytes(), None),  # plain text without a .txt name
         (b"", None),
         (b"", "empty.bst"),  # an empty style program is not a style
         (b"\x00\x01\x02binary", "blob.bib"),

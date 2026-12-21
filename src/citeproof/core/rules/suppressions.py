@@ -32,7 +32,7 @@ from ruamel.yaml.error import MarkedYAMLError
 
 from citeproof.core.rules.fingerprints import identity_fingerprint, value_fingerprint
 from citeproof.core.rules.gating import deprecation_finding
-from citeproof.core.rules.loader import yaml_anchor_position
+from citeproof.core.rules.loader import yaml_anchor_position, yaml_depth_position
 from citeproof.errors import ConfigError
 from citeproof.model.base import canonical_dumps
 from citeproof.model.bibfile import SuppressionDirective
@@ -232,11 +232,16 @@ def parse_suppression_records(text: str, source: str = "suppressions.yaml") -> t
     """
     y = YAML(typ="safe", pure=True)
     y.allow_duplicate_keys = False
+    deep = yaml_depth_position(text)
+    if deep is not None:
+        raise ConfigError(f"{source}:{deep[0]}:{deep[1]}: yaml: too deeply nested")
     try:
         anchor = yaml_anchor_position(text)
         if anchor is not None:
             raise ConfigError(f"{source}:{anchor[0]}:{anchor[1]}: yaml: anchors and aliases are not allowed")
         doc: Any = y.load(text)
+    except RecursionError:
+        raise ConfigError(f"{source}:1:1: yaml: too deeply nested") from None
     except MarkedYAMLError as exc:
         mark = exc.problem_mark or exc.context_mark
         line, col = (mark.line + 1, mark.column + 1) if mark else (1, 1)

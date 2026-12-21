@@ -1,0 +1,535 @@
+{
+ "counts": {
+  "D.entries": 265,
+  "D.files": 5,
+  "D.groups": 55,
+  "D.pair_type.author_abbrev": 5,
+  "D.pair_type.incomplete": 7,
+  "D.pair_type.same_arxiv": 8,
+  "D.pair_type.same_doi": 8,
+  "D.pair_type.same_key": 8,
+  "D.pair_type.title_cosmetic": 7,
+  "D.pair_type.title_minor": 6,
+  "D.pair_type.venue_abbrev": 6,
+  "D.related": 9,
+  "D.unrelated_pairs": 12,
+  "E.synthetic_documents": 59,
+  "E.synthetic_pdfs": 56,
+  "F.detectable_by_design": 40,
+  "G.domain.biomed": 138,
+  "G.domain.cs": 317,
+  "G.domain.humanities": 100,
+  "G.domain.physics": 94,
+  "G.double_check_sample": 121,
+  "G.hard_case_items": 250,
+  "G.kind.book": 71,
+  "G.kind.book_chapter": 22,
+  "G.kind.dataset": 5,
+  "G.kind.journal_article": 320,
+  "G.kind.notice": 7,
+  "G.kind.preprint": 60,
+  "G.kind.proceedings_article": 105,
+  "G.kind.report": 15,
+  "G.kind.software": 6,
+  "G.kind.standard": 9,
+  "G.kind.thesis": 27,
+  "G.kind.webpage": 2,
+  "G.with_doi": 487,
+  "G.without_doi": 162,
+  "cases": 54,
+  "issues.C.expected": 42,
+  "issues.C.forbidden": 33,
+  "issues.K.expected": 26,
+  "issues.K.forbidden": 38,
+  "issues.S.expected": 60,
+  "issues.S.forbidden": 55,
+  "issues.code.CONTROL-COMMENT": 9,
+  "issues.code.CONTROL-ETAL": 5,
+  "issues.code.CONTROL-IFFALSE": 9,
+  "issues.code.CONTROL-NOCITE": 6,
+  "issues.code.CONTROL-VERBATIM": 9,
+  "issues.code.K-ATTR": 5,
+  "issues.code.K-AUTH-MIX": 4,
+  "issues.code.K-CASE": 5,
+  "issues.code.K-DUP": 2,
+  "issues.code.K-MISSING": 4,
+  "issues.code.K-UNCITED": 3,
+  "issues.code.K-VENUE-MIX": 3,
+  "issues.code.S-CASE": 3,
+  "issues.code.S-CONTROL": 55,
+  "issues.code.S-DASH": 8,
+  "issues.code.S-DROP": 9,
+  "issues.code.S-ETAL": 5,
+  "issues.code.S-MOVE": 4,
+  "issues.code.S-NAME": 4,
+  "issues.code.S-ORDER": 6,
+  "issues.code.S-PUNCT": 8,
+  "issues.code.S-QUOTE": 8,
+  "issues.code.S-VENUE": 5,
+  "issues.code.SYN-BRACES": 3,
+  "issues.code.SYN-CONTROL": 33,
+  "issues.code.SYN-DUPFIELD": 6,
+  "issues.code.SYN-EMPTY": 6,
+  "issues.code.SYN-MACRO": 6,
+  "issues.code.SYN-MONTH": 6,
+  "issues.code.SYN-PAGES": 3,
+  "issues.code.SYN-SPECIAL": 6,
+  "issues.code.SYN-YEAR": 6,
+  "pool.works": 1306,
+  "refs.class.fabricated": 100,
+  "refs.class.genuine_broken_doi": 39,
+  "refs.class.genuine_clean": 521,
+  "refs.class.genuine_correctable": 122,
+  "refs.class.genuine_identity_error": 109,
+  "refs.class.genuine_unindexed": 47,
+  "refs.class.hybrid": 70,
+  "refs.class.identifier_conflict": 27,
+  "refs.class.version_mismatch": 10,
+  "refs.class.wrong_doi": 93,
+  "refs.code.A-ADD": 5,
+  "refs.code.A-DIACR": 5,
+  "refs.code.A-DROP": 4,
+  "refs.code.A-ETAL": 5,
+  "refs.code.A-FIRST": 5,
+  "refs.code.A-INIT": 5,
+  "refs.code.A-SPELL": 7,
+  "refs.code.A-SWAP": 7,
+  "refs.code.D-DROP": 6,
+  "refs.code.D-FORMAT": 9,
+  "refs.code.H-COAUTH": 10,
+  "refs.code.H-T/AV": 25,
+  "refs.code.H-TA/VI": 18,
+  "refs.code.H-TV/A": 17,
+  "refs.code.K-CONFLICT": 5,
+  "refs.code.K-MISC": 5,
+  "refs.code.N-ISSUE": 5,
+  "refs.code.N-VOL": 7,
+  "refs.code.P-DROP": 5,
+  "refs.code.P-FIRST": 5,
+  "refs.code.P-LAST": 4,
+  "refs.code.REAL": 111,
+  "refs.code.T-CASE": 6,
+  "refs.code.T-DEL": 4,
+  "refs.code.T-PUNCT": 4,
+  "refs.code.T-SUB": 6,
+  "refs.code.T-SUBTITLE": 5,
+  "refs.code.T-TRUNC": 5,
+  "refs.code.V-ABBR": 4,
+  "refs.code.V-PROC": 5,
+  "refs.code.V-SWAP": 8,
+  "refs.code.W-HIJACK": 33,
+  "refs.code.W-NEAR": 33,
+  "refs.code.W-PDFBREAK": 30,
+  "refs.code.W-TWO-IDS": 27,
+  "refs.code.W-TYPO-OTHER": 27,
+  "refs.code.W-TYPO-UNREG": 39,
+  "refs.code.W-VERSION": 10,
+  "refs.code.X-PUB": 4,
+  "refs.code.Y-FAR": 4,
+  "refs.code.Y-FUTURE": 7,
+  "refs.code.Y-PM1": 7,
+  "refs.split.test": 1138,
+  "refs.suite.C": 120,
+  "refs.suite.F": 100,
+  "refs.suite.G": 649,
+  "refs.suite.H": 70,
+  "refs.suite.W": 199,
+  "refs.type.A-ADD": 4,
+  "refs.type.A-DIACR": 4,
+  "refs.type.A-DROP": 4,
+  "refs.type.A-ETAL": 4,
+  "refs.type.A-FIRST": 4,
+  "refs.type.A-INIT": 4,
+  "refs.type.A-SPELL": 4,
+  "refs.type.A-SWAP": 4,
+  "refs.type.D-DROP": 4,
+  "refs.type.D-FORMAT": 4,
+  "refs.type.F-FUTURE": 5,
+  "refs.type.F-PLACEHOLDER": 5,
+  "refs.type.F-REALAUTH": 14,
+  "refs.type.F-REALAUTH+REALDOI": 6,
+  "refs.type.F-RECOMB": 30,
+  "refs.type.F-TOTAL": 40,
+  "refs.type.H-COAUTH": 10,
+  "refs.type.H-T/AV": 25,
+  "refs.type.H-TA/VI": 18,
+  "refs.type.H-TV/A": 17,
+  "refs.type.K-CONFLICT": 4,
+  "refs.type.K-MISC": 4,
+  "refs.type.N-ISSUE": 4,
+  "refs.type.N-VOL": 4,
+  "refs.type.P-DROP": 4,
+  "refs.type.P-FIRST": 4,
+  "refs.type.P-LAST": 4,
+  "refs.type.T-CASE": 4,
+  "refs.type.T-DEL": 4,
+  "refs.type.T-PUNCT": 4,
+  "refs.type.T-SUB": 4,
+  "refs.type.T-SUBTITLE": 4,
+  "refs.type.T-TRUNC": 4,
+  "refs.type.V-ABBR": 4,
+  "refs.type.V-PROC": 4,
+  "refs.type.V-SWAP": 4,
+  "refs.type.W-HIJACK": 33,
+  "refs.type.W-NEAR": 33,
+  "refs.type.W-PDFBREAK": 30,
+  "refs.type.W-TWO-IDS": 27,
+  "refs.type.W-TYPO-OTHER": 27,
+  "refs.type.W-TYPO-UNREG": 39,
+  "refs.type.W-VERSION": 10,
+  "refs.type.X-PUB": 4,
+  "refs.type.Y-FAR": 4,
+  "refs.type.Y-FUTURE": 4,
+  "refs.type.Y-PM1": 4
+ },
+ "log": {
+  "fabricated_doi": [
+   {
+    "doi_exemplar": "10.1088/1742-6596/582/1/012049",
+    "seed": 16910820855726664819
+   },
+   {
+    "doi_exemplar": "10.1016/j.jobcr.2017.08.001",
+    "seed": 2312042015394545274
+   },
+   {
+    "doi_exemplar": "10.1002/ctpp.201900003",
+    "seed": 13515285231293175552
+   },
+   {
+    "doi_exemplar": "10.1111/j.0039-3193.2004.00108.x",
+    "seed": 8053574754823243075
+   },
+   {
+    "doi_exemplar": "10.4000/marges.623",
+    "seed": 10859827880095986234
+   },
+   {
+    "doi_exemplar": "10.18553/jmcp.2017.16265",
+    "seed": 11372850247114382682
+   },
+   {
+    "doi_exemplar": "10.1556/aling.55.2008.3-4.8",
+    "seed": 4489575739002520845
+   },
+   {
+    "doi_exemplar": "10.1103/physreva.88.063416",
+    "seed": 1960141305167354327
+   },
+   {
+    "doi_exemplar": "10.1046/j.1471-4159.2003.02210.x",
+    "seed": 11713376360555282074
+   },
+   {
+    "doi_exemplar": "10.1016/j.procs.2015.08.592",
+    "seed": 12815672306252751626
+   },
+   {
+    "doi_collisions": "1",
+    "doi_exemplar": "10.1063/1.4906551",
+    "seed": 14536045369990672127
+   },
+   {
+    "doi_exemplar": "10.3390/medsci6010022",
+    "seed": 3928792278344234210
+   },
+   {
+    "doi_exemplar": "10.1590/s0104-93132009000200002",
+    "seed": 3336769646412736193
+   },
+   {
+    "doi_exemplar": "10.1088/1367-2630/17/6/063013",
+    "seed": 15536155028758936634
+   },
+   {
+    "doi_exemplar": "10.1162/0898929053747667",
+    "seed": 6157873389046164814
+   },
+   {
+    "doi_exemplar": "10.1051/eas/1258010",
+    "seed": 10037587463642901945
+   },
+   {
+    "doi_exemplar": "10.5006/1709",
+    "seed": 17722156925969533722
+   },
+   {
+    "doi_exemplar": "10.4000/terminal.4760",
+    "seed": 15272604480610165243
+   },
+   {
+    "doi_exemplar": "10.1103/physrevlett.110.173203",
+    "seed": 17360635565068967448
+   },
+   {
+    "doi_exemplar": "10.3390/ijms19113464",
+    "seed": 6652235850961017132
+   },
+   {
+    "doi_exemplar": "10.1109/atsip62566.2024.10638906",
+    "seed": 626051754579535470
+   },
+   {
+    "doi_exemplar": "10.1504/ijdats.2014.066597",
+    "seed": 11879400534543287828
+   },
+   {
+    "doi_exemplar": "10.1590/s0104-93132009000200002",
+    "seed": 14230163305432269321
+   },
+   {
+    "doi_collisions": "4",
+    "seed": 8527153332493542504
+   },
+   {
+    "doi_exemplar": "10.1007/s11046-012-9520-4",
+    "seed": 1995189984576012333
+   },
+   {
+    "doi_exemplar": "10.1007/s11071-014-1766-6",
+    "seed": 9798097254519661647
+   },
+   {
+    "doi_exemplar": "10.1017/s0022226708005550",
+    "seed": 7751113892699347653
+   },
+   {
+    "doi_collisions": "4",
+    "seed": 7720656766923251641
+   },
+   {
+    "doi_exemplar": "10.1109/wacv.2011.5711551",
+    "seed": 3490270747670753659
+   },
+   {
+    "doi_exemplar": "10.1088/1742-6596/582/1/012049",
+    "seed": 2747214786803666891
+   },
+   {
+    "doi_exemplar": "10.1002/asna.201412105",
+    "seed": 13888868030908886216
+   },
+   {
+    "doi_exemplar": "10.1590/s0102-46982009000300018",
+    "seed": 9594751477332312109
+   },
+   {
+    "doi_exemplar": "10.1097/01.ju.0000091800.15071.52",
+    "seed": 18283608598154047845
+   },
+   {
+    "doi_exemplar": "10.1007/s10664-022-10135-4",
+    "seed": 4589409921585529230
+   },
+   {
+    "doi_exemplar": "10.4000/noesis.873",
+    "seed": 11704223017277167327
+   },
+   {
+    "doi_exemplar": "10.1609/socs.v16i1.27289",
+    "seed": 6088393218928435588
+   },
+   {
+    "doi_exemplar": "10.1016/j.bcp.2014.07.018",
+    "seed": 161475128316683785
+   },
+   {
+    "doi_exemplar": "10.1088/0004-637x/770/1/15",
+    "seed": 3029185561236374318
+   },
+   {
+    "doi_exemplar": "10.5334/gjgl.1078",
+    "seed": 7313219743013895926
+   },
+   {
+    "doi_exemplar": "10.1016/j.ijdevneu.2010.07.225",
+    "seed": 13278408243742905739
+   },
+   {
+    "doi_exemplar": "10.3138/infor.46.1.81",
+    "seed": 7890348323641533273
+   },
+   {
+    "doi_collisions": "1",
+    "doi_exemplar": "10.1063/1.4863451",
+    "seed": 11145916064250395273
+   }
+  ],
+  "hybrid_no_partner": [
+   "H-TA/VI",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH",
+   "H-COAUTH"
+  ],
+  "pdf_failures": [
+   [
+    "R-test-302",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character م (U+0645) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-302",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character م (U+0645) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-303",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-303",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-304",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-304",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-309",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ☆ (U+2606) not set up for use with LaTeX. "
+   ],
+   [
+    "R-test-309",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ☆ (U+2606) not set up for use with LaTeX. "
+   ],
+   [
+    "K-test-309",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "K-test-313",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ★ (U+2605) not set up for use with LaTeX. "
+   ],
+   [
+    "K-test-315",
+    "pdflatex fatal",
+    "! LaTeX Error: Unicode character ☆ (U+2606) not set up for use with LaTeX. "
+   ]
+  ],
+  "wrongdoi_not_built": [
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION",
+   "W-VERSION"
+  ]
+ }
+}

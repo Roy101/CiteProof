@@ -28,10 +28,10 @@ ALLOWED_INTERNAL: dict[str, set[str]] = {
     "core": {"core", "model", "errors", "config"},
     "formats": {"formats", "core", "model", "errors"},
     "extract": {"extract", "core", "model", "errors"},
-    "report": {"report", "core", "model", "errors", "config"},
+    "report": {"report", "core", "model", "errors", "config", "branding"},
     "providers": {"providers", "core", "model", "errors"},
     "render": {"render", "adapters", "formats", "core", "model", "errors", "config"},
-    "adapters": {"adapters", "providers", "extract", "model", "errors", "config", "core"},
+    "adapters": {"adapters", "providers", "extract", "model", "errors", "config", "core", "branding"},
     "snapshot": {"snapshot", "adapters", "providers", "model", "errors", "config", "core"},
     "plugins": {"providers", "core", "render", "model", "errors"},
     "pipeline": {
@@ -60,9 +60,21 @@ ALLOWED_INTERNAL: dict[str, set[str]] = {
         "snapshot",
         "plugins",
         "api",
+        "branding",
     },
-    "api": {"api", "web", "pipeline", "report", "config", "model", "errors", "adapters", "snapshot"},
-    "web": {"web", "pipeline", "report", "config", "model", "errors"},
+    "api": {
+        "api",
+        "web",
+        "pipeline",
+        "report",
+        "config",
+        "model",
+        "errors",
+        "adapters",
+        "snapshot",
+        "branding",
+    },
+    "web": {"web", "pipeline", "report", "config", "model", "errors", "branding"},
     # The browser edition's worker entry point (a delivery layer like cli/api/web).
     "browser": {
         "browser",
@@ -77,6 +89,8 @@ ALLOWED_INTERNAL: dict[str, set[str]] = {
         "errors",
     },
     "data": set(),
+    # the closing line and one-sentence summary every surface prints (a leaf: stdlib only)
+    "branding": set(),
     "__init__": set(),
     "__main__": {"cli"},
 }
@@ -165,7 +179,7 @@ FORBIDDEN_ATTRS = {
     "stat",
 }
 
-# Never allowed anywhere (owner decision: zero AI/ML at runtime; licence constraints).
+# Never allowed anywhere (design decision: zero AI/ML at runtime; licence constraints).
 # Import names (top-level module) ...
 FORBIDDEN_EVERYWHERE = {
     "torch",

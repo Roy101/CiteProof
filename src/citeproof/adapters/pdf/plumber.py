@@ -4,7 +4,7 @@ The reader is the only place that touches PDF bytes. It combines:
 
 * pdfplumber ``page.chars`` (pdfminer.six as the parser) with ``laparams=None``. pdfminer's
   layout analysis is never enabled: its box grouping breaks distance ties by ``id()`` and is
-  not deterministic (research note 08, section 1.3). The page interpreter runs with a
+  not deterministic (docs/research/08, section 1.3). The page interpreter runs with a
   device that keeps only glyphs, checks a per-page time budget and a per-page glyph limit,
   and hands the result to pdfplumber, which turns it into its usual char dictionaries;
 * link annotations read directly from ``/Annots`` (named, explicit and URI targets);
@@ -24,6 +24,7 @@ run is the caller's job.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import io
 import math
@@ -52,6 +53,7 @@ from citeproof.adapters.pdf.pdfium import (
     pdfium_versions,
     read_pdfium,
 )
+from citeproof.adapters.run_guard import pdf_seconds_left, run_guarded, run_stopped
 from citeproof.core.diagnostics import diagnostic
 from citeproof.extract.pdf.raw import (
     LinkKind,
@@ -91,19 +93,25 @@ class PdfReadLimits:
     ``max_bytes``: larger files are not opened (``pdf.size_limit``). ``max_pages``: only the
     first pages are read (``pdf.page_limit``). ``page_time_budget_s``: a page whose content
     stream takes longer is discarded (``pdf.page_time_budget``). ``max_chars_per_page``: a
-    page with more glyphs is discarded (``pdf.unreadable``).
+    page with more glyphs is discarded (``pdf.unreadable``). ``document_time_budget_s``: once
+    the pages read so far took this long, the remaining pages are discarded the same way
+    (``pdf.page_time_budget``), so one small file cannot hold the computer for hours; a page
+    that draws the same content stream as a page already over its budget is discarded at once.
     """
 
     max_bytes: int = 256 * _MIB
     max_pages: int = 2000
     page_time_budget_s: float = 20.0
     max_chars_per_page: int = 200_000
+    document_time_budget_s: float = 300.0
 
     def __post_init__(self) -> None:
         if self.max_bytes < 0 or self.max_pages < 1 or self.max_chars_per_page < 1:
             raise ValueError("PDF limits must be positive")
         if not (self.page_time_budget_s > 0 and math.isfinite(self.page_time_budget_s)):
             raise ValueError("page_time_budget_s must be a positive finite number")
+        if not (self.document_time_budget_s > 0 and math.isfinite(self.document_time_budget_s)):
+            raise ValueError("document_time_budget_s must be a positive finite number")
 
 
 DEFAULT_PDF_LIMITS: Final[PdfReadLimits] = PdfReadLimits()
@@ -322,8 +330,18 @@ class _ClipInterpreter(PDFPageInterpreter):
             self.device.clip = self.clip
 
 
+def _content_ids(page: PlumberPage) -> frozenset[int]:
+    """Object numbers of the content streams a page draws (empty when not known)."""
+    contents = getattr(page.page_obj, "contents", None) or ()
+    ids = {getattr(c, "objid", None) for c in contents}
+    return frozenset(i for i in ids if isinstance(i, int))
+
+
 def _interpret(
-    page: PlumberPage, rsrcmgr: PDFResourceManager, clock: Clock, limits: PdfReadLimits
+    page: PlumberPage,
+    rsrcmgr: PDFResourceManager,
+    clock: Clock,
+    limits: PdfReadLimits,
 ) -> list[bool]:
     """Run the content stream of ``page`` and install the glyph-only layout on it.
 
@@ -835,6 +853,9 @@ def _read_open_pdf(
 
     rsrcmgr = PDFResourceManager(caching=True)
     pages: list[RawPage] = []
+    document_deadline = clock.monotonic() + limits.document_time_budget_s
+    slow_streams: set[int] = set()
+    guarded = run_guarded()
     for page in to_read:
         number = page.page_number
         geo = geometries[number - 1]
@@ -853,12 +874,32 @@ def _read_open_pdf(
         status = PageStatus.OK
         chars: list[RawChar] = []
         dropped = 0
+        streams = _content_ids(page)
         try:
-            clipped = _interpret(page, rsrcmgr, clock, limits)
+            if run_stopped():
+                raise _BudgetExceeded  # the check this file belongs to is over its limit
+            if streams and streams <= slow_streams:
+                raise _BudgetExceeded  # the same content as a page that was over its budget
+            left = document_deadline - clock.monotonic()
+            shared = pdf_seconds_left()
+            if shared is not None:
+                left = min(left, shared)  # all PDF files of a check on a shared server
+            if left <= 0:
+                raise _BudgetExceeded  # the whole file (or the check's PDF budget) has taken its time
+            page_limits = limits
+            if left < limits.page_time_budget_s:
+                page_limits = dataclasses.replace(limits, page_time_budget_s=left)
+            began = clock.monotonic()
+            clipped = _interpret(page, rsrcmgr, clock, page_limits)
+            if streams and guarded and clock.monotonic() - began > limits.page_time_budget_s / 2:
+                # on a shared server, a page that took more than half its budget marks its
+                # content as slow too: pages drawing the same content are not read again
+                slow_streams.update(streams)
             chars, dropped, any_outside = _chars(page, geo, clipped)
             if any_outside:
                 diags.add("pdf.outside_page_box", {"page": str(number)}, page=number, label=label)
         except _BudgetExceeded:
+            slow_streams.update(streams)
             status = PageStatus.TIME_BUDGET_EXCEEDED
             diags.add("pdf.page_time_budget", {"page": str(number)}, page=number, label=label)
         except _CharLimitExceeded:

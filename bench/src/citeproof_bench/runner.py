@@ -52,6 +52,7 @@ from citeproof_bench.snapshots import (
     Partition,
     check_arguments,
     default_citeproof,
+    paste_family,
     plan_partitions,
     stage_inputs,
 )
@@ -71,6 +72,8 @@ __all__ = [
 HASHSEEDS: Final[tuple[str, ...]] = ("0", "1", "2", "12345", "unset")
 #: Export formats compared by the reproducibility protocol.
 EXPORT_FORMATS: Final = "json,sarif,csv,bib-corrected"
+#: The reference-list export a paste-track replay adds (its corrected-list changes are scored).
+REFLIST_JSON: Final = "reference-list.json"
 RUN_FORMAT: Final = 1
 
 
@@ -341,7 +344,7 @@ def _replay_once(
         strict=spec.variant.strict,
     )
     i = args.index("--format")
-    args[i + 1] = EXPORT_FORMATS
+    args[i + 1] = EXPORT_FORMATS + (",reflist" if paste_family(job.partition.track) is not None else "")
     if spec.variant.mode != "replay":
         args.append("--offline")
     res = _run(_citeproof_argv(ctx, spec, args), env, root)
@@ -402,6 +405,7 @@ def execute_job(ctx: Context, spec: RunSpec, job: Job) -> dict[str, Any]:
     reps: list[dict[str, Any]] = []
     first_report: dict[str, Any] | None = None
     first_evidence: dict[str, Any] | None = None
+    first_reflist: dict[str, Any] | None = None
     extra: dict[str, Any] = {}
     plan = [("unset", False)] * spec.warmup + [(s, True) for s in spec.hashseeds]
     for n, (seed, measured) in enumerate(plan):
@@ -416,6 +420,8 @@ def execute_job(ctx: Context, spec: RunSpec, job: Job) -> dict[str, Any]:
                 first_report = json.loads((out_dir / "report.json").read_bytes())
                 ev = out_dir / "evidence.json"
                 first_evidence = json.loads(ev.read_bytes()) if ev.is_file() else None
+                rl = out_dir / REFLIST_JSON
+                first_reflist = json.loads(rl.read_bytes()) if rl.is_file() else None
                 for bib in sorted(out_dir.glob("*.corrected.bib")):
                     shutil.copyfile(bib, job.out_dir / "corrected.bib")
                 if spec.keep_reports:
@@ -433,7 +439,9 @@ def execute_job(ctx: Context, spec: RunSpec, job: Job) -> dict[str, Any]:
         "env_fingerprint": fingerprint,
         "exit_code": reps[0]["exit_code"] if reps else -1,
         "partition_id": pid,
-        "projection": project_report(first_report, first_evidence) if first_report is not None else {},
+        "projection": (
+            project_report(first_report, first_evidence, first_reflist) if first_report is not None else {}
+        ),
         "split": job.partition.split,
         "style": job.partition.style,
         "suite": job.partition.suite,
@@ -582,9 +590,13 @@ def run_variant(
     warm_store: Path | None = None,
     resume: bool = True,
     echo: Callable[[str], None] = lambda _m: None,
+    binary: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Replay a selection of partitions under ``variant`` into ``out``."""
-    ctx = make_context(release, scratch=scratch or out / ".scratch", pdf_dir=pdf_dir, echo=echo)
+    """Replay a selection of partitions under ``variant`` into ``out`` (``binary``: the
+    ``citeproof`` executable, default :func:`default_citeproof`)."""
+    ctx = make_context(
+        release, scratch=scratch or out / ".scratch", pdf_dir=pdf_dir, echo=echo, binary=binary
+    )
     parts = select(
         plan_partitions(CORPUS_DIR, EXTERNAL_DIR, ctx.pdf_dir),
         release,
@@ -690,6 +702,13 @@ def cmd_run(
         bool,
         typer.Option("--smoke", help="Only the smoke subset of targets.yaml (EVALUATION.md section 8)."),
     ] = False,
+    citeproof: Annotated[
+        str | None,
+        typer.Option(
+            "--citeproof",
+            help="The citeproof executable (default: the one next to this interpreter, else on PATH).",
+        ),
+    ] = None,
 ) -> None:
     """Replay partitions in isolated processes (EVALUATION.md section 5.4)."""
     ids = _csv(partition)
@@ -705,7 +724,10 @@ def cmd_run(
         raise typer.Exit(2)
     v = variants[variant]
     if strict is not None:
-        v = Variant(**{**v.__dict__, "strict": strict})
+        desc = v.description
+        if v is DEFAULT or desc == DEFAULT.description:
+            desc = f"default configuration, {'strict' if strict else 'lenient'} replay of the public track"
+        v = Variant(**{**v.__dict__, "strict": strict, "description": desc})
     seeds = _csv([hashseeds]) if hashseeds else ["unset"] * repeat
     results = run_variant(
         rel,
@@ -724,6 +746,7 @@ def cmd_run(
         pdf_dir=pdf_dir,
         warm_store=warm_store,
         echo=typer.echo,
+        binary=citeproof,
     )
     failed = [
         r["partition_id"] for r in results if not r["reps"] or r["reps"][0].get("exit_code") not in (0, 1)
@@ -741,11 +764,18 @@ def cmd_score(
     gold: Annotated[
         Path | None, typer.Option("--gold", help="Corpus folder with gold/ (default: committed).")
     ] = None,
+    paste: Annotated[
+        Path | None,
+        typer.Option(
+            "--paste", help="Paste-track build whose gold scores the paste partitions (EVALUATION.md 2.17)."
+        ),
+    ] = None,
 ) -> None:
     """Compute every metric of a run folder (EVALUATION.md section 6)."""
     from citeproof_bench.score.scorer import score_runs
+    from citeproof_bench.snapshots import PASTE_DIR
 
-    bundle = score_runs([r.resolve() for r in runs], corpus_dir=gold)
+    bundle = score_runs([r.resolve() for r in runs], corpus_dir=gold, paste_dir=paste or PASTE_DIR)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(canonical_dumps(bundle))
     typer.echo(f"wrote {out} ({len(bundle['metrics'])} metric rows)")

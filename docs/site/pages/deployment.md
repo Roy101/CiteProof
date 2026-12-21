@@ -86,6 +86,20 @@ The second command must print `content-type: application/wasm`.
 
 The documentation pages carry a strict Content Security Policy in the page itself: they load nothing from other sites, and they run no script unless visit counting is on (then only the site's own `assets/count.js`, whose one image request may go to GoatCounter). If your host lets you set response headers, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer` are good additions. GitHub Pages does not allow custom headers, and none are required.
 
+## A checking server for your group
+
+The website above is static. To give a group a CiteProof server that checks their uploads (the web interface of `citeproof serve`), run it on a machine of yours behind nginx with HTTPS. The `deploy/` folder of the source code has everything for a Linux virtual machine, and its `README.md` goes through it step by step (DNS, certificate, install, update, logs):
+
+| File | What it is |
+| --- | --- |
+| `deploy/nginx/citeproof.conf` | The nginx site: HTTPS, redirects HTTP, answers only the server's name, limits each visitor's connections and requests, keeps no access log, shows plain pages while the server restarts. Written for `citeproof.usask.ca`; replace it with your name. |
+| `deploy/docker-run.sh` | Starts, updates or rolls back the official container image on `127.0.0.1:8000` with private sessions kept for 2 hours, your host name, Secure cookies, memory and processor limits, rotated logs and its data in a folder. |
+| `deploy/systemd/citeproof.service` | The same without Docker, from a Python virtual environment, with the service locked down (no new privileges, a read-only system, one writable folder, a memory limit) and the style sandbox. |
+| `deploy/citeproof.env.example` | The root-only file for the contact email and API keys (never on a command line or in the image). |
+| `deploy/cron/citeproof-cleanup` | An hourly job that deletes private workspaces whose lifetime has passed (the lifetime the server was started with), in case the server was stopped while they expired; the running server deletes them itself. |
+
+Each visitor gets a private workspace, deleted about 2 hours after its last visit, and can delete it at once with **Delete my checks now**; the [privacy page](privacy.html#a-server-for-several-people) says exactly what is kept. Checks run one at a time, in turns by visitor; the runbook lists the limits (checks per visitor and per server, time per check, upload and workspace size) and how to watch the server. Keep the workspace folder out of the machine's backups and snapshots.
+
 ## Publishing a release
 
 Pushing a tag `v<version>` (equal to the package version) runs the `release.yml` workflow. It builds and tests the desktop app for every system and the Python packages (the wheel and the source archive), attaches all of them with a `SHA256SUMS` file to a draft release, and uploads the Python packages to PyPI, so that `pipx install citeproof` and `uv tool install citeproof` install that version.

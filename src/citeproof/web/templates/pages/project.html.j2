@@ -1,5 +1,6 @@
 {#- One project. Context: project (ProjectInfo), inputs (InputArtifact), runs (RunStatus, newest
-first), error, hint, error_lead, server_offline, suppressions_href, style options. -#}
+first), error, hint, error_lead, pasted, paste_limit, server_offline, suppressions_href, style
+options. -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_forms.html.j2" as forms %}
@@ -10,7 +11,8 @@ first), error, hint, error_lead, server_offline, suppressions_href, style option
 <p class="muted">{{ inputs | length | plural("input file") }}, {{ runs | length | plural("run") }}.{% if runs %} Latest: <a href="{{ runs[0].run_id | run_url }}{% if runs[0].status != 'finished' %}/progress{% endif %}">Run {{ runs[0].run_id.rsplit("-", 1)[-1] }}</a>, {{ runs[0].status | run_status_label | lower }}.{% endif %}</p>
 </div>
 <dl class="facts">
-<dt>Folder</dt><dd class="mono">{{ project.root }}</dd>
+{#- a shared server shows no folder of its own (the root is then relative to the person's workspace) -#}
+{% if not project.root.startswith("projects/") %}<dt>Folder</dt><dd class="mono">{{ project.root }}</dd>{% endif %}
 <dt>Project id</dt><dd class="mono">{{ project.project_id }}</dd>
 {% if suppressions_href %}<dt>Suppressions</dt><dd><a href="{{ suppressions_href }}">Suppressions and baseline</a></dd>{% endif %}
 </dl>
@@ -43,7 +45,7 @@ first), error, hint, error_lead, server_offline, suppressions_href, style option
 {% if inputs %}
 {{ ui.empty_next("No runs yet.", "Start the first check", "#again-title") }}
 {% else %}
-{{ ui.empty_next("No runs yet. Add the paper's files first.", "Add files", "#add-title") }}
+{{ ui.empty_next("No runs yet. Add the paper's files or a reference list first.", "Add to the project", "#add-title") }}
 {% endif %}
 {% endif %}
 </section>
@@ -54,8 +56,8 @@ adding files (the Start check button is then disabled and not the primary action
 <h2 id="again-title">Run the check again</h2>
 <form class="check-form" method="post" action="/projects/{{ project.project_id | urlencode }}/runs">
 {{ forms.csrf(csrf_token, csrf_field) }}
-{{ forms.check_options("again", style_choices, chosen_style, other_style, offline_chosen, server_offline) }}
-<div class="actions">{% if inputs %}<button type="submit" class="primary">Start check</button>{% else %}<button type="submit" disabled aria-describedby="again-needs-files">Start check</button> <span class="muted" id="again-needs-files">Add files first.</span>{% endif %}</div>
+{{ forms.check_options("again", style_choices, chosen_style, other_style, offline_chosen, server_offline, read_as_choices, chosen_read_as, style_field=not lists_only) }}
+<div class="actions">{% if inputs %}<button type="submit" class="primary" data-busy-text="Starting the check...">Start check</button>{% else %}<button type="submit" disabled aria-describedby="again-needs-files">Start check</button> <span class="muted" id="again-needs-files">Add files or a reference list first.</span>{% endif %}</div>
 </form>
 </section>
 <section class="section" aria-labelledby="inputs-title">
@@ -71,7 +73,7 @@ adding files (the Start check button is then disabled and not the primary action
 {% for a in inputs %}
 <tr>
 <th scope="row" class="mono" title="{{ a.path }}">{{ a.path | display_path }}</th>
-<td>{{ a.format.value }}</td>
+<td>{{ a | input_format_label }}</td>
 <td>{{ a.role | humanize }}</td>
 <td class="num" data-sort="{{ a.size }}">{{ a.size | filesize }}</td>
 </tr>
@@ -84,10 +86,10 @@ adding files (the Start check button is then disabled and not the primary action
 {% endif %}
 <form class="check-form" method="post" action="/projects/{{ project.project_id | urlencode }}/inputs" enctype="multipart/form-data">
 {{ forms.csrf(csrf_token, csrf_field) }}
-<h3 id="add-title">Add files</h3>
-<p class="help">Added files are checked by the next run.</p>
-{{ forms.file_drop("add", max_upload) }}
-<div class="actions"><button type="submit"{% if not inputs %} class="primary"{% endif %}>Add files</button></div>
+<h3 id="add-title">Add to the project</h3>
+<p class="help">Added files and lists are checked by the next run.</p>
+{{ forms.reference_inputs("add", max_upload, pasted, paste_limit, first="files") }}
+<div class="actions"><button type="submit"{% if not inputs %} class="primary"{% endif %}>Add to project</button></div>
 </form>
 </section>
 </div>

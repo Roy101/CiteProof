@@ -1,0 +1,230 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Albu(2020)]{albu2020ibfi}
+Elena Albu.
+\newblock Not known: Anonymous, unknown or non-known? a pilot test on the interpretation of negated absolute adjectives in romanian.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.666}.
+
+\bibitem[Ammari et~al.(2017)Ammari, Romero, and Shi]{ammari2017deii}
+Habib Ammari, Francisco Romero, and Cong Shi.
+\newblock A signal separation technique for sub-cellular imaging using dynamic optical coherence tomography.
+\newblock \emph{Multiscale Modeling \& Simulation}, 15\penalty0 (3):\penalty0 1155--1175, 2017.
+\newblock \doi{10.1137/16m1087035}.
+
+\bibitem[Angelopoulos et~al.(2020)Angelopoulos, Collins, and Terzi]{angelopoulos20205kci}
+Nikos Angelopoulos, Chris Collins, and Arhonto Terzi.
+\newblock Greek and english passives, and the role of by-phrases.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1185}.
+
+\bibitem[{Brandner, EllenMartin SalzmannPeter AckemaRhona AlcornCaroline HeycockDany JaspersJeroen Van CraenenbroeckGuido Vanden Wyngaerd}(2012)]{brandnerellenmartins2012uyp5}
+{Brandner, EllenMartin SalzmannPeter AckemaRhona AlcornCaroline HeycockDany JaspersJeroen Van CraenenbroeckGuido Vanden Wyngaerd}.
+\newblock \emph{Comparative Germanic syntax: the state of the art}.
+\newblock 2012.
+
+\bibitem[Burby and Brizlrd(2019)]{burby2019qvj3}
+J.W. Burby and A.J. Brizlrd.
+\newblock Gauge-free electromagnetic gyrokinetic theory.
+\newblock \emph{Physics Letters A}, 383\penalty0 (18):\penalty0 2172--2175, 2019.
+\newblock \doi{10.1016/j.physleta.2019.04.019}.
+
+\bibitem[Byma et~al.(2017)Byma, Whitlock, Flueratoru, Tseng, Kozyrakis, Bugnion, and Larus]{byma20172vyk}
+Stuart Byma, Sam Whitlock, Laura Flueratoru, Ethan Tseng, Christos Kozyrakis, Edouard Bugnion, and James~R. Larus.
+\newblock Persona: A high-performance bioinformatics framework.
+\newblock In \emph{Proceedings of the 2017 USENIX Annual Technical Conference, USENIX ATC 2017, Santa Clara, CA, USA, July 12-14, 2017}, pages 153--165, 2017.
+
+\bibitem[Caicedo-Ortiz et~al.(2015)Caicedo-Ortiz, Santiago-Cortes, L{\'o}pez-Bonilla, and Casta{\~n}eda]{caicedoortiz2015blxw}
+H~E Caicedo-Ortiz, E~Santiago-Cortes, J~L{\'o}pez-Bonilla, and H~O Casta{\~n}eda.
+\newblock Fractal dimension and turbulence in giant {HII} regions.
+\newblock \emph{Journal of Physics: Conference Series}, 582\penalty0 (1):\penalty0 012049, 2015.
+\newblock \doi{10.1088/1742-6596/582/1/012049}.
+
+\bibitem[Chakraborty et~al.(2017)Chakraborty, Davies, de~Oliveira, Koponen, Lepage, {Van de Water}, and {HPQCD Collaboration}]{chakraborty2017pmem}
+Bipasha Chakraborty, C.~T.~H. Davies, P.~G. de~Oliveira, J.~Koponen, G.~P. Lepage, R.~S. {Van de Water}, and {HPQCD Collaboration}.
+\newblock Hadronic vacuum polarization contribution to a{\ensuremath{\mu}} from full lattice {QCD}.
+\newblock \emph{Physical Review D}, 96\penalty0 (3):\penalty0 034516, 2017.
+\newblock \doi{10.1103/physrevd.96.034517}.
+
+\bibitem[Chandramouli(2023)]{chandramouli2023dffw}
+Ramaswamy Chandramouli.
+\newblock A zero trust architecture model for access control in cloud native applications in multi-cloud environments.
+\newblock Technical report, National Institute of Standards and Technology, 2023.
+
+\bibitem[Chen and Arellan(2007)]{chen2007hgxk}
+Zhixiong Chen and Ivan Arellan.
+\newblock Spare parts in analog circuits: a filter example.
+\newblock In \emph{22nd IEEE International Symposium on Defect and Fault-Tolerance in VLSI Systems (DFT 2007)}, pages 321--330. IEEE, 2007.
+
+\bibitem[Colomb(2012)]{colomb20124b4s}
+Julien Colomb.
+\newblock buridan\_test1\_rawdata, 2012.
+
+\bibitem[Cruz et~al.(2016)Cruz, Nunes, Xia, Taveira, and Lingli]{cruz2016i3ea}
+R.~Cruz, M.~Nunes, J.~Xia, J.~Taveira, and D.~Lingli.
+\newblock Peer-to-peer streaming tracker protocol ({PPSTP}).
+\newblock Technical report, RFC Editor, 2016.
+
+\bibitem[Cruz-Camacho et~al.(2023)Cruz-Camacho, Amer, Kopsaftopoulos, and Varela]{cruzcamacho2023lf77}
+Elkin Cruz-Camacho, Ahmad Amer, Fotis Kopsaftopoulos, and Carlos~A. Varela.
+\newblock Formal safety envelopes for provably accurate state classification by data-driven flight models.
+\newblock \emph{Journal of Aerospace Information Systems}, 20\penalty0 (1):\penalty0 3--16, 2023.
+\newblock \doi{10.2514/1.i011073}.
+
+\bibitem[Dutta et~al.(2017)Dutta, Tagliacozzo, Lewenstein, and Zakrzewski]{dutta20176il3}
+Omjyoti Dutta, Luca Tagliacozzo, Maciej Lewenstein, and Jakub Zakrzewski.
+\newblock Toolbox for abelian lattice gauge theories with synthetic matter.
+\newblock \emph{Physical Review A}, 95\penalty0 (5):\penalty0 053608, 2017.
+\newblock \doi{10.1103/physreva.95.053608}.
+
+\bibitem[Gupta et~al.(2013)Gupta, Duhan, Tewari, Sangwan, Yadav, Singh, Juneja, and Saini]{gupta201377id}
+A.~Gupta, J.~Duhan, S.~Tewari, P.~Sangwan, A.~Yadav, G.~Singh, R.~Juneja, and H.~Saini.
+\newblock Role of {microRNA}-21 in persistent asthma.
+\newblock \emph{International Endodontic Journal}, 46\penalty0 (8):\penalty0 775--783, 2013.
+
+\bibitem[Hernandez et~al.(2017)Hernandez, Garimella, Eltorai, and Daniels]{hernandez2017rire}
+David Hernandez, Roja Garimella, Adam E~M Eltorai, and Alan~H Daniels.
+\newblock Computer{-}assisted orthopaedic surgery.
+\newblock \emph{Orthopaedic Surgery}, 9:\penalty0 152--158, 2017.
+\newblock \doi{10.1111/os.12323}.
+
+\bibitem[Jaiswal et~al.(2023)Jaiswal, Liu, Chen, Ding, and Wang]{jaiswal2023g57z}
+Ajay~Kumar Jaiswal, Shiwei Liu, Tianlong Chen, Ying Ding, and Zhangyang Wang.
+\newblock Graph ladling: Shockingly simple parallel {GNN} training without intermediate communication.
+\newblock In \emph{International Conference on Machine Learning, ICML 2023, 23-29 July 2023, Honolulu, Hawaii, USA}, pages 14679--14690, 2023.
+
+\bibitem[Lastname(2024)]{lastname2024kayq}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2024.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Li and Jordan(2021)]{li2021xsey}
+Chris~Junchi Li and Michael~I. Jordan.
+\newblock Stochastic approximation for online tensorial independent component analysis.
+\newblock In \emph{Conference on Learning Theory, COLT 2021, 15-19 August 2021, Boulder, Colorado, USA}, pages 3051--3106, 2021.
+
+\bibitem[Loison-robert et~al.(2018)Loison-robert, Tassin, and Bonte]{loisonrobert2018hf6i}
+L.S. Loison-robert, M.~Tassin, and E.~Bonte.
+\newblock In vitro effects of two silicate-based materials, biodentine and {BioRoot} {RCS}, on dental pulp stem cells in models of reactionary and reparative dentinogenesis.
+\newblock \emph{PLOS ONE}, 13:\penalty0 1--19, 2018.
+\newblock \doi{10.1371/journal.pone.0190014}.
+
+\bibitem[Miller and {Fischer, OlgaAns van KemenadeWillem KoopmanWim van der Wurff}(2018)]{miller2018podu}
+Daniel Miller and {Fischer, OlgaAns van KemenadeWillem KoopmanWim van der Wurff}.
+\newblock Adverbial constructions in mandarin conversation.
+\newblock \emph{Mana}, 15\penalty0 (5):\penalty0 349--367, 2018.
+\newblock \doi{10.1590/s0104-93132018000208222}.
+
+\bibitem[Mokuwe et~al.(2020)Mokuwe, Burke, and Bosman]{mokuwe20206dzu}
+Mamuku Mokuwe, Michael Burke, and Anna~Sergeevna Bosman.
+\newblock Black-box saliency map generation using bayesian optimisation, 2020.
+
+\bibitem[Odavic et~al.(2015)Odavic, Mali, and Tekic]{odavic2015lttj}
+Jovan Odavic, Petar Mali, and Jasmina Tekic.
+\newblock Farey sequence in the appearance of subharmonic shapiro steps, 2015.
+
+\bibitem[{Owen Black} et~al.(2001){Owen Black}, Pesznecker, and {St. Jean}]{owenblack2001gul5}
+F.~{Owen Black}, S.~C. Pesznecker, and J.~{St. Jean}.
+\newblock \emph{Perilymph fistulae}.
+\newblock Thieme, Otolaryngology, New York, NY, USA, 2001.
+
+\bibitem[Pasquereau(2020)]{pasquereau2020kcoj}
+J{\'e}r{\'e}my Pasquereau.
+\newblock Polar response particles in french as remnants of ellipsis.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1044}.
+
+\bibitem[Paul et~al.(2013)Paul, Luisier, Neophytou, Kim, Geng, McLennan, Lundstrom, and Klimeck]{paul2013fkgz}
+Abhijeet Paul, Mathieu Luisier, Neophytos Neophytou, Raseong Kim, Junzhe Geng, Michael McLennan, Mark Lundstrom, and Gerhard Klimeck.
+\newblock Band structure lab, 2013.
+
+\bibitem[Paulus et~al.(2024)Paulus, Martius, and Musil]{paulus2024zdpi}
+Anselm Paulus, Georg Martius, and V{\'\i}t Musil.
+\newblock {LPGD}: A general framework for backpropagation through embedded optimization layers.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 39989--40014, 2024.
+
+\bibitem[Salzmann(2020)]{salzmann2020tsfx}
+Martin Salzmann.
+\newblock The np vs. dp debate. why previous arguments are inconclusive and what a good argument could look like. evidence from agreement with hybrid nouns.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1123}.
+
+\bibitem[Schneeweiss(1983)]{schneeweiss198325ho}
+Winfrid~G. Schneeweiss.
+\newblock Zuverl{\"a}ssigkeitskennwerte f{\"u}r kleinere kommunikationsnetze.
+\newblock \emph{Elektron. Rechenanlagen}, 25\penalty0 (3):\penalty0 124--128, 1983.
+
+\bibitem[{Schumacher, Petra B.Manuel DanglElyesa UzunAnke HollerKatja Suckow} and Rudy(2015)]{schumacherpetrabmanu2015jod4}
+{Schumacher, Petra B.Manuel DanglElyesa UzunAnke HollerKatja Suckow} and Kathryn~M. Rudy.
+\newblock Comparative germanic syntax: The search for coexistence and citizenship in medell{\'\i}n{\textquoteright}s music schools.
+\newblock \emph{Journal of Linguistics}, 45\penalty0 (3):\penalty0 168--174, 2015.
+\newblock \doi{10.1017/s0022226751181936}.
+
+\bibitem[Shaila and Vadivel(2013)]{shaila201367cf}
+S.G. Shaila and A.~Vadivel.
+\newblock Architecture specification of rule-based deep web crawler with indexer.
+\newblock \emph{International Journal of Knowledge and Web Intelligence}, 4\penalty0 (2/3):\penalty0 166, 2013.
+\newblock \doi{10.1504/i-
+jkwi.2013.056366}.
+
+\bibitem[Simionovski et~al.(2015)Simionovski, Vaz, Gon{\c{c}}alez, and Wirth]{simionovski2015wsp2}
+Alexandre Simionovski, Rafael~G. Vaz, Odair~L. Gon{\c{c}}alez, and Gilson Wirth.
+\newblock A hybrid approach for modeling and solving product configuration problems.
+\newblock \emph{Journal of Electronic Testing}, 31\penalty0 (4):\penalty0 411--417, 2015.
+
+\bibitem[Sterling et~al.(2018)Sterling, Grimes, Valadez, Paul, and Spangler]{sterling2018iktv}
+R.~Sterling, P.~N. Grimes, T.~Valadez, V.~C. Paul, and L.~K. Spangler.
+\newblock Aberrant air pollution exposure and insulin resistance in kidney transplant recipients: a systematic review.
+\newblock \emph{Medical Sciences}, 6\penalty0 (5):\penalty0 23--36, 2018.
+\newblock \doi{10.3390/medsci6010263}.
+
+\bibitem[Talon-Hugon(2007)]{talonhugon2007gnxm}
+Carole Talon-Hugon.
+\newblock L{\textquoteright}efficace de la peinture.
+\newblock \emph{Noesis}, 11:\penalty0 129--143, 2007.
+\newblock \doi{10.4000/noesis.873}.
+
+\bibitem[Vaughan et~al.(2021)Vaughan, Adjaye-Gbewonyo, and Mika]{anon2021ul3q}
+Megan Vaughan, Kafui Adjaye-Gbewonyo, and Marissa Mika, editors.
+\newblock \emph{Epidemiological Change and Chronic Disease in Sub-Saharan Africa:Social and historical perspectives}.
+\newblock UCL Press, 2021.
+\newblock ISBN 9781787357044.
+\newblock \doi{10.14324/111.9781787357044}.
+
+\bibitem[Wagne and Welzl(2020)]{wagne2020mjoh}
+Uli Wagne and Emo Welzl.
+\newblock Connectivity of triangulation flip graphs in the plane (part i: Edge flips).
+\newblock In \emph{Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms}, pages 2823--2841. Society for Industrial and Applied Mathematics, 2020.
+\newblock ISBN 9781611975994.
+\newblock \doi{10.1137/1.9781611975994.172}.
+
+\bibitem[Warren(1986)]{warren19865flz}
+Joe~D. Warren.
+\newblock \emph{On Algebraic Surfaces Meeting with Geometric Continuity}.
+\newblock PhD thesis, Cornell University, USA, 1986.
+
+\bibitem[yan et~al.(2024)yan, Huang, Wu, Yan, Zhu, and Zhang]{yan2024vahq}
+rong yan, Qiangqiang Huang, Yunlong Wu, Xuan Yan, Yanan Zhu, and Ziqiang Zhang.
+\newblock Design of automated testing system for electronic cleanse and disarming devices based on labview.
+\newblock In \emph{Proceedings of the 8th International Conference on Computer Science and Application Engineering}, pages 92--98. ACM, 2024.
+\newblock \doi{10.1145/3704814.3704831}.
+
+\bibitem[Zhang and Carin(2012)]{zhang2012rua6}
+XianXing Zhang and Lawrence Carin.
+\newblock Joint modeling of a matrix with associated text via latent binary features.
+\newblock In \emph{Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States}, pages 1565--1573, 2012.
+
+\bibitem[Zogas and Karagiannidis(2002)]{zogas2002nq7a}
+D.A. Zogas and G.K. Karagiannidis.
+\newblock Infinite-series representations associated with the bivariate rician distribution and their applications.
+\newblock \emph{IEEE Transactions on Communications}, 53\penalty0 (11):\penalty0 1790--1794, 2002.
+\newblock \doi{10.1109/tcomm.2005.858659}.
+
+\end{thebibliography}

@@ -24,7 +24,7 @@ _FP = r"^[0-9a-f]{32}$"
 
 
 class Fingerprints(CPModel):
-    """SARIF ``partialFingerprints`` (research note 10 section 8.2; ARCHITECTURE.md section 22).
+    """SARIF ``partialFingerprints`` (docs/research/10 section 8.2; ARCHITECTURE.md section 22).
 
     identity = H("v1", rule_id, logical_key or "<document>", field or "<entry>", discriminator)
     value    = H("v1", identity, H(NFC+whitespace-collapsed original value or "<absent>"))

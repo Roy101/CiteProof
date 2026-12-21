@@ -13,7 +13,7 @@ rules:
     message: "Reference '${key}' was extracted with ${confidence} confidence (${reasons})."
     conditions:
       check: {name: extraction.low_confidence, params: {below: high}}
-    applicable_formats: [bbl, latex, pdf]
+    applicable_formats: [bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [extraction]
     precision: very-high
@@ -28,7 +28,7 @@ rules:
     message: "Reference '${key}' has no extractable title; it is identified by its printed label only."
     conditions:
       matches: {ref: entry.logical_key, pattern: '^label:'}
-    applicable_formats: [bbl, latex, pdf]
+    applicable_formats: [bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [extraction, identity]
     precision: very-high
@@ -48,3 +48,69 @@ rules:
     version: "1.0.0"
     tags: [extraction, hyperref]
     precision: high
+
+  - id: CP-EXT-004
+    name: unreadable-reference
+    description: >-
+      A reference of a plain-text list could not be read reliably (its boundaries, style or
+      fields are uncertain); it is reported and not looked up, so it never receives a
+      verdict that accuses it. In a list whose style is checked by DOI only, every reference
+      without a DOI that could be read is treated so, and the message says that instead.
+    category: extraction
+    severity: warning
+    message: "Reference '${key}' ${outcome}."
+    conditions:
+      check: {name: extraction.read_tier, params: {tier: unreadable}}
+    applicable_formats: [text]
+    version: "1.1.0"
+    tags: [extraction, plain-text]
+    precision: very-high
+
+  - id: CP-EXT-005
+    name: identifier-only-check
+    description: >-
+      Only the identifier (DOI) of a plain-text reference was read reliably; the reference
+      was checked through its identifier only, and its other fields were not compared. In a
+      list whose style is checked by DOI only, every reference with a clean DOI is checked so,
+      and the message says that instead.
+    category: extraction
+    severity: info
+    message: "Reference '${key}' ${outcome}."
+    conditions:
+      check: {name: extraction.read_tier, params: {tier: identifier_only}}
+    applicable_formats: [text]
+    version: "1.1.0"
+    tags: [extraction, plain-text]
+    precision: very-high
+
+  - id: CP-EXT-006
+    name: list-segmentation-uncertain
+    description: >-
+      The references of a plain-text list could not all be told apart (no numbering, blank
+      lines or one reference per line); the affected references were not checked.
+    category: extraction
+    severity: warning
+    scope: document
+    message: "The reference list could not be split reliably: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: extract.segmentation_uncertain}}
+    applicable_formats: [text]
+    version: "1.0.0"
+    tags: [extraction, plain-text]
+    precision: very-high
+
+  - id: CP-EXT-007
+    name: document-content-ignored
+    description: >-
+      Text of a plain-text list or document was not read as references (a heading, text
+      before the list, web link labels, tracked deletions or field codes).
+    category: extraction
+    severity: info
+    scope: document
+    message: "Text not read as references: ${detail}."
+    conditions:
+      check: {name: facts.stage_findings, params: {code: extract.content_ignored}}
+    applicable_formats: [text]
+    version: "1.0.0"
+    tags: [extraction, plain-text]
+    precision: very-high

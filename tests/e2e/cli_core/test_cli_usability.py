@@ -13,6 +13,7 @@ import pytest
 import typer
 from typer.testing import CliRunner, Result
 
+from citeproof.branding import TAGLINE_ASCII, TAGLINE_TERMINAL
 from citeproof.cli.app import COMMAND_MODULES, build_app, registered_modules
 from citeproof.cli.common import (
     Console,
@@ -74,7 +75,10 @@ def test_summary_leads_with_what_needs_attention(
     assert "Never cited (1): broken2019" in out
     assert "Errors (1)" in out and "CP-SYN-004" in out
     assert "none written (--dry-run)" in out
-    assert out.rstrip().endswith("(exit status 1).")
+    # the gate line closes the summary; only the closing line of citeproof.branding follows
+    last, gate = out.rstrip().splitlines()[-1], out.rstrip().splitlines()[-3]
+    assert last in {TAGLINE_TERMINAL, TAGLINE_ASCII}
+    assert gate.endswith("(exit status 1).")
     assert not ANSI.search(out)
 
 

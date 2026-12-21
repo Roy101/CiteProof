@@ -1,0 +1,197 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Akerlund and de~Forcrand(2016)]{akerlund2016bkft}
+Oscar Akerlund and Philippe de~Forcrand.
+\newblock Mean distribution approach to spin and gauge theories.
+\newblock \emph{Nuclear Physics B}, 905:\penalty0 1--15, 2016.
+\newblock \doi{10.1016/j.nuclphysb.2016.02.007}.
+
+\bibitem[Barros et~al.(2014)Barros, Sinkovits, and Luijten]{barros2014kpdz}
+Kipton Barros, Daniel Sinkovits, and Erik Luijten.
+\newblock Nonequilibrium dark matter annihilation in twisted bilayer graphene.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 064903, 2014.
+\newblock \doi{10.1063/1.4863451}.
+
+\bibitem[Bazavov et~al.(2016)Bazavov, Petreczky, and Weber]{bazavov2016jd6t}
+Alexei Bazavov, Peter Petreczky, and Johannes~Heinrich Weber.
+\newblock Polyakov loop correlators and cyclic wilson loop from lattice {QCD}, 2016.
+
+\bibitem[Chakraborty et~al.(2017)Chakraborty, Davies, de~Oliveira, Koponen, Lepage, {Van de Water}, and {HPQCD Collaboration}]{chakraborty2017sux7}
+Bipasha Chakraborty, C.~T.~H. Davies, P.~G. de~Oliveira, J.~Koponen, G.~P. Lepage, R.~S. {Van de Water}, and {HPQCD Collaboration}.
+\newblock Hadronic vacuum polarization contribution to a{\ensuremath{\mu}} from full lattice {QCD}.
+\newblock \emph{Physical Review D}, 96\penalty0 (3):\penalty0 034516, 2017.
+\newblock \doi{10.1103/physrevd.96.034516}.
+
+\bibitem[Chandra et~al.(2019)Chandra, Sen, and Thyagaraja]{chandra2019mqao}
+D~Chandra, A~Sen, and A~Thyagaraja.
+\newblock Numerical simulation of the effect of pellet injection on {ELMs}.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 61\penalty0 (8):\penalty0 085019, 2019.
+\newblock \doi{10.1088/1361-6587/ab27e2}.
+
+\bibitem[Cohen(2016)]{cohen2016fcem}
+Taylor~S. Cohen.
+\newblock Role of {MicroRNA} in the lung's innate immune response.
+\newblock \emph{Journal of Innate Immunity}, 9\penalty0 (3):\penalty0 243--249, 2016.
+\newblock \doi{10.1159/000452669}.
+
+\bibitem[Czekala et~al.(2016)Czekala, Andrews, Torres, Jensen, Stassun, Wilner, and Latham]{czekala2016pbd7}
+I.~Czekala, S.~M. Andrews, G.~Torres, E.~L.~N. Jensen, K.~G. Stassun, D.~J. Wilner, and D.~W. Latham.
+\newblock A {DISK}-{BASED} {DYNAMICAL} {CONSTRAINT} {ON} {THE} {MASS} {OF} {THE} {YOUNG} {BINARY} {DQ} {TAU}.
+\newblock \emph{The Astrophysical Journal}, 818\penalty0 (2):\penalty0 156, 2016.
+\newblock \doi{10.3847/0004-637x/818/2/156}.
+
+\bibitem[Gholinejad et~al.(2019)Gholinejad, Ansari, and Rasmi]{gholinejad2019qabe}
+Z.~Gholinejad, M.H.K. Ansari, and Y.~Rasmi.
+\newblock Titanium dioxide nanoparticles induce endothelial cell apoptosis via cell membrane oxidative damage and p38, {PI3K}/akt, {NF}-{\ensuremath{\kappa}}b signaling pathways modulation.
+\newblock \emph{Journal of Trace Elements in Medicine and Biology}, 54:\penalty0 27--35, 2019.
+\newblock \doi{10.1016/j.jtemb.2019.03.008}.
+
+\bibitem[Glaser et~al.(2010)Glaser, Maria, Maria, M{\"u}ller, Feksa, Milton, Wannmacher, Batista, Rocha, Fabro, et~al.]{glaser201077uc}
+V.~Glaser, E.~Maria, Y.~Maria, R.~M{\"u}ller, L.~Feksa, C.~Milton, D.~Wannmacher, J.~Batista, T.~Rocha, A.~Fabro, et~al.
+\newblock Effects of inorganic selenium administration in methylmercury{-}induced neurotoxicity in mouse cerebral cortex.
+\newblock \emph{International Journal of Developmental Neuroscience}, 28:\penalty0 631--637, 2010.
+\newblock \doi{10.1016/j.ijdevneu.2010.07.225}.
+
+\bibitem[Hashimoto et~al.(2024)Hashimoto, Mahankali, and Ma]{hashimoto2024uxvj}
+Tatsunori Hashimoto, Arvind~V. Mahankali, and Tengyu Ma.
+\newblock One step of gradient descent is provably the optimal in-context learner with one layer of linear self-attention, 2024.
+
+\bibitem[Ivens(2007)]{ivens2007iaxd}
+Maria Ivens.
+\newblock Une histoire ordinaire des artistes.
+\newblock \emph{Marges}, 06:\penalty0 17--27, 2007.
+\newblock \doi{10.4000/marges.623}.
+
+\bibitem[Khasawneh et~al.()Khasawneh, Mayyas, Shalabi, and Haddad]{khasawnehndnn5v}
+M.~Khasawneh, K.~Mayyas, R.M. Shalabi, and M.I. Haddad.
+\newblock A combined {TDA}/{FDA} adaptive schema for stereophonic acoustic echo cancellation.
+\newblock In \emph{2005 IEEE International Symposium on Circuits and Systems}, pages 1686--1689. IEEE.
+\newblock \doi{10.1109/iscas.2004.1464930}.
+
+\bibitem[Khuchua et~al.(2018)Khuchua, Glukhov, Strauss, and Javadov]{khuchua2018oivb}
+Zaza Khuchua, Aleksandr~I. Glukhov, Arnold~W. Strauss, and Sabzali Javadov.
+\newblock A novel topical ppar{\ensuremath{\gamma}} agonist induces ppar{\ensuremath{\gamma}} activity in ulcerative colitis mucosa and prevents and reverses inflammation in induced colitis models.
+\newblock \emph{International Journal of Molecular Sciences}, 19\penalty0 (11):\penalty0 3464, 2018.
+
+\bibitem[Kim et~al.(2010)Kim, Fan, Iltis, and Poor]{kim20107h2y}
+Kyeong~Jin Kim, Yijia Fan, Ronald~A. Iltis, and H.~Vincent Poor.
+\newblock A reduced feedback precoder for cooperative relay networks.
+\newblock In \emph{2010 IEEE Global Telecommunications Conference GLOBECOM 2010}, pages 1--5. IEEE, 2010.
+\newblock \doi{10.1109/glocom.2010.5683261}.
+
+\bibitem[Kowal et~al.(2016)Kowal, Schreier, Dauer, and Helikar]{kowal2016jkqu}
+Bryan~M. Kowal, Travis~R. Schreier, Joseph~T. Dauer, and Tomas Helikar.
+\newblock Programmatic access to logical models in the cell collective modeling environment via a {REST} {API}.
+\newblock \emph{Biosystems}, 139:\penalty0 12--16, 2016.
+\newblock \doi{10.1016/j.biosystems.2015.11.005}.
+
+\bibitem[K{\v{r}}iv{\'a}nek(1992)]{krivanek1992pxcr}
+Roman K{\v{r}}iv{\'a}nek.
+\newblock {AMCR} c-{TX}-199202790 {\textendash} expert report.
+\newblock Technical report, Archaeological Map of the Czech Republic, 1992.
+
+\bibitem[Leonardi et~al.()Leonardi, Strohmeier, and Lenders]{leonardindix4h}
+Mauro Leonardi, Martin Strohmeier, and Vincent Lenders.
+\newblock Jamming/garbling assessment and possible mitigations in the {OpenSky} network.
+\newblock In \emph{EPiC Series in Computing}, volume~67, pages 85--72. EasyChair.
+\newblock \doi{10.29007/fn6z}.
+
+\bibitem[Libin et~al.(2017)Libin, {Vanden Eynden}, Incardona, Now{\'e}, Bezenchek, {EucoHIV Study Group}, S{\"o}nnerborg, Vandamme, Theys, and Baele]{libin2017ee3s}
+Pieter Libin, Ewout {Vanden Eynden}, Francesca Incardona, Ann Now{\'e}, Antonia Bezenchek, {EucoHIV Study Group}, Anders S{\"o}nnerborg, Anne-Mieke Vandamme, Kristof Theys, and Guy Baele.
+\newblock {PhyloGeoTool}: interactively exploring large phylogenies in an epidemiological context.
+\newblock \emph{Bioinformatics}, 33\penalty0 (24):\penalty0 3993--3995, 2017.
+\newblock \doi{10.1093/bioinformatics/btx535}.
+
+\bibitem[Liu et~al.(2014)Liu, Zakamska, and Greene]{liu2014ifwp}
+Guilin Liu, Nadia~L. Zakamska, and Jenny~E. Greene.
+\newblock Similarity of ionized gas nebulae around unobscured and obscured quasars★.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 442\penalty0 (2):\penalty0 1303--1318, 2014.
+\newblock \doi{10.1093/mnras/stu974}.
+
+\bibitem[Mbassi(2016)]{mbassi2016fooi}
+Wally Mbassi.
+\newblock \emph{{DISSERTATION} {FINAL} {VERSION}.pdf}.
+\newblock PhD thesis, figshare, 2016.
+
+\bibitem[Mihalkova and Richardson(2010)]{mihalkova2010tmwy}
+Lilyana Mihalkova and Matthew Richardson.
+\newblock Speeding up inference in statistical relational learning by clustering similar query literals.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 110--122. Springer Berlin Heidelberg, 2010.
+\newblock ISBN 9783642138393.
+\newblock \doi{10.1007/978-3-642-13840-9_11}.
+
+\bibitem[Monari et~al.(2017)Monari, Melas, and Salmaso]{monari2017n7i7}
+Paola Monari, Viatcheslav~B. Melas, and Luigi Salmaso.
+\newblock Superdiffusive quantum stochastic walk definable on arbitrary directed graph.
+\newblock \emph{Quantum Information and Computation}, 17\penalty0 (11\&12):\penalty0 973--986, 2017.
+
+\bibitem[Muschall(2007)]{muschall20076qh5}
+Bj{\"o}rn Muschall.
+\newblock \emph{Sicherheit verteilter Komponentensysteme: Konzeption, M{\"a}chtigkeit und Interoperabilit{\"a}t unterschiedlicher Ans{\"a}tze}.
+\newblock PhD thesis, University of Regensburg, 2007.
+
+\bibitem[Nedossekina et~al.(2010)Nedossekina, Wang, Clark, Akkala, and Kisseberth]{nedossekina2010tihd}
+Alissa Nedossekina, Xufeng Wang, Steven Clark, Arun Akkala, and Nicholas Kisseberth.
+\newblock nicktest title update3334, 2010.
+
+\bibitem[Pan et~al.(2027)Pan, Wang, Wu, Wang, Zhang, and Xu]{pan20272xch}
+Yu~Pan, Chaozheng Wang, Zekai Wu, Qifan Wang, Min Zhang, and Zenglin Xu.
+\newblock {IDInit}: A universal and stable initialization method for neural network training.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2027.
+
+\bibitem[Phan et~al.(2012)Phan, Lindenbergh, and Menenti]{phan201275oo}
+Vu~Hien Phan, Roderik Lindenbergh, and Massimo Menenti.
+\newblock {ICESat} derived elevation changes of tibetan lakes between 2003 and 2009.
+\newblock \emph{International Journal of Applied Earth Observation and Geoinformation}, 17:\penalty0 12--22, 2012.
+\newblock \doi{10.1016/j.jag.2011.09.006}.
+
+\bibitem[Seong and Mishra(2008)]{seong200837o2}
+Seok-Won Seong and Prabhat Mishra.
+\newblock Bitmask-based code compression for embedded systems.
+\newblock \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, 27\penalty0 (4):\penalty0 673--685, 2008.
+\newblock \doi{10.1109/tcad.2008.917563}.
+
+\bibitem[Simon et~al.(2027)Simon, Mcelroy, and Epps]{simon2027mzbm}
+W.~Simon, P.~Mcelroy, and K.~F. Epps.
+\newblock Chronic antibiotic exposure and hospital readmission in pregnant women: a randomized controlled trial.
+\newblock \emph{International Journal of Developmental Neuroscience}, 28\penalty0 (11):\penalty0 631--652, 2027.
+\newblock \doi{10.1016/j.ijdevneu.2027.01.806}.
+
+\bibitem[Sluka et~al.(2020)Sluka, Naenni, Jung, Attin, Schmidlin, and Sahrmann]{sluka2020hkiu}
+Benjamin Sluka, Nadja Naenni, Ronald~E. Jung, Thomas Attin, Patrick~R. Schmidlin, and Philipp Sahrmann.
+\newblock Changes of radiopacity around implants of different lengths: Five{-}year follow{-}up data of a randomized clinical trial.
+\newblock \emph{Clinical Oral Implants Research}, 31\penalty0 (5):\penalty0 488--494, 2020.
+\newblock \doi{10.1111/clr.-
+13584}.
+
+\bibitem[Vickrey et~al.(2010)Vickrey, Lin, and Koller]{vickrey2010znoa}
+David Vickrey, Cliff Chiung-Yu Lin, and Daphne Koller.
+\newblock Non-local contrastive objectives.
+\newblock In \emph{Proceedings of the 27th International Conference on Machine Learning (ICML-10), June 21-24, 2010, Haifa, Israel}, pages 1103--1110, 2010.
+
+\bibitem[Wang et~al.(2024)Wang, Vaze, and Han]{wang2024kivz}
+Hongjun Wang, Sagar Vaze, and Kai Han.
+\newblock {SPTNet}: An efficient alternative framework for generalized category discovery with spatial prompt tuning.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024.
+
+\bibitem[Wang et~al.(2023)Wang, Trach, Fu, Behrens, Schwender, Liu, Lei, Vafeiadis, H{\"a}rtig, and Chen]{wang2023tre5}
+Jiawei Wang, Bohdan Trach, Ming Fu, Diogo Behrens, Jonathan Schwender, Yutao Liu, Jitang Lei, Viktor Vafeiadis, Hermann H{\"a}rtig, and Haibo Chen.
+\newblock {BWoS}: Formally verified block-based work stealing for parallel processing.
+\newblock In \emph{17th USENIX Symposium on Operating Systems Design and Implementation, OSDI 2023, Boston, MA, USA, July 10-12, 2023}, pages 833--850, 2023.
+
+\bibitem[Wu et~al.(2013)Wu, Li, Du, Jiang, and Zhu]{wu2013w443}
+Tian-tian Wu, Li-fen Li, Rong Du, Long Jiang, and Ya-Qin Zhu.
+\newblock Hydrogen peroxide induces apoptosis in human dental pulp cells via caspase-9 dependent pathway.
+\newblock \emph{Journal of Endodontics}, 39:\penalty0 1151--1155, 2013.
+\newblock \doi{10.1016/j.joen.2013.06.006}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Yang, Tang, Zhou, and Yang]{zheng20234jtq}
+Ge~Zheng, Bin Yang, Jiajin Tang, Hong-Yu Zhou, and Sibei Yang.
+\newblock {DDCoT}: Duty-distinct chain-of-thought prompting for multimodal reasoning in language models, 2023.
+
+\end{thebibliography}

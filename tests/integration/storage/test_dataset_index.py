@@ -1,7 +1,7 @@
 """Retraction Watch CSV import into ``rw_index`` and the SQLite ``DatasetIndex`` .
 
 The CSV is SYNTHETIC (the real data is not redistributable) but uses the real column layout
-observed live (research note 07 section A.2): the header and every row end with a comma, DOIs
+observed live (docs/research/07 section A.2): the header and every row end with a comma, DOIs
 are sometimes ``unavailable``, PMIDs ``0``, dates ``M/D/YYYY H:MM`` and ``Reason`` keeps a
 trailing ``;``.
 """

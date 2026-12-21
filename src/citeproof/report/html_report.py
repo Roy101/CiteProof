@@ -28,6 +28,7 @@ from typing import Any, Final
 from jinja2 import Environment, StrictUndefined
 from markupsafe import Markup
 
+from citeproof.branding import tagline_html
 from citeproof.core.diagnostics import TEMPLATES as DIAGNOSTIC_TEMPLATES
 from citeproof.core.diagnostics import UNREADABLE_CODES
 from citeproof.core.diagnostics import render as render_diagnostic
@@ -36,6 +37,7 @@ from citeproof.model.duplicates import DuplicateGroup, GroupMember, KeyMigration
 from citeproof.model.enums import (
     BaselineState,
     Outcome,
+    ReadTier,
     RecordSourceFormat,
     RelatedKind,
     RetractionStatus,
@@ -56,6 +58,9 @@ from citeproof.model.rules import RuleDescriptor
 from citeproof.model.suggestion import ManuscriptSuggestion
 from citeproof.model.verdict import VerificationResult
 from citeproof.report.build_info import GENERATOR_ID
+from citeproof.report.labels import VERDICT_LABEL
+from citeproof.report.reflist_exports import ReferenceList, reference_lists
+from citeproof.report.textsafe import escape_controls
 
 __all__ = [
     "ERROR_FINDING_RULE",
@@ -63,6 +68,7 @@ __all__ = [
     "FINDING_PHRASES",
     "GENERATOR_ID",
     "KEY_FINDINGS",
+    "NOT_CHECKED_WITH_UNREADABLE",
     "NOT_VERIFIED_CODE",
     "REPORT_PRINT_TEMPLATE",
     "REPORT_TEMPLATE",
@@ -132,19 +138,6 @@ VERDICT_TONE: Final[Mapping[Verdict, str]] = {
     Verdict.NOT_CHECKED: "neutral",
 }
 
-VERDICT_LABEL: Final[Mapping[Verdict, str]] = {
-    Verdict.LIKELY_FABRICATED: "Likely fabricated",
-    Verdict.ID_POINTS_ELSEWHERE: "Identifier points elsewhere",
-    Verdict.IDENTIFIER_CONFLICT: "Identifier conflict",
-    Verdict.HYBRID_SUSPECTED: "Hybrid suspected",
-    Verdict.AMBIGUOUS: "Ambiguous",
-    Verdict.METADATA_MISMATCH: "Metadata mismatch",
-    Verdict.VERIFIED_WITH_CORRECTIONS: "Verified with corrections",
-    Verdict.VERIFIED: "Verified",
-    Verdict.UNVERIFIED: "Unverified",
-    Verdict.UNRESOLVED: "Unresolved",
-    Verdict.NOT_CHECKED: "Not checked",
-}
 
 #: One-line meaning of each verdict (ARCHITECTURE.md section 5.7), shown in the summary legend.
 VERDICT_MEANING: Final[Mapping[Verdict, str]] = {
@@ -162,6 +155,10 @@ VERDICT_MEANING: Final[Mapping[Verdict, str]] = {
     Verdict.UNRESOLVED: "Not enough registries could be reached to decide.",
     Verdict.NOT_CHECKED: "No registry answered.",
 }
+#: The meaning of "Not checked" in a run with references of a list that could not be read.
+NOT_CHECKED_WITH_UNREADABLE: Final = (
+    "Not looked up: no registry answered, or the reference could not be read."
+)
 
 SEVERITY_TONE: Final[Mapping[Severity, str]] = {
     Severity.ERROR: "error",
@@ -256,6 +253,7 @@ SOURCE_TAG: Final[Mapping[RecordSourceFormat, tuple[int, str, str, str]]] = {
         "LaTeX bibliography items",
     ),
     RecordSourceFormat.PDF_REFERENCE: (2, "PDF", "PDF reference", "PDF references"),
+    RecordSourceFormat.TEXT_REFERENCE: (2, "List", "listed reference", "listed references"),
 }
 
 #: Retraction states counted as "retracted or withdrawn" among the key findings.
@@ -449,6 +447,8 @@ FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
     "anchor": _anchor_filter,
     "baseline_label": _baseline_label,
     "category_label": _category_label,
+    # the static report shows every text with controls as codes (_clean_text), data included
+    "data_text": lambda value: "" if value is None else value,
     "diagnostic_message": diagnostic_message,
     "display_path": display_path,
     "field_text": field_text,
@@ -742,6 +742,10 @@ class ReportView:
     headline: Headline | None = None
     #: The one primary action of the report summary; see :func:`primary_action`.
     primary: BoardRow | None = None
+    #: The plain-text reference lists of the run (pasted text, .txt, .docx, .odt), in path order.
+    reference_lists: tuple[ReferenceList, ...] = ()
+    #: References of those lists that could not be read (so were never looked up).
+    unreadable: int = 0
 
     @property
     def board_title(self) -> str:
@@ -837,6 +841,13 @@ def _count(n: int, word: str, plural: str | None = None) -> str:
     return f"{n} {word if n == 1 else (plural or word + 's')}"
 
 
+def _meaning(verdict: Verdict, unreadable: int) -> str:
+    """The meaning of ``verdict`` in the legend of a run (module constants)."""
+    if verdict is Verdict.NOT_CHECKED and unreadable:
+        return NOT_CHECKED_WITH_UNREADABLE
+    return VERDICT_MEANING[verdict]
+
+
 def _verb(n: int, one: str, many: str) -> str:
     return one if n == 1 else many
 
@@ -920,12 +931,13 @@ def board_rows(
 @dataclass(frozen=True, slots=True)
 class Headline:
     """The board in words. ``key`` is the first sentence (the worst finding); ``tone`` is
-    ``error`` (shown in red), ``calm`` (shown in green) or empty (ink); ``rest`` says the other
-    figures. ``parts`` holds the figure of every group of publications the sentence names, in
-    the order named; they add up to the number of publications. ``alerts`` holds the figures of
-    the error findings outside the board that the sentence also names (retracted works, cited
-    keys missing from the bibliography, issues of error severity); they count other things and
-    are not part of that sum."""
+    ``error`` (a reference looks fabricated: a small red marker), ``warning`` (another error
+    leads: a small amber marker), ``calm`` or empty (no marker); the text itself is always
+    ink. ``rest`` says the other figures. ``parts`` holds the figure of every group of
+    publications the sentence names, in the order named; they add up to the number of
+    publications. ``alerts`` holds the figures of the error findings outside the board that
+    the sentence also names (retracted works, cited keys missing from the bibliography, issues
+    of error severity); they count other things and are not part of that sum."""
 
     key: str
     tone: str
@@ -958,6 +970,10 @@ _STATUS: Final[tuple[tuple[str, Callable[[int, str], str]], ...]] = (
     ),
     ("unresolved", lambda n, who: f"{who} could not be decided because too few registries answered"),
     ("no_answer", lambda n, who: f"{who} got no answer from any registry"),
+    (
+        "unreadable",
+        lambda n, who: f"{who} could not be read, so {_verb(n, 'it was', 'they were')} not looked up",
+    ),
     ("not_verified", lambda n, who: f"{who} {_verb(n, 'was', 'were')} not verified by this command"),
 )
 
@@ -1006,7 +1022,11 @@ def _error_counts(findings: Sequence[FindingRow]) -> dict[str, int]:
 
 
 def headline(
-    rows: Sequence[BoardRow], total: int, findings: Sequence[FindingRow] = (), errors: int = 0
+    rows: Sequence[BoardRow],
+    total: int,
+    findings: Sequence[FindingRow] = (),
+    errors: int = 0,
+    unreadable: int = 0,
 ) -> Headline:
     """The sentence beside the board, built from its rows by fixed templates.
 
@@ -1022,6 +1042,11 @@ def headline(
     groups.update(dict.fromkeys((g for g, _ in _STATUS), 0))
     for row in rows:
         groups[_GROUP_OF.get(row.code, "not_verified")] += row.count
+    # references of a pasted list that could not be read are "not checked" too, but were never
+    # looked up: they are named apart from those no registry answered for
+    moved = min(unreadable, groups["no_answer"])
+    groups["no_answer"] -= moved
+    groups["unreadable"] += moved
     parts: list[tuple[str, int]] = []
     alerts: list[tuple[str, int]] = []
 
@@ -1042,7 +1067,8 @@ def headline(
         who = str(n) if key_clauses else _count(n, "reference")
         key_clauses.append(f"{who} {_verb(n, 'has', 'have')} an identifier that points to a different work")
     if key_clauses:
-        key, tone = _listing(key_clauses), "error"
+        # red only when a reference looks fabricated; an identifier that points elsewhere is amber
+        key, tone = _listing(key_clauses), "error" if groups["fabricated"] else "warning"
     # retracted works and missing cited keys: the key when no verdict leads, otherwise their own
     # sentence after the problems, so the heading stays one short clause
     counts = _error_counts(findings)
@@ -1054,7 +1080,7 @@ def headline(
             alert_clauses.append(clause(n))
     alert_text = _listing(alert_clauses)
     if alert_text and not key:
-        key, tone, alert_text = alert_text, "error", ""
+        key, tone, alert_text = alert_text, "warning", ""
 
     problems: list[str] = []
     n = take("closer")
@@ -1066,7 +1092,7 @@ def headline(
         alerts.append(("errors", errors))
         key, tone = (
             f"{_count(errors, 'issue')} of error severity {_verb(errors, 'needs', 'need')} attention.",
-            "error",
+            "warning",
         )
     n = take("correctable")
     if n:
@@ -1241,6 +1267,10 @@ def record_label(record: BibRecord) -> RecordRef:
         return RecordRef(_display_key(record), None)
     if record.label:
         text = f"{record.label} {text}"
+    if record.source_format is RecordSourceFormat.TEXT_REFERENCE:
+        # a reference of a pasted or .txt/.docx/.odt list: its line says where it is, and its
+        # internal key (named like a PDF reference's) would only confuse
+        return RecordRef(text, None, mono=False)
     return RecordRef(text, None, secondary=record.logical_key or record.record_id, mono=False)
 
 
@@ -1775,9 +1805,23 @@ def build_view(
     key_findings, other_findings = _build_findings(publications, issues, groups)
     board = board_rows(publications, lambda code: _report_board_href(code, bool(corrections)))
     page_title = title or f"CiteProof report: {manifest.command}"
+    reference_list_views = reference_lists(report)
+    unreadable = sum(
+        1
+        for rl in reference_list_views
+        for item in rl.items
+        if item.read_tier is ReadTier.UNREADABLE
+        and (item.verification is None or item.verification.verdict is Verdict.NOT_CHECKED)
+    )
+    list_nav = (
+        (NavItem("reference-list", "Reference list", sum(len(rl.items) for rl in reference_list_views)),)
+        if reference_list_views
+        else ()
+    )
     nav = (
         NavItem("summary", "Summary", None),
         NavItem("verdicts", "Verdicts and issues", None),
+        *list_nav,
         NavItem("references", "References", len(publications)),
         NavItem("issues", "Issues", len(issues)),
         NavItem("corrections", "Corrections", len(corrections)),
@@ -1806,7 +1850,7 @@ def build_view(
         verdict_rows=verdict_rows,
         not_verified=not_verified,
         verdict_meanings=tuple(
-            (VERDICT_LABEL[v], VERDICT_TONE[v], VERDICT_MEANING[v], v.value) for v in VERDICT_ORDER
+            (VERDICT_LABEL[v], VERDICT_TONE[v], _meaning(v, unreadable), v.value) for v in VERDICT_ORDER
         ),
         severities=COUNTED_SEVERITIES,
         severity_totals=severity_totals,
@@ -1834,7 +1878,7 @@ def build_view(
         datasets=_sorted_items(versions.datasets),
         input_problems=input_problems,
         board=board,
-        headline=headline(board, len(publications), key_findings, severity_totals[0]),
+        headline=headline(board, len(publications), key_findings, severity_totals[0], unreadable),
         primary=primary_action(
             board,
             severity_totals[0],
@@ -1842,6 +1886,8 @@ def build_view(
             key_findings,
             lambda code: "#" + anchor_id("finding", code),
         ),
+        reference_lists=reference_list_views,
+        unreadable=unreadable,
     )
 
 
@@ -1870,8 +1916,9 @@ def _check_stylesheet(stylesheet: str) -> None:
 
 
 def _clean_text(text: str) -> str:
-    """Replace characters HTML does not allow (C0 controls, lone surrogates) with U+FFFD."""
-    text = text.translate(_CONTROL_TABLE)
+    """Replace characters HTML does not allow (C0 controls, lone surrogates) with U+FFFD, and
+    show direction controls and C1 controls as codes (:func:`~citeproof.report.textsafe.escape_controls`)."""
+    text = escape_controls(text.translate(_CONTROL_TABLE))
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
@@ -1942,6 +1989,7 @@ def render_html(
         csp=stylesheet_csp(stylesheet),
         evidence_base=evidence_base,
         generator_id=GENERATOR_ID,
+        tagline_html=Markup(tagline_html()),  # noqa: S704 - built from constants
     )
     html = _clean_text(html)
     if not html.endswith("\n"):

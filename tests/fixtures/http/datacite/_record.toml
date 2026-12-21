@@ -10,21 +10,21 @@ name = "found_arxiv_doi"
 kind = "found"
 call = "lookup_by_id"
 identifier = { type = "doi", value = "10.48550/arxiv.1706.03762" }
-note = "arXiv DOI registered at DataCite: resourceTypeGeneral Preprint, version 7, one Submitted/Updated date pair per version (note 04 section 2.5)."
+note = "arXiv DOI registered at DataCite: resourceTypeGeneral Preprint, version 7, one Submitted/Updated date pair per version (docs/research/04 section 2.5)."
 
 [[case]]
 name = "found_arxiv_id"
 kind = "found_arxiv_id"
 call = "lookup_by_id"
 identifier = { type = "arxiv", value = "hep-th/9711200" }
-note = "Old-style arXiv id looked up through its derived DataCite DOI 10.48550/arxiv.hep-th/9711200. resourceTypeGeneral Text (see research note 04) and an IsVersionOf relation to the journal DOI."
+note = "Old-style arXiv id looked up through its derived DataCite DOI 10.48550/arxiv.hep-th/9711200. resourceTypeGeneral Text (see docs/research/04) and an IsVersionOf relation to the journal DOI."
 
 [[case]]
 name = "found_zenodo_version"
 kind = "found_relations"
 call = "lookup_by_id"
 identifier = { type = "doi", value = "10.5281/zenodo.25101382" }
-note = "Zenodo version DOI with an IsVersionOf relation to its concept DOI (note 04 section 3.3)."
+note = "Zenodo version DOI with an IsVersionOf relation to its concept DOI (docs/research/04 section 3.3)."
 
 [[case]]
 name = "not_found"
@@ -45,7 +45,7 @@ name = "search_found"
 kind = "search_found"
 call = "search"
 title = "Attention Is All You Need"
-note = "Title phrase search. Zenodo self-deposits with longer titles rank first; candidates are always scored by the matcher (note 04 section 3.4)."
+note = "Title phrase search. Zenodo self-deposits with longer titles rank first; candidates are always scored by the matcher (docs/research/04 section 3.4)."
 
 [[case]]
 name = "search_empty"
@@ -61,7 +61,7 @@ derive_from = "found_arxiv_doi"
 expect = "unavailable"
 reason = "rate_limited"
 answers = [{ status = 429, headers = [["content-type", "application/json; charset=utf-8"]], body = '{"errors":[{"status":"429","title":"Too Many Requests"}]}' }]
-note = "DataCite rate limit (500 requests per 5 min unidentified, note 04 section 3.1): 429 without Retry-After."
+note = "DataCite rate limit (500 requests per 5 min unidentified, docs/research/04 section 3.1): 429 without Retry-After."
 
 [[case]]
 name = "server_error"

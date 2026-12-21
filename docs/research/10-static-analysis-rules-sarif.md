@@ -2,7 +2,7 @@
 
 *CiteProof research note. Written 2026-12-11. Everything in the runtime described here is deterministic and rule-based (no ML).*
 
-**Evidence tags:** `[VERIFIED-LIVE]` means I ran it in this session and the output is quoted. `[VERIFIED-DOCS <url>]` means I read it in current official documentation or the spec text. `[UNVERIFIED]` means it is my own belief or design choice and still needs a check.
+**Evidence tags:** `[VERIFIED-LIVE]` means I ran it and the output is quoted. `[VERIFIED-DOCS <url>]` means I read it in current official documentation or the spec text. `[UNVERIFIED]` means it is my own belief or design choice and still needs a check.
 
 **Environment used for every live result** `[VERIFIED-LIVE]`: Python 3.12.15 (uv venv). Packages: jsonschema 4.26.0, referencing 0.37.0, pydantic 2.14.4 (pydantic-core 2.50.5), PyYAML 6.0.4, ruamel.yaml 0.19.1, json-logic-qubit 0.9.1, cel-python 0.5.0 (which brings in lark 1.3.1, google-re2 1.1.20261208, pendulum 3.3.0 and jmespath 1.1.0), poppler pdftotext 26.01.0, TeX Live 2026 bibtex.
 The full prototype source is in the appendix, so this note is self-contained.

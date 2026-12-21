@@ -84,19 +84,28 @@ from dataclasses import dataclass, field, replace
 from typing import Final, Protocol
 
 from anyascii import anyascii
+from rapidfuzz.distance import Levenshtein
 
 from citeproof.config.models import MatchingConfig, VerdictConfig
 from citeproof.core.matching.comparators import (
     UNCERTAIN,
     WorkView,
     compare_authors,
+    compare_identifier,
     compare_pages,
     compare_venue,
+    compare_year,
     entry_view,
+    families_compatible,
     family_overlap,
     identifier_key,
+    names_comparable_views,
     record_view,
+    swapped_name_view,
+    text_script,
     title_similarity,
+    titles_comparable,
+    unsplit_name_view,
     year_gap,
 )
 from citeproof.core.matching.constraints import (
@@ -108,10 +117,17 @@ from citeproof.core.matching.constraints import (
     version_class,
     version_classes_compatible,
 )
-from citeproof.core.matching.resolver import CandidateAssessment, Resolution, candidate_sort_key
+from citeproof.core.matching.resolver import (
+    VERSION_RELATION_TYPES,
+    CandidateAssessment,
+    Resolution,
+    candidate_sort_key,
+)
 from citeproof.core.normalize.identifiers import ARXIV_DOI_PREFIX
+from citeproof.core.normalize.names import fold_name
 from citeproof.core.normalize.titles import (
     TitleSource,
+    and_key,
     main_title,
     normalize_title,
     notice_kind,
@@ -123,6 +139,13 @@ from citeproof.core.normalize.venues import (
     VenueIndex,
     is_entry_series,
     is_preprint_venue,
+    venues_equivalent,
+)
+from citeproof.core.refparse.authors import PARTICLES
+from citeproof.core.refparse.reasons import (
+    IDENTITY_UNRELIABLE_REASONS,
+    READING_ENTRY_REASONS,
+    READING_UNRELIABLE_REASONS,
 )
 from citeproof.core.verdict import retraction as retraction_mod
 from citeproof.core.verdict.signals import (
@@ -138,6 +161,8 @@ from citeproof.core.verdict.signals import (
 )
 from citeproof.model.correction import FieldDiff, lineage_of
 from citeproof.model.enums import (
+    PRINTED_SOURCE_FORMATS,
+    Confidence,
     DiffBasis,
     DiffOp,
     IdentifierType,
@@ -145,16 +170,22 @@ from citeproof.model.enums import (
     MatchDecision,
     Outcome,
     ProviderRole,
+    ReadTier,
     RecordSourceFormat,
     RetrievalMode,
+    UnavailableReason,
     Verdict,
     WorkKind,
 )
 from citeproof.model.evidence import Evidence
+from citeproof.model.fields import FieldValue
 from citeproof.model.matching import Candidate, MatchResult, TraceStep
+from citeproof.model.person import Person
 from citeproof.model.provider import LookupResult, ProviderRecord
 from citeproof.model.record import BibRecord
 from citeproof.model.verdict import (
+    ACCUSING_VERDICTS,
+    ProviderCoverage,
     ProviderRelevanceTable,
     RetractionReport,
     Signal,
@@ -168,12 +199,18 @@ __all__ = [
     "AGGREGATOR_PROVIDERS",
     "AGGREGATOR_RULE",
     "BIBTEX_TYPE",
+    "ENVELOPE_RULE",
     "LOCATORS_RULE",
     "NUMBERS_RULE",
     "POLICY_RULE",
     "RENDERED_RULE",
     "ROW8_RULE",
     "SHORT_VENUE_PROVIDERS",
+    "TEXT_BASIS_FIELDS",
+    "TEXT_BASIS_RULE",
+    "TEXT_SEARCH_IDENTITY_RULE",
+    "TEXT_VENUE_PART_RULE",
+    "VERSION_DOI_RULE",
     "VERSION_UNKNOWN_RULE",
     "Difference",
     "VerdictInputs",
@@ -182,7 +219,10 @@ __all__ = [
     "decide",
     "field_differences",
     "identifier_conflict",
+    "identity_fields_high",
     "is_hybrid",
+    "other_version_doi",
+    "text_basis_unreliable",
     "venue_written_form",
     "version_conflict",
 ]
@@ -375,6 +415,8 @@ def _venue_unconfirmed(
     series = _entry_raw(record, "series")
     if any(SERIES_CONTAINER_FLAG in c.provider_record.flags for c in members):
         return False  # a series volume's title: no venue claim
+    if vfield is not None and _venue_is_publisher(record, vfield, members):
+        return False  # the publisher printed where the venue stands (verdict.publisher_as_venue@1)
     venues = [v for c in members if (v := _container(c.provider_record))]
     if any(is_entry_series(series, v) for v in venues):
         return False  # the record names the entry's own series (verdict.book_series@1)
@@ -472,6 +514,15 @@ def _entry_raw(record: BibRecord, name: str) -> str | None:
 
 def _norm(text: str | None) -> str:
     return " ".join((text or "").casefold().split())
+
+
+_LEADING_ZEROS: Final = re.compile(r"(?<![0-9])0+(?=[0-9])")
+
+
+def _norm_number(text: str | None) -> str:
+    """:func:`_norm` with the leading zeros of every digit run removed: volume ``04`` and issue
+    ``01`` are volume 4 and issue 1 (``number.leading_zero@1``)."""
+    return _LEADING_ZEROS.sub("", _norm(text))
 
 
 def _all_upper(text: str) -> bool:
@@ -642,6 +693,39 @@ def _punctuation_only(record: BibRecord, members: Sequence[Candidate]) -> bool:
     return False
 
 
+TITLE_SLIP_RULE: Final = "title.slip@1"
+#: Most character edits (on the title keys) that ``title.slip@1`` treats as a typing slip.
+TITLE_SLIP_MAX_EDITS: Final = 2
+#: Shortest title key (characters) ``title.slip@1`` applies to: in a short title one letter
+#: may be the whole difference between two works.
+TITLE_SLIP_MIN_CHARS: Final = 20
+
+
+def _slip_only(entry: WorkView, views: Sequence[WorkView], members: Sequence[Candidate]) -> bool:
+    """``title.slip@1``: the entry title and a full title of the record differ by at most
+    :data:`TITLE_SLIP_MAX_EDITS` characters ("Germany" for "German", "Choosen" for "Chosen"),
+    while every author family name and the year agree and the record is the cited version by
+    its identifier or its venue: a typing slip on one side or the other, which side is not
+    known. The difference is correctable, never identity-relevant, and the corrected list only
+    reports it (``report.reflist_exports``). Without an identifier or a venue to tie them, one
+    letter may be the difference between a preprint's title and its published version's
+    (``verdict.version_unknown@1``)."""
+    if not entry.title_keys or len(entry.title_keys[0]) < TITLE_SLIP_MIN_CHARS:
+        return False
+    if not any(
+        compare_authors(entry, v)[0] == "all_family"
+        and compare_year(entry, v)[0] == "exact"
+        and (compare_identifier(entry, v)[0] == "same" or compare_venue(entry, v)[0] == "same")
+        for v in views
+    ):
+        return False
+    mine = entry.title_keys[0]
+    return any(
+        Levenshtein.distance(mine, key, score_cutoff=TITLE_SLIP_MAX_EDITS) <= TITLE_SLIP_MAX_EDITS
+        for key in _full_title_keys(members)
+    )
+
+
 BOOK_AUTHOR_ORDER_RULE: Final = "verdict.book_author_order@1"
 
 
@@ -724,8 +808,10 @@ def field_differences(
         if not entry.title_keys:
             if "title" in may_add:
                 add("title", DiffOp.ADD, True, None, src, shown, _title_text, "title missing", agg)
-        elif entry.title_keys[0] not in _full_title_keys(members) and not _spacing_only(
-            record, members, entry.title_keys[0]
+        elif (
+            and_key(entry.title_keys[0]) not in {and_key(k) for k in _full_title_keys(members)}
+            and not _spacing_only(record, members, entry.title_keys[0])
+            and any(titles_comparable(entry, v) for v in views if v.title_keys)
         ):
             main_key = normalize_title(main_title(text), TitleSource.PLAIN).key
             rest = text.split(":", 1)[1] if ":" in text else ""
@@ -735,10 +821,13 @@ def field_differences(
             )
             entity_only = _entity_only(_entry_raw(record, "title"), _full_title_keys(members))
             punctuation_only = _punctuation_only(record, members)
+            slip_only = not (subtitle_only or entity_only or math or punctuation_only) and _slip_only(
+                entry, views, members
+            )
             add(
                 "title",
                 DiffOp.CHANGE,
-                subtitle_only or entity_only or math or punctuation_only,
+                subtitle_only or entity_only or math or punctuation_only or slip_only,
                 _entry_raw(record, "title"),
                 src,
                 shown,
@@ -751,7 +840,11 @@ def field_differences(
                     else (
                         "record title has a display formula"
                         if math
-                        else ("punctuation differs" if punctuation_only else "title differs")
+                        else (
+                            "punctuation differs"
+                            if punctuation_only
+                            else ("title differs by a slip" if slip_only else "title differs")
+                        )
                     )
                 ),
                 agg,
@@ -770,13 +863,23 @@ def field_differences(
     if adopted_authors is not None:
         src, text, agg = adopted_authors
         if not entry.author_families:
-            if _entry_raw(record, "author") is None:
+            if _entry_raw(record, "author") is None and not _families_printed(record, src.provider_record):
                 add("author", DiffOp.ADD, True, None, src, text, _person_text, "author missing", agg)
         # ``uncertain``: a group's name against its members (authors.corporate_vs_persons@1)
         # is no difference to correct
-        elif not any(
-            compare_authors(entry, v)[0] in ("all_family", UNCERTAIN) for v in views if v.author_families
-        ) and not _book_order_unconfirmed(entry, members, views):
+        elif (
+            not any(
+                compare_authors(entry, v)[0] in ("all_family", UNCERTAIN) for v in views if v.author_families
+            )
+            and not _book_order_unconfirmed(entry, members, views)
+            and not _text_unsplit_names_agree(record, entry, members)
+            and not any(
+                compare_authors(entry, swapped_name_view(entry, c.provider_record))[0] == "all_family"
+                for c in members
+                if c.provider_record.authors
+            )
+            and not any(_authors_not_different(entry, v) for v in views if v.author_families)
+        ):
             add(
                 "author",
                 DiffOp.CHANGE,
@@ -833,6 +936,7 @@ RENDERED_FORMATS: Final = frozenset(
         RecordSourceFormat.BBL_BIBITEM,
         RecordSourceFormat.LATEX_THEBIBLIOGRAPHY,
         RecordSourceFormat.PDF_REFERENCE,
+        RecordSourceFormat.TEXT_REFERENCE,
     }
 )
 #: Shortest value (letters and digits) whose presence in the reference text is trusted.
@@ -903,6 +1007,222 @@ def _inferred_generic(record: BibRecord, kind: WorkKind) -> str | None:
     return mapped if mapped in ("article", "inproceedings", "incollection") else None
 
 
+PUBLISHER_VENUE_RULE: Final = "verdict.publisher_as_venue@1"
+
+
+def _families_printed(record: BibRecord, r: ProviderRecord) -> bool:
+    """A pasted reference (``TEXT_REFERENCE``) whose text holds every family name of the record
+    ``r``: its authors are printed, only not read ("Gomes R. Title." read as one title), so
+    they are not "missing"."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return False
+    families = [p.family for p in r.authors if not p.is_others and p.family]
+    if not families:
+        return False
+    text = _fold(_reference_body(record.raw_text), TitleSource.PLAIN)
+    return all(_find(text, _fold(f, TitleSource.PLAIN)) >= 0 for f in families)
+
+
+_ROMAN_NUMERAL_RE: Final = re.compile(r"(?i)M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
+_ROMAN_VALUES: Final = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+
+def _roman_or_number(value: str | None) -> int | None:
+    """A volume or issue as a number: digits (leading zeros ignored) or one well-formed Roman
+    numeral in any case; ``None`` for anything else."""
+    text = (value or "").strip()
+    if text.isdigit():
+        return int(text)
+    if not text or not _ROMAN_NUMERAL_RE.fullmatch(text):
+        return None
+    total, prev = 0, 0
+    for ch in reversed(text.casefold()):
+        n = _ROMAN_VALUES[ch]
+        total = total - n if n < prev else total + n
+        prev = max(prev, n)
+    return total
+
+
+TEXT_VERSION_SEARCH_RULE: Final = "verdict.text_version_search@1"
+TEXT_MERGED_RULE: Final = "verdict.text_merged@2"
+TEXT_SUBTITLE_RULE: Final = "verdict.text_subtitle@1"
+#: Fewest words of a record title that :func:`_text_merged` looks for, printed exactly, in the
+#: reference text when no title was read.
+TEXT_MERGED_MIN_WORDS: Final = 4
+#: Share of a record title's content words that must be printed together outside the read title.
+TEXT_MERGED_OVERLAP: Final = 0.8
+#: Words that carry no title content (they never count for or against an overlap).
+_TITLE_STOPWORDS: Final = frozenset(
+    {"a", "an", "the", "of", "in", "on", "for", "and", "to", "with", "at", "by", "from", "as", "or"}
+)
+#: Words of a trailing note between the locator and an identifier that do not open another work
+#: (``Epub 2019 Jan 3.``, ``Available from``, ``Retrieved March 2``, ``[PMID ...]``).
+_TAIL_NOTE_WORDS: Final = frozenset(
+    {"doi", "https", "http", "org", "dx", "www", "available", "from", "at", "online", "retrieved"}
+    | {"epub", "ahead", "of", "print", "pmid", "pmcid", "pmc", "url", "accessed", "on", "link", "via"}
+    | {"jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec"}
+    | {"january", "february", "march", "april", "june", "july", "august", "september", "october"}
+    | {"november", "december", "pp", "p", "art", "article", "no", "e", "suppl", "vol"}
+)
+_WEB_ADDRESS_RE: Final = re.compile(r"(?:https?://|www\.)\S*|\b[\w-]+(?:\.[\w-]+)+/\S*", re.IGNORECASE)
+_LOCATOR_FIELDS: Final = ("journal", "booktitle", "volume", "number", "pages", "year", "publisher")
+
+
+def _content_words(text: str) -> list[str]:
+    """The folded words of ``text`` without :data:`_TITLE_STOPWORDS` (``&`` and ``and`` alike:
+    ``normalize.title_and@1``)."""
+    return [w for w in _fold(text, TitleSource.PLAIN).split() if w not in _TITLE_STOPWORDS]
+
+
+def _title_printed_in(body: list[str], title: str) -> bool:
+    """``title`` (or its main title before a ``:``, a subtitle left out) is printed in the
+    folded words ``body``: at least :data:`TEXT_MERGED_OVERLAP` of its content words (and at
+    least two) inside one window a few words longer than the title (one misspelt word, an
+    ``&`` for ``and``)."""
+    parts = [title]
+    main = re.split(r"\s*[:.?!]\s+|\s+[\u2013\u2014-]\s+", title, maxsplit=1)[0]
+    if main != title:
+        parts.append(main)
+    for part in parts:
+        words = list(dict.fromkeys(_content_words(part)))
+        if len(words) < 2:
+            continue
+        need = max(2, -(-len(words) * 8 // 10))
+        width = len(words) + 4
+        wanted = set(words)
+        for i in range(max(1, len(body) - width + 1)):
+            if len(wanted.intersection(body[i : i + width])) >= need:
+                return True
+    return False
+
+
+def _same_title(read: str, record_title: str) -> bool:
+    """The read title and a record title share most of their content words (half of the
+    record's): the record is the work read, not another one."""
+    rec = set(_content_words(record_title))
+    if not rec:
+        return True
+    return len(rec.intersection(_content_words(read))) * 2 >= len(rec)
+
+
+def _doi_after_unassigned(record: BibRecord) -> bool:
+    """The reference's DOI follows two or more words that no field was read from, after the
+    last venue, locator or year field (``... 12 (3): 145-167. Limpet Heat Tolerance. 2021. ...
+    https://doi.org/...``): the identifier may belong to a second reference run on."""
+    text = record.entry_text or ""
+    doi = record.fields.get("doi")
+    if doi is None or doi.text_span is None:
+        return False
+    start = doi.text_span[0]
+    ends = [
+        f.text_span[1]
+        for name, f in record.fields.items()
+        if name != "doi" and f.text_span is not None and f.text_span[1] <= start
+    ]
+    if not ends or not any(
+        record.fields[n].text_span is not None and record.fields[n].text_span[1] <= start  # type: ignore[index]
+        for n in _LOCATOR_FIELDS
+        if n in record.fields
+    ):
+        return False
+    # a web address in front of the identifier (a publisher page ending in ``/doi/``) is
+    # the link the DOI is printed in, not words of a second reference
+    gap = _WEB_ADDRESS_RE.sub(" ", text[max(ends) : start])
+    words = [w for w in re.findall(r"[^\W\d_]{2,}", gap.casefold()) if w not in _TAIL_NOTE_WORDS]
+    return len(words) >= 2
+
+
+def _text_merged(
+    record: BibRecord, resolution: Resolution, candidates: Mapping[str, Candidate]
+) -> str | None:
+    """``verdict.text_merged@2``: a pasted reference (``TEXT_REFERENCE``) whose own identifier
+    resolves to another work than the one read, while the text shows a second reference run on:
+
+    * the record's title is printed in the reference text outside the span read as its title
+      (:func:`_title_printed_in`: most of its content words together, a subtitle left out, one
+      misspelt word, ``&`` for ``and``; any length of two content words or more), or
+    * the identifier follows two or more words read as no field after the locator
+      (:func:`_doi_after_unassigned`).
+
+    The record "is another work" when its title shares less than half of its content words
+    with the title read (:func:`_same_title`). With no title read, the first test asks for the
+    record's whole title of :data:`TEXT_MERGED_MIN_WORDS` words or more printed exactly (rule
+    version 1). Two references may then have run together, the second one opening with its
+    title (no author head), and the identifier may be the second one's. ``None`` when the rule
+    does not apply, else the reason."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE or not record.entry_text:
+        return None
+    text = record.entry_text
+    title = record.fields.get("title")
+    read_title = str(title.value) if title is not None and title.value else ""
+    if title is not None and title.text_span is not None:
+        start, end = title.text_span
+        text = text[:start] + " " + text[end:]
+    body = _fold(text, TitleSource.PLAIN)
+    words = body.split()
+    for a in resolution.assessments:
+        if not a.id_candidate:
+            continue
+        c = candidates.get(a.result.candidate_id)
+        if c is None or not c.provider_record.title:
+            continue
+        rec_title = c.provider_record.title
+        key = _fold(rec_title, TitleSource.PLAIN)
+        if not read_title:
+            if len(key.split()) >= TEXT_MERGED_MIN_WORDS and _find(body, key) >= 0:
+                return f"{a.result.candidate_id}: its title is printed outside the reference's title"
+            continue
+        if _same_title(read_title, rec_title):
+            continue
+        if _title_printed_in(words, rec_title):
+            return f"{a.result.candidate_id}: its title is printed outside the reference's title"
+        if _doi_after_unassigned(record):
+            return f"{a.result.candidate_id}: the identifier follows text read as no field"
+    return None
+
+
+DOI_ALIAS_RULE: Final = "verdict.doi_alias@1"
+
+
+def _doi_alias(entry: WorkView, members: Sequence[Candidate]) -> bool:
+    """``verdict.doi_alias@1``: a DOI registry (Crossref, DataCite) answered the lookup of the
+    reference's own DOI with a record that carries another DOI (an alias or a redirect to the
+    primary DOI): the printed DOI names this work, so the two DOIs are no difference. An
+    aggregator's answer never counts: it merges versions (a preprint DOI answered with the
+    published work)."""
+    printed = {d.casefold() for d in entry.dois}
+    for c in members:
+        q = c.query.identifier
+        if (
+            c.provider_record.provider in _DOI_REGISTRIES
+            and c.retrieval is RetrievalMode.IDENTIFIER_LOOKUP
+            and q is not None
+            and q.type is IdentifierType.DOI
+            and q.value.casefold() in printed
+        ):
+            return True
+    return False
+
+
+def _venue_is_publisher(record: BibRecord, vfield: str, members: Sequence[Candidate]) -> bool:
+    """``verdict.publisher_as_venue@1``: a pasted reference (``TEXT_REFERENCE``) whose venue
+    names the publisher of the matched work ("Title. Northfield Press; 2018. p. 1-18.", a
+    chapter or a reference entry printed without its book): the name stands where a style
+    prints the publisher, so it is no venue difference. Other inputs are unchanged."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return False
+    printed = _entry_raw(record, vfield)
+    if not printed:
+        return False
+    key = _fold(printed, TitleSource.PLAIN)
+    if not key:
+        return False
+    return any(
+        m.provider_record.publisher and _fold(m.provider_record.publisher, TitleSource.PLAIN) == key
+        for m in members
+    )
+
+
 def _rendered_check(record: BibRecord, d: Difference) -> Difference:
     """``verdict.rendered_text@1``: for an entry recovered from typeset text, a difference is not a
     defect of the reference when (a) it is the entry type (inferred, never written by the
@@ -925,9 +1245,7 @@ def _rendered_check(record: BibRecord, d: Difference) -> Difference:
         return d
     if d.after is None:
         return _reading_check(record, d) or d
-    source = (
-        TitleSource.PLAIN if record.source_format is RecordSourceFormat.PDF_REFERENCE else TitleSource.LATEX
-    )
+    source = TitleSource.PLAIN if record.source_format in PRINTED_SOURCE_FORMATS else TitleSource.LATEX
     text = _fold(_reference_body(record.raw_text), source)
     if d.field == "author":
         persons = [p for p in d.source.provider_record.authors if not p.is_others and p.family]
@@ -989,9 +1307,7 @@ def _count(haystack: str, needle: str) -> int:
 def _printed_unassigned(record: BibRecord, text: str, value: str) -> bool:
     """A short value occurs in the reference text more often than in all extracted fields
     together: one occurrence is printed but was assigned to no field."""
-    source = (
-        TitleSource.PLAIN if record.source_format is RecordSourceFormat.PDF_REFERENCE else TitleSource.LATEX
-    )
+    source = TitleSource.PLAIN if record.source_format in PRINTED_SOURCE_FORMATS else TitleSource.LATEX
     in_fields = 0
     for fv in record.effective_fields().values():
         raw = fv.value if fv.value is not None else fv.raw
@@ -1005,6 +1321,8 @@ def _printed_unassigned(record: BibRecord, text: str, value: str) -> bool:
 
 
 READING_RULE: Final = "verdict.reading_alternative@1"
+ENVELOPE_RULE: Final = "verdict.text_envelope@1"
+_LINE_BREAK_REASONS: Final = frozenset({"line_break_in_identifier", "doi_reading_alternatives"})
 #: Extraction reason code of a word whose line-end hyphen may or may not belong to it.
 DEHYPHENATION_REASON: Final = "dehyphenation_ambiguous"
 #: A hyphen at the end of a line of a ``.bbl`` or LaTeX source: a line break inside a word.
@@ -1027,7 +1345,8 @@ def _reading_check(record: BibRecord, d: Difference) -> Difference | None:
     line break of the text explains is not a defect of the reference:
 
     * a DOI printed in a PDF that differs from the record's only in hyphens (a line break
-      inside a DOI may add one);
+      inside a DOI may add one); for a pasted list only when the DOI's lines were joined
+      (``line_break_in_identifier`` or ``doi_reading_alternatives``);
     * a ``.bbl`` or LaTeX item whose text, with its line-end hyphens joined, holds the record's
       value;
     * a field the extraction marked with another reading (``Uncertainty.alternatives``) that
@@ -1042,15 +1361,21 @@ def _reading_check(record: BibRecord, d: Difference) -> Difference | None:
     if not value:
         return None
     pdf = record.source_format is RecordSourceFormat.PDF_REFERENCE
-    source = TitleSource.PLAIN if pdf else TitleSource.LATEX
+    source = TitleSource.PLAIN if record.source_format in PRINTED_SOURCE_FORMATS else TitleSource.LATEX
     fv = record.effective_fields().get(d.field)
     entry_value = None if fv is None else (fv.value if fv.value is not None else fv.raw)
+    # a pasted list: only a DOI whose lines were joined may have gained a hyphen
+    broken = (
+        record.source_format is RecordSourceFormat.TEXT_REFERENCE
+        and fv is not None
+        and bool(_LINE_BREAK_REASONS & set(fv.uncertainty.reasons))
+    )
 
     def no_defect(why: str) -> Difference:
         return replace(d, not_a_defect=why, defect_rule=READING_RULE)
 
     if d.field == "doi" and (
-        pdf
+        (pdf or broken)
         and entry_value
         and entry_value.casefold() != value.casefold()
         and entry_value.casefold().translate(_HYPHEN_CHARS) == value.casefold().translate(_HYPHEN_CHARS)
@@ -1129,7 +1454,7 @@ def _venue_field(record: BibRecord) -> str | None:
     return next((n for n in ("journaltitle", "journal", "booktitle") if n in fields), None)
 
 
-VENUE_FORM_RULE: Final = "venue.written_form@2"
+VENUE_FORM_RULE: Final = "venue.written_form@3"
 _VENUE_STOP: Final = frozenset({"of", "the", "and", "on", "in", "for", "de", "la", "le", "des", "du", "a"})
 
 
@@ -1182,12 +1507,28 @@ def venue_written_form(entry_venue: str, record_venue: str) -> bool:
       ("MIS Q." for "MIS Quarterly");
     * a title with a parallel or subtitle part: the part before ``:`` or ``=`` (of either side)
       equals the other venue with spaces ignored ("Euro surveillance : bulletin Europeen ..."
-      for "Eurosurveillance").
+      for "Eurosurveillance");
+    * an abbreviation word by word of the record's title without its subtitle ("J Trauma" for
+      "Journal of Trauma: Injury, Infection & Critical Care").
+
+    Version 3 adds three forms (``venue.written_form@3``):
+
+    * an acronym: one name is one word of two to six letters made of the first letter of each of
+      the other's words, maybe with some later letters of it ("PNAS", "MNRAS" for "Monthly
+      Notices of the Royal Astronomical Society", "ApJ" for "Astrophysical Journal"; "Br Med J"
+      for "BMJ");
+    * a contraction word by word: each entry word keeps the first letter and some later
+      letters of the record's word, in order ("Natl" for "National", "Ed" for "Edition");
+    * a leading article (Il, La, Der, The, ...) on one side only, a part word (``Series``,
+      ``Section``) and a country or language tag after the entry's name ("USA", "U.S.A.",
+      "Engl") are not part of the comparison.
 
     A word added or dropped ("Nature" for "Nature Communications") is not a written form."""
     mine, theirs = _venue_tokens(entry_venue), _venue_tokens(record_venue)
     if not mine or not theirs:
         return False
+    if _venue_short_form(mine, theirs):
+        return True
     initials = len(mine) >= 2 and any(len(a) >= 3 for a in mine)
     if len(mine) == len(theirs) and all(
         b.startswith(a) and (len(a) >= 3 or a == b or (initials and len(a) == 1))
@@ -1201,6 +1542,79 @@ def venue_written_form(entry_venue: str, record_venue: str) -> bool:
         head = "".join(_venue_tokens(head_text[:cut]))
         other = "".join(_venue_tokens(other_text))
         if len(head) >= 8 and head == other:
+            return True
+    # an abbreviation of the record's title without its subtitle ("J Trauma" for "Journal of
+    # Trauma: Injury, Infection & Critical Care"): standard abbreviations drop the subtitle
+    cut = min((i for i in (record_venue.find(":"), record_venue.find("=")) if i > 0), default=-1)
+    if cut > 0 and ":" not in entry_venue and "=" not in entry_venue:
+        head_tokens = _venue_tokens(record_venue[:cut])
+        if len(head_tokens) >= 1 and venue_written_form(entry_venue, record_venue[:cut]):
+            return True
+    return False
+
+
+#: Leading articles of a venue name (``venue.written_form@3``).
+_VENUE_ARTICLES: Final = frozenset(
+    {"il", "lo", "la", "le", "les", "l", "der", "die", "das", "the", "el", "los"}
+)
+#: Country or language tags printed after an abbreviated venue name (``venue.written_form@3``).
+_VENUE_TAGS: Final = frozenset({"usa", "us", "uk", "engl", "eng"})
+#: Words naming a part of a venue (``Series A``), dropped from both names.
+_VENUE_PARTS: Final = frozenset({"series", "ser", "section", "sect", "part", "pt"})
+
+
+def _venue_core(tokens: list[str], *, entry: bool) -> list[str]:
+    out = tokens[1:] if len(tokens) > 1 and tokens[0] in _VENUE_ARTICLES else list(tokens)
+    out = [w for w in out if w not in _VENUE_PARTS]
+    if entry:
+        # "U.S.A." folds to "u s" (the stop list drops "a")
+        if len(out) > 2 and out[-2:] == ["u", "s"]:
+            out = out[:-2]
+        elif len(out) > 1 and out[-1] in _VENUE_TAGS:
+            out = out[:-1]
+    return out
+
+
+def _contracts(a: str, b: str) -> bool:
+    """``a`` keeps the first letter of ``b`` and some later letters of it, in order."""
+    if not a or not b or a[0] != b[0] or len(a) > len(b):
+        return False
+    it = iter(b[1:])
+    return all(ch in it for ch in a[1:])
+
+
+def _venue_short_form(mine: list[str], theirs: list[str]) -> bool:
+    """The acronym, contraction and article forms of :func:`venue_written_form` (version 3)."""
+    m, t = _venue_core(mine, entry=True), _venue_core(theirs, entry=False)
+    if not m or not t:
+        return False
+    for one, many in ((m, t), (t, m)):
+        if (
+            len(one) == 1
+            and len(many) >= 2
+            and 2 <= len(one[0]) <= 6
+            and one[0].isalpha()
+            and _acronym_of(one[0], many)
+        ):
+            return True
+    if m == t and (m != mine or t != theirs):
+        return True
+    return (
+        len(m) == len(t)
+        and any(len(a) >= 3 for a in m)
+        and all(a == b or _contracts(a, b) for a, b in zip(m, t, strict=True))
+    )
+
+
+def _acronym_of(word: str, words: list[str]) -> bool:
+    """``word`` splits into one piece per word of ``words``, in order, each piece the first
+    letter of its word and maybe some later letters of it ("pnas", "apj" for "astrophysical
+    journal")."""
+    if not words:
+        return not word
+    head, rest = words[0], words[1:]
+    for cut in range(1, len(word) - len(rest) + 1):
+        if _contracts(word[:cut], head) and _acronym_of(word[cut:], rest):
             return True
     return False
 
@@ -1264,6 +1678,7 @@ def _version_specific(
                 add(name, DiffOp.ADD, True, None, src, text, container, "container missing", agg)
         elif (
             vfield is not None
+            and not _preprint_cited_as_preprint(record, vfield, src.provider_record)
             # ``uncertain``: one name's words inside the other's is no venue difference to state
             and not any(
                 compare_venue(entry, v, venue_index)[0] in ("same", UNCERTAIN) for v in views if v.venue
@@ -1276,6 +1691,14 @@ def _version_specific(
                 for c in (container(m.provider_record) for m in full_names)
                 if c
             )
+            and not _text_venue_part_agrees(record, _entry_raw(record, vfield) or "", full_names, venue_index)
+            # ``match.script@1``: a venue name translated from another script is not compared
+            and not any(
+                _scripts_differ(_entry_raw(record, vfield), c)
+                for c in (container(m.provider_record) for m in full_names)
+                if c
+            )
+            and not _venue_is_publisher(record, vfield, members)
         ):
             # a chapter of a series volume (``verdict.book_series@1``): the entry names neither
             # the volume nor its series, but whether it should name the volume or the series is
@@ -1307,7 +1730,21 @@ def _version_specific(
         before = _entry_raw(record, present)
         entry_value = record.effective_fields()[present]
         value = entry_value.value if entry_value.value is not None else before
-        if any(_norm(get(c.provider_record)) == _norm(value) for c in members if get(c.provider_record)):
+        norm = _norm if name == "publisher" else _norm_number
+        if any(norm(get(c.provider_record)) == norm(value) for c in members if get(c.provider_record)):
+            return
+        if (
+            name != "publisher"
+            and record.source_format is RecordSourceFormat.TEXT_REFERENCE
+            and _roman_or_number(value) is not None
+            and any(
+                _roman_or_number(get(c.provider_record)) == _roman_or_number(value)
+                for c in members
+                if get(c.provider_record)
+            )
+        ):
+            # ``verdict.numeral_system@1``: "XII" and "12", "iii" and "3": the numeral system is
+            # the list's style, not a difference (pasted references)
             return
         add(present, DiffOp.CHANGE, True, before, src, text, get, f"{present} differs", agg)
 
@@ -1347,7 +1784,7 @@ def _version_specific(
 
     member_dois = {c.provider_record.identifiers.doi for c in members if c.provider_record.identifiers.doi}
     if entry.dois:
-        if not (member_dois & set(entry.dois)):
+        if not (member_dois & set(entry.dois)) and not _doi_alias(entry, members):
             found_doi = _adopt(members, doi_of)
             if found_doi is not None:
                 src, text, agg = found_doi
@@ -1500,10 +1937,227 @@ def version_conflict(record: BibRecord, adopted: ProviderRecord) -> str | None:
     fields = record.effective_fields()
     for name in _VENUE_FIELDS:
         fv = fields.get(name)
-        text = None if fv is None else (fv.value or fv.raw)
+        if fv is None or not _venue_read_reliably(record, fv):
+            continue
+        text = fv.value or fv.raw
         if text and text.strip() and not is_preprint_venue(text, TitleSource.PLAIN):
             return f"the record is a preprint; the entry names the container {name}"
     return None
+
+
+def _preprint_cited_as_preprint(record: BibRecord, vfield: str, adopted: ProviderRecord) -> bool:
+    """``verdict.preprint_container@1``: a pasted reference (``TEXT_REFERENCE``) whose container
+    is a preprint marker or server ("Preprint, arXiv.", "[Preprint]. arXiv.") cites the
+    preprint record it matched: its
+    container names the preprint server in a style's words, not another venue. Any other
+    container read from text still makes a venue difference, reliably read or not (a difference
+    on a field not read reliably is held back by the envelope, never dropped)."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return False
+    if version_class(adopted.work_kind) != "preprint":
+        return False
+    return is_preprint_venue(_entry_raw(record, vfield) or "", TitleSource.PLAIN)
+
+
+def _scripts_differ(a: str | None, b: str | None) -> bool:
+    """``match.script@1``: two names written in different scripts (see :func:`text_script`)."""
+    sa, sb = text_script(a), text_script(b)
+    return sa is not None and sb is not None and sa != sb
+
+
+TEXT_PREPRINT_RULE: Final = "verdict.text_preprint@1"
+TEXT_VERSION_DOI_RULE: Final = "verdict.text_version_doi@1"
+
+
+def _text_version_doi(
+    record: BibRecord, resolution: Resolution, candidates: Mapping[str, Candidate]
+) -> str | None:
+    """``verdict.text_version_doi@1``: a pasted reference whose own identifier resolves to a
+    preprint record while the reference names a published container read reliably
+    (:func:`version_conflict`). ``None`` when the rule does not apply, else the reason."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return None
+    for a in resolution.assessments:
+        c = candidates.get(a.result.candidate_id)
+        if not a.id_candidate or c is None:
+            continue
+        why = version_conflict(record, c.provider_record)
+        if why is not None:
+            return f"{a.result.candidate_id}: {why}"
+    return None
+
+
+def _preprint_cited_published_found(record: BibRecord, entry: WorkView, found: Candidate) -> str | None:
+    """``verdict.text_preprint@1``: a pasted reference (``TEXT_REFERENCE``) that names a preprint
+    (an arXiv id, or a preprint server or marker as its venue) matched by a search to a record
+    that is not a preprint: another version of the work. ``None`` when the rule does not apply,
+    else the reason."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return None
+    r = found.provider_record
+    if version_class(r.work_kind) == "preprint":
+        return None
+    venue = next((_entry_raw(record, n) for n in _VENUE_FIELDS_TEXT if _entry_raw(record, n)), None)
+    eprint = _entry_raw(record, "eprint")
+    if entry.arxiv is None and not eprint and not (venue and is_preprint_venue(venue, TitleSource.PLAIN)):
+        return None
+    return f"{found.candidate_id}: {r.work_kind.value} record for a reference to a preprint"
+
+
+_VENUE_FIELDS_TEXT: Final = ("journal", "booktitle", "publisher", "howpublished")
+
+
+AUTHOR_FORMS_RULE: Final = "verdict.author_forms@1"
+_FAMILY_PARTS: Final = re.compile(r"[\s\-\u2010\u2011]+")
+
+
+def _with_parts(keys: tuple[str, ...], person: Person) -> tuple[str, ...]:
+    """The family keys of a record's person plus the key of each part of a compound family
+    (``Garc\u00eda M\u00e1rquez``: ``garcia``, ``marquez``): Spanish and Portuguese references
+    commonly print one part of a compound family name. A family with a name particle
+    (``De Los Reyes``) is not split."""
+    family = person.family or ""
+    words = [x for x in _FAMILY_PARTS.split(family) if x]
+    if any(w.casefold() in PARTICLES for w in words):
+        return keys  # ``De Los Reyes``, ``van der Berg``: particles, not a compound of two names
+    parts = [fold_name(x) for x in words]
+    if len(parts) < 2 or person.literal is not None:
+        return keys
+    return tuple(dict.fromkeys((*keys, *(p for p in parts if len(p) >= 3))))
+
+
+def _authors_not_different(entry: WorkView, view: WorkView) -> bool:
+    """``verdict.author_forms@1``: author lists that differ only in a form a registry or a
+    citation style produces are no difference to state:
+
+    * the names are written in different scripts (``Wang W`` against a record in Chinese
+      characters, ``Schukin`` against Cyrillic; ``match.script@1``): not comparable;
+    * one part of a record's compound family is printed (``Garc\u00eda J`` for ``Garc\u00eda
+      M\u00e1rquez, Juan``), name by name in order.
+
+    A record that lists fewer authors than the reference is not withdrawn here (a reference that
+    added an author looks the same): :func:`_record_authors_subset` makes it no link. Another
+    order of the same authors stays a difference (the corpus's ``A-SWAP``). It only withdraws a
+    difference; it never adds one."""
+    if not names_comparable_views(entry, view):
+        return True
+    mine = list(entry.author_families)
+    theirs = [_with_parts(k, p) for k, p in zip(view.author_families, view.authors, strict=False)]
+    if len(theirs) != len(view.author_families) or not mine or not theirs:
+        return False
+    if len(mine) == len(theirs) or entry.authors_truncated or view.authors_truncated:
+        n = min(len(mine), len(theirs))
+        if all(families_compatible(mine[i], theirs[i]) for i in range(n)):
+            return True
+    return False
+
+
+AUTHOR_SUBSET_RULE: Final = "verdict.registry_author_subset@1"
+
+
+def _record_authors_subset(entry: WorkView, views: Sequence[WorkView]) -> bool:
+    """``verdict.registry_author_subset@1``: every record with authors lists fewer authors than
+    the reference, each of them one of the reference's authors in the same order. A registry
+    deposit that holds the first author only, and a reference that added an author, look the
+    same: neither a difference nor a certified link is stated (no link). Pasted references
+    only (a reading of text may also have split one name into two); a ``.bib`` entry keeps
+    the difference."""
+    mine = list(entry.author_families)
+    with_authors = [v for v in views if v.author_families]
+    if not mine or not with_authors:
+        return False
+    for view in with_authors:
+        theirs = [_with_parts(k, p) for k, p in zip(view.author_families, view.authors, strict=False)]
+        if len(theirs) != len(view.author_families) or len(theirs) >= len(mine):
+            return False
+        at = 0
+        for fam in theirs:
+            while at < len(mine) and not families_compatible(fam, mine[at]):
+                at += 1
+            if at == len(mine):
+                return False
+            at += 1
+    return True
+
+
+def _text_unsplit_names_agree(record: BibRecord, entry: WorkView, members: Sequence[Candidate]) -> bool:
+    """``authors.unsplit_name@1`` for a pasted reference (``TEXT_REFERENCE``): its authors agree
+    family by family with a record whose names are held whole in the family field (DataCite
+    software records: ``familyName: "Ada Lovelace"``), compared by their last word. A registry's
+    way of storing names is no difference; the rule only withdraws one."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE or not entry.author_families:
+        return False
+    return any(
+        compare_authors(entry, unsplit_name_view(c.provider_record))[0] == "all_family"
+        for c in members
+        if c.provider_record.authors
+    )
+
+
+TEXT_VENUE_PART_RULE: Final = "verdict.text_venue_part@1"
+#: Trailing volume, issue or page numbers glued to a venue read from text ("MIS Q. 2", "Nature 5(2)").
+_TRAILING_NUMBERS: Final = re.compile(r"[\s,;.:]*\d[\d()\s:;,.\u2013\-]*$")
+
+
+def _text_venue_parts(raw: str) -> list[str]:
+    """The shorter readings of a venue read from text: the part before its first comma (a
+    publisher or place read into the venue, "Lecture Notes in Computer Science, Springer") and
+    the venue without trailing numbers (a volume read into it, "MIS Q. 2")."""
+    parts: list[str] = []
+    for text in (raw.split(",", 1)[0], raw):
+        for form in (text, _TRAILING_NUMBERS.sub("", text)):
+            form = form.strip(" ,;.:")
+            if form and form != raw.strip() and any(ch.isalpha() for ch in form) and form not in parts:
+                parts.append(form)
+    return parts
+
+
+def _text_venue_part_agrees(
+    record: BibRecord, raw: str, members: Sequence[Candidate], index: VenueIndex | None
+) -> bool:
+    """``verdict.text_venue_part@1``: a venue read from a pasted reference (``TEXT_REFERENCE``)
+    whose shorter reading (:func:`_text_venue_parts`) names the record's venue, its series or one
+    of its short titles is no venue difference: the extra words are the reader's boundary, not
+    the author's venue. It only withdraws a difference; it never adds one."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE or not raw:
+        return False
+    parts = _text_venue_parts(raw)
+    for c in members:
+        r = c.provider_record
+        names = [n for n in (r.container_title, *r.short_container_titles) if n]
+        for part in parts:
+            for name in names:
+                if (
+                    venue_written_form(part, strip_markup(name))
+                    or venues_equivalent(
+                        part,
+                        strip_markup(name),
+                        source_a=TitleSource.PLAIN,
+                        source_b=TitleSource.MARKUP,
+                        short_titles=r.short_container_titles,
+                        index=index,
+                    ).equivalent
+                ):
+                    return True
+    return False
+
+
+#: A name after the title that may be a journal, a publisher or a school (plain-text readers).
+_CONTAINER_ROLE_UNCERTAIN: Final = "container_role_uncertain"
+
+
+def _venue_read_reliably(record: BibRecord, fv: FieldValue) -> bool:
+    """A container of a pasted reference (``TEXT_REFERENCE``) is the basis of
+    ``verdict.version_conflict@1`` only when it was read at HIGH with no reason
+    that its role or its boundary is uncertain ("Preprint, arXiv" read as a journal at MEDIUM,
+    ``container_role_uncertain``): a field not read reliably is never the basis of a mismatch
+    (VERIFICATION_PROTOCOL.md section 7.3). Other inputs are unchanged."""
+    if record.source_format is not RecordSourceFormat.TEXT_REFERENCE:
+        return True
+    u = fv.uncertainty
+    if u.confidence.rank < Confidence.HIGH.rank:
+        return False
+    return not ({_CONTAINER_ROLE_UNCERTAIN} | IDENTITY_UNRELIABLE_REASONS) & set(u.reasons)
 
 
 MERGED_VERSIONS_RULE: Final = "verdict.merged_versions@1"
@@ -1657,8 +2311,13 @@ def decide(
     verdict: VerdictConfig,
     relevance: ProviderRelevanceTable,
 ) -> VerificationResult:
-    """Apply the decision table to one entry (see the module docstring)."""
+    """Apply the decision table to one entry (see the module docstring), then the read-tier
+    envelope of a plain-text reference (VERIFICATION_PROTOCOL.md section 7.3)."""
     record = inp.record
+    if record.read_tier is ReadTier.UNREADABLE:
+        return _not_read(inp, verdict, relevance)
+    tier = record.read_tier if record.source_format is RecordSourceFormat.TEXT_REFERENCE else None
+    reliable = identity_fields_high(record) if tier is not None else None
     entry = inp.entry if inp.entry is not None else entry_view(record, inp.work_kind)
     resolution = inp.resolution
     candidates = {c.candidate_id: c for c in inp.candidates if c.record_id == record.record_id}
@@ -1724,6 +2383,122 @@ def decide(
         detail: str = "",
     ) -> VerificationResult:
         steps = [*trace, _step("verdict", POLICY_RULE, f"row {row}: {v.value}", f"{detail} {facts}".strip())]
+        basis_why = (
+            text_basis_unreliable(record)
+            if tier is ReadTier.READABLE
+            and reliable
+            and (v in ACCUSING_VERDICTS or v is Verdict.METADATA_MISMATCH)
+            else None
+        )
+        if basis_why is not None:
+            # every field an accusation or an identity difference could rest on must have been
+            # read reliably, not only the title, authors and year (``verdict.text_basis@1``)
+            steps.append(
+                _step("verdict", TEXT_BASIS_RULE, f"{v.value} -> {Verdict.UNVERIFIED.value}", basis_why)
+            )
+            v = Verdict.UNVERIFIED
+            diffs = ()
+            subject = None
+            if best_match is not None and best_match.decision is MatchDecision.MATCH:
+                best_match = None
+        if tier is not None and not (tier is ReadTier.READABLE and reliable) and _capped_by_envelope(v, tier):
+            # the reference was not read reliably enough to accuse it, to charge it with an
+            # identity difference or to correct it: it stays unverified, and nothing of it is
+            # changed (the identifier-only tier keeps its DOI-checked corrections, rule 3 of
+            # the corrected list)
+            steps.append(
+                _step(
+                    "verdict",
+                    ENVELOPE_RULE,
+                    f"{v.value} -> {Verdict.UNVERIFIED.value}",
+                    f"read tier {tier.value}, identity fields high: {'yes' if reliable else 'no'}",
+                )
+            )
+            v = Verdict.UNVERIFIED
+            diffs = ()
+            subject = None
+            if best_match is not None and best_match.decision is MatchDecision.MATCH:
+                best_match = None
+        if (
+            record.source_format is RecordSourceFormat.TEXT_REFERENCE
+            and v is Verdict.VERIFIED_WITH_CORRECTIONS
+        ):
+            found = [
+                d
+                for d in diffs
+                if d.field == "doi"
+                and d.before is None
+                and d.after
+                and d.basis is DiffBasis.SEARCH_MATCH
+                and other_version_doi(d.after, candidates, resolution) is not None
+            ]
+            if found:
+                # ``verdict.text_version_search@1``: a pasted reference that prints no DOI, matched
+                # by a search to a record whose DOI names one version of a work with several
+                # (a Zenodo or repository version, the journal and the conference version):
+                # no DOI is proposed, since which version is cited is not known; and when the
+                # record also differs in another detail, it may be another version than the one
+                # cited, so nothing of it is stated (UNVERIFIED)
+                rest = tuple(d for d in diffs if d not in found)
+                if any(d.basis is DiffBasis.SEARCH_MATCH for d in rest):
+                    steps.append(
+                        _step(
+                            "verdict",
+                            TEXT_VERSION_SEARCH_RULE,
+                            f"{v.value} -> {Verdict.UNVERIFIED.value}",
+                            "the matched record is one version of several and differs in "
+                            + ", ".join(sorted({d.field for d in rest})),
+                        )
+                    )
+                    v = Verdict.UNVERIFIED
+                    diffs = ()
+                    subject = None
+                    if best_match is not None and best_match.decision is MatchDecision.MATCH:
+                        best_match = None
+                else:
+                    steps.append(
+                        _step(
+                            "difference",
+                            TEXT_VERSION_SEARCH_RULE,
+                            "doi not proposed",
+                            "one version of several",
+                        )
+                    )
+                    diffs = rest
+                    if not diffs:
+                        v = Verdict.VERIFIED
+        if record.source_format is RecordSourceFormat.TEXT_REFERENCE:
+            # the same for a replacement DOI found by a search (a printed DOI that points
+            # elsewhere): one version of several is never proposed; the verdict stands
+            kept = tuple(
+                d
+                for d in diffs
+                if not (
+                    d.field == "doi"
+                    and d.after
+                    and d.basis is DiffBasis.SEARCH_MATCH
+                    and other_version_doi(d.after, candidates, resolution) is not None
+                )
+            )
+            if len(kept) != len(diffs):
+                steps.append(
+                    _step(
+                        "difference", TEXT_VERSION_SEARCH_RULE, "doi not proposed", "one version of several"
+                    )
+                )
+                diffs = kept
+        if tier is not None:
+            # a DOI proposed for a plain-text reference that names one version of a work with
+            # several (a Zenodo version, a concept DOI, an arXiv version, a preprint or its
+            # published article) may not be the version cited: it is only ever reported
+            # (``verdict.version_doi@1``; the corrected list never writes it)
+            for d in diffs:
+                if d.field == "doi" and d.after:
+                    why = other_version_doi(d.after, candidates, resolution)
+                    if why is not None:
+                        steps.append(
+                            _step("difference", VERSION_DOI_RULE, "other_version", f"{d.after}: {why}")
+                        )
         report = _retraction(inp, subject, candidates)
         steps.append(
             _step("retraction", retraction_mod.RETRACTION_RULE, report.status.value, report.ambiguity or "")
@@ -1742,6 +2517,8 @@ def decide(
             field_differences=tuple(sorted(diffs, key=lambda d: (d.field, d.op.value, d.after or ""))),
             retraction=report,
             trace=tuple(steps),
+            read_tier=tier,
+            identity_fields_high=reliable,
         )
 
     best_result = None if best is None else best.result
@@ -1749,6 +2526,14 @@ def decide(
     # row 1
     if not coverage or all(c.outcome is Outcome.UNAVAILABLE for c in coverage):
         return result(1, Verdict.NOT_CHECKED, best_match=best_result, detail="no provider answered")
+
+    merged = _text_merged(record, resolution, candidates) if tier is not None else None
+    if merged is not None:
+        # the record of the reference's own identifier is another work whose title is printed
+        # in the reference outside its title: two references may have been run together, and
+        # the identifier may be the second one's (``verdict.text_merged@1``)
+        trace.append(_step("verdict.row3", TEXT_MERGED_RULE, "no_link", merged))
+        return result(11, Verdict.UNVERIFIED, best_match=None, detail="another work's title in the text")
 
     # row 2
     conflict = identifier_conflict(identifiers, resolution, candidates, matching)
@@ -1840,6 +2625,22 @@ def decide(
             trace.append(
                 _step("verdict.row8", REPOSITORY_COPY_RULE, "no_link", f"{best.result.candidate_id}: {copy}")
             )
+    if linkable and best is not None and not best.id_candidate and tier is not None:
+        published = _preprint_cited_published_found(record, entry, candidates[best.result.candidate_id])
+        if published is not None:
+            # the reference cites a preprint (an arXiv id, a preprint server as its venue) and
+            # the search found only a published version: its year, venue and DOI are not
+            # corrections of the cited preprint, and the record is not presented as the cited work
+            linkable = False
+            trace.append(_step("verdict.row8", TEXT_PREPRINT_RULE, "no_link", published))
+    if linkable and best is not None and tier is not None:
+        version_doi = _text_version_doi(record, resolution, candidates)
+        if version_doi is not None:
+            # the reference prints a published venue, but its own DOI names a preprint of the
+            # work: the DOI names another version than the one described, so the reference is not
+            # presented as verified (``verdict.text_version_doi@1``)
+            linkable = False
+            trace.append(_step("verdict.row8", TEXT_VERSION_DOI_RULE, "no_link", version_doi))
     if linkable and best is not None and not best.id_candidate:
         merged = _merged_versions_only(adopted_set(best, resolution, candidates))
         if merged is not None:
@@ -1904,6 +2705,38 @@ def decide(
             # are not shown to be defects, and it is not presented as the cited work
             linkable = False
             trace.append(_step("verdict.row8", VERSION_UNKNOWN_RULE, "no_link", why_unknown))
+        elif (
+            identity
+            and tier is not None
+            and not best.id_candidate
+            and any(d.field != "doi" for d in identity)
+        ):
+            # a plain-text reference whose record was found by a search and differs in an
+            # identity field other than the DOI (a DOI that differs from a record agreeing on
+            # everything else is still charged): the record may be another work (a column of another issue, a
+            # sibling) or another version, or the registry may be wrong; a reading of pasted
+            # text cannot tell, so no difference is charged and nothing is linked
+            # (``verdict.text_search_identity@1``)
+            linkable = False
+            trace.append(
+                _step(
+                    "verdict.row8",
+                    TEXT_SEARCH_IDENTITY_RULE,
+                    "no_link",
+                    f"{best.result.candidate_id}: "
+                    + ",".join(sorted({d.field for d in identity if not d.aggregator_only} or {"venue"})),
+                )
+            )
+        elif (
+            identity
+            and record.source_format is RecordSourceFormat.TEXT_REFERENCE
+            and all(d.field == "author" for d in identity)
+            and _record_authors_subset(entry, [record_view(c.provider_record) for c in members])
+        ):
+            linkable = False
+            trace.append(
+                _step("verdict.row8", AUTHOR_SUBSET_RULE, "no_link", f"{best.result.candidate_id}: author")
+            )
         elif identity:
             return result(
                 8,
@@ -1925,6 +2758,18 @@ def decide(
                 _step("verdict.row6", VENUE_UNCONFIRMED_RULE, "no_link", f"{best.result.candidate_id}: venue")
             )
         elif best.result.decision is MatchDecision.MATCH:
+            if (
+                field_diffs
+                and record.source_format is RecordSourceFormat.TEXT_REFERENCE
+                and all(d.field == "title" and d.detail == "subtitle missing" for d in diffs)
+            ):
+                # ``verdict.text_subtitle@1``: the registry title only adds words after the
+                # printed title (a subtitle, a section label, a running head); a pasted
+                # reference that prints the main title is not wrong
+                trace.append(_step("difference", TEXT_SUBTITLE_RULE, "not_a_defect", "title: subtitle only"))
+                return result(
+                    6, Verdict.VERIFIED, best_match=best.result, subject=best, detail="subtitle only"
+                )
             if not field_diffs:
                 return result(
                     6,
@@ -1961,6 +2806,165 @@ def decide(
 
     # row 11
     return result(11, Verdict.UNVERIFIED, best_match=best_result, detail="otherwise")
+
+
+def _capped_by_envelope(v: Verdict, tier: ReadTier) -> bool:
+    """A verdict a plain-text reference without ``identity_fields_high`` may not receive
+    (VERIFICATION_PROTOCOL.md section 7.3): the accusing verdicts, ``METADATA_MISMATCH`` (an
+    identity difference with a reading that may be wrong) and, for a ``readable`` reference,
+    ``VERIFIED_WITH_CORRECTIONS`` (its corrections would rest on that reading)."""
+    if v in ACCUSING_VERDICTS or v is Verdict.METADATA_MISMATCH:
+        return True
+    return v is Verdict.VERIFIED_WITH_CORRECTIONS and tier is ReadTier.READABLE
+
+
+VERSION_DOI_RULE: Final = "verdict.version_doi@1"
+_ARXIV_VERSION_DOI_RE: Final = re.compile(r"v[0-9]+$")
+#: Relation types that say a record is one version of a work with several. ``location`` (the
+#: OpenAlex locations of one work) is not one: every article has locations.
+_OTHER_VERSION_TYPES: Final = VERSION_RELATION_TYPES - {"location"}
+
+
+def other_version_doi(doi: str, candidates: Mapping[str, Candidate], resolution: Resolution) -> str | None:
+    """Why ``doi`` may name another version of the work than the one cited, or ``None``
+    (``verdict.version_doi@1``): an arXiv DOI with a version suffix; a record of ``doi`` among the
+    candidates that declares a version relation (DataCite ``IsVersionOf``, ``HasVersion``,
+    ``IsNewVersionOf``, ``IsPreviousVersionOf``, a concept DOI's versions, Crossref
+    ``is-preprint-of``, ``has-preprint``, ...) or is a preprint; or a cluster of ``doi`` that the
+    resolution found version-related to another cluster."""
+    key = doi.strip().casefold()
+    if key.startswith(ARXIV_DOI_PREFIX) and _ARXIV_VERSION_DOI_RE.search(key):
+        return "arXiv version DOI"
+    clusters: set[str] = set()
+    for cid in sorted(candidates):
+        c = candidates[cid]
+        r = c.provider_record
+        if (r.identifiers.doi or "").casefold() != key:
+            continue
+        clusters.add(c.work_cluster_id)
+        types = sorted({rel.type for rel in r.relations if rel.type in _OTHER_VERSION_TYPES})
+        if types:
+            return f"{cid}: {','.join(types)}"
+        if r.work_kind is WorkKind.PREPRINT:
+            return f"{cid}: preprint"
+    for a, b in resolution.version_related_pairs:
+        if a in clusters or b in clusters:
+            return f"{a} and {b} are versions of one work"
+    return None
+
+
+TEXT_BASIS_RULE: Final = "verdict.text_basis@1"
+TEXT_SEARCH_IDENTITY_RULE: Final = "verdict.text_search_identity@1"
+#: Fields of a plain-text reference an accusing verdict or ``METADATA_MISMATCH`` may rest on: the
+#: identity fields, the identifier and every venue and locator field (hybrid predicate H1 uses
+#: year, venue and pages; an identity difference can be in any of them).
+TEXT_BASIS_FIELDS: Final = (
+    "author",
+    "booktitle",
+    "doi",
+    "editor",
+    "journal",
+    "number",
+    "pages",
+    "title",
+    "volume",
+    "year",
+)
+#: Fewest words of two or more letters a title read from plain text needs before the reference
+#: can be accused: a one-word title ("Danny") is as likely a name, a nickname or a heading read
+#: as the title as it is the title.
+TEXT_BASIS_MIN_TITLE_WORDS: Final = 2
+_TITLE_WORD_RE: Final = re.compile(r"[^\W\d_]{2,}")
+
+
+def text_basis_unreliable(record: BibRecord) -> str | None:
+    """Why a plain-text reference read ``readable`` with ``identity_fields_high`` may still not be
+    accused or charged with an identity difference (``verdict.text_basis@1``), or ``None``:
+
+    * the reference carries a reason of
+      :data:`~citeproof.core.refparse.reasons.READING_ENTRY_REASONS`;
+    * a field of :data:`TEXT_BASIS_FIELDS` that was read is below HIGH or carries a reason of
+      :data:`~citeproof.core.refparse.reasons.READING_UNRELIABLE_REASONS`;
+    * the title has fewer than :data:`TEXT_BASIS_MIN_TITLE_WORDS` words.
+    """
+    entry_codes = READING_ENTRY_REASONS & set(record.uncertainty.reasons)
+    if entry_codes:
+        return "reference: " + ",".join(sorted(entry_codes))
+    fields = record.effective_fields()
+    for name in TEXT_BASIS_FIELDS:
+        fv = fields.get(name)
+        if fv is None or not (fv.value or fv.raw):
+            continue
+        if fv.uncertainty.confidence.rank < Confidence.HIGH.rank:
+            return f"{name}: confidence {fv.uncertainty.confidence.value}"
+        codes = READING_UNRELIABLE_REASONS & set(fv.uncertainty.reasons)
+        if codes:
+            return f"{name}: " + ",".join(sorted(codes))
+    title = fields.get("title")
+    text = (title.value or title.raw or "") if title is not None else ""
+    if len(_TITLE_WORD_RE.findall(text)) < TEXT_BASIS_MIN_TITLE_WORDS:
+        return "title: fewer than two words"
+    return None
+
+
+def identity_fields_high(record: BibRecord) -> bool:
+    """A plain-text reference whose identity fields were read reliably: tier ``readable``,
+    title, author and year present at HIGH or above, and no reason code of
+    :data:`~citeproof.core.refparse.reasons.IDENTITY_UNRELIABLE_REASONS` on the entry or on
+    those fields (VERIFICATION_PROTOCOL.md section 7.3)."""
+    if record.read_tier is not ReadTier.READABLE:
+        return False
+    if record.uncertainty.confidence.rank < Confidence.HIGH.rank:
+        return False
+    if IDENTITY_UNRELIABLE_REASONS & set(record.uncertainty.reasons):
+        return False
+    fields = record.effective_fields()
+    for name in ("title", "author", "year"):
+        fv = fields.get(name)
+        if fv is None or not (fv.value or fv.raw):
+            return False
+        if fv.uncertainty.confidence.rank < Confidence.HIGH.rank:
+            return False
+        if IDENTITY_UNRELIABLE_REASONS & set(fv.uncertainty.reasons):
+            return False
+    return True
+
+
+def _not_read(
+    inp: VerdictInputs, verdict: VerdictConfig, relevance: ProviderRelevanceTable
+) -> VerificationResult:
+    """An unreadable plain-text reference: NOT_CHECKED, nothing looked up; one coverage row per
+    registry relevant to its work kind, ``unavailable(input_unreadable)``."""
+    coverage = tuple(
+        ProviderCoverage(
+            provider=p,
+            role=ProviderRole.SEARCH_REGISTRY,
+            relevant_to_work_kind=True,
+            outcome=Outcome.UNAVAILABLE,
+            unavailable_reason=UnavailableReason.INPUT_UNREADABLE,
+            requests=0,
+        )
+        for p in relevance.relevant[inp.work_kind]
+    )
+    steps = (
+        _step("verdict", ENVELOPE_RULE, Verdict.NOT_CHECKED.value, "read tier unreadable: not looked up"),
+        _step("verdict", POLICY_RULE, f"row 1: {Verdict.NOT_CHECKED.value}", "the reference was not read"),
+    )
+    return VerificationResult(
+        record_id=inp.record.record_id,
+        verdict=Verdict.NOT_CHECKED,
+        policy_version=verdict.policy_version,
+        thresholds=VerdictThresholds(
+            min_strong_signal_groups=verdict.min_strong_signal_groups,
+            min_reachable_providers=verdict.min_reachable_providers_for_fabrication,
+        ),
+        relevance_table_version=relevance.version,
+        work_kind=inp.work_kind,
+        coverage=coverage,
+        trace=steps,
+        read_tier=ReadTier.UNREADABLE,
+        identity_fields_high=False,
+    )
 
 
 def _fabrication_allowed(

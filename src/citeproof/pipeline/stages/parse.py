@@ -19,6 +19,16 @@ Per input format:
   the printed label as ``label``; the hyperref destination ``cite.<key>``, when the entry has
   one, as its logical location, which alignment uses). ``pdf.use_hyperref_anchors = false``
   ignores ``cite.*`` destinations and links. ``pdf.max_entry_chars`` is the overlong limit.
+* Plain-text reference lists (``reflist``: pasted text, ``.txt``, ``.docx``, ``.odt``):
+  :func:`citeproof.formats.reflist.read_reference_list` on the text (a Word/OpenDocument file is
+  opened by :func:`citeproof.adapters.fs.office.read_office_parts`, its paragraphs read by
+  :func:`citeproof.formats.reflist.docx.office_text`, and its italic spans passed on); one
+  ``text_reference`` record per reference with its read tier
+  (:func:`citeproof.formats.reflist.records.text_records`). The ``[input]`` limits refuse a
+  longer list (:class:`~citeproof.errors.InputError`). A document that cannot be opened, an
+  empty list, uncertain reference boundaries and text that was not read are reported as
+  ``reflist.*`` diagnostics; the last two are also published as the stage findings
+  ``extract.segmentation_uncertain`` and ``extract.content_ignored`` (:func:`reflist_findings`).
 * Style inputs (``.bst``, ``.csl``) are not parsed here; the render stage reads them.
 
 **Citations.** The occurrences come from ONE kind of manuscript source so a citation is never
@@ -45,20 +55,28 @@ from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from citeproof.adapters.data import read_bytes
+from citeproof.adapters.fs.office import OfficeReadError, read_office_parts
 from citeproof.adapters.pdf.plumber import read_pdf
-from citeproof.config.models import PdfConfig
+from citeproof.config.models import InputConfig, PdfConfig
+from citeproof.core.diagnostics import diagnostic
 from citeproof.core.normalize.names import parse_name
 from citeproof.core.refparse.reasons import checked_reasons
-from citeproof.errors import UnsupportedFormatError
+from citeproof.errors import InputError, UnsupportedFormatError
 from citeproof.extract.pdf.joiner import DEFAULT_WORDLIST, WordList
 from citeproof.extract.pdf.raw import RawPdf
 from citeproof.extract.pdf.selfcheck import EXTRACT_DEFAULTS, ExtractedEntry, PdfExtraction, extract_pdf
 from citeproof.formats.bbl.macros import BblSource
 from citeproof.formats.bbl.thebibliography import bibitem_records, parse_thebibliography, read_bbl
 from citeproof.formats.bibtex.reader import read_bib
+from citeproof.formats.detect import detect_format
 from citeproof.formats.latex.auxfile import AuxFile, read_aux, read_aux_tree
 from citeproof.formats.latex.bcf import BcfFile, read_bcf
 from citeproof.formats.latex.scanner import TexScan, scan_tex
+from citeproof.formats.reflist import ReflistLimits, ReflistReading, read_reference_list
+from citeproof.formats.reflist.canonical import canonical_text
+from citeproof.formats.reflist.docx import OfficeLimitError, OfficeTextError, office_text
+from citeproof.formats.reflist.records import text_records
+from citeproof.model.base import check_deterministic_text
 from citeproof.model.bibfile import BibFile
 from citeproof.model.citation import CitationOccurrence, occurrence_sort_key
 from citeproof.model.document import Document, InputArtifact, StyleRef
@@ -74,7 +92,9 @@ from citeproof.model.fields import Diagnostic, FieldValue, Provenance, Uncertain
 from citeproof.model.location import SourceLocation
 from citeproof.model.person import Person
 from citeproof.model.record import BibRecord
+from citeproof.model.rules_context import SubFinding
 from citeproof.pipeline.context import RunContext
+from citeproof.pipeline.stages.ingest import artifact_text
 
 __all__ = [
     "CITATION_SOURCES",
@@ -82,6 +102,8 @@ __all__ = [
     "ParseIn",
     "ParseOut",
     "pdf_records",
+    "reflist_findings",
+    "reflist_style_args",
     "resolve_keys",
     "run",
 ]
@@ -95,6 +117,7 @@ PARSED_FORMATS: tuple[InputFormat, ...] = (
     InputFormat.AUX,
     InputFormat.BCF,
     InputFormat.PDF,
+    InputFormat.REFLIST,
 )
 
 #: Manuscript sources of citation occurrences, most direct first (only the first present is used).
@@ -108,6 +131,21 @@ CITATION_SOURCES: tuple[InputFormat, ...] = (
 _SOURCE_FORMATS = frozenset({RecordSourceFormat.BIBTEX_ENTRY, RecordSourceFormat.BIBLATEX_ENTRY})
 _NOCITE_ALL = "*"
 _ANCHOR_PREFIX = "cite."
+_OFFICE_VARIANTS: dict[str | None, Literal["docx", "odt"]] = {"docx": "docx", "odt": "odt"}
+_DROPPED_WHAT = {
+    "reference_heading_stripped": "a heading",
+    "leading_text_dropped": "text before the list",
+    "web_link_label_removed": "a web link label",
+    "invisible_control_characters": "control characters",
+}
+#: Paragraphs a document may have per reference it may hold (headings, blank paragraphs,
+#: references split over several paragraphs).
+_MAX_PARAGRAPHS_PER_REFERENCE = 20
+#: Stage-finding code published for a ``reflist.*`` diagnostic.
+_REFLIST_FINDINGS = {
+    "reflist.segmentation_uncertain": "extract.segmentation_uncertain",
+    "reflist.content_ignored": "extract.content_ignored",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -383,6 +421,151 @@ def _parse_pdf(c: _Collected, art: InputArtifact, data: bytes, pdf_cfg: PdfConfi
         c.diag(d, art)
 
 
+def _lines(first: int, last: int) -> str:
+    return f"line {first}" if first == last else f"lines {first}-{last}"
+
+
+def _quoted(text: str) -> str:
+    """`` "text"`` when it can be stored in a diagnostic, else nothing."""
+    try:
+        check_deterministic_text(text)
+    except ValueError:
+        return ""
+    return f' "{text}"'
+
+
+def _reflist_diagnostics(c: _Collected, art: InputArtifact, reading: ReflistReading) -> None:
+    def at(first: int | None = None, last: int | None = None) -> SourceLocation:
+        return SourceLocation(artifact_id=art.artifact_id, path=art.path, line=first, end_line=last)
+
+    for d in reading.dropped:
+        what = _DROPPED_WHAT.get(d.reason, "text")
+        c.diag(
+            diagnostic(
+                "reflist.content_ignored",
+                {"detail": f"{what} at {_lines(d.line, d.end_line)}{_quoted(d.text)}"},
+                at(d.line, d.end_line),
+            ),
+            art,
+        )
+    if not reading.entries:
+        c.diag(diagnostic("reflist.no_references", {}, at()), art)
+        return
+    if reading.style is not None:
+        c.diag(diagnostic("reflist.style", reflist_style_args(reading), at()), art)
+    total = len(reading.entries)
+    if reading.strategy == "segmentation_failed":
+        detail = (
+            f"no numbering, blank lines or one-reference-per-line layout was found; the {total} "
+            "parts were not checked"
+        )
+    else:
+        uncertain = [
+            e
+            for e in reading.entries
+            if e.boundary.rank < Confidence.HIGH.rank or "entry_boundary_uncertain" in e.reasons
+        ]
+        if not uncertain:
+            return
+        detail = f"{len(uncertain)} of {total} references have uncertain boundaries"
+    c.diag(diagnostic("reflist.segmentation_uncertain", {"detail": detail}, at()), art)
+
+
+def reflist_style_args(reading: ReflistReading) -> dict[str, str]:
+    """The arguments of the ``reflist.style`` diagnostic: the grammar style the list was read
+    in, how it was chosen (``detected`` or ``read as``) and the detection confidence (``high``,
+    ``medium``, ``low``; ``chosen`` when the style was given)."""
+    style = reading.style or "unknown"
+    if reading.style_source == "read_as":
+        return {"style": style, "source": "read as", "confidence": "chosen"}
+    det = reading.detection
+    weak = det is None or "style_undetected" in det.reasons
+    level = "low" if weak or det is None else det.confidence.value
+    confidence = {"exact": "high", "high": "high", "medium": "medium"}.get(level, "low")
+    return {"style": style, "source": "detected", "confidence": confidence}
+
+
+def _parse_reflist(c: _Collected, art: InputArtifact, data: bytes, cfg: InputConfig) -> None:
+    kind = _OFFICE_VARIANTS.get(_office_kind(art, data))
+    paragraphs = kind is not None
+    utf8_text: str | None = None
+    emphasis: tuple[tuple[int, int], ...] = ()
+    if kind is not None:
+        try:
+            parts = read_office_parts(data, kind, art.path)
+            office = office_text(
+                parts.main,
+                kind,
+                parts.numbering,
+                max_chars=cfg.max_reflist_chars,
+                max_paragraphs=_MAX_PARAGRAPHS_PER_REFERENCE * cfg.max_reflist_references,
+            )
+        except OfficeReadError as exc:
+            c.diag(diagnostic("reflist.document_unreadable", {"reason": exc.reason}), art)
+            return
+        except OfficeLimitError as exc:
+            raise InputError(f"{art.path}: {exc}") from None
+        except OfficeTextError as exc:
+            c.diag(diagnostic("reflist.document_unreadable", {"reason": str(exc)}), art)
+            return
+        text = office.text
+        emphasis = office.emphasis
+        for count, one, many in (
+            (office.deleted_runs, "tracked deletion", "tracked deletions"),
+            (office.field_codes, "field code", "field codes"),
+        ):
+            what = one if count == 1 else many
+            if count:
+                c.diag(
+                    diagnostic("reflist.content_ignored", {"detail": f"{count} {what} of the document"}), art
+                )
+    else:
+        text = artifact_text(data, art.encoding)
+        canon = canonical_text(text)
+        if canon.encode("utf-8", errors="surrogateescape") == data:
+            utf8_text = canon
+    limits = ReflistLimits(max_references=cfg.max_reflist_references, max_chars=cfg.max_reflist_chars)
+    reading = read_reference_list(
+        text,
+        words=_wordlist(),
+        style=cfg.reflist_style,
+        limits=limits,
+        paragraphs=paragraphs,
+        emphasis=emphasis,
+    )
+    if reading.limit_exceeded is not None:
+        raise InputError(f"{art.path}: {reading.limit_exceeded}")
+    c.records.extend(text_records(reading, art.artifact_id, art.path, utf8_text=utf8_text))
+    _reflist_diagnostics(c, art, reading)
+
+
+def _office_kind(art: InputArtifact, data: bytes) -> str | None:
+    """``docx`` / ``odt`` for a Word or OpenDocument input (its detection variant), else None."""
+    if art.encoding is not None:
+        return None
+    return detect_format(data, art.path).variant
+
+
+def reflist_findings(document: Document) -> dict[str, tuple[SubFinding, ...]]:
+    """The stage findings of the ``reflist.*`` diagnostics of ``document`` (module docstring);
+    the discriminator names the artifact and the lines."""
+    out: dict[str, list[SubFinding]] = {}
+    for d in document.diagnostics:
+        code = _REFLIST_FINDINGS.get(d.code)
+        if code is None:
+            continue
+        loc = d.location
+        where = (loc.artifact_id or "")[:16] if loc is not None else ""
+        if loc is not None and loc.line is not None:
+            where += f":{loc.line}"
+        elif "detail" in d.args:
+            where += f":{d.args['detail']}"
+        out.setdefault(code, []).append(
+            SubFinding(discriminator=where, message_args=dict(d.args), location=loc)
+        )
+    return {code: tuple(sorted(items, key=lambda s: s.discriminator)) for code, items in sorted(out.items())}
+
+
 def _finish_aux(c: _Collected, contents: Mapping[str, bytes]) -> None:
     if not c.auxes:
         return
@@ -436,6 +619,8 @@ def run(ctx: RunContext, inp: ParseIn) -> ParseOut:
                 c.diag(d, art)
         elif art.format is InputFormat.PDF:
             _parse_pdf(c, art, data, ctx.config.pdf)
+        elif art.format is InputFormat.REFLIST:
+            _parse_reflist(c, art, data, ctx.config.input)
         else:
             raise UnsupportedFormatError(
                 f"{art.path}: {art.format.value} inputs are not parsed by this stage"

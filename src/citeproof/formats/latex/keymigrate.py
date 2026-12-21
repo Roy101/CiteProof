@@ -5,7 +5,7 @@ of the duplicate engine), :func:`migrate_tex` rewrites the keys of every recogni
 command of one file and returns the new bytes, the edits and a unified diff. Nothing is
 written here: callers show the diff (the default) and write the bytes only when asked.
 
-How it works (research note 11 section 6):
+How it works (docs/research/11 section 6):
 
 * The file is scanned by :func:`citeproof.formats.latex.scanner.scan_tex`, which locates the
   commands with two independent front ends (pylatexenc and a fallback lexer). Both treat

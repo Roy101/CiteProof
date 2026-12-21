@@ -15,7 +15,7 @@ kind = "found"
 call = "lookup_by_id"
 identifier = { type = "pmid", value = "9500320" }
 expect = "found"
-note = "Wakefield 1998: pubtype 'Retracted Publication'; references[] with two 'Retraction in' links, one 'Expression of concern in' and many 'Comment in' links (note 07 section A.4)."
+note = "Wakefield 1998: pubtype 'Retracted Publication'; references[] with two 'Retraction in' links, one 'Expression of concern in' and many 'Comment in' links (docs/research/07 section A.4)."
 
 [[case]]
 name = "found_notice"
@@ -76,7 +76,7 @@ derive_from = "found"
 expect = "unavailable"
 reason = "anti_bot"
 answers = [{ status = 200, headers = [["content-type", "text/html; charset=UTF-8"]], body = "<!DOCTYPE html><html lang=\"en\"><head><title>Just a moment...</title></head><body><div id=\"challenge-platform\">Checking your browser before accessing ncbi.nlm.nih.gov.</div></body></html>" }]
-note = "NCBI documentation pages were seen behind a browser check (note 07 section A.4); a challenge page served with 200 instead of JSON is UNAVAILABLE(anti_bot) and never parsed."
+note = "NCBI documentation pages were seen behind a browser check (docs/research/07 section A.4); a challenge page served with 200 instead of JSON is UNAVAILABLE(anti_bot) and never parsed."
 
 [[case]]
 name = "schema_drift"

@@ -1,4 +1,4 @@
-"""The worked examples of VERIFICATION_PROTOCOL.md section 18 (live observations of research notes
+"""The worked examples of VERIFICATION_PROTOCOL.md section 18 (live observations recorded in docs/research
 01, 02, 03, 04 and 11) reproduce weight by weight.
 
 These are the "Marple SBMV-style cases": a title-and-authors match that SBMV and the hard

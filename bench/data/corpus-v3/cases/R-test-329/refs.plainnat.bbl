@@ -1,0 +1,205 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arias(2023)]{arias20235l45}
+K.~Arias.
+\newblock Writing translation in venice during the late medieval.
+\newblock \emph{Marges}, 6\penalty0 (4):\penalty0 17--32, 2023.
+\newblock \doi{10.4000/marges.921}.
+
+\bibitem[B{\'e}gu{\'e} and Vereshchagin(2014)]{begue2014jpxl}
+D.~B{\'e}gu{\'e} and G.~V. Vereshchagin.
+\newblock Transparency of an instantaneously created electron{\textendash}positron{\textendash}photon plasma.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 439\penalty0 (1):\penalty0 924--928, 2014.
+\newblock \doi{10.1093/mnras/stu011}.
+
+\bibitem[Belle and Juba(2019)]{belle2019gj7y}
+Vaishak Belle and Brendan Juba.
+\newblock Mean-field stabilization of robotic swarms to probability distributions with disconnected supports.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 3376--3386. IEEE, 2019.
+
+\bibitem[Berndt et~al.(2018)Berndt, Wessel, Mentler, and Herczeg]{berndt2018mt3v}
+Henrik Berndt, Daniel Wessel, Tilo Mentler, and Michael Herczeg.
+\newblock Human-centered design of a virtual reality training simulation for mass casualty incidents.
+\newblock In \emph{Proceedings of the 2018 10th International Conference on Virtual Worlds and Games for Serious Applications (VS-Games)}, pages 1--8. IEEE, 2018.
+\newblock \doi{10.1109/vs-games.2018.8493427}.
+
+\bibitem[Blass(1988)]{blass1988iekj}
+Andreas Blass.
+\newblock Logic in computer ccience column, guest authors.
+\newblock \emph{Bull. EATCS}, 36:\penalty0 57--65, 1988.
+
+\bibitem[Burby and Brizard(2019)]{burby2019l622}
+J.W. Burby and A.J. Brizard.
+\newblock Gauge-free electromagnetic gyrokinetic theory.
+\newblock \emph{Physics Letters A}, 383\penalty0 (18):\penalty0 2172--2175, 2019.
+\newblock \doi{10.17487/rfc6486}.
+
+\bibitem[Chen and Liu(2022)]{chen20226qsr}
+Yanan Chen and Yang Liu.
+\newblock {NLI}-based filtering for data augmentation in topic classification.
+\newblock In \emph{2022 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT)}, pages 103--110. IEEE, 2022.
+\newblock \doi{10.1109/wi-iat55865.2022.00024}.
+
+\bibitem[Chen et~al.(2022)Chen, Zhong, and Yi]{chen2022gcuc}
+Yuanyuan Chen, Jie Zhong, and Zhang Yi.
+\newblock \emph{Intelligent Analysis of Fundus Images: Methods and Applications}.
+\newblock WORLD SCIENTIFIC, 2022.
+\newblock ISBN 9789811270369.
+\newblock \doi{10.1142/13249}.
+
+\bibitem[Chen and Arellan(2009)]{chen2009xqfa}
+Zhixiong Chen and Ivan Arellan.
+\newblock Better compliance management using service oriented approach for non-profit organizations.
+\newblock In \emph{2009 Congress on Services - I}, pages 195--202. IEEE, 2009.
+\newblock \doi{10.1109/services-i.2009.118}.
+
+\bibitem[Chojnacky et~al.(2023)Chojnacky, Smith, Rodman, and Herman]{chojnacky2023qky3}
+Michal Chojnacky, Sam~W Smith, Bethany~A Rodman, and Tobias Herman.
+\newblock Calibration stability of data loggers used for vaccine temperature monitoring.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 2023.
+
+\bibitem[Darbin et~al.(2016)Darbin, Jin, {Von Wrangel}, Schwabe, Nambu, Naritoku, Kraoss, and Alam]{darbin2016dn7x}
+Olivier Darbin, Xingxing Jin, Christof {Von Wrangel}, Kerstin Schwabe, Atsushi Nambu, Dean~K. Naritoku, Joachim~K. Kraoss, and Mesbah Alam.
+\newblock Neuronal entropy-rate feature of entopeduncular nucleus in rat.
+\newblock \emph{International Journal of Neural Systems}, 26\penalty0 (02):\penalty0 1550038, 2016.
+\newblock \doi{10.1142/s0129065715500380}.
+
+\bibitem[Gruenwald et~al.(2010)Gruenwald, Freder, and Armbruester]{gruenwald201044fw}
+Joerg Gruenwald, Janine Freder, and Nicole Armbruester.
+\newblock Cinnamon and health.
+\newblock \emph{Critical Reviews in Food Science and Nutrition}, 50:\penalty0 822--834, 2010.
+\newblock \doi{10.1080/10408390902773052}.
+
+\bibitem[Gupta and Jain(2015)]{gupta201557hu}
+D~Gupta and A~Jain.
+\newblock Effect of cinnamon extract and chlorhexidine gluconate (0.2\%) on the clinical level of dental plaque and gingival health: A 4-week, triple-blind randomized controlled trial.
+\newblock \emph{Journal of the International Academy of Periodontology}, 17:\penalty0 91--98, 2015.
+
+\bibitem[{Headache Classification Subcommittee of the International Headache Society}(2004)]{headacheclassificati2004gtwd}
+{Headache Classification Subcommittee of the International Headache Society}.
+\newblock The international classification of headache disorders: 2nd edition.
+\newblock \emph{Cephalalgia}, 24\penalty0 (1):\penalty0 9--160, 2004.
+\newblock \doi{10.1111/j.1468-2982.2003.00824.x}.
+
+\bibitem[Hou et~al.(2018)Hou, Liao, Zhang, Sun, Li, and Wang]{hou2018o7u5}
+Tianfang Hou, Jiping Liao, Cheng Zhang, Chao Sun, Xueying Li, and Guangfa Wang.
+\newblock Association of physical inactivity with cognitive decline among pregnant women.
+\newblock \emph{International Immunopharmacology}, 54:\penalty0 68--77, 2018.
+\newblock \doi{10.1016/j.intimp.2017.10.003}.
+
+\bibitem[Islam et~al.(2016)Islam, Mohandes, and Rehman]{islam2016sqy7}
+Md.~Saiful Islam, Mohamed Mohandes, and Shafiqur Rehman.
+\newblock Erratum to: Vertical extrapolation of wind speed using artificial neural network hybrid system.
+\newblock \emph{Neural Computing and Applications}, 28\penalty0 (8):\penalty0 2369--2369, 2016.
+\newblock \doi{10.1007/s00521-016-2435-0}.
+
+\bibitem[Kim et~al.(2024)Kim, Thonet, Rozen, Lee, Jung, and Dymetman]{kim2024uoxy}
+Minbeom Kim, Thibaut Thonet, Jos Rozen, Hwaran Lee, Kyomin Jung, and Marc Dymetman.
+\newblock Guaranteed generation from large language models, 2024.
+
+\bibitem[Kneip and Li(2014)]{kneip2014aatb}
+Laurent Kneip and Hongdong Li.
+\newblock Efficient computation of relative pose for multi-camera systems.
+\newblock In \emph{2014 IEEE Conference on Computer Vision and Pattern Recognition}, pages 446--453. IEEE, 2014.
+\newblock \doi{10.1109/cvpr.2014.64}.
+
+\bibitem[{Ladefoged, PeterIan Maddieson}(1996)]{ladefogedpeterianmad1996rbca}
+{Ladefoged, PeterIan Maddieson}.
+\newblock \emph{The sounds of the world{\textquoteright}s languages}.
+\newblock 1996.
+
+\bibitem[Lastname(2022)]{lastname2022a2pi}
+Firstname Lastname.
+\newblock Title of the paper.
+\newblock \emph{Journal Name}, 2022.
+\newblock \doi{10.xxxx/xxxxx}.
+\newblock URL to be updated.
+
+\bibitem[Mokuwe and Bosman(2020)]{mokuwe2020onaf}
+Mamuku Mokuwe and Anna~Sergeevna Bosman.
+\newblock Black-box saliency map generation using bayesian optimisation, 2020.
+
+\bibitem[Olteanu and Meyer(2022)]{olteanu2022nrcf}
+Alexandru-Liviu Olteanu and Patrick Meyer.
+\newblock Inferring a hierarchical majority-rule sorting model.
+\newblock \emph{Computers \& Operations Research}, 146:\penalty0 105888, 2022.
+\newblock \doi{10.1016/j.cor.2022.105888}.
+
+\bibitem[Pan et~al.(2025)Pan, Wang, Wu, Wang, Zhang, and Xu]{pan202562qo}
+Yu~Pan, Chaozheng Wang, Zekai Wu, Qifan Wang, Min Zhang, and Zenglin Xu.
+\newblock {IDInit}: A universal and stable initialization method for neural network training, 2025.
+
+\bibitem[Polevoy et~al.(2024)Polevoy, Kazimirov, Chukalina, and Nikolaev]{polevoy2024wc5p}
+D.~V. Polevoy, D.~D. Kazimirov, M.~V. Chukalina, and D.~P. Nikolaev.
+\newblock Improvements to {CPCES}.
+\newblock \emph{Problems of Information Transmission}, 60\penalty0 (4):\penalty0 344--362, 2024.
+
+\bibitem[Rashidian et~al.(2017)Rashidian, Hadji, Marzban, et~al.]{rashidian2017waug}
+H~Rashidian, M~Hadji, M~Marzban, et~al.
+\newblock Sensitivity of self-reported opioid use in case-control studies: Healthy individuals versus hospitalized patients.
+\newblock \emph{PLOS ONE}, 12\penalty0 (8):\penalty0 e0183017, 2017.
+\newblock \doi{10.1371/journal.pone.0183017}.
+
+\bibitem[Roehri et~al.(2021)Roehri, {Medina Villalon}, Jegou, Colombet, Giusiano, Ponz, Bartolomei, and B{\'e}nar]{roehri2021mz4o}
+Nicolas Roehri, Samuel {Medina Villalon}, Aude Jegou, Bruno Colombet, Bernard Giusiano, Aur{\'e}lie Ponz, Fabrice Bartolomei, and Christian-George B{\'e}nar.
+\newblock Transfer, collection and organisation of electrophysiological and imaging data for multicentre studies.
+\newblock \emph{Neuroinformatics}, 19\penalty0 (4):\penalty0 639--647, 2021.
+\newblock \doi{10.1007/s120-
+21-020-09503-6}.
+
+\bibitem[Talon-Hugon(2007)]{talonhugon2007obku}
+Carole Talon-Hugon.
+\newblock L{\textquoteright}efficace de la peinture.
+\newblock \emph{Noesis}, 11:\penalty0 129--143, 2007.
+\newblock \doi{10.4000/noesis.873}.
+
+\bibitem[Tang et~al.(2025)Tang, Qin, Fang, Zhou, Chen, Li, and Cheng]{tang2025akbl}
+Wenhao Tang, Rong Qin, Heng Fang, Fengtao Zhou, Hao Chen, Xiang Li, and Ming-Ming Cheng.
+\newblock Multi-session budget optimization for forward auction-based federated learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025 / Mexico City, Mexico, November 30 - December 5, 2025}, 2025.
+
+\bibitem[Victor and Klasky(2011)]{victor2011lxzj}
+Tourtchine Victor and Scott Klasky.
+\newblock Speeding up inference in analog circuits: a filter example.
+\newblock In \emph{2011 IEEE Workshop on Applications of Computer Vision (WACV)}, pages 541--555. IEEE, 2011.
+\newblock \doi{10.1109/wacv.2011.5711923}.
+
+\bibitem[Volkoff(2018)]{volkoff201822or}
+T.J. Volkoff.
+\newblock Linear bosonic quantum channels defined by superpositions.
+\newblock \emph{Quantum Information and Computation}, 18\penalty0 (5\&6):\penalty0 481--496, 2018.
+\newblock \doi{10.26421/qic18.5-6-5}.
+
+\bibitem[Vulimiri et~al.(2009)Vulimiri, Misra, Hamm, Mitchell, and Berger]{vulimiri2009dgkd}
+Suryanarayana~V. Vulimiri, Manoj Misra, Jonathan~T. Hamm, Matthew Mitchell, and Alvin Berger.
+\newblock Effects of mainstream cigarette smoke on the global metabolome of human lung epithelial cells.
+\newblock \emph{Chemical Research in Toxicology}, 22\penalty0 (3):\penalty0 492--503, 2009.
+\newblock \doi{10.1021/tx8003246}.
+
+\bibitem[Wang et~al.(2027)Wang, Li, Xing, and Ding]{wang2027xnze}
+Guangzhi Wang, Liang Li, Shuwei Xing, and Hui Ding.
+\newblock Intelligent {HMI} in orthopedic navigation.
+\newblock In \emph{Advances in Experimental Medicine and Biology}, pages 207--228. Springer Singapore, 2027.
+\newblock ISBN 9789811313950.
+\newblock \doi{10.1007/978-981-13-1396-7_17}.
+
+\bibitem[Zhang et~al.(2020)Zhang, Li, Pan, Chang, Ge, and Su]{zhang20203csw}
+Miao Zhang, Huiqi Li, Shirui Pan, Xiaojun Chang, Zongyuan Ge, and Steven~W. Su.
+\newblock Differentiable neural architecture search in equivalent space with exploration enhancement.
+\newblock In \emph{Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual}, 2020.
+
+\bibitem[Zhang and Li(2019)]{zhang2019camg}
+Wenrui Zhang and Peng Li.
+\newblock Spike-train level backpropagation for training deep recurrent spiking neural networks, 2019.
+
+\bibitem[Zogas and Karagiannidis(2005)]{zogas2005cwbx}
+D.A. Zogas and G.K. Karagiannidis.
+\newblock On the reducibility of compartmental matrices.
+\newblock \emph{IEEE Transactions on Communications}, 53\penalty0 (11):\penalty0 1790--1794, 2005.
+
+\end{thebibliography}

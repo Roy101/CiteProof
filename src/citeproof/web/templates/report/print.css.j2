@@ -79,9 +79,9 @@ No colour literals: only the tokens of citeproof.css. -#}
     border-left: var(--band) solid var(--error);
   }
 
-  .headline-key,
-  .headline-calm {
-    color: var(--ink);
+  .headline-key::before,
+  .headline-warn::before {
+    print-color-adjust: exact;
   }
 
   .badge,

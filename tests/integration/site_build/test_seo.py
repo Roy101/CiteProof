@@ -15,6 +15,8 @@ from typing import Any
 
 import pytest
 
+from citeproof.branding import TAGLINE_LINKS, tagline_html
+
 pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -163,9 +165,9 @@ def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -
     assert data["isAccessibleForFree"] is True
     assert data["url"] == f"https://{DOMAIN}/"
     assert data["downloadUrl"] == "https://github.com/example-owner/citeproof/releases/latest"
-    assert data["softwareVersion"] == "0.1.0"
-    assert data["datePublished"] == "2026-12-17"  # from CITATION.cff, for the same version
-    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.1.0"
+    assert data["softwareVersion"] == "0.2.0"
+    assert data["datePublished"] == "2026-12-21"  # from CITATION.cff, for the same version
+    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.0"
     assert data["softwareHelp"] == {"@type": "CreativeWork", "url": f"https://{DOMAIN}/quick-start.html"}
     assert data["sameAs"] == [
         "https://github.com/example-owner/citeproof",
@@ -510,8 +512,8 @@ def test_citation_cff(site: ModuleType) -> None:
     assert cff["cff-version"] == "1.2.0"
     assert cff["title"] == "CiteProof"
     assert cff["type"] == "software"
-    assert str(cff["version"]) == "0.1.0"
-    assert str(cff["date-released"]) == "2026-12-17"
+    assert str(cff["version"]) == "0.2.0"
+    assert str(cff["date-released"]) == "2026-12-21"
     assert cff["license"] == "MIT"
     assert cff["repository-code"] == "https://github.com/Roy101/CiteProof"
     assert cff["url"] == "https://citeproof.palashroy.me"
@@ -521,7 +523,7 @@ def test_citation_cff(site: ModuleType) -> None:
     assert "email" not in author and "orcid" not in author
     assert cff["abstract"] == site.SITE_SUMMARY
     assert tuple(cff["keywords"]) == site.KEYWORDS
-    assert site.citation_release(ROOT) == ("0.1.0", "2026-12-17")
+    assert site.citation_release(ROOT) == ("0.2.0", "2026-12-21")
 
 
 def test_readme_uses_the_same_description_and_no_keyword_line(site: ModuleType) -> None:
@@ -542,7 +544,9 @@ def test_not_found_page(domain_bundle: dict[str, bytes], default_bundle: dict[st
     assert 'rel="canonical"' not in page
     # served at any depth, so every site link is absolute on the site's own domain
     hrefs = re.findall(r'(?:href|src)="([^"#][^"]*)"', page)
-    own = [h for h in hrefs if not h.startswith("https://github.com/")]
+    # links out: the source repository and the three names of the closing line
+    out = {link.url for link in TAGLINE_LINKS}
+    own = [h for h in hrefs if not h.startswith("https://github.com/") and h not in out]
     assert own and all(h.startswith(f"https://{DOMAIN}/") for h in own), own
     assert 'href="index.html"' in default_bundle["404.html"].decode()  # relative without a domain
 
@@ -604,10 +608,7 @@ def test_social_picture_source_is_self_contained() -> None:
     }
 
 
-TAGLINE = re.compile(
-    r'<p class="tagline[^"]*">Made with <span aria-hidden="true">&#x2665;&#xFE0E;</span>'
-    r'<span class="visually-hidden">love</span> for researchers around the world</p>'
-)
+TAGLINE = re.compile(r'<p class="tagline[^"]*">' + re.escape(tagline_html()) + "</p>")
 
 
 def test_footer_line_on_every_page(domain_bundle: dict[str, bytes]) -> None:
@@ -627,7 +628,7 @@ def test_pages_have_no_images_without_size_or_alt(domain_bundle: dict[str, bytes
 
 
 def test_publishing_checklist_is_kept_out_of_the_website(domain_bundle: dict[str, bytes]) -> None:
-    """The owner's to-do list for going live is a repository document, not a public page."""
+    """The checklist for going live is a repository document, not a public page."""
     text = (ROOT / "docs" / "publishing.md").read_text(encoding="utf-8")
     for needle in (
         "CNAME",

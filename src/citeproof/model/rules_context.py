@@ -30,13 +30,14 @@ from typing import Any, Final, Literal, Union, get_args, get_origin
 
 from pydantic import BaseModel, Field, model_validator
 
-from citeproof.model.base import CPModel, Score
+from citeproof.model.base import OMIT_IF_NONE, CPModel, Score
 from citeproof.model.enums import (
     CitationVia,
     Confidence,
     DuplicateClass,
     MatchDecision,
     Outcome,
+    ReadTier,
     RecordSourceFormat,
     RelatedKind,
     RetractionStatus,
@@ -96,6 +97,11 @@ class EntryFacts(CPModel):
         default=False, description="Every author of the entry is a group (literal) name."
     )
     extraction_confidence: Confidence = Confidence.EXACT
+    read_tier: ReadTier | None = Field(
+        default=None,
+        exclude_if=OMIT_IF_NONE,
+        description="How reliably a plain-text reference was read; None for other sources.",
+    )
     verdict: Verdict | None = None
     work_kind: WorkKind | None = None
     retraction_status: RetractionStatus | None = None

@@ -36,7 +36,7 @@ quoted below are the exact files that produced the outputs shown.
    `raw` dates silently, its plain output leaks `<i>` markup, and its BibTeX reader crashes on `\log` **[VERIFIED-LIVE]**.
    Pandoc (`pypandoc_binary` 1.17 → pandoc 3.9, `--sandbox`) matched the expected formatting in every style
    tested. **Recommend pandoc-citeproc as the primary CSL engine and citeproc-py as the pure-Python fallback with
-   known-gap suppression.** Node/citeproc-js could not be tested (download blocked in this session).
+   known-gap suppression.** Node/citeproc-js could not be tested (the download was blocked in the test environment).
 7. **Graceful degradation:** if `bibtex`/`kpsewhich` is missing, or a style isn't found, emit
    `status="unavailable"` with the reason. Never emulate a `.bst` in Python and never present a CSL rendering as
    "IEEEtran.bst output".
@@ -1147,7 +1147,7 @@ print('10 page ranges:', [run(s, [dict(pq[0], page='321-328')])[1][0][-40:] for 
 | Engine | Status here | Notes |
 |---|---|---|
 | **pandoc/citeproc (Haskell)** | **[VERIFIED-LIVE]** via `pypandoc_binary` wheel | Best fidelity in this test. Single binary, so it can be an optional extra (`citeproof[pandoc]`). Invoke as a subprocess (GPL code stays out of process). |
-| citeproc-js 2.5.0 (npm `citeproc`, licence `CPAL-1.0 OR AGPL-1.0`) | **[VERIFIED-DOCS registry.npmjs.org/citeproc/latest]**, not run | Reference implementation used by Zotero. Node is not installed. Downloading a Node runtime (v26.15.0 LTS per nodejs.org index.json) was **blocked by this session's permission policy**, so it is untested. A bundled Node (~30–50 MB) is technically feasible but adds a JS runtime and AGPL/CPAL obligations **[UNVERIFIED]**. |
+| citeproc-js 2.5.0 (npm `citeproc`, licence `CPAL-1.0 OR AGPL-1.0`) | **[VERIFIED-DOCS registry.npmjs.org/citeproc/latest]**, not run | Reference implementation used by Zotero. Node is not installed. Downloading a Node runtime (v26.15.0 LTS per nodejs.org index.json) was **not possible in the test environment**, so it is untested. A bundled Node (~30–50 MB) is technically feasible but adds a JS runtime and AGPL/CPAL obligations **[UNVERIFIED]**. |
 | hayagriva 0.10.1 (Rust, Typst; crates.io 2026-06-14) | **[VERIFIED-LIVE API]**: GitHub release has **no binary assets** | Needs `cargo install hayagriva --features cli`. No Rust toolchain here, so untested **[UNVERIFIED]**. |
 | citeproc-rs (Zotero) | not checked | Believed unmaintained **[UNVERIFIED]**. |
 
@@ -1190,7 +1190,7 @@ Rules:
    limits, and discard output on limit hits. For pandoc use `--sandbox`. For biber use `--unshare-net` and a dedicated cache dir.
 
 ## 7. Open items
-* Test citeproc-js (needs an approved Node runtime) and hayagriva (needs cargo) against the same items.
+* Test citeproc-js (needs a Node runtime) and hayagriva (needs cargo) against the same items.
 * Run the official CSL test-suite through citeproc-py and pandoc to get a per-feature pass matrix for the gap list.
 * Get the Springer Nature template `.bst` files (`sn-*.bst`, `spbasic.bst`) and test them as "custom bst".
 * Confirm the PAR cache env var for biber (`PAR_GLOBAL_TMPDIR`) and measure warm-cache sandboxed runtime.

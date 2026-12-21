@@ -37,7 +37,12 @@ _PROVIDER = r"^[a-z][a-z0-9_]*$"
 #: Unavailable reasons decided before anything is attempted: no Exchange, hence no evidence.
 #: Every other UNAVAILABLE (including timeouts, offline misses, run budget) is recorded.
 NO_EVIDENCE_REASONS: frozenset[UnavailableReason] = frozenset(
-    {UnavailableReason.DISABLED, UnavailableReason.UNSUPPORTED, UnavailableReason.PRIVACY_BLOCKED}
+    {
+        UnavailableReason.DISABLED,
+        UnavailableReason.UNSUPPORTED,
+        UnavailableReason.PRIVACY_BLOCKED,
+        UnavailableReason.INPUT_UNREADABLE,
+    }
 )
 
 
@@ -94,10 +99,10 @@ class OutboundQuery(CPModel):
 
 
 class PrivacyPolicy(CPModel):
-    """What may leave the machine (owner decision: DOI, title, author surnames, year).
+    """What may leave the machine (design decision: DOI, title, author surnames, year).
 
     ``allowed_identifier_types`` defaults to every public persistent identifier type
-    (ADR-019, confirmed by the owner on 2026-12-11). Users may restrict the list in
+    (ADR-019, 2026-12-11). Users may restrict the list in
     ``[privacy]``; offline mode sends nothing. Enforced twice: by
     :mod:`citeproof.core.matching.queries` (planning) and by the outermost transport
     (``providers.transport.PrivacyGuardTransport``) on every request's ``queries``.
@@ -244,6 +249,6 @@ class LookupResult(CPModel):
         ):
             raise ValueError(
                 "an unavailable result must be backed by evidence (transport errors are recorded), "
-                "except disabled/unsupported/privacy_blocked"
+                "except disabled/unsupported/privacy_blocked/input_unreadable"
             )
         return self

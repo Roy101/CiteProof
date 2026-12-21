@@ -1,0 +1,110 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 3,
+ "queries": [
+  "pmc esearch: urology",
+  "pmc esearch: hematology",
+  "pmc esearch: geriatrics",
+  "pmc esearch: anesthesiology",
+  "pmc esearch: otolaryngology",
+  "pmc esearch: dentistry",
+  "pmc esearch: toxicology",
+  "pmc esearch: microbiology",
+  "pmc esearch: orthopedics",
+  "pmc esearch: sports medicine"
+ ],
+ "request_failures": [],
+ "requests_sent": 287,
+ "skipped": [
+  [
+   "doi:10.1016/j.biomaterials.2014.04.093",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.1016/j.jaad.2009.09.007",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.1016/j.nano.2012.04.004",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.1155/2015/864946",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.1179/2047773215y.0000000030",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.14715/cmb/2017.63.11.12",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.14989/actauroljap_63_5_211",
+   "no open registry record (JaLC)"
+  ],
+  [
+   "doi:10.2147/ijn.s188175",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.3390/ijerph15010080",
+   "in an earlier pool generation"
+  ],
+  [
+   "doi:10.5005/jp-journals-10024-2304",
+   "in an earlier pool generation"
+  ],
+  [
+   "pmc:PMC6745439",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7178747",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7201551",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7559601",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7586419",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7748577",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7875760",
+   "licence CC-BY-2.0 is not on the allow-list"
+  ],
+  [
+   "pmc:PMC8378053",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmid:18627720",
+   "in an earlier pool generation"
+  ],
+  [
+   "pmid:24250657",
+   "in an earlier pool generation"
+  ],
+  [
+   "pmid:29911775",
+   "in an earlier pool generation"
+  ],
+  [
+   "ref:pmc-oa/PMC7565656#B45-microorganisms-08-01400",
+   "in an earlier pool generation"
+  ]
+ ],
+ "source": "biomed-pmc",
+ "works": 284
+}

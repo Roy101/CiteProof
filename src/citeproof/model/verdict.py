@@ -13,7 +13,11 @@ unjustified ``LIKELY_FABRICATED``:
   ``search``; at least ``thresholds.min_reachable_providers`` (>= 2) DISTINCT
   search-capable registries that were actually contacted, answered (found/not_found) and
   are relevant to the entry's work kind; a relevance table version; and no candidate at
-  MATCH, POSSIBLE or ABSTAIN level.
+  MATCH, POSSIBLE or ABSTAIN level;
+* for a reference of a plain-text list (``read_tier`` set, VERIFICATION_PROTOCOL.md section
+  7.3): an ``unreadable`` reference is NOT_CHECKED with every coverage row
+  ``unavailable(input_unreadable)``; an accusing verdict (:data:`ACCUSING_VERDICTS`) needs
+  tier ``readable`` and ``identity_fields_high``.
 """
 
 from __future__ import annotations
@@ -22,7 +26,7 @@ from typing import Final
 
 from pydantic import Field, model_validator
 
-from citeproof.model.base import CPModel, DeterministicText, SortedStrs
+from citeproof.model.base import OMIT_IF_NONE, CPModel, DeterministicText, SortedStrs
 from citeproof.model.correction import FieldDiff
 from citeproof.model.enums import (
     Confidence,
@@ -30,6 +34,7 @@ from citeproof.model.enums import (
     MatchDecision,
     Outcome,
     ProviderRole,
+    ReadTier,
     RetractionStatus,
     SignalStrength,
     UnavailableReason,
@@ -41,6 +46,7 @@ from citeproof.model.matching import MatchResult, TraceStep
 from citeproof.model.provider import UpdateNotice
 
 __all__ = [
+    "ACCUSING_VERDICTS",
     "FIXED_PROVIDER_ROLES",
     "MIN_REACHABLE_PROVIDERS",
     "MIN_STRONG_SIGNAL_GROUPS",
@@ -320,6 +326,19 @@ class RetractionReport(CPModel):
     ambiguity: str | None = None
 
 
+#: Verdicts that say something is wrong with the reference itself (it may be invented, or its
+#: identifier names another work). A text reference may receive one only when it was read
+#: reliably (VERIFICATION_PROTOCOL.md section 7.3).
+ACCUSING_VERDICTS: Final[frozenset[Verdict]] = frozenset(
+    {
+        Verdict.LIKELY_FABRICATED,
+        Verdict.ID_POINTS_ELSEWHERE,
+        Verdict.IDENTIFIER_CONFLICT,
+        Verdict.HYBRID_SUSPECTED,
+    }
+)
+
+
 #: Decisions that rule out LIKELY_FABRICATED: an ABSTAIN candidate (a hard constraint was
 #: 'unknown') may be the cited work, so an accusation is impossible while one exists.
 _BLOCKS_FABRICATION = (MatchDecision.MATCH, MatchDecision.POSSIBLE, MatchDecision.ABSTAIN)
@@ -344,6 +363,43 @@ class VerificationResult(CPModel):
     field_differences: tuple[FieldDiff, ...] = ()
     retraction: RetractionReport = RetractionReport(status=RetractionStatus.NOT_CHECKED)
     trace: tuple[TraceStep, ...] = ()
+    read_tier: ReadTier | None = Field(
+        default=None,
+        exclude_if=OMIT_IF_NONE,
+        description="The record's read tier (text references only, VERIFICATION_PROTOCOL.md section 7.3).",
+    )
+    identity_fields_high: bool | None = Field(
+        default=None,
+        exclude_if=OMIT_IF_NONE,
+        description="Text references: title, first author and year read at HIGH from a reliably "
+        "bounded reference; None for other sources.",
+    )
+
+    @model_validator(mode="after")
+    def _text_envelope(self) -> VerificationResult:
+        """VERIFICATION_PROTOCOL.md section 7.3, independent of the policy."""
+        tier = self.read_tier
+        if tier is None or tier is ReadTier.STRUCTURED:
+            if self.identity_fields_high is not None:
+                raise ValueError("identity_fields_high is set for text references only")
+            return self
+        if self.identity_fields_high is None:
+            raise ValueError("a text reference's result states identity_fields_high")
+        if self.identity_fields_high and tier is not ReadTier.READABLE:
+            raise ValueError("identity_fields_high requires read tier 'readable'")
+        if tier is ReadTier.UNREADABLE:
+            if self.verdict is not Verdict.NOT_CHECKED:
+                raise ValueError("an unreadable reference is always NOT_CHECKED")
+            if any(c.unavailable_reason is not UnavailableReason.INPUT_UNREADABLE for c in self.coverage):
+                raise ValueError("an unreadable reference is never looked up (input_unreadable)")
+        if self.verdict in ACCUSING_VERDICTS and not (
+            tier is ReadTier.READABLE and self.identity_fields_high
+        ):
+            raise ValueError(
+                f"{self.verdict.value} needs a text reference read reliably "
+                "(tier 'readable' and identity_fields_high)"
+            )
+        return self
 
     @model_validator(mode="after")
     def _policy_invariants(self) -> VerificationResult:

@@ -146,7 +146,8 @@ the line is a table row (``tr.findings-none``) for the end of a findings table. 
 
 ``rows``: most serious first; each has ``count`` (int), ``label``, ``kind`` (one of error,
 warning, fix, ok, neutral), and optionally ``href`` (the filtered list) and ``note`` (a
-secondary line). Rows with a count of 0 are left out. The caller computes the rows from the
+secondary line) and ``code`` (the verdict code, ``data-code`` on the row's link: the stylesheet
+keeps red for LIKELY_FABRICATED). Rows with a count of 0 are left out. The caller computes the rows from the
 run, so that they add up to ``total``; ``data-total`` and ``data-count`` carry the figures
 for checks. The strip under the board is aria-hidden and repeats the labelled figures. -#}
 {% macro numbers_board(title, rows, total, title_id="board-title") -%}
@@ -158,8 +159,9 @@ for checks. The strip under the board is aria-hidden and repeats the labelled fi
 {% for row in shown %}
 {% set href = row.href if row.href is defined else none %}
 {% set note = row.note if row.note is defined else none %}
+{% set code = row.code if row.code is defined else none %}
 <li class="tally-row is-{{ row.kind }}" data-count="{{ row.count }}">
-{%- if href %}<a href="{{ href }}">{% else %}<span>{% endif -%}
+{%- if href %}<a{% if code %} data-code="{{ code }}"{% endif %} href="{{ href }}">{% else %}<span{% if code %} data-code="{{ code }}"{% endif %}>{% endif -%}
 <span class="tally-n">{{ row.count }}</span><span class="tally-label">{{ row.label }}{% if note %}<span class="tally-note">{{ note }}</span>{% endif %}</span>
 {%- if href %}</a>{% else %}</span>{% endif %}</li>
 {% endfor %}
@@ -168,7 +170,7 @@ for checks. The strip under the board is aria-hidden and repeats the labelled fi
 <svg class="strip" viewBox="0 0 {{ width }} 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 {%- set ns = namespace(x=0) %}
 {% for row in shown %}
-<rect class="s-{{ row.kind }}" x="{{ ns.x }}" y="0" width="{{ row.count }}" height="12"></rect>
+<rect class="s-{{ row.kind }}"{% if row.code is defined and row.code %} data-code="{{ row.code }}"{% endif %} x="{{ ns.x }}" y="0" width="{{ row.count }}" height="12"></rect>
 {%- set ns.x = ns.x + row.count %}
 {% endfor %}
 </svg>
@@ -228,7 +230,7 @@ given, otherwise nothing is rendered. -#}
 <nav class="toc run-nav" aria-label="{{ label }}">
 <ul>
 {% for item in items %}
-<li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>{% if item.count is not none %}<span class="count">{{ item.count }}</span>{% endif %}</li>
+<li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}{% if item.count is not none %}<span class="count">{{ item.count }}</span>{% endif %}</a></li>
 {% endfor %}
 </ul>
 </nav>

@@ -1,15 +1,15 @@
 # CiteProof requirements
 
-Status: baseline 1.0.0, 2026-12-11. This document turns the authoritative specification `docs/SPEC.md` and the owner decisions of 2026-12-11 into numbered, testable requirements. It is consistent with `ARCHITECTURE.md` (revision 2), `RULE_SPECIFICATION.md` and `VERIFICATION_PROTOCOL.md`, and it uses their names for models, modules, verdicts, rule ids, rule categories and CLI commands. Where those documents give the mechanism, this document gives the obligation and how it is checked.
+Status: baseline 1.0.0, 2026-12-11. This document turns the authoritative specification `docs/SPEC.md` and the design decisions of 2026-12-11 into numbered, testable requirements. It is consistent with `ARCHITECTURE.md` (revision 2), `RULE_SPECIFICATION.md` and `VERIFICATION_PROTOCOL.md`, and it uses their names for models, modules, verdicts, rule ids, rule categories and CLI commands. Where those documents give the mechanism, this document gives the obligation and how it is checked.
 
-Precedence: `docs/SPEC.md` and the owner decisions win over this document. This document wins over the research notes in `docs/research/`. Where a requirement and a validator in `src/citeproof/model/` disagree, the disagreement is a bug to be resolved in favour of the stricter of the two.
+Precedence: `docs/SPEC.md` and the design decisions win over this document. This document wins over the research notes in `docs/research/`. Where a requirement and a validator in `src/citeproof/model/` disagree, the disagreement is a bug to be resolved in favour of the stricter of the two.
 
 ---
 
 ## Contents
 
 1. Conventions
-2. Owner decisions (source codes OD-n)
+2. Design decisions (source codes OD-n)
 3. Functional requirements (FR)
 4. Non-functional requirements (NFR)
 5. Constraints
@@ -29,14 +29,14 @@ Precedence: `docs/SPEC.md` and the owner decisions win over this document. This 
 |---|---|
 | `SPEC §C` | Strict architectural constraints |
 | `SPEC §In` | Input support |
-| `SPEC §1` … `SPEC §10` | Core functionality 1 (Reference extraction) to 10 (Engineering workflow) |
+| `SPEC §1` … `SPEC §10` | Core functionality 1 (Reference extraction) to 10 (Engineering practice) |
 | `SPEC §SSA` | Static and Statistical Bibliography Analysis (introductory paragraph) |
 | `SPEC §DD` | Duplicate detection |
 | `SPEC §ST` | Statistical analysis |
 | `SPEC §SA` | Static analysis |
 | `SPEC §RI` | Reporting and integration |
-| `SPEC §OP` | Owner preferences (recorded 2026-12-11) |
-| `OD-n` | Owner decision n of 2026-12-11 (section 2) |
+| `SPEC §OP` | Design principles (recorded 2026-12-11) |
+| `OD-n` | Design decision n of 2026-12-11 (section 2) |
 
 `ARCH §n`, `RS §n` and `VP §n` point to the section of `ARCHITECTURE.md`, `RULE_SPECIFICATION.md` and `VERIFICATION_PROTOCOL.md` that specifies the mechanism.
 
@@ -57,7 +57,7 @@ A requirement can name several methods; each one must pass. "Recorded fixtures" 
 
 ---
 
-## 2. Owner decisions
+## 2. Design decisions
 
 These decisions were recorded on 2026-12-11 and override the research notes.
 
@@ -106,9 +106,9 @@ These decisions were recorded on 2026-12-11 and override the research notes.
 | FR-011 | Layout analysis is rule-based: header/footer removal, band XY-cut, gutter detection for one-, two- and three-column pages, and line building with superscript handling (`extract.pdf.layout`, `lines`). | SPEC §1, OD-2 | On every multi-column fixture with hyperref anchors, the extracted reference order equals the anchor order (100 %). | I, B | 1.0 |
 | FR-012 | The reference section is located by a heading regex table and its end detected by style change (`extract.pdf.sections`). | SPEC §1 | Fixtures with "References", "Bibliography", "Literatur", numbered headings and an appendix after the references locate the start and end correctly. | U | 1.0 |
 | FR-013 | Entries are split by `[n]` or `n.` markers, by hanging indent, or by hyperref anchors; multiline entries are joined, including entries that continue across a column break or a page break (`splitter`, `joiner`). | SPEC §1 | Fixtures with an entry split across columns and one split across pages each yield exactly one entry; the entry count equals the oracle count on all fixtures. | U, I | 1.0 |
-| FR-014 | De-hyphenation uses a pinned word list whose SHA-256 is recorded; every join decision is recorded, and an undecidable one adds `dehyphenation_ambiguous` with both readings as `Alternative`s. | SPEC §1, OD-2 | Unit cases from research note 08 §3 (for example `attention-based`, `tree-bank`) produce the documented reading or an alternative; the word-list hash appears in `SoftwareVersions.data`. | U | 1.0 |
+| FR-014 | De-hyphenation uses a pinned word list whose SHA-256 is recorded; every join decision is recorded, and an undecidable one adds `dehyphenation_ambiguous` with both readings as `Alternative`s. | SPEC §1, OD-2 | Unit cases from docs/research/08 §3 (for example `attention-based`, `tree-bank`) produce the documented reading or an alternative; the word-list hash appears in `SoftwareVersions.data`. | U | 1.0 |
 | FR-015 | Characters are normalized: ligatures expanded, combining accents composed (NFC), non-Latin scripts preserved, unmapped `(cid:N)` glyphs reported with a reason code and never guessed. | SPEC §1 | `ﬁ` becomes `fi`; `e` + U+0301 becomes `é`; a Cyrillic and a CJK author name survive unchanged; an unmapped CID produces the reason `cid_glyph_unmapped` and confidence below HIGH. | U | 1.0 |
-| FR-016 | Reference fields are parsed by per-style grammars and finite-state machines in `core.refparse` (style detection; numeric and author-year grammars; author-list FSM), shared with `formats.bbl.thebibliography`. Each field carries a `text_span`, the grammar rule id and a `Confidence`. | SPEC §1, OD-2 | The 16 author-list cases of research note 08 §4 parse correctly; numeric, author-year, Vancouver-style and initials-first fixtures parse into the expected fields with spans that index `raw_text`. | U | 1.0 |
+| FR-016 | Reference fields are parsed by per-style grammars and finite-state machines in `core.refparse` (style detection; numeric and author-year grammars; author-list FSM), shared with `formats.bbl.thebibliography`. Each field carries a `text_span`, the grammar rule id and a `Confidence`. | SPEC §1, OD-2 | The 16 author-list cases of docs/research/08 §4 parse correctly; numeric, author-year, Vancouver-style and initials-first fixtures parse into the expected fields with spans that index `raw_text`. | U | 1.0 |
 | FR-017 | In-text citations are extracted: numeric with lists and ranges (`[3–5]`, `[1, 4-6]` expanded to members), superscript numerics (gated by style), author-year forms (`Smith et al., 2020`; `Smith and Doe 2020a`) driven by the parsed list, and hyperref links. Each occurrence records the physical page and the page label. | SPEC §1, SPEC §7 | Citation recall and precision against hyperref links on the fixture set are ≥ 0.98 each; a range `[3–5]` yields occurrences for 3, 4 and 5; each occurrence carries `pdf_page`. | U, I, B | 1.0 |
 | FR-018 | Extraction uncertainty is explicit. Every value has a `Confidence`; any confidence below HIGH carries reason codes from `core.refparse.reasons.REASONS`; a value that cannot be determined is `None` with `UNKNOWN`; competing readings are `Alternative`s in grammar order. Nothing is silently guessed. | SPEC §1, OD-2 | Model validator rejects confidence < HIGH without reasons. Fixture with an ambiguous title/venue boundary yields `field_boundary_ambiguous` and no fabricated value. | U | 1.0 |
 | FR-019 | Hyperref `cite.*` destinations are used at runtime as a high-confidence signal for entry starts and citation-to-reference links (`LinkMethod.hyperref_anchor`), and in tests as the extraction oracle. | OD-2 | With anchors present, every citation link has method `hyperref_anchor` and confidence EXACT; with `pdf.use_hyperref_anchors = false`, results are still produced with lower confidence. | I | 1.0 |
@@ -247,7 +247,7 @@ These decisions were recorded on 2026-12-11 and override the research notes.
 | FR-200 | The duplicate engine (`core.duplicates`) detects each case of SPEC §DD; each case has a labelled fixture pair and the expected class: (a) identical citation keys → `CP-SYN-002` and a `KeyRename` proposal; (b) identical publication under different keys → confirmed or probable; (c) identical normalized DOIs → confirmed; (d) titles differing in capitalization or punctuation → probable (or confirmed with an identifier); (e) minor title variations → probable, while "X" and "X: Erratum" or "Part I/Part II" are not merged; (f) abbreviated or differently formatted author names → probable; (g) different venue abbreviations → probable; (h) incomplete metadata → missing fields neither agree nor disagree, conflicting identifiers → unrelated (cannot-link); (i) preprint and published versions → related `preprint_of`; (j) conference paper and extended journal version → related `extended_version` (journal year strictly later). | SPEC §DD | One fixture per case (a)–(j) produces the stated class; the benchmark duplicate set reports per-case precision and recall. | U, B | 1.0 |
 | FR-201 | Pairs are classified as confirmed, probable, related or unrelated by the ordered rules of ARCH §23 (identifier rules, registry relations, cannot-links, then fixed-weight Fellegi–Sunter at or above `duplicates.upper`). Related pairs never form groups; they are `RelatedLink`s (also erratum and retraction-notice links). | SPEC §DD, OD-12 | Each `PairDecision` records the rule that decided it; no `DuplicateGroup` has class related or unrelated. | U | 1.0 |
 | FR-202 | Duplicates are represented as groups built by greedy constrained union-find; at every merge the cannot-link predicates are checked for every cross-cluster member pair, independently of blocking, so conflicting identifiers are never grouped transitively. Refused merges are logged. | SPEC §DD, OD-12 | A (DOI x), B (no DOI, similar to both), C (DOI y): A and C are never in one group; `refused_merges` names the pair; `DuplicateGroup` validator rejects a cannot-link pair inside a group. | U | 1.0 |
-| FR-203 | For every group the output provides: all citation keys, the original records (raw text and spans), matching evidence (pair decisions with comparisons and weights), triggered rule ids, the recommended canonical entry with its reason (most-cited key, verified DOI, published version, completeness, file order, key), the proposed field-level consolidation (note 11 §5.2 policy; custom fields never dropped), and the citation-key migration map. | SPEC §DD | The JSON duplicate export of the fixture project contains every listed item for every group; validators check that the canonical record is a member and every migration points to its key. | U, I | 1.0 |
+| FR-203 | For every group the output provides: all citation keys, the original records (raw text and spans), matching evidence (pair decisions with comparisons and weights), triggered rule ids, the recommended canonical entry with its reason (most-cited key, verified DOI, published version, completeness, file order, key), the proposed field-level consolidation (docs/research/11 §5.2 policy; custom fields never dropped), and the citation-key migration map. | SPEC §DD | The JSON duplicate export of the fixture project contains every listed item for every group; validators check that the canonical record is a member and every migration points to its key. | U, I | 1.0 |
 | FR-204 | The key migration map is flattened and cycle-free (a cycle is an error); keys are compared case-insensitively for bibtex and exactly for biber; `.bib`-internal references (`crossref`, `xref`, `xdata`, `related`, `ids`, `set`) are rewritten with it. | SPEC §DD | Chain a→b→c flattens to a→c, b→c; a cycle raises; case rules follow the detected backend. | U | 1.0 |
 | FR-205 | Entries are never removed automatically. Merging (`dedupe --merge probable` or approved consolidation) keeps non-canonical entries as `@comment` blocks or as biblatex `ids` aliases, and is not offered for a key whose citation usage is unknown (no `.tex`, `.aux` or PDF citation data given) unless the old key stays resolvable through an `ids` alias. | SPEC §DD, OD-12 | E2E: merge without manuscript sources is refused with a message naming the keys; with sources, the old entries remain as `@comment` and the entry count of non-comment entries drops only by the approved merges. | E | 1.0 |
 | FR-206 | When LaTeX sources are available, citation keys are migrated by a parser-based, byte-preserving rewrite (`formats.latex.keymigrate`): only keys inside `\cite`-family and `\nocite` arguments change, never text in comments or verbatim; every unedited byte is unchanged (checked invariant). `migrate-keys --map MAP TEX…` prints a unified diff by default and writes only with `--write`. | SPEC §DD, OD-12 | Hypothesis test over generated `.tex` files: output equals input outside rewritten key spans; E2E dry run leaves files unchanged. | U, E | 1.0 |
@@ -330,16 +330,16 @@ These decisions were recorded on 2026-12-11 and override the research notes.
 | FR-350 | A reproducible benchmark exists with labelled ground truth in seven categories: genuine references, synthetically fabricated references, corrupted metadata, DOI mismatches, hybrid references, duplicate records, and legitimate references without DOIs (including books, theses and software). Each item records its source and licence; synthetic items are produced by a deterministic, seeded generator whose recipe is documented in EVALUATION.md (development tooling, not shipped). All provider answers are stored as snapshots, so the benchmark runs offline. | SPEC §9 | The harness verifies the dataset manifest hash and runs end to end in replay with sockets blocked. | B | 1.0 |
 | FR-351 | The harness computes, with formulas defined in EVALUATION.md: identity-resolution precision and recall; fabricated-reference detection precision and recall; false accusation rate (genuine references given `LIKELY_FABRICATED`, and separately given any of `LIKELY_FABRICATED`, `ID_POINTS_ELSEWHERE`, `IDENTIFIER_CONFLICT`, `HYBRID_SUSPECTED`); metadata correction accuracy (proposed diffs equal to gold values); PDF extraction accuracy (entry boundaries and per-field exact match against hyperref oracles and gold); style-violation detection precision and recall; manuscript-consistency detection precision and recall; execution time per stage; API request count per provider; deterministic reproducibility (result-hash equality across 3 processes, 3 `PYTHONHASHSEED` values and replay). | SPEC §9 | Benchmark report contains every metric with counts (numerator and denominator), not only ratios. | B | 1.0 |
 | FR-352 | Ablation experiments compare matching algorithms (comparator sets and weight tables), rule configurations (rule packs and severity sets) and provider combinations (subsets of the 1.0 providers), all replayed from the same snapshots. | SPEC §9 | The benchmark report contains one table per ablation axis; each row records its config hash. | B | 1.0 |
-| FR-353 | Release gates on the benchmark under the default configuration: zero genuine references `LIKELY_FABRICATED`; ≤ 1 % of genuine references in the wider accusation set of FR-351; identity-resolution precision ≥ 0.99 and recall ≥ 0.95; PDF entry-boundary accuracy ≥ 0.98; deterministic reproducibility 100 %. EVALUATION.md may only tighten these. *(Status of the benchmark run of 2026-12-15: not met. `citeproof-bench gate --level release` exits 1 on the v1 pilot, run in the public-track configuration (Semantic Scholar, PubMed, Europe PMC and Retraction Watch disabled), not the default configuration; zero genuine references were accused, but no reference of any class was accused (LIKELY_FABRICATED never occurred), so the zero-accusation requirement is not informative on this recording; reproducibility was 324/324 on one machine; identity resolution, PDF entry boundaries and other EVALUATION.md §10 targets were missed. The misses are open known limitations awaiting an owner decision, EVALUATION.md §13.4 and §13.19.)* | SPEC §9, OD-10 | Benchmark run in CI on release branches fails if a gate is missed. | B | 1.0 |
+| FR-353 | Release gates on the benchmark under the default configuration: zero genuine references `LIKELY_FABRICATED`; ≤ 1 % of genuine references in the wider accusation set of FR-351; identity-resolution precision ≥ 0.99 and recall ≥ 0.95; PDF entry-boundary accuracy ≥ 0.98; deterministic reproducibility 100 %. EVALUATION.md may only tighten these. *(Status of the benchmark run of 2026-12-15: not met. `citeproof-bench gate --level release` exits 1 on the v1 pilot, run in the public-track configuration (Semantic Scholar, PubMed, Europe PMC and Retraction Watch disabled), not the default configuration; zero genuine references were accused, but no reference of any class was accused (LIKELY_FABRICATED never occurred), so the zero-accusation requirement is not informative on this recording; reproducibility was 324/324 on one machine; identity resolution, PDF entry boundaries and other EVALUATION.md §10 targets were missed. The misses are open known limitations awaiting a maintainer decision, EVALUATION.md §13.4 and §13.19.)* | SPEC §9, OD-10 | Benchmark run in CI on release branches fails if a gate is missed. | B | 1.0 |
 | FR-354 | The benchmark includes the external Badalova & Mayr set (suite `X`, 104 references, CC BY 4.0, pinned Zenodo version and SHA-256), converted without inference, and compares CiteProof with the six published tools on the same references with exact McNemar tests and Holm correction. | SPEC §9 | `bench/tests/external/`; the converted files reproduce byte for byte from the pinned download; the bench report has the comparison table. | B | 1.0 |
-| FR-355 | Gold provenance is explicit: every gold item records its source, licence and adjudication status. Gold derived from registry records is labelled `registry-derived, not human-verified` until a person has checked it, a 20% double-check sheet with landing-page links is produced for the owner, and no agreement figure is reported before it is filled in. Splits are assigned from the work anchor before any scoring, and thresholds are never fitted on the test split. | SPEC §9, EVALUATION.md §1 | `bench/tests/corpus/` (gold validators, double-check sample, no split leakage); `citeproof-bench verify`. | B | 1.0 |
+| FR-355 | Gold provenance is explicit: every gold item records its source, licence and adjudication status. Gold derived from registry records is labelled `registry-derived, not human-verified` until a person has checked it, a 20% double-check sheet with landing-page links is produced for the maintainer, and no agreement figure is reported before it is filled in. Splits are assigned from the work anchor before any scoring, and thresholds are never fitted on the test split. | SPEC §9, EVALUATION.md §1 | `bench/tests/corpus/` (gold validators, double-check sample, no split leakage); `citeproof-bench verify`. | B | 1.0 |
 
-### 3.18 Engineering workflow
+### 3.18 Engineering practice
 
 | ID | Requirement | Source | Acceptance criterion | Verif. | Rel. |
 |---|---|---|---|---|---|
 | FR-370 | The documents REQUIREMENTS.md, ARCHITECTURE.md, RULE_SPECIFICATION.md, VERIFICATION_PROTOCOL.md and EVALUATION.md exist at the repository root. | SPEC §10 | A repository test asserts that each file exists and is non-empty. | U | 1.0 |
-| FR-371 | Existing open-source tools and external API documentation are reviewed and the review is kept current: research notes 01–11; each provider module docstring cites the API documentation it implements and the date it was checked. | SPEC §10 | Test: every provider module docstring contains a documentation URL and an ISO date. | U | 1.0 |
+| FR-371 | Existing open-source tools and external API documentation are reviewed and the review is kept current: the notes `docs/research/01` to `11`; each provider module docstring cites the API documentation it implements and the date it was checked. | SPEC §10 | Test: every provider module docstring contains a documentation URL and an ISO date. | U | 1.0 |
 | FR-372 | Established libraries are reused where appropriate (bibtexparser, pybtex, pylatexenc, anyascii, rapidfuzz, pdfplumber, pypdfium2, citeproc-py, google-re2, lxml, pydantic, ruamel.yaml, httpx, tenacity, typer, jinja2, jsonschema, FastAPI) instead of reimplementing them. | SPEC §10, OD-4 | `pyproject.toml` declares them with the ADR-015 pin policy; lock/pin/environment agreement test passes. | U | 1.0 |
 | FR-373 | The deterministic core is implemented and tested before the frontend: the API and web layers depend only on `pipeline.services`, and the UI milestones followed the core milestones. | SPEC §10 | Layering tests (`tests/test_architecture.py`). | U | 1.0 |
 | FR-374 | Comprehensive tests exist at every level: unit, integration, regression (golden reports and replay equality) and end-to-end (CLI, API, UI pages); CI runs them on Python 3.12, 3.13 and 3.14. | SPEC §10 | CI configuration runs all markers; every requirement in this document names at least one test that passes. | U, I, E | 1.0 |
@@ -499,7 +499,7 @@ The following are explicitly excluded. A request for any of them is a change to 
 | X-6 | Automatic deletion of bibliography entries; silent substitution of another publication. | SPEC §5, SPEC §DD |
 | X-7 | Publisher APIs (Springer, Elsevier, IEEE) in 1.0; scraping of any site (ACM in particular). | ARCH §7 |
 | X-8 | pybtex's Python `.bst` interpreter as a renderer; biber/biblatex rendering in 1.0; citeproc-js and hayagriva. | ARCH ADR-003, ADR-004, open issue 5 |
-| X-9 | Telemetry, update checks, implicit downloads. (Docker images were excluded here until the owner added distribution on every platform (OD-16); the container image is now NFR-136. CiteProof itself never pulls an image.) | OD-8 |
+| X-9 | Telemetry, update checks, implicit downloads. (Docker images were excluded here until distribution on every platform was added (OD-16); the container image is now NFR-136. CiteProof itself never pulls an image.) | OD-8 |
 | X-10 | A hosted multi-user service (user accounts, roles, remote deployment hardening beyond the optional bearer token). | OD-8, ARCH §14 |
 | X-11 | *Withdrawn on 2026-12-14*: rendering on macOS and Windows is in scope (NFR-052). | OD-3 |
 | X-12 | Redistribution of Retraction Watch data or the ISSN LTWA. | NFR-114 |
@@ -510,7 +510,7 @@ The following are explicitly excluded. A request for any of them is a change to 
 
 | # | Item | Effect on requirements |
 |---|---|---|
-| A-1 | ADR-019 (non-DOI identifiers in outbound lookups) was confirmed by the owner on 2026-12-11. | NFR-031 makes public identifiers the default. |
+| A-1 | ADR-019 (non-DOI identifiers in outbound lookups) was confirmed on 2026-12-11. | NFR-031 makes public identifiers the default. |
 | A-2 | The SARIF 2.1.0 schema, the CSL snapshot SHA and the venue lists with `SOURCES.toml` are not yet vendored (ARCH open issue 2). | FR-262, NFR-113 and NFR-115 cannot pass until they are. |
 | A-3 | The provider relevance table v1.0.0 is deliberately conservative and must be calibrated on the benchmark (ARCH open issue 6). | FR-072/FR-073 use v1.0.0; any change is a new table version. |
 | A-4 | Semantic Scholar, PubMed and Europe PMC are post-1.0 (ADR-025) although SPEC §2 names Semantic Scholar. | FR-032 tracks them; the 1.0 release notes must state the deferral. |
@@ -666,7 +666,7 @@ Every bullet and requirement sentence of `docs/SPEC.md` maps to at least one req
 | Deterministic reproducibility | FR-351, FR-353, NFR-010 |
 | Ablations over matching algorithms, rule configurations, provider combinations | FR-352 |
 
-### 10. Engineering workflow
+### 10. Engineering practice
 
 | SPEC item | Requirements |
 |---|---|
@@ -740,7 +740,7 @@ Every bullet and requirement sentence of `docs/SPEC.md` maps to at least one req
 | Entirely deterministic for fixed inputs, configuration, versions, snapshots | NFR-010 to NFR-019 |
 | No AI, ML, LLM, embeddings or neural inference in any component | NFR-001 to NFR-003 |
 
-### Owner preferences (SPEC §OP)
+### Design principles (SPEC §OP)
 
 | SPEC item | Requirements |
 |---|---|

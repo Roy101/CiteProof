@@ -1,0 +1,20 @@
+Miller, A. H. & Raison, C. L. The role of inflammation in depression: from evolutionary imperative to modern treatment target. Nat. Rev. Immunol. 16, 22–34 (2016).
+Alves de Lima, K., Rustenhoven, J. & Kipnis, J. Meningeal immunity and its function in maintenance of the central nervous system in health and disease. Annu. Rev. Immunol. 38, 597–620 (2020).
+Derecki, N. C. et al. Regulation of learning and memory by meningeal immunity: a key role for IL-4. J. Exp. Med. 207, 1067–1080 (2010).
+Filiano, A. J. et al. Unexpected role of interferon-γ in regulating neuronal connectivity and social behaviour. Nature 535, 425–429 (2016).
+Ribeiro, M. et al. Meningeal γδ T cell–derived IL-17 controls synaptic plasticity and short-term memory. Sci. Immunol. 4, eaay5199 (2019).
+Van Hove, H. et al. A single-cell atlas of mouse brain macrophages reveals unique transcriptional identities shaped by ontogeny and tissue environment. Nat. Neurosci. 22, 1021–1035 (2019).
+Vantourout, P. & Hayday, A. Six-of-the-best: unique contributions of γδ T cells to immunology. Nat. Rev. Immunol. 13, 88–100 (2013).
+Zhou, Y. et al. Deletion of the γ-aminobutyric acid transporter 2 (GAT2 and SLC6A13) gene in mice leads to changes in liver and brain taurine contents. J. Biol. Chem. 287, 35733–35746 (2012).
+Unutmaz, D. et al. The primate lentiviral receptor Bonzo/STRL33 is coordinately regulated with CCR5 and its expression pattern is conserved between human and mouse. J. Immunol. 165, 3284–3292 (2000).
+Kipnis, J. Multifaceted interactions between adaptive immunity and the central nervous system. Science 353, 766–771 (2016).
+Filiano, A. J., Gadani, S. P. & Kipnis, J. How and why do T cells and their derived cytokines affect the injured and healthy brain? Nat. Rev. Neurosci. 18, 375–384 (2017).
+Calhoon, G. G. & Tye, K. M. Resolving the neural circuits of anxiety. Nat. Neurosci. 18, 1394–1404 (2015).
+Griebel, G. & Holmes, A. 50 years of hurdles and hope in anxiolytic drug discovery. Nat. Rev. Drug Discov. 12, 667–687 (2013).
+Louveau, A. et al. CNS lymphatic drainage and neuroinflammation are regulated by meningeal lymphatic vasculature. Nat. Neurosci. 21, 1380–1391 (2018).
+Ringstad, G. & Eide, P. K. Cerebrospinal fluid tracer efflux to parasagittal dura in humans. Nat. Commun. 11, 354 (2020).
+Koenecke, C. et al. In vivo application of mAb directed against the γδ TCR does not deplete but generates “invisible” γδ T cells. Eur. J. Immunol. 39, 372–379 (2009).
+Louveau, A. et al. Structural and functional features of central nervous system lymphatic vessels. Nature 523, 337–341 (2015).
+Nielsen, M. M., Witherden, D. A. & Havran, W. L. γδ T cells in homeostasis and host defence of epithelial barrier tissues. Nat. Rev. Immunol. 17, 733–745 (2017).
+Heijtz, R. D. et al. Normal gut microbiota modulates brain development and behavior. Proc. Natl Acad. Sci. USA 108, 3047–3052 (2011).
+Reed, M. D. et al. IL-17a promotes sociability in mouse models of neurodevelopmental disorders. Nature 577, 249–253 (2020).

@@ -1,0 +1,20 @@
+# citeproof duplicates.csv layout 1
+# citeproof: 0.2.0
+# command: check
+# result_hash: 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3
+# config_hash: 28fca77b36e39b6b34482be1fa1ece38ab3e443c8db64339ffaf5e6787732b29
+# rules_hash: d199e9cac60d8ad00b98c7379a0857d97bf94fa7a3bdf311f4c29d054fd7f50e
+# suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
+# approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+# style: none
+# snapshot_id: 7636267308a47d440eec132e6b20bdf945fec38ccd2ca1b4899670b02ad27451
+# as_of_date: 2026-12-12
+# python: 3.12.15
+# unicodedata: 15.0.0
+# packages: anyascii==0.3.3 bibtexparser==2.1.0 charset-normalizer==3.5.3 citeproc-py==0.13.1 google-re2==1.1.20261208 latexcodec==3.0.1 lxml==6.2.1 pdfminer.six==20260107 pdfplumber==0.11.11 pybtex==0.26.1 pydantic==2.14.4 pydantic-core==2.50.5 pylatexenc==2.11 pypdfium2==5.15.2 rapidfuzz==3.14.7 ruamel.yaml==0.19.1
+# engines: none
+# plugins: none
+# data: csl=f8b9a63e922e9eed9cc4ceb7ee0b79d28c6d87e810ba93c8ebe4144650387baf csl_known_gaps.yaml=a9ebcbd5d89a9c5cf6462211be5e3e3b4ed09afab697331fccbda3aab63777bf metrics=e7a14f7f677a2de01884f145a3406fbe531ccf1ce217a70050c6321c75187bfb rules=b4df95e0e45468920c7d1358c3edae641ac5d11767d40c25f24c93f31e56de7f schemas=1cc7acf9a08da33a9ec956b445f6d2565c6076d99df79deaf2ab91e0607d41b8 venues=d73038a7500a7d29e512ac86185120e02052b6be6ead0aca3cb57249f7249496 verification=4572fbc2587affa4bfa670ade45eea3ea5fb4f5b56016f615d642712b497d959 wordlists=ecc183fd0a5c06297c02163773733e1ab9604685f04abd45cd5e9c2d6596643f
+# datasets: none
+group_id,class,record_id,key,path,line,canonical,migrate_to,citation_count,triggered_rule_ids

@@ -1,6 +1,6 @@
 """The duplicate engine: blocking -> pair classification -> constrained clustering -> canonical
 entry, consolidation, related links, key migration map and identical-key renames
-(ARCHITECTURE.md section 23; research note 11).
+(ARCHITECTURE.md section 23; docs/research/11).
 
 :func:`populations` decides which records are compared with each other: the ``.bib`` entries of
 all bibliography files together when there are any (a project may hold one publication in two

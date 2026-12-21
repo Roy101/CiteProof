@@ -54,7 +54,7 @@ def project_urls(repository: str, documentation: str = "") -> dict[str, str]:
         "Source": repo,
         "Issues": f"{repo}/issues",
         "Releases": f"{repo}/releases",
-        "Changelog": f"{repo}/releases",
+        "Changelog": f"{repo}/blob/main/CHANGELOG.md",
     }
     if docs:
         urls["Documentation"] = docs + "/"

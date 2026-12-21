@@ -1,4 +1,4 @@
-"""Registry-evidence relations between two bibliography records (research note 11 sections 3 and 3.6).
+"""Registry-evidence relations between two bibliography records (docs/research/11 sections 3 and 3.6).
 
 Every record may carry :class:`RecordEvidence`: the provider records its verification matched
 (the best match and the MATCH alternatives of the same work cluster). Two records are related

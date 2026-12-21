@@ -70,7 +70,7 @@ BatchSlicer = Callable[[HttpRequest, HttpResponse], Sequence[tuple[HttpRequest, 
 RETRACTION_PROVIDERS: frozenset[str] = frozenset({"crossref", "openalex"})
 #: Statuses providers document as "no such record" (VERIFICATION_PROTOCOL.md section 6).
 NEGATIVE_STATUSES: frozenset[int] = frozenset({400, 404, 410})
-#: Lower-case markers of bot-challenge interstitials (DBLP Anubis, Cloudflare), research note 04.
+#: Lower-case markers of bot-challenge interstitials (DBLP Anubis, Cloudflare), docs/research/04.
 ANTI_BOT_MARKERS: tuple[bytes, ...] = (
     b"anubis",
     b"making sure you're not a bot",

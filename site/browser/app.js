@@ -1,7 +1,14 @@
-// CiteProof browser edition: the page. It collects the user's files, hands them to the
-// worker (which runs the analysis in this browser) and shows the report it produces.
+// CiteProof browser edition: the page. It collects the user's files and pasted reference
+// list, hands them to the worker (which runs the analysis in this browser) and shows the
+// report it produces.
+
+import { PASTED_FILE_NAME, canonicalBytes } from "./canonical.js";
 
 const $ = (id) => document.getElementById(id);
+
+// Reference lists are read only when they are given by name: the pasted list, and .txt,
+// .docx or .odt files chosen or dropped one by one (never from a folder or a .zip).
+const LIST_SUFFIXES = [".txt", ".docx", ".odt"];
 
 const state = {
   files: new Map(), // relative path -> File
@@ -11,6 +18,7 @@ const state = {
   timer: null,
   urls: [],
   runMode: null, // "online", "offline" or "replay" of the check in progress
+  correctedUrl: null, // blob: URL of the corrected list of the last check
 };
 
 const STAGES = {
@@ -22,10 +30,20 @@ const STAGES = {
 
 // The files most people want, in this order; every other report file is listed under
 // "All report files" (machine-readable tables and data).
-const MAIN_DOWNLOADS = ["report.html", "refs.corrected.bib", "review-required.bib", "changes.diff"];
+const MAIN_DOWNLOADS = [
+  "references.corrected.txt",
+  "report.html",
+  "references.annotated.txt",
+  "refs.corrected.bib",
+  "review-required.bib",
+  "changes.diff",
+];
 
 const DOWNLOAD_LABELS = {
+  "references.corrected.txt": "Corrected reference list (.txt)",
   "report.html": "Report (HTML, open in any browser)",
+  "references.annotated.txt": "Reference list with the result of each reference (.txt)",
+  "references.bib": "Reference list as .bib",
   "refs.corrected.bib": "Corrected bibliography (.bib)",
   "review-required.bib": "Entries needing review (.bib)",
   "changes.diff": "Proposed changes (diff)",
@@ -197,6 +215,31 @@ function addFile(path, file) {
   if (clean) state.files.set(clean, file);
 }
 
+function isNamedList(path) {
+  const lower = path.toLowerCase();
+  return !path.includes("/") && LIST_SUFFIXES.some((suffix) => lower.endsWith(suffix));
+}
+
+function pastedText() {
+  const text = $("pasted").value;
+  return text.trim() ? text : "";
+}
+
+function plural(n, one, many) {
+  return n + " " + (n === 1 ? one : many);
+}
+
+// The files tab says how many files it holds, so files added there are not forgotten while a
+// list is pasted: both are checked.
+function renderTabCounts() {
+  $("files-tab-count").textContent = state.files.size ? plural(state.files.size, "file", "files") : "";
+}
+
+// The longest list a check reads (input.max_reflist_chars, default 200,000 characters): a
+// longer paste is refused here, before it is copied and handed to the worker, with the
+// check's own words.
+const MAX_PASTE_CHARS = 200000;
+
 function renderFileList() {
   const list = $("file-list");
   list.replaceChildren();
@@ -215,6 +258,7 @@ function renderFileList() {
   count.textContent = names.length + (names.length === 1 ? " file, " : " files, ") + formatBytes(total);
   show(count, names.length > 0);
   show($("clear-files"), names.length > 0);
+  renderTabCounts();
   updateRunButton();
 }
 
@@ -274,13 +318,13 @@ function mode() {
 }
 
 function updateRunButton() {
-  const hasFiles = state.files.size > 0;
+  const hasInput = state.files.size > 0 || pastedText() !== "";
   const needsSnapshot = mode() === "replay" && !$("snapshot").files.length;
-  $("run-button").disabled = !state.ready || state.running || !hasFiles || needsSnapshot;
+  $("run-button").disabled = !state.ready || state.running || !hasInput || needsSnapshot;
   let hint = "";
   if (!state.ready) hint = "Loading CiteProof...";
   else if (state.running) hint = "Checking...";
-  else if (!hasFiles) hint = "Add your files first.";
+  else if (!hasInput) hint = "Paste a reference list or add at least one file.";
   else if (needsSnapshot) hint = "Choose the snapshot to replay.";
   $("run-hint").textContent = hint;
 }
@@ -294,7 +338,7 @@ function errorText(kind) {
   }
   if (k === "snapshot.integrity") return "The snapshot file is damaged or was changed after it was made.";
   if (k.startsWith("snapshot")) return "The snapshot file could not be used.";
-  if (k.startsWith("input")) return "Some of the files could not be read.";
+  if (k.startsWith("input")) return "The pasted list or some of the files could not be read.";
   if (k.startsWith("usage") || k.startsWith("config") || k.startsWith("rules")) {
     return "The settings of this check were not accepted.";
   }
@@ -358,9 +402,40 @@ async function onSubmit(event) {
     strict: $("strict").checked,
     contact_email: $("email").value.trim() || null,
     use_store: $("use-store").checked,
+    read_as: $("read-as").value,
+    reference_lists: [],
   };
+  const pasted = pastedText();
+  // counted in characters (code points), as the check counts them; only a long paste is spread
+  const chars = pasted.length > MAX_PASTE_CHARS ? [...pasted].length : pasted.length;
+  if (chars > MAX_PASTE_CHARS) {
+    showRunError({
+      kind: "input",
+      message:
+        "The list has " + chars + " characters; at most " + MAX_PASTE_CHARS +
+        " are checked at once. Split it into parts and check each part.",
+      hint: null,
+    });
+    return;
+  }
+  if (pasted && state.files.has(PASTED_FILE_NAME)) {
+    showRunError({
+      kind: "input",
+      message: "A file named " + PASTED_FILE_NAME + " was added as well as a pasted list.",
+      hint: "Rename or remove that file, then check again.",
+    });
+    return;
+  }
   const files = [];
-  for (const [path, file] of state.files) files.push({ path, data: await file.arrayBuffer() });
+  if (pasted) {
+    // the canonical form: the same bytes (and result hash) as the command line and the web UI
+    files.push({ path: PASTED_FILE_NAME, data: canonicalBytes(pasted).buffer });
+    request.reference_lists.push(PASTED_FILE_NAME);
+  }
+  for (const [path, file] of state.files) {
+    files.push({ path, data: await file.arrayBuffer() });
+    if (isNamedList(path)) request.reference_lists.push(path);
+  }
   let snapshot = null;
   if (request.mode === "replay") snapshot = await $("snapshot").files[0].arrayBuffer();
   state.running = true;
@@ -396,6 +471,11 @@ function clearResults() {
   $("report-details").open = false;
   $("result-overview").replaceChildren();
   show($("result-overview"), false);
+  $("corrected-text").value = "";
+  state.correctedUrl = null;
+  $("corrected-status").textContent = "";
+  show($("corrected-box"), false);
+  show($("nav-corrected"), false);
   $("attention").replaceChildren();
   $("result-status").replaceChildren();
   show($("results"), false);
@@ -414,10 +494,12 @@ function fact(dl, term, value, attrs) {
   dl.append(element("dd", attrs || {}, value));
 }
 
+// Verdict counts in the words of the verdict labels: "1 identifier points elsewhere, 3 verified".
 function countsText(counts) {
+  const labels = new Map(VERDICT_ROWS.map(([code, , label]) => [code, label]));
   const parts = Object.entries(counts)
     .filter(([, n]) => n > 0)
-    .map(([k, n]) => n + " " + k.toLowerCase().replace(/_/g, " "));
+    .map(([k, n]) => n + " " + (labels.get(k) || k.replace(/_/g, " ")).toLowerCase());
   return parts.length ? parts.join(", ") : "none";
 }
 
@@ -444,17 +526,17 @@ function renderAttention(s) {
   const gate = s.gate;
   if (gate) {
     const tone = gate.tone === "error" ? "error" : gate.tone === "warning" ? "warning" : "verified";
-    // the line keeps the command line's exact words (its text is compared with it); the first
-    // word is drawn as a status tag and the exit status is set apart
+    // the line keeps the command line's words (its text is compared with it); the first word
+    // is drawn as a status tag. The command line's "(exit status N)" means nothing in a page,
+    // so it is left out here and kept only as data-exit-status.
     const p = element("p", { class: "gate-line tone-" + tone, id: "gate-line" });
-    const parts = /^(Passed|Failed)(:\s*)(.*?)(\s*\(exit status \d+\)\.?)?$/.exec(gate.text);
+    const parts = /^(Passed|Failed)(:\s*)(.*?)(\s*\(exit status \d+\))?\.?$/.exec(gate.text);
     if (parts) {
       p.append(
         element("strong", { class: "gate-tag" }, parts[1]),
         element("span", { class: "visually-hidden" }, parts[2]),
         element("span", { class: "gate-text" }, parts[3]),
       );
-      if (parts[4]) p.append(element("span", { class: "gate-exit" }, parts[4]));
     } else {
       p.textContent = gate.text;
     }
@@ -570,7 +652,7 @@ const TONES = ["error", "warning", "info", "verified", "corrected", "neutral"];
 // Without the report's board: one row per verdict, counted per record, in the board's order.
 const VERDICT_ROWS = [
   ["LIKELY_FABRICATED", "error", "Likely fabricated"],
-  ["ID_POINTS_ELSEWHERE", "error", "Identifier points elsewhere"],
+  ["ID_POINTS_ELSEWHERE", "warning", "Identifier points elsewhere"],
   ["IDENTIFIER_CONFLICT", "warning", "Identifier conflict"],
   ["HYBRID_SUSPECTED", "warning", "Hybrid suspected"],
   ["AMBIGUOUS", "warning", "Ambiguous"],
@@ -611,7 +693,9 @@ function boardFromReport(doc) {
     const count = parseInt(li.dataset.count, 10);
     const label = li.querySelector(".tally-label");
     if (!kind || !(count > 0) || !label) continue;
-    rows.push({ kind, count, label: ownText(label), note: cleanText(label.querySelector(".tally-note")) });
+    const own = li.firstElementChild ? li.firstElementChild.getAttribute("data-code") || "" : "";
+    const code = /^[A-Z_]+$/.test(own) ? own : "";
+    rows.push({ kind, code, count, label: ownText(label), note: cleanText(label.querySelector(".tally-note")) });
   }
   return { title: cleanText(title), rows };
 }
@@ -621,7 +705,7 @@ function boardFromVerdicts(answer) {
   const rows = [];
   for (const [code, kind, label] of VERDICT_ROWS) {
     const count = verdicts[code] || 0;
-    if (count > 0) rows.push({ kind, count, label, note: "" });
+    if (count > 0) rows.push({ kind, code, count, label, note: "" });
   }
   const sum = rows.reduce((n, r) => n + r.count, 0);
   return { title: sum + (sum === 1 ? " record" : " records"), rows };
@@ -636,7 +720,7 @@ function renderTally(board) {
     const li = element("li", { class: "tally-row is-" + row.kind, "data-count": String(row.count) });
     const label = element("span", { class: "tally-label" }, row.label);
     if (row.note) label.append(element("span", { class: "tally-note" }, row.note));
-    const inner = element("span");
+    const inner = element("span", row.code ? { "data-code": row.code } : {});
     inner.append(element("span", { class: "tally-n" }, String(row.count)), label);
     li.append(inner);
     list.append(li);
@@ -654,6 +738,7 @@ function renderTally(board) {
     for (const [k, v] of Object.entries({ class: "s-" + row.kind, x: String(x), y: "0", width: String(row.count), height: "12" })) {
       rect.setAttribute(k, v);
     }
+    if (row.code) rect.setAttribute("data-code", row.code);
     svg.append(rect);
     x += row.count;
   }
@@ -705,7 +790,11 @@ function renderFindings(table) {
     const tr = element("tr");
     const th = element("th", { scope: "row" });
     const tone = classFrom(badge, "tone-", TONES) || "neutral";
-    th.append(element("span", { class: "badge tone-" + tone }, cleanText(badge)));
+    const chip = element("span", { class: "badge tone-" + tone }, cleanText(badge));
+    // keep the state, so the stylesheet draws the chip as the report does
+    const state = badge ? badge.getAttribute("data-state") : null;
+    if (state) chip.setAttribute("data-state", state);
+    th.append(chip);
     const explanation = cleanText(row.querySelector("th .muted"));
     if (explanation) th.append(element("div", { class: "muted" }, explanation));
     tr.append(th);
@@ -736,11 +825,9 @@ function renderOverview(doc, answer) {
   const heading = fromReport ? doc.querySelector("#summary-title > span") : null;
   if (heading) {
     const p = element("p", { class: "headline", role: "heading", "aria-level": "3" });
-    const key = heading.classList.contains("headline-key")
-      ? "headline-key"
-      : heading.classList.contains("headline-calm")
-        ? "headline-calm"
-        : null;
+    const key = ["headline-key", "headline-warn", "headline-calm"].find((name) =>
+      heading.classList.contains(name),
+    );
     p.append(element("span", key ? { class: key } : {}, cleanText(heading)));
     summary.append(p);
     const rest = cleanText(doc.querySelector("p.headline-rest"));
@@ -766,6 +853,31 @@ function renderOverview(doc, answer) {
   }
   if (!summary.children.length) box.classList.add("is-board-only");
   show(box, board.rows.length > 0 || summary.children.length > 0);
+}
+
+// The corrected reference list of a pasted list or a .txt/.docx/.odt file, ready to copy: the
+// same bytes as references.corrected.txt (the file the check wrote).
+const CORRECTED_FILE = "references.corrected.txt";
+
+function renderCorrected(outputs) {
+  const bytes = outputs[CORRECTED_FILE];
+  if (!bytes) return;
+  $("corrected-text").value = new TextDecoder().decode(bytes);
+  state.correctedUrl = blobUrl(bytes, "text/plain;charset=utf-8");
+  show($("corrected-box"), true);
+  show($("nav-corrected"), true);
+}
+
+async function copyCorrected() {
+  const text = $("corrected-text").value;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("corrected-status").textContent = "The corrected list was copied.";
+  } catch {
+    $("corrected-text").focus();
+    $("corrected-text").select();
+    $("corrected-status").textContent = "Copying was not allowed here: the list is selected, press Ctrl+C (or Cmd+C).";
+  }
 }
 
 function addDownload(list, label, name, url, size) {
@@ -814,6 +926,7 @@ function onDone(m) {
   }
   renderSummary(answer);
   renderDownloads(answer, m.outputs, m.snapshot);
+  renderCorrected(m.outputs);
   const html = m.outputs["report.html"];
   const text = html ? new TextDecoder().decode(html) : "";
   renderOverview(text ? new DOMParser().parseFromString(text, "text/html") : null, answer);
@@ -838,8 +951,38 @@ function announceFinishedCheck() {
   document.dispatchEvent(new CustomEvent("citeproof:check-finished"));
 }
 
+// ---------------------------------------------------------------- hand-over
+// The paste box of the website's home page hands its list over in this tab's session storage
+// (same site, never sent anywhere): it is put into the paste box once and removed at once.
+const HANDOVER_KEY = "citeproof.pasted";
+
+function takeHandedOverList() {
+  let text = null;
+  try {
+    text = window.sessionStorage.getItem(HANDOVER_KEY);
+    window.sessionStorage.removeItem(HANDOVER_KEY);
+  } catch {
+    return; // storage switched off: nothing was handed over
+  }
+  if (!text || !text.trim() || $("pasted").value.trim()) return;
+  $("pasted").value = text;
+  $("source-paste").checked = true;
+  // say that the list arrived and that the check waits for the person to start it
+  const note = $("handover-note");
+  note.hidden = false;
+  note.focus();
+}
+
 // ---------------------------------------------------------------- wiring
 function wire() {
+  takeHandedOverList();
+  // "full report" in the corrected list's help opens the closed report before going to it
+  for (const link of document.querySelectorAll("[data-open-details]")) {
+    link.addEventListener("click", () => {
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) target.open = true;
+    });
+  }
   const zone = $("dropzone");
   zone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -850,6 +993,16 @@ function wire() {
     onDrop(e).catch((err) => showRunError({ message: "The dropped files could not be read: " + err, hint: null }));
   });
   $("files").addEventListener("change", (e) => onPick(e.target));
+  $("pasted").addEventListener("input", () => updateRunButton());
+  // files dropped onto the paste box are added as files (instead of opening in the browser)
+  $("pasted").addEventListener("dragover", (e) => {
+    if ([...(e.dataTransfer.types || [])].includes("Files")) e.preventDefault();
+  });
+  $("pasted").addEventListener("drop", (e) => {
+    if (!e.dataTransfer.files.length) return;
+    $("source-files").checked = true;
+    onDrop(e).catch((err) => showRunError({ message: "The dropped files could not be read: " + err, hint: null }));
+  });
   $("folder").addEventListener("change", (e) => onPick(e.target));
   $("clear-files").addEventListener("click", () => {
     state.files.clear();
@@ -874,6 +1027,27 @@ function wire() {
     });
   });
   $("cancel-run").addEventListener("click", cancelRun);
+  $("copy-corrected").addEventListener("click", () => {
+    copyCorrected();
+  });
+  $("download-corrected").addEventListener("click", () => {
+    if (!state.correctedUrl) return;
+    const link = element("a", { href: state.correctedUrl, download: CORRECTED_FILE });
+    document.body.append(link);
+    link.click();
+    link.remove();
+  });
+  // "Use a sample list": fills the box (asking first if it holds other text); checks nothing
+  const sample = $("paste-sample");
+  sample.hidden = false;
+  sample.addEventListener("click", () => {
+    const text = sample.dataset.sample || "";
+    const box = $("pasted");
+    if (box.value.trim() && box.value !== text && !window.confirm("Replace the text in the box with the sample list?")) return;
+    box.value = text;
+    box.dispatchEvent(new Event("input"));
+    box.focus();
+  });
   $("results-title").setAttribute("tabindex", "-1");
   wireResultNav();
   startWorker();

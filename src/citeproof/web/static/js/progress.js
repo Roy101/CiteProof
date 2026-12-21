@@ -37,7 +37,9 @@
     function poll() {
       window.fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } })
         .then(function (response) {
-          if (!response.ok) {
+          // 404: the check is not known (the server was restarted); its answer says so and
+          // the page, reloaded, explains it
+          if (!response.ok && response.status !== 404) {
             throw new Error("status " + response.status);
           }
           return response.json();

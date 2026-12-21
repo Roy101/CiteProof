@@ -15,7 +15,7 @@ Comparators and their agreement levels:
   on the title keys, divided by 100, rounded to 6 decimals, maximized over the title variants.
   ``exact`` when two keys are equal; ``near`` / ``similar`` at the inclusive thresholds
   ``title_near`` / ``title_similar``; else ``diff``. ``token_set_ratio`` and Jaro-Winkler are
-  never used for titles (research note 11 section 1.3).
+  never used for titles (docs/research/11 section 1.3).
 * ``authors.family_sequence@1``: over the family keys (section 8.2). Two families are
   compatible when any primary or alternate family key of one equals one of the other's.
   ``all_family``: the lists are compatible family by family over their full length (equal
@@ -35,8 +35,9 @@ that is absent or malformed never counts as a disagreement.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Final
 
 from rapidfuzz import fuzz
@@ -47,7 +48,7 @@ from citeproof.core.normalize.identifiers import arxiv_from_doi, extract_identif
 from citeproof.core.normalize.names import authors_comparable, fold_name, name_keys, parse_name_list
 from citeproof.core.normalize.pages import Pages, pages_equal, parse_pages
 from citeproof.core.normalize.records import expand_raw
-from citeproof.core.normalize.titles import TitleSource, normalize_title
+from citeproof.core.normalize.titles import TitleSource, and_key, normalize_title
 from citeproof.core.normalize.venues import (
     NormalizedVenue,
     VenueIndex,
@@ -56,7 +57,7 @@ from citeproof.core.normalize.venues import (
     venues_equivalent,
 )
 from citeproof.model.base import Millibits
-from citeproof.model.enums import Confidence, IdentifierType, WorkKind
+from citeproof.model.enums import Confidence, IdentifierType, ReadTier, WorkKind
 from citeproof.model.fields import Alternative, FieldValue
 from citeproof.model.identifiers import PATTERNS, Identifier
 from citeproof.model.matching import FieldComparison
@@ -91,8 +92,14 @@ __all__ = [
     "first_author_similarity",
     "identifier_key",
     "level_of_title",
+    "names_comparable_views",
     "record_view",
+    "swapped_name_fits",
+    "swapped_name_view",
+    "text_script",
     "title_similarity",
+    "titles_comparable",
+    "unsplit_name_view",
     "view_identifiers",
     "year_gap",
 ]
@@ -185,6 +192,12 @@ class WorkView:
     openalex: str | None = None
     s2: str | None = None
     s2_corpus: str | None = None
+    #: How reliably a plain-text reference was read (``None`` for other sources and for
+    #: provider records); an unreadable one is never looked up (section 9).
+    read_tier: ReadTier | None = None
+    #: The script the title and the author names are written in (:func:`text_script`).
+    title_script: str | None = None
+    names_script: str | None = None
 
     @property
     def dois(self) -> tuple[str, ...]:
@@ -263,8 +276,22 @@ CORPORATE_WORDS: Final = frozenset(
 )  # fmt: skip
 
 
-def _families(person: Person) -> tuple[str, ...]:
+def _families(person: Person, *, record: bool = False) -> tuple[str, ...]:
     keys = tuple(sorted({k.family for k in name_keys(person).all if k.family}))
+    if (
+        record
+        and person.literal is None
+        and person.family
+        and not person.given
+        and not person.von
+        and len(person.family.split()) >= 2
+    ):
+        # ``authors.unsplit_name@1`` (:func:`unsplit_name_view`): a registry record whose family
+        # name holds the whole name and no given name (DataCite ``familyName: "Ada Lovelace"``)
+        # also has the key of its last word. Appended: the first key is unchanged.
+        last = fold_name(person.family.split()[-1])
+        if last and last not in keys:
+            keys = (*keys, last)
     if (
         person.literal is None
         and person.given
@@ -279,10 +306,126 @@ def _families(person: Person) -> tuple[str, ...]:
     return keys
 
 
-def _authors(persons: Sequence[Person]) -> tuple[tuple[Person, ...], tuple[tuple[str, ...], ...], bool]:
+def _authors(
+    persons: Sequence[Person], *, record: bool = False
+) -> tuple[tuple[Person, ...], tuple[tuple[str, ...], ...], bool]:
     kept = tuple(p for p in persons if not p.is_others)
     truncated = len(kept) != len(persons)
-    return kept, tuple(_families(p) for p in kept), truncated
+    return kept, tuple(_families(p, record=record) for p in kept), truncated
+
+
+def text_script(text: str | None) -> str | None:
+    """``"latin"`` when most letters of ``text`` are Latin letters, ``"other"`` when most are of
+    another script (Chinese, Japanese, Korean, Cyrillic, Greek, Arabic, ...), ``None`` without
+    letters (``match.script@1``)."""
+    latin = other = 0
+    for ch in text or "":
+        if not ch.isalpha():
+            continue
+        if unicodedata.name(ch, "").startswith("LATIN"):
+            latin += 1
+        else:
+            other += 1
+    if latin == other == 0:
+        return None
+    return "other" if other > latin else "latin"
+
+
+def _names_script(persons: Sequence[Person]) -> str | None:
+    return text_script(" ".join(p.literal or p.family or p.raw or "" for p in persons))
+
+
+def titles_comparable(a: WorkView, b: WorkView) -> bool:
+    """``match.script@1``: two titles written in different scripts (a translated title against
+    the original) cannot be compared: their similarity says nothing about the work."""
+    return a.title_script is None or b.title_script is None or a.title_script == b.title_script
+
+
+def names_comparable_views(a: WorkView, b: WorkView) -> bool:
+    """``match.script@1`` for the author names (``Wang W`` against ``王伟``, ``Schukin``
+    against ``Щукин``): names in different scripts are not compared."""
+    return a.names_script is None or b.names_script is None or a.names_script == b.names_script
+
+
+def unsplit_name_view(record: ProviderRecord) -> WorkView:
+    """``authors.unsplit_name@1``: :func:`record_view` of ``record`` in which a personal name
+    whose family part holds the whole name and no given name (DataCite ``familyName: "Ada
+    Lovelace"``) also has the family key of its last word. Matching never uses it; the verdict
+    policy uses it only to withdraw a "family names differ" statement on a pasted reference."""
+    view = record_view(record)
+    _, families, _ = _authors(record.authors, record=True)
+    return replace(view, author_families=families)
+
+
+def _name_words(text: str | None) -> list[str]:
+    return [w for w in (fold_name(x) for x in re.split(r"[\s\-\u2010\u2011.,]+", text or "")) if w]
+
+
+def _initials(given: str | None) -> list[str]:
+    """First letters of the given names; a run of two or three capitals with no dots
+    (Vancouver ``TL``) is that many initials."""
+    out: list[str] = []
+    for tok in re.split(r"[\s\-\u2010\u2011.,]+", given or ""):
+        if 2 <= len(tok) <= 3 and tok.isalpha() and tok.isupper():
+            out.extend(fold_name(ch) for ch in tok)
+        elif w := fold_name(tok):
+            out.append(w[0])
+    return [w for w in out if w]
+
+
+def swapped_name_fits(entry_person: Person, record_person: Person) -> bool:
+    """``authors.swapped_name@1``: a printed name (``Nguyen, T. L.``) and a registry name that
+    holds the same words in another split (given ``Nguyen`` and family ``Thi Lan``; given
+    ``Nguyen Thi`` and family ``Lan``, as a display name split at its last word; the family
+    ``Nguyen Thi Lan`` or the literal ``Thi Lan Nguyen`` alone) are one person: the printed
+    family's words are the first or the last words of the registry's whole name (given, particle
+    and family in order, or the literal), and the printed initials are the first letters of
+    exactly its other words, in any order. The whole name has three or more words: a swapped
+    two-word name is as likely the reference's slip. A compound family printed in part from its inside
+    (``Asadi`` of ``Ali Akbar Asadi-Pooya``) does not fit. Only a registry's way of storing a
+    name; the same family on both sides is left to :func:`families_compatible`."""
+    if entry_person.is_others or record_person.is_others:
+        return False
+    fam = _name_words(entry_person.family)
+    initials = sorted(_initials(entry_person.given))
+    if not fam or not initials:
+        return False
+    whole = _name_words(record_person.literal) or [
+        *_name_words(record_person.given),
+        *_name_words(record_person.von),
+        *_name_words(record_person.family),
+    ]
+    n = len(fam)
+    if len(whole) < 3 or len(whole) - n != len(initials):
+        # a two-word name (``Haijun, Y.`` against given ``Haijun``, family ``Yu``) swapped is as
+        # likely the reference's slip as the registry's: left as a difference
+        return False
+    rests = []
+    if whole[:n] == fam:
+        rests.append(whole[n:])
+    if whole[-n:] == fam:
+        rests.append(whole[:-n])
+    return any(initials == sorted(w[0] for w in rest) for rest in rests)
+
+
+def swapped_name_view(entry: WorkView, record: ProviderRecord) -> WorkView:
+    """:func:`record_view` of ``record`` in which a person that :func:`swapped_name_fits` the
+    entry's person at the same place also has that person's family key
+    (``authors.swapped_name@1``). The verdict policy and the hybrid signal use it on both tracks
+    only to withdraw a "family names differ" statement; matching uses it for pasted references
+    only (:func:`~citeproof.core.matching.resolver.resolve`, ``swapped_names``)."""
+    view = record_view(record)
+    kept = [p for p in record.authors if not p.is_others]
+    fams = list(view.author_families)
+    changed = False
+    for i, (ep, rp) in enumerate(zip(entry.authors, kept, strict=False)):
+        if i >= len(fams) or not swapped_name_fits(ep, rp):
+            continue
+        key = fold_name(ep.family or "")
+        if key and key not in fams[i]:
+            fams[i] = (*fams[i], key)
+            changed = True
+    return replace(view, author_families=tuple(fams)) if changed else view
 
 
 def _title_parts(raw: str, source: TitleSource) -> tuple[str, str, tuple[str, ...]]:
@@ -437,6 +580,9 @@ def entry_view(record: BibRecord, work_kind: WorkKind) -> WorkView:
         openalex=ids.openalex or found.openalex,
         s2=ids.s2 or found.s2,
         s2_corpus=ids.s2_corpus or found.s2_corpus,
+        read_tier=record.read_tier,
+        title_script=text_script(title_fv.value if title_fv is not None else None),
+        names_script=_names_script(kept),
     )
 
 
@@ -491,6 +637,8 @@ def record_view(record: ProviderRecord) -> WorkView:
         openalex=ids.openalex,
         s2=ids.s2,
         s2_corpus=ids.s2_corpus,
+        title_script=text_script(record.title),
+        names_script=_names_script(kept),
     )
 
 
@@ -520,7 +668,7 @@ def title_similarity(a: WorkView, b: WorkView) -> tuple[float, str, str] | None:
     best: tuple[float, str, str] | None = None
     for ka in a.title_keys:
         for kb in b.title_keys:
-            s = 1.0 if ka == kb else _ratio(ka, kb)
+            s = 1.0 if ka == kb or and_key(ka) == and_key(kb) else _ratio(ka, kb)
             cand = (s, ka, kb)
             if best is None or (-cand[0], cand[1], cand[2]) < (-best[0], best[1], best[2]):
                 best = cand
@@ -631,7 +779,7 @@ def compare_title(
             None,
         )
     score, ka, kb = best
-    exact = any(x == y for x in a.title_keys for y in b.title_keys)
+    exact = any(x == y or and_key(x) == and_key(y) for x in a.title_keys for y in b.title_keys)
     return level_of_title(score, exact, cfg), ka, kb, score
 
 

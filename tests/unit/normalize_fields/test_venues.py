@@ -313,7 +313,7 @@ def test_normalized_values_are_accepted() -> None:
 
 # -- LTWA / ISO 4 ---------------------------------------------------------------------------
 
-# Format as published by the ISSN centre (research note 11 section 4): ';'-separated, quoted,
+# Format as published by the ISSN centre (docs/research/11 section 4): ';'-separated, quoted,
 # 'n.a.' = not abbreviated, prefix entries end in '-'.
 LTWA = """﻿"WORDS";"ABBREVIATIONS";"LANGUAGES"
 "journal";"J.";"eng"
@@ -426,3 +426,20 @@ def test_a_series_short_title_written_as_proceedings_is_equivalent() -> None:
         "Product-Focused Software Process Improvement",
         short_titles=("Lecture Notes in Business Information Processing",),
     ).equivalent
+
+
+@pytest.mark.parametrize(
+    ("venue", "expected"),
+    [
+        ("Preprint, ArXiv", True),
+        ("Preprint, bioRxiv", True),
+        ("Preprint, Research Square", True),
+        ("Preprint", True),
+        ("ArXiv", True),
+        ("Preprint, Journal of Fluvial Dynamics", False),
+        ("Preprints and Reprints Quarterly", False),
+        ("Journal of Fluvial Dynamics", False),
+    ],
+)
+def test_a_leading_preprint_word_marks_a_preprint_venue(venue: str, expected: bool) -> None:
+    assert venues.is_preprint_venue(venue, TitleSource.PLAIN) is expected

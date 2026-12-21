@@ -13,12 +13,16 @@ hex digits); the API never reads snapshot files from arbitrary paths.
 
 from __future__ import annotations
 
+import asyncio
+import time
 from collections import Counter
+from functools import partial
 from typing import Annotated, Final, Literal
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import Response
 from pydantic import Field, ValidationError
+from starlette.concurrency import run_in_threadpool
 
 from citeproof.api.app import (
     API_PREFIX,
@@ -34,7 +38,7 @@ from citeproof.errors import UsageError
 from citeproof.model.base import CPModel, IsoDate, UtcDatetime
 from citeproof.model.enums import RunMode
 from citeproof.model.manifest import Report
-from citeproof.pipeline.service_impl import LocalServices, RunStatus, parse_run_id
+from citeproof.pipeline.service_impl import LocalServices, QueuedRun, RunStatus, parse_run_id
 
 __all__ = ["RUN_COMMANDS", "RunCreate", "RunError", "RunSummary", "RunView", "router"]
 
@@ -57,6 +61,25 @@ class RunCreate(CPModel):
     )
     strict: bool = Field(default=False, description="Replay only: fail on any request the snapshot lacks.")
     as_of: IsoDate | None = Field(default=None, description="Reference date; default: today (UTC).")
+    reflist_style: Literal["detect", "apa", "harvard", "chicago", "mla", "ieee", "vancouver"] = Field(
+        default="detect",
+        description=(
+            "How the project's reference lists (a pasted list, .txt, .docx, .odt) are read: 'detect' "
+            "(the default) or the style to read them as when they are read wrongly. Same as the "
+            "override input.reflist_style."
+        ),
+    )
+
+    @property
+    def all_overrides(self) -> tuple[str, ...]:
+        """The overrides with ``reflist_style`` as ``input.reflist_style`` (a style chosen with
+        both must agree)."""
+        if self.reflist_style == "detect":
+            return self.overrides
+        given = [o for o in self.overrides if o.split("=", 1)[0].strip() == "input.reflist_style"]
+        if any(o.split("=", 1)[-1].strip().strip("'\"") != self.reflist_style for o in given):
+            raise UsageError("reflist_style and the override input.reflist_style name different styles")
+        return (*self.overrides, f"input.reflist_style={self.reflist_style}") if not given else self.overrides
 
 
 class RunError(CPModel):
@@ -183,8 +206,29 @@ def _run_key(view: RunView) -> tuple[int]:
     return (parse_run_id(view.run_id)[1],)
 
 
+#: Longest wait of ``POST /projects/{pid}/runs`` for its run to be recorded.
+START_TIMEOUT_S: Final = 600.0
+
+
+async def _started(job: QueuedRun, timeout_s: float) -> str:
+    """The run id of a queued run once it is recorded, awaited without holding a worker
+    thread (a server's threads stay free for every other request while checks wait)."""
+    assert job.future is not None
+    until = time.monotonic() + timeout_s
+    while not job.started.is_set():
+        if job.future.done():
+            job.future.result()  # the error that stopped it before it was recorded
+            break
+        if time.monotonic() > until:
+            raise UsageError("the run did not start in time: another run is still in progress")
+        await asyncio.sleep(0.05)
+    if job.run_id is None:  # pragma: no cover - a finished non-dry run always records itself
+        raise UsageError("the run finished without being recorded")
+    return job.run_id
+
+
 @router.post("/projects/{project_id}/runs", status_code=202)
-def start_run(
+async def start_run(
     project_id: str,
     body: RunCreate,
     services: Annotated[LocalServices, Depends(get_services)],
@@ -203,8 +247,11 @@ def start_run(
             )
         body = body.model_copy(update={"mode": RunMode.OFFLINE})
     options = _options(body)
-    run_id = services.projects.start_run(project_id, options, overrides=body.overrides)
-    status = services.runs.status(run_id)
+    job = await run_in_threadpool(
+        partial(services.projects.queue_run, project_id, options, overrides=body.all_overrides)
+    )
+    run_id = await _started(job, START_TIMEOUT_S)
+    status = await run_in_threadpool(services.runs.status, run_id)
     return json_response(
         {"run_id": run_id, "status": status.status, "links": _links(run_id, False)},
         status_code=202,

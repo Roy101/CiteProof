@@ -391,6 +391,7 @@ class _Pipeline:
         )
         document = parse_stage.run(ctx, parse_stage.ParseIn(ing.artifacts, ing.contents)).document
         document = normalize_stage.run(ctx, normalize_stage.NormalizeIn(document)).document
+        st.stage_findings = _merge_stage_findings(st.stage_findings, parse_stage.reflist_findings(document))
 
         if "align" in stages:
             aligned = align_stage.run(ctx, align_stage.AlignIn(document))

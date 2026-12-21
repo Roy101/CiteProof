@@ -106,7 +106,9 @@ ARG CITEPROOF_UID=10001
 # The licences of TeX Live and its packages are in /usr/local/texlive/dist/licenses; those of
 # the Python packages are in their *.dist-info folders under /opt/citeproof.
 LABEL org.opencontainers.image.title="CiteProof" \
-      org.opencontainers.image.description="Deterministic, rule-based bibliography verification and citation auditing (no AI/ML at runtime)."
+      org.opencontainers.image.url="https://citeproof.palashroy.me" \
+      org.opencontainers.image.source="https://github.com/Roy101/CiteProof" \
+      org.opencontainers.image.description="CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX and PDF references and pasted reference lists against scholarly registries and flags likely fabricated, wrong or retracted citations."
 
 # bubblewrap: the style sandbox. prlimit (util-linux) is part of the base image.
 RUN apt-get update \

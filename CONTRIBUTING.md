@@ -30,7 +30,7 @@ Read these before a larger change. Where they disagree, the earlier one wins:
    [`EVALUATION.md`](EVALUATION.md) (benchmark, metrics, release targets) and
    [`docs/STATISTICS.md`](docs/STATISTICS.md) (the metric catalogue).
 6. [`docs/research/`](docs/research/00-SUMMARY.md): background notes on registry APIs,
-   extraction, rendering, SARIF and record linkage. Start with `00-SUMMARY.md`. The owner
+   extraction, rendering, SARIF and record linkage. Start with `00-SUMMARY.md`. The design
    decisions in `REQUIREMENTS.md` section 2 override the notes: GROBID, the "claims" extra and
    everything based on machine learning are not used.
 

@@ -11,7 +11,7 @@ rules:
     message: "'${key}' has been retracted."
     conditions:
       in_list: {ref: entry.retraction_status, values: [retracted, partially_retracted]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [retraction]
     precision: very-high
@@ -24,7 +24,7 @@ rules:
     message: "An expression of concern has been published for '${key}'."
     conditions:
       in_list: {ref: entry.retraction_status, values: [expression_of_concern]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [retraction]
     precision: very-high
@@ -44,7 +44,7 @@ rules:
     conditions:
       check: {name: status.superseded_preprint, params: {}}
     correction_policy: {mode: suggest}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.1.0"
     tags: [preprints]
     precision: high
@@ -57,7 +57,7 @@ rules:
     message: "'${key}' has been withdrawn or removed by its publisher."
     conditions:
       in_list: {ref: entry.retraction_status, values: [withdrawn, removed]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [retraction]
     precision: very-high
@@ -70,7 +70,7 @@ rules:
     message: "A correction has been published for '${key}'."
     conditions:
       in_list: {ref: entry.retraction_status, values: [corrected]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [corrections]
     precision: very-high
@@ -83,7 +83,7 @@ rules:
     message: "Sources disagree about the retraction status of '${key}'."
     conditions:
       in_list: {ref: entry.retraction_status, values: [ambiguous]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [retraction]
     precision: high
@@ -107,7 +107,7 @@ rules:
       equals: {ref: evidence.best.work_kind, value: notice}
     required_evidence:
       - {source: any, fields: [work_kind]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.1.0"
     tags: [retraction, corrections]
     precision: high
@@ -120,7 +120,7 @@ rules:
     message: "'${key}' was retracted and later reinstated."
     conditions:
       in_list: {ref: entry.retraction_status, values: [reinstated]}
-    applicable_formats: [bibtex, biblatex, bbl, latex, pdf]
+    applicable_formats: [bibtex, biblatex, bbl, latex, pdf, text]
     version: "1.0.0"
     tags: [retraction]
     precision: very-high

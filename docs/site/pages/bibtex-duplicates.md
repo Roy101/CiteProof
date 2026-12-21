@@ -5,9 +5,9 @@ To find duplicate BibTeX entries, compare the entries of the `.bib` file by DOI 
 ## Steps
 
 {% if has_browser %}
-1. Open the [browser edition]({{ browser_href }}), drop the `.bib` file (and the `.tex` files that cite it) on the page and press **Check references**.
+1. Open the [browser edition]({{ browser_href }}), drop the `.bib` file (and the `.tex` files that cite it) on the page and press **Start check**.
 {% else %}
-1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop the `.bib` file (and the `.tex` files that cite it) on the page and press **Check references**.
+1. Open the browser edition on the CiteProof website (it is not part of this build of the website), drop the `.bib` file (and the `.tex` files that cite it) on the page and press **Start check**.
 {% endif %}
 2. Or, on the command line, find the duplicates and write a merged copy:
 
@@ -89,7 +89,8 @@ Yes. Required fields follow the BibTeX or the biblatex data model, with alternat
 
 | Task | Guide |
 | --- | --- |
-| Invented references that do not exist | [Check a BibTeX file for fake references](fake-references.html) |
+| Fake or hallucinated citations | [Check a paper for fake or hallucinated citations](fake-references.html) |
+| A pasted list, or one in a `.txt`, `.docx` or `.odt` file | [Check a reference list](reference-lists.html) |
 | A DOI that points to another paper, or does not exist | [Check the DOIs in a BibTeX file](check-dois.html) |
 | Retracted or withdrawn works in the reference list | [Find retracted papers in a reference list](retracted-references.html) |
 | A LaTeX paper or its PDF before submission | [Check LaTeX and PDF references before submission](latex-pdf-references.html) |

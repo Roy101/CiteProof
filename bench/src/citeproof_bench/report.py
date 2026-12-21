@@ -46,6 +46,7 @@ __all__ = [
     "gate_failures",
     "metrics_csv",
     "outcomes_csv",
+    "paste_targets",
     "register",
     "render_html",
     "render_markdown",
@@ -186,6 +187,17 @@ def _check(
         out["status"] = "reported" if values and all(v is not None for v in values) else "undefined"
         return out
     threshold = Decimal(str(check["threshold"]))
+    if check.get("empty_stratum") == "pass_reported" and "rows" in out:
+        # Pre-registered (EVALUATION.md section 2.17): a stratum with a 0 denominator has no
+        # reading to be wrong; it counts as passed and is listed, so the non-readable share of
+        # that stratum stays visible through the other targets (T-P7) and the report.
+        empty = [r["stratum"] for r in out["rows"] if not r.get("denominator") and r["value"] is None]
+        if empty:
+            out["empty_strata"] = empty
+            values = [r["value"] for r in out["rows"] if r["stratum"] not in empty]
+            if not values:
+                out["status"] = "pass"
+                return out
     # A measured stratum that fails decides the check even when another stratum is undefined.
     if any(not _compare(Decimal(str(v)), op, threshold) for v in values if v is not None):
         out["status"] = "fail"
@@ -286,12 +298,58 @@ def check_report(report: Mapping[str, Any], targets: Mapping[str, Any] | None = 
         raise ReportIntegrityError("the stored gates differ from the gates recomputed from the metrics")
 
 
+def empty_stratum_lines(target: Mapping[str, Any], metrics: Sequence[Mapping[str, Any]]) -> list[str]:
+    """The pre-registered report of an empty stratum (EVALUATION.md section 2.17): for each
+    stratum of ``target`` with no reference read ``readable``, one line with the share of that
+    stratum's references that were read ``identifier_only`` or ``unreadable`` (``unreadable_rate``
+    plus ``identifier_only_rate`` of the same suite, split and stratum)."""
+    out: list[str] = []
+    split = str(target.get("split", ""))
+    seen: set[str] = set()
+    for check in target.get("checks") or []:
+        for stratum in check.get("empty_strata") or []:
+            # one line per stratum, also when several checks of the target name it (T-P4, T-P4s)
+            if stratum in seen:
+                continue
+            seen.add(stratum)
+            shares = []
+            for name in ("unreadable_rate", "identifier_only_rate"):
+                row = next(
+                    (
+                        m
+                        for m in metrics
+                        if m.get("suite") == "P"
+                        and str(m.get("split")) == split
+                        and m.get("stratum") == stratum
+                        and m.get("metric") == name
+                    ),
+                    None,
+                )
+                if row is not None and row.get("denominator"):
+                    shares.append((int(row.get("numerator") or 0), int(row["denominator"])))
+            if shares:
+                num, den = sum(n for n, _ in shares), shares[0][1]
+                out.append(f"     empty stratum {stratum}: not read readable {num}/{den}")
+            else:
+                out.append(f"     empty stratum {stratum}: not read readable (no rows)")
+    return out
+
+
 def gate_failures(
-    report: Mapping[str, Any], level: str, targets: Mapping[str, Any] | None = None
+    report: Mapping[str, Any],
+    level: str,
+    targets: Mapping[str, Any] | None = None,
+    *,
+    baseline: Sequence[Mapping[str, Any]] | None = None,
+    corpus: Sequence[Mapping[str, Any]] | None = None,
+    manifest: Mapping[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Targets that block a gate of ``level``, always recomputed from the report's metrics
     (``release``: every gate target of the test split; ``smoke``: the smoke targets of
-    ``targets.yaml``, whose checks select the smoke split)."""
+    ``targets.yaml``, whose checks select the smoke split; ``paste``: the paste-track targets
+    on each split the report scored, T-P11 comparing the ``corpus`` metric rows (a report of
+    the corpus tracks with the new code; the report's own rows when not given) with the
+    ``baseline`` rows, and :func:`paste_completeness`)."""
     metrics = report.get("metrics")
     if not isinstance(metrics, list) or not metrics:
         raise ReportIntegrityError("the report has no metric rows")
@@ -302,7 +360,62 @@ def gate_failures(
     if level == "smoke":
         rows = smoke_targets(t, metrics)
         return [r for r in rows if not r["passed"]]
+    if level == "paste":
+        rows = paste_targets(t, metrics, baseline=baseline, corpus=corpus)
+        failures = [r for r in rows if r["level"] == "gate" and not r["passed"]]
+        return failures + paste_completeness(report, manifest)
     raise ValueError(f"unknown gate level {level!r}")
+
+
+def paste_completeness(
+    report: Mapping[str, Any], manifest: Mapping[str, Any] | None = None
+) -> list[dict[str, Any]]:
+    """The paste gate also fails when a partition failed (its references would drop out of every
+    denominator) or, with the build ``manifest``, when the scored paste documents of a split are
+    fewer than the build wrote (``counts["split.<name>"]``)."""
+    out: list[dict[str, Any]] = []
+    failed = sorted(
+        str(f) for f in report.get("failed_partitions") or [] if ".paste-" in str(f) or ".docx-" in str(f)
+    )
+    if failed:
+        out.append(
+            {
+                "checks": [],
+                "failed_partitions": failed,
+                "level": "gate",
+                "passed": False,
+                "status": "miss",
+                "target_id": "P-complete",
+                "title": f"Every paste partition replayed ({len(failed)} failed)",
+            }
+        )
+    if manifest is not None:
+        counts = manifest.get("counts") or {}
+        scored = _paste_documents(report.get("metrics") or [])
+        for split, n in sorted(scored.items()):
+            want = counts.get(f"split.{split}")
+            if want is not None and int(want) != n:
+                out.append(
+                    {
+                        "checks": [],
+                        "level": "gate",
+                        "passed": False,
+                        "split": split,
+                        "status": "miss",
+                        "target_id": "P-complete",
+                        "title": f"{n} paste documents scored, the build wrote {want}",
+                    }
+                )
+    return out
+
+
+def _paste_documents(metrics: Sequence[Mapping[str, Any]]) -> dict[str, int]:
+    """Paste documents scored per split (the denominator of ``count_exact_documents``)."""
+    out: dict[str, int] = {}
+    for m in metrics:
+        if m.get("suite") == "P" and m.get("stratum") == "all" and m.get("metric") == "count_exact_documents":
+            out[str(m["split"])] = int(m.get("denominator") or 0)
+    return out
 
 
 def smoke_targets(targets: Mapping[str, Any], metrics: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -310,6 +423,88 @@ def smoke_targets(targets: Mapping[str, Any], metrics: Sequence[Mapping[str, Any
     smoke = targets.get("smoke") or {}
     split = str(smoke.get("split", "dev"))
     return [_evaluate_target(t, metrics, split, None) for t in smoke.get("targets") or []]
+
+
+def _baseline_target(
+    t: Mapping[str, Any],
+    targets: Mapping[str, Any],
+    metrics: Sequence[Mapping[str, Any]],
+    baseline: Sequence[Mapping[str, Any]] | None,
+) -> dict[str, Any]:
+    """A target that asks the rows of other targets (``baseline_targets``) to be unchanged
+    against a baseline report: every row those targets select, on every split, must have the
+    same value, numerator and denominator in both (T-P11: the paste track changes nothing on
+    the corpus tracks)."""
+    ids = [str(x) for x in t["baseline_targets"]]
+    checks: list[dict[str, Any]] = []
+    for target in targets.get("targets") or []:
+        if target["id"] not in ids:
+            continue
+        for c in target["checks"]:
+            for split in ("dev", "validation", "test"):
+                now = _check(c, metrics, split, None)
+                if baseline is None:
+                    status = "undefined"
+                    rows_then: list[Any] = []
+                else:
+                    then = _check(c, baseline, split, None)
+                    rows_then = then.get("rows") or []
+                    if not now.get("rows") and not rows_then:
+                        continue
+                    status = "pass" if now.get("rows") == rows_then else "fail"
+                checks.append(
+                    {
+                        "baseline_rows": rows_then,
+                        "level": None,
+                        "metric": now.get("metric"),
+                        "rows": now.get("rows"),
+                        "split": split,
+                        "status": status,
+                        "stratum": now.get("stratum"),
+                        "target": target["id"],
+                    }
+                )
+    statuses = {c["status"] for c in checks}
+    if "fail" in statuses:
+        status = "miss"
+    elif not checks or "undefined" in statuses:
+        status = "not_measured"
+    else:
+        status = "pass"
+    return {
+        "checks": checks,
+        "level": t["level"],
+        "passed": status == "pass",
+        "status": status,
+        "target_id": t["id"],
+        "title": t["title"],
+    }
+
+
+def paste_targets(
+    targets: Mapping[str, Any],
+    metrics: Sequence[Mapping[str, Any]],
+    *,
+    baseline: Sequence[Mapping[str, Any]] | None = None,
+    corpus: Sequence[Mapping[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """The paste-track gate (EVALUATION.md section 2.17, ``paste`` in ``targets.yaml``): every
+    target on each split of ``paste.splits`` that the report scored (``split`` in the row; a
+    check with ``splits`` applies only to those); a target with ``baseline_targets`` (T-P11) is
+    evaluated once, ``corpus`` (else ``metrics``) against ``baseline`` (``split`` = ``all``)."""
+    paste = targets.get("paste") or {}
+    scored = {str(m["split"]) for m in metrics if m.get("suite") == "P"}
+    splits = [str(x) for x in paste.get("splits") or ["dev", "validation"]]
+    out: list[dict[str, Any]] = []
+    for t in paste.get("targets") or []:
+        if "baseline_targets" in t:
+            now = metrics if corpus is None else corpus
+            out.append({**_baseline_target(t, targets, now, baseline), "split": "all"})
+            continue
+        for split in [x for x in splits if x in scored] or splits:
+            own = {**t, "checks": [c for c in t["checks"] if split in (c.get("splits") or [split])]}
+            out.append({**_evaluate_target(own, metrics, split, None), "split": split})
+    return out
 
 
 # ============================================================================ report assembly
@@ -645,6 +840,13 @@ OUTCOME_COLUMNS: Final = (
     "diffs_correct",
     "diffs_total",
     "logical_requests",
+    # paste track only (EVALUATION.md section 2.17)
+    "style",
+    "noise",
+    "record_id",
+    "aligned",
+    "read_tier",
+    "identity_fields_high",
 )
 
 
@@ -1671,12 +1873,36 @@ def compare_reports(old: Mapping[str, Any], new: Mapping[str, Any]) -> list[dict
 
 def cmd_gate(
     report: Annotated[Path, typer.Argument(help="bench-report.json")],
-    level: Annotated[str, typer.Option("--level", help="release or smoke")] = "release",
+    level: Annotated[str, typer.Option("--level", help="release, smoke or paste")] = "release",
+    baseline: Annotated[
+        Path | None,
+        typer.Option("--baseline", help="--level paste: report of the previous release (T-P11)."),
+    ] = None,
+    corpus_report: Annotated[
+        Path | None,
+        typer.Option(
+            "--corpus-report", help="--level paste: report of the corpus tracks with this code (T-P11)."
+        ),
+    ] = None,
+    paste_build: Annotated[
+        Path | None,
+        typer.Option(
+            "--paste-build", help="--level paste: the paste build (its manifest counts the documents)."
+        ),
+    ] = None,
 ) -> None:
     """Check a report against targets.yaml; exit 1 when a gate does not pass."""
-    if level not in ("release", "smoke"):
-        typer.echo("error: --level must be release or smoke", err=True)
+    if level not in ("release", "smoke", "paste"):
+        typer.echo("error: --level must be release, smoke or paste", err=True)
         raise typer.Exit(2)
+    base_rows: list[Mapping[str, Any]] | None = None
+    if baseline is not None:
+        try:
+            base_doc = _read_json(baseline)
+        except (OSError, ValueError) as exc:
+            typer.echo(f"error: cannot read {baseline}: {type(exc).__name__}", err=True)
+            raise typer.Exit(3) from None
+        base_rows = list((base_doc or {}).get("metrics") or []) if isinstance(base_doc, dict) else None
     try:
         doc = _read_json(report)
     except (OSError, ValueError) as exc:
@@ -1685,20 +1911,40 @@ def cmd_gate(
     if not isinstance(doc, dict):
         typer.echo("error: the report is not a JSON object", err=True)
         raise typer.Exit(3)
+    corpus_rows: list[Mapping[str, Any]] | None = None
+    manifest: Mapping[str, Any] | None = None
+    try:
+        if corpus_report is not None:
+            corpus_doc = _read_json(corpus_report)
+            corpus_rows = (
+                list((corpus_doc or {}).get("metrics") or []) if isinstance(corpus_doc, dict) else None
+            )
+        if paste_build is not None:
+            manifest = _read_json(paste_build / "manifest.json")
+    except (OSError, ValueError) as exc:
+        typer.echo(f"error: cannot read an input: {type(exc).__name__}", err=True)
+        raise typer.Exit(3) from None
     targets = load_targets()
     try:
         check_report(doc, targets)
-        failures = gate_failures(doc, level, targets)
+        failures = gate_failures(
+            doc, level, targets, baseline=base_rows, corpus=corpus_rows, manifest=manifest
+        )
     except ReportIntegrityError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(3) from None
-    shown = (
-        evaluate_targets(targets, doc["metrics"])
-        if level == "release"
-        else smoke_targets(targets, doc["metrics"])
-    )
+    if level == "release":
+        shown = evaluate_targets(targets, doc["metrics"])
+    elif level == "smoke":
+        shown = smoke_targets(targets, doc["metrics"])
+    else:
+        shown = paste_targets(targets, doc["metrics"], baseline=base_rows, corpus=corpus_rows)
+        shown += paste_completeness(doc, manifest)
     for g in shown:
-        typer.echo(f"{g['target_id']:4} {g['level']:8} {g['status']}")
+        where = f" {g['split']}" if "split" in g else ""
+        typer.echo(f"{g['target_id']:4} {g['level']:8} {g['status']}{where}")
+        for line in empty_stratum_lines(g, doc["metrics"]):
+            typer.echo(line)
     if failures:
         typer.echo(
             f"gate {level}: {len(failures)} target(s) not passed: "

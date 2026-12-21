@@ -18,7 +18,7 @@ from citeproof.formats.bbl.macros import (
     strip_comments,
 )
 
-# Research note 09 section 4.3: the LaTeX -> text cases verified with pylatexenc 2.11, decoded
+# docs/research/09 section 4.3: the LaTeX -> text cases verified with pylatexenc 2.11, decoded
 # here with the full style macro table (``rendered`` profile).
 NOTE09_L2T = [
     ('G{\\"o}del', "G\u00f6del"),

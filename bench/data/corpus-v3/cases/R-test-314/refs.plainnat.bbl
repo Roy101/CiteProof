@@ -1,0 +1,207 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anwer and Zagrouba(2024)]{anwer2024f36a}
+Musaab~Osamah Anwer and Ezzeddine Zagrouba.
+\newblock The role of virtual reality technology in knowledge acquisition: A systematic review.
+\newblock In \emph{2024 IEEE 7th International Conference on Advanced Technologies, Signal and Image Processing (ATSIP)}, pages 255--260. IEEE, 2024.
+\newblock \doi{10.1109/atsip62566.2024.10638906}.
+
+\bibitem[Bara{\~n}ano et~al.(2002)Bara{\~n}ano, Rao, Ferris, and Snyder]{baranano2002jazf}
+David~E. Bara{\~n}ano, Mahil Rao, Christopher~D. Ferris, and Solomon~H. Snyder.
+\newblock Biliverdin reductase: A major physiologic cytoprotectant.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 99\penalty0 (25):\penalty0 16093--16098, 2002.
+\newblock \doi{10.1073/pnas.252626999}.
+
+\bibitem[Belle and Juba(2019)]{belle2019ojry}
+Vaishak Belle and Brendan Juba.
+\newblock Implicitly learning to reason in first-order logic.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 3376--3386, 2019.
+
+\bibitem[Beri et~al.(2014)Beri, Jain, Paul, and Raichur]{beri2014s7ud}
+A.~Beri, C.~Jain, B.~Paul, and H.~Raichur.
+\newblock Torque reversals and pulse profile of the pulsar 4u 1626-67.
+\newblock \emph{Astronomische Nachrichten}, 439\penalty0 (2):\penalty0 1944--1947, 2014.
+\newblock \doi{10.1093/mnras/stu087}.
+
+\bibitem[Bishop-Ross et~al.(2017)Bishop-Ross, Corson, and Ross]{bishopross2017xrgo}
+Rachel Bishop-Ross, Jon~M. Corson, and James~Lance Ross.
+\newblock Context-sensitive languages and g-automata.
+\newblock \emph{International Journal of Algebra and Computation}, 27\penalty0 (02):\penalty0 237--249, 2017.
+\newblock \doi{10.1142/s0218196717500102}.
+
+\bibitem[Boue et~al.(2015)Boue, Talikka, Westra, Hayes, and {Di Fabio}]{boue2015jrfu}
+S.~Boue, M.~Talikka, J.W. Westra, W.~Hayes, and A.~{Di Fabio}.
+\newblock Causal biological network database: a comprehensive platform of causal biological network models focused on the pulmonary and vascular systems.
+\newblock \emph{Database}, 2015, 2015.
+\newblock \doi{10.1093/database/bav030}.
+
+\bibitem[Buchdahl et~al.(2017)Buchdahl, Teleman, and Toma]{buchdahl2017pjlo}
+Nicholas Buchdahl, Andrei Teleman, and Matei Toma.
+\newblock On the donaldson-uhlenbeck compactification of instanton moduli spaces on class {VII} surfaces, 2017.
+
+\bibitem[Choudhary et~al.(2015)Choudhary, Macdonald, and Alfantazi]{choudhary2015xcie}
+Lokesh Choudhary, Digby~D. Macdonald, and Akram Alfantazi.
+\newblock Role of thiosulfate in the corrosion of steels: A review.
+\newblock \emph{Corrosion}, 71:\penalty0 1147--1168, 2015.
+\newblock \doi{10.5006/1709}.
+
+\bibitem[Correa et~al.(2015)Correa, Mori, Sanches, Cruz, Poiate, and Poiate]{correa2015bj5k}
+Juliana~Mattos Correa, Matsuyoshi Mori, Heloisa~Lajas Sanches, Adriana Dibo~da Cruz, Edgard Poiate, and Isis Andrea Venturini~Pola Poiate.
+\newblock Silver nanoparticles in dental biomaterials.
+\newblock \emph{International Journal of Biomaterials}, 2015:\penalty0 1--9, 2015.
+\newblock \doi{10.1155/2015/485275}.
+
+\bibitem[de~Nivelle(2001)]{denivelle2001sd5l}
+Hans de~Nivelle.
+\newblock Splitting through new proposition symbols.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 172--185. Springer Berlin Heidelberg, 2001.
+\newblock ISBN 9783540429579.
+\newblock \doi{10.1007/3-540--
+45653-8_12}.
+
+\bibitem[Dehmer et~al.(2003)Dehmer, Heneka, Sastre, Dichgans, and Schulz]{dehmer2003zkxe}
+Thomas Dehmer, Michael~T. Heneka, Magdalena Sastre, Johannes Dichgans, and J{\"o}rg~B. Schulz.
+\newblock Protection by pioglitazone in the {MPTP} model of parkinson's disease correlates with i{\ensuremath{\kappa}}b{\ensuremath{\alpha}} induction and block of nf{\ensuremath{\kappa}}b and {iNOS} activation.
+\newblock \emph{Journal of Neurochemistry}, 88\penalty0 (2):\penalty0 494--501, 2003.
+\newblock \doi{10.5334/gjgl.1064}.
+
+\bibitem[Derman et~al.(2021)Derman, Dalal, and Mannor]{derman2021hhmc}
+Esther Derman, Gal Dalal, and Shie Mannor.
+\newblock Acting in delayed environments with non-stationary markov policies.
+\newblock In \emph{9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021}, 2021.
+
+\bibitem[{Di Cintio} et~al.(2019){Di Cintio}, Iubini, Lepri, and Livi]{dicintio2019x3ds}
+P~{Di Cintio}, S~Iubini, S~Lepri, and R~Livi.
+\newblock Equilibrium time-correlation functions of the long-range interacting fermi{\textendash}pasta{\textendash}ulam model.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 52\penalty0 (27):\penalty0 274001, 2019.
+\newblock \doi{10.1088/1751-8121/ab22f7}.
+
+\bibitem[Gardair and Schall(2009)]{gardair2009tnjy}
+Thelma Lopes~Carlos Gardair and Virg{\'\i}nia~Torres Schall.
+\newblock Writing oral tradition in the baltic during the postwar.
+\newblock \emph{Ci{\^e}ncia \& Educa{\c{c}}{\~a}o (Bauru)}, 15\penalty0 (3):\penalty0 695--712, 2009.
+\newblock \doi{10.1590/s1516-73132009000300015}.
+
+\bibitem[Gast et~al.(2022)Gast, Czerny, Juffinger, Rauscher, Franza, and Gruss]{gast2022npiy}
+Stefan Gast, Roland Czerny, Jonas Juffinger, Fabian Rauscher, Simone Franza, and Daniel Gruss.
+\newblock {SnailLoad}: Exploiting remote network latency measurements without {JavaScript}.
+\newblock In \emph{2022 19th International Conference on Electrical Engineering, Computing Science and Automatic Control (CCE)}, pages 1--6, 2022.
+\newblock \doi{10.1109/cce56709.2022.9975862}.
+
+\bibitem[Jaidka et~al.(2017)Jaidka, Somani, Singh, Sheikh, Chaudhary, and Basheer]{jaidka2017f7xj}
+Shipra Jaidka, Rani Somani, Deepti~Jawa Singh, Tasneem Sheikh, Nidhi Chaudhary, and Asiya Basheer.
+\newblock Herbal combat against e. faecalis {\textendash} an in vitro study.
+\newblock \emph{Journal of Oral Biology and Craniofacial Research}, 7:\penalty0 178--181, 2017.
+\newblock \doi{10.1016/j.jobcr.2017.08.001}.
+
+\bibitem[Katzper()]{katzperndzfpj}
+M.~Katzper.
+\newblock Clinical trial factors in a pain transition state model.
+\newblock In \emph{Proceedings of the Winter Simulation Conference, 2005.}, pages 2232--2235. IEEE.
+\newblock \doi{10.1109/wsc.2005.1574511}.
+
+\bibitem[Khuchua et~al.(2018)Khuchua, Glukhov, Strauss, and Javadov]{khuchua2018sjla}
+Zaza Khuchua, Aleksandr~I. Glukhov, Arnold~W. Strauss, and Sabzali Javadov.
+\newblock Elucidating the beneficial role of {PPAR} agonists in cardiac diseases.
+\newblock \emph{International Journal of Molecular Sciences}, 19\penalty0 (11):\penalty0 3464, 2018.
+\newblock \doi{10.3390/ijms19133464}.
+
+\bibitem[Liu(2020)]{liu2020mz6z}
+Chen-Sheng~Luther Liu.
+\newblock A morpheme introducing degrees and its impact on argument structure: The taiwanese southern min u-.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.5334/gjgl.1021}.
+
+\bibitem[Magnenat-Thalmann(2006)]{magnenatthalmann2006vzwf}
+N.~Magnenat-Thalmann.
+\newblock Preface.
+\newblock \emph{The Visual Computer}, 22\penalty0 (5):\penalty0 299--299, 2006.
+\newblock \doi{10.1007/s00371-006-0007-5}.
+
+\bibitem[Makkonen and Hollanti(2024)]{makkonen2024umuy}
+Okko Makkonen and Camilla Hollanti.
+\newblock General framework for linear secure distributed matrix multiplication with byzantine servers.
+\newblock \emph{IEEE Transactions on Information Theory}, 70\penalty0 (6):\penalty0 3864--3877, 2024.
+\newblock \doi{10.1109/tit.2024.3359355}.
+
+\bibitem[Matzke and Bilyk(2018)]{matzke2018q7q3}
+Ryan~W Matzke and Dmitriy Bilyk.
+\newblock On the fejes t{\'o}th problem about the sum of angles between lines, 2018.
+
+\bibitem[Mitra and Banerjee(1971)]{mitra1971llo2}
+S.~K. Mitra and Swapna Banerjee.
+\newblock On the probability distribution of round-off errors propagated in tabular differences.
+\newblock \emph{Aust. Comput. J.}, 3\penalty0 (2):\penalty0 60--68, 1971.
+
+\bibitem[Nabhan et~al.(2018)Nabhan, Parsad, Mato, and Feinberg]{nabhan2018ebnz}
+Chadi Nabhan, Sandeep Parsad, Anthony~R. Mato, and Bruce~A. Feinberg.
+\newblock Biosimilars in oncology in the united states.
+\newblock \emph{JAMA Oncology}, 4\penalty0 (2):\penalty0 241, 2018.
+\newblock \doi{10.1001/jamaoncol.2017.2004}.
+
+\bibitem[{Ning Zhang} et~al.(2006){Ning Zhang}, Ozsu, Aboulnaga, and Ilyas]{ningzhang2006yaee}
+{Ning Zhang}, M.T. Ozsu, A.~Aboulnaga, and I.F. Ilyas.
+\newblock {XSEED}: Accurate and fast cardinality estimation for {XPath} queries.
+\newblock In \emph{22nd International Conference on Data Engineering (ICDE'06)}, pages 61--61. IEEE, 2006.
+\newblock \doi{10.1109/icde.2006.178}.
+
+\bibitem[Ohno et~al.(2007)Ohno, Sakamoto, Kurosawa, Dakeishi, Iwata, and Murata]{ohno2007xsra}
+Tomoko Ohno, Mineshi Sakamoto, Tomoko Kurosawa, Miwako Dakeishi, Toyoto Iwata, and Katsuyuki Murata.
+\newblock Total mercury levels in hair, toenail, and urine among women free from occupational exposure and their relations to renal tubular function.
+\newblock \emph{Environmental Research}, 103\penalty0 (2):\penalty0 191--197, 2007.
+\newblock \doi{10.1016/j.envres.2006.06.008}.
+
+\bibitem[Oikonomou et~al.(2020)Oikonomou, Golcher, and Alexiadou]{oikonomou2020asjr}
+Despina Oikonomou, Felix Golcher, and Artemis Alexiadou.
+\newblock Quantifier scope and information structure in greek.
+\newblock \emph{Glossa: a journal of general linguistics}, 5\penalty0 (1), 2020.
+\newblock \doi{10.29007/fn6z}.
+
+\bibitem[Schulz et~al.(2021)Schulz, Jennings, and Jenkins]{schulz2021qrbx}
+I.~Schulz, O.~H. Jennings, and F.~Jenkins.
+\newblock Writing oral tradition in colonial bengal during the interwar.
+\newblock \emph{Journal of Cognitive Neuroscience}, 17\penalty0 (2):\penalty0 741--758, 2021.
+\newblock \doi{10.1162/0898929059618297}.
+
+\bibitem[Seong and Mishra(2008)]{seong2008cu7g}
+Seok-Won Seong and Prabhat Mishra.
+\newblock Bitmask-based code compression for embedded systems.
+\newblock \emph{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}, 27\penalty0 (4):\penalty0 673--685, 2008.
+\newblock \doi{10.1109/tcad.2008.917563}.
+
+\bibitem[TALLERMAN(2009)]{tallerman2009vwhv}
+MAGGIE TALLERMAN.
+\newblock Phrase structure vs. dependency: The analysis of welsh syntactic soft mutation.
+\newblock \emph{J. Ling.}, 45\penalty0 (1):\penalty0 167--201, 2009.
+\newblock \doi{10.1017/s0022226708005550}.
+
+\bibitem[Tang and Yu(2023)]{tang2023x4s4}
+Xiaoli Tang and Han Yu.
+\newblock Multi-session budget optimization for forward auction-based federated learning, 2023.
+
+\bibitem[{Van Roekel}(2003)]{vanroekel20037acz}
+James~L. {Van Roekel}.
+\newblock Digital creativity: Techniques for digital media and the internet.
+\newblock \emph{Journal of the American Society for Information Science and Technology}, 54\penalty0 (4):\penalty0 357--358, 2003.
+\newblock \doi{10.1002/asi.10805}.
+
+\bibitem[Yang et~al.(2022)Yang, Lai, and Zhang]{yang2022yaen}
+Jianming Yang, Xiaochen Lai, and Liyong Zhang.
+\newblock Multivariate time series imputation based on residual {GRU} and {AANN}.
+\newblock In \emph{2022 The 6th International Conference on Compute and Data Analysis}, pages 49--52. ACM, 2022.
+\newblock \doi{10.1145/3523089.3523098}.
+
+\bibitem[Zhang and Cao(2025)]{zhang2025yidf}
+Ni~Zhang and Zhiguang Cao.
+\newblock Hybrid-balance {GFlowNet} for solving vehicle routing problems, 2025.
+
+\bibitem[Zhou et~al.(2024)Zhou, Gu, Chiang, Xiang, and Su]{zhou2024ei6o}
+Yuchen Zhou, Jiayuan Gu, Tung~Yen Chiang, Fanbo Xiang, and Hao Su.
+\newblock Point-{SAM} promptable 3d segmentation model for point clouds, 2024.
+
+\end{thebibliography}

@@ -1,7 +1,7 @@
 """Deterministic token alignment and ops (equal/replace/insert/delete) between expected and actual
 text; token ratio.
 
-Tokens follow research note 09 section 4.5: ``\\w+(?:[-'.]\\w+)*`` (words, numbers, page
+Tokens follow docs/research/09 section 4.5: ``\\w+(?:[-'.]\\w+)*`` (words, numbers, page
 ranges such as ``5998-6008``, DOIs' dotted parts) or a single non-space punctuation
 character.
 

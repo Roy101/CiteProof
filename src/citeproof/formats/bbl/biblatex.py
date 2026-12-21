@@ -1,6 +1,6 @@
 r"""biblatex ``.bbl`` reader (biber output, "biblatex bbl format version 3.x") -> BibRecords.
 
-biber writes the processed database, not typeset text (research note 09 section 3.1)::
+biber writes the processed database, not typeset text (docs/research/09 section 3.1)::
 
     % $ biblatex bbl format version 3.3 $
     \refsection{0}

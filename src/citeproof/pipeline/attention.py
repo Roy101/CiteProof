@@ -16,7 +16,15 @@ from dataclasses import dataclass, field
 from typing import Final
 
 from citeproof.config.models import CiteProofConfig
-from citeproof.model.enums import RetractionStatus, RunMode, Severity, UnavailableReason, Verdict
+from citeproof.model.enums import (
+    ReadTier,
+    RecordSourceFormat,
+    RetractionStatus,
+    RunMode,
+    Severity,
+    UnavailableReason,
+    Verdict,
+)
 from citeproof.model.issue import Issue, issue_sort_key
 from citeproof.model.record import BibRecord
 from citeproof.pipeline.service_impl import RunResult, diagnostic_message, evaluate_run_gate
@@ -127,6 +135,14 @@ _BLOCK_LIMIT: Final = 8
 def _display_key(record: BibRecord | None, fallback: str) -> str:
     if record is None:
         return fallback
+    if record.source_format is RecordSourceFormat.TEXT_REFERENCE:
+        # a reference of a pasted or .txt/.docx list: its first author and year, and its number
+        family = record.authors[0].family if record.authors and record.authors[0].family else None
+        year = record.issued.year if record.issued is not None else None
+        name = " ".join(str(p) for p in (family, year) if p)
+        number = (record.label or "").strip()
+        if name:
+            return f"{name} ({number})" if number else name
     return record.key or record.label or record.logical_key or record.record_id
 
 
@@ -160,11 +176,15 @@ class Coverage:
 
 
 def registry_coverage(result: RunResult) -> Coverage:
-    """References (one per publication) whose registry check did not complete, and why."""
+    """References (one per publication) whose registry check did not complete, and why. A
+    plain-text reference that could not be read is not counted: it is never looked up, and
+    CP-EXT-004 reports it."""
     res = result.outcome.result
     owner = publication_of(result)
     primaries = set(owner.values())
-    verifications = [v for v in res.verifications if v.record_id in primaries]
+    verifications = [
+        v for v in res.verifications if v.record_id in primaries and v.read_tier is not ReadTier.UNREADABLE
+    ]
     unchecked = [v for v in verifications if v.verdict in _UNCHECKED]
     providers: set[str] = set()
     reasons: set[str] = set()

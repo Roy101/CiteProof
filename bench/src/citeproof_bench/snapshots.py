@@ -59,6 +59,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Final, Protocol
 
@@ -73,7 +74,7 @@ from citeproof.model.enums import SnapshotEntryKind, UnavailableReason
 from citeproof.model.snapshot import Exchange, SnapshotEntry, SnapshotManifest
 from citeproof.providers.transport import HttpResponse
 from citeproof.snapshot.bundle import SnapshotBundle, export_bundle, read_bundle
-from citeproof_bench.gold import GoldCase, GoldReference, load_gold
+from citeproof_bench.gold import GoldCase, GoldPasteDocument, GoldReference, load_gold
 
 __all__ = [
     "DEFAULT_DEPOSIT",
@@ -114,6 +115,12 @@ DATA_DIR: Final = BENCH_ROOT / "data"
 CORPUS_ENV: Final = "CITEPROOF_BENCH_CORPUS"
 CORPUS_DIR: Final = Path(os.environ[CORPUS_ENV]) if os.environ.get(CORPUS_ENV) else DATA_DIR / "corpus"
 EXTERNAL_DIR: Final = DATA_DIR / "external" / "badalova-mayr"
+#: The paste-track build (``build --track paste --out DIR``, EVALUATION.md 2.17) whose
+#: partitions are planned beside the corpus's; unset: no paste partitions.
+PASTE_ENV: Final = "CITEPROOF_BENCH_PASTE"
+PASTE_DIR: Final = Path(os.environ[PASTE_ENV]) if os.environ.get(PASTE_ENV) else None
+#: Track families of the paste track (partition tracks ``paste-<style>[-<noise>]``, ``docx-<style>``).
+PASTE_FAMILIES: Final[tuple[str, ...]] = ("paste", "docx")
 
 #: The release deposit (outside git). ``CITEPROOF_BENCH_DEPOSIT`` overrides it.
 DEFAULT_DEPOSIT: Final = "snapshots-v1"
@@ -166,7 +173,15 @@ TRACKS: Final[tuple[str, ...]] = (
     "bbl",
     "tex",
     "pdf",
+    "paste",
+    "docx",
 )
+
+
+def paste_family(track: str) -> str | None:
+    """``paste`` or ``docx`` for a paste-track partition track, else ``None``."""
+    head = track.split("-", 1)[0]
+    return head if head in PASTE_FAMILIES else None
 
 
 # ============================================================================ partitions
@@ -213,6 +228,8 @@ class Partition:
     @property
     def priority(self) -> int:
         """Recording order: every case's primary track first, then the derived tracks."""
+        if paste_family(self.track) is not None:
+            return 4
         return {"bib": 0, "tex": 0, "bbl": 0, "bbl-plainnat": 1, "bbl-ieeetran": 2}.get(self.track, 3)
 
 
@@ -239,6 +256,7 @@ def plan_partitions(
     corpus_dir: Path = CORPUS_DIR,
     external_dir: Path | None = EXTERNAL_DIR,
     pdf_dir: Path | None = None,
+    paste_dir: Path | None = PASTE_DIR,
 ) -> tuple[Partition, ...]:
     """Every recordable partition of the corpus, sorted by (priority, partition id).
 
@@ -251,9 +269,13 @@ def plan_partitions(
     * ``S-*`` style sets: ``bbl`` (``refs.bib`` and ``actual.bbl`` against the case style;
       ``expected.bbl`` is gold and never an input).
     * ``X-*`` (Badalova & Mayr): ``bbl``, one per document.
+    * paste track (with ``paste_dir``, EVALUATION.md 2.17): one partition per built list of
+      ``<paste_dir>/gold/paste.jsonl`` whose case is in the corpus, its id the document id
+      (``R-dev-001.paste-apa7-word``, ``R-dev-001.docx-ieee``).
 
-    Input hashes come from ``gold/cases.jsonl``, the PDF deposit manifest and the suite X
-    manifest; they are checked again when a partition is copied into its run folder.
+    Input hashes come from ``gold/cases.jsonl``, the PDF deposit manifest, the suite X
+    manifest and the paste gold; they are checked again when a partition is copied into its
+    run folder.
     """
     cases = [c for c in load_gold(corpus_dir / "gold" / "cases.jsonl", "case") if isinstance(c, GoldCase)]
     pdf_hashes: dict[str, str] = {}
@@ -319,6 +341,23 @@ def plan_partitions(
                 [corpus_input(case, "refs.bib"), corpus_input(case, "actual.bbl")],
                 _style_option(case.style),
             )
+    if paste_dir is not None and (paste_dir / "gold" / "paste.jsonl").is_file():
+        by_case = {c.case_id: c for c in cases}
+        for doc in load_gold(paste_dir / "gold" / "paste.jsonl", "paste"):
+            assert isinstance(doc, GoldPasteDocument)
+            owner = by_case.get(doc.case_id)
+            if owner is None:
+                continue
+            out.append(
+                Partition(
+                    partition_id=doc.document_id,
+                    case_id=doc.case_id,
+                    suite=owner.suite,
+                    split=owner.split,
+                    track=doc.document_id.split(".", 1)[1],
+                    inputs=(InputFile(doc.file, f"paste:cases/{doc.case_id}/{doc.file}", doc.sha256),),
+                )
+            )
     if external_dir is not None and (external_dir / "MANIFEST.json").is_file():
         manifest = json.loads((external_dir / "MANIFEST.json").read_text(encoding="utf-8"))
         hashes = {o["name"]: o["sha256"] for o in manifest.get("outputs", [])}
@@ -338,11 +377,24 @@ def plan_partitions(
     return tuple(sorted(out, key=lambda p: (p.priority, p.partition_id)))
 
 
-def resolve_source(source: str, *, corpus_dir: Path, external_dir: Path, pdf_dir: Path | None) -> Path:
-    """The file behind an :class:`InputFile` source string."""
+def resolve_source(
+    source: str,
+    *,
+    corpus_dir: Path,
+    external_dir: Path,
+    pdf_dir: Path | None,
+    paste_dir: Path | None = None,
+) -> Path:
+    """The file behind an :class:`InputFile` source string (``paste:`` sources live in
+    ``paste_dir``, default ``$CITEPROOF_BENCH_PASTE``)."""
     kind, _, rel = source.partition(":")
     if kind == "corpus":
         return corpus_dir / rel
+    if kind == "paste":
+        root = paste_dir if paste_dir is not None else PASTE_DIR
+        if root is None:
+            raise FileNotFoundError(f"no paste-track folder given for {rel} (set {PASTE_ENV})")
+        return root / rel
     if kind == "external":
         return external_dir / rel
     if kind == "pdf":
@@ -357,7 +409,13 @@ class InputIntegrityError(Exception):
 
 
 def stage_inputs(
-    partition: Partition, dest: Path, *, corpus_dir: Path, external_dir: Path, pdf_dir: Path | None
+    partition: Partition,
+    dest: Path,
+    *,
+    corpus_dir: Path,
+    external_dir: Path,
+    pdf_dir: Path | None,
+    paste_dir: Path | None = None,
 ) -> list[Path]:
     """Copy the inputs of ``partition`` into ``dest`` (fresh) after checking their SHA-256."""
     if dest.exists():
@@ -365,7 +423,13 @@ def stage_inputs(
     dest.mkdir(parents=True)
     paths: list[Path] = []
     for item in partition.inputs:
-        src = resolve_source(item.source, corpus_dir=corpus_dir, external_dir=external_dir, pdf_dir=pdf_dir)
+        src = resolve_source(
+            item.source,
+            corpus_dir=corpus_dir,
+            external_dir=external_dir,
+            pdf_dir=pdf_dir,
+            paste_dir=paste_dir,
+        )
         if not src.is_file():
             raise InputIntegrityError(f"{partition.partition_id}: input {src} is missing")
         data = src.read_bytes()
@@ -1425,6 +1489,37 @@ def record_partition(
     return RecordOutcome(pid, "recorded", res.returncode, manifest["result_hash"], snapshot_id)
 
 
+#: The corpus tracks of a reference case whose recordings seed its paste-track partitions.
+SEED_TRACKS_FOR_PASTE: Final[tuple[str, ...]] = (
+    "bib",
+    "bbl-ieeetran",
+    "bbl-plainnat",
+    "pdf-ieeetran",
+    "pdf-plainnat",
+)
+
+
+def seed_partition_ids(partition: Partition) -> list[str]:
+    """The partitions of an earlier deposit whose bundles seed ``partition``: itself, and for a
+    paste-track partition also every corpus track of its case (the same works, so their DOI
+    lookups and many searches are the same requests)."""
+    ids = [partition.partition_id]
+    if paste_family(partition.track) is not None:
+        ids += [f"{partition.case_id}.{t}" for t in SEED_TRACKS_FOR_PASTE]
+    return ids
+
+
+def seed_bundles(earlier: Deposit, profile: str, partitions: Sequence[Partition]) -> list[Path]:
+    """The recorded bundles of ``earlier`` that seed ``partitions`` (each once, sorted)."""
+    found: set[Path] = set()
+    for p in partitions:
+        for pid in seed_partition_ids(p):
+            path = earlier.recorded_bundle(profile, pid)
+            if path.is_file():
+                found.add(path)
+    return sorted(found)
+
+
 def select_partitions(
     partitions: Sequence[Partition],
     profile: Profile,
@@ -1919,11 +2014,7 @@ def cmd_record(
         todo = todo[:limit]
     if seed_from is not None:
         earlier = Deposit(seed_from.resolve())
-        seeds = [
-            earlier.recorded_bundle(prof.name, p.partition_id)
-            for p in todo
-            if earlier.recorded_bundle(prof.name, p.partition_id).is_file()
-        ]
+        seeds = seed_bundles(earlier, prof.name, todo)
         seeded = seed_recording_cache(work_dir, seeds)
         typer.echo(
             f"seeded the recording cache from {len(seeds)} bundle(s) of {earlier.root.name}: "
@@ -2371,6 +2462,223 @@ def cmd_partitions(
             typer.echo(f"{p.partition_id}\t{p.suite}\t{p.split}\t{p.track}\t{p.style or '-'}\t{names}")
 
 
+# ============================================================================ dry plan
+
+#: Price of one OpenAlex list request (title search or ``filter=doi:`` batch); singletons are
+#: free (``citeproof.providers.openalex``).
+OPENALEX_LIST_USD: Final = "0.001"
+
+
+def _request_kind(provider: str, url: str) -> str:
+    """``search``, ``lookup`` or ``doi_ra``; for OpenAlex ``list`` (priced) or ``singleton``."""
+    if provider == "openalex":
+        path, _, query = url.partition("?")
+        return "list" if query and path.rstrip("/").endswith("/works") else "singleton"
+    if "doi.org/ra/" in url:
+        return "doi_ra"
+    if (
+        re.search(r"[?&](query(\.bibliographic)?|q|filter=title\.search|filter=title)=", url)
+        or "/search" in url
+    ):
+        return "search"
+    return "lookup"
+
+
+@dataclass
+class DryPlan:
+    """What an offline run of paste partitions against a seeded cache leaves unanswered."""
+
+    partitions: int = 0
+    failed: list[str] | None = None
+    #: provider -> kind -> distinct request fingerprints answered ``unavailable(offline)``.
+    missing: dict[str, dict[str, set[str]]] | None = None
+    budget_held: dict[str, set[str]] | None = None
+    seeded: dict[str, int] | None = None
+    seed_bundles: int = 0
+    by_split: Counter[str] | None = None
+    by_family: Counter[str] | None = None
+    verdicts: Counter[str] | None = None
+
+    def add_evidence(self, evidence: Mapping[str, Any]) -> None:
+        assert self.missing is not None and self.budget_held is not None
+        for ev in evidence.get("evidence") or []:
+            if ev.get("kind") != "http" or ev.get("outcome") != "unavailable":
+                continue
+            provider = str(ev.get("provider"))
+            fp = str(ev.get("request_fingerprint"))
+            reason = ev.get("unavailable_reason")
+            if reason == "offline":
+                kind = _request_kind(provider, str(ev.get("sanitized_url") or ""))
+                self.missing.setdefault(provider, {}).setdefault(kind, set()).add(fp)
+            elif reason in ("run_budget_exhausted", "budget_exhausted"):
+                self.budget_held.setdefault(provider, set()).add(fp)
+
+    def jsonable(self) -> dict[str, Any]:
+        missing = self.missing or {}
+        per = {p: {k: len(v) for k, v in sorted(kinds.items())} for p, kinds in sorted(missing.items())}
+        totals = {p: sum(v.values()) for p, v in per.items()}
+        openalex_list = per.get("openalex", {}).get("list", 0)
+        return {
+            "budget_held_requests": {p: len(v) for p, v in sorted((self.budget_held or {}).items())},
+            "failed_partitions": sorted(self.failed or []),
+            "new_requests_lower_bound": {
+                "per_provider": totals,
+                "per_kind": per,
+                "total": sum(totals.values()),
+            },
+            "openalex_cost_usd_lower_bound": str(Decimal(OPENALEX_LIST_USD) * openalex_list),
+            "openalex_list_requests": openalex_list,
+            "partitions": self.partitions,
+            "partitions_by_family": dict(sorted((self.by_family or Counter()).items())),
+            "partitions_by_split": dict(sorted((self.by_split or Counter()).items())),
+            "seed_bundles": self.seed_bundles,
+            "seeded": dict(sorted((self.seeded or {}).items())),
+            "verdicts": dict(sorted((self.verdicts or Counter()).items())),
+        }
+
+
+def dry_plan(
+    partitions: Sequence[Partition],
+    seed_from: Deposit,
+    work: Path,
+    *,
+    paste_dir: Path,
+    as_of: str,
+    binary: str,
+    jobs: int = 1,
+    echo: Callable[[str], None] = lambda _m: None,
+) -> DryPlan:
+    """Run ``partitions`` offline against a cache seeded from ``seed_from`` (no request leaves
+    the machine: ``--offline``, no credentials, and a network namespace when bubblewrap is
+    available) and collect the requests the cache cannot answer. They are a lower bound of a
+    live recording's new requests: an unanswered request also hides the requests that would
+    follow its answer (EVALUATION.md 2.17, "Recording")."""
+    if work.exists():
+        shutil.rmtree(work)
+    seeds = seed_bundles(seed_from, "public", partitions)
+    plan = DryPlan(
+        partitions=len(partitions),
+        failed=[],
+        missing={},
+        budget_held={},
+        seed_bundles=len(seeds),
+        by_split=Counter(p.split for p in partitions),
+        by_family=Counter(paste_family(p.track) or p.track for p in partitions),
+        verdicts=Counter(),
+    )
+    plan.seeded = seed_recording_cache(work, seeds)
+    store = recording_store(work)
+    bwrap = shutil.which("bwrap")
+    if bwrap is not None:
+        probe = subprocess.run(  # noqa: S603 - fixed argument vector
+            [bwrap, "--dev-bind", "/", "/", "--unshare-net", "--", "true"], capture_output=True, check=False
+        )
+        bwrap = bwrap if probe.returncode == 0 else None
+    stores = []
+    for n in range(max(1, jobs)):
+        copy = work / f"worker-{n}"
+        shutil.copytree(store, copy)
+        stores.append(copy)
+
+    def one(index: int, p: Partition) -> tuple[Partition, int, dict[str, Any] | None, dict[str, Any] | None]:
+        xdg = stores[index % len(stores)]
+        run = work / "runs" / p.partition_id
+        stage_inputs(
+            p, run / "in", corpus_dir=CORPUS_DIR, external_dir=EXTERNAL_DIR, pdf_dir=None, paste_dir=paste_dir
+        )
+        args = check_arguments(
+            p, as_of=as_of, settings=PUBLIC_TRACK_SETTINGS, run_dir=run / "in", out_dir=run / "out"
+        )
+        args.append("--offline")
+        argv = [binary, *args]
+        if bwrap is not None:
+            argv = [bwrap, "--dev-bind", "/", "/", "--unshare-net", "--", *argv]
+        env = process_env(xdg, passthrough=False)
+        proc = subprocess.run(argv, env=env, capture_output=True, text=True, check=False)  # noqa: S603
+        report = run / "out" / "report.json"
+        evidence = run / "out" / "evidence.json"
+        rep = json.loads(report.read_bytes()) if report.is_file() else None
+        ev = json.loads(evidence.read_bytes()) if evidence.is_file() else None
+        shutil.rmtree(run, ignore_errors=True)
+        return p, proc.returncode, rep, ev
+
+    ordered = list(partitions)
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+        # one partition per worker store at a time: index i runs on store i % jobs, and the pool
+        # has exactly jobs threads, so submit in waves to keep a store single-user
+        for start in range(0, len(ordered), max(1, jobs)):
+            wave = ordered[start : start + max(1, jobs)]
+            for p, code, rep, ev in pool.map(lambda t: one(*t), enumerate(wave)):
+                if code not in (0, 1) or rep is None:
+                    assert plan.failed is not None
+                    plan.failed.append(p.partition_id)
+                    echo(f"{p.partition_id}: failed (exit {code})")
+                    continue
+                if ev is not None:
+                    plan.add_evidence(ev)
+                assert plan.verdicts is not None
+                for v in (rep.get("result") or {}).get("verifications") or []:
+                    plan.verdicts[str(v.get("verdict"))] += 1
+            echo(f"dry plan: {min(start + len(wave), len(ordered))}/{len(ordered)} partitions")
+    for s in stores:
+        shutil.rmtree(s, ignore_errors=True)
+    return plan
+
+
+def cmd_dry_plan(
+    seed_from: Annotated[
+        Path, typer.Option("--seed-from", help="Earlier deposit whose bundles seed the cache.")
+    ],
+    out: Annotated[Path, typer.Option("--out", help="Summary file (JSON) to write.")],
+    paste_dir: Annotated[
+        Path | None, typer.Option("--paste", help="Paste-track build (default: $CITEPROOF_BENCH_PASTE).")
+    ] = None,
+    split: SplitOpt = None,
+    track: TrackOpt = None,
+    partition: PartOpt = None,
+    as_of: Annotated[
+        str, typer.Option("--as-of", help="Freeze date of the planned recording.")
+    ] = "2026-12-15",
+    work: Annotated[Path | None, typer.Option("--work", help="Working folder (deleted first).")] = None,
+    jobs: Annotated[int, typer.Option("--jobs", min=1, help="Parallel offline runs.")] = 1,
+    citeproof: BinOpt = None,
+) -> None:
+    """Estimate a paste-track recording offline: partitions and the requests a seeded cache
+    cannot answer, per provider (a lower bound), with the OpenAlex cost. Sends no request."""
+    root = paste_dir or PASTE_DIR
+    if root is None:
+        typer.echo(f"error: give --paste DIR or set {PASTE_ENV}", err=True)
+        raise typer.Exit(EXIT_USAGE)
+    parts = [p for p in plan_partitions(CORPUS_DIR, None, None, root) if paste_family(p.track) is not None]
+    parts = select_partitions(
+        parts,
+        PROFILES["public"],
+        splits=_split_csv(split),
+        tracks=_split_csv(track),
+        ids=_split_csv(partition),
+    )
+    work_dir = (work or out.parent / "dry-plan-work").resolve()
+    plan = dry_plan(
+        parts,
+        Deposit(seed_from.resolve()),
+        work_dir,
+        paste_dir=root.resolve(),
+        as_of=as_of,
+        binary=citeproof or default_citeproof(),
+        jobs=jobs,
+        echo=typer.echo,
+    )
+    shutil.rmtree(work_dir, ignore_errors=True)
+    doc = plan.jsonable()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    typer.echo(json.dumps(doc["new_requests_lower_bound"], sort_keys=True))
+    typer.echo(
+        f"{doc['partitions']} partitions; OpenAlex list requests {doc['openalex_list_requests']} "
+        f"(>= {doc['openalex_cost_usd_lower_bound']} USD)"
+    )
+
+
 def register(app: typer.Typer) -> None:
     """Add ``record``, ``redact``, ``derive``, ``release`` and ``partitions``."""
     app.command("record")(cmd_record)
@@ -2378,3 +2686,4 @@ def register(app: typer.Typer) -> None:
     app.command("derive")(cmd_derive)
     app.command("release")(cmd_release)
     app.command("partitions")(cmd_partitions)
+    app.command("dry-plan")(cmd_dry_plan)
