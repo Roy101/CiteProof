@@ -100,11 +100,14 @@ def test_nginx_keeps_no_visitor_data_and_shows_no_version() -> None:
     for block in blocks:
         assert _directives(block, "access_log") == ["off"], block
         assert _directives(block, "error_log") == ["/var/log/nginx/citeproof-error.log crit"], block
-    # at http level, so it also covers the catch-all blocks
-    outside = text
+        assert _directives(block, "server_tokens") == ["off"], block
+    # never at http level: many systems already set it in nginx.conf, and nginx refuses a
+    # second http-level server_tokens ("directive is duplicate")
+    outside = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
     for block in blocks:
         outside = outside.replace(block, "")
-    assert _directives(outside, "server_tokens") == ["off"]
+    assert len(_server_blocks(outside)) == 0
+    assert _directives(outside, "server_tokens") == []
 
 
 def test_nginx_answers_only_the_servers_name() -> None:
