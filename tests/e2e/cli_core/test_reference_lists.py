@@ -254,7 +254,7 @@ def test_the_summary_names_list_references_and_the_corrected_list(
         done = _replay_paste_list(tmp_path, env, monkeypatch)
     assert "Likely fabricated" in done.output, done.output
     assert "Kowalczyk 2022 (6.)" in done.output
-    assert "citeproof-out/references.corrected.txt" in done.output
+    assert str(Path("citeproof-out") / "references.corrected.txt") in done.output
     assert "(your list, with the details found to differ written in)" in done.output
 
 
