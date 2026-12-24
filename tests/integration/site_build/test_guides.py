@@ -17,7 +17,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).resolve().parents[3]
-DOMAIN = "citeproof.palashroy.me"
+DOMAIN = "citeproof.usask.ca"
 REPOSITORY = "https://github.com/Roy101/CiteProof"
 
 GUIDES = (

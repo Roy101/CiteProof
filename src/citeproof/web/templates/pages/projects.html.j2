@@ -1,15 +1,27 @@
 {#- Projects page and New check form. Context: projects (views.ProjectRow), workspace, error, hint, name,
 pasted, paste_limit, server_offline, max_upload, style_choices, chosen_style, other_style,
-offline_chosen, read_as_choices, chosen_read_as. -#}
+offline_chosen, read_as_choices, chosen_read_as; home_intro (show what CiteProof is in place of
+the empty project list: a server that serves the website, a visitor without checks), with
+home_headline, home_intro_text and home_browser (pages/_home_intro.html.j2). -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_forms.html.j2" as forms %}
 
 {% block page %}
-<div class="page-grid{% if not projects %} single{% endif %}">
+<div class="page-grid{% if not projects and not home_intro %} single{% endif %}">
 <section class="section new-check" aria-labelledby="new-check-title">
 <h1 id="new-check-title">New check</h1>
+{% if projects or workspace is none %}
 <p class="section-intro">Paste a reference list or add the paper's files, then start the check.</p>
+{% else %}
+{#- a first visit: the three steps, and where to read more -#}
+<ol class="how-steps" aria-label="How to use CiteProof">
+<li>Paste a reference list or add the paper's files.</li>
+<li>Press <strong>Start check</strong>{% if not server_offline %}: the references are looked up in public registries{% endif %}.</li>
+<li>Review the verdicts and corrections, then download the report.</li>
+</ol>
+<p class="help how-more"><a href="/about">How CiteProof works</a></p>
+{% endif %}
 {{ forms.error_box(error, hint) }}
 {% if workspace is none %}
 <p class="empty">This server has no folder for new projects. Start it with <span class="mono">citeproof serve --workspace DIR</span>, or add files to one of the projects below.</p>
@@ -29,6 +41,9 @@ offline_chosen, read_as_choices, chosen_read_as. -#}
 </form>
 {% endif %}
 </section>
+{% if home_intro %}
+{% include "pages/_home_intro.html.j2" %}
+{% else %}
 <section class="section" aria-labelledby="projects-title">
 <div class="section-head">
 <h2 id="projects-title">Recent projects</h2>
@@ -62,5 +77,6 @@ offline_chosen, read_as_choices, chosen_read_as. -#}
 {% endif %}
 {% endif %}
 </section>
+{% endif %}
 </div>
 {% endblock %}

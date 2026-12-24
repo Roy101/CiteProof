@@ -3,7 +3,17 @@
 # machine (deploy/README.md).
 #
 #   sudo sh deploy/docker-run.sh                       # citeproof.usask.ca, image of this release
-#   sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.0 sh deploy/docker-run.sh   # a given tag
+#   sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.1 sh deploy/docker-run.sh   # a given tag
+#
+# To roll back to an earlier release, check out that release's tag and run its own copy of this
+# script (deploy/README.md, "Updating").
+#
+# The only argument is the public host name (default citeproof.usask.ca), never a version: the
+# version is the image above. The release image also carries the public website (guides,
+# accuracy, privacy, the browser edition, robots.txt and sitemap.xml), which the server answers
+# at the same addresses beside the checker (CITEPROOF_SITE_DIR, the environment form of
+# --site-dir: an older image without that option ignores the variable and still starts), so
+# this one command updates both.
 #
 # The container listens on 127.0.0.1:8000 only; nginx (deploy/nginx/citeproof.conf) is the
 # way in. Every browser gets a private workspace, deleted about 2 hours after its last visit
@@ -16,7 +26,7 @@
 # by root only (deploy/citeproof.env.example); they are never on the command line.
 #
 # Environment (optional):
-#   CITEPROOF_IMAGE   image to run (default: ghcr.io/roy101/citeproof:0.2.0)
+#   CITEPROOF_IMAGE   image to run (default: ghcr.io/roy101/citeproof:0.2.1)
 #   DATA_DIR          folder for the data (default /srv/citeproof); keep it out of backups
 #   SESSION_HOURS     hours a private workspace lasts after its last visit (default 2)
 #   CHECKS_PER_ADDRESS  checks one network address may have waiting or running (default 10;
@@ -28,7 +38,15 @@
 set -eu
 
 name="${1:-citeproof.usask.ca}"
-image="${CITEPROOF_IMAGE:-ghcr.io/roy101/citeproof:0.2.0}"
+case "$name" in
+    v[0-9]* | [0-9]*)
+        echo "error: '$name' looks like a version, but the only argument is the public host name." >&2
+        echo "       To update, check out the release tag and run this script with no argument:" >&2
+        echo "         git fetch --tags --force origin && git checkout v<version> && sudo sh deploy/docker-run.sh" >&2
+        exit 2
+        ;;
+esac
+image="${CITEPROOF_IMAGE:-ghcr.io/roy101/citeproof:0.2.1}"
 data="${DATA_DIR:-/srv/citeproof}"
 hours="${SESSION_HOURS:-2}"
 per_address="${CHECKS_PER_ADDRESS:-10}"
@@ -71,6 +89,7 @@ docker run -d \
     --pids-limit 256 \
     --stop-timeout 30 \
     --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+    -e CITEPROOF_SITE_DIR=/opt/citeproof-site \
     $secrets $sandbox \
     "$image" \
     citeproof serve --host 0.0.0.0 --port 8000 \
@@ -102,3 +121,9 @@ until curl -fsS "http://127.0.0.1:${port}/api/v1/health" >/dev/null 2>&1; do
     sleep 2
 done
 echo "CiteProof $image is running on 127.0.0.1:${port} for https://${name}/"
+# the public website comes with the release image; an image built without it serves the
+# checker only
+if ! curl -fsS -o /dev/null -H "Host: ${name}" "http://127.0.0.1:${port}/robots.txt" 2>/dev/null; then
+    echo "warning: this image serves no website (guides, robots.txt, sitemap.xml): only the checker" >&2
+    echo "         answers. Use a release image (ghcr.io/roy101/citeproof:<version>); see 'docker logs citeproof'." >&2
+fi

@@ -26,7 +26,7 @@ import pytest
 pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).resolve().parents[3]
-DOMAIN = "citeproof.palashroy.me"
+DOMAIN = "citeproof.usask.ca"
 
 
 def _meta(page: str, name: str) -> list[str]:

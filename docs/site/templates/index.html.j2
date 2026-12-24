@@ -8,8 +8,8 @@ them the run overview of a real check and a short reference table. -#}
 <div class="home">
 <div class="page-grid">
 <section class="section new-check" aria-labelledby="intro-title">
-<h1 id="intro-title">Are your references real?</h1>
-<p class="section-intro">CiteProof checks every scholarly reference in your paper against Crossref, OpenAlex, DBLP, DataCite, PubMed and arXiv, with fixed rules and no AI. <a href="accuracy.html">How often it is right</a>.</p>
+<h1 id="intro-title">{{ home_headline }}</h1>
+<p class="section-intro">{{ home_intro }} <a href="accuracy.html">How often it is right</a>.</p>
 {% if has_browser %}
 <form id="paste-form" class="paste-form" action="{{ browser_href }}" method="get">
 <div class="field">

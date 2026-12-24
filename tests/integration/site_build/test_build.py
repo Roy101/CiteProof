@@ -180,7 +180,7 @@ def test_settings_precedence(site: ModuleType, tmp_path: Path) -> None:
     )
     assert (s.domain, s.repository.url) == ("cli.example.org", "https://github.com/from/cli")
     s = site.resolve_settings(domain=None, repository=None, browser=None, environ={}, root=tmp_path)
-    assert s.domain == site.DEFAULT_DOMAIN == "citeproof.palashroy.me"
+    assert s.domain == site.DEFAULT_DOMAIN == "citeproof.usask.ca"
     assert s.repository.url == "https://github.com/from/pyproject"
     # an empty variable (an unset repository variable in the workflow) keeps the default
     s = site.resolve_settings(

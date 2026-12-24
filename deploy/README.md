@@ -14,6 +14,15 @@ another name, replace `citeproof.usask.ca` in `nginx/citeproof.conf` and in the 
 | `citeproof.env.example` | Template of the root-only file with the contact email and API keys. |
 | `cron/citeproof-cleanup` | Hourly cleanup of expired workspaces (a backup for the server's own cleanup). |
 
+**One server, the whole public site.** The release image carries the public website as well:
+the guides, the accuracy, privacy and FAQ pages, the rule reference, the browser edition,
+`robots.txt` and `sitemap.xml`. `docker-run.sh` serves them beside the checker
+(`CITEPROOF_SITE_DIR=/opt/citeproof-site`, the environment form of `citeproof serve --site-dir`), at the same addresses they had on the
+former GitHub Pages site (`/guides.html`, `/accuracy.html`, `/browser/` and so on). The
+checker stays at `/`, and `/about` is the hub. Updating the image updates both; nothing else
+is copied to the VM. The website's pages set no cookies and count nothing. The usage numbers
+on `/usage.html` are those of the day the image was built (the page shows that date).
+
 **What visitors get.** No sign-in. Each browser gets a private workspace that nobody else can
 open. It is deleted about 2 hours after its last visit (within a few minutes), and at once
 with **Delete my checks now** at the foot of every page, which also stops the visitor's
@@ -63,7 +72,7 @@ change `--checks-per-address` in the systemd unit); 30 is the largest value.
 - The deploy files of the release on the VM:
 
 ```bash
-git clone --depth 1 --branch v0.2.0 https://github.com/Roy101/CiteProof.git ~/citeproof
+git clone --depth 1 --branch v0.2.1 https://github.com/Roy101/CiteProof.git ~/citeproof
 cd ~/citeproof
 ```
 
@@ -120,7 +129,7 @@ sudo sh deploy/docker-run.sh
 ```
 
 The script makes `/srv/citeproof` (owned by user id 10001, the user inside the image, readable
-by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.0`, starts the
+by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.1`, starts the
 container on `127.0.0.1:8000` with 3 GB of memory, 2 processors and rotated logs, writes the
 cleanup job and waits until the server answers. It restarts with the machine.
 `SESSION_HOURS=6`, `MEMORY=6g` or `CPUS=4` before `sh` change those settings.
@@ -129,7 +138,7 @@ cleanup job and waits until the server answers. It restarts with the machine.
 the first `docker pull` on the VM fails with `denied` until you change it once: on GitHub,
 open your profile > Packages > citeproof > Package settings > Change visibility > Public. Then
 check from any machine without logging in: `docker logout ghcr.io; docker pull
-ghcr.io/roy101/citeproof:0.2.0`.
+ghcr.io/roy101/citeproof:0.2.1`.
 
 The style engines (bibtex, pandoc) then run with resource limits only. For the bubblewrap
 sandbox add `SANDBOX=1` (it loosens Docker's own confinement so that bubblewrap can start; see
@@ -159,16 +168,68 @@ whether engines are available; versions and the sandbox level are shown on `127.
 
 Open https://citeproof.usask.ca/ in a browser, paste the sample list and run a check.
 
-## 7. Update, roll back, restart
+## 7. Updating
+
+One command updates the checker and the website together. Take the release's files (this
+folder) and start the image of that release; `docker-run.sh` names the release's image
+itself, and its only argument is the host name, never a version:
 
 ```bash
-sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.1 sh deploy/docker-run.sh   # update
-sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.0 sh deploy/docker-run.sh   # roll back
-docker restart citeproof                                                          # restart
+cd ~/citeproof
+git fetch --depth 1 origin tag v0.2.1
+git -c advice.detachedHead=false checkout v0.2.1
+sudo sh deploy/docker-run.sh
 ```
 
+It prints a warning if the image serves no website (an image built without it serves only
+the checker). The server process answers the website too, so while the container restarts (a
+few seconds, longer if a check is running and has to stop) the website pages, `robots.txt` and
+`sitemap.xml` answer with nginx's "restarting" page as well; search engines retry such
+answers later. Check the result:
+
+```bash
+curl -sI https://citeproof.usask.ca/guides.html | head -n 1     # HTTP/1.1 200 OK
+curl -s https://citeproof.usask.ca/robots.txt | tail -n 1        # Sitemap: https://citeproof.usask.ca/sitemap.xml
+```
+
+If `deploy/nginx/citeproof.conf` changed in the release (the release notes say so), install
+it once, as in step 3:
+
+```bash
+sudo cp deploy/nginx/citeproof.conf /etc/nginx/sites-available/citeproof
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+The change of 0.2.1 only adds file types to `gzip_types` (the website's files are then sent
+compressed); it is optional, and the website works without it. If you use a university
+certificate and changed `ssl_certificate` and `ssl_certificate_key` in your copy of
+`nginx/citeproof.conf`, `git checkout` refuses while that change is there: run
+`git stash` first, and after the copy above put your two certificate paths back into
+`/etc/nginx/sites-available/citeproof` before `nginx -t`.
+
+Roll back to an earlier release the same way, with its tag: its own `docker-run.sh` names its
+own image and passes only the options that release knows.
+
+```bash
+cd ~/citeproof
+git fetch --depth 1 origin tag v0.2.0
+git -c advice.detachedHead=false checkout v0.2.0
+sudo sh deploy/docker-run.sh            # roll back to 0.2.0 (it has no website: checker only)
+docker restart citeproof                # or just restart the running one
+```
+
+Optional, for search engines: put the codes of the Google Search Console and Bing Webmaster
+Tools verification tags into `/etc/citeproof/citeproof.env`
+(`CITEPROOF_GOOGLE_SITE_VERIFICATION=`, `CITEPROOF_BING_SITE_VERIFICATION=`) and run
+`sudo sh deploy/docker-run.sh` again; the server writes them on its home page.
+
 Without Docker: `sudo /opt/citeproof/bin/pip install "citeproof[api]==0.2.1"` then
-`sudo systemctl restart citeproof` (roll back with the old version number).
+`sudo systemctl restart citeproof` (roll back with the old version number). The Python
+package does not carry the website: without Docker the server answers the checker only.
+
+Update only to a version whose GitHub release is published, not a draft: the page About
+CiteProof (`/about`) links to the desktop files and `SHA256SUMS` of the running version, and
+those links do not work until the release is published.
 
 A stop takes a few seconds: the server stops the running check and records it as stopped,
 drops the waiting ones and exits. Visitors keep their workspaces and open forms (the keys are

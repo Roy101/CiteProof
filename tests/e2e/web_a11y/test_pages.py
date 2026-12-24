@@ -77,6 +77,7 @@ OTHER_PAGES: dict[str, str] = {
     "not-found-run": "/runs/no-such-run-1",
     "not-found-rule": "/rules/CP-XYZ-999",
     "not-found-project": "/projects/no-such-project",
+    "about": "/about",
 }
 
 

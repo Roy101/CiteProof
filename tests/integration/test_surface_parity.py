@@ -365,7 +365,9 @@ def test_the_reference_list_input_is_named_on_every_site_surface() -> None:
     assert "or a reference list in any style, pasted or as a <code>.txt</code>" in home  # "Reads"
     build = (ROOT / "scripts/build_site.py").read_text(encoding="utf-8")
     assert build.count("LIST_INPUT") >= 3  # import, featureList, llms.txt
-    assert "BibTeX, LaTeX, PDF and pasted reference lists" in build  # home meta description
+    # home meta description, shared by the static home page and the server's home page
+    assert "BibTeX, LaTeX, PDF and pasted reference lists" in branding.HOME_DESCRIPTION
+    assert "HOME_TITLE, HOME_DESCRIPTION)" in build
     browser = (ROOT / "site/browser/index.html").read_text(encoding="utf-8")
     meta = re.search(r'<meta name="description" content="([^"]*)">', browser)
     assert meta is not None and "pasted" in meta.group(1)

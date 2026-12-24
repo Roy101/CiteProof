@@ -142,7 +142,7 @@ REFERENCE_HOSTS: frozenset[str] = frozenset(
     {
         "a9.com",
         "arxiv.org",
-        "citeproof.palashroy.me",
+        "citeproof.palashroy.me",  # the former address (the redirect layout of build_site.py)
         "docs.oasis-open.org",
         "dx.doi.org",
         "fonts.gstatic.com",
@@ -170,6 +170,7 @@ REFERENCE_HOSTS: frozenset[str] = frozenset(
         "palashroy.me",
         "srlab.usask.ca",
         "ise.usask.ca",
+        "pypi.org",  # the package page linked from the About page, never requested
         # local addresses and placeholders
         "127.0.0.1",
         "localhost",

@@ -37,7 +37,7 @@ visit_country_count, counting, repository, fmt (number formatter).
 {% call m.page_head("Usage numbers", "", root, current) %}
 <p class="lead">How much CiteProof is used, as far as it can be counted honestly.
 {% if usage_day %}
-These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
+These numbers were read on {{ usage_day }} (UTC){% if server %}, when this release of CiteProof was built; they are read again for the next release{% else %} and are refreshed once a day{% endif %}.
 {% else %}
 No numbers were read when this copy of the website was built.
 {% endif %}

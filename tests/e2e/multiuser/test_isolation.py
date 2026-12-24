@@ -430,6 +430,14 @@ def test_sign_in_is_required(server: Server) -> None:
     assert anonymous.get(f"{API}/projects", headers={"Authorization": "Bearer nope"}).status_code == 401
     assert anonymous.get(f"{API}/health").status_code == 200
     assert anonymous.get("/login").status_code == 200
+    # the About page is for everyone, before signing in too; nothing else opens with it
+    about = anonymous.get("/about", follow_redirects=False)
+    assert about.status_code == 200 and "<h1>About CiteProof</h1>" in about.text
+    assert "Each person signs in with their own access code" in about.text
+    # removing an account keeps its projects on disk (citeproof users remove), and the page says so
+    assert "Removing an account does not delete its checks." in about.text
+    assert "removes your account" not in about.text
+    assert anonymous.get("/about/x", follow_redirects=False).status_code == 303
     wrong = anonymous.post(
         "/login",
         data={"csrf_token": Person(anonymous).csrf("/login"), "token": "not-a-code", "next": "/"},

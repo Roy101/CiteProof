@@ -61,13 +61,13 @@ def _browser_dir(tmp: Path) -> Path:
 @pytest.fixture(scope="module")
 def counting_off(site: ModuleType, tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     browser = _browser_dir(tmp_path_factory.mktemp("off"))
-    return dict(site.bundle_files(site.Settings(domain="citeproof.palashroy.me", browser_dir=browser)))
+    return dict(site.bundle_files(site.Settings(domain="citeproof.usask.ca", browser_dir=browser)))
 
 
 @pytest.fixture(scope="module")
 def counting_on(site: ModuleType, tmp_path_factory: pytest.TempPathFactory) -> dict[str, bytes]:
     browser = _browser_dir(tmp_path_factory.mktemp("on"))
-    settings = site.Settings(domain="citeproof.palashroy.me", browser_dir=browser, goatcounter=CODE)
+    settings = site.Settings(domain="citeproof.usask.ca", browser_dir=browser, goatcounter=CODE)
     return dict(site.bundle_files(settings))
 
 
@@ -132,10 +132,7 @@ def test_with_the_setting_every_page_loads_the_own_counting_script(
             assert f"img-src 'self' {HOST};" in csp, name
             assert "connect-src" not in csp, name
     page404 = counting_on["404.html"].decode()
-    assert (
-        f'<script src="https://citeproof.palashroy.me/assets/count.js" data-endpoint="{HOST}/count"'
-        in page404
-    )
+    assert f'<script src="https://citeproof.usask.ca/assets/count.js" data-endpoint="{HOST}/count"' in page404
 
 
 def test_with_the_setting_the_pages_say_what_is_counted(counting_on: dict[str, bytes]) -> None:

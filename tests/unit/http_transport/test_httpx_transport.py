@@ -47,8 +47,8 @@ def _transport(clock: FakeClock, **kw: object) -> HttpxTransport:
 
 
 def test_user_agent_has_version_and_project_url_and_no_email() -> None:
-    assert f"CiteProof/{__version__} (+https://citeproof.palashroy.me/)" == USER_AGENT
-    assert user_agent("0.1") == "CiteProof/0.1 (+https://citeproof.palashroy.me/)"
+    assert f"CiteProof/{__version__} (+https://citeproof.usask.ca/)" == USER_AGENT
+    assert user_agent("0.1") == "CiteProof/0.1 (+https://citeproof.usask.ca/)"
     with pytest.raises(ValueError, match="email"):
         HttpxTransport(clock=FakeClock(T0), user_agent=f"CiteProof/1 ({EMAIL})")
 

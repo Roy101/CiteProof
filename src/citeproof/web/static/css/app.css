@@ -889,6 +889,207 @@ form[data-rule-config] {
   margin-bottom: 0;
 }
 
+/* ---------------------------------------------------------------- about page */
+/* a contents column beside the text on wide screens; one column below 960px */
+.about {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 0 48px;
+  align-items: start;
+}
+
+.about-title .lead {
+  max-width: 80ch;
+  font-size: var(--text-md);
+}
+
+.about-contents {
+  position: sticky;
+  top: 16px;
+  padding-top: 12px;
+  border-top: var(--rule-strong) solid var(--ink);
+  font-size: var(--text-sm);
+}
+
+.about-contents-title {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.about-contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-contents li {
+  padding: 3px 0;
+}
+
+.about-contents a {
+  color: var(--ink);
+}
+
+.about-contents a:hover {
+  color: var(--accent);
+}
+
+.about-body {
+  min-width: 0;
+  max-width: 1040px;
+}
+
+.about-body > .section > p,
+.about-list,
+.about-steps {
+  max-width: 80ch;
+}
+
+.about-list,
+.about-steps {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+
+.about-list li,
+.about-steps li {
+  margin: 0 0 6px;
+}
+
+.about-table td.about-files,
+.about-table th[scope="row"] {
+  white-space: nowrap;
+}
+
+/* the four editions one below the other, so each command keeps its line */
+.about-editions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.about-editions .panel {
+  margin: 0;
+}
+
+/* a command keeps its line: it scrolls sideways rather than breaking inside a word */
+.about-editions pre {
+  margin: 0 0 8px;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.about-editions .help {
+  margin-bottom: 0;
+}
+
+.downloads dd a {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 960px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-contents {
+    position: static;
+    margin-bottom: 32px;
+  }
+
+  .about-contents ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .about-table td.about-files,
+  .about-table th[scope="row"] {
+    white-space: normal;
+  }
+}
+
+/* on a phone each term sits above its text */
+@media (max-width: 520px) {
+  .about-body dl.facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-body dl.facts dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* the inputs table: one block per input, its notes at full width */
+  .about-table thead {
+    display: none;
+  }
+
+  .about-table,
+  .about-table tbody,
+  .about-table tr,
+  .about-table th,
+  .about-table td {
+    display: block;
+    height: auto;
+  }
+
+  .about-table tr {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .table-wrap .about-table > tbody > tr > th:first-child,
+  .about-table > tbody > tr > th,
+  .about-table > tbody > tr > td {
+    position: static;
+    width: auto;
+    min-width: 0;
+    border: 0;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .about-table > tbody > tr > th {
+    padding-top: 10px;
+    font-weight: 600;
+  }
+
+  .about-table > tbody > tr > td:last-child {
+    padding-bottom: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------- first visit: how to use */
+.how-steps {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--slate);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  counter-reset: how-step;
+}
+
+.how-steps li {
+  counter-increment: how-step;
+}
+
+.how-steps li::before {
+  content: counter(how-step) ". ";
+  font-weight: 700;
+  color: var(--ink);
+}
+
+p.how-more {
+  margin: 6px 0 16px;
+  font-size: var(--text-sm);
+}
+
 /* ---------------------------------------------------------------- deleting a workspace */
 /* a heading with a quiet action at its right edge */
 .section-head {

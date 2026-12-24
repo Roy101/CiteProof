@@ -160,7 +160,7 @@ citeproof serve
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof --help` lists every command.
 
-In version 0.2.0 a pasted reference list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago author-date is checked in full, with or without a DOI; a list read as any other style is checked by DOI only. A reference that cannot be read reliably is never accused or changed, and one that cannot be read at all is listed as not checked. A `.bib` file, LaTeX source or PDF is checked in full in every style. See [Check a reference list](reference-lists.html) and [How accurate is CiteProof?](accuracy.html).
+In versions 0.2.0 and 0.2.1 a pasted reference list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago author-date is checked in full, with or without a DOI; a list read as any other style is checked by DOI only. A reference that cannot be read reliably is never accused or changed, and one that cannot be read at all is listed as not checked. A `.bib` file, LaTeX source or PDF is checked in full in every style. See [Check a reference list](reference-lists.html) and [How accurate is CiteProof?](accuracy.html).
 
 What to look for in the report, task by task: [a pasted reference list](reference-lists.html), [fake or hallucinated citations](fake-references.html), [DOIs](check-dois.html), [retracted papers](retracted-references.html), [a LaTeX paper or its PDF before submission](latex-pdf-references.html), and [duplicate or incomplete entries](bibtex-duplicates.html).
 

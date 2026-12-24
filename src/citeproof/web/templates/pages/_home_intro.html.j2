@@ -1,0 +1,16 @@
+{#- What CiteProof is, beside the New check form, on a server that serves the public website
+(its home page is the checker there) for a visitor who has no checks yet: crawlers read it
+as the site's landing text. Context: home_headline, home_intro_text (citeproof.branding,
+shared with a static build of the website), home_browser (the website has the browser
+edition), server_offline. Every link is a page of the website on this server. -#}
+<section class="section home-intro" aria-labelledby="home-intro-title">
+<h2 id="home-intro-title">{{ home_headline }}</h2>
+<p class="section-intro">{{ home_intro_text }} <a href="/accuracy.html">How often it is right</a>.</p>
+<dl class="facts">
+<dt>Finds</dt><dd>Wrong or missing details, <a href="/check-dois.html">DOIs that point to another paper</a>, <a href="/retracted-references.html">retracted works</a>, <a href="/bibtex-duplicates.html">duplicates</a> and <a href="/fake-references.html">references that may be fabricated</a>, each with the registry records behind it.</dd>
+<dt>Reads</dt><dd>A <a href="/reference-lists.html">reference list</a> in any style, a <span class="mono">.bib</span> file, a LaTeX paper (<span class="mono">.tex .aux .bcf .bbl</span>) or its PDF.</dd>
+<dt>Method</dt><dd>Fixed, documented <a href="/rules.html">rules</a>, no machine learning. A reference no registry knows is reported as unverified, never as fake on that alone.</dd>
+<dt>Your data</dt><dd>{% if server_offline %}This server never contacts a registry.{% else %}Only a DOI, or a title with author surnames and a year, goes to a registry.{% endif %} <a href="/about#privacy">What this server keeps</a> · <a href="/privacy.html">Privacy</a></dd>
+<dt>Elsewhere</dt><dd>{% if home_browser %}<a href="/browser/">Browser edition</a> (nothing uploaded) · {% endif %}<a href="/about#download">Desktop app, Docker, pip</a> · <a href="/guides.html">Guides</a></dd>
+</dl>
+</section>

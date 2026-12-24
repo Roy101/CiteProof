@@ -5,14 +5,15 @@ and PDF references and pasted reference lists against scholarly registries and f
 fabricated, wrong or retracted citations.** Check every reference in your paper before you submit it. No AI, and your
 manuscript is never sent to a registry.
 
-Website and browser edition: <https://citeproof.palashroy.me> ·
+Check references online, guides and browser edition: <https://citeproof.usask.ca> ·
+Desktop app downloads: <https://github.com/Roy101/CiteProof/releases> ·
 Python package: <https://pypi.org/project/citeproof/> ·
 Container image: `ghcr.io/roy101/citeproof`
 
 CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`),
 the PDF of your paper, or a reference list you paste or give as `.txt`, `.docx` or `.odt`
 (APA, MLA, IEEE, Harvard, Vancouver, Chicago and others; Harvard and Chicago author-date are
-checked in full, other styles by DOI only in 0.2.0), and checks each reference against Crossref,
+checked in full, other styles by DOI only in 0.2.0 and 0.2.1), and checks each reference against Crossref,
 DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction
 Watch. It tells you:
 
@@ -70,7 +71,8 @@ interface (desktop app, Docker or `citeproof serve`).
 ### 2. Desktop app: download and double-click
 
 Download the CiteProof file for your system (Windows, macOS on Apple silicon or Intel, or
-Linux) from the **Releases** page of this repository and unzip it. It starts CiteProof on your
+Linux) from the [Releases page](https://github.com/Roy101/CiteProof/releases) of this
+repository and unzip it. It starts CiteProof on your
 own computer and opens it in your default web browser. No Python or other software is needed,
 and CiteProof keeps running on your computer only, until you close its window. The
 `QUICKSTART.txt` file in the folder says the same in more detail.
@@ -136,7 +138,7 @@ one up. The web interface, the desktop app and the browser edition have a **Past
 tab with a *Paste your reference list* box for the same lists (by default up to 500 references or 200,000
 characters).
 
-In version 0.2.0 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago
+In versions 0.2.0 and 0.2.1 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago
 author-date is checked in full, with or without a DOI: each reference is read into its authors,
 title, year, venue and DOI and looked up like a `.bib` entry. A list read as any other style is
 checked by DOI only: on the held-out test (EVALUATION.md, section 13.30) only these two of ten
@@ -226,14 +228,14 @@ project's own settings live in `citeproof.toml` next to the paper, and its state
 
 Step-by-step guides on the website, one per task:
 
-- [Check a reference list](https://citeproof.palashroy.me/reference-lists.html): pasted, or as
+- [Check a reference list](https://citeproof.usask.ca/reference-lists.html): pasted, or as
   `.txt`, `.docx` or `.odt`, in APA, MLA, IEEE, Harvard, Vancouver, Chicago, ACM, Springer or Elsevier style
-- [How to check a paper for fake or hallucinated citations](https://citeproof.palashroy.me/fake-references.html)
-- [How to check the DOIs in a BibTeX file](https://citeproof.palashroy.me/check-dois.html)
-- [How to find retracted papers in your reference list](https://citeproof.palashroy.me/retracted-references.html)
-- [How to check LaTeX and PDF references before submission](https://citeproof.palashroy.me/latex-pdf-references.html)
-- [How to find duplicate and incomplete BibTeX entries](https://citeproof.palashroy.me/bibtex-duplicates.html)
-- [How accurate is CiteProof?](https://citeproof.palashroy.me/accuracy.html): the held-out test
+- [How to check a paper for fake or hallucinated citations](https://citeproof.usask.ca/fake-references.html)
+- [How to check the DOIs in a BibTeX file](https://citeproof.usask.ca/check-dois.html)
+- [How to find retracted papers in your reference list](https://citeproof.usask.ca/retracted-references.html)
+- [How to check LaTeX and PDF references before submission](https://citeproof.usask.ca/latex-pdf-references.html)
+- [How to find duplicate and incomplete BibTeX entries](https://citeproof.usask.ca/bibtex-duplicates.html)
+- [How accurate is CiteProof?](https://citeproof.usask.ca/accuracy.html): the held-out test
   results, with the details in [EVALUATION.md](EVALUATION.md#fresh-held-out-test-split-benchmark-v2-scored-once).
 
 ## Documentation

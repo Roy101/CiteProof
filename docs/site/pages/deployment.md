@@ -1,6 +1,6 @@
 # Hosting the website
 
-This website and the browser edition are one folder of static files. There is no server-side code, and every link between pages is relative, so the same folder works at `https://<user>.github.io/<repository>/`, at the root of a custom domain, and on any other static web host. When you publish it for the first time, the checklist in `docs/publishing.md` of the source code lists the steps for the domain, search engines and listings.
+This website and the browser edition are one folder of static files. There is no server-side code, and every link between pages is relative, so the same folder works at `https://<user>.github.io/<repository>/`, at the root of a custom domain, and on any other static web host. {% if server %}Here it is served by the CiteProof server itself, beside the checker on the [home page](./) (see [The website on a CiteProof server](#the-website-on-a-citeproof-server)).{% endif %} When you publish it for the first time, the checklist in `docs/publishing.md` of the source code lists the steps for the domain, search engines and listings.
 
 ## Building the site
 
@@ -11,7 +11,8 @@ uv run python scripts/build_site.py --out build/site
 
 These settings change the build. A command-line option wins over the environment variable.
 
-- **Domain:** `--domain citeproof.example.org` or `SITE_DOMAIN`; by default `citeproof.palashroy.me`, the home of the official site. A `CNAME` file holding the domain is written at the root of the site, and the domain makes the absolute addresses search engines and link previews need: canonical links, Open Graph tags, `sitemap.xml` and the sitemap line of `robots.txt`. If you host your own copy, set your own domain; `--domain none` (or `SITE_DOMAIN=none`) builds a site without a domain for `https://<user>.github.io/<repository>/`, with no `CNAME`, no sitemap and no absolute addresses. The page for a missing address (`404.html`) is the one exception: GitHub Pages serves it at any depth, so it carries its styles inline and its links start with the site's own address (the domain, or `https://<owner>.github.io/<repository>/` when the repository is set). A build with neither a domain nor a repository gives it relative links, which work only for missing addresses at the top level.
+- **Layout:** `--layout static` (the default) builds the website for a static host, with its own home page. `--layout server` builds it for a CiteProof server, which serves it beside its checker (see below). `--layout redirect` builds the pages that send visitors of the former address `citeproof.palashroy.me` to the same page at `citeproof.usask.ca`.
+- **Domain:** `--domain citeproof.example.org` or `SITE_DOMAIN`; by default `citeproof.usask.ca`, the home of the official site. A `CNAME` file holding the domain is written at the root of the site, and the domain makes the absolute addresses search engines and link previews need: canonical links, Open Graph tags, `sitemap.xml` and the sitemap line of `robots.txt`. If you host your own copy, set your own domain; `--domain none` (or `SITE_DOMAIN=none`) builds a site without a domain for `https://<user>.github.io/<repository>/`, with no `CNAME`, no sitemap and no absolute addresses. The page for a missing address (`404.html`) is the one exception: GitHub Pages serves it at any depth, so it carries its styles inline and its links start with the site's own address (the domain, or `https://<owner>.github.io/<repository>/` when the repository is set). A build with neither a domain nor a repository gives it relative links, which work only for missing addresses at the top level.
 - **Public repository:** `--repository https://github.com/<owner>/<repo>` or `CITEPROOF_REPOSITORY_URL`. It adds the links to the source code, the Releases page and the container image. When absent, the value in `pyproject.toml` is used, and if that is empty too, the pages describe those places in words.
 - **Browser edition:** `--browser <folder>` or `SITE_BROWSER_DIR`, the folder of the built browser edition. It is copied into `browser/`, unchanged unless visit counting is on. When absent, the pages say that this build does not include the browser edition.
 - **Visit counting (optional):** `--goatcounter <code>` or `GOATCOUNTER_CODE`, the site code of a [GoatCounter](https://www.goatcounter.com/) account (`<code>.goatcounter.com`). Only then does the site count anonymous visits and finished online checks of the browser edition, as described on the [privacy page](privacy.html#counting-on-this-website), and the pages say so. Without it the site contains no counting script and makes no counting request.
@@ -20,7 +21,7 @@ These settings change the build. A command-line option wins over the environment
 
 The build is deterministic: the same sources, settings and usage numbers give the same bytes. It finishes by checking every page: each internal link and anchor must resolve, nothing may be loaded from another site, and no URL may start with `/` (that would break the site below `/<repository>/`). `--check-only` runs the same check on an existing folder.
 
-Besides the pages, every build writes a Markdown copy of each page (`quick-start.html.md` beside `quick-start.html`), `llms.txt` (a short summary with links to those copies), `llms-full.txt` (all of them in one file), `robots.txt`, `humans.txt` and a web manifest. With a domain it adds the IndexNow key file, and after each deployment from `main` the Pages workflow submits to IndexNow the addresses of the pages whose sitemap date is the day of the pushed commit. Built from a git checkout with its full history, the sitemap dates each page by the last commit that changed its sources; a shallow clone gives no dates.
+Besides the pages, every build writes a Markdown copy of each page (`quick-start.html.md` beside `quick-start.html`), `llms.txt` (a short summary with links to those copies), `llms-full.txt` (all of them in one file), `robots.txt`, `humans.txt` and a web manifest. With a domain it adds the IndexNow key file. Built from a git checkout with its full history, the sitemap dates each page by the last commit that changed its sources; a shallow clone gives no dates.
 
 To look at it locally:
 
@@ -30,13 +31,32 @@ python -m http.server --directory build/site 8000
 
 and open <http://127.0.0.1:8000/>.
 
+## The website on a CiteProof server
+
+The official website lives on the CiteProof server at `https://citeproof.usask.ca`, beside the checker. The release image of CiteProof carries it, built with `--layout server` when the image is built, and `citeproof serve --site-dir /opt/citeproof-site` serves it (the `deploy/docker-run.sh` script of the source code does this, through the option's environment variable `CITEPROOF_SITE_DIR`). Updating the server's image updates the website; nothing else is copied to the server.
+
+- **Same addresses.** Every page keeps the address it has on a static host (`/guides.html`, `/accuracy.html`, `/browser/`). The checker is the home page (`/`), and `/index.html` redirects to it. The server's own About page (`/about`) links to the guides, the downloads and the browser edition.
+- **No cookies, no sign-in.** The server answers the website's files before anything else: they need no session and set no cookie. Only the checker's own pages set the cookies described on the [privacy page](privacy.html#counting-on-this-website).
+- **Content Security Policy as a header.** Every documentation page gets its own strict policy (no script at all), the files of the browser edition get the browser edition's policy (WebAssembly, its worker and the registries), and neither may be shown in a frame of another site.
+- **Search engines.** `robots.txt` lets every crawler read the checker and the website and keeps them out of the REST API and of people's checks; `sitemap.xml` lists the home page, the About page, every page of the website and the browser edition. The verification tags of Google Search Console and Bing Webmaster Tools are settings of the server (`CITEPROOF_GOOGLE_SITE_VERIFICATION`, `CITEPROOF_BING_SITE_VERIFICATION`), not of the build.
+- **Nothing is counted.** A server build refuses visit counting. Its Usage page shows the GitHub and PyPI numbers of the day the image was built, with that date.
+
+To try it on your own computer:
+
+```bash
+uv run python scripts/build_site.py --layout server --out build/site-server
+citeproof serve --site-dir build/site-server
+```
+
 ## GitHub Pages
 
-The repository's `pages.yml` workflow builds the browser edition and the site and deploys them with GitHub's own Pages actions. To turn it on:
+The repository's `pages.yml` workflow now publishes only the redirect pages of the former address (`--layout redirect`): each former page names its new address as canonical and moves on at once, and any other address moves on to the new home page. It runs by hand only, and refuses to deploy while the new address does not serve the website yet. A redirect rule at the DNS provider (a `301` for every address, keeping the path) does the same job better.
+
+To publish your own copy of the website on GitHub Pages instead, build it with the default static layout and deploy the folder with GitHub's own Pages actions:
 
 1. In the repository, open **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Run the **Pages** workflow. It also runs on every push to the main branch, and once a day to refresh the usage numbers.
+3. Run a workflow that builds the site (`scripts/build_site.py --out <folder>`) and uploads the folder with `actions/upload-pages-artifact` and `actions/deploy-pages`.
 
 The site appears at `https://<user>.github.io/<repository>/`. GitHub Pages serves `.wasm` files with the right type, so nothing else is needed.
 
@@ -51,7 +71,7 @@ You can serve the site from a subdomain you own, for example `citeproof.example.
    | `CNAME` | `citeproof` | `<user>.github.io.` |
 
    Do not use a wildcard record (`*.example.org`). DNS changes can take up to a day to spread; `dig citeproof.example.org +short` (or `nslookup` on Windows) shows the answer.
-2. **Build setting.** Set the repository variable `SITE_DOMAIN` to the domain (**Settings**, **Secrets and variables**, **Actions**, **Variables**). The workflow passes it to the build, which writes a `CNAME` file with the domain at the root of the site. Without the variable the build uses `citeproof.palashroy.me`.
+2. **Build setting.** Set the repository variable `SITE_DOMAIN` to the domain (**Settings**, **Secrets and variables**, **Actions**, **Variables**). The workflow passes it to the build, which writes a `CNAME` file with the domain at the root of the site. Without the variable the build uses `citeproof.usask.ca`.
 3. **GitHub.** In **Settings**, **Pages**, enter the same domain under **Custom domain** and save. GitHub checks the DNS record; when it has, tick **Enforce HTTPS**.
 4. Optionally, verify the domain for your account or organisation (**Settings**, **Pages**, **Verified domains**), so nobody else can claim it.
 
@@ -88,7 +108,7 @@ The documentation pages carry a strict Content Security Policy in the page itsel
 
 ## A checking server for your group
 
-The website above is static. To give a group a CiteProof server that checks their uploads (the web interface of `citeproof serve`), run it on a machine of yours behind nginx with HTTPS. The `deploy/` folder of the source code has everything for a Linux virtual machine, and its `README.md` goes through it step by step (DNS, certificate, install, update, logs):
+The website itself is static. To give a group a CiteProof server that checks their uploads (the web interface of `citeproof serve`), run it on a machine of yours behind nginx with HTTPS. The `deploy/` folder of the source code has everything for a Linux virtual machine, and its `README.md` goes through it step by step (DNS, certificate, install, update, logs):
 
 | File | What it is |
 | --- | --- |

@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import re
 import shlex
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -189,7 +191,8 @@ def test_secrets_come_from_a_root_only_file() -> None:
     script = DOCKER_RUN.read_text(encoding="utf-8")
     unit = SYSTEMD.read_text(encoding="utf-8")
     assert "env_file=/etc/citeproof/citeproof.env" in script and "--env-file $env_file" in script
-    assert "-e CITEPROOF_" not in script
+    # the only setting on the command line is the website folder, which is no secret
+    assert set(re.findall(r"-e (CITEPROOF_[A-Z_]+)=", script)) <= {"CITEPROOF_SITE_DIR"}
     assert "EnvironmentFile=-/etc/citeproof/citeproof.env" in unit
     assert not re.search(r"(?m)^#?\s*Environment=CITEPROOF_", unit)
     values = dict(
@@ -277,3 +280,92 @@ def test_no_secret_or_personal_value_is_shipped(path: Path) -> None:
 
 def test_session_hours_fit_the_server_limit() -> None:
     assert 1 <= EXPOSED_SESSION_HOURS <= MAX_SESSION_HOURS
+
+
+def test_docker_run_serves_the_website_of_the_release_image() -> None:
+    """The release image carries the website; docker-run.sh serves it and warns when the image
+    has none. Its only argument is the host name, and the image it names by default is this
+    release's, so "checkout the tag, run the script" is the whole update."""
+    import citeproof
+
+    args = _docker_command()
+    serve = args[args.index("serve") :]
+    # the folder goes in as the environment variable, never as --site-dir: an older image (rolled
+    # back to with CITEPROOF_IMAGE) has no such option and would stop at once, in a loop
+    assert "--site-dir" not in serve
+    before = args[: args.index("serve")]
+    assert "CITEPROOF_SITE_DIR=/opt/citeproof-site" in [
+        before[i + 1] for i, a in enumerate(before) if a == "-e"
+    ]
+    from citeproof.cli.serve import SITE_DIR_ENV
+
+    assert SITE_DIR_ENV == "CITEPROOF_SITE_DIR"
+    text = DOCKER_RUN.read_text(encoding="utf-8")
+    assert 'curl -fsS -o /dev/null -H "Host: ${name}" "http://127.0.0.1:${port}/robots.txt"' in text
+    image = re.search(r'image="\$\{CITEPROOF_IMAGE:-ghcr\.io/roy101/citeproof:([^}]+)\}"', text)
+    assert image is not None
+    if re.fullmatch(r"\d+(?:\.\d+)*", citeproof.__version__):
+        assert image.group(1) == citeproof.__version__
+    readme = (DEPLOY / "README.md").read_text(encoding="utf-8")
+    assert (
+        "sudo sh deploy/docker-run.sh\n" in readme and "git -c advice.detachedHead=false checkout v" in readme
+    )
+    # never a version as the script's argument
+    assert not re.search(r"docker-run\.sh \d", readme + text)
+    if re.fullmatch(r"\d+(?:\.\d+)*", citeproof.__version__):
+        # a first installation (steps 1 to 6) takes this release's files and image
+        install = readme[readme.index("## 1. Before you start") : readme.index("## 7. Updating")]
+        pins = re.findall(r"(?:--branch v|citeproof:)(\d+(?:\.\d+)+)", install)
+        assert pins and set(pins) == {citeproof.__version__}, pins
+    # a rollback runs the older release's own script, never this one with an older image
+    updating = readme[readme.index("## 7. Updating") : readme.index("## 8.")]
+    assert "CITEPROOF_IMAGE=" not in updating
+
+
+def test_nginx_compresses_the_website() -> None:
+    types = " ".join(_directives(NGINX.read_text(encoding="utf-8"), "gzip_types")).split()
+    for media in (
+        "text/css",
+        "text/javascript",
+        "application/wasm",
+        "text/markdown",
+        "text/plain",
+        "application/xml",
+    ):
+        assert media in types, media
+
+
+def test_verification_codes_are_optional_settings_of_the_server() -> None:
+    from citeproof.cli.serve import BING_VERIFICATION_ENV, GOOGLE_VERIFICATION_ENV
+
+    text = ENV_EXAMPLE.read_text(encoding="utf-8")
+    assert f"\n{GOOGLE_VERIFICATION_ENV}=\n" in text and f"\n{BING_VERIFICATION_ENV}=\n" in text
+
+
+@pytest.mark.parametrize("argument", ["0.2.1", "v0.2.1", "1", "0.3.0rc1"])
+def test_docker_run_refuses_a_version_as_the_host_name(argument: str, tmp_path: Path) -> None:
+    """A version given as the argument stops the script before Docker or any folder is touched."""
+    script = (DEPLOY / "docker-run.sh").read_text(encoding="utf-8")
+    guard_end = script.index("esac\n") + len("esac\n")
+    head = tmp_path / "head.sh"
+    head.write_text(script[:guard_end] + 'echo "reached $name"\n', encoding="utf-8")
+    shell = shutil.which("sh")
+    assert shell is not None
+    done = subprocess.run([shell, str(head), argument], capture_output=True, text=True, check=False)
+    assert done.returncode == 2
+    assert "looks like a version" in done.stderr
+    assert "reached" not in done.stdout
+
+
+@pytest.mark.parametrize("argument", [None, "citeproof.usask.ca", "checker.example.org"])
+def test_docker_run_takes_a_host_name(argument: str | None, tmp_path: Path) -> None:
+    script = (DEPLOY / "docker-run.sh").read_text(encoding="utf-8")
+    guard_end = script.index("esac\n") + len("esac\n")
+    head = tmp_path / "head.sh"
+    head.write_text(script[:guard_end] + 'echo "reached $name"\n', encoding="utf-8")
+    shell = shutil.which("sh")
+    assert shell is not None
+    command = [shell, str(head)] + ([] if argument is None else [argument])
+    done = subprocess.run(command, capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stderr
+    assert done.stdout.strip() == f"reached {argument or 'citeproof.usask.ca'}"

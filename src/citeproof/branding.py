@@ -14,14 +14,24 @@ import sys
 from typing import Final, NamedTuple, TextIO
 
 __all__ = [
+    "CONTAINER_IMAGE",
+    "DESKTOP_TARGETS",
+    "DOCS_URL",
     "HEART",
     "HEART_ASCII",
+    "HOME_DESCRIPTION",
+    "HOME_HEADLINE",
+    "HOME_INTRO",
+    "HOME_TITLE",
     "LIST_INPUT",
+    "LOCAL_ADDRESS",
+    "PACKAGE_URL",
     "PARTLY_READ",
     "PASTE_HINT",
     "PASTE_LABEL",
     "PASTE_SCOPE",
     "PASTE_STYLES",
+    "REPOSITORY_URL",
     "SUMMARY",
     "TAGLINE_ASCII",
     "TAGLINE_LINKS",
@@ -64,6 +74,44 @@ PARTLY_READ: Final = (
 )
 #: The words every surface uses for the reference-list input, after the paper's own files.
 LIST_INPUT: Final = "a reference list in any style, pasted or as a .txt, .docx or .odt file"
+
+
+#: The public source repository: its releases, issue tracker and ``CITATION.cff``. The same
+#: address as ``[tool.citeproof.distribution] repository`` in ``pyproject.toml``.
+REPOSITORY_URL: Final = "https://github.com/Roy101/CiteProof"
+#: The public home of CiteProof: the checking server for everyone, with the guides, the
+#: accuracy page and the browser edition beside it (``[tool.citeproof.distribution]
+#: homepage`` in ``pyproject.toml``). No trailing slash: links append ``/<page>``.
+DOCS_URL: Final = "https://citeproof.usask.ca"
+#: The ``<title>`` and meta description of the public home page, the same on the checking
+#: server's start page and in a static build of the website.
+HOME_TITLE: Final = "Free reference and citation checker for BibTeX | CiteProof"
+HOME_DESCRIPTION: Final = (
+    "Free checker for BibTeX, LaTeX, PDF and pasted reference lists: flags fake citations, "
+    "wrong DOIs and retractions. Rule-based, no AI."
+)
+#: The question and the sentence that open the public home page (both editions of it).
+HOME_HEADLINE: Final = "Are your references real?"
+HOME_INTRO: Final = (
+    "CiteProof checks every scholarly reference in your paper against Crossref, OpenAlex, DBLP, "
+    "DataCite, PubMed and arXiv, with fixed rules and no AI."
+)
+#: The Python package on PyPI.
+PACKAGE_URL: Final = "https://pypi.org/project/citeproof/"
+#: The container image on the GitHub Container Registry (the repository name in lower case).
+CONTAINER_IMAGE: Final = "ghcr.io/roy101/citeproof"
+#: Where ``citeproof serve`` and the Docker image answer on your own computer by default (the
+#: default port of ``citeproof serve``).
+LOCAL_ADDRESS: Final = "http://127.0.0.1:8000/"
+#: The standalone desktop programs attached to every release, as ``(target, label, archive
+#: extension)``: the file is ``citeproof-<version>-<target>.<extension>``. The targets are those
+#: of the release workflow's build matrix (``.github/workflows/release.yml``).
+DESKTOP_TARGETS: Final[tuple[tuple[str, str, str], ...]] = (
+    ("windows-x64", "Windows (x64)", "zip"),
+    ("macos-arm64", "macOS (Apple silicon)", "zip"),
+    ("macos-x86_64", "macOS (Intel)", "zip"),
+    ("linux-x64", "Linux (x64)", "tar.gz"),
+)
 
 
 class TaglineLink(NamedTuple):

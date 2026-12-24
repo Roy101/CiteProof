@@ -34,7 +34,7 @@ from citeproof.providers.retraction_watch import RetractionWatchProvider
 pytestmark = pytest.mark.network
 
 URL = "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv"
-USER_AGENT = "CiteProof/0.1 (+https://citeproof.palashroy.me/)"
+USER_AGENT = "CiteProof/0.1 (+https://citeproof.usask.ca/)"
 PREFIX_BYTES = 256 * 1024
 
 

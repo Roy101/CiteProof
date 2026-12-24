@@ -2,6 +2,57 @@
 
 All notable changes to CiteProof. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.2.1 (2026-12-24)
+
+This release changes where CiteProof is served and adds an About page; reading and checking
+references are unchanged from 0.2.0.
+
+### Web interface
+
+- An About page (`/about`, linked in the top bar and the footer) says what CiteProof does, how
+  it checks a reference, what it can read, how to use it, what each verdict means, what the
+  server keeps and for how long, and where to get the desktop app, the Python package, the
+  Docker image and the source.
+- A first visit to New check shows three short steps above the form.
+- `deploy/docker-run.sh` stops with a clear message when its argument looks like a version
+  (`0.2.1`, `v0.2.1`): the only argument is the public host name, and the version is the
+  checked-out release.
+
+### Website: one public address
+
+- The public home of CiteProof is now <https://citeproof.usask.ca>: the checker, and beside it
+  the whole website (guides, accuracy, FAQ, privacy, rule reference, usage, the browser
+  edition) at the same addresses it had before. The release image carries the website, and
+  `citeproof serve --site-dir DIR` (environment `CITEPROOF_SITE_DIR`) serves it; the server
+  update (`deploy/README.md`, *Updating*) stays one command and updates both.
+- The website's files need no sign-in and no session and set no cookie. The documentation
+  pages keep their strict Content-Security-Policy (no script), now also sent as a header; the
+  browser edition gets its own policy under `/browser/` only. Every other answer of the server
+  except `/` and `/about` carries `X-Robots-Tag: noindex`.
+- On the server, `/` and `/about` carry a description, a canonical address and link-preview
+  tags, `/` also the structured data and optional search-engine verification tags
+  (`CITEPROOF_GOOGLE_SITE_VERIFICATION`, `CITEPROOF_BING_SITE_VERIFICATION`). A visitor without
+  checks sees what CiteProof is beside the New check form. `robots.txt` and `sitemap.xml` list
+  the public pages only, never the REST API or anyone's checks.
+- `scripts/build_site.py --layout server|redirect`. The server build never counts visits; its
+  usage numbers are read when the release image is built. The former address,
+  citeproof.palashroy.me, now holds only pages that send every visitor to the same page at
+  the new address (`pages.yml`, run by hand).
+- The canonical address, the package's home page and documentation links, `CITATION.cff`, the
+  container label, the README and the User-Agent of every registry request now name
+  `https://citeproof.usask.ca`.
+- nginx (`deploy/nginx/citeproof.conf`) also compresses WebAssembly, Markdown, text, XML and
+  the web manifest: install the file again after the update (optional; the website works
+  without it).
+- `deploy/docker-run.sh` gives the website folder as `CITEPROOF_SITE_DIR`, which older images
+  ignore; a rollback checks out the older release's tag and runs its own script
+  (`deploy/README.md`, *Updating*). The first-installation steps name this release.
+- An address no route of the server answers gets the not-found page without a private
+  session, and a file of the website at an address of the checker is left out at start-up
+  with a warning. The Docker workflow, run by hand, builds and checks the image with the
+  website before a release.
+- The README links the release downloads.
+
 ## 0.2.0 (2026-12-21)
 
 ### Reference lists

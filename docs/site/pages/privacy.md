@@ -61,7 +61,7 @@ Retraction Watch is a dataset, not a service: nothing about your references is s
 
 ## The browser edition
 
-The browser edition runs the same program inside your browser. Your files are opened by the page itself and are never uploaded: there is no CiteProof server. The registry queries go straight from your browser to the registries, under the same rules as above. The cache and the evidence of your checks are stored in your browser's own storage for this site, and clearing the site data removes them. A list pasted into the box on the home page goes to the browser edition through the same storage of this browser tab, never through a server; the browser edition takes it into its paste box and removes it from the storage at once.{% if counting %} When an online check finishes, the page also tells this website's visit counter that a check finished, without any detail of it (see [Counting on this website](#counting-on-this-website)).{% endif %}
+The browser edition runs the same program inside your browser. Your files are opened by the page itself and are never uploaded: {% if server %}the server that sends you the page never receives them{% else %}there is no CiteProof server{% endif %}. The registry queries go straight from your browser to the registries, under the same rules as above. The cache and the evidence of your checks are stored in your browser's own storage for this site, and clearing the site data removes them.{% if not server %} A list pasted into the box on the home page goes to the browser edition through the same storage of this browser tab, never through a server; the browser edition takes it into its paste box and removes it from the storage at once.{% endif %}{% if counting %} When an online check finishes, the page also tells this website's visit counter that a check finished, without any detail of it (see [Counting on this website](#counting-on-this-website)).{% endif %}
 
 Browsers do not allow a page to read every registry. In the browser edition, arXiv works are looked up through their DataCite DOIs (10.48550), and retractions are found through the Crossref, PubMed, Europe PMC and OpenAlex records (the Retraction Watch dataset is not installed there). Rendering with TeX and pandoc is shown as unavailable.
 
@@ -123,6 +123,17 @@ This website counts anonymous visits, so that its owner can see how much it is u
 - Nothing is counted when your browser sends **Do Not Track** or **Global Privacy Control**, when automation software drives the browser, or when the pages are opened from your own computer.
 
 The pages load nothing else from other sites: no fonts, no other scripts, no trackers and no content delivery networks.
+{% elif server %}
+This website counts nothing: it has no counting script and makes no counting request. Its pages (the guides, this page, the browser edition and their files) set no cookies and load nothing from other sites: no fonts, scripts, trackers or content delivery networks.
+
+The checker on the [home page](./) and the [About page](about) of this server are the CiteProof server itself. They set only the cookies they need, both readable by this server alone (`HttpOnly`, sent over HTTPS only) and never by a script:
+
+| Cookie | Set by | What it is for | How long it lasts |
+| --- | --- | --- | --- |
+| `__Host-citeproof_csrf` | The server's own pages: the checker, the About page and its "page not found" page | Proves that a form you send was made by this server's own page. | Until you close the browser. |
+| `__Host-citeproof_private` | The checker's pages only (not the About page, the website's pages or a "page not found" page) | Keeps your private session, so that only this browser can open your checks. | As long as the server keeps your checks after your last visit; the [About page](about#privacy) says how long. |
+
+Opening the checker creates the session's cookie only; the server stores files for it only when you start a check. The server logs no visitor's address and no request, and it counts no visits.
 {% else %}
 This copy of the website counts nothing: it has no counting script, makes no counting request and sets no cookies. Its pages load nothing from other sites: no fonts, scripts, trackers or content delivery networks.
 {% endif %}

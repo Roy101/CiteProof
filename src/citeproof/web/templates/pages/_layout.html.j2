@@ -1,10 +1,34 @@
-{#- Layout of every web page. Context: shell (views.Shell), csrf_token, csrf_field, page_title.
+{#- Layout of every web page. Context: shell (views.Shell), csrf_token, csrf_field, page_title,
+docs_url ("" when this server serves the website, else its public address), public_head
+(views.PublicHead of a public page of a server that serves the website, or none).
 Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% extends "base.html.j2" %}
 {% import "pages/_forms.html.j2" as forms %}
 {% import "_macros/ui.html.j2" as ui_shell %}
 
 {% block head %}
+{% if public_head %}
+<meta name="description" content="{{ public_head.description }}">
+<link rel="canonical" href="{{ public_head.canonical }}">
+{% for name, code in public_head.verification %}
+<meta name="{{ name }}" content="{{ code }}">
+{% endfor %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CiteProof">
+<meta property="og:title" content="{{ public_head.title }}">
+<meta property="og:description" content="{{ public_head.description }}">
+<meta property="og:url" content="{{ public_head.canonical }}">
+{% if public_head.image %}
+<meta property="og:image" content="{{ public_head.image }}">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}
+<meta name="twitter:card" content="summary">
+{% endif %}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{% if public_head.json_ld %}
+<script type="application/ld+json">{{ public_head.json_ld }}</script>
+{% endif %}
+{% endif %}
 <link rel="stylesheet" href="/static/css/fonts.css">
 <link rel="stylesheet" href="/static/css/app.css">
 {% for src in shell.scripts %}
@@ -73,6 +97,10 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% if shell.can_delete_workspace %}
 <li>{{ shell.workspace_note }} <a href="/workspace/delete">Delete my checks now</a></li>
 {% endif %}
+<li><a href="/about">About</a></li>
+<li><a href="/about#download">Download</a></li>
+<li><a href="{{ repository_url }}">Source on GitHub</a></li>
+<li><a href="{{ docs_url }}/quick-start.html">Documentation</a></li>
 <li><a href="/api/v1/openapi.json">REST API description</a></li>
 <li data-keys-item hidden><button type="button" class="link-button" data-keys-open aria-controls="keys-help">Keyboard shortcuts</button></li>
 </ul>

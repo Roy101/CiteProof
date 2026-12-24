@@ -53,6 +53,11 @@ TOKEN_ENV: Final = "CITEPROOF_SERVE_TOKEN"  # noqa: S105 - a variable name, not 
 ALLOWED_HOSTS_ENV: Final = "CITEPROOF_ALLOWED_HOSTS"
 #: Set by the container image: the published port is chosen outside, with ``docker run -p``.
 CONTAINER_ENV: Final = "CITEPROOF_IN_CONTAINER"
+#: Folder of the public website in its server layout (``--site-dir``).
+SITE_DIR_ENV: Final = "CITEPROOF_SITE_DIR"
+#: Search-engine verification codes, written on the home page when the website is served.
+GOOGLE_VERIFICATION_ENV: Final = "CITEPROOF_GOOGLE_SITE_VERIFICATION"
+BING_VERIFICATION_ENV: Final = "CITEPROOF_BING_SITE_VERIFICATION"
 
 SERVE_HELP: Final = f"""Start the REST API (and the web UI, when installed) on this computer.
 
@@ -125,6 +130,9 @@ def build_app(
     session_hours: int | None = None,
     hosted: bool = False,
     checks_per_address: int | None = None,
+    site_dir: Path | None = None,
+    google_site_verification: str | None = None,
+    bing_site_verification: str | None = None,
 ) -> Any:
     """The ASGI application of the REST API and web UI (it opens and closes its own services).
     ``hosted``: a public server with private sessions, which many people use at once; it gets
@@ -154,6 +162,9 @@ def build_app(
         share_projects=share_projects,
         secure_cookies=secure_cookies,
         session_hours=session_hours,
+        site_dir=site_dir,
+        google_site_verification=google_site_verification,
+        bing_site_verification=bing_site_verification,
         **extra,
     )
     return api.create_app(settings)
@@ -270,6 +281,18 @@ def serve(
             f"visit (default {EXPOSED_SESSION_HOURS} on another address, {DEFAULT_SESSION_DAYS} days on this "
             "computer only). The session cookie lasts as long.",
             metavar="HOURS",
+            show_default=False,
+        ),
+    ] = None,
+    site_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--site-dir",
+            help="Also serve the public website built for this server (scripts/build_site.py --layout "
+            f"server) at its own addresses beside the checker (or set {SITE_DIR_ENV}).",
+            metavar="DIR",
+            envvar=SITE_DIR_ENV,
+            show_envvar=False,
             show_default=False,
         ),
     ] = None,
@@ -423,6 +446,7 @@ def serve(
             f"  It also answers requests for {', '.join(sorted(set(allowed)))} that a proxy on this "
             "computer passes on."
         )
+    site = _folder(site_dir, "website folder") if site_dir is not None else None
     app = build_app(
         roots=sorted(set(roots)),
         token=token,
@@ -439,6 +463,9 @@ def serve(
         session_hours=session_hours if private else None,
         hosted=private and public,
         checks_per_address=checks_per_address,
+        site_dir=site,
+        google_site_verification=os.environ.get(GOOGLE_VERIFICATION_ENV, "").strip() or None,
+        bing_site_verification=os.environ.get(BING_VERIFICATION_ENV, "").strip() or None,
     )
     shown = f"[{address}]" if ":" in address and not address.startswith("[") else address
     if in_container and not is_loopback(address) and behind_proxy:

@@ -1,24 +1,24 @@
-# Website: build the documentation pages and the browser edition into one static bundle and
-# deploy it to GitHub Pages.
+# Former website: replace what GitHub Pages serves at citeproof.palashroy.me with pages that
+# send every visitor to the same page at https://citeproof.usask.ca, the new home of the
+# website, which the CiteProof server serves beside the checker (the release image carries
+# it; see .github/workflows/docker.yml).
 #
-# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
-# Domain: the site is built for citeproof.palashroy.me (a CNAME file, canonical links and the
-# sitemap use it). Add a DNS CNAME record pointing to <owner>.github.io and enter the same
-# domain under Settings > Pages > Custom domain. The repository variable SITE_DOMAIN builds for
-# another domain, or for https://<owner>.github.io/<repository>/ when set to "none".
+# Each former page gets a page that names its new address as canonical and moves on at once
+# (a refresh after 0 seconds, and a plain link); every Markdown copy and text file gets a
+# one-line notice; any other address gets 404.html, which moves on to the new home page. With
+# a redirect rule at the DNS provider (a 301 for every address) visitors never see these
+# pages; they stay as the fallback.
 #
-# Optional repository variables: GOATCOUNTER_CODE switches anonymous visit counting on (without
-# it the site counts nothing); SITE_GOOGLE_VERIFICATION and SITE_BING_VERIFICATION add the
-# search-engine verification tags. Optional secret: GOATCOUNTER_API_TOKEN, to read the visit
-# numbers shown on the Usage page. The daily run refreshes those numbers.
+# Run by hand only (Actions > Pages > Run workflow), after the server answers the website: the
+# first step refuses to deploy while https://citeproof.usask.ca/sitemap.xml does not list
+# the guides, so the old site is never replaced by redirects to pages that do not exist yet.
+#
+# Optional repository variables SITE_GOOGLE_VERIFICATION and SITE_BING_VERIFICATION keep the
+# search-engine verification tags on the former home page, so the former address stays
+# verified while search engines learn of the move.
 name: Pages
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    # once a day, to refresh the usage numbers
-    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,68 +37,46 @@ env:
 
 jobs:
   build:
-    name: Build the site
+    name: Build the redirect pages
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
+      - name: The new address serves the website
+        shell: bash
+        env:
+          NEW_SITE: "https://citeproof.usask.ca"
+        run: |
+          set -euo pipefail
+          if ! curl -fsS --max-time 30 "$NEW_SITE/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"; then
+            echo "::error::$NEW_SITE/sitemap.xml cannot be read: update the server first (deploy/README.md, Updating)"
+            exit 1
+          fi
+          if ! grep -q "<loc>$NEW_SITE/guides.html</loc>" "$RUNNER_TEMP/sitemap.xml"; then
+            echo "::error::$NEW_SITE/sitemap.xml does not list the guides: the server does not serve the website yet"
+            exit 1
+          fi
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # the whole history: the sitemap dates each page by the last commit that changed
-          # its sources (a shallow clone gives no dates)
-          fetch-depth: 0
       - name: Set up uv and Python 3.12
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
           enable-cache: true
-      - name: Install the locked environment with the docs group and the test tools
-        run: uv sync --locked --extra dev --group docs
-      - name: Install TeX Live 2026 (bibtex and the BibTeX styles the browser edition ships)
-        # The official distribution, the same release the committed snapshots were recorded
-        # with; Ubuntu's packages carry an older bibtex, which a strict replay refuses.
-        run: bash scripts/install_texlive_ci.sh
-      - name: Build the browser edition
-        id: browser
-        shell: bash
-        run: |
-          uv run --no-sync python scripts/build_browser_bundle.py --out "$RUNNER_TEMP/browser" \
-            --cache "$RUNNER_TEMP/browser-cache"
-          echo "dir=$RUNNER_TEMP/browser" >> "$GITHUB_OUTPUT"
-      - name: Test the browser edition in headless Chrome
-        # Same result_hash as the command line for the same inputs and snapshot, in both
-        # directions; nothing is deployed when this fails. CITEPROOF_REQUIRE_BROWSER turns a
-        # missing bundle or browser into a failure instead of a skip.
+      - name: Install the locked environment with the docs group
+        run: uv sync --locked --group docs
+      - name: Build and check the redirect pages
         shell: bash
         env:
-          CITEPROOF_BROWSER_BUNDLE: ${{ steps.browser.outputs.dir }}
-          CITEPROOF_REQUIRE_BROWSER: "1"
-        run: |
-          # Ubuntu 24.04 restricts unprivileged user namespaces, which Chrome's sandbox uses.
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          uv run --no-sync pytest -p no:cacheprovider tests/browser
-      - name: Build and check the site
-        shell: bash
-        env:
-          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
-          SITE_BROWSER_DIR: ${{ steps.browser.outputs.dir }}
           SITE_GOOGLE_VERIFICATION: ${{ vars.SITE_GOOGLE_VERIFICATION }}
           SITE_BING_VERIFICATION: ${{ vars.SITE_BING_VERIFICATION }}
-          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
-          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-          SITE_FETCH_USAGE: "1"
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
         run: |
-          if [ "$SERVER_URL" = "https://github.com" ]; then
-            export CITEPROOF_REPOSITORY_URL="$SERVER_URL/$REPOSITORY"
-          fi
-          uv run --no-sync python scripts/build_site.py --out "$RUNNER_TEMP/site"
-          uv run --no-sync python scripts/build_site.py --out "$RUNNER_TEMP/site" --check-only
+          uv run --no-sync python scripts/build_site.py --layout redirect --domain citeproof.palashroy.me \
+            --out "$RUNNER_TEMP/site"
+          uv run --no-sync python scripts/build_site.py --layout redirect --out "$RUNNER_TEMP/site" --check-only
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload the site
@@ -121,81 +99,3 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-  indexnow:
-    # Tells the search engines that take part in IndexNow (among them Bing, Yandex, Seznam
-    # and Naver) about the pages a push to main changed, after its deployment: the sitemap
-    # addresses whose lastmod is the day of the pushed commit (a manual run submits them all).
-    # The daily run, which only refreshes the usage numbers, submits nothing. A failed
-    # submission never fails the deployment.
-    name: Submit the pages to IndexNow
-    needs: deploy
-    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    continue-on-error: true
-    permissions: {}
-    env:
-      # public by design: the site serves it as /<key>.txt (INDEXNOW_KEY in scripts/build_site.py)
-      INDEXNOW_KEY: "60aa1054c63ef860e23595154c43f0e6"
-      SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
-      # the pushed commit's time (empty for a manual run)
-      HEAD_TIME: ${{ github.event.head_commit.timestamp }}
-    steps:
-      - name: Submit the changed pages' addresses
-        shell: bash
-        run: |
-          host="${SITE_DOMAIN:-citeproof.palashroy.me}"
-          if [ "$host" = "none" ]; then
-            echo "The site has no domain of its own: nothing to submit."
-            exit 0
-          fi
-          base="https://$host"
-          # wait until the new deployment serves the key file
-          code=000
-          for _ in $(seq 1 30); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$base/$INDEXNOW_KEY.txt" || true)
-            [ "$code" = "200" ] && break
-            sleep 10
-          done
-          if [ "$code" != "200" ]; then
-            echo "::warning::$base/$INDEXNOW_KEY.txt is not served (HTTP $code); nothing submitted"
-            exit 0
-          fi
-          if ! curl -sf "$base/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"; then
-            echo "::warning::$base/sitemap.xml could not be read; nothing submitted"
-            exit 0
-          fi
-          python3 - "$host" "$INDEXNOW_KEY" "$RUNNER_TEMP/sitemap.xml" "$HEAD_TIME" \
-            > "$RUNNER_TEMP/indexnow.json" <<'PY' || true
-          import datetime, html, json, re, sys
-          host, key, path, head = sys.argv[1:5]
-          with open(path, encoding="utf-8") as handle:
-              entries = re.findall(
-                  r"<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", handle.read()
-              )
-          day = None
-          if head:
-              when = datetime.datetime.fromisoformat(head.replace("Z", "+00:00"))
-              day = when.astimezone(datetime.timezone.utc).date().isoformat()
-          urls = [
-              html.unescape(loc)
-              for loc, lastmod in entries
-              if loc.startswith(f"https://{host}/") and (day is None or lastmod == day)
-          ]
-          if urls:
-              key_url = f"https://{host}/{key}.txt"
-              print(json.dumps({"host": host, "key": key, "keyLocation": key_url, "urlList": urls}))
-          PY
-          if [ ! -s "$RUNNER_TEMP/indexnow.json" ]; then
-            echo "No page changed on the day of this commit: nothing submitted."
-            exit 0
-          fi
-          code=$(curl -s -o "$RUNNER_TEMP/indexnow-answer.txt" -w '%{http_code}' -X POST \
-            -H "Content-Type: application/json; charset=utf-8" \
-            --data-binary "@$RUNNER_TEMP/indexnow.json" https://api.indexnow.org/indexnow || true)
-          echo "IndexNow answered HTTP $code"
-          case "$code" in
-            200|202) ;;
-            *) echo "::warning::IndexNow did not accept the submission (HTTP $code)" ;;
-          esac

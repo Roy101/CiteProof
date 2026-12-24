@@ -1,0 +1,205 @@
+{#- About CiteProof (/about): what it does and how, what can be checked, how to use this web
+interface, what the verdicts mean, what this server keeps, where to get CiteProof, and help.
+Readable without a session. Every value that depends on this version or this server comes from
+the context: summary (branding.SUMMARY), server_kind ("local", "token", "accounts", "private"),
+server_offline, lifetime, has_workspace, can_delete, max_pending, hosted (HostedLimits or none),
+max_upload, paste_limit, verdicts ((Verdict, meaning)), exports, bib_exports, list_exports,
+release (web.about.ReleaseLinks), package_url, container_image, local_address,
+repository_label; the globals paste_hint, paste_scope and repository_url; docs_url ("" when
+this server serves the website: its pages are then on this server). -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+
+{% block page %}
+<div class="page-title about-title">
+<h1>About CiteProof</h1>
+<p class="lead">{{ summary }}</p>
+</div>
+<div class="about">
+<nav class="about-contents" aria-label="On this page">
+<p class="about-contents-title">On this page</p>
+<ol>
+<li><a href="#what">What it does</a></li>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#inputs">What you can check</a></li>
+<li><a href="#how-to-use">How to use it</a></li>
+<li><a href="#verdicts">What the verdicts mean</a></li>
+<li><a href="#privacy">Your data</a></li>
+<li><a href="#download">Get CiteProof</a></li>
+<li><a href="#help">Help and source code</a></li>
+</ol>
+</nav>
+<div class="about-body">
+
+<section class="section" id="what" aria-labelledby="what-title">
+<h2 id="what-title">What it does</h2>
+<p>CiteProof looks up every reference of a paper in public scholarly registries and compares its details with the records it finds. It reports:</p>
+<ul class="about-list">
+<li>which references are verified, which have wrong or missing details (authors, year, title, venue, pages, DOI), and which could not be found anywhere and need a closer look;</li>
+<li>which cited works have been retracted or corrected;</li>
+<li>which references may be fabricated: a DOI that belongs to another work, details mixed from two papers, or a work no registry knows together with other strong signals;</li>
+<li>duplicate entries, and citations in a LaTeX paper that point nowhere or are never used;</li>
+<li>whether the reference list matches the citation style you chose;</li>
+<li>proposed corrections, each from a named registry record.</li>
+</ul>
+<p>CiteProof uses fixed, documented rules only. It contains no machine learning and no language model, and it generates no text. The same input, settings and registry answers give the same result, and the page of each reference shows the registry records it was compared with.</p>
+</section>
+
+<section class="section" id="how-it-works" aria-labelledby="how-it-works-title">
+<h2 id="how-it-works-title">How it works</h2>
+<ol class="about-steps">
+<li><strong>Read.</strong> The references are read from your files or your pasted list into their parts: authors, title, year, venue and identifiers.</li>
+<li><strong>Look up.</strong> A reference is looked up by an identifier it carries (such as a DOI, arXiv id or PubMed id) or by a search with its title, author surnames and year, in Crossref, DataCite, OpenAlex, dblp, Semantic Scholar, arXiv, PubMed, Europe PMC and doi.org. Retractions and corrections come from the Crossref, PubMed, Europe PMC and OpenAlex records, and from the Retraction Watch dataset where it is installed. How far a pasted or uploaded reference list is looked up depends on its style. {{ paste_scope }}{% if server_offline %} This server is offline: it never contacts a registry, and answers come only from what it has stored.{% endif %}</li>
+<li><strong>Compare.</strong> The details of the reference are compared field by field with each record found.</li>
+<li><strong>Decide.</strong> A verdict is given only on evidence. A registry that is down or slow counts as unavailable, never as "not found", and a reference that no registry found stays unverified: that alone is never called fabricated. "Likely fabricated" needs strong signals from at least two independent groups.</li>
+<li><strong>Report.</strong> Each verdict and issue is listed with the registry evidence behind it. Corrections are proposed from registry records only and written to copies: your own files are never changed, and you choose which corrections go into the corrected copy.</li>
+</ol>
+<p class="help">How often the verdicts are right is measured on held-out test sets: see <a href="{{ docs_url }}/accuracy.html">How accurate is CiteProof?</a></p>
+</section>
+
+<section class="section" id="inputs" aria-labelledby="inputs-title">
+<h2 id="inputs-title">What you can check</h2>
+<div class="table-wrap">
+<table class="data about-table">
+<caption class="visually-hidden">Inputs CiteProof reads</caption>
+<thead>
+<tr><th scope="col">Input</th><th scope="col">Files</th><th scope="col">Notes</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Bibliography</th><td class="about-files mono">.bib</td><td>BibTeX and biblatex. Also finds duplicate entries; corrections are written to a corrected copy of the file.</td></tr>
+<tr><th scope="row">LaTeX paper</th><td class="about-files mono">.tex .aux .bcf .bbl .zip</td><td>The source, the files LaTeX produces, or a .zip of the project folder. Also finds citations that point nowhere and entries never cited, and compares the formatting with a citation style (BibTeX .bst styles need TeX on the computer that runs the check).</td></tr>
+<tr><th scope="row">PDF of the paper</th><td class="about-files mono">.pdf</td><td>The references are read from the text of the PDF. A scanned PDF without a text layer cannot be read.</td></tr>
+<tr><th scope="row">Reference list</th><td class="about-files">pasted, or <span class="mono">.txt .docx .odt</span></td><td>{{ paste_hint }} {{ paste_scope }}</td></tr>
+</tbody>
+</table>
+</div>
+<dl class="facts">
+<dt>Upload limit here</dt><dd>{{ max_upload | filesize }} in total per check</dd>
+<dt>Pasted list limit here</dt><dd>{{ paste_limit }}</dd>
+<dt>Downloads of every check</dt><dd>{{ exports | join(", ") }}</dd>
+<dt>When the check read .bib entries, also</dt><dd>{{ bib_exports | join(", ") }}</dd>
+<dt>For a reference list, also</dt><dd>The corrected list, ready to copy on the result page; {{ list_exports | join(", ") }} (the .bib file when the check read one list)</dd>
+</dl>
+</section>
+
+<section class="section" id="how-to-use" aria-labelledby="how-to-use-title">
+<h2 id="how-to-use-title">How to use it</h2>
+<ol class="about-steps">
+<li>Open <a href="/">New check</a>. Paste your reference list into the box, or choose <strong>Upload files</strong> and add your paper's files.</li>
+<li>Leave the other choices as they are unless you need them: <strong>Style of the list</strong> if a pasted list is read wrongly, <strong>Compare formatting with style</strong> to check the formatting of a LaTeX paper. Press <strong>Start check</strong>.</li>
+<li>Wait for the check to finish. Registries are asked at a polite pace, so a long list can take several minutes.</li>
+<li>The result page counts the references by verdict and lists the problems found. Open <strong>References</strong> and then any reference to see its details compared with the registry records, and the corrections proposed for it.</li>
+<li>Choose the corrections you want, then download the report and the corrected files from the result page.</li>
+</ol>
+</section>
+
+<section class="section" id="verdicts" aria-labelledby="verdicts-title">
+<h2 id="verdicts-title">What the verdicts mean</h2>
+<p class="section-intro">Each reference gets one verdict.</p>
+<dl class="facts verdict-list">
+{% for verdict, meaning in verdicts %}
+<dt>{{ ui.verdict(verdict) }}</dt><dd>{{ meaning }}</dd>
+{% endfor %}
+</dl>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">Your data {% if server_kind == "local" %}on this computer{% else %}on this server{% endif %}</h2>
+<dl class="facts">
+{% if server_kind == "private" %}
+<dt>Who sees your checks</dt><dd>No sign-in. Each browser gets its own private session, kept by a cookie; nobody else can open its checks. Clearing the browser's cookies, or using another browser, loses access to them.</dd>
+<dt>How long they are kept</dt><dd>The server deletes a session's files, checks and reports about {{ lifetime }} after its last visit. A check that is still waiting or running is not deleted: the time counts from its end.</dd>
+{% if can_delete %}
+<dt>Deleting them now</dt><dd>{% if has_workspace %}<a href="/workspace/delete">Delete my checks now</a>, also at the foot of every page, deletes them at once after one confirmation. It cannot be undone.{% else %}Once you have opened <a href="/">New check</a>, <strong>Delete my checks now</strong> at the foot of every page deletes your checks at once after one confirmation. It cannot be undone.{% endif %}</dd>
+{% endif %}
+{% if hosted %}
+<dt>Your network address</dt><dd>Used only to limit how many checks one address may have waiting, as a keyed hash kept in memory while they wait or run. CiteProof never writes it to a log or to disk.</dd>
+{% endif %}
+{% elif server_kind == "accounts" %}
+<dt>Who sees your checks</dt><dd>Each person signs in with their own access code and sees only their own projects and checks.</dd>
+<dt>How long they are kept</dt><dd>Until you delete them; the server's owner decides how long the server keeps them. Removing an account does not delete its checks.{% if has_workspace and can_delete %} <a href="/workspace/delete">Delete my checks now</a> deletes them at once after one confirmation; it cannot be undone.{% endif %}</dd>
+{% elif server_kind == "token" %}
+<dt>Who sees your checks</dt><dd>Everyone who has this server's access code shares one workspace and can see every check in it.</dd>
+{% else %}
+<dt>Where checks run</dt><dd>On this computer. Your files, the reports and the registry answers stay on it.</dd>
+{% endif %}
+<dt>What goes to the registries</dt><dd>{% if server_offline %}Nothing: this server never contacts a registry.{% else %}Only what is needed to look a reference up: one identifier already in it (such as a DOI, arXiv id or PubMed id), or a search made of its title, at most 10 author surnames and its year. Your manuscript text, file names, venues and the full text of your references are never sent.{% endif %}</dd>
+<dt>Usage data</dt><dd>None. CiteProof contains no telemetry, no usage statistics and no update check.</dd>
+</dl>
+{% if hosted %}
+<h3>Limits on this server</h3>
+<p class="section-intro">They keep the server usable for everyone at once.</p>
+<dl class="facts">
+<dt>Checks at a time</dt><dd>{{ max_pending }} per browser, {{ hosted.max_per_address }} per network address (waiting or running)</dd>
+<dt>Longest check</dt><dd>{{ (hosted.run_seconds // 60) | int }} minutes; a check is stopped after that</dd>
+<dt>Checks kept per session</dt><dd>{{ hosted.max_projects }}</dd>
+<dt>Storage per session</dt><dd>{{ hosted.max_workspace_bytes | filesize }}</dd>
+</dl>
+{% endif %}
+<p class="help">Every detail, registry by registry: <a href="{{ docs_url }}/privacy.html">Privacy and data flow</a>.</p>
+</section>
+
+<section class="section" id="download" aria-labelledby="download-title">
+<h2 id="download-title">Get CiteProof for your computer</h2>
+<p class="section-intro">CiteProof is free and open source. The desktop app, the Docker image and the Python package run the checks on your own computer and give the same results as this web interface.</p>
+<div class="about-editions">
+<div class="panel">
+<h3>Desktop app</h3>
+<p>No Python or other software needed. Unpack the file, then start <span class="mono">citeproof</span> (<span class="mono">citeproof.exe</span> on Windows): it opens CiteProof in your web browser. Windows and macOS may ask you to confirm the first start; the <a href="{{ docs_url }}/quick-start.html#desktop-app">quick start</a> shows how. macOS 15 or later.</p>
+{% if release.version %}
+<dl class="facts downloads">
+{% for d in release.desktop %}
+<dt>{{ d.label }}</dt><dd><a href="{{ d.url }}">{{ d.name }}</a></dd>
+{% endfor %}
+<dt>{{ release.checksums.label }}</dt><dd><a href="{{ release.checksums.url }}">{{ release.checksums.name }}</a></dd>
+</dl>
+<p>To check a download, run the command for your system in the folder that holds it (on Linux with {{ release.checksums.name }} beside it). On macOS and Windows, compare the result with the line of the file in {{ release.checksums.name }}.</p>
+<pre><code>sha256sum --check --ignore-missing SHA256SUMS   # Linux
+shasum -a 256 FILE                              # macOS
+Get-FileHash FILE                               # Windows PowerShell</code></pre>
+<p class="help">The files of version {{ release.version }}. <a href="{{ release.page }}">Release notes for {{ release.version }}</a> · <a href="{{ repository_url }}/releases">All releases</a></p>
+{% else %}
+<p class="help">This is a development version, which has no release files of its own. Download a released version from <a href="{{ release.page }}">the releases page</a>.</p>
+{% endif %}
+</div>
+<div class="panel">
+<h3>Python package</h3>
+<p>Needs Python 3.12 or later. Install it as a tool with pipx (or with pip):</p>
+<pre><code>pipx install citeproof</code></pre>
+<p>Then check a paper from the command line, or start this web interface on your computer:</p>
+<pre><code>citeproof check refs.bib
+citeproof serve</code></pre>
+<p class="help"><a href="{{ package_url }}">citeproof on PyPI</a>{% if release.version %} · <a href="{{ release.wheel.url }}">{{ release.wheel.name }}</a> · <a href="{{ release.sdist.url }}">{{ release.sdist.name }}</a>{% endif %}</p>
+</div>
+<div class="panel">
+<h3>Docker</h3>
+<p>The image also includes TeX Live (for .bst style rendering) and pandoc.</p>
+<pre><code>docker run --rm -p 127.0.0.1:8000:8000 -v citeproof-data:/data {{ container_image }}{% if release.version %}:{{ release.version }}{% endif %}</code></pre>
+<p>Then open <span class="mono">{{ local_address }}</span> in your browser.</p>
+<p class="help"><a href="{{ docs_url }}/quick-start.html#docker">Docker Compose and more</a></p>
+</div>
+<div class="panel">
+<h3>Browser edition</h3>
+<p>Nothing to install: the program runs inside your browser and your files are never uploaded. Rendering with TeX is not available there.</p>
+<p class="help"><a href="{{ docs_url }}/browser/">Open the browser edition</a></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="help" aria-labelledby="help-title">
+<h2 id="help-title">Help and source code</h2>
+<dl class="facts">
+<dt>Documentation</dt><dd><a href="{{ docs_url }}/quick-start.html">Quick start</a> · <a href="{{ docs_url }}/guides.html">Guides</a> · <a href="{{ docs_url }}/faq.html">Frequently asked questions</a></dd>
+<dt>Accuracy</dt><dd><a href="{{ docs_url }}/accuracy.html">How accurate is CiteProof?</a></dd>
+<dt>Report a problem</dt><dd><a href="{{ repository_url }}/issues">Issues on GitHub</a></dd>
+<dt>Source code</dt><dd><a href="{{ repository_url }}">{{ repository_label }}</a> · <a href="{{ repository_url }}/blob/main/CHANGELOG.md">Changelog</a></dd>
+<dt>Licence</dt><dd>MIT. Bundled third-party data keeps its own terms: CSL citation styles and locales (CC BY-SA 3.0), journal abbreviation lists (CC0 and U.S. public domain) and an English word list (SCOWL licence).</dd>
+<dt>How to cite</dt><dd><a href="{{ repository_url }}/blob/main/CITATION.cff">CITATION.cff</a>; GitHub also offers it as "Cite this repository".</dd>
+<dt>REST API</dt><dd><a href="/api/v1/openapi.json">REST API description</a></dd>
+<dt>Version</dt><dd>CiteProof {{ shell.version }}</dd>
+</dl>
+</section>
+
+</div>
+</div>
+{% endblock %}

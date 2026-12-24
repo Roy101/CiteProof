@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import mimetypes
 import re
 import secrets
@@ -58,7 +59,21 @@ from starlette.datastructures import FormData, UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from citeproof import __version__
-from citeproof.branding import PASTE_HINT, PASTE_SCOPE, tagline_html
+from citeproof.branding import (
+    CONTAINER_IMAGE,
+    DOCS_URL,
+    HOME_DESCRIPTION,
+    HOME_HEADLINE,
+    HOME_INTRO,
+    HOME_TITLE,
+    LOCAL_ADDRESS,
+    PACKAGE_URL,
+    PASTE_HINT,
+    PASTE_SCOPE,
+    REPOSITORY_URL,
+    SUMMARY,
+    tagline_html,
+)
 from citeproof.config.models import InputConfig, RunOptions
 from citeproof.errors import CiteProofError, InputError, UsageError
 from citeproof.model.enums import ApprovalState, InputFormat, RecordSourceFormat, RunMode, Severity, Verdict
@@ -73,6 +88,7 @@ from citeproof.pipeline.service_impl import (
 )
 from citeproof.pipeline.tenancy import (
     ACCOUNT_COOKIE,
+    MAX_PENDING_RUNS,
     Tenancy,
     TenancyMode,
     Tenant,
@@ -83,6 +99,7 @@ from citeproof.report.html_report import (
     GENERATOR_ID,
     NOT_CHECKED_WITH_UNREADABLE,
     VERDICT_LABEL,
+    VERDICT_MEANING,
     VERDICT_ORDER,
     PublicationRow,
     RecordRow,
@@ -91,9 +108,11 @@ from citeproof.report.html_report import (
     record_label,
 )
 from citeproof.report.reflist_exports import list_file_names
+from citeproof.web.about import release_links
 from citeproof.web.filters import WEB_FILTERS, record_url, run_url, safe_output
 from citeproof.web.overview import build_overview, fold_findings
 from citeproof.web.samples import SAMPLE_LIST, SAMPLE_PLACEHOLDER
+from citeproof.web.site_files import Site
 from citeproof.web.uploads import UploadBatch, UploadLimits, collect_uploads, project_name_for
 
 if TYPE_CHECKING:
@@ -199,6 +218,10 @@ def _environment() -> Environment:
     env.globals["paste_placeholder"] = SAMPLE_PLACEHOLDER
     env.globals["paste_hint"] = PASTE_HINT
     env.globals["paste_scope"] = PASTE_SCOPE
+    # the footer's links to the source code and the documentation (render_page replaces
+    # docs_url with "" on a server that serves the website itself)
+    env.globals["repository_url"] = REPOSITORY_URL
+    env.globals["docs_url"] = DOCS_URL
     env.finalize = safe_output
     return env
 
@@ -247,6 +270,7 @@ _GLOBAL_NAV: Final[tuple[tuple[str, str], ...]] = (
     ("Rules", "/rules"),
     ("Snapshots", "/snapshots"),
     ("Settings", "/settings"),
+    ("About", "/about"),
 )
 
 #: Run navigation: ``(title, path below /runs/{rid}, count key)``.
@@ -332,11 +356,25 @@ def _signed_in_account(request: Request) -> bool:
     return tenant is not None and tenant.kind == "account"
 
 
+def _signed_in_with_token(request: Request) -> bool:
+    """True when the request carries this token server's web session cookie (an anonymous
+    visitor of an open page such as /about is not signed in)."""
+    expected: str | None = getattr(request.app.state, "web_session", None)
+    if expected is None:
+        return False
+    given = request.cookies.get(_cookie(request, _SESSION_COOKIE), "")
+    return hmac.compare_digest(given.encode("utf-8", "replace"), expected.encode("ascii"))
+
+
 def _server_label(request: Request) -> str:
     if _tenancy(request) is None:
         return "Local server"
     tenant = tenant_of(request)
     if tenant is None:
+        # a visitor of a private-session server before their session exists (the About page)
+        tenancy = _tenancy(request)
+        if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE:
+            return "Private session"
         return "Shared server"
     if tenant.kind == "account" and tenant.name is not None:
         return f"Signed in as {tenant.name}" + (" (administrator)" if tenant.admin else "")
@@ -476,6 +514,79 @@ def _set_browser_cookie(request: Request, response: Response) -> None:
         )
 
 
+# ----------------------------------------------------------------------------- public pages
+#: The link-preview picture of the website (a file of the website served beside the checker).
+SOCIAL_IMAGE: Final = "/assets/social-preview.png"
+
+
+@dataclass(frozen=True)
+class PublicHead:
+    """What search engines and link previews read in the head of a public page of a server
+    that serves the website (``citeproof serve --site-dir``): its description, its canonical
+    address, the link-preview picture, and on the home page the structured data and the
+    search-engine verification tags."""
+
+    title: str
+    description: str
+    canonical: str
+    image: str
+    json_ld: Markup | None = None
+    verification: tuple[tuple[str, str], ...] = ()
+
+
+def site_of(request: Request) -> Site | None:
+    """The public website this server serves beside the checker, or ``None``."""
+    site = getattr(request.app.state, "site", None)
+    return site if isinstance(site, Site) else None
+
+
+def docs_base(request: Request) -> str:
+    """The address the pages link to for the guides, the accuracy page and the browser
+    edition: ``""`` (this server) when it serves the website, else :data:`DOCS_URL`."""
+    return "" if site_of(request) is not None else DOCS_URL
+
+
+def _json_ld(data: Mapping[str, Any]) -> Markup:
+    """Structured data for a ``<script type="application/ld+json">`` block, with ``<``, ``>``
+    and ``&`` escaped so the text can never end the element."""
+    text = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    safe = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return Markup(safe)  # noqa: S704 - JSON with every character that could end the element escaped
+
+
+def public_head(request: Request, path: str) -> PublicHead | None:
+    """The :class:`PublicHead` of the home page (``/``) or the About page (``/about``), or
+    ``None`` on a server without the website (a local server is no public site)."""
+    site = site_of(request)
+    if site is None:
+        return None
+    image = site.origin + SOCIAL_IMAGE if SOCIAL_IMAGE in site.files else ""
+    if path == "/":
+        settings = _settings(request)
+        verification = tuple(
+            (name, code)
+            for name, code in (
+                ("google-site-verification", getattr(settings, "google_site_verification", None)),
+                ("msvalidate.01", getattr(settings, "bing_site_verification", None)),
+            )
+            if code
+        )
+        return PublicHead(
+            title=HOME_TITLE,
+            description=HOME_DESCRIPTION,
+            canonical=f"{site.origin}/",
+            image=image,
+            json_ld=_json_ld(site.home_json_ld),
+            verification=verification,
+        )
+    return PublicHead(
+        title="About CiteProof: how it checks references, privacy, downloads",
+        description=SUMMARY,
+        canonical=f"{site.origin}{path}",
+        image=image,
+    )
+
+
 # ----------------------------------------------------------------------------- rendering
 def render_page(
     request: Request,
@@ -489,11 +600,13 @@ def render_page(
     scripts: Sequence[str] = (),
     status_code: int = 200,
     notices: Sequence[tuple[str, str]] = (),
+    head: PublicHead | None = None,
 ) -> HTMLResponse:
     """Render a page of the web UI with the shared layout.
 
     ``context`` holds the page's own variables; the layout adds ``shell`` (:class:`Shell`),
-    ``csrf_token``, ``csrf_field`` and ``page_title``. ``scripts`` are paths below
+    ``csrf_token``, ``csrf_field``, ``page_title``, ``docs_url`` (:func:`docs_base`) and
+    ``public_head`` (``head``: its title replaces ``page_title``). ``scripts`` are paths below
     ``/static/js/`` loaded with ``defer`` in addition to ``table.js`` and ``keys.js``.
     """
     notice_code = request.query_params.get("notice", "")
@@ -509,7 +622,7 @@ def render_page(
         notices=tuple(shown),
         scripts=tuple(f"/static/js/{s}" for s in ("keys.js", "table.js", *scripts)),
         offline=bool(getattr(settings, "offline", False)),
-        signed_in=getattr(settings, "token", None) is not None or _signed_in_account(request),
+        signed_in=_signed_in_with_token(request) or _signed_in_account(request),
         server_label=_server_label(request),
         account_name=account[0],
         account_admin=account[1],
@@ -527,9 +640,11 @@ def render_page(
             "shell": shell,
             "csrf_token": csrf_token(request),
             "csrf_field": CSRF_FIELD,
-            "page_title": f"{title} - CiteProof",
+            "page_title": head.title if head is not None else f"{title} - CiteProof",
             "css_href": "/static/css/citeproof.css",
             "header_context": "",
+            "docs_url": docs_base(request),
+            "public_head": head,
         }
     )
     response = HTMLResponse(html, status_code=status_code, headers={"Cache-Control": "no-store"})
@@ -828,6 +943,12 @@ def _projects_page(
         "server_offline": bool(getattr(_settings(request), "offline", False)),
         "max_upload": _upload_limits(services, _settings(request)).max_total_bytes,
         "paste_limit": paste_limit_text(services.projects.reflist_limits()),
+        # on the public server, a visitor without checks (and every crawler) also reads what
+        # CiteProof is: the home page of the website is this page there
+        "home_intro": site_of(request) is not None and not rows and services.registry.workspace is not None,
+        "home_headline": HOME_HEADLINE,
+        "home_intro_text": HOME_INTRO,
+        "home_browser": (site := site_of(request)) is not None and "/browser/" in site.files,
         **_style_context(request, options),
     }
     return render_page(
@@ -838,6 +959,7 @@ def _projects_page(
         current="/",
         scripts=("upload.js",),
         status_code=status_code,
+        head=public_head(request, "/") if status_code == 200 else None,
     )
 
 
@@ -845,6 +967,67 @@ def _projects_page(
 async def projects_page(request: Request) -> Response:
     """The projects and the New check form."""
     return await run_in_threadpool(_projects_page, request)
+
+
+# ----------------------------------------------------------------------------- about
+def _server_kind(request: Request) -> str:
+    """How this server keeps people's work, for the About page: ``"private"`` (a private session
+    per browser), ``"accounts"``, ``"token"`` (one workspace shared by everyone with the access
+    code) or ``"local"`` (one workspace on this computer)."""
+    tenancy = _tenancy(request)
+    if tenancy is not None:
+        return "private" if tenancy.mode is TenancyMode.PRIVATE else "accounts"
+    if getattr(_settings(request), "token", None) is not None:
+        return "token"
+    return "local"
+
+
+def _about_page(request: Request) -> HTMLResponse:
+    services = services_of(request)
+    settings = _settings(request)
+    tenancy = _tenancy(request)
+    kind = _server_kind(request)
+    context = {
+        "summary": SUMMARY,
+        "server_kind": kind,
+        "server_offline": bool(getattr(settings, "offline", False)),
+        "lifetime": None if tenancy is None else lifetime_text(tenancy.lifetime),
+        "has_workspace": tenant_of(request) is not None,
+        "can_delete": tenancy is not None and has_page(request, "/workspace/delete"),
+        "max_pending": None if tenancy is None else MAX_PENDING_RUNS,
+        # the limits of a hosted server apply to private sessions only
+        "hosted": tenancy.hosted if tenancy is not None and kind == "private" else None,
+        "max_upload": _upload_limits(services, settings).max_total_bytes,
+        "paste_limit": paste_limit_text(services.projects.reflist_limits()),
+        # a reference of a list that could not be read is "Not checked" too
+        "verdicts": tuple(
+            (v, NOT_CHECKED_WITH_UNREADABLE if v is Verdict.NOT_CHECKED else VERDICT_MEANING[v])
+            for v in VERDICT_ORDER
+        ),
+        "exports": tuple(label for fmt, label, _needs in _EXPORTS if fmt not in _BIB_ONLY_EXPORTS),
+        "bib_exports": tuple(label for fmt, label, _needs in _EXPORTS if fmt in _BIB_ONLY_EXPORTS),
+        "list_exports": (_REFLIST_ANNOTATED, _REFLIST_AS_BIB, _REFLIST_ZIP),
+        "release": release_links(__version__),
+        "package_url": PACKAGE_URL,
+        "container_image": CONTAINER_IMAGE,
+        "local_address": LOCAL_ADDRESS,
+        "repository_label": REPOSITORY_URL.split("://", 1)[-1],
+    }
+    return render_page(
+        request,
+        "pages/about.html.j2",
+        context,
+        title="About CiteProof",
+        current="/about",
+        head=public_head(request, "/about"),
+    )
+
+
+@router.get("/about", response_class=HTMLResponse)
+async def about_page(request: Request) -> Response:
+    """What CiteProof does and how, what this server keeps, and where to get CiteProof. It needs
+    no session: a visitor of a shared server can read it before starting a check."""
+    return await run_in_threadpool(_about_page, request)
 
 
 def _unique_name(services: LocalServices, wanted: str) -> str:
@@ -1266,6 +1449,11 @@ _EXPORTS: Final[tuple[tuple[str, str, bool], ...]] = (
 )
 #: Downloads about .bib entries, empty for a run that read only plain-text lists.
 _BIB_ONLY_EXPORTS: Final = frozenset({"bib-corrected", "bib-review", "diff"})
+#: Downloads of a run that checked a reference list: the annotated list and the list as .bib
+#: (when the run read one list), and all its files as one zip.
+_REFLIST_ANNOTATED: Final = "Annotated reference list (.txt)"
+_REFLIST_AS_BIB: Final = "Reference list as .bib"
+_REFLIST_ZIP: Final = "Reference list files (zip)"
 
 
 def _overview(request: Request, run_id: str) -> Response:
@@ -1292,10 +1480,10 @@ def _overview(request: Request, run_id: str) -> Response:
                 _corrected, annotated, bib = names[0]
                 exports = (
                     *exports,
-                    (f"{reflist_base}?file={quote(annotated, safe='')}", "Annotated reference list (.txt)"),
-                    (f"{reflist_base}?file={quote(bib, safe='')}", "Reference list as .bib"),
+                    (f"{reflist_base}?file={quote(annotated, safe='')}", _REFLIST_ANNOTATED),
+                    (f"{reflist_base}?file={quote(bib, safe='')}", _REFLIST_AS_BIB),
                 )
-            exports = (*exports, (reflist_base + "?archive=true", "Reference list files (zip)"))
+            exports = (*exports, (reflist_base + "?archive=true", _REFLIST_ZIP))
     return render_page(
         request,
         "pages/run_overview.html.j2",

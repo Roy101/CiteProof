@@ -64,6 +64,7 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import secrets
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
@@ -80,6 +81,7 @@ from fastapi.responses import Response
 from pydantic import SecretStr
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.routing import Match
 
 from citeproof import __version__
 from citeproof.adapters.accounts import form_key
@@ -111,6 +113,7 @@ from citeproof.pipeline.tenancy import (
 
 if TYPE_CHECKING:
     from citeproof.pipeline.service_impl import LocalServices
+    from citeproof.web.site_files import Site
 
 __all__ = [
     "ADMIN_ONLY_PATHS",
@@ -196,6 +199,10 @@ ADMIN_ONLY_PATHS: Final[frozenset[str]] = frozenset({"/settings"})
 WEB_UPLOAD_PATHS: Final[frozenset[str]] = frozenset({"/checks"})
 #: Paths of the web UI that never need the session (the login page and the static assets).
 _WEB_OPEN_PREFIXES: Final[tuple[str, ...]] = ("/static/", WEB_LOGIN_PATH)
+#: Pages of the web UI anyone may read without a session (exact paths): the About page says
+#: what CiteProof is and where to get it. On a server with private sessions, opening it does
+#: not create a session.
+_WEB_OPEN_PATHS: Final[frozenset[str]] = frozenset({"/about"})
 #: Media type of error bodies (RFC 9457).
 PROBLEM_MEDIA_TYPE: Final = "application/problem+json"
 #: Content security policy of every response (ARCHITECTURE.md section 14).
@@ -229,6 +236,12 @@ _OPEN_PATHS: Final = frozenset({f"{API_PREFIX}/health"})
 _UNSAFE_METHODS: Final = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 _READ_METHODS: Final = frozenset({"GET", "HEAD"})
 _LOOPBACK_NAMES: Final = frozenset({"localhost", "localhost.", "ip6-localhost", "ip6-loopback"})
+#: A search-engine verification code (the ``content`` of its meta tag).
+_VERIFICATION_RE: Final = re.compile(r"[A-Za-z0-9_-]{8,100}")
+#: Pages of the server that search engines may index: the checker and the About page. Every
+#: other answer of the server (people's checks, settings, sign-in, errors, the REST API)
+#: carries ``X-Robots-Tag: noindex``; the files of the public website carry none.
+_INDEXED_PATHS: Final = frozenset({"/", "/about"})
 
 T = TypeVar("T")
 
@@ -303,6 +316,14 @@ class ApiSettings:
     #: a cap on the checks waiting on the whole server, a time limit per check, a quota per
     #: workspace and a free-space floor. ``None``: a server of one person or one group.
     hosted: HostedLimits | None = None
+    #: Folder of the public website in its server layout (``scripts/build_site.py --layout
+    #: server``), answered beside the checker at the same addresses as on a static host
+    #: (:mod:`citeproof.web.site_files`). ``None``: no website.
+    site_dir: Path | None = None
+    #: Codes of the Google Search Console and Bing Webmaster Tools verification tags, written
+    #: on the home page when the server serves the website.
+    google_site_verification: str | None = None
+    bing_site_verification: str | None = None
 
     @property
     def session_lifetime(self) -> timedelta:
@@ -339,6 +360,15 @@ class ApiSettings:
             raise UsageError("the session lifetime must be between 1 and 400 days")
         if self.session_hours is not None and not 1 <= self.session_hours <= MAX_SESSION_HOURS:
             raise UsageError(f"the session lifetime must be between 1 and {MAX_SESSION_HOURS} hours")
+        for name, code in (
+            ("CITEPROOF_GOOGLE_SITE_VERIFICATION", self.google_site_verification),
+            ("CITEPROOF_BING_SITE_VERIFICATION", self.bing_site_verification),
+        ):
+            if code is not None and not _VERIFICATION_RE.fullmatch(code):
+                raise UsageError(
+                    f"{name} must be the code of the verification meta tag "
+                    "(8 to 100 letters, digits, - and _)"
+                )
 
 
 def normalize_hosts(names: Sequence[str]) -> tuple[str, ...]:
@@ -756,7 +786,12 @@ async def _enter_tenant(
     Returns a response that ends the request (sign-in needed, or a page only administrators
     may open), and a private-session cookie value to set on the response.
     """
-    open_path = path.startswith(_WEB_OPEN_PREFIXES) or path in _OPEN_PATHS or path == WEB_LOGOUT_PATH
+    open_path = (
+        path.startswith(_WEB_OPEN_PREFIXES)
+        or path in _WEB_OPEN_PATHS
+        or path in _OPEN_PATHS
+        or path == WEB_LOGOUT_PATH
+    )
     reading = request.method in _READ_METHODS
     tenant: Tenant | None = None
     cookie: str | None = None
@@ -787,7 +822,9 @@ async def _enter_tenant(
         navigate = request.headers.get("sec-fetch-mode", "").lower() == "navigate"
         # a request from another site that carries no cookie (an image, a script) must not
         # replace this browser's session cookie with a new one
-        may_create = not open_path and (fetch_site in ("", "none", "same-origin") or navigate)
+        may_create = (
+            not open_path and (fetch_site in ("", "none", "same-origin") or navigate) and _has_route(request)
+        )
         if tenancy.sweep_due():
             await run_in_threadpool(tenancy.sweep)
         tenant, cookie = tenancy.private_session(
@@ -800,6 +837,16 @@ async def _enter_tenant(
     if path in ADMIN_ONLY_PATHS and (tenant is None or not tenant.admin):
         return _not_found(request, path), None
     return None, cookie
+
+
+def _has_route(request: Request) -> bool:
+    """Whether a route of the server answers the address of ``request``. An address no route
+    answers (a mistyped or former address) gets the not-found page without a new session."""
+    app = request.scope.get("app")
+    routes = getattr(getattr(app, "router", None), "routes", None)
+    if routes is None:
+        return True
+    return any(route.matches(request.scope)[0] is not Match.NONE for route in routes)
 
 
 #: Key of the visitor-address hashes of this process (new at each start; never stored).
@@ -830,6 +877,7 @@ def visitor_address(request: Request) -> str | None:
 def _guard(
     settings: ApiSettings,
     tenancy: Tenancy | None = None,
+    site: Site | None = None,
 ) -> Callable[[Request, Callable[[Request], Awaitable[Response]]], Awaitable[Response]]:
     token = settings.token.get_secret_value().encode("utf-8") if settings.token is not None else None
     session = web_session_value(settings.token) if settings.token is not None else None
@@ -843,6 +891,8 @@ def _guard(
     async def guard(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         path = request.url.path
         api = path == "/api" or path.startswith("/api/")
+        # a file of the public website: open to everyone, answered before any session
+        public = site is not None and not api and request.method in _READ_METHODS and site.answers(path)
         response = _check_request(
             request,
             path=path,
@@ -852,7 +902,12 @@ def _guard(
             session=session,
             allowed_hosts=allowed,
             proxied_hosts=proxied,
+            public=public,
         )
+        if public and response is None and site is not None:
+            response = site.response(request)
+            _security_headers(response, api=False)
+            return response
         cookie: str | None = None
         if response is None and tenancy is not None:
             response, cookie = await _enter_tenant(request, tenancy, path=path, api=api)
@@ -888,6 +943,9 @@ def _guard(
                     path="/",
                 )
         _security_headers(response, api=api)
+        if path not in _INDEXED_PATHS:
+            # people's checks, settings, sign-in, errors and the REST API stay out of search
+            response.headers.setdefault("X-Robots-Tag", "noindex")
         if path.startswith("/static/"):
             # always revalidated (ETag): after an update no browser keeps the old style sheet
             response.headers.setdefault("Cache-Control", "no-cache")
@@ -924,7 +982,11 @@ def _check_request(
     session: str | None = None,
     allowed_hosts: frozenset[str] = frozenset(),
     proxied_hosts: frozenset[str] = frozenset(),
+    public: bool = False,
 ) -> Response | None:
+    """The answer that ends a request before it reaches its route: a wrong host, a form from
+    another site, or a missing token. ``public``: a file of the public website, which needs
+    no token."""
     host = _host_name(request.headers.get("host", ""))
     if loopback_only and not is_loopback(host) and host.strip().lower().rstrip(".") not in proxied_hosts:
         return problem_response(
@@ -957,8 +1019,10 @@ def _check_request(
             return _cross_origin(path)
     if (
         not api
+        and not public
         and token is not None
         and not path.startswith(_WEB_OPEN_PREFIXES)
+        and path not in _WEB_OPEN_PATHS
         and not _has_session(request, session)
     ):
         if request.method in _READ_METHODS:
@@ -1268,15 +1332,53 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.add_exception_handler(StarletteHTTPException, _http_error)
     app.add_exception_handler(Exception, _unexpected_error)
-    app.middleware("http")(_guard(cfg, tenancy))
-    app.add_middleware(BodyLimitMiddleware, settings=cfg)
-    app.add_middleware(HeadAsGetMiddleware)
     app.state.api_routes = _register(app, "citeproof.api.routes", ROUTE_MODULES, prefix=API_PREFIX)
     app.state.web_modules = _register(app, "citeproof.web", WEB_MODULES, prefix=None)
+    site = _without_routes(_load_site(cfg.site_dir), app)
+    # the public website beside the checker (None: none); read by the pages of the web UI
+    app.state.site = site
+    app.middleware("http")(_guard(cfg, tenancy, site))
+    app.add_middleware(BodyLimitMiddleware, settings=cfg)
+    app.add_middleware(HeadAsGetMiddleware)
     if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE and app.state.web_modules:
         # forms a visitor has open stay valid when the server restarts (an update)
         app.state.web_csrf_secret = form_key(workspace)
     return app
+
+
+def _load_site(folder: Path | None) -> Site | None:
+    """The public website of ``folder`` (``--site-dir``), or ``None``. A folder without a
+    usable server build logs one warning and the server runs without the website: the
+    checker never depends on it."""
+    if folder is None:
+        return None
+    from citeproof.web.site_files import SiteUnavailable, load_site
+
+    try:
+        return load_site(folder)
+    except SiteUnavailable as exc:
+        _log.warning("the public website is not served: %s", exc)
+        return None
+
+
+def _without_routes(site: Site | None, app: FastAPI) -> Site | None:
+    """``site`` without the addresses a route of the server answers: a file of the website
+    never takes the place of a page of the checker (it would be answered first). Each such
+    file is logged once and left out."""
+    if site is None:
+        return None
+    taken = [
+        address
+        for address in (*site.files, *site.redirects)
+        if any(
+            route.matches({"type": "http", "path": address, "root_path": "", "method": "GET"})[0]
+            is not Match.NONE
+            for route in app.router.routes
+        )
+    ]
+    for address in sorted(set(taken)):
+        _log.warning("the website's %s is not served: it is an address of the checker", address)
+    return site.without(taken) if taken else site
 
 
 class _QuietTracebacks(logging.Filter):

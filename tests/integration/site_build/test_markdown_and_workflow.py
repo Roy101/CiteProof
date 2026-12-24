@@ -14,6 +14,7 @@ pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github" / "workflows" / "pages.yml"
+DOCKER_WORKFLOW = ROOT / ".github" / "workflows" / "docker.yml"
 
 
 def test_headings_get_unique_anchors_and_toc(site: ModuleType) -> None:
@@ -46,10 +47,15 @@ def test_slugify(site: ModuleType, text: str, slug: str) -> None:
     assert site.slugify(text) == slug
 
 
-def _workflow() -> dict[str, Any]:
-    data = YAML(typ="safe").load(WORKFLOW.read_text(encoding="utf-8"))
+def _workflow(path: Path = WORKFLOW) -> dict[str, Any]:
+    data = YAML(typ="safe").load(path.read_text(encoding="utf-8"))
     assert isinstance(data, dict)
     return data
+
+
+def _triggers(wf: dict[str, Any]) -> Any:
+    # PyYAML-style loaders read the "on" key as True
+    return wf.get("on", wf.get(True))
 
 
 def test_workflow_parses_and_has_least_privilege() -> None:
@@ -62,31 +68,87 @@ def test_workflow_parses_and_has_least_privilege() -> None:
     assert deploy["needs"] == "build"
     assert deploy["environment"]["name"] == "github-pages"
     assert wf["concurrency"]["cancel-in-progress"] is False
+    assert set(wf["jobs"]) == {"build", "deploy"}  # no IndexNow submission of former addresses
 
 
 def test_workflow_pins_actions_to_commits() -> None:
-    text = WORKFLOW.read_text(encoding="utf-8")
-    uses = re.findall(r"uses:\s*(\S+)(.*)", text)
-    assert uses
-    for ref, comment in uses:
-        name, _, sha = ref.partition("@")
-        assert re.fullmatch(r"[0-9a-f]{40}", sha), ref
-        assert re.search(r"#\s*v\d", comment), ref
-        assert name.split("/")[0] in {"actions", "astral-sh"}, ref
+    for path in (WORKFLOW, DOCKER_WORKFLOW):
+        text = path.read_text(encoding="utf-8")
+        uses = re.findall(r"uses:\s*(\S+)(.*)", text)
+        assert uses
+        for ref, comment in uses:
+            name, _, sha = ref.partition("@")
+            assert re.fullmatch(r"[0-9a-f]{40}", sha), ref
+            assert re.search(r"#\s*v\d", comment), ref
+            assert name.split("/")[0] in {"actions", "astral-sh", "docker"}, ref
 
 
-def test_workflow_passes_settings_through_the_environment() -> None:
-    """Untrusted values reach the shell as environment variables, never interpolated."""
+def test_pages_publishes_only_the_redirect_pages_and_only_by_hand() -> None:
+    """GitHub Pages holds the redirect layout for the former address; it is deployed by hand
+    only, after a first step has seen the new address serve the website (so the former site
+    is never replaced by redirects to pages that do not exist yet). No schedule, no usage
+    numbers, no secrets, no counting."""
     wf = _workflow()
-    steps = {s.get("name"): s for s in wf["jobs"]["build"]["steps"]}
-    build = steps["Build and check the site"]
-    assert build["env"]["SITE_DOMAIN"] == "${{ vars.SITE_DOMAIN }}"
-    for step in wf["jobs"]["build"]["steps"]:
+    assert set(_triggers(wf)) == {"workflow_dispatch"}
+    steps = wf["jobs"]["build"]["steps"]
+    first = steps[0]
+    assert "https://citeproof.usask.ca" in str(first.get("env", {}))
+    assert "sitemap.xml" in first["run"] and "guides.html" in first["run"] and "exit 1" in first["run"]
+    by_name = {s.get("name"): s for s in steps}
+    build = by_name["Build and check the redirect pages"]
+    assert "--layout redirect" in build["run"] and "--check-only" in build["run"]
+    assert "--domain citeproof.palashroy.me" in build["run"]
+    assert build["env"] == {
+        "SITE_GOOGLE_VERIFICATION": "${{ vars.SITE_GOOGLE_VERIFICATION }}",
+        "SITE_BING_VERIFICATION": "${{ vars.SITE_BING_VERIFICATION }}",
+    }
+    text = WORKFLOW.read_text(encoding="utf-8")
+    for absent in (
+        "secrets.",
+        "GOATCOUNTER",
+        "SITE_FETCH_USAGE",
+        "schedule",
+        "indexnow",
+        "build_browser_bundle",
+    ):
+        assert absent not in text, absent
+    for step in steps:
         assert "${{" not in step.get("run", ""), step.get("name")
-    assert "scripts/build_site.py" in build["run"]
-    assert "--check-only" in build["run"]
-    checkout = steps["Check out"]
-    assert checkout["with"]["persist-credentials"] is False
+    assert by_name["Check out"]["with"]["persist-credentials"] is False
+
+
+def test_docker_workflow_builds_the_server_website_into_the_release_image() -> None:
+    """The release image carries the website in its server layout: built once by the job
+    "site" (browser edition tested in Chrome first, usage numbers read once, no counting and
+    no verification codes), handed to the image build as the named context "site", and
+    checked in the published image."""
+    wf = _workflow(DOCKER_WORKFLOW)
+    site_job = wf["jobs"]["site"]
+    assert site_job["permissions"] == {"contents": "read"}
+    steps = {s.get("name"): s for s in site_job["steps"]}
+    assert steps["Check out"]["with"] == {"persist-credentials": False, "fetch-depth": 0}
+    tests = steps["Test the browser edition in headless Chrome"]
+    assert tests["env"]["CITEPROOF_REQUIRE_BROWSER"] == "1"
+    build = steps["Build and check the website (server layout)"]
+    assert "--layout server" in build["run"] and "--check-only" in build["run"]
+    assert build["env"]["GITHUB_TOKEN"] == "${{ github.token }}"  # noqa: S105
+    assert build["env"]["SITE_FETCH_USAGE"] == "1"
+    for name in ("GOATCOUNTER_CODE", "GOATCOUNTER_API_TOKEN", "SITE_DOMAIN", "SITE_GOOGLE_VERIFICATION"):
+        assert name not in build["env"], name
+    for step in site_job["steps"]:
+        assert "${{" not in step.get("run", ""), step.get("name")
+        assert "secrets." not in str(step), step.get("name")
+    publish = wf["jobs"]["publish"]
+    assert publish["needs"] == ["test", "site"]
+    pushed = next(s for s in publish["steps"] if s.get("name", "").startswith("Build and push"))
+    assert pushed["with"]["build-contexts"].strip() == "site=${{ runner.temp }}/site"
+    check = next(s for s in publish["steps"] if s.get("name") == "The published image serves the website")
+    assert "/opt/citeproof-site/site.json" in check["run"] and "${{" not in check["run"]
+    # the Dockerfile's placeholder stage is the one the named context replaces
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "FROM scratch AS site" in dockerfile
+    assert "COPY --from=site / /opt/citeproof-site/" in dockerfile
+    assert "!docker/site-placeholder/" in (ROOT / ".dockerignore").read_text(encoding="utf-8")
 
 
 def test_docs_group_pins_the_markdown_library() -> None:
@@ -97,46 +159,3 @@ def test_docs_group_pins_the_markdown_library() -> None:
     assert docs == ["markdown-it-py==4.3.0"]
     runtime = " ".join(data["project"]["dependencies"])
     assert "markdown-it" not in runtime
-
-
-def test_workflow_refreshes_usage_daily_and_keeps_tokens_in_the_environment() -> None:
-    wf = _workflow()
-    # PyYAML-style loaders read the "on" key as True
-    triggers = wf.get("on", wf.get(True))
-    assert isinstance(triggers, dict)
-    assert [s["cron"] for s in triggers["schedule"]] == ["17 3 * * *"]
-    steps = {s.get("name"): s for s in wf["jobs"]["build"]["steps"]}
-    env = steps["Build and check the site"]["env"]
-    assert env["GOATCOUNTER_CODE"] == "${{ vars.GOATCOUNTER_CODE }}"
-    assert env["GOATCOUNTER_API_TOKEN"] == "${{ secrets.GOATCOUNTER_API_TOKEN }}"  # noqa: S105
-    assert env["GITHUB_TOKEN"] == "${{ github.token }}"  # noqa: S105
-    assert env["SITE_GOOGLE_VERIFICATION"] == "${{ vars.SITE_GOOGLE_VERIFICATION }}"
-    assert env["SITE_BING_VERIFICATION"] == "${{ vars.SITE_BING_VERIFICATION }}"
-    assert env["SITE_FETCH_USAGE"] == "1"
-    # secrets reach only the step that needs them
-    for name, step in steps.items():
-        if name != "Build and check the site":
-            assert "secrets." not in str(step), name
-
-
-def test_workflow_dates_pages_from_the_full_history() -> None:
-    steps = {s.get("name"): s for s in _workflow()["jobs"]["build"]["steps"]}
-    assert steps["Check out"]["with"]["fetch-depth"] == 0
-
-
-def test_indexnow_job_runs_after_a_deploy_and_never_fails_it() -> None:
-    wf = _workflow()
-    job = wf["jobs"]["indexnow"]
-    assert job["needs"] == "deploy"
-    assert job["permissions"] == {}
-    assert job["continue-on-error"] is True
-    assert "refs/heads/main" in job["if"] and "schedule" in job["if"]
-    assert job["env"]["SITE_DOMAIN"] == "${{ vars.SITE_DOMAIN }}"
-    (step,) = job["steps"]
-    run = step["run"]
-    assert "${{" not in run
-    assert "https://api.indexnow.org/indexnow" in run
-    assert "sitemap.xml" in run and '"keyLocation"' in run
-    # every way out of the script ends the step successfully
-    assert "exit 1" not in run and "|| true" in run
-    assert "uses" not in step

@@ -6,7 +6,7 @@
 #   useradd --system --home-dir /srv/citeproof --shell /usr/sbin/nologin citeproof
 #   install -d -m 700 -o citeproof -g citeproof /srv/citeproof /srv/citeproof/workspace
 #   python3 -m venv /opt/citeproof
-#   /opt/citeproof/bin/pip install "citeproof[api]==0.2.0"
+#   /opt/citeproof/bin/pip install "citeproof[api]==0.2.1"
 #   install -d -m 700 /etc/citeproof
 #   install -m 600 deploy/citeproof.env.example /etc/citeproof/citeproof.env   # then fill it in
 #   cp deploy/systemd/citeproof.service /etc/systemd/system/ && systemctl daemon-reload

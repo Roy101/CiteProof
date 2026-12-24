@@ -100,6 +100,10 @@ def test_base_images_are_pinned_by_digest() -> None:
     for word, rest in ins:
         if word == "FROM":
             image = rest.split()[0]
+            # "scratch" is no image: only the website's placeholder stage, which holds files
+            if image == "scratch":
+                assert rest.split()[1:] == ["AS", "site"], rest
+                continue
             assert image in ("${PYTHON_IMAGE}", "${UV_IMAGE}"), image
 
 
@@ -508,7 +512,12 @@ def test_workflow_pushes_only_for_version_tags() -> None:
     tag_only = "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')"
     assert jobs["publish"]["if"] == tag_only
     assert jobs["compose"]["if"] == tag_only
-    assert jobs["publish"]["needs"] == "test"
+    assert jobs["publish"]["needs"] == ["test", "site"]
+    # the image with the website is checked by hand without being pushed
+    assert jobs["site-image"]["if"] == "github.event_name == 'workflow_dispatch'"
+    checked = next(s for s in jobs["site-image"]["steps"] if "build-push-action" in str(s.get("uses", "")))
+    assert checked["with"]["push"] is False and checked["with"]["load"] is True
+    assert "site=" in checked["with"]["build-contexts"]
     test_build = next(s for s in jobs["test"]["steps"] if "build-push-action" in str(s.get("uses", "")))
     assert test_build["with"]["push"] is False
     pushed = next(s for s in jobs["publish"]["steps"] if "build-push-action" in str(s.get("uses", "")))

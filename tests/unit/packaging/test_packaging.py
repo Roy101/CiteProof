@@ -57,7 +57,7 @@ def test_web_ui_packages_are_base_dependencies() -> None:
 
 def test_distribution_setting_exists_and_has_no_placeholder() -> None:
     settings = _pyproject()["tool"]["citeproof"]["distribution"]
-    assert set(settings) == {"repository", "documentation"}
+    assert set(settings) == {"repository", "homepage", "documentation"}
     for value in settings.values():
         assert "<" not in value and "example" not in value.lower()
 
@@ -76,6 +76,16 @@ def test_urls_are_derived_from_the_repository() -> None:
     }
     custom = hook.project_urls("https://github.com/o/citeproof/", "https://citeproof.example.org")
     assert custom["Documentation"] == "https://citeproof.example.org/"
+    assert custom["Homepage"] == "https://github.com/o/citeproof"
+    # the project's own website as the home page; a documentation page is linked as it is
+    site = hook.project_urls(
+        "https://github.com/o/citeproof",
+        "https://citeproof.example.org/quick-start.html",
+        "https://citeproof.example.org",
+    )
+    assert site["Homepage"] == "https://citeproof.example.org/"
+    assert site["Documentation"] == "https://citeproof.example.org/quick-start.html"
+    assert site["Source"] == "https://github.com/o/citeproof"
     assert hook.project_urls("https://github.com/o/o.github.io")["Documentation"] == "https://o.github.io/"
     other = hook.project_urls("https://git.example.org/team/citeproof")
     assert "Documentation" not in other

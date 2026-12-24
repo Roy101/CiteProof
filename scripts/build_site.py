@@ -3,21 +3,33 @@ bundle that works unchanged on GitHub Pages, on a custom domain and on any stati
 
 Usage::
 
-    python scripts/build_site.py [--out DIR] [--domain HOST] [--repository URL]
-                                 [--browser DIR] [--goatcounter CODE]
+    python scripts/build_site.py [--out DIR] [--layout static|server|redirect] [--domain HOST]
+                                 [--repository URL] [--browser DIR] [--goatcounter CODE]
                                  [--fetch-usage | --usage-file FILE] [--check-only]
     python scripts/build_site.py --social-image
     python scripts/build_site.py --icons
 
 Settings (a command-line option wins over the environment variable):
 
+``--layout``
+    ``static`` (the default): the complete website for a static host, with its own home page.
+    ``server``: the website as the CiteProof server serves it beside the checker
+    (``citeproof serve --site-dir``, the official container image): the checker is the home
+    page, so the bundle has no ``index.html``, no ``404.html``, no host files and no paste
+    hand-off script, and it holds ``site.json`` (:data:`SITE_JSON`), from which the server
+    takes the address, the content security policies and the home page's structured data.
+    Pages may link to the server's own pages (the home page and ``about``). A server build
+    never counts visits and carries no verification tags (the server writes those itself).
+    ``redirect``: a page at every address of the former website (:data:`OLD_DOMAIN`) that
+    sends the visitor to the same page at :data:`DEFAULT_DOMAIN`, for GitHub Pages.
 ``--domain`` / ``SITE_DOMAIN``
-    The domain the site is served from; by default ``citeproof.palashroy.me``. A ``CNAME``
-    file holding it is written at the root of the bundle, and it makes the absolute addresses
-    that search engines and link previews need: canonical links, Open Graph tags,
-    ``sitemap.xml`` and the ``Sitemap`` line of ``robots.txt``. ``none`` builds a site without
-    a domain (for ``<user>.github.io/<repository>/``): no ``CNAME``, no absolute addresses.
-    Links between pages are always relative.
+    The domain the site is served from; by default ``citeproof.usask.ca`` (``citeproof.palashroy.me``
+    for the redirect layout). In the static layout a ``CNAME`` file holding it is written at
+    the root of the bundle; in every layout it makes the absolute addresses that search
+    engines and link previews need: canonical links, Open Graph tags, ``sitemap.xml`` and the
+    ``Sitemap`` line of ``robots.txt``. ``none`` builds a static site without a domain (for
+    ``<user>.github.io/<repository>/``): no ``CNAME``, no absolute addresses. Links between
+    pages are always relative.
 ``--repository`` / ``CITEPROOF_REPOSITORY_URL``
     Optional public repository address (``https://github.com/<owner>/<repo>``). It adds the
     links to the source code, the Releases page (desktop downloads) and the container image.
@@ -109,6 +121,10 @@ import citeproof
 from citeproof.adapters.clock import FakeClock, SystemClock
 from citeproof.adapters.http.cache import OfflineTerminal
 from citeproof.branding import (
+    HOME_DESCRIPTION,
+    HOME_HEADLINE,
+    HOME_INTRO,
+    HOME_TITLE,
     LIST_INPUT,
     PARTLY_READ,
     PASTE_HINT,
@@ -141,9 +157,27 @@ FONTS_CSS: Final = Path("src", "citeproof", "web", "static", "css", "fonts.css")
 FONTS_DIR: Final = Path("src", "citeproof", "web", "static", "fonts")
 DEFAULT_OUT: Final = Path("build", "site")
 
-#: The canonical home of the website. ``--domain none`` builds a site without one.
-DEFAULT_DOMAIN: Final = "citeproof.palashroy.me"
+#: The canonical home of the website: the CiteProof server, which serves these pages beside
+#: the checker. ``--domain none`` builds a site without one.
+DEFAULT_DOMAIN: Final = "citeproof.usask.ca"
 NO_DOMAIN: Final = "none"
+#: The former home of the website (GitHub Pages). The redirect layout is built for it.
+OLD_DOMAIN: Final = "citeproof.palashroy.me"
+
+#: The layouts of a build (see the module documentation).
+LAYOUT_STATIC: Final = "static"
+LAYOUT_SERVER: Final = "server"
+LAYOUT_REDIRECT: Final = "redirect"
+LAYOUTS: Final = (LAYOUT_STATIC, LAYOUT_SERVER, LAYOUT_REDIRECT)
+
+#: The file of a server build that the CiteProof server reads (``citeproof.web.site_files``).
+SITE_JSON: Final = "site.json"
+SITE_JSON_FORMAT: Final = 1
+
+#: Pages of the CiteProof server itself that the pages of a server build may link to, as
+#: bundle paths: the checker (the home page, ``./``) and the About page. ``index.html`` is
+#: answered by the server with a redirect to its home page.
+SERVER_PAGES: Final = ("index.html", "about")
 
 #: The heading of the held-out test results in EVALUATION.md (section 13.25), as an anchor.
 EVALUATION_ANCHOR: Final = "#fresh-held-out-test-split-benchmark-v2-scored-once"
@@ -232,14 +266,7 @@ class Page:
 #: is unique, says plainly what the page holds, and fits in a search result (titles of at most
 #: 60 characters, descriptions of at most 155; a test checks both).
 PAGES: Final[tuple[Page, ...]] = (
-    Page(
-        "index.html",
-        "index.html.j2",
-        "Home",
-        "Free reference and citation checker for BibTeX | CiteProof",
-        "Free checker for BibTeX, LaTeX, PDF and pasted reference lists: flags fake citations, "
-        "wrong DOIs and retractions. Rule-based, no AI.",
-    ),
+    Page("index.html", "index.html.j2", "Home", HOME_TITLE, HOME_DESCRIPTION),
     Page(
         "reference-lists.html",
         "reference-lists.md",
@@ -607,6 +634,8 @@ class Settings:
     domain: str | None = None
     repository: Repository | None = None
     browser_dir: Path | None = None
+    #: :data:`LAYOUT_STATIC`, :data:`LAYOUT_SERVER` or :data:`LAYOUT_REDIRECT`.
+    layout: str = LAYOUT_STATIC
     goatcounter: str | None = None
     google_verification: str | None = None
     bing_verification: str | None = None
@@ -620,6 +649,11 @@ class Settings:
     def origin(self) -> str | None:
         """``https://<domain>`` (no trailing slash), or ``None`` without a domain."""
         return f"https://{self.domain}" if self.domain else None
+
+    @property
+    def server(self) -> bool:
+        """The site is served by the CiteProof server, beside the checker."""
+        return self.layout == LAYOUT_SERVER
 
     @property
     def count_endpoint(self) -> str | None:
@@ -701,14 +735,21 @@ def resolve_settings(
     google_verification: str | None = None,
     bing_verification: str | None = None,
     usage: UsageStats | None = None,
+    layout: str = LAYOUT_STATIC,
 ) -> Settings:
     """Command-line values win over the environment, which wins over ``pyproject.toml``.
 
     The domain defaults to :data:`DEFAULT_DOMAIN` when neither gives one (an empty
     environment variable counts as not given); ``none``, or an empty command-line value,
-    builds without a domain."""
+    builds without a domain. The redirect layout is built for :data:`OLD_DOMAIN` unless a
+    domain is given on the command line. A server build needs a domain and refuses visit
+    counting and verification codes."""
+    if layout not in LAYOUTS:
+        raise SiteError(f"the layout must be one of {', '.join(LAYOUTS)}; got {layout!r}")
     if domain is not None:
         dom = parse_domain(domain)
+    elif layout == LAYOUT_REDIRECT:
+        dom = OLD_DOMAIN
     else:
         dom = parse_domain(environ.get("SITE_DOMAIN") or DEFAULT_DOMAIN)
     repo_text = repository if repository is not None else environ.get("CITEPROOF_REPOSITORY_URL")
@@ -724,10 +765,25 @@ def resolve_settings(
     def pick(cli: str | None, env: str) -> str | None:
         return cli if cli is not None else environ.get(env)
 
+    if layout == LAYOUT_SERVER:
+        if dom is None:
+            raise SiteError("a server build needs a domain (the address the server is reached at)")
+        if parse_goatcounter(pick(goatcounter, "GOATCOUNTER_CODE")):
+            raise SiteError("a server build never counts visits: leave GOATCOUNTER_CODE unset")
+        if pick(google_verification, "SITE_GOOGLE_VERIFICATION") or pick(
+            bing_verification, "SITE_BING_VERIFICATION"
+        ):
+            raise SiteError(
+                "a server build carries no verification codes: the server writes them on its home "
+                "page (CITEPROOF_GOOGLE_SITE_VERIFICATION, CITEPROOF_BING_SITE_VERIFICATION)"
+            )
+    if layout == LAYOUT_REDIRECT and dom is None:
+        raise SiteError("the redirect layout needs the domain of the former website")
     return Settings(
         domain=dom,
         repository=parse_repository(repo_text),
         browser_dir=browser_dir,
+        layout=layout,
         goatcounter=parse_goatcounter(pick(goatcounter, "GOATCOUNTER_CODE")),
         google_verification=parse_verification(
             "SITE_GOOGLE_VERIFICATION", pick(google_verification, "SITE_GOOGLE_VERIFICATION")
@@ -749,6 +805,19 @@ _EXTRA_SOURCES: Final[Mapping[str, tuple[str, ...]]] = {
     "metrics.html": ("src/citeproof/data/metrics",),
 }
 BROWSER_SOURCES: Final = ("site/browser",)
+#: The sources of the CiteProof server's own public pages, for their sitemap dates in a server
+#: build: the checker (the home page there) and the About page. Keys of
+#: :attr:`Settings.page_dates`.
+SERVER_HOME: Final = "server:/"
+SERVER_ABOUT: Final = "server:/about"
+SERVER_SOURCES: Final[Mapping[str, tuple[str, ...]]] = {
+    SERVER_HOME: (
+        "src/citeproof/web/templates/pages/projects.html.j2",
+        "src/citeproof/web/templates/pages/_home_intro.html.j2",
+        "src/citeproof/branding.py",
+    ),
+    SERVER_ABOUT: ("src/citeproof/web/templates/pages/about.html.j2", "src/citeproof/web/about.py"),
+}
 
 
 def page_sources(page: Page) -> tuple[str, ...]:
@@ -812,6 +881,10 @@ def git_page_dates(root: Path = REPO) -> tuple[tuple[str, str], ...]:
     day = _git_date(root, BROWSER_SOURCES)
     if day is not None:
         out.append(("browser/", day))
+    for key, sources in SERVER_SOURCES.items():
+        day = _git_date(root, sources)
+        if day is not None:
+            out.append((key, day))
     return tuple(out)
 
 
@@ -1999,6 +2072,10 @@ def _context(settings: Settings) -> dict[str, Any]:
         "touch_icon": ICONS[0][0],
         "author_name": AUTHOR_NAME,
         "markdown_href": None,
+        # served by the CiteProof server beside the checker: the home page is the checker
+        "server": settings.server,
+        "home_headline": HOME_HEADLINE,
+        "home_intro": HOME_INTRO,
     }
 
 
@@ -2017,7 +2094,7 @@ def _page_context(base: Mapping[str, Any], settings: Settings, page: Page) -> di
     )
     if page.file != "index.html":
         context["site_verification"] = ()
-    elif settings.browser_dir is not None:
+    elif settings.browser_dir is not None and not settings.server:
         context["handoff_script"] = HANDOFF_SCRIPT
         context["csp"] = content_security_policy(settings, handoff=True)
     return context
@@ -2049,6 +2126,8 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
     base["providers"] = provider_rows()
     out: dict[str, bytes] = {}
     for listed in PAGES:
+        if settings.server and listed.file == "index.html":
+            continue  # the checker of the server is the home page
         page = page_for(settings, listed)
         context = _page_context(base, settings, page)
         src = page.source
@@ -2086,7 +2165,9 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
         if nodes:
             text = insert_json_ld(text, graph(nodes))
         out[page.file] = _tidy(text).encode("utf-8")
-    out[NOT_FOUND.file] = render_not_found(settings, env, base, root or source.parent.parent)
+    if not settings.server:
+        # the server answers a missing address with its own page
+        out[NOT_FOUND.file] = render_not_found(settings, env, base, root or source.parent.parent)
     return out
 
 
@@ -2492,6 +2573,12 @@ def llms_txt(settings: Settings, pages: Mapping[str, bytes], providers: Sequence
 
     lines += ["", "## Docs", "", *(entry(p) for p in docs)]
     run = []
+    if settings.server:
+        run.append(
+            f"- [Check references online]({_abs(settings, '')}): paste a list or upload the paper's "
+            "files on this server; each browser gets a private session that the server deletes "
+            "after a while."
+        )
     if settings.browser_dir is not None:
         run.append(
             f"- [Browser edition]({_abs(settings, 'browser/')}): checks references inside the "
@@ -2545,15 +2632,40 @@ def plain_text_files(settings: Settings, pages: Mapping[str, bytes]) -> dict[str
 
 
 # ----------------------------------------------------------------------------- crawler files
+#: Addresses of the CiteProof server that robots.txt of a server build keeps crawlers out of:
+#: the REST API and everything that belongs to one person's checks. ``/rules`` (the rule
+#: settings) is not listed, because a prefix would also hide ``/rules.html``; the server marks
+#: such pages ``X-Robots-Tag: noindex`` instead.
+SERVER_DISALLOW: Final = (
+    "/api/",
+    "/projects/",
+    "/runs/",
+    "/evidence/",
+    "/queue/",
+    "/workspace/",
+    "/snapshots/",
+)
+
+
 def robots_txt(settings: Settings) -> bytes:
     """Every page may be crawled and indexed by every crawler, search engines and answer
-    engines alike: one group for all of them, with nothing disallowed. The sitemap is named
-    when the site has a domain."""
-    lines = [
-        "# CiteProof website: every page may be crawled and indexed by every crawler.",
-        "User-agent: *",
-        "Allow: /",
-    ]
+    engines alike: one group for all of them. Nothing is disallowed on a static host; on the
+    CiteProof server, the REST API and the addresses of people's own checks are
+    (:data:`SERVER_DISALLOW`). The sitemap is named when the site has a domain."""
+    if settings.server:
+        lines = [
+            "# CiteProof: the checker and every page of the website may be crawled and indexed by",
+            "# every crawler; the REST API and people's own checks may not.",
+            "User-agent: *",
+            "Allow: /",
+            *(f"Disallow: {path}" for path in SERVER_DISALLOW),
+        ]
+    else:
+        lines = [
+            "# CiteProof website: every page may be crawled and indexed by every crawler.",
+            "User-agent: *",
+            "Allow: /",
+        ]
     if settings.origin:
         lines += ["", f"Sitemap: {settings.origin}/sitemap.xml"]
     return ("\n".join(lines) + "\n").encode("ascii")
@@ -2566,7 +2678,13 @@ def sitemap_xml(settings: Settings) -> bytes | None:
     if settings.origin is None:
         return None
     dates = dict(settings.page_dates)
-    entries = [(page_url(settings, p.file), dates.get(p.file)) for p in PAGES]
+    entries: list[tuple[str | None, str | None]] = [
+        (page_url(settings, p.file), dates.get(p.file)) for p in PAGES
+    ]
+    if settings.server:
+        # the checker is the home page; the About page of the server comes next
+        entries[0] = (f"{settings.origin}/", dates.get(SERVER_HOME))
+        entries.insert(1, (f"{settings.origin}/about", dates.get(SERVER_ABOUT)))
     if settings.browser_dir is not None:
         entries.append((f"{settings.origin}/browser/", dates.get("browser/")))
     lines = [
@@ -2634,14 +2752,17 @@ def static_files(settings: Settings, source: Path, root: Path) -> dict[str, byte
             rel = f"assets/{path.relative_to(source / 'assets').as_posix()}"
             if rel == COUNT_SCRIPT and settings.count_endpoint is None:
                 continue
-            if rel == HANDOFF_SCRIPT and settings.browser_dir is None:
+            if rel == HANDOFF_SCRIPT and (settings.browser_dir is None or settings.server):
                 continue
             out[rel] = path.read_bytes()
-    for path in sorted((source / "host").iterdir()):
-        if path.is_file():
-            out[path.name] = path.read_bytes()
+    if not settings.server:
+        # files for static hosts (GitHub Pages, Apache); the server needs none of them
+        for path in sorted((source / "host").iterdir()):
+            if path.is_file():
+                out[path.name] = path.read_bytes()
     if settings.domain:
-        out["CNAME"] = (settings.domain + "\n").encode("ascii")
+        if not settings.server:
+            out["CNAME"] = (settings.domain + "\n").encode("ascii")
         out[f"{INDEXNOW_KEY}.txt"] = INDEXNOW_KEY.encode("ascii")
     out["robots.txt"] = robots_txt(settings)
     out[WEB_MANIFEST] = web_manifest()
@@ -2802,6 +2923,8 @@ def browser_application(settings: Settings, description: str) -> dict[str, Any]:
 
 def bundle_files(settings: Settings, *, root: Path = REPO) -> dict[str, bytes]:
     """The complete bundle as ``{relative path: bytes}`` (sorted keys, no I/O on the output)."""
+    if settings.layout == LAYOUT_REDIRECT:
+        return redirect_files(settings)
     source = root / SOURCE
     files: dict[str, bytes] = {}
     files.update(static_files(settings, source, root))
@@ -2815,10 +2938,155 @@ def bundle_files(settings: Settings, *, root: Path = REPO) -> dict[str, bytes]:
     patch_browser_for_counting(browser, settings)
     add_browser_metadata(browser, settings)
     files.update(browser)
+    if settings.server:
+        files[SITE_JSON] = site_json(settings, files, root)
+    return dict(sorted(files.items()))
+
+
+def browser_policy(files: Mapping[str, bytes]) -> str | None:
+    """The Content-Security-Policy of the browser edition's page (its ``<meta>`` element), or
+    ``None`` when the bundle has no browser edition."""
+    page = files.get("browser/index.html")
+    if page is None:
+        return None
+    found = _BROWSER_CSP.search(page.decode("utf-8"))
+    if found is None:
+        raise SiteError("the browser edition page has no Content-Security-Policy")
+    return html.unescape(found.group(2))
+
+
+def site_json(settings: Settings, files: Mapping[str, bytes], root: Path = REPO) -> bytes:
+    """``site.json`` of a server build: what the CiteProof server takes from the build, so the
+    build stays the one source of it. ``page_csp`` and ``browser_csp`` are the policies of
+    the pages (the same as their ``<meta>`` elements), which the server also sends as headers
+    for every file below ``browser/`` and every other file; ``home_json_ld`` is the
+    structured data of the home page (the checker on the server)."""
+    data = {
+        "format": SITE_JSON_FORMAT,
+        "origin": settings.origin,
+        "version": release_version(citeproof.__version__),
+        "usage_as_of": settings.usage.as_of,
+        "page_csp": content_security_policy(settings),
+        "browser_csp": browser_policy(files),
+        "home_json_ld": graph(home_graph(settings, root)),
+    }
+    return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+
+
+# ----------------------------------------------------------------------------- redirect layout
+#: Where the redirect layout sends every visitor: the site's new home.
+REDIRECT_ORIGIN: Final = f"https://{DEFAULT_DOMAIN}"
+#: Plain-text files of the former website, which get a one-line notice of the new address.
+_OLD_TEXT_FILES: Final = ("llms.txt", "llms-full.txt", "humans.txt")
+#: The policy of a redirect page: it loads nothing, runs nothing and sends no form.
+REDIRECT_CSP: Final = "default-src 'none'; base-uri 'none'; form-action 'none'"
+#: The marker of a redirect build (its home page's title), so a rebuild may replace it.
+REDIRECT_TITLE: Final = "CiteProof has moved"
+
+
+def redirect_target(path: str) -> str:
+    """The new address of the file ``path`` of the former website: the same path at
+    :data:`REDIRECT_ORIGIN`, except the home page (and its Markdown copy), which is the
+    server's home page, and the browser edition's page, which is its folder."""
+    if path in {"index.html", markdown_copy("index.html")}:
+        return f"{REDIRECT_ORIGIN}/"
+    if path == "browser/index.html":
+        return f"{REDIRECT_ORIGIN}/browser/"
+    return f"{REDIRECT_ORIGIN}/{path}"
+
+
+def old_html_pages() -> tuple[str, ...]:
+    """Every HTML page the former website had: the pages and the browser edition's page."""
+    return (*(p.file for p in PAGES), "browser/index.html")
+
+
+def old_text_files() -> tuple[str, ...]:
+    """Every plain-text file of the former website that names the site's pages: the Markdown
+    copy of each page, llms.txt, llms-full.txt and humans.txt."""
+    return (*(markdown_copy(p.file) for p in PAGES), *_OLD_TEXT_FILES)
+
+
+def redirect_page(
+    target: str, *, canonical: bool = True, verification: Sequence[tuple[str, str]] = ()
+) -> bytes:
+    """A page that sends the visitor to ``target`` at once (a refresh after 0 seconds) and
+    names it as the canonical address, with a plain link for browsers that do not follow
+    the refresh. It loads nothing and runs nothing."""
+    url = html.escape(target, quote=True)
+    lines = [
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        f'<meta http-equiv="Content-Security-Policy" content="{REDIRECT_CSP}">',
+        f"<title>{REDIRECT_TITLE}</title>",
+    ]
+    if canonical:
+        lines.append(f'<link rel="canonical" href="{url}">')
+    lines += [f'<meta name="{name}" content="{html.escape(code)}">' for name, code in verification]
+    lines += [
+        f'<meta http-equiv="refresh" content="0; url={url}">',
+        "</head>",
+        "<body>",
+        f'<p>CiteProof has moved. This page is now at <a href="{url}">{url}</a>.</p>',
+        "</body>",
+        "</html>",
+    ]
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def redirect_files(settings: Settings) -> dict[str, bytes]:
+    """The redirect layout: at every address of the former website, a page or a text that
+    sends the visitor to the same page at :data:`REDIRECT_ORIGIN`; ``404.html`` (which GitHub
+    Pages serves for any other address) sends them to its home page. ``robots.txt`` and
+    ``sitemap.xml`` keep the former addresses known, so crawlers come back and see where
+    they went. The home page keeps the search-engine verification tags when they are set
+    (a property of the former address must stay verified to announce the move)."""
+    if settings.origin is None:
+        raise SiteError("the redirect layout needs the domain of the former website")
+    verification: list[tuple[str, str]] = []
+    if settings.google_verification:
+        verification.append(("google-site-verification", settings.google_verification))
+    if settings.bing_verification:
+        verification.append(("msvalidate.01", settings.bing_verification))
+    files: dict[str, bytes] = {}
+    for path in old_html_pages():
+        files[path] = redirect_page(
+            redirect_target(path), verification=verification if path == "index.html" else ()
+        )
+    for path in old_text_files():
+        files[path] = f"CiteProof has moved. This file is now at {redirect_target(path)}\n".encode()
+    files[NOT_FOUND.file] = redirect_page(f"{REDIRECT_ORIGIN}/", canonical=False)
+    files["robots.txt"] = (
+        f"# CiteProof has moved to {REDIRECT_ORIGIN}/: every page here sends you there.\n"
+        f"User-agent: *\nAllow: /\n\nSitemap: {settings.origin}/sitemap.xml\n"
+    ).encode("ascii")
+    entries = [f"<url><loc>{html.escape(page_url(settings, page.file) or '')}</loc></url>" for page in PAGES]
+    entries.append(f"<url><loc>{html.escape(settings.origin)}/browser/</loc></url>")
+    files["sitemap.xml"] = (
+        "\n".join(
+            [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                *entries,
+                "</urlset>",
+            ]
+        )
+        + "\n"
+    ).encode("utf-8")
+    files["CNAME"] = (settings.origin.removeprefix("https://") + "\n").encode("ascii")
+    files[".nojekyll"] = b""
     return dict(sorted(files.items()))
 
 
 def _looks_like_previous_build(out: Path) -> bool:
+    if (out / "index.html").is_file() and REDIRECT_TITLE in (out / "index.html").read_text(
+        encoding="utf-8", errors="replace"
+    ):
+        return True  # a redirect build
+    if (out / SITE_JSON).is_file() and (out / "assets" / "site.css").is_file():
+        return True  # a server build (it has no index.html)
     return (out / "index.html").is_file() and (out / "assets" / "site.css").is_file()
 
 
@@ -3090,12 +3358,22 @@ def _check_url(
     ids: Mapping[str, set[str]],
     problems: list[str],
     own_origin: str | None = None,
+    server_pages: frozenset[str] = frozenset(),
+    redirect_origin: str | None = None,
 ) -> None:
     url = ref.url
+    if (
+        redirect_origin is not None
+        and ref.tag == "meta"
+        and (url == redirect_origin or url.startswith(redirect_origin + "/"))
+    ):
+        return  # a page of the redirect layout sends the visitor to the new address
     own = _own_path(url, own_origin)
     if own is not None:
         # an absolute address on the site's own domain: it must exist in the bundle
         target, fragment = _resolve("", own)
+        if target in server_pages:
+            return
         if target not in files:
             problems.append(f"{where}: <{ref.tag} {ref.attr}> points to a missing file: {url}")
         elif fragment and target in ids and fragment not in ids[target]:
@@ -3119,6 +3397,8 @@ def _check_url(
     if target.startswith("../") or target == "..":
         problems.append(f"{where}: <{ref.tag} {ref.attr}> points outside the bundle: {url}")
         return
+    if target in server_pages:
+        return  # a page of the CiteProof server (its checker, its About page)
     if target not in files:
         problems.append(f"{where}: <{ref.tag} {ref.attr}> points to a missing file: {url}")
         return
@@ -3151,6 +3431,8 @@ def check_bundle(
     skip_prefixes: Sequence[str] = (),
     foreign_prefixes: Sequence[str] = ("browser/",),
     own_origin: str | None = None,
+    server_pages: Sequence[str] = (),
+    redirect_origin: str | None = None,
 ) -> list[str]:
     """Problems in a bundle: broken internal links or anchors, resources loaded from another
     site, root-relative URLs, inline scripts or styles in the site's own pages, structured
@@ -3160,10 +3442,20 @@ def check_bundle(
     inspected. Pages below ``foreign_prefixes`` (the browser edition, which has its own
     build and policy) get the link checks but not the inline-script and inline-style checks.
     ``own_origin`` (``https://<domain>``) is the site's own address: absolute URLs below it
-    are checked like relative ones. By default it is read from the bundle's ``CNAME``.
+    are checked like relative ones. By default it is read from the bundle's ``CNAME``, or
+    from ``site.json`` of a server build. ``server_pages`` are bundle paths that the server
+    answers itself (:data:`SERVER_PAGES`; by default those of a server build, recognised by
+    its ``site.json``); ``redirect_origin`` is the address the pages of the redirect layout
+    may send the visitor to with a refresh.
     """
+    if SITE_JSON in files and not server_pages:
+        server_pages = SERVER_PAGES
+        if own_origin is None:
+            origin = json.loads(files[SITE_JSON]).get("origin")
+            own_origin = origin if isinstance(origin, str) else None
     if own_origin is None and "CNAME" in files:
         own_origin = "https://" + files["CNAME"].decode("ascii", "replace").strip()
+    app_pages = frozenset(server_pages)
     parsed: dict[str, _PageParser] = {}
     for rel, data in files.items():
         if rel.endswith(".html") and not rel.startswith(tuple(skip_prefixes)):
@@ -3185,7 +3477,7 @@ def check_bundle(
             except ValueError:
                 problems.append(f"{rel}: structured data (application/ld+json) is not valid JSON")
         for ref in parser.refs:
-            _check_url(rel, ref, files, ids, problems, own_origin)
+            _check_url(rel, ref, files, ids, problems, own_origin, app_pages, redirect_origin)
         if parser.style_text:
             _check_css(rel, "".join(parser.style_text), files, problems, own_origin)
     for rel, data in sorted(files.items()):
@@ -3207,7 +3499,12 @@ def read_bundle(out: Path) -> dict[str, bytes]:
 def build(settings: Settings, out: Path, *, root: Path = REPO) -> dict[str, bytes]:
     """Render, check and write the bundle; raises :class:`SiteError` on any problem."""
     files = bundle_files(settings, root=root)
-    problems = check_bundle(files, own_origin=settings.origin)
+    problems = check_bundle(
+        files,
+        own_origin=settings.origin,
+        server_pages=SERVER_PAGES if settings.server else (),
+        redirect_origin=REDIRECT_ORIGIN if settings.layout == LAYOUT_REDIRECT else None,
+    )
     if problems:
         raise SiteError("the site has problems:\n  " + "\n  ".join(problems))
     write_bundle(files, out)
@@ -3218,9 +3515,17 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build the CiteProof website (static bundle).")
     parser.add_argument("--out", default=None, help=f"output folder (default: {DEFAULT_OUT.as_posix()})")
     parser.add_argument(
+        "--layout",
+        choices=LAYOUTS,
+        default=LAYOUT_STATIC,
+        help="static: the website for a static host (default); server: for the CiteProof server "
+        f"(citeproof serve --site-dir); redirect: pages that send {OLD_DOMAIN} visitors to {DEFAULT_DOMAIN}",
+    )
+    parser.add_argument(
         "--domain",
         default=None,
-        help=f"domain of the site (env: SITE_DOMAIN; default: {DEFAULT_DOMAIN}; 'none': no domain)",
+        help=f"domain of the site (env: SITE_DOMAIN; default: {DEFAULT_DOMAIN}, {OLD_DOMAIN} for the "
+        "redirect layout; 'none': no domain)",
     )
     parser.add_argument(
         "--repository", default=None, help="https://github.com/<owner>/<repo> (env: CITEPROOF_REPOSITORY_URL)"
@@ -3296,7 +3601,10 @@ def main(
                 print(f"wrote {path}")
             return 0
         if args.check_only:
-            problems = check_bundle(read_bundle(out))
+            problems = check_bundle(
+                read_bundle(out),
+                redirect_origin=REDIRECT_ORIGIN if args.layout == LAYOUT_REDIRECT else None,
+            )
             for line in problems:
                 print(line, file=sys.stderr)
             print(f"checked {out}: {len(problems)} problem(s)")
@@ -3309,8 +3617,10 @@ def main(
             goatcounter=args.goatcounter,
             google_verification=args.google_verification,
             bing_verification=args.bing_verification,
+            layout=args.layout,
         )
-        settings = dataclasses.replace(settings, usage=_usage(args, settings, env, get))
+        if settings.layout != LAYOUT_REDIRECT:
+            settings = dataclasses.replace(settings, usage=_usage(args, settings, env, get))
         if args.save_usage:
             Path(args.save_usage).write_text(usage_to_json(settings.usage), encoding="utf-8")
         files = build(settings, out)
@@ -3318,8 +3628,14 @@ def main(
         print(f"build_site: {exc}", file=sys.stderr)
         return 2
     pages = sum(1 for name in files if name.endswith(".html") and not name.startswith("browser/"))
+    if settings.layout == LAYOUT_REDIRECT:
+        print(
+            f"wrote {len(files)} files ({pages} redirect pages) to {out}: "
+            f"{settings.domain} -> {REDIRECT_ORIGIN}/"
+        )
+        return 0
     print(
-        f"wrote {len(files)} files ({pages} pages) to {out}; "
+        f"wrote {len(files)} files ({pages} pages) to {out}; layout: {settings.layout}; "
         f"domain: {settings.domain or 'none'}; "
         f"browser edition: {'included' if settings.browser_dir else 'not included'}; "
         f"visit counting: {'on' if settings.goatcounter else 'off'}"
@@ -3330,7 +3646,9 @@ def main(
 __all__ = (
     "CATEGORY_TITLES",
     "DEFAULT_DOMAIN",
+    "LAYOUTS",
     "NOT_FOUND",
+    "OLD_DOMAIN",
     "PAGES",
     "PROVIDER_HOSTS",
     "PROVIDER_TITLES",
@@ -3347,8 +3665,10 @@ __all__ = (
     "parse_goatcounter",
     "parse_repository",
     "read_bundle",
+    "redirect_files",
     "render_markdown",
     "resolve_settings",
+    "site_json",
     "slugify",
     "usage_from_json",
     "usage_to_json",

@@ -9,6 +9,7 @@
 !src/
 !docker/entrypoint.sh
 !docker/healthcheck.py
+!docker/site-placeholder/
 !scripts/install_texlive_ci.sh
 
 **/__pycache__

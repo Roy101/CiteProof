@@ -10,7 +10,8 @@ never disagree.
 
 The documentation link is the GitHub Pages site of a ``https://github.com/<owner>/<repo>``
 repository (``https://<owner>.github.io/<repo>/``) unless ``documentation`` is set in the same
-table, for example to a custom domain.
+table, for example to a custom domain. ``homepage`` in the same table, when set, replaces the
+repository as the home page link (the project's own website).
 """
 
 from __future__ import annotations
@@ -37,11 +38,19 @@ def _clean(value: object, what: str) -> str:
     return text.rstrip("/").removesuffix(".git")
 
 
-def project_urls(repository: str, documentation: str = "") -> dict[str, str]:
+def _page(url: str) -> str:
+    """``url`` as a link: a folder address ends with ``/``; one that names a file
+    (``.../quick-start.html``) is kept as it is."""
+    last = url.split("://", 1)[-1].partition("/")[2].rsplit("/", 1)[-1]
+    return url if "." in last else url + "/"
+
+
+def project_urls(repository: str, documentation: str = "", homepage: str = "") -> dict[str, str]:
     """The ``[project.urls]`` table derived from the repository address (empty when unset)."""
     repo = _clean(repository, "repository")
     if not repo:
         return {}
+    home = _clean(homepage, "homepage")
     docs = _clean(documentation, "documentation")
     if not docs:
         m = _GITHUB.fullmatch(repo)
@@ -50,14 +59,14 @@ def project_urls(repository: str, documentation: str = "") -> dict[str, str]:
             pages = f"https://{owner}.github.io"
             docs = pages if name.lower() == f"{owner}.github.io" else f"{pages}/{name}"
     urls = {
-        "Homepage": repo,
+        "Homepage": _page(home) if home else repo,
         "Source": repo,
         "Issues": f"{repo}/issues",
         "Releases": f"{repo}/releases",
         "Changelog": f"{repo}/blob/main/CHANGELOG.md",
     }
     if docs:
-        urls["Documentation"] = docs + "/"
+        urls["Documentation"] = _page(docs)
     return urls
 
 
@@ -76,4 +85,5 @@ class CustomMetadataHook(MetadataHookInterface):
         settings = read_settings(self.root)
         repository = os.environ.get(ENV_VAR, "") or str(settings.get("repository", ""))
         documentation = str(settings.get("documentation", ""))
-        metadata["urls"] = project_urls(repository, documentation)
+        homepage = str(settings.get("homepage", ""))
+        metadata["urls"] = project_urls(repository, documentation, homepage)

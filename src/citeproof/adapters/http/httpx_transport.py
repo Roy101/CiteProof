@@ -4,7 +4,7 @@ injection from config, redirects followed, response header normalization.
 This is the only network code path of CiteProof (ARCHITECTURE.md sections 9 and 14).
 
 * **Identification.** Every request carries ``User-Agent: CiteProof/<version>
-  (+https://citeproof.palashroy.me/)`` and never an email address. Providers cannot
+  (+https://citeproof.usask.ca/)`` and never an email address. Providers cannot
   set the User-Agent (``HttpRequest`` rejects it).
 * **Credentials.** A request names :class:`~citeproof.providers.transport.Credential`
   slots only. The value is injected here, at send time, and only when the user configured
@@ -71,14 +71,14 @@ __all__ = [
     "user_agent",
 ]
 
-PROJECT_URL = "https://citeproof.palashroy.me/"
+PROJECT_URL = "https://citeproof.usask.ca/"
 DEFAULT_MAX_REDIRECTS = 5
 DEFAULT_MAX_BODY_BYTES = 64 * 1024 * 1024
 _REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 
 
 def user_agent(version: str = __version__) -> str:
-    """``CiteProof/<version> (+https://citeproof.palashroy.me/)``; never an email."""
+    """``CiteProof/<version> (+https://citeproof.usask.ca/)``; never an email."""
     return f"CiteProof/{version} (+{PROJECT_URL})"
 
 

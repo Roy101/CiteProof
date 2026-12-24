@@ -56,7 +56,7 @@ Spec file (TOML)::
 Transport stack (outermost first): PrivacyGuard -> capture -> RecordingTransport (in-memory
 SnapshotBuilder) -> pacing/budget -> ``HttpxTransport`` (``citeproof.adapters.http``, the
 same sender a live run uses, ARCHITECTURE.md section 14): fixed User-Agent
-``CiteProof/<major.minor> (+https://citeproof.palashroy.me/)`` without any email,
+``CiteProof/<major.minor> (+https://citeproof.usask.ca/)`` without any email,
 redirects followed (credentials dropped when a redirect leaves the host), only allow-listed
 response headers kept, bounded bodies, and credentials injected from
 ``CITEPROOF_CONTACT_EMAIL`` / ``CITEPROOF_<PROVIDER>_API_KEY`` only when the request names a
@@ -124,7 +124,7 @@ from citeproof.providers.transport import (  # noqa: E402
 )
 from citeproof.snapshot.recorder import RecordingTransport, SnapshotBuilder  # noqa: E402
 
-USER_AGENT = "CiteProof/{} (+https://citeproof.palashroy.me/)".format(".".join(__version__.split(".")[:2]))
+USER_AGENT = "CiteProof/{} (+https://citeproof.usask.ca/)".format(".".join(__version__.split(".")[:2]))
 DEFAULT_INTERVAL_MS = 1000
 DEFAULT_MAX_REQUESTS = 25
 MAX_REQUESTS_PER_CASE = 5

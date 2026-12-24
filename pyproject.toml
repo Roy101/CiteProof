@@ -133,10 +133,11 @@ members = ["bench"]
 # releases, documentation) are derived from it by hatch_build.py. Empty means "no URLs yet".
 # The release workflow sets CITEPROOF_REPOSITORY_URL from the repository it runs in, which
 # takes precedence. `documentation` optionally replaces the derived GitHub Pages address
-# (for example a custom domain).
+# (for example a custom domain), and `homepage` the repository as the home page link.
 [tool.citeproof.distribution]
 repository = "https://github.com/Roy101/CiteProof"
-documentation = "https://citeproof.palashroy.me"
+homepage = "https://citeproof.usask.ca"
+documentation = "https://citeproof.usask.ca/quick-start.html"
 
 [tool.hatch.version]
 path = "src/citeproof/__init__.py"

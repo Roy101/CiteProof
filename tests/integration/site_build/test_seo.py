@@ -20,7 +20,7 @@ from citeproof.branding import TAGLINE_LINKS, tagline_html
 pytestmark = pytest.mark.integration
 
 ROOT = Path(__file__).resolve().parents[3]
-DOMAIN = "citeproof.palashroy.me"
+DOMAIN = "citeproof.usask.ca"
 
 
 @pytest.fixture(scope="module")
@@ -116,7 +116,7 @@ def test_without_a_domain_no_absolute_addresses(default_bundle: dict[str, bytes]
         assert 'rel="canonical"' not in page, name
         assert not _meta(page, "og:image") and not _meta(page, "og:url"), name
         assert _meta(page, "twitter:card") == ["summary"], name
-        assert "https://citeproof.palashroy.me" not in page.split("<body>")[0], name
+        assert "https://citeproof.usask.ca" not in page.split("<body>")[0], name
 
 
 def test_verification_tags_only_on_the_home_page(
@@ -165,9 +165,9 @@ def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -
     assert data["isAccessibleForFree"] is True
     assert data["url"] == f"https://{DOMAIN}/"
     assert data["downloadUrl"] == "https://github.com/example-owner/citeproof/releases/latest"
-    assert data["softwareVersion"] == "0.2.0"
-    assert data["datePublished"] == "2026-12-21"  # from CITATION.cff, for the same version
-    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.0"
+    assert data["softwareVersion"] == "0.2.1"
+    assert data["datePublished"] == "2026-12-24"  # from CITATION.cff, for the same version
+    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.1"
     assert data["softwareHelp"] == {"@type": "CreativeWork", "url": f"https://{DOMAIN}/quick-start.html"}
     assert data["sameAs"] == [
         "https://github.com/example-owner/citeproof",
@@ -464,8 +464,9 @@ def test_indexnow_key_file(
     assert re.fullmatch(r"[0-9a-f]{32}", key)
     assert domain_bundle[f"{key}.txt"] == key.encode("ascii")
     assert f"{key}.txt" not in default_bundle  # without a domain there is no host to submit
+    # the former address only redirects now: nothing submits to IndexNow from GitHub Pages
     workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-    assert f'INDEXNOW_KEY: "{key}"' in workflow
+    assert "INDEXNOW" not in workflow.upper()
 
 
 def test_web_manifest_icons_and_head_extras(site: ModuleType, domain_bundle: dict[str, bytes]) -> None:
@@ -512,18 +513,18 @@ def test_citation_cff(site: ModuleType) -> None:
     assert cff["cff-version"] == "1.2.0"
     assert cff["title"] == "CiteProof"
     assert cff["type"] == "software"
-    assert str(cff["version"]) == "0.2.0"
-    assert str(cff["date-released"]) == "2026-12-21"
+    assert str(cff["version"]) == "0.2.1"
+    assert str(cff["date-released"]) == "2026-12-24"
     assert cff["license"] == "MIT"
     assert cff["repository-code"] == "https://github.com/Roy101/CiteProof"
-    assert cff["url"] == "https://citeproof.palashroy.me"
+    assert cff["url"] == "https://citeproof.usask.ca"
     (author,) = cff["authors"]
     assert (author["given-names"], author["family-names"]) == ("Palash Ranjan", "Roy")
     assert author["website"] == site.AUTHOR_URL
     assert "email" not in author and "orcid" not in author
     assert cff["abstract"] == site.SITE_SUMMARY
     assert tuple(cff["keywords"]) == site.KEYWORDS
-    assert site.citation_release(ROOT) == ("0.2.0", "2026-12-21")
+    assert site.citation_release(ROOT) == ("0.2.1", "2026-12-24")
 
 
 def test_readme_uses_the_same_description_and_no_keyword_line(site: ModuleType) -> None:
@@ -631,7 +632,7 @@ def test_publishing_checklist_is_kept_out_of_the_website(domain_bundle: dict[str
     """The checklist for going live is a repository document, not a public page."""
     text = (ROOT / "docs" / "publishing.md").read_text(encoding="utf-8")
     for needle in (
-        "CNAME",
+        "Change of Address",
         "Search Console",
         "SITE_GOOGLE_VERIFICATION",
         "Bing Webmaster",

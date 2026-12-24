@@ -23,6 +23,14 @@ ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c1
 
 FROM ${UV_IMAGE} AS uv
 
+# The public website in its server layout (scripts/build_site.py --layout server), served by
+# "citeproof serve --site-dir /opt/citeproof-site" beside the checker. The release workflow
+# replaces this stage with the built website (docker buildx build --build-context
+# site=<folder>); a plain "docker build" keeps this placeholder and gives an image that serves
+# the checker only.
+FROM scratch AS site
+COPY docker/site-placeholder/ /
+
 # ---------------------------------------------------------------------------------------------
 # Stage 1: build the wheel and install it with the locked dependencies into /opt/citeproof.
 # ---------------------------------------------------------------------------------------------
@@ -106,7 +114,7 @@ ARG CITEPROOF_UID=10001
 # The licences of TeX Live and its packages are in /usr/local/texlive/dist/licenses; those of
 # the Python packages are in their *.dist-info folders under /opt/citeproof.
 LABEL org.opencontainers.image.title="CiteProof" \
-      org.opencontainers.image.url="https://citeproof.palashroy.me" \
+      org.opencontainers.image.url="https://citeproof.usask.ca" \
       org.opencontainers.image.source="https://github.com/Roy101/CiteProof" \
       org.opencontainers.image.description="CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX and PDF references and pasted reference lists against scholarly registries and flags likely fabricated, wrong or retracted citations."
 
@@ -124,6 +132,8 @@ COPY --from=tex /texroot/ /
 COPY --from=python-build /opt/citeproof /opt/citeproof
 COPY --chmod=0755 docker/entrypoint.sh /usr/local/bin/citeproof-entrypoint
 COPY --chmod=0755 docker/healthcheck.py /usr/local/bin/citeproof-healthcheck
+# owned by root: the server's user can read the website but never change it
+COPY --from=site / /opt/citeproof-site/
 
 # Per-user configuration, cache and projects live in the /data volume.
 ENV PATH=/opt/citeproof/bin:/usr/local/texlive/bin:$PATH \

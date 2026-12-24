@@ -157,6 +157,7 @@ def test_pages_make_no_external_requests(tmp_path: Path) -> None:
             f"/runs/{rid}/stats",
             f"/runs/{rid}/style",
             f"/runs/{rid}/diagnostics",
+            "/about",
         ]
         for path in paths:
             text, _ = page(world.client, path)

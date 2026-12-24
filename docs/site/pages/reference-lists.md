@@ -5,7 +5,7 @@ Paste a reference list into CiteProof, or give it as a `.txt`, `.docx` or `.odt`
 ## Steps
 
 {% if has_browser %}
-1. **Open the [browser edition]({{ browser_href }})**, or paste the list into the box on the [home page](./), which opens it for you.
+{% if server %}1. **Paste the list into the checker on the [home page](./)** of this server, or open the [browser edition]({{ browser_href }}) to check it inside your browser.{% else %}1. **Open the [browser edition]({{ browser_href }})**, or paste the list into the box on the [home page](./), which opens it for you.{% endif %}
 {% else %}
 1. **Open the browser edition** on the CiteProof website (it is not part of this build of the website), or start the desktop app or `citeproof serve`.
 {% endif %}
@@ -31,9 +31,9 @@ The reports are written to `citeproof-out/`: `report.html`, the corrected list `
 
 CiteProof detects the style of the list from its references, and reads each style by its own rules. *Read as* (or `--read-as`) offers APA, MLA, IEEE, Harvard, Vancouver and Chicago author-date. The other styles are detected only.
 
-In version 0.2.0 only two styles passed the held-out test for a full check (see the [accuracy page](accuracy.html)). A list read as any other style is checked by DOI only: each reference with a DOI is looked up by that DOI, no reference is called fabricated, a reference without a DOI is listed but not checked, and no detail is written into the corrected list.
+In versions 0.2.0 and 0.2.1 only two styles passed the held-out test for a full check (see the [accuracy page](accuracy.html)). A list read as any other style is checked by DOI only: each reference with a DOI is looked up by that DOI, no reference is called fabricated, a reference without a DOI is listed but not checked, and no detail is written into the corrected list.
 
-| Style | Form of a reference | *Read as* | Checked in 0.2.0 |
+| Style | Form of a reference | *Read as* | Checked in 0.2.0 and 0.2.1 |
 | --- | --- | --- | --- |
 | Harvard | `Family, A.B. and Family, C. (2020) 'Title', Journal, 12(3), pp. 45–67.` | Yes | In full |
 | Chicago author-date | `Family, A. B., and C. Family. 2020. "Title." Journal 12 (3): 45–67.` | Yes | In full |

@@ -56,6 +56,10 @@ def test_the_core_pages_exist() -> None:
 @pytest.mark.parametrize("path", page_templates(), ids=lambda p: p.name)
 def test_page_templates_have_no_inline_script_style_or_handlers(path: Path) -> None:
     text = path.read_text(encoding="utf-8")
+    # The one inline block allowed is structured data, which browsers never run: exactly
+    # {{ public_head.json_ld }}, escaped in views._json_ld so it cannot end the element.
+    data = '<script type="application/ld+json">{{ public_head.json_ld }}</script>'
+    text = text.replace(data, "")
     for tag in re.findall(r"<script\b[^>]*>", text, flags=re.I):
         assert re.search(r'\ssrc="', tag), f"inline script in {path.name}: {tag}"
     assert re.search(r"<script\b[^>]*>[^<\s]", text) is None
