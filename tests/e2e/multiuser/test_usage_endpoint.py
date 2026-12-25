@@ -75,6 +75,7 @@ def test_a_corrupt_file_makes_the_numbers_unavailable(tmp_path: Path) -> None:
     assert (folder / "usage.json").read_text(encoding="utf-8") == "{not json"  # never overwritten
 
 
+@pytest.mark.posix  # counting needs POSIX file locks
 def test_the_numbers(tmp_path: Path, next_day: None) -> None:
     with served(tmp_path) as client:
         visit(client, "/", "24.64.1.7")

@@ -25,7 +25,8 @@ from tests.e2e.web_more.test_site_serving import ORIGIN
 from tests.integration.site_build.conftest import load_build_site
 from tests.support.mmdb_writer import country_database
 
-pytestmark = pytest.mark.e2e
+# Counting needs POSIX file locks (the public server runs on Linux); on Windows it is off.
+pytestmark = [pytest.mark.e2e, pytest.mark.posix]
 
 HOST = "citeproof.usask.ca"
 NETWORKS = {"24.64.1.0/24": "CA"}
