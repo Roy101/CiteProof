@@ -256,7 +256,7 @@ Step-by-step guides on the website, one per task:
 CiteProof is written in Python 3.12+ and uses [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync --extra dev --extra api --extra pandoc
+uv sync --extra dev --extra api --extra pandoc --extra server
 .venv/bin/pytest                                   # the offline test suite
 .venv/bin/ruff check src tests && .venv/bin/mypy src
 ```

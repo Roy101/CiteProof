@@ -43,7 +43,7 @@ CiteProof needs Python 3.12 or later and uses [uv](https://docs.astral.sh/uv/). 
 environment lives in `.venv/`.
 
 ```bash
-uv sync --extra dev --extra api --extra pandoc   # create or update .venv from uv.lock
+uv sync --extra dev --extra api --extra pandoc --extra server   # create or update .venv from uv.lock
 .venv/bin/citeproof --help
 ```
 
