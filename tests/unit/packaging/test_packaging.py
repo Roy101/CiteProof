@@ -135,6 +135,16 @@ def test_hook_prefers_the_environment(tmp_path: Path, monkeypatch: pytest.Monkey
     assert metadata["urls"] == {}
 
 
+def test_sdist_patterns_are_anchored_at_the_root() -> None:
+    """An unanchored pattern such as ``tests`` also matches ``bench/tests``, which would put the
+    benchmark harness into the sdist; every include must start at the project root."""
+    include = _pyproject()["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
+    assert include
+    assert [p for p in include if not p.startswith("/")] == []
+    for pattern in include:
+        assert (ROOT / pattern.lstrip("/")).exists(), pattern
+
+
 def test_readme_offers_every_way_to_install() -> None:
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     for needle in (

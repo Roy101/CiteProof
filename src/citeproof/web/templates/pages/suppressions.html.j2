@@ -22,7 +22,7 @@ has_latest. -#}
 <h2 id="supp-title">Suppressions</h2>
 <p class="help">{% if suppression_file %}New suppressions are written to <span class="mono">{{ suppression_file }}</span> (<span class="mono">rules.suppressions_file</span>), so they can be committed with the project.{% else %}New suppressions are kept in the project state (<span class="mono">.citeproof/project.sqlite</span>). To share them with continuous integration, set <span class="mono">rules.suppressions_file</span> in <span class="mono">citeproof.toml</span>.{% endif %}</p>
 {% if entries %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="suppressions-table" data-sortable data-keynav>
 <caption class="visually-hidden">Suppressions of this project</caption>
 <thead>
@@ -132,7 +132,7 @@ has_latest. -#}
 {% endif %}
 </div>
 {% if overview.baselines | length > 1 or (overview.baselines and not overview.active) %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Baselines of this project, oldest first</caption>
 <thead><tr><th scope="col">Baseline</th><th scope="col">Taken</th><th scope="col" class="num">Findings</th><th scope="col">By severity</th><th scope="col">State</th></tr></thead>
@@ -177,7 +177,7 @@ has_latest. -#}
 {% if comparison %}
 <p class="lead">Run {{ comparison.run_id.rsplit("-", 1)[-1] }} against {% if comparison.baseline_source == "run" %}the findings of run {{ comparison.baseline_run_id.rsplit("-", 1)[-1] }}{% elif comparison.baseline_source == "active" %}the active baseline{% else %}baseline <span class="mono">{{ comparison.baseline_id[:12] }}</span>{% endif %}: {% for g in groups %}{% if not loop.first %}, {% endif %}{{ g.issues | length }} {{ g.label | lower }}{% endfor %}{% if comparison.regressions %}; {{ comparison.regressions | length | plural("regression") }}{% endif %}.</p>
 {% if comparison.regressions %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Findings that became more severe</caption>
 <thead><tr><th scope="col">Rule</th><th scope="col">Finding</th><th scope="col">Baseline severity</th><th scope="col">Now</th></tr></thead>
@@ -192,7 +192,7 @@ has_latest. -#}
 {% for g in groups if g.issues %}
 <details{% if g.state.value in ("new", "updated") %} open{% endif %}>
 <summary>{{ ui.badge(g.tone, g.label) }} {{ g.issues | length | plural("finding") }}</summary>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">{{ g.label }} findings</caption>
 <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Reference</th><th scope="col">Message</th><th scope="col">Finding</th></tr></thead>

@@ -106,6 +106,9 @@ api = [
 ]
 # GPL-2.0+ pandoc binary, used only as a sandboxed subprocess (ADR-004).
 pandoc = ["pypandoc_binary==1.17"]
+# A public server that counts its use (`citeproof serve --usage-dir`): MaxMind's reader of
+# the DB-IP country database (Apache-2.0). Without it every country is "unknown".
+server = ["maxminddb>=3.0,<4"]
 dev = [
   "pytest>=9.2.0",
   "respx>=0.23.1",
@@ -151,29 +154,29 @@ exclude = ["__pycache__", "*.py[cod]"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "src/citeproof",
-  "tests",
-  "docs",
-  "scripts",
-  "packaging",
-  "deploy",
-  "site/browser",
-  ".github/workflows",
+  "/src/citeproof",
+  "/tests",
+  "/docs",
+  "/scripts",
+  "/packaging",
+  "/deploy",
+  "/site/browser",
+  "/.github/workflows",
   "/.gitattributes",
   "/Dockerfile",
-  "ARCHITECTURE.md",
+  "/ARCHITECTURE.md",
   "/CHANGELOG.md",
   "/CITATION.cff",
-  "CONTRIBUTING.md",
-  "EVALUATION.md",
-  "LICENSE",
-  "README.md",
-  "REQUIREMENTS.md",
-  "RULE_SPECIFICATION.md",
-  "VERIFICATION_PROTOCOL.md",
-  "hatch_build.py",
-  "pyproject.toml",
-  "uv.lock",
+  "/CONTRIBUTING.md",
+  "/EVALUATION.md",
+  "/LICENSE",
+  "/README.md",
+  "/REQUIREMENTS.md",
+  "/RULE_SPECIFICATION.md",
+  "/VERIFICATION_PROTOCOL.md",
+  "/hatch_build.py",
+  "/pyproject.toml",
+  "/uv.lock",
 ]
 exclude = ["__pycache__", "*.py[cod]"]
 

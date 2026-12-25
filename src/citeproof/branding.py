@@ -14,24 +14,36 @@ import sys
 from typing import Final, NamedTuple, TextIO
 
 __all__ = [
+    "ACCURACY_LINE",
+    "CHECK_BUTTON",
     "CONTAINER_IMAGE",
     "DESKTOP_TARGETS",
     "DOCS_URL",
+    "FULL_CHECK_ADD",
+    "FULL_CHECK_HINT",
     "HEART",
     "HEART_ASCII",
     "HOME_DESCRIPTION",
+    "HOME_H1",
     "HOME_HEADLINE",
     "HOME_INTRO",
+    "HOME_LEAD",
+    "HOME_REGISTRIES",
     "HOME_TITLE",
+    "IDENTITY",
     "LIST_INPUT",
     "LOCAL_ADDRESS",
     "PACKAGE_URL",
     "PARTLY_READ",
+    "PASTE_FULL_STYLES",
     "PASTE_HINT",
     "PASTE_LABEL",
     "PASTE_SCOPE",
     "PASTE_STYLES",
     "REPOSITORY_URL",
+    "SERVER_BAR",
+    "SITE_BAR",
+    "SITE_FOOTER",
     "SUMMARY",
     "TAGLINE_ASCII",
     "TAGLINE_LINKS",
@@ -63,9 +75,12 @@ PASTE_HINT: Final = f"Any style: {PASTE_STYLES}. One reference per line or parag
 #: What a pasted list (or a .txt, .docx or .odt list) gets in this version, in the same words on
 #: every surface: the paste screens, the home page, the guides, the command line and the README.
 #: The styles checked in full are those left out of ``core.refparse.reasons.DOI_ONLY_STYLES``.
+PASTE_FULL_STYLES: Final = (
+    "A list read as Harvard, Chicago author-date, MLA or Chicago notes-bibliography is checked "
+    "in full, with or without a DOI."
+)
 PASTE_SCOPE: Final = (
-    "A list read as Harvard or Chicago author-date is checked in full, with or without a DOI. "
-    "A list read as any other style is checked by DOI only in this version."
+    f"{PASTE_FULL_STYLES} A list read as any other style is checked by DOI only in this version."
 )
 #: What a "partly read" reference (only its DOI read reliably) gets, in the same words everywhere.
 PARTLY_READ: Final = (
@@ -90,12 +105,75 @@ HOME_DESCRIPTION: Final = (
     "Free checker for BibTeX, LaTeX, PDF and pasted reference lists: flags fake citations, "
     "wrong DOIs and retractions. Rule-based, no AI."
 )
+#: The ``h1`` of the checking server's start page for a first visit (with the home intro): what
+#: the page does, in the words people search for. A visitor with checks sees "New check".
+HOME_H1: Final = "Check your references: BibTeX, LaTeX, PDF or a pasted list"
+#: The registries the home lead names, in its order. Each is a built-in provider
+#: (``src/citeproof/providers``); a test keeps the two in step.
+HOME_REGISTRIES: Final = ("Crossref", "DBLP", "OpenAlex", "PubMed", "arXiv")
+#: The one line under :data:`HOME_H1`, above the form, so it comes first on a phone.
+HOME_LEAD: Final = (
+    f"Checks references against {', '.join(HOME_REGISTRIES[:-1])}, {HOME_REGISTRIES[-1]} and "
+    "other registries, and flags likely fabricated, wrong or retracted citations. "
+    "Free and open source (MIT). No AI."
+)
+#: The measured result shown on the home page, word for word from the accuracy page (a test
+#: checks every number against ``docs/site/pages/accuracy.md``).
+ACCURACY_LINE: Final = (
+    "On a held-out test of 1,112 references in 53 bibliographies (.bib, LaTeX and PDF input), "
+    "108 of 108 fabrication flags "
+    "were right and 0 of 944 real references were accused. A flag is a reason to look closely, "
+    "not proof."
+)
+#: Who makes CiteProof and where: the first sentence of the About page and of ``llms.txt``.
+IDENTITY: Final = (
+    "CiteProof is an open-source reference checker for researchers, made by Palash Roy at the "
+    "Software Research Lab and the Interactive Software Engineering Lab of the University of "
+    "Saskatchewan."
+)
+#: The bold line beside the style picker of every paste box: what a pasted list in a DOI-only
+#: style gets, and what to add for a full check.
+FULL_CHECK_ADD: Final = "For a full check, add the .bib file, the LaTeX source or the PDF."
+FULL_CHECK_HINT: Final = (
+    f"IEEE, ACM, APA, Vancouver and other styles are checked by DOI only. {FULL_CHECK_ADD}"
+)
 #: The question and the sentence that open the public home page (both editions of it).
 HOME_HEADLINE: Final = "Are your references real?"
 HOME_INTRO: Final = (
     "CiteProof checks every scholarly reference in your paper against Crossref, OpenAlex, DBLP, "
     "DataCite, PubMed and arXiv, with fixed rules and no AI."
 )
+#: The bar at the top of the website and, on a server that serves the website, of the checker:
+#: ``(label, page)`` in order, with the primary button "Check references" (the checker, ``/``)
+#: and "Source code" on the right. :data:`SERVER_BAR` adds the server's About page. A test checks
+#: that the website and the checker show the same labels in the same order.
+SITE_BAR: Final[tuple[tuple[str, str], ...]] = (
+    ("Guides", "guides.html"),
+    ("Quick start", "quick-start.html"),
+    ("Accuracy", "accuracy.html"),
+    ("FAQ", "faq.html"),
+)
+SERVER_BAR: Final[tuple[tuple[str, str], ...]] = (*SITE_BAR, ("About", "about"))
+#: The footer's links to the guides and project pages, ``(label, page)`` in order: the same on
+#: the website's pages and on the checker's pages of a server that serves the website (a test
+#: checks that scripts/build_site.py lists the same).
+SITE_FOOTER: Final[tuple[tuple[str, str], ...]] = (
+    ("Reference lists", "reference-lists.html"),
+    ("Guides", "guides.html"),
+    ("Fake citations", "fake-references.html"),
+    ("DOIs", "check-dois.html"),
+    ("Retracted papers", "retracted-references.html"),
+    ("LaTeX and PDF", "latex-pdf-references.html"),
+    ("Duplicates", "bibtex-duplicates.html"),
+    ("Privacy", "privacy.html"),
+    ("Use in CI", "ci.html"),
+    ("Rules", "rules.html"),
+    ("Metrics", "metrics.html"),
+    ("Usage", "usage.html"),
+    ("Deployment", "deployment.html"),
+)
+#: The label of the bar's primary button, which opens the checker.
+CHECK_BUTTON: Final = "Check references"
 #: The Python package on PyPI.
 PACKAGE_URL: Final = "https://pypi.org/project/citeproof/"
 #: The container image on the GitHub Container Registry (the repository name in lower case).

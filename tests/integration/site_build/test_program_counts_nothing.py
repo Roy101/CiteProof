@@ -1,8 +1,12 @@
-"""The program never counts its use. Visit counting exists only in the website build
-(``scripts/build_site.py``, ``docs/site``) and in the one data-free event the browser
-edition's page announces; the command line, desktop app, Docker image, web interface and
-REST API contain no counting code at all, and neither does a browser-edition bundle built on
-its own."""
+"""The program sends no usage data anywhere. The command line, desktop app, Docker image,
+web interface and REST API contain no counting script, no analytics service and no request
+to any host but the registries and the datasets the user fetches; neither does a
+browser-edition bundle built on its own. A public server counts its own visits only when its
+operator starts it with ``citeproof serve --usage-dir``: it counts the requests it answers
+itself, as daily totals on its own disk (``citeproof.pipeline.usage``), and those modules
+import no HTTP client and contact nothing. Third-party visit counting exists only in the
+website build (``scripts/build_site.py``, ``docs/site``, for a static copy) and in the one
+data-free event the browser edition's page announces."""
 
 from __future__ import annotations
 
@@ -133,6 +137,7 @@ REQUEST_HOSTS: frozenset[str] = frozenset(
         "www.ebi.ac.uk",
         "gitlab.com",  # Retraction Watch dataset
         "www.issn.org",  # ISSN LTWA dataset
+        "download.db-ip.com",  # IP-to-country dataset (citeproof data fetch ip-country only)
     }
 )
 
@@ -171,6 +176,13 @@ REFERENCE_HOSTS: frozenset[str] = frozenset(
         "srlab.usask.ca",
         "ise.usask.ca",
         "pypi.org",  # the package page linked from the About page, never requested
+        "schema.org",  # the @context of the About page's structured data, never requested
+        # the attribution of the country database on the Usage page (links, never requested)
+        "db-ip.com",
+        "creativecommons.org",
+        # the title searches of "What to do" on a reference page: links the user opens, never
+        # requested by the program (dblp.org is a registry above)
+        "search.crossref.org",
         # local addresses and placeholders
         "127.0.0.1",
         "localhost",
@@ -249,3 +261,31 @@ def test_the_providers_contact_only_the_listed_registry_hosts() -> None:
     for url in urls:
         match = _URL_HOST.match(url)
         assert match is not None and match.group(1) in REQUEST_HOSTS, url
+
+
+#: The modules of the server's own usage counting.
+USAGE_MODULES: tuple[str, ...] = (
+    "src/citeproof/pipeline/usage.py",
+    "src/citeproof/pipeline/countries.py",
+    "src/citeproof/adapters/usage_store.py",
+    "src/citeproof/adapters/ip_country.py",
+    "src/citeproof/api/usage_middleware.py",
+    "src/citeproof/api/routes/usage.py",
+    "src/citeproof/cli/usage.py",
+)
+
+_NETWORK_IMPORTS = re.compile(
+    r"^\s*(?:import|from)\s+(?:httpx|requests|urllib|http\.client|socket|aiohttp|ssl|citeproof\.adapters\.http)\b",
+    re.MULTILINE,
+)
+
+
+def test_the_servers_own_counting_imports_no_network_code() -> None:
+    for rel in USAGE_MODULES:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert _NETWORK_IMPORTS.search(text) is None, rel
+        assert _url_hosts([ROOT / rel]).keys() <= REFERENCE_HOSTS, rel
+    # the only request about the country database is the fetch the operator runs
+    from citeproof.cli.data import DATASETS
+
+    assert DATASETS["ip-country"].url.startswith("https://download.db-ip.com/")

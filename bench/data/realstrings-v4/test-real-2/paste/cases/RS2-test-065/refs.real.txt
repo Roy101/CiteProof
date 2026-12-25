@@ -1,0 +1,40 @@
+Birch, S. 2007. Electoral systems and electoral misconduct. Comparative Political Studies 40 (12): 1533–1556. https://doi.org/10.1177/0010414006292886.
+Birch, S. 2011. Electoral Malpractice. Oxford: Oxford University Press.
+Birch, S., and C. Van Ham. 2017. Getting away with foul play? The importance of formal and informal oversight institutions for electoral integrity. European Journal of Political Research 56 (3): 487–511. https://doi.org/10.1111/1475-6765.12189.
+Blais, A., and L. Massicotte. 1996. Mixed electoral systems: An overview. Representation 33 (4): 115–118. https://doi.org/10.1080/00344899608522970.
+Bland, G., A. Green, and T. Moore. 2013. Measuring the quality of election administration. Democratization 20 (2): 358–377. https://doi.org/10.1080/13510347.2011.651352.
+Bowler, S., D. M. Farrell, and R. T. Pettitt. 2005. Expert opinion on electoral systems: So which electoral system is “best”? Journal of Elections, Public Opinion and Parties 15 (1): 3–19.
+Boyne, G. A. 2002. Concepts and indicators of local authority performance: An evaluation of the statutory frameworks in England and Wales. Public Money & Management 22 (2): 17–24.
+Clark, A. 2019. The cost of democracy: The determinants of spending on the public administration of elections. International Political Science Review 40 (3): 354–369. https://doi.org/10.1177/0192512118824787.
+Coppedge, M., Gerring, J., Knutsen, C.H., Lindberg, S.I., Teorell, J., Altman, D., Bernhard, M., Fish, M.S., Glynn, A., Hicken, A., Lührmann, A., Marquardt, K.L., McMann, K., Paxton, P., Pemstein, D., Seim, B., Sigman, R., Skaaning, S.-E., Staton, J., Wilson, S., Cornell, A., Gastaldi, L., Gjerløw, H., Ilchenko, N., Krusell, J., Maxwell, L., Mechkova, V., Medzihorsky, J., Pernes, J., Von Römer, J., Stepanova, N., Sundström, A., Tzelgov, E., Wang, Y., Wig, T. and Ziblatt, D. (2019). V-Dem [Country–Year/Country–Date] Dataset v9. Gothenburg: Varieties of Democracy (V-Dem) Project. Accessed 6 March 2024. https://doi.org/10.23696/vdemcy19
+Di Cortona, P. G., C. Manzi, A. Pennisi, F. Ricca, and B. Simeone. 1999. Evaluation and optimization of electoral systems. Philadelphia: SIAM.
+Elklit, J., and A. Reynolds. 2005. Judging elections and election management quality by process. Representation 41 (3): 189–207.
+Gallagher, M. 1992. Comparing proportional representation electoral systems: Quotas, thresholds, paradoxes and majorities. British Journal of Political Science 22 (4): 469–496. https://doi.org/10.1017/S0007123400006499.
+Garnett, H. A. 2019. Evaluating electoral management body capacity. International Political Science Review 40 (3): 335–353. https://doi.org/10.1177/0192512119832924.
+Garnett, H. A. 2022. Who runs elections? A cross-national analysis of electoral management throughout the electoral cycle. Commonwealth & Comparative Politics 60 (2): 146–168.
+Hemaspaandra, E., and L. A. Hemaspaandra. 2000. Computational Politics: Electoral Systems. In Mathematical Foundations of Computer Science 2000, ed. M. Nielsen and B. Rovan, 64–83. Berlin: Springer.
+Jacobs, K., and M. Leyenaar. 2011. A conceptual framework for major, minor, and technical electoral reform. West European Politics 34 (3): 495–513. https://doi.org/10.1080/01402382.2011.555977.
+James, T. 2010. Electoral administration and voter turnout: Towards an international public policy continuum. Representation 46 (4): 369–389. https://doi.org/10.1080/00344893.2010.518076.
+James, T. S. 2011a. Only in America? Executive partisan interest and the politics of election administration in Ireland, the UK and the USA. Contemporary Politics 17 (3): 219–240.
+James, T. S. 2011b. Fewer costs, more votes? United Kingdom innovations in election administration 2000–2007 and the effect on voter turnout. Election Law Journal: Rules, Politics, and Policy 10 (1): 37–52.
+James, T. S. 2014. Electoral Management in Britain. In Advancing Electoral Integrity, ed. P. Norris, R. W. Frank, and F. M. I. Coma, 135–161. New York: Oxford University Press.
+James, T. S. 2019. Better workers, better elections? Electoral management body workforces and electoral integrity worldwide. International Political Science Review 40 (3): 370–390. https://doi.org/10.1177/0192512119829516.
+James, T. S., and T. Jervier. 2017. The cost of elections: The effects of public sector austerity on electoral integrity and voter engagement. Public Money & Management 37 (7): 461–468. https://doi.org/10.1080/09540962.2017.1351834.
+James, T. S., H. A. Garnett, L. Loeber, and C. Van Ham. 2019. Electoral management and the organisational determinants of electoral integrity: Introduction. International Political Science Review 40 (3): 295–312. https://doi.org/10.1177/0192512119828206.
+James, T. S., H. A. Garnett, L. Loeber, and C. Van Ham. 2020. Comparative structural survey election management bodies EMS (version 1, European and International Data, February 2019). Harvard Dataverse.
+Jarabinský, I. 2015. Appearances are deceptive: Credibility of the Russian Election Commission. East European Politics 31 (1): 88–103.
+Lyons, T. 2004. Post-conflict elections and the process of demilitarizing politics: The role of electoral administration. Democratization 11 (3): 36–62.
+Martinez, I., F. Coma, and C. Van Ham. 2015. Can experts judge elections? Testing the validity of expert judgments for measuring election integrity. European Journal of Political Research 54 (2): 305–325.
+Norris, P. 2014. Measuring electoral integrity around the world: A new dataset. PS: Political Science & Politics 47 (4): 789–798.
+Norris, P. 2015. Why elections Fail. Cambridge: Cambridge University Press.
+Norris, P. 2019. Conclusions: The new research agenda on electoral management. International Political Science Review 40 (3): 391–403. https://doi.org/10.1177/0192512119829869.
+Norris, P., A. Nai, and J. Karp. 2016. Electoral learning and capacity building (ELECT) data. Harvard Dataverse.
+Norris, P. & Grömping, M. (2019) Perceptions of Electoral Integrity (PEI-7.0). Sydney and Cambridge: The Electoral Integrity Project.
+Nurmi, H. 1999. Voting paradoxes and how to deal with them. Berlin: Springer.
+Pastor, R. A. 1999. The role of electoral administration in democratic transitions: Implications for policy and research. Democratization 6 (4): 1–27. https://doi.org/10.1080/13510349908403630.
+Schedler, A. 2013. The politics of uncertainty: sustaining and subverting electoral authoritarianism. Oxford: Oxford University Press.
+Schmidt, G. D. 2008. The election of women in list PR systems: Testing the conventional wisdom. Electoral Studies 28 (2): 190–203.
+Shugart, M. S., and R. Taagepera. 2017. Votes from seats: logical models of electoral systems. Cambridge: Cambridge University Press.
+Taagepera, R. 2001. Party size baselines imposed by institutional constraints: Theory for simple electoral systems. Journal of Theoretical Politics 13 (4): 331–354.
+Van Ham, C., and H. A. Garnett. 2019. Building impartial electoral management? Institutional design, independence and electoral integrity. International Political Science Review 40 (3): 313–334. https://doi.org/10.1177/0192512119834573.
+Van Ham, C., and S. Lindberg. 2015. When guardians matter most: Exploring the conditions under which electoral management body institutional design affects election integrity. Irish Political Studies 30 (4): 454–481.

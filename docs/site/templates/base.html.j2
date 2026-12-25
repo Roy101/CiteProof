@@ -11,7 +11,7 @@ of the files the page loads: "" or the address of the site's own domain), noinde
 structured data at the end of the head), counting, count_endpoint, count_script, inline_css
 (the stylesheets as text, for the page served at any address; its hash is in csp),
 theme_color, author_name, touch_icon, web_manifest, preload_font (the main font, preloaded
-when the stylesheets are linked), markdown_href (the page's Markdown copy, or None),
+when the stylesheets are linked), fonts_css and shared_css (the font and shared stylesheets: the checker's own on the server), markdown_href (the page's Markdown copy, or None),
 handoff_script (the home page's paste-box script, or None), server (the pages are served by the
 CiteProof server beside its checker, which is the home page), home_headline, home_intro.
 Blocks: layout_class (extra class of the page frame: "docs" for a page with a contents
@@ -73,8 +73,8 @@ optional), content.
 </style>
 {% else %}
 <link rel="preload" href="{{ asset_root }}{{ preload_font }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ asset_root }}assets/citeproof.css">
-<link rel="stylesheet" href="{{ asset_root }}assets/fonts.css">
+<link rel="stylesheet" href="{{ asset_root }}{{ shared_css }}">
+<link rel="stylesheet" href="{{ asset_root }}{{ fonts_css }}">
 <link rel="stylesheet" href="{{ asset_root }}assets/site.css">
 {% endif %}
 {% if count_endpoint %}
@@ -126,7 +126,7 @@ rows of their own under the name, every page kept. -#}
 {% if counting %}
 This website counts anonymous visits{% if has_browser %} and finished checks in the browser edition{% endif %}, without cookies: <a href="{{ root }}privacy.html#counting-on-this-website">what is counted</a>.
 {% elif server %}
-These pages count nothing and set no cookies; the checker sets only the cookies of your private session: <a href="{{ root }}privacy.html#counting-on-this-website">details</a>.
+<!--citeproof:counting-note-->This server counts nothing.<!--/citeproof:counting-note--> These pages set no cookies; the checker sets only the cookies of your private session: <a href="{{ root }}privacy.html#counting-on-this-website">details</a>.
 {% else %}
 This website counts nothing and sets no cookies.
 {% endif %}</li>

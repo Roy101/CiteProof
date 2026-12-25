@@ -1,0 +1,175 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bailey and de~Lemos(2018)]{bailey2018m6lx}
+Christopher Bailey and Rogerio de~Lemos.
+\newblock Evaluating self-adaptive authorisation infrastructures through gamification.
+\newblock In \emph{2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)}, pages 502--513. IEEE, 2018.
+\newblock \doi{10.1109/dsn.2018.00058}.
+
+\bibitem[Chaichaowarat et~al.(2015)Chaichaowarat, {Department of Mechanical Engineering, Chulalongkorn University}, and Wannasuphoprasit]{chaichaowarat20157vop}
+Ronnapee Chaichaowarat, {Department of Mechanical Engineering, Chulalongkorn University}, and Witaya Wannasuphoprasit.
+\newblock Linear quadratic optimal regulator for steady state drifting of rear wheel drive vehicle.
+\newblock \emph{Journal of Robotics and Mechatronics}, 27\penalty0 (3):\penalty0 225--234, 2015.
+\newblock \doi{10.20965/jrm.2015.p0225}.
+
+\bibitem[Chen and Hazan(2024)]{chen20246vux}
+Xinyi Chen and Elad Hazan.
+\newblock Sample and communication-efficient decentralized actor-critic algorithms with finite-time analysis.
+\newblock In \emph{The Thirty Seventh Annual Conference on Learning Theory, June 30 - July 3, 2023, Edmonton, Canada}, pages 5317--5324, 2024.
+
+\bibitem[Collaboration(2019)]{collaboration2019cr33}
+ALICE Collaboration.
+\newblock One-dimensional charged kaon femtoscopy in p-pb collisions at \$sqrts\_rm {NN}\$ = 5.02 {TeV}, 2019.
+
+\bibitem[Czabotar et~al.(2013)Czabotar, Lessene, Strasser, and Adams]{czabotar20133gjt}
+Peter~E. Czabotar, Guillaume Lessene, Andreas Strasser, and Jerry~M. Adams.
+\newblock Control of apoptosis by the {BCL}-2 protein family: implications for physiology and therapy.
+\newblock \emph{Nature Reviews Molecular Cell Biology}, 15:\penalty0 49, 2013.
+\newblock \doi{10.1038/nrm3722}.
+
+\bibitem[Dai et~al.(2025)Dai, Chen, Yang, Zheng, and Pan]{dai2025vnnm}
+Juntao Dai, Taiye Chen, Yaodong Yang, Qian Zheng, and Gang Pan.
+\newblock Mitigating reward over-optimization in {RLHF} via behavior-supported regularization.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Dragan et~al.(2018)Dragan, Veglia, Geisinger, and Alexander]{dragan2018pjet}
+I~F Dragan, V~Veglia, M~L Geisinger, and D~C Alexander.
+\newblock Dental care as a safe and essential part of a healthy pregnancy.
+\newblock \emph{Compendium of continuing education in dentistry (Jamesburg, N.J. : 1995)}, 39:\penalty0 86--91, 2018.
+
+\bibitem[Gal{\'a}n-Garc{\'I}a et~al.(2015)Gal{\'a}n-Garc{\'I}a, Puerta, G{\'o}mez, Santos, and Bringas]{galangarcia2015ejuo}
+Patxi Gal{\'a}n-Garc{\'I}a, Jos{\'e} Gaviria De~La Puerta, Carlos~Laorden G{\'o}mez, Igor Santos, and Pablo~Garc{\'\i}a Bringas.
+\newblock Supervised machine learning for the detection of troll profiles in twitter social network: application to a real case of cyberbullying.
+\newblock \emph{Logic Journal of IGPL}, page jzv048, 2015.
+\newblock \doi{10.1093/jigpal/jzv048}.
+
+\bibitem[Ghali(2016)]{ghali2016532b}
+Shadi Ghali.
+\newblock \emph{Textbook of Plastic and Reconstructive Surgery}.
+\newblock UCL Press, 2016.
+\newblock ISBN 9781910634394.
+\newblock \doi{10.14324/111.978191063394}.
+
+\bibitem[Ghosal(2012)]{ghosal2012dums}
+Sandip Ghosal.
+\newblock Capstan friction model for {DNA} ejection from bacteriophages.
+\newblock \emph{Physical Review Letters}, 109\penalty0 (24):\penalty0 248105, 2012.
+\newblock \doi{10.1103/physrevlett.109.248105}.
+
+\bibitem[Hayashi et~al.(2020)Hayashi, Ogino, Sakai, and Sugimoto]{hayashi2020yex7}
+Yasuhiro Hayashi, Takahiro Ogino, Tadakatsu Sakai, and Shigeki Sugimoto.
+\newblock Stringy excited baryons in holographic {QCD}, 2020.
+
+\bibitem[{Hughes, Geoffrey}(1991)]{hughesgeoffrey1991bwvx}
+{Hughes, Geoffrey}.
+\newblock \emph{Swearing: A social history of foul language, oaths and profanity in English}.
+\newblock 1991.
+
+\bibitem[Kaiser(1990)]{kaiser1990y3yu}
+Peter Kaiser.
+\newblock \emph{Die Beschreibung und regelunterst{\"u}tzte Bereitstellung anwendungsspezifischer Protokollhierarchien f{\"u}r das {OSI}-Anwendungssystem}.
+\newblock PhD thesis, Technical University Munich, Germany, 1990.
+
+\bibitem[Larochelle and Hinton(2027)]{larochelle202736uo}
+Hugo Larochelle and Geoffrey~E. Hinton.
+\newblock Learning to combine foveal glimpses with a third-order boltzmann machine.
+\newblock In \emph{NIPS}, pages 1243--1251, 2027.
+
+\bibitem[Laurin et~al.(2001)Laurin, Verreault, Lindsay, MacPherson, and Rockwood]{laurin2001mbye}
+Danielle Laurin, Ren{\'e} Verreault, Joan Lindsay, Kathleen MacPherson, and Kenneth Rockwood.
+\newblock Association of shift work with insulin resistance among intensive care patients.
+\newblock \emph{Archives of Neurology}, 58\penalty0 (3), 2001.
+\newblock \doi{10.1001/archneur.59.9.653}.
+
+\bibitem[Lee et~al.(2020)Lee, Wang, Kuan, Ciou, Tsai, Chang, Li, Kubota, Huang, Sato-Shimokawara, and Yamaguchi]{lee2020f7vn}
+Chang-Shing Lee, Mei-Hui Wang, Wen-Kai Kuan, Zong-Han Ciou, Yi-Lin Tsai, Wei-Shan Chang, Lian-Chao Li, Naoyuki Kubota, Tzong-Xiang Huang, Eri Sato-Shimokawara, and Toru Yamaguchi.
+\newblock A study on {AI}-{FML} robotic agent for student learning behavior ontology construction, 2020.
+
+\bibitem[Loros and Dunlap(2001)]{loros2001cxx7}
+Jennifer~J Loros and Jay~C Dunlap.
+\newblock Genetic and molecular analysis of circadian rhythms in neurospora.
+\newblock \emph{Annual Review of Physiology}, 63\penalty0 (1):\penalty0 757--794, 2001.
+\newblock \doi{10.1146/annurev.physio-
+l.63.1.757}.
+
+\bibitem[Manabe et~al.(2014)Manabe, Nakamura, and Bando]{manabe2014rqp3}
+Yuichiro Manabe, Issei Nakamura, and Masako Bando.
+\newblock Reaction rate theory of radiation exposure and scaling hypothesis in mutation frequency.
+\newblock \emph{Journal of the Physical Society of Japan}, 83\penalty0 (11):\penalty0 114003, 2014.
+\newblock \doi{10.7566/jpsj.83.114004}.
+
+\bibitem[Math et~al.(2017)Math, Li, de~Groot, and Niemegeers]{math20175hnx}
+Chetan~Belagal Math, Hong Li, Sonia~Heemstra de~Groot, and Ignas Niemegeers.
+\newblock Fair decentralized data-rate congestion control for v2v communications.
+\newblock In \emph{2017 24th International Conference on Telecommunications (ICT)}, pages 1--7. IEEE, 2017.
+\newblock \doi{10.1109/ict.2017.7998229}.
+
+\bibitem[Nilstn(2004)]{nilstn2004sadu}
+{\O}ystein Nilstn.
+\newblock Domains for adverbs, 2004.
+
+\bibitem[Patra et~al.(2018)Patra, Parsons, DeBoer, Thyagarajan, Ewall-Wice, Hsyu, Leung, Day, de~Lera~Acedo, Aguirre, et~al.]{patra20183dgh}
+Nipanjana Patra, Aaron~R. Parsons, David~R. DeBoer, Nithyanandan Thyagarajan, Aaron Ewall-Wice, Gilbert Hsyu, Tsz~Kuk Leung, Cherie~K. Day, Eloy de~Lera~Acedo, James~E. Aguirre, et~al.
+\newblock The hydrogen epoch of reionization array dish {III}: measuring chromaticity of prototype element with reflectometry.
+\newblock \emph{Experimental Astronomy}, 45\penalty0 (2):\penalty0 177--199, 2018.
+\newblock \doi{10.1007/s10686-017-9563-0}.
+
+\bibitem[Peters et~al.(2008)Peters, Poulter, Warner, et~al.]{peters2008rwcx}
+R~Peters, R~Poulter, J~Warner, et~al.
+\newblock Smoking, dementia and cognitive decline in the elderly, a systematic review.
+\newblock \emph{BMC Geriatrics}, 8:\penalty0 36--36, 2008.
+\newblock \doi{10.1186/1471-2318-8-36}.
+
+\bibitem[Ribeiro et~al.(2013)Ribeiro, Mari, Quintana, Dewey, Evans-Lacko, Vilete, Figueira, Bressan, de~Mello, Prince, Ferri, Coutinho, and Andreoli]{ribeiro2013b67q}
+Wagner~Silva Ribeiro, Jair de~Jesus Mari, Maria~In{\^e}s Quintana, Michael~E. Dewey, Sara Evans-Lacko, Liliane Maria~Pereira Vilete, Ivan Figueira, Rodrigo~Affonseca Bressan, Marcelo~Feij{\'o} de~Mello, Martin Prince, Cleusa~P. Ferri, Evandro Silva~Freire Coutinho, and S{\'e}rgio~Baxter Andreoli.
+\newblock The impact of epidemic violence on the prevalence of psychiatric disorders in sao paulo and rio de janeiro, brazil.
+\newblock \emph{PLoS ONE}, 8\penalty0 (5):\penalty0 e63545, 2013.
+\newblock \doi{10.1371/journal.pone.0063546}.
+
+\bibitem[Sethi et~al.(2013)Sethi, Bellis, Hughes, Gilbert, Mitis, and Galea]{sethi20134d6d}
+D~Sethi, M~Bellis, K~Hughes, R~Gilbert, F~Mitis, and G~Galea.
+\newblock \emph{European report on preventing child maltreatment}.
+\newblock WHO Regional Office for Europe, Copenhagen, 2013.
+
+\bibitem[Sourin(2021)]{sourin2021tbzm}
+Alexei Sourin.
+\newblock \emph{Making Images with Mathematics}.
+\newblock Springer International Publishing, 2021.
+\newblock ISBN 9783030698348.
+\newblock \doi{10.1007/978-3-030-69835-5}.
+
+\bibitem[Taguchi et~al.(2016)Taguchi, Imaeda, Sato, and Tanaka]{taguchi2016i4hl}
+Katsuhisa Taguchi, Tatsushi Imaeda, Masatoshi Sato, and Yukio Tanaka.
+\newblock Photovoltaic chiral magnetic effect in weyl semimetals.
+\newblock \emph{Physical Review B}, 93\penalty0 (20):\penalty0 201202, 2016.
+\newblock \doi{10.1103/physrevb.93.205153}.
+
+\bibitem[Tisato et~al.(2016)Tisato, Gonelli, Voltan, Secchiero, and Zauli]{tisato2016zdz2}
+Veronica Tisato, Arianna Gonelli, Rebecca Voltan, Paola Secchiero, and Giorgio Zauli.
+\newblock Clinical perspectives of {TRAIL}: insights into central nervous system disorders.
+\newblock \emph{Cellular and Molecular Life Sciences}, 73\penalty0 (10):\penalty0 2017--2027, 2016.
+\newblock \doi{10.11647/obp.0138}.
+
+\bibitem[Trendelkamp-Schroer and No{\'e}(2013)]{trendelkampschroer2013vveh}
+Benjamin Trendelkamp-Schroer and Frank No{\'e}.
+\newblock Efficient bayesian estimation of markov model transition matrices with given stationary distribution.
+\newblock \emph{The Journal of Chemical Physics}, 138\penalty0 (16):\penalty0 164113, 2013.
+\newblock \doi{10.1063/1.4201325}.
+
+\bibitem[van Benthem and Gheerbrant(2010)]{vanbenthem2010mtqg}
+Johan van Benthem and Am{\'e}lie Gheerbrant.
+\newblock Game solution, epistemic dynamics and fixed-point logics.
+\newblock \emph{Fundamenta Informaticae}, 100\penalty0 (1-4):\penalty0 19--41, 2010.
+\newblock \doi{10.3233/fi-2010-261}.
+
+\bibitem[Wiese et~al.(2018)Wiese, Husemann, and {Le Doussal}]{wiese2018eebd}
+Kay~J{\"o}rg Wiese, Christoph Husemann, and Pierre {Le Doussal}.
+\newblock Twisted supergravity and koszul duality: A case study in {AdS}\$\$\_3\$\$.
+\newblock \emph{Nuclear Physics B}, 932:\penalty0 540--588, 2018.
+
+\end{thebibliography}

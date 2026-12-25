@@ -266,3 +266,91 @@ def test_the_former_missing_page_and_verification(redirect_bundle: dict[str, byt
     assert "Disallow" not in robots and "Sitemap: https://citeproof.palashroy.me/sitemap.xml" in robots
     locs = re.findall(r"<loc>([^<]+)</loc>", redirect_bundle["sitemap.xml"].decode())
     assert locs[0] == "https://citeproof.palashroy.me/" and "https://citeproof.palashroy.me/browser/" in locs
+
+
+# ----------------------------------------------------------------------------- live parts
+#: The live parts a counting server fills in, and the fallback each one wraps in the build.
+_MARKER = re.compile(r"<!--citeproof:([a-z][a-z0-9-]*)-->(.*?)<!--/citeproof:\1-->", re.S)
+_ANY_MARKER = re.compile(r"<!--/?citeproof:")
+PRIVACY_FALLBACK = "<p>The server logs no visitor's address and no request, and it counts no visits.</p>"
+LIVE_PARTS = {"counting-privacy", "counting-note", "usage-online"}
+
+
+def test_the_server_build_marks_the_counting_section(server_bundle: dict[str, bytes]) -> None:
+    pages = _pages(server_bundle)
+    parts = dict(_MARKER.findall(pages["privacy.html"]))
+    # the privacy section, and the footer note every page of the server build carries
+    assert parts == {"counting-privacy": PRIVACY_FALLBACK, "counting-note": "This server counts nothing."}
+    assert 'id="counting-on-this-website"' in pages["privacy.html"]
+    for name, page in pages.items():
+        found = _MARKER.findall(page)
+        # every marker is a whole pair, of a part the server knows
+        assert len(_ANY_MARKER.findall(page)) == 2 * len(found), name
+        assert {n for n, _ in found} <= LIVE_PARTS, name
+        if name.startswith("browser/"):
+            assert not found, name  # the browser edition is never changed by the server
+    # all three parts are placed: the Usage page's numbers, the footer note, the privacy section
+    placed = {n for page in pages.values() for n, _ in _MARKER.findall(page)}
+    assert placed == LIVE_PARTS
+    assert {n for n, _ in _MARKER.findall(pages["usage.html"])} >= {"usage-online", "counting-note"}
+    # the counting script and the counting service are absent from every page
+    assert not any("goatcounter.com/count" in page for page in pages.values())
+
+
+def test_the_other_layouts_have_no_live_parts(
+    default_bundle: dict[str, bytes], redirect_bundle: dict[str, bytes]
+) -> None:
+    for bundle in (default_bundle, redirect_bundle):
+        for name, data in bundle.items():
+            if name.endswith((".html", ".md", ".txt")):
+                assert not _ANY_MARKER.search(data.decode("utf-8", "replace")), name
+
+
+def test_the_markdown_copies_never_state_a_fallback(
+    site: ModuleType, server_bundle: dict[str, bytes]
+) -> None:
+    """A Markdown copy is a file: it cannot say what the running server does, so in place of a
+    live part it points to the page the server answers."""
+    copy = server_bundle["privacy.html.md"].decode("utf-8")
+    full = server_bundle["llms-full.txt"].decode("utf-8")
+    for text in (copy, full):
+        assert "counts no visits" not in text
+        assert not _ANY_MARKER.search(text)
+    sentence = (
+        "This part of the page is filled in by the server when it answers the page: see "
+        "[what this server counts](https://citeproof.usask.ca/privacy.html#counting-on-this-website)."
+    )
+    assert sentence in copy and sentence in full
+    # a page without live parts is copied as before
+    page = '<main id="main" tabindex="-1"><p>One.</p><!--citeproof:x-->two<!--/citeproof:x--></main>'
+    assert "two" not in site.page_markdown(page, "a.html", None)
+    assert site.page_markdown('<main id="main" tabindex="-1"><p>One.</p></main>', "a.html", None) == "One.\n"
+
+
+def test_the_build_the_server_and_the_tests_name_the_same_live_parts(site: ModuleType) -> None:
+    """Every live part the build places has a fragment on a counting server, and no other."""
+    from citeproof.api.app import USAGE_FRAGMENTS
+
+    assert set(site.LIVE_PARTS) == LIVE_PARTS == set(USAGE_FRAGMENTS)
+
+
+def test_a_live_part_inside_a_sentence_becomes_a_sentence_in_the_markdown_copy(
+    server_bundle: dict[str, bytes],
+) -> None:
+    faq = server_bundle["faq.html.md"].decode("utf-8")
+    assert "This server counts nothing." not in faq
+    assert (
+        "See [what this server counts](https://citeproof.usask.ca/privacy.html#counting-on-this-website)."
+        in faq
+    )
+    # the block sentence is for whole blocks only
+    assert "This part of the page is filled in by the server" not in faq
+
+
+def test_the_structured_data_of_the_faq_never_states_a_fallback(server_bundle: dict[str, bytes]) -> None:
+    """The FAQ's answers in its JSON-LD are not rewritten by a counting server either."""
+    faq = server_bundle["faq.html"].decode("utf-8")
+    data = faq.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+    assert '"@type":"FAQPage"' in data.replace(" ", "")
+    assert "counts nothing" not in data and "citeproof:" not in data
+    assert "See what this server counts." in data

@@ -340,9 +340,11 @@ def test_faq_structured_data_reads_tables_as_sentences(site: ModuleType) -> None
     assert block is not None
     data = next(n for n in json.loads(block.group(1))["@graph"] if n["@type"] == "FAQPage")
     answers = [q["acceptedAnswer"]["text"] for q in data["mainEntity"]]
-    verdicts = next(a for a in answers if "VERIFIED_WITH_CORRECTIONS" in a)
-    assert "VERIFIED: a registry record matches the reference, and nothing differs." in verdicts
-    assert "NOT_CHECKED: no registry could be asked at all (offline, or all unavailable)." in verdicts
+    # the verdicts by the labels the checker shows (the codes are for JSON and the CLI)
+    verdicts = next(a for a in answers if "Verified with corrections" in a)
+    assert "Verified: a registry record matches the reference, and nothing differs." in verdicts
+    assert "Not checked: no registry could be asked at all (offline, or all unavailable)." in verdicts
+    assert "VERIFIED_WITH_CORRECTIONS" not in verdicts and "LIKELY_FABRICATED" not in verdicts
     assert "Verdict What it means" not in verdicts
     assert len(data["mainEntity"]) == len(re.findall(r"<h2\b", page.split("<main", 1)[1]))
 
@@ -410,5 +412,29 @@ def test_usage_data_wording_names_what_sends_nothing(site: ModuleType) -> None:
     assert "sends one fixed event, check-finished, and nothing else" not in privacy
     assert "records the browser and operating system named in the browser's user-agent string" in privacy
     readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
-    assert "count anonymous visits and finished checks in its browser edition, without cookies" in readme
+    assert (
+        "keeps daily totals of visits and checks, without cookies and without keeping any address; "
+        "the browser edition is not counted" in readme
+    )
+    assert "in its browser edition, without cookies" not in readme
     assert "The program never sends usage data" not in readme
+
+
+def test_guides_show_verdicts_as_the_checker_does(site: ModuleType) -> None:
+    """The guides name a verdict by the label and chip the checker shows ("Likely fabricated",
+    solid red through data-verdict), not by its enum code."""
+    files = site.bundle_files(site.Settings(domain=DOMAIN))
+    faq = files["faq.html"].decode()
+    assert '<span class="badge tone-error" data-verdict="LIKELY_FABRICATED">Likely fabricated</span>' in faq
+    for name in ("faq.html", "fake-references.html", "check-dois.html", "latex-pdf-references.html"):
+        main = files[name].decode().split("<main", 1)[1].split("</main>", 1)[0]
+        visible = re.sub(r'data-verdict="[A-Z_]+"', "", main)
+        visible = re.sub(r"<pre.*?</pre>", "", visible, flags=re.S)
+        for code in (
+            "LIKELY_FABRICATED",
+            "ID_POINTS_ELSEWHERE",
+            "UNVERIFIED",
+            "UNRESOLVED",
+            "HYBRID_SUSPECTED",
+        ):
+            assert code not in visible, (name, code)

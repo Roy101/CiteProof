@@ -1,10 +1,11 @@
 # Quick start
 
-There are four ways to run CiteProof. They give the same results for the same files, settings and recorded evidence, so pick the one that is easiest for you.
+{% if server %}The quickest way needs nothing at all: paste your reference list or add your paper's files on the [home page](./) of this server, which runs the check here and keeps it in a private session that the server deletes a while after your last visit. Beyond that, there{% else %}There{% endif %} are four ways to run CiteProof. They give the same results for the same files, settings and recorded evidence, so pick the one that is easiest for you.
 
 | Your situation | Use |
 | --- | --- |
-| You want to try it now and install nothing | [Browser edition](#browser-edition) |
+{% if server %}| You want a result now, on this server | [The checker on the home page](./) |
+{% endif %}| You want to try it now and install nothing{% if server %}, and upload nothing{% endif %} | [Browser edition](#browser-edition) |
 | You do not use a terminal, on Windows, macOS or Linux | [Desktop app](#desktop-app) |
 | You already use Docker, or you want every feature without installing TeX | [Docker](#docker) |
 | You use Python or want the command line (scripts, CI) | [Python package](#python-package) |
@@ -160,11 +161,30 @@ citeproof serve
 
 The reports are written to `citeproof-out/`; open `report.html`. `citeproof --help` lists every command.
 
-In versions 0.2.0 and 0.2.1 a pasted reference list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago author-date is checked in full, with or without a DOI; a list read as any other style is checked by DOI only. A reference that cannot be read reliably is never accused or changed, and one that cannot be read at all is listed as not checked. A `.bib` file, LaTeX source or PDF is checked in full in every style. See [Check a reference list](reference-lists.html) and [How accurate is CiteProof?](accuracy.html).
+In this version a pasted reference list (or a `.txt`, `.docx` or `.odt` list) read as Harvard, Chicago author-date, MLA or Chicago notes-bibliography is checked in full, with or without a DOI; a list read as any other style is checked by DOI only. A reference that cannot be read reliably is never accused or changed, and one that cannot be read at all is listed as not checked. A `.bib` file, LaTeX source or PDF is checked in full in every style. See [Check a reference list](reference-lists.html) and [How accurate is CiteProof?](accuracy.html).
 
 What to look for in the report, task by task: [a pasted reference list](reference-lists.html), [fake or hallucinated citations](fake-references.html), [DOIs](check-dois.html), [retracted papers](retracted-references.html), [a LaTeX paper or its PDF before submission](latex-pdf-references.html), and [duplicate or incomplete entries](bibtex-duplicates.html).
 
 `pip install citeproof` works too, preferably inside a virtual environment.
+
+### Check a conference paper (NeurIPS, ICML, ICLR, ACL, ACM, IEEE, Springer LNCS)
+
+CiteProof checks a conference paper from its LaTeX project, whatever the venue's template: the citations in the `.tex` files, the `.bib` file and, after a compile, the `.aux` and `.bbl` files.
+
+- **The whole project.** From Overleaf, choose **File**, then **Download**, then **Download as source (.zip)**, and add the `.zip` to the web interface or the browser edition. On your computer, give the project folder.
+- **The `.bib` file alone**, when you only want the references verified: the citation checks (keys cited but missing, entries never cited) then do not run.
+- **The venue's own style.** Give the template's `.bst` file with `--style` to compare the printed reference list with it. This needs TeX, and a style file of your own runs inside an operating-system sandbox; on a computer without one (Windows, or Linux without bubblewrap) add `--allow-unsandboxed-styles`.
+
+```bash
+# the project folder, compiled once so that the .aux and .bbl files are there
+citeproof check paper-folder/
+# the same, comparing the reference list with the template's style file
+citeproof check paper-folder/ --style paper-folder/icml2026.bst
+# the bibliography alone
+citeproof check paper-folder/refs.bib
+```
+
+Many papers of these venues have no DOI. CiteProof then looks them up by title, authors and year in the registries that offer a title search: Crossref, DBLP, OpenAlex, Semantic Scholar and DataCite; how often that succeeds for these venues has not been measured. The order to fix things in is on [Check LaTeX and PDF references before submission](latex-pdf-references.html#before-you-submit).
 
 ## Optional extras
 

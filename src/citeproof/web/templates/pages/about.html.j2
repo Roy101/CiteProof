@@ -1,11 +1,13 @@
 {#- About CiteProof (/about): what it does and how, what can be checked, how to use this web
 interface, what the verdicts mean, what this server keeps, where to get CiteProof, and help.
 Readable without a session. Every value that depends on this version or this server comes from
-the context: summary (branding.SUMMARY), server_kind ("local", "token", "accounts", "private"),
+the context: identity (branding.IDENTITY), summary (branding.SUMMARY), citation (the BibTeX
+entry of "How to cite", web.about.citation_bibtex), server_kind ("local", "token", "accounts", "private"),
 server_offline, lifetime, has_workspace, can_delete, max_pending, hosted (HostedLimits or none),
 max_upload, paste_limit, verdicts ((Verdict, meaning)), exports, bib_exports, list_exports,
 release (web.about.ReleaseLinks), package_url, container_image, local_address,
-repository_label; the globals paste_hint, paste_scope and repository_url; docs_url ("" when
+repository_label; the globals paste_hint, paste_scope, repository_url and usage (the server's
+public summary of its counts, or None when it counts nothing); docs_url ("" when
 this server serves the website: its pages are then on this server). -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
@@ -13,7 +15,7 @@ this server serves the website: its pages are then on this server). -#}
 {% block page %}
 <div class="page-title about-title">
 <h1>About CiteProof</h1>
-<p class="lead">{{ summary }}</p>
+<p class="lead">{{ identity }}</p>
 </div>
 <div class="about">
 <nav class="about-contents" aria-label="On this page">
@@ -27,6 +29,7 @@ this server serves the website: its pages are then on this server). -#}
 <li><a href="#privacy">Your data</a></li>
 <li><a href="#download">Get CiteProof</a></li>
 <li><a href="#help">Help and source code</a></li>
+<li><a href="#cite">How to cite</a></li>
 </ol>
 </nav>
 <div class="about-body">
@@ -59,7 +62,7 @@ this server serves the website: its pages are then on this server). -#}
 
 <section class="section" id="inputs" aria-labelledby="inputs-title">
 <h2 id="inputs-title">What you can check</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data about-table">
 <caption class="visually-hidden">Inputs CiteProof reads</caption>
 <thead>
@@ -85,12 +88,11 @@ this server serves the website: its pages are then on this server). -#}
 <section class="section" id="how-to-use" aria-labelledby="how-to-use-title">
 <h2 id="how-to-use-title">How to use it</h2>
 <ol class="about-steps">
-<li>Open <a href="/">New check</a>. Paste your reference list into the box, or choose <strong>Upload files</strong> and add your paper's files.</li>
-<li>Leave the other choices as they are unless you need them: <strong>Style of the list</strong> if a pasted list is read wrongly, <strong>Compare formatting with style</strong> to check the formatting of a LaTeX paper. Press <strong>Start check</strong>.</li>
-<li>Wait for the check to finish. Registries are asked at a polite pace, so a long list can take several minutes.</li>
-<li>The result page counts the references by verdict and lists the problems found. Open <strong>References</strong> and then any reference to see its details compared with the registry records, and the corrections proposed for it.</li>
-<li>Choose the corrections you want, then download the report and the corrected files from the result page.</li>
+<li>Open <a href="/">New check</a>. Paste your reference list, or choose <strong>Upload files</strong> and add the paper's files (a .bib, the LaTeX project as a .zip, or the PDF). Press <strong>Start check</strong>.</li>
+<li>Registries are asked at a polite pace, so a long list can take several minutes.</li>
+<li>Open <strong>References</strong> and any reference to see it compared with the registry records. Choose the corrections you want, then download the report and the corrected files.</li>
 </ol>
+<p class="help">Every way to run it, and the order of checks before you submit a paper: <a href="{{ docs_url }}/quick-start.html">Quick start</a> · <a href="{{ docs_url }}/guides.html">Guides</a></p>
 </section>
 
 <section class="section" id="verdicts" aria-labelledby="verdicts-title">
@@ -113,7 +115,7 @@ this server serves the website: its pages are then on this server). -#}
 <dt>Deleting them now</dt><dd>{% if has_workspace %}<a href="/workspace/delete">Delete my checks now</a>, also at the foot of every page, deletes them at once after one confirmation. It cannot be undone.{% else %}Once you have opened <a href="/">New check</a>, <strong>Delete my checks now</strong> at the foot of every page deletes your checks at once after one confirmation. It cannot be undone.{% endif %}</dd>
 {% endif %}
 {% if hosted %}
-<dt>Your network address</dt><dd>Used only to limit how many checks one address may have waiting, as a keyed hash kept in memory while they wait or run. CiteProof never writes it to a log or to disk.</dd>
+<dt>Your network address</dt><dd>{% if usage and usage.counting %}Used to limit how many checks one address may have waiting, as a keyed hash kept in memory while they wait or run, and for the daily usage totals: its country is looked up, and a keyed hash recognises a repeat visit until midnight UTC.{% else %}Used only to limit how many checks one address may have waiting, as a keyed hash kept in memory while they wait or run.{% endif %} CiteProof never writes it to a log or to disk.</dd>
 {% endif %}
 {% elif server_kind == "accounts" %}
 <dt>Who sees your checks</dt><dd>Each person signs in with their own access code and sees only their own projects and checks.</dd>
@@ -124,7 +126,10 @@ this server serves the website: its pages are then on this server). -#}
 <dt>Where checks run</dt><dd>On this computer. Your files, the reports and the registry answers stay on it.</dd>
 {% endif %}
 <dt>What goes to the registries</dt><dd>{% if server_offline %}Nothing: this server never contacts a registry.{% else %}Only what is needed to look a reference up: one identifier already in it (such as a DOI, arXiv id or PubMed id), or a search made of its title, at most 10 author surnames and its year. Your manuscript text, file names, venues and the full text of your references are never sent.{% endif %}</dd>
-<dt>Usage data</dt><dd>None. CiteProof contains no telemetry, no usage statistics and no update check.</dd>
+<dt>Sent by the program</dt><dd>Nothing. CiteProof sends no telemetry, no usage statistics and no update check.</dd>
+{% if usage and usage.counting %}
+<dt>Counted by this server</dt><dd>Daily totals of visits and checks, without cookies and without keeping any address. <a href="/usage.html">Usage numbers</a> · <a href="/privacy.html#counting-on-this-website">How</a>.</dd>
+{% endif %}
 </dl>
 {% if hosted %}
 <h3>Limits on this server</h3>
@@ -154,7 +159,7 @@ this server serves the website: its pages are then on this server). -#}
 <dt>{{ release.checksums.label }}</dt><dd><a href="{{ release.checksums.url }}">{{ release.checksums.name }}</a></dd>
 </dl>
 <p>To check a download, run the command for your system in the folder that holds it (on Linux with {{ release.checksums.name }} beside it). On macOS and Windows, compare the result with the line of the file in {{ release.checksums.name }}.</p>
-<pre><code>sha256sum --check --ignore-missing SHA256SUMS   # Linux
+<pre tabindex="0" role="region" aria-label="Commands"><code>sha256sum --check --ignore-missing SHA256SUMS   # Linux
 shasum -a 256 FILE                              # macOS
 Get-FileHash FILE                               # Windows PowerShell</code></pre>
 <p class="help">The files of version {{ release.version }}. <a href="{{ release.page }}">Release notes for {{ release.version }}</a> · <a href="{{ repository_url }}/releases">All releases</a></p>
@@ -194,10 +199,16 @@ citeproof serve</code></pre>
 <dt>Report a problem</dt><dd><a href="{{ repository_url }}/issues">Issues on GitHub</a></dd>
 <dt>Source code</dt><dd><a href="{{ repository_url }}">{{ repository_label }}</a> · <a href="{{ repository_url }}/blob/main/CHANGELOG.md">Changelog</a></dd>
 <dt>Licence</dt><dd>MIT. Bundled third-party data keeps its own terms: CSL citation styles and locales (CC BY-SA 3.0), journal abbreviation lists (CC0 and U.S. public domain) and an English word list (SCOWL licence).</dd>
-<dt>How to cite</dt><dd><a href="{{ repository_url }}/blob/main/CITATION.cff">CITATION.cff</a>; GitHub also offers it as "Cite this repository".</dd>
 <dt>REST API</dt><dd><a href="/api/v1/openapi.json">REST API description</a></dd>
 <dt>Version</dt><dd>CiteProof {{ shell.version }}</dd>
 </dl>
+</section>
+
+<section class="section" id="cite" aria-labelledby="cite-title">
+<h2 id="cite-title">How to cite</h2>
+<p class="section-intro">If CiteProof helped your work, you can cite the software:</p>
+<pre class="citation"><code>{{ citation }}</code></pre>
+<p class="help">From <a href="{{ repository_url }}/blob/main/CITATION.cff">CITATION.cff</a>; GitHub also offers it as "Cite this repository".</p>
 </section>
 
 </div>

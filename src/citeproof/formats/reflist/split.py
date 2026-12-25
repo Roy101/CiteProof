@@ -46,7 +46,9 @@ Strategies (accepted when ...; reason code):
   (``Kingma DP, Ba J (2015)``: Springer, which prints no final stop) start a reference after
   any line that does not leave the names open (a comma, ``and``, a hyphen or an initial). A
   single name of four or more letters opens a reference only when its line is a whole
-  reference on its own (``Oksvik. Harbour Lights: Translating Coastal Cinema. 2007.``). Accepted when
+  reference on its own (``Oksvik. Harbour Lights: Translating Coastal Cinema. 2007.``). When
+  every line of the list is shaped like a reference, a line that starts with a capital after a
+  line that ends with a DOI starts a reference (``split.line_after_doi@1``). Accepted when
   at least two references result and at most one in ten fails the entry shape test. Every
   boundary is MEDIUM with ``entry_boundary_uncertain``; ``entry_split_by_opening``. A
   reference is :attr:`Segment.confirmable` when its last line can end a reference and none of
@@ -636,6 +638,15 @@ def _list_opening_kind(content: Sequence[SourceLine]) -> str | None:
     return next(k for k, n in counts.items() if n == best)
 
 
+#: A line that ends with a DOI or a DOI link (``split.line_after_doi@1``): in a list whose every
+#: line is shaped like a reference, the next line that starts with a capital starts the next
+#: reference, whatever its opening looks like (a list mixing styles, a typing slip such as an
+#: unclosed ``(1910.``).
+_ENDS_WITH_DOI_RE: Final = re.compile(
+    r"(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?\b10\.[0-9]{4,9}/\S+[^\s.,;:]\.?$", re.IGNORECASE
+)
+
+
 def _by_opening(lines: Sequence[SourceLine]) -> list[Segment] | None:
     """S6 (module docstring)."""
     content = [ln for ln in lines if not ln.blank]
@@ -672,6 +683,9 @@ def _by_opening(lines: Sequence[SourceLine]) -> list[Segment] | None:
             or (_REPEATED_AUTHORS_RE.match(ln.text) is not None and _ends_reference(previous.text))
             or opens_strongly(ln.text, previous.text)
             or (_ends_reference(previous.text) and _single_name_reference(ln.text))
+            or (
+                one_per_line and _ENDS_WITH_DOI_RE.search(previous.text) is not None and ln.text[:1].isupper()
+            )
         )
         if starts:
             if previous is None and groups and not (opens(ln.text) or _REPEATED_AUTHORS_RE.match(ln.text)):

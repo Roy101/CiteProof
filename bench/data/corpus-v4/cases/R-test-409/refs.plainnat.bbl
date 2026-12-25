@@ -1,0 +1,221 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[ano(2014)]{anon20144cnk}
+Towards a social engineering test framework.
+\newblock In \emph{Proceedings of the 11th International Workshop on Security in Information Systems}, pages 38--48. SCITEPRESS - Science and and Technology Publications, 2014.
+\newblock \doi{10.5220/0004980000380048}.
+
+\bibitem[Adewale et~al.(2024)Adewale, Lee, Hadachi, and da~Silva]{adewale2024vb2u}
+Ayobami Adewale, Chris Lee, Amnir Hadachi, and Nicolly~Lima da~Silva.
+\newblock Knowledge distillation neural network for predicting car-following behaviour of human-driven and autonomous vehicles, 2024.
+
+\bibitem[Bell et~al.(2012)Bell, Phillips, Paquette, Offenbacher, and Wilder]{bell2012bvt6}
+K~P Bell, C~Phillips, D~W Paquette, S~Offenbacher, and R~S Wilder.
+\newblock Dental hygienists' knowledge and opinions of oral-systemic connections: implications for education.
+\newblock \emph{Journal of dental education}, 76:\penalty0 682--694, 2012.
+
+\bibitem[Ben-Naim et~al.(2016)Ben-Naim, Krapivsky, and Randon-Furling]{bennaim2016ruwt}
+E~Ben-Naim, P~L Krapivsky, and J~Randon-Furling.
+\newblock Maxima of two random walks universal statistics of lead changes.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 49\penalty0 (20):\penalty0 205003, 2016.
+\newblock \doi{10.1088/1751-8113/49/20/205003}.
+
+\bibitem[Bertsimas and McCord(2018)]{bertsimas2018vtyg}
+Dimitris Bertsimas and Christopher McCord.
+\newblock Optimization over continuous and multi-dimensional decisions with observational data.
+\newblock In \emph{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pages 2966--2974, 2018.
+
+\bibitem[{Chomsky, Noam}(1995)]{chomskynoam1995pvsu}
+{Chomsky, Noam}.
+\newblock \emph{The Minimalist Program}.
+\newblock 1995.
+
+\bibitem[Deshmukh et~al.(2023)Deshmukh, Dasgupta, Krishnamurthy, Jiang, Agarwal, Theocharous, and Subramanian]{deshmukh2023a6f4}
+Shripad~Vilasrao Deshmukh, Arpan Dasgupta, Balaji Krishnamurthy, Nan Jiang, Chirag Agarwal, Georgios Theocharous, and Jayakumar Subramanian.
+\newblock Explaining {RL} decisions with trajectories.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Dong et~al.(2025)Dong, Chowdhury, Phan, Jenkinson, Verjans, and Liao]{dong2025qk5s}
+Nayu Dong, Townim Chowdhury, Hieu Phan, Mark Jenkinson, Johan Verjans, and Zhibin Liao.
+\newblock From healthy scans to annotated tumors: A tumor fabrication framework for 3d brain {MRI} synthesis, 2025.
+
+\bibitem[Dyer and Shepperd(1994)]{dyer1994rkkz}
+Mike Dyer and Martin Shepperd.
+\newblock Editorial.
+\newblock \emph{Information and Software Technology}, 36\penalty0 (1):\penalty0 2, 1994.
+\newblock \doi{10.1016/0950-5849(94)90002-7}.
+
+\bibitem[GANGNEUX et~al.(2005)GANGNEUX, LEMENAND, REINHARD, GUIGUEN, GUGUEN{-}GUILLOUZO, and GRIPON]{gangneux2005ldl7}
+JEAN{-}PIERRE GANGNEUX, OLIVIER LEMENAND, YANNICK REINHARD, CLAUDE GUIGUEN, CHRISTIANE GUGUEN{-}GUILLOUZO, and PHILIPPE GRIPON.
+\newblock In vitro and ex vivo permissivity of hepatocytes for leishmania donovani.
+\newblock \emph{Journal of Eukaryotic Microbiology}, 52:\penalty0 489--491, 2005.
+\newblock \doi{10.1111/j.1550-7408.2005.00055.x}.
+
+\bibitem[Gao et~al.(2008)Gao, Jeong, and Tian]{gao20083dtz}
+Bin Gao, Won-Il Jeong, and Zhigang Tian.
+\newblock Liver: An organ with predominant innate immunity.
+\newblock \emph{Hepatology}, 47:\penalty0 729--736, 2008.
+\newblock \doi{10.1002/hep.22034}.
+
+\bibitem[Gao et~al.(2022)Gao, {Thomas Aarholt}, and Jin]{gao2022zufi}
+Jerry Gao, {Thomas Aarholt}, and Billy Jin.
+\newblock {MAC} protocol engine for genomics and proteomics.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 47\penalty0 (3):\penalty0 3473--3486, 2022.
+
+\bibitem[{G{\"o}ksel, Asl{\i}Celia Kerslake}(2005)]{gokselasliceliakersl20053gd6}
+{G{\"o}ksel, Asl{\i}Celia Kerslake}.
+\newblock \emph{Turkish: A comprehensive grammar}.
+\newblock 2005.
+
+\bibitem[Guthke(2018)]{guthke2018yrq4}
+Karl~S. Guthke.
+\newblock \emph{Exploring the Interior: Essays on Literary and Cultural History}.
+\newblock Open Book Publishers, 2018.
+\newblock ISBN 9781783743933.
+\newblock \doi{10.11647/obp.0126}.
+
+\bibitem[Hagmann et~al.(2023)Hagmann, Meier, and Riezler]{hagmann20234cba}
+Michael Hagmann, Philipp Meier, and Stefan Riezler.
+\newblock Towards inferential reproducibility of machine learning research.
+\newblock In \emph{2023 IEEE International Conference on Internet of Things and Intelligence Systems (IoTaIS)}, pages 140--145, 2023.
+\newblock \doi{10.1109/iotais60147.2023.10346059}.
+
+\bibitem[Hayman et~al.(2015)Hayman, Berra, Fletcher, and {Houston Miller}]{hayman2015apwx}
+Laura~L. Hayman, Kathy Berra, Barbara~J. Fletcher, and Nancy {Houston Miller}.
+\newblock The role of nurses in promoting cardiovascular health worldwide: The global cardiovascular nursing leadership forum.
+\newblock \emph{Journal of the American College of Cardiology}, 66\penalty0 (7):\penalty0 864--866, 2015.
+\newblock \doi{10.1016/j.jacc.2015.06.1319}.
+
+\bibitem[Hiliquin(2026)]{hiliquin2026ovtn}
+Marie Hiliquin.
+\newblock Les gigafactories chinoises dans l{\textquoteright}union europ{\'e}enne : encastrements diff{\'e}renci{\'e}s et asym{\'e}tries de souverainet{\'e}.
+\newblock \emph{L{\textquoteright}Espace Politique}, 57, 2026.
+\newblock \doi{10.4000/16509}.
+
+\bibitem[Hoerler et~al.(2019)Hoerler, Jenkins, and Assad]{hoerler2019zk3l}
+S~B Hoerler, S~Jenkins, and D~Assad.
+\newblock \emph{Evaluating Oral Health in Pregnant Women: Knowledge, attitudes}, volume~93.
+\newblock 2019.
+
+\bibitem[Jiang et~al.(2010)Jiang, Zhang, and Liu]{jiang2010hpds}
+Xiaoyan Jiang, Yong Zhang, and Shijun Liu.
+\newblock A well-designed {SaaS} application platform based on model-driven approach.
+\newblock In \emph{2010 Ninth International Conference on Grid and Cloud Computing}, pages 276--281. IEEE, 2010.
+\newblock \doi{10.1109/gcc.2010.62}.
+
+\bibitem[Jin and Ma(2022)]{jin2022hopk}
+Billy Jin and Will Ma.
+\newblock Online bipartite matching with advice: Pisos robustness-consistency tradeoffs for the two-stage model, 2022.
+
+\bibitem[Jossen(2018)]{jossen2018ehdw}
+Marianne Jossen.
+\newblock \emph{Undocumented Migrants and Healthcare: Eight Stories from Switzerland}.
+\newblock Open Book Publishers, 2018.
+\newblock ISBN 9781783744787.
+\newblock \doi{10.11647/obp.0139}.
+
+\bibitem[Kacperski and Bazarsky(2017)]{kacperski2017o46r}
+Joanne Kacperski and Allyson Bazarsky.
+\newblock New developments in the prophylactic drug treatment of pediatric migraine: What is new in 2017 and where does it leave us?
+\newblock \emph{Current Pain and Headache Reports}, 21:\penalty0 38, 2017.
+\newblock \doi{10.1007/s11916-017-0638-4}.
+
+\bibitem[Lazarus(2019)]{lazarus2019mjk6}
+Anny Lazarus.
+\newblock Fusion, emprunt{\textellipsis}dislocation, ou comment la rencontre de l{\textquoteright}art occidental s{\textquoteright}inscrit dans les {\'e}crits des critiques chinois.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.351}.
+
+\bibitem[Lee et~al.(2010)Lee, Milgrom, Huebner, and Conrad]{lee2010ky5y}
+Rosanna Shuk-Yin Lee, Peter Milgrom, Colleen~E. Huebner, and Douglas~A. Conrad.
+\newblock {qiRNA} is a new type of small interfering {RNA} induced by {DNA} damage.
+\newblock \emph{Women's Health Issues}, 20\penalty0 (5):\penalty0 359--365, 2010.
+
+\bibitem[Li et~al.(2023)Li, Yuan, Wang, Zhu, Li, Liu, and Zhang]{li20236gvb}
+Wentong Li, Yuqian Yuan, Song Wang, Jianke Zhu, Jianshu Li, Jian Liu, and Lei Zhang.
+\newblock Point2mask: Point-supervised panoptic segmentation via optimal transport.
+\newblock In \emph{2023 IEEE/CVF International Conference on Computer Vision (ICCV)}, pages 572--581. IEEE, 2023.
+\newblock \doi{10.1109/iccv51070.2023.00059}.
+
+\bibitem[Longmore et~al.(2017)Longmore, Collins, Pfeifer, Fox, Mulero-Pazmany, Bezombes, Goodwind, Ovelar, Knapen, and Wich]{longmore20174lcv}
+S.~N. Longmore, R.~P. Collins, S.~Pfeifer, S.~E. Fox, M.~Mulero-Pazmany, F.~Bezombes, A.~Goodwind, M.~de~Juan Ovelar, J.~H. Knapen, and S.~A. Wich.
+\newblock Adapting astronomical source detection software to help detect animals in thermal images obtained by unmanned aerial systems, 2017.
+
+\bibitem[MacLeod et~al.(2016)MacLeod, Greff, Knoppert, Ito, and Rieder]{macleod2016t4c3}
+SM~MacLeod, MJE Greff, DC~Knoppert, S~Ito, and MJ~Rieder.
+\newblock An international asset map of clinicians, educators, and researchers pursuing better medicines use in children: Initial findings.
+\newblock \emph{Clinical Pharmacology \& Therapeutics}, 101:\penalty0 274--280, 2016.
+\newblock \doi{10.1002/cpt.460}.
+
+\bibitem[Merchant et~al.(2018)Merchant, Sutherland, Liu, et~al.]{merchant20187aym}
+Anwar~T Merchant, Melanie~W Sutherland, Jihong Liu, et~al.
+\newblock Periodontal treatment among mothers with mild to moderate periodontal disease and preterm birth: reanalysis of {OPT} trial data accounting for selective survival.
+\newblock \emph{International Journal of Epidemiology}, 47\penalty0 (5):\penalty0 1670--1678, 2018.
+\newblock \doi{10.1093/ije/dyy089}.
+
+\bibitem[{National Institute of Standards and Technology (US)}(1995)]{nationalinstituteofs1995ef5j}
+{National Institute of Standards and Technology (US)}.
+\newblock Federal building grounding and bonding requirements for telecommunications.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 1995.
+
+\bibitem[Quintero-P{\'e}rez et~al.(2013)Quintero-P{\'e}rez, Jansen, Wall, van~den Berg, Hoekstra, and Bethlem]{quinteroperez2013biyx}
+Marina Quintero-P{\'e}rez, Paul Jansen, Thomas~E. Wall, Joost~E. van~den Berg, Steven Hoekstra, and Hendrick~L. Bethlem.
+\newblock Modified gravity black holes and their observable shadows.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (13):\penalty0 133003, 2013.
+
+\bibitem[Remberger(2005)]{remberger2005joz6}
+Eva-Maria Remberger.
+\newblock \emph{Hilfsverben}.
+\newblock DE GRUYTER, 2005.
+\newblock ISBN 9783484305045.
+\newblock \doi{10.1515/9783110891690}.
+
+\bibitem[Salinas et~al.(2021)Salinas, Tianli, and Li]{salinas2021pyb2}
+Santo~V. Salinas, Lee Tianli, and Tan Li.
+\newblock A satellite-based method for forecasting solar radiation part i: Cloud motion and trajectory modeling.
+\newblock In \emph{2021 IEEE International Geoscience and Remote Sensing Symposium IGARSS}, pages 7107--7110. IEEE, 2021.
+\newblock \doi{10.1109/igarss47720.2021.9553965}.
+
+\bibitem[Smith and Howes(2019)]{smith2019mbvs}
+James~L. Smith and Hetta Howes.
+\newblock Medieval water studies: Past, present and promise.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.443}.
+
+\bibitem[Tukey et~al.(2018)Tukey, {Starosta, Stanley}, and {Harris, Jesse A.Katy CarlsonCharles Clifton, Jr.Janet Dean Fodor}]{tukey2018oxwg}
+John~W. Tukey, {Starosta, Stanley}, and {Harris, Jesse A.Katy CarlsonCharles Clifton, Jr.Janet Dean Fodor}.
+\newblock Les gigafactories chinoises dans l{\textquoteright}union europ{\'e}enne : {PP} sprouting and parallelism in {\textquotedblleft}much less{\textquotedblright} ellipsis.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (4), 2018.
+\newblock \doi{10.5334/gjgl.742}.
+
+\bibitem[Wiese et~al.(2018)Wiese, Husemann, and {Le Doussal}]{wiese20182axj}
+Kay~J{\"o}rg Wiese, Christoph Husemann, and Pierre {Le Doussal}.
+\newblock Field theory of disordered elastic interfaces at 3-loop order: The {\ensuremath{\beta}}-function.
+\newblock \emph{Nuclear Physics B}, 932:\penalty0 540--588, 2018.
+\newblock \doi{10.1016/j.nuclphysb.2018.04.013}.
+
+\bibitem[Yu et~al.(2013)Yu, Li, Fu, Xie, Cheng, Ghabrial, Li, Yi, and Jiang]{yu2013k34w}
+Xiao Yu, Bo~Li, Yanping Fu, Jiatao Xie, Jiasen Cheng, Said~A. Ghabrial, Guoqing Li, Xianhong Yi, and Daohong Jiang.
+\newblock Extracellular transmission of a {DNA} mycovirus and its use as a natural fungicide.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0 (4):\penalty0 1452--1457, 2013.
+\newblock \doi{10.1073/-
+pnas.1213755110}.
+
+\bibitem[Yuan et~al.(2003)]{yuan2003jqey}
+P~Yuan et~al.
+\newblock A {HEX}-1 crystal lattice required for woronin body function in neurospora crassa.
+\newblock \emph{Nature Structural \& Molecular Biology}, 10:\penalty0 264--270, 2003.
+\newblock \doi{10.1038/nsb910}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Kan, and Wang]{zhang2023ynn2}
+Liang Zhang, Haibin Kan, and Yihao Wang.
+\newblock Privacy-preserving {AGV} collision-resistance at the edge using location-based encryption.
+\newblock \emph{IEEE Transactions on Services Computing}, 16\penalty0 (4):\penalty0 2868--2878, 2023.
+\newblock \doi{10.1109/tsc.2023.3234886}.
+
+\end{thebibliography}

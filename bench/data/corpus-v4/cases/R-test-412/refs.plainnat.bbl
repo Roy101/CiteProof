@@ -1,0 +1,196 @@
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bellazzi et~al.(2011)Bellazzi, Ferrazzi, and Sacchi]{bellazzi2011ziwj}
+Riccardo Bellazzi, Fulvia Ferrazzi, and Lucia Sacchi.
+\newblock Stress- and speech rate-induced vowel quality variation in catalan and spanish.
+\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 1\penalty0 (5):\penalty0 416--430, 2011.
+
+\bibitem[Benavides and Magana(2018)]{benavides2018uwr2}
+Y.~Benavides and Y.~Magana.
+\newblock Court ritual in late medieval the low countries.
+\newblock \emph{Representations}, 103\penalty0 (2):\penalty0 1--10, 2018.
+
+\bibitem[Bitzer et~al.(2023)Bitzer, Meister, and Zimmer]{bitzer2023ot2b}
+Matthias Bitzer, Mona Meister, and Christoph Zimmer.
+\newblock Hierarchical-hyperplane kernels for actively learning gaussian process models of nonstationary systems, 2023.
+
+\bibitem[Boughattas and Ressayre(2010)]{boughattas2010v7gc}
+S.~Boughattas and J.-P. Ressayre.
+\newblock Bootstrapping, part i.
+\newblock \emph{Annals of Pure and Applied Logic}, 161\penalty0 (4):\penalty0 511--533, 2010.
+\newblock \doi{10.1016/j.apal.2009.03.005}.
+
+\bibitem[Bradshaw et~al.(2019)Bradshaw, Alonso, Lackey, Lam, and Lutz]{bradshaw2019ixkk}
+G.~H. Bradshaw, Z.~Alonso, I.~Lackey, E.~Lam, and E.~Lutz.
+\newblock Translation in early modern castile.
+\newblock \emph{Emotion Review}, 3\penalty0 (3):\penalty0 117--131, 2019.
+\newblock \doi{10.1177/1754073907086724}.
+
+\bibitem[Camphuijsen and Page(2019)]{camphuijsen2019f62a}
+Frans Camphuijsen and Jamie Page.
+\newblock Introduction: New approaches to late medieval court records.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.505}.
+
+\bibitem[Chaichaowarat et~al.(2015)Chaichaowarat, {Department of Mechanical Engineering, Chulalongkorn University}, and Wannasuphoprasit]{chaichaowarat2015fdvl}
+Ronnapee Chaichaowarat, {Department of Mechanical Engineering, Chulalongkorn University}, and Witaya Wannasuphoprasit.
+\newblock Linear quadratic optimal regulator for steady state drifting of rear wheel drive vehicle.
+\newblock \emph{Journal of Robotics and Mechatronics}, 27\penalty0 (3):\penalty0 225--234, 2015.
+\newblock \doi{10.20965/jrm.2015.p0226}.
+
+\bibitem[Chiba et~al.(2016)Chiba, Lin, Kondo, Kanematsu, and Suzuki]{chiba2016cych}
+Sotaro Chiba, Yu-Hsin Lin, Hideki Kondo, Satoko Kanematsu, and Nobuhiro Suzuki.
+\newblock A novel betapartitivirus {RnPV6} from rosellinia necatrix tolerates host {RNA} silencing but is interfered by its defective {RNAs}.
+\newblock \emph{Virus Research}, 219:\penalty0 62--72, 2016.
+\newblock \doi{10.1016/j.virusres.2015.10.017}.
+
+\bibitem[Ditzel and Lervang(2010)]{ditzel2010lolr}
+J~Ditzel and HH~Lervang.
+\newblock Disturbance of inorganic phosphate metabolism in diabetes mellitus: clinical manifestations of phosphorus-depletion syndrome during recovery from diabetic ketoacidosis.
+\newblock \emph{Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy}, pages 319--324, 2010.
+\newblock \doi{10.2147/dmsott.s13476}.
+
+\bibitem[Eckstein and Spainhour(1999)]{eckstein1999n4te}
+Robert Eckstein and Stephen Spainhour.
+\newblock \emph{Webmaster in a nutshell (2. ed.)}.
+\newblock O'Reilly, 1999.
+\newblock ISBN 978-1-56592-325-6.
+
+\bibitem[Ergen et~al.(2009)Ergen, {Di Marco}, and Fischione]{ergen2009vi4c}
+Sinem~Coleri Ergen, Piergiuseppe {Di Marco}, and Carlo Fischione.
+\newblock {MAC} protocol engine for sensor networks.
+\newblock In \emph{2012 IEEE Sixth International Conference on Self-Adaptive and Self-Organizing Systems Workshops}, pages 1--8. IEEE, 2009.
+\newblock \doi{10.1109/glocom.2009.5426066}.
+
+\bibitem[Garg(2024)]{garg2024i4tj}
+Aryan Garg.
+\newblock Parameter and data efficient spectral style-{DCGAN}.
+\newblock In \emph{The Second Tiny Papers Track at ICLR 2024, Tiny Papers @ ICLR 2024, Vienna, Austria, May 11, 2024}, 2024.
+
+\bibitem[G{\"o}ttfert(2014)]{gottfert2014cvtb}
+Rainer G{\"o}ttfert.
+\newblock A heuristic formula estimating the keystream length for the general combination generator with respect to a correlation attack.
+\newblock In \emph{Applied Algebra and Number Theory}, pages 102--108. Cambridge University Press, 2014.
+\newblock ISBN 9781139696456.
+\newblock \doi{10.1017/cbo9781139696456.007}.
+
+\bibitem[Hattori and Okamoto(2016)]{hattori20164mwg}
+Kiminori Hattori and Hiroaki Okamoto.
+\newblock Chiral surface modes in three-dimensional topological insulators.
+\newblock \emph{Journal of the Physical Society of Japan}, 85\penalty0 (5):\penalty0 053707, 2016.
+\newblock \doi{10.7566/jpsj.85.053707}.
+
+\bibitem[Kamdar et~al.(2017)Kamdar, Tudorache, and Musen]{kamdar2017gb7g}
+Maulik~R. Kamdar, Tania Tudorache, and Mark~A. Musen.
+\newblock A systematic analysis of term reuse and term overlap across biomedical ontologies.
+\newblock \emph{Semantic Web}, 8\penalty0 (6):\penalty0 853--871, 2017.
+\newblock \doi{10.3233/sw-160238}.
+
+\bibitem[Kaye and Beattie(2015)]{kaye2015mww6}
+Paul~M. Kaye and Lynette Beattie.
+\newblock Lessons from other diseases: granulomatous inflammation in leishmaniasis.
+\newblock \emph{Semin Immunopathol}, 38\penalty0 (2):\penalty0 249--260, 2015.
+\newblock \doi{10.1007/S00281-015-0548-7}.
+
+\bibitem[Lee et~al.(2020)Lee, Wang, Kuan, Ciou, Tsai, Chang, Li, Kubota, Huang, Sato-Shimokawara, and Yamaguchi]{lee2020wj2j}
+Chang-Shing Lee, Mei-Hui Wang, Wen-Kai Kuan, Zong-Han Ciou, Yi-Lin Tsai, Wei-Shan Chang, Lian-Chao Li, Naoyuki Kubota, Tzong-Xiang Huang, Eri Sato-Shimokawara, and Toru Yamaguchi.
+\newblock A study on {AI}-{FML} robotic agent for student learning behavior ontology construction.
+\newblock In \emph{2020 International Symposium on Community-centric Systems (CcS)}, pages 1--6. IEEE, 2020.
+\newblock \doi{10.1109/ccs49175.2020.9231339}.
+
+\bibitem[Marucho(2019)]{marucho2019up4t}
+Marcelo Marucho.
+\newblock \emph{A java application to characterize biomolecules and nanomaterials in electrolyte aqueous solutions}, volume 242.
+\newblock 2019.
+\newblock \doi{10.1016/j.cpc.2019.03.022}.
+
+\bibitem[Merchant et~al.(2018)Merchant, Sutherland, Liu, Pitiphat, and Dasanayake]{merchant20186rbc}
+Anwar~T Merchant, Melanie~W Sutherland, Jihong Liu, Waranuch Pitiphat, and Ananda Dasanayake.
+\newblock Periodontal treatment among mothers with mild to moderate periodontal disease and preterm birth: reanalysis of {OPT} trial data accounting for selective survival.
+\newblock \emph{International Journal of Epidemiology}, 47\penalty0 (5):\penalty0 1670--1678, 2018.
+\newblock \doi{10.1093/ije/dyy889}.
+
+\bibitem[Moura et~al.(2026)Moura, Canarinos, Cruz, and Tonus]{moura2026l3pg}
+Fadul Moura, Ana~Karla Canarinos, Lua Gill~da Cruz, and Leonardo Tonus.
+\newblock Palavras dos editores convidados: Luto e hist{\'o}ria na cultura brasileira - da redemocratiza{\c{c}}{\~a}o aos nossos dias.
+\newblock \emph{Alea: Estudos Neolatinos}, 28\penalty0 (2), 2026.
+\newblock \doi{10.1590/1517-106x/2046e75335}.
+
+\bibitem[Paz and Miranda(2009)]{paz2009sy6z}
+Juan Paz and Iroel Miranda.
+\newblock Assuring quality bounds for distance measurements on {JPEG} 2000 compressed {CT} scans.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 814--823. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783642026102.
+\newblock \doi{10.1007/978-3-642-02611-9_80}.
+
+\bibitem[Rawal et~al.(2017)Rawal, Yadav, and Kumar]{rawal2017mmk3}
+Gautam Rawal, Sankalp Yadav, and Raj Kumar.
+\newblock Post-intensive care syndrome: An overview.
+\newblock \emph{Journal of Translational Internal Medicine}, 5\penalty0 (2):\penalty0 90--92, 2017.
+\newblock \doi{10.1515/jtim-2016-0016}.
+
+\bibitem[Scofield et~al.(2015)Scofield, Smouse, Karubian, and Sork]{scofield20153auu}
+Douglas~G. Scofield, Peter~E. Smouse, Jordan Karubian, and Victoria~L. Sork.
+\newblock Data from: Use of alpha, beta, and gamma diversity measures to characterize seed dispersal by animals, 2015.
+
+\bibitem[{Shawn Tan} et~al.(2026){Shawn Tan}, {Nico Matentzoglu}, {Nicole Vasilevsky}, {Chris Mungall}, {David Osumi-Sutherland}, {Ray Stefancsik}, {Robert Hoehndorf}, {Wasila Dahdul}, {Mark Andrew Miller}, {Clare Pilgrim}, et~al.]{shawntan2026ljff}
+{Shawn Tan}, {Nico Matentzoglu}, {Nicole Vasilevsky}, {Chris Mungall}, {David Osumi-Sutherland}, {Ray Stefancsik}, {Robert Hoehndorf}, {Wasila Dahdul}, {Mark Andrew Miller}, {Clare Pilgrim}, et~al.
+\newblock pato-ontology/pato: 01-10-2026 release, 2026.
+
+\bibitem[Shen et~al.(2018)Shen, Ma, and Wang]{shen2018rrik}
+Zhihong Shen, Hao Ma, and Kuansan Wang.
+\newblock A web-scale system for scientific knowledge exploration.
+\newblock In \emph{Proceedings of ACL 2018, System Demonstrations}, pages 87--92. Association for Computational Linguistics, 2018.
+\newblock \doi{10.18653/v1/p18-4015}.
+
+\bibitem[Shockley(1997)]{shockley1997g3jw}
+W.~Shockley.
+\newblock Transistor electronics: Imperfections, unipolar and analog transistors.
+\newblock \emph{Proceedings of the IEEE}, 85\penalty0 (12):\penalty0 2055--2080, 1997.
+\newblock \doi{10.1109/jproc.1997.650185}.
+
+\bibitem[Spector and Lewis(2016)]{spector20162sgk}
+TD~Spector and L~Lewis.
+\newblock Should healthy people take a vitamin d supplement in winter months?
+\newblock \emph{BMJ}, page 6183, 2016.
+\newblock \doi{10.1136/bmj.i6183}.
+
+\bibitem[Truong and T{\^o}n(2019)]{truong20196kjq}
+Thai-Minh Truong and Long-Phuoc T{\^o}n.
+\newblock Augmenting a process model with state machine and business artifacts.
+\newblock In \emph{2019 International Conference on Advanced Computing and Applications (ACOMP)}, pages 7--15. IEEE, 2019.
+\newblock \doi{10.1109/acomp.2019.00009}.
+
+\bibitem[Villalonga et~al.(2016)Villalonga, Pomares, and Banos]{villalonga2016bt6z}
+Claudia Villalonga, Hector Pomares, and Oresti Banos.
+\newblock Analysis of the innovation outputs in mhealth for patient monitoring.
+\newblock In \emph{2016 15th International Conference on Ubiquitous Computing and Communications and 2016 International Symposium on Cyberspace and Security (IUCC-CSS)}, pages 124--131. IEEE, 2016.
+\newblock \doi{10.1109/iucc-css.2016.025}.
+
+\bibitem[Wallerberger and Gull(2015)]{wallerberger2015m2ix}
+Markus Wallerberger and Emanuel Gull.
+\newblock Effect of {SW} defect on structural and transport properties of silicene nanoribbons.
+\newblock \emph{International Journal of Modern Physics B}, 29\penalty0 (09):\penalty0 1550061, 2015.
+
+\bibitem[Yang et~al.(2024{\natexlab{a}})Yang, Gao, and Mirzasoleiman]{yang20244yyb}
+Wenhan Yang, Jingdong Gao, and Baharan Mirzasoleiman.
+\newblock Better safe than sorry: Pre-training {CLIP} against targeted data poisoning and attacks.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 56096--56108, 2024{\natexlab{a}}.
+
+\bibitem[Yang et~al.(2024{\natexlab{b}})Yang, Xie, Zhou, Liu, Liu, Liu, Wang, Cai, and Sun]{yang2024hzbc}
+Xindi Yang, Zeke Xie, Xiong Zhou, Boyu Liu, Buhua Liu, Yi~Liu, Haoran Wang, Yunfeng Cai, and Mingming Sun.
+\newblock Neural field classifiers via target encoding and classification loss.
+\newblock In \emph{The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024}, 2024{\natexlab{b}}.
+
+\bibitem[ZHANG et~al.(2014)ZHANG, SHI, and HOU]{zhang20143gfz}
+HONGBO ZHANG, DINGHUA SHI, and ZHENTING HOU.
+\newblock {EXPLICIT} {SOLUTION} {FOR} {QUEUE} {LENGTH} {DISTRIBUTION} {OF} m/t-{SPH}/1 {QUEUE}.
+\newblock \emph{Asia-Pacific Journal of Operational Research}, 31\penalty0 (01):\penalty0 1450001, 2014.
+\newblock \doi{10.1142/s0217595914500018}.
+
+\end{thebibliography}

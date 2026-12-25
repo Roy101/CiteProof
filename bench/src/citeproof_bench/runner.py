@@ -132,15 +132,30 @@ class Release:
         return self.root / str(pub["bundle"]), str(pub["snapshot_id"])
 
     def recorded_bundle(self, pid: str) -> tuple[Path, str, str] | None:
-        """(recorded bundle, snapshot id, online result hash) of the public recording."""
-        row = self.partition_row("public", pid)
+        """(recorded bundle, snapshot id, online result hash) of the reference recording
+        (:meth:`reference_profile`)."""
+        row = self._reference_row(pid)
         if row is None or row.get("recorded") is None:
             return None
         rec = row["recorded"]
         return self.root / str(rec["bundle"]), str(rec["snapshot_id"]), str(rec["result_hash"])
 
+    def reference_profile(self) -> str | None:
+        """The recording whose result hashes a replay is checked against: ``public``, or the
+        deposit's only recording when it has no public one (a deposit recorded only under
+        another profile, such as a5-gap-openalex); ``None`` when there are several and none
+        is public."""
+        recs = self.data["recordings"]
+        if "public" in recs:
+            return "public"
+        return next(iter(recs)) if len(recs) == 1 else None
+
+    def _reference_row(self, pid: str) -> Mapping[str, Any] | None:
+        profile = self.reference_profile()
+        return None if profile is None else self.partition_row(profile, pid)
+
     def reference_hash(self, pid: str, env_fingerprint: str | None) -> str | None:
-        row = self.partition_row("public", pid)
+        row = self._reference_row(pid)
         if row is None or env_fingerprint is None:
             return None
         value = (row.get("reference_result_hash") or {}).get(env_fingerprint)
@@ -388,7 +403,13 @@ def _online_check(ctx: Context, job: Job, root: Path) -> dict[str, Any]:
     bundle, snapshot_id, online_hash = rec
     if not bundle.is_file():
         return {"status": "bundle_missing"}
-    j2 = Job(job.partition, bundle, snapshot_id, ctx.release.settings("public"), job.out_dir)
+    j2 = Job(
+        job.partition,
+        bundle,
+        snapshot_id,
+        ctx.release.settings(ctx.release.reference_profile() or "public"),
+        job.out_dir,
+    )
     row, _ = _replay_once(ctx, RunSpec(DEFAULT), j2, "unset", root)
     return {
         "online_result_hash": online_hash,

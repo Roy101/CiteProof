@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adewale et~al.(2024)Adewale, Lee, Hadachi, and da~Silva]{adewale2024lwre}
+A.~Adewale, C.~Lee, A.~Hadachi, and N.~L. da~Silva.
+\newblock Knowledge distillation neural network for predicting car-following behaviour of human-driven and autonomous vehicles.
+\newblock In \emph{2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)}, pages 615--620. IEEE, 2024.
+\newblock \doi{10.1109/itsc58415.2024.10919748}.
+
+\bibitem[Alon et~al.(2020)Alon, Sadaka, Levy, and Yahav]{alon2020zzam}
+U.~Alon, R.~Sadaka, O.~Levy, and E.~Yahav.
+\newblock Structural language models of code.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event}, pages 245--256, 2020.
+
+\bibitem[{Chei Sian Lee} et~al.(2010){Chei Sian Lee}, Goh, and Chua]{cheisianlee2010wulg}
+{Chei Sian Lee}, D.~H.-L. Goh, and A.~Y.~K. Chua.
+\newblock An analysis of knowledge management mechanisms in healthcare portals.
+\newblock \emph{Journal of Librarianship and Information Science}, 42\penalty0 (1):\penalty0 20--44, 2010.
+\newblock \doi{10.1177/0961000609351371}.
+
+\bibitem[Fabiano et~al.(2012)Fabiano, Constantin, and {Della Sala}]{fabiano2012phlo}
+E.~Fabiano, L.~A. Constantin, and F.~{Della Sala}.
+\newblock Testing the broad applicability of the pbeint gga functional and its one{-}parameter hybrid form.
+\newblock \emph{International Journal of Quantum Chemistry}, 113\penalty0 (5):\penalty0 673--682, 2012.
+\newblock \doi{10.1002/qua.24042}.
+
+\bibitem[Gavrilescu et~al.(2003{\natexlab{a}})Gavrilescu, Munteanu, Schelkens, and Cornelis]{gavrilescu2003k24k}
+A.~I. Gavrilescu, A.~Munteanu, P.~Schelkens, and J.~Cornelis.
+\newblock Embedded multiple description scalar quantizers for progressive image transmission.
+\newblock In \emph{2003 International Conference on Multimedia and Expo. ICME '03. Proceedings (Cat. No.03TH8698)}, pages I--525. IEEE, 2003{\natexlab{a}}.
+\newblock \doi{10.1109/icme.2003.1220970}.
+
+\bibitem[Gavrilescu et~al.(2003{\natexlab{b}})Gavrilescu, Munteanu, Schelkens, and Cornelis]{gavrilescu2003ovpt}
+A.~I. Gavrilescu, A.~Munteanu, P.~Schelkens, and J.~Cornelis.
+\newblock Embedded multiple description scalar quantizers for progressive image transmission.
+\newblock In \emph{2003 International Conference on Multimedia and Expo. ICME '03. Proceedings (Cat. No.03TH8698)}, pages I--525. IEEE, 2003{\natexlab{b}}.
+\newblock \doi{10.1109/icme.2003.1220970}.
+
+\bibitem[Gomes et~al.(2019)Gomes, Oliveira, Cubas, and Barra]{gomes20195tl5}
+D.~C. Gomes, L.~E. S.~e. Oliveira, M.~R. Cubas, and C.~M. C.~M. Barra.
+\newblock {USE} {OF} {COMPUTATIONAL} {TOOLS} {AS} {SUPPORT} {TO} {THE} {CROSS}-{MAPPING} {METHOD} {BETWEEN} {CLINICAL} {TERMINOLOGIES}.
+\newblock \emph{Texto \& Contexto - Enfermagem}, 28:\penalty0 e20170187, 2019.
+\newblock \doi{10.1590/1980-265x-tce-2017-0187}.
+
+\bibitem[Klepousniotou(2002)]{klepousniotou20024ngn}
+E.~Klepousniotou.
+\newblock The processing of lexical ambiguity: Homonymy and polysemy in the mental lexicon.
+\newblock \emph{Brain and Language}, 81\penalty0 (1-3):\penalty0 205--223, 2002.
+\newblock \doi{10.1006/brln.2001.2518}.
+
+\bibitem[Lima et~al.(2019)Lima, Azevedo, Brzozowska, Cartucho, Dias, Gon{\c{c}}alves, Kinarullathil, Lawless, Lima, Luz, Miraldo, Piazza, Silva, Veiga, and Ventura]{lima2019u3ho}
+P.~U. Lima, C.~Azevedo, E.~Brzozowska, J.~Cartucho, T.~J. Dias, J.~Gon{\c{c}}alves, M.~Kinarullathil, G.~Lawless, O.~Lima, R.~Luz, P.~Miraldo, E.~Piazza, M.~Silva, T.~Veiga, and R.~Ventura.
+\newblock {SocRob}@home: Integrating {AI} components in a domestic robot system.
+\newblock \emph{KI - K{\"u}nstliche Intelligenz}, 33\penalty0 (4):\penalty0 343--356, 2019.
+\newblock \doi{10.1007/s13218-019-00618-w}.
+
+\bibitem[Lipman(2018)]{lipman2018wosf}
+J.~Lipman.
+\newblock On the fundamental class of an essentially smooth scheme-map.
+\newblock \emph{Algebraic Geometry}, pages 131--159, 2018.
+\newblock \doi{10.14231/ag-2018-005}.
+
+\bibitem[Lombardo et~al.(2019)Lombardo, Passanisi, Gasbarro, Tuccari, Ieni, and Salzano]{lombardo20192fvx}
+F.~Lombardo, S.~Passanisi, A.~Gasbarro, G.~Tuccari, A.~Ieni, and G.~Salzano.
+\newblock Hepatomegaly and type 1 diabetes: a clinical case of mauriac{\textquoteright}s syndrome.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 3, 2019.
+\newblock \doi{10.1186/s13052-018-0598-2}.
+
+\bibitem[Pan et~al.(2018)Pan, Zhong, Zhuo, and Tan]{pan20187jp4}
+D.~Pan, C.~Zhong, C.~Zhuo, and W.~Tan.
+\newblock A unified gas kinetic scheme for transport and collision effects in plasma.
+\newblock \emph{Applied Sciences}, 8\penalty0 (5):\penalty0 746, 2018.
+\newblock \doi{10.3390/app8050746}.
+
+\bibitem[Peters et~al.(2008)Peters, Poulter, Warner, Beckett, Burch, and Bulpitt]{peters2008spin}
+R.~Peters, R.~Poulter, J.~Warner, N.~Beckett, L.~Burch, and C.~Bulpitt.
+\newblock Smoking, dementia and cognitive decline in the elderly, a systematic review.
+\newblock \emph{BMC Geriatrics}, 8\penalty0 (1):\penalty0 36, 2008.
+\newblock \doi{10.1186/1471-2318-8-36}.
+
+\bibitem[Rafajlowicz(1984)]{rafajlowicz1984kuqy}
+E.~Rafajlowicz.
+\newblock Optimization of measurements for state estimation in parabolic distributed systems.
+\newblock \emph{Kybernetika}, 20\penalty0 (5):\penalty0 413--422, 1984.
+
+\bibitem[Rydberg(1987)]{rydberg1987palo}
+R.~Rydberg.
+\newblock From the chairman.
+\newblock \emph{Data Base}, 18\penalty0 (2):\penalty0 3, 1987.
+
+\bibitem[Sanchis-Gomar et~al.(2016)Sanchis-Gomar, Perez-Quilis, Leischik, and Lucia]{sanchisgomar2016dk6a}
+F.~Sanchis-Gomar, C.~Perez-Quilis, R.~Leischik, and A.~Lucia.
+\newblock Epidemiology of coronary heart disease and acute coronary syndrome.
+\newblock \emph{Annals of Translational Medicine}, 4\penalty0 (13):\penalty0 256--256, 2016.
+\newblock \doi{10.21037/atm.2016.06.33}.
+
+\bibitem[Spector and Levy(2016)]{spector2016s2oc}
+T.~D. Spector and L.~Levy.
+\newblock Should healthy people take a vitamin d supplement in winter months?
+\newblock \emph{BMJ}, page i6183, 2016.
+\newblock \doi{10.1136/bmj.i6183}.
+
+\bibitem[Sun et~al.(2009)Sun, Choi, and Nuss]{sun20093qkh}
+Q.~Sun, G.~H. Choi, and D.~L. Nuss.
+\newblock A single argonaute gene is required for induction of {RNA} silencing antiviral defense and promotes viral {RNA} recombination.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0 (42):\penalty0 17927--17932, 2009.
+\newblock \doi{10.1073/pnas.0907552106}.
+
+\bibitem[Xavier et~al.(2006)Xavier, Chiarelli, Lima, Gon{\c{c}}alves, and Tafuri]{xavier20062mpg}
+S.~C. Xavier, I.~M. Chiarelli, W.~G. Lima, R.~Gon{\c{c}}alves, and W.~L. Tafuri.
+\newblock Canine visceral leishmaniasis: a remarkable histopathological picture of one asymptomatic animal reported from belo horizonte, minas gerais, brazil.
+\newblock \emph{Arquivo Brasileiro de Medicina Veterin{\'a}ria e Zootecnia}, 58\penalty0 (6):\penalty0 944--1000, 2006.
+\newblock \doi{10.1590/s0102-09352006000600004}.
+
+\end{thebibliography}

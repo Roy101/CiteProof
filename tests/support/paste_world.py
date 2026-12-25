@@ -50,6 +50,9 @@ class Work:
     openalex_title: str = ""
     #: Registries (``crossref``, ``openalex``, ``doi_ra``) that do not know the work.
     hidden: frozenset[str] = frozenset()
+    #: Send an author with no given name (a group: ``("", "ATLAS Collaboration")``) to Crossref
+    #: as a name literal (``{"name": ...}``) instead of a family name alone.
+    groups_as_literals: bool = False
 
 
 #: The works the registries know, by DOI (lower case).
@@ -156,7 +159,13 @@ class PasteWorld:
             **({"publisher": w.publisher} if w.publisher else {}),
             **({"article-number": w.article_number} if w.article_number else {}),
             "author": [
-                {"given": g, "family": f, "sequence": "first" if i == 0 else "additional"}
+                {"name": f, "sequence": "first" if i == 0 else "additional"}
+                if not g and w.groups_as_literals
+                else {
+                    **({"given": g} if g else {}),
+                    "family": f,
+                    "sequence": "first" if i == 0 else "additional",
+                }
                 for i, (g, f) in enumerate(w.authors)
             ],
             "container-title": [w.journal] if w.journal else [],
@@ -190,8 +199,8 @@ class PasteWorld:
             "authorships": [
                 {
                     "author_position": "first" if i == 0 else "middle",
-                    "author": {"display_name": f"{g} {f}"},
-                    "raw_author_name": f"{g} {f}",
+                    "author": {"display_name": f"{g} {f}".strip()},
+                    "raw_author_name": f"{g} {f}".strip(),
                 }
                 for i, (g, f) in enumerate(w.authors)
             ],

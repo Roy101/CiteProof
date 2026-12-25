@@ -1,0 +1,14 @@
+S. Rollas and S. G. Kucukgzel, Molecules 12, 1910 (2007).
+A. Pal and N. Chauhan, J. Mol. Liq. 149, 29 (2009).
+S. Baluja, A. Solanki, and N. Kachhadia, Russ. J. Phys. Chem. 81, 742 (2007).
+M. N. Roy, R. C. Rajesh, and K. Das, Phys. Chem. Liq. 5, 557 (2012).
+R. Riyazuddeen and U. Gazal, J. Chem. Eng. Data 57, 7 (2012).
+A. Pal and S. Soni, J. Chem. Eng. Data 58, 18 (2013).
+A. Ali, S. Hyder, S. Sabir, D. Chand, and A. Nain, J. Chem. Thermodyn. 38, 136 (2006).
+T. S. Banipal, K. Singh, P. K. Banipal, A. K. Sood, P. Singh, G. Singh, and P. Patyar, J. Chem. Eng. Data 53, 2758 (2008).
+H. Zhao, Biophys. Chem. 122, 157 (2006).
+P. Bhanupriya and R. P. Rajwade, J. Chem. Eng. Data 53, 1458 (2008).
+H. Donald and B. Jenkins, Chem. Rev. 95, 2695 (1995).
+J. J. Wang, Z. N. Yan, H. C. Zhang, and J. S. Lu, Biophys. Chem. 86, 71 (2000).
+T. Samata and S. K. Saharay, J. Chem. Thermodyn. 42, 1131 (2010).
+Y. Zhang, T. C. Bai, and J. Q. Xie, J. Chem. Eng. Data 52, 676 (2007).

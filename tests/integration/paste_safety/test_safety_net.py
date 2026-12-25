@@ -187,12 +187,14 @@ def test_a_doi_of_another_version_of_the_work_is_never_proposed(tmp_path: Path, 
     assert item.corrected is None
 
 
-def test_a_doi_of_a_work_without_versions_is_still_replaced_positive_control(tmp_path: Path) -> None:
+def test_a_doi_of_a_work_without_versions_is_still_proposed_positive_control(tmp_path: Path) -> None:
+    # without versions the matching work's DOI is named, but only reported: a printed DOI of
+    # another work is never replaced (reflist.doi_elsewhere@2)
     pairs = {r.raw_text[:2]: (r, v) for r, v in _pairs(_run(tmp_path, LIST))}
     record, v = pairs["2."]
     assert not any(t.rule == VERSION_DOI_RULE for t in v.trace)
     (change,) = [c for c in plan_changes(record, v) if c.field == "doi"]
-    assert change.applied and change.review and change.after == _LIMPETS
+    assert not change.applied and change.after == _LIMPETS
 
 
 # ----------------------------------------------------------------------------- search-found locators

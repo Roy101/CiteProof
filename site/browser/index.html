@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://api.crossref.org https://api.datacite.org https://api.openalex.org https://api.semanticscholar.org https://dblp.org https://doi.org https://eutils.ncbi.nlm.nih.gov https://www.ebi.ac.uk; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Check BibTeX, LaTeX, PDF and pasted references online, free and with no account: fake citations, wrong DOIs, retractions. Runs in your browser; no upload.">
-<title>Check BibTeX references online in your browser | CiteProof</title>
+<title>Check references in your browser, no upload | CiteProof</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/citeproof.css">
 <link rel="stylesheet" href="css/fonts.css">
@@ -20,10 +20,8 @@
 <a class="product" href="../">CiteProof</a>
 <nav class="topnav" aria-label="Site">
 <ul>
-<li><a href="../">Home</a></li>
-<li><a href="../reference-lists.html">Reference lists</a></li>
-<li><a href="../quick-start.html">Quick start</a></li>
 <li><a href="../guides.html">Guides</a></li>
+<li><a href="../quick-start.html">Quick start</a></li>
 <li><a href="../accuracy.html">Accuracy</a></li>
 <li><a href="../faq.html">FAQ</a></li>
 </ul>
@@ -71,7 +69,7 @@
 <button type="button" class="link-button paste-sample" id="paste-sample" data-sample="LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539&#10;Shannon, C. E. (1948). A mathematical theory of communication. Bell System Technical Journal, 27(3), 379–423.&#10;Hirsch, J. E. (2005). An index to quantify an individual&#x27;s scientific research output. Proceedings of the National Academy of Sciences, 102(46), 16569–16572. https://doi.org/10.1073/pnas.0507655102&#10;He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016). Deep residual learning for image recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (pp. 770–778). https://doi.org/10.1109/CVPR.2016.90&#10;" hidden>Use a sample list</button>
 </div>
 <textarea id="pasted" name="pasted" class="paste-box mono" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pasted-help" placeholder="LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. Nature, 521(7553), 436–444. https://doi.org/10.1038/nature14539"></textarea>
-<p class="help" id="pasted-help">Any style: APA, MLA, IEEE, Harvard, Vancouver, Chicago and others. One reference per line or paragraph. A list read as Harvard or Chicago author-date is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. Up to 500 references or 200,000 characters.</p>
+<p class="help" id="pasted-help">Any style: APA, MLA, IEEE, Harvard, Vancouver, Chicago and others. One reference per line or paragraph. A list read as Harvard, Chicago author-date, MLA or Chicago notes-bibliography is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. Up to 500 references or 200,000 characters.</p>
 </div>
 <div class="field read-as-field">
 <label for="read-as">Style of the list</label>

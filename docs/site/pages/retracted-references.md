@@ -52,7 +52,7 @@ The browser edition does not install the Retraction Watch dataset; there, retrac
 
 ## Limits
 
-- **A retraction is found only for a work that was identified.** A reference that ends as `UNVERIFIED` or `UNRESOLVED` has no status to read. Fix the reference first.
+- **A retraction is found only for a work that was identified.** A reference that ends as *Unverified* or *Unresolved* has no status to read. Fix the reference first.
 - **Notices can be late or missing.** Publishers do not register every retraction in every registry, and a recent one may not have reached them yet. When the sources disagree, CiteProof says so ([CP-STAT-006](rules.html#CP-STAT-006)) instead of choosing one.
 - **Citing a retracted paper can be right.** A paper that discusses the retraction, or the problems of the retracted work, should cite it. The finding tells you about the status; it does not say the citation is wrong. Accept it with a justification (`citeproof suppress`) to keep it out of later runs.
 

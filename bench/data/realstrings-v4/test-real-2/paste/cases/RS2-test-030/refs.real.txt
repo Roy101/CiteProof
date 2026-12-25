@@ -1,0 +1,48 @@
+Paggi CA, Teixeira LM, Le Gac S et al (2022) Joint-on-chip platforms: entering a new era of in vitro models for arthritis. Nat Rev Rheumatol 18(4):217–231. https://doi.org/10.1038/s41584-021-00736-6
+Sanchez-Lopez E, Coras R, Torres A et al (2022) Synovial inflammation in osteoarthritis progression. Nat Rev Rheumatol 18(5):258–275. https://doi.org/10.1038/s41584-022-00749-9
+Delco ML, Bonassar LJ (2021) Targeting calcium-related mechanotransduction in early OA. Nat Rev Rheumatol 17(8):445–446. https://doi.org/10.1038/s41584-021-00649-4
+Wang N, Lu YF, Rothrauff BB et al (2023) Mechanotransduction pathways in articular chondrocytes and the emerging role of estrogen receptor-α. Bone Res 11(1):13.
+Goldring SR, Goldring MB (2016) Changes in the osteochondral unit during osteoarthritis: structure, function and cartilage-bone crosstalk. Nat Rev Rheumatol 12(11):632–644. https://doi.org/10.1038/nrrheum.2016.148
+Latourte A, Kloppenburg M, Richette P (2020) Emerging pharmaceutical therapies for osteoarthritis. Nat Rev Rheumatol 16(12): 673–688. https://doi.org/10.1038/s41584-020-00518-6
+Xie RJ, Yao H, Mao AS et al (2021) Biomimetic cartilage-lubricating polymers regenerate cartilage in rats with early osteoarthritis. Nat Biomed Eng 5(10):1189–1201. https://doi.org/10.1038/s41551-021-00785-y
+Occhetta P, Mainardi A, Votta E et al (2019) Hyperphysiological compression of articular cartilage induces an osteoarthritic phenotype in a cartilage-on-a-chip model. Nat Biomed Eng 3(7): 545–557. https://doi.org/10.1038/s41551-019-0406-3
+Maleiner B, Tomasch J, Heher P et al (2018) The importance of biophysical and biochemical stimuli in dynamic skeletal muscle models. Front Physiol 9:1130.
+Griffin TM, Guilak F (2005) The role of mechanical loading in the onset and progression of osteoarthritis. Exerc Sport Sci Rev 33(4):195–200.
+Banh L, Cheung KK, Chan MWY et al (2022) Advances in organ-on-a-chip systems for modelling joint tissue and osteoarthritic diseases. Osteoarthr Cartil 30(8):1050–1061. https://doi.org/10.1016/j.joca.2022.03.012
+Petta D, D’Amora U, D’Arrigo D et al (2022) Musculoskeletal tissues-on-a-chip: role of natural polymers in reproducing tissue-specific microenvironments. Biofabrication 14(4):042001. https://doi.org/10.1088/1758-5090/ac8767
+Zheng FY, Fu FF, Cheng Y et al (2016) Organ-on-a-chip systems: microengineering to biomimic living systems. Small 12(17): 2253–2282.
+Wu QR, Liu JF, Wang XH et al (2020) Organ-on-a-chip: recent breakthroughs and future prospects. Biomed Eng Online 19(1):9. https://doi.org/10.1186/s12938-020-0752-0
+Bhatia SN, Ingber DE (2014) Microfluidic organs-on-chips. Nat Biotechnol 32(8):760–772. https://doi.org/10.1038/nbt.2989
+Ma C, Peng YS, Li HT et al (2021) Organ-on-a-chip: a new paradigm for drug development. Trends Pharmacol Sci 42(2):119–133. https://doi.org/10.1016/j.tips.2020.11.009
+Jalili-Firoozinezhad S, Miranda CC, Cabral JMS (2021) Modeling the human body on microfluidic chips. Trends Biotechnol 39(8): 838–852. https://doi.org/10.1016/j.tibtech.2021.01.004
+Huh D, Matthews BD, Mammoto A et al (2010) Reconstituting organ-level lung functions on a chip. Science 328(5986):1662–1668. https://doi.org/10.1126/science.1188302
+Cao T, Shao CM, Yu XY et al (2022) Biomimetic alveolus-on-a-chip for SARS-CoV-2 infection recapitulation. Research 2022: 9819154.
+Amartumur S, Nguyen H, Huynh T et al (2024) Neuropathogenesisonchips for neurodegenerative diseases. Nat Commun 15(1):2219. https://doi.org/10.1038/s41467-024-46554-8
+Hu Y, Zhang H, Wang SC et al (2023) Bone/Cartilage organoid on-chip: construction strategy and application. Bioact Mater 25: 29–41.
+Rothbauer M, Byrne RA, Schobesberger S et al (2021) Establishment of a human three-dimensional chip-based chondrosynovial coculture joint model for reciprocal cross talk studies in arthritis research. Lab Chip 21(21):4128–4143.
+Mondadori C, Palombella S, Salehi S et al (2021) Recapitulating monocyte extravasation to the synovium in an organotypic microfluidic model of the articular joint. Biofabrication 13(4):045001.
+Rothbauer M, Höll G, Eilenberger C et al (2020) Monitoring tissue-level remodelling during inflammatory arthritis using a three-dimensional synovium-on-a-chip with non-invasive light scattering biosensing. Lab Chip 20(8):1461–1471.
+Paggi CA, Venzac B, Karperien M et al (2020) Monolithic microfluidic platform for exerting gradients of compression on cellladen hydrogels, and application to a model of the articular cartilage. Sens Actuat B Chem 315:127917.
+Rosser J, Bachmann B, Jordan C et al (2019) Microfluidic nutrient gradient–based three-dimensional chondrocyte culture-on-a-chip as an in vitro equine arthritis model. Mater Today Bio 4:100023.
+Lee D, Erickson A, You T et al (2018) Pneumatic microfluidic cell compression device for high-throughput study of chondrocyte mechanobiology. Lab Chip 18(14):2077–2086.
+Petta D, D’Arrigo D, Salehi S et al (2024) A personalized osteoarthritic joint-on-a-chip as a screening platform for biological treatments. Mater Today Bio 26:101072. https://doi.org/10.1016/j.mtbio.2024.101072
+Onal S, Alkaisi MM, Nock V (2022) Microdevice-based mechanical compression on living cells. iScience 25(12):105518.
+Mainardi A, Börsch A, Occhetta P et al (2025) An organ-on-chip platform for strain-controlled, tissue-specific compression of cartilage and mineralized osteochondral interface to study mechanical overloading in osteoarthritis. Adv Healthc Mater 14(23): 2501588.
+Zhen GH, Guo QY, Li YS et al (2021) Mechanical stress determines the configuration of TGFβ activation in articular cartilage. Nat Commun 12(1):1706. https://doi.org/10.1038/s41467-021-21948-0
+Thompson CL, Chapple JP, Knight MM (2014) Primary cilia disassembly down-regulates mechanosensitive hedgehog signalling: a feedback mechanism controlling ADAMTS-5 expression in chondrocytes. Osteoarthr Cartil 22(3):490–498. https://doi.org/10.1016/j.joca.2013.12.016
+Clarke J (2021) Bone stresses out cartilage in OA. Nat Rev Rheumatol 17(5):250.
+Hodgkinson T, Kelly DC, Curtin CM et al (2022) Mechanosignalling in cartilage: an emerging target for the treatment of osteoarthritis. Nat Rev Rheumatol 18(2):67–84.
+Wieland HA, Michaelis M, Kirschbaum BJ et al (2005) Osteoarthritis—an untreatable disease? Nat Rev Drug Discov 4(4):331–344. https://doi.org/10.1038/nrd1693
+Shi YY, Hu XQ, Cheng J et al (2019) A small molecule promotes cartilage extracellular matrix generation and inhibits osteoarthritis development. Nat Commun 10(1):1914.
+Lee W, Leddy HA, Chen Y et al (2014) Synergy between Piezo1 and Piezo2 channels confers high-strain mechanosensitivity to articular cartilage. Proc Natl Acad Sci USA 111(47): E5114–E5122. https://doi.org/10.1073/pnas.1414298111
+Savadipour A, Nims RJ, Rashidi N et al (2023) Membrane stretch as the mechanism of activation of PIEZO1 ion channels in chondrocytes. Proc Natl Acad Sci USA 120(30):e2221958120.
+Lee W, Nims RJ, Savadipour A et al (2021) Inflammatory signaling sensitizes Piezo1 mechanotransduction in articular chondrocytes as a pathogenic feed-forward mechanism in osteoarthritis. Proc Natl Acad Sci USA 118(13):e2001611118.
+Cartes-Saavedra B, Ghosh A, Hajnóczky G (2025) The roles of mitochondria in global and local intracellular calcium signalling. Nat Rev Mol Cell Biol 26(6):456–475.
+Chen YS, Yu YK, Wen Y et al (2022) A high-resolution route map reveals distinct stages of chondrocyte dedifferentiation for cartilage regeneration. Bone Res 10(1):38.
+Jiang YZ, Tuan RS (2015) Origin and function of cartilage stem/progenitor cells in osteoarthritis. Nat Rev Rheumatol 11(4):206–212. https://doi.org/10.1038/nrrheum.2014.200
+Gan YB, He J, Zhu J et al (2021) Spatially defined single-cell transcriptional profiling characterizes diverse chondrocyte subtypes and nucleus pulposus progenitors in human intervertebral discs. Bone Res 9(1):37. https://doi.org/10.1038/s41413-021-00163-z
+Baker BM, Chen CS (2012) Deconstructing the third dimension: how 3D culture microenvironments alter cellular cues. J Cell Sci 125(Pt 13):3015–3024.
+Roelofs AJ, Zupan J, Riemen AHK et al (2017) Joint morphogenetic cells in the adult mammalian synovium. Nat Commun 8: 15040.
+Piluso S, Li Y, Abinzano F et al (2019) Mimicking the articular joint with in vitro models. Trends Biotechnol 37(10):1063–1077. https://doi.org/10.1016/j.tibtech.2019.03.003
+Linder S, Cervero P, Eddy R et al (2023) Mechanisms and roles of podosomes and invadopodia. Nat Rev Mol Cell Biol 24(2):86–106.
+Lauzier A, Charbonneau M, Harper K et al (2011) Formation of invadopodia-like structures by synovial cells promotes cartilage breakdown in collagen-induced arthritis: involvement of the protein tyrosine kinase Src. Arthritis Rheum 63(6):1591–1602. https://doi.org/10.1002/art.30305

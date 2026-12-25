@@ -13,15 +13,40 @@ import re
 from dataclasses import dataclass
 from typing import Final
 
-from citeproof.branding import DESKTOP_TARGETS, REPOSITORY_URL
+from citeproof.branding import DESKTOP_TARGETS, DOCS_URL, REPOSITORY_URL
 
 __all__ = [
+    "CITATION_AUTHOR",
+    "CITATION_YEAR",
     "RELEASES_URL",
     "Download",
     "ReleaseLinks",
+    "citation_bibtex",
     "release_links",
     "release_version",
 ]
+
+#: The author and the release year of ``CITATION.cff`` (its ``authors`` and ``date-released``),
+#: which the installed program does not ship; a test keeps them equal to the file.
+CITATION_AUTHOR: Final = ("Roy", "Palash Ranjan")
+CITATION_YEAR: Final = 2026
+
+
+def citation_bibtex(version: str) -> str:
+    """The ``@software`` BibTeX entry of the About page's "How to cite", from the metadata of
+    ``CITATION.cff``: title, author, version, year and address."""
+    family, given = CITATION_AUTHOR
+    return (
+        f"@software{{{family.lower()}_citeproof_{CITATION_YEAR},\n"
+        f"  author  = {{{family}, {given}}},\n"
+        "  title   = {CiteProof},\n"
+        f"  version = {{{version}}},\n"
+        f"  year    = {{{CITATION_YEAR}}},\n"
+        f"  url     = {{{DOCS_URL}}},\n"
+        "  license = {MIT}\n"
+        "}"
+    )
+
 
 #: Every published release, newest first.
 RELEASES_URL: Final = f"{REPOSITORY_URL}/releases"

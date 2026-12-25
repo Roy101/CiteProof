@@ -18,21 +18,29 @@ Generation 3 draws the source items of the held-out test release of benchmark v3
 prefixed with ``g3/``, and an exclusion of **every** earlier generation (``--exclude`` names
 each earlier pool folder: generations 1 and 2).
 
+Generation 4 draws the source items of the held-out test release of benchmark v4
+(``bench/data/pools-v4``): other queries and date windows again, rank salts prefixed with
+``g4/``, and an exclusion of every earlier pool generation **and** of every other set whose
+works were seen: the built corpora, the real-string sets and the repository's test fixtures
+(:meth:`Exclusion.from_paths` takes pool folders, corpus folders, fixture folders and DOI
+lists).
+
 A generation changes only what is asked for; the pool builders, the field mapping and the
 pool format are the same.
 """
 
 from __future__ import annotations
 
+import json
 import pathlib
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Final
+from typing import Any, Final
 
 from citeproof_bench.generators.text import title_key
 from citeproof_bench.pools import PoolWork, load_works
 
-__all__ = ["GENERATIONS", "Exclusion", "Generation", "generation", "identity_keys"]
+__all__ = ["GENERATIONS", "Exclusion", "Generation", "generation", "gold_row_identity", "identity_keys"]
 
 #: Titles shorter than this many tokens are not used as an identity key on their own
 #: ("Introduction", "Preface"): they name many different works.
@@ -60,6 +68,30 @@ def identity_keys(work: PoolWork) -> set[str]:
     return keys
 
 
+def gold_row_identity(row: dict[str, Any]) -> set[str]:
+    """Identity keys of one gold reference row, read from its JSON form.
+
+    The same keys as :func:`citeproof_bench.generators.verify.reference_identity`, without
+    validating the row, so gold files written by an older or newer schema can be excluded too.
+    """
+    keys: set[str] = set()
+    anchor = str(row.get("work_anchor") or "")
+    if anchor and not anchor.startswith("gen:"):
+        keys.add(anchor)
+    gw = row.get("gold_work") or {}
+    if isinstance(gw, dict):
+        for name in ("doi", "arxiv", "dblp", "pmid"):
+            value = gw.get(name)
+            if value:
+                keys.add(f"{name}:{str(value).lower()}")
+    if row.get("describes_real_work"):
+        gf = row.get("gold_fields") or {}
+        tk = title_key(str(gf.get("title") or "")) if isinstance(gf, dict) else ""
+        if len(tk.split()) >= MIN_TITLE_TOKENS:
+            keys.add(f"title:{tk}")
+    return keys
+
+
 @dataclass
 class Exclusion:
     """Identity keys of earlier pool generations; a work touching one of them is left out."""
@@ -77,6 +109,38 @@ class Exclusion:
                 out.keys |= identity_keys(w)
         if len(genuine_dirs) > 1:
             out.label = "in an earlier pool generation"
+        return out
+
+    @classmethod
+    def from_paths(cls, *paths: pathlib.Path) -> Exclusion:
+        """The identities of every work in ``paths``, each one of:
+
+        * a pool folder (it has a ``genuine`` folder): its pool works;
+        * a corpus folder (it has ``gold/references.jsonl``): its gold references;
+        * a text file: one DOI per line (``#`` starts a comment);
+        * any other folder: the fixtures in it (printed DOIs, arXiv ids, PMIDs and titles).
+        """
+        from citeproof_bench.generators.sources.realstrings import fixture_identities
+
+        out = cls(label="in an earlier set")
+        for path in paths:
+            if (path / "genuine").is_dir():
+                for w in load_works(sorted((path / "genuine").glob("*.jsonl"))):
+                    out.keys |= identity_keys(w)
+            elif (path / "gold" / "references.jsonl").is_file():
+                text = (path / "gold" / "references.jsonl").read_text(encoding="utf-8")
+                for line in text.splitlines():
+                    if line.strip():
+                        out.keys |= gold_row_identity(json.loads(line))
+            elif path.is_file():
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    value = line.split("#", 1)[0].strip().lower()
+                    if value.startswith("10."):
+                        out.keys.add(f"doi:{value}")
+            elif path.is_dir():
+                out.keys |= fixture_identities([path])
+            else:
+                raise FileNotFoundError(f"excluded set not found: {path}")
         return out
 
     def hits(self, work: PoolWork) -> bool:
@@ -250,7 +314,58 @@ GENERATION_3: Final = Generation(
     dblp_fraction_factor=5.0,
 )
 
-GENERATIONS: Final[dict[int, Generation]] = {1: GENERATION_1, 2: GENERATION_2, 3: GENERATION_3}
+GENERATION_4: Final = Generation(
+    number=4,
+    pmc_queries=(
+        "pulmonology",
+        "allergy",
+        "neonatology",
+        "palliative care",
+        "rehabilitation",
+        "emergency medicine",
+        "virology",
+        "parasitology",
+        "nursing",
+        "occupational health",
+    ),
+    physics_queries=(
+        "cat:astro-ph.IM AND submittedDate:[201701010000 TO 201712312359]",
+        "cat:cond-mat.mes-hall AND submittedDate:[201601010000 TO 201612312359]",
+        "cat:math.AG AND submittedDate:[201501010000 TO 201512312359]",
+        "cat:math.FA AND submittedDate:[201901010000 TO 201912312359]",
+        "cat:physics.comp-ph AND submittedDate:[201801010000 TO 201812312359]",
+        "cat:physics.bio-ph AND submittedDate:[201401010000 TO 201412312359]",
+        "cat:hep-th AND submittedDate:[202001010000 TO 202012312359]",
+        "cat:cond-mat.dis-nn AND submittedDate:[201801010000 TO 201812312359]",
+        "cat:physics.chem-ph AND submittedDate:[201301010000 TO 201312312359]",
+        "cat:math-ph AND submittedDate:[201601010000 TO 201612312359]",
+    ),
+    collaboration_query='au:"ALICE Collaboration" AND submittedDate:[201901010000 TO 201912312359]',
+    humanities_years=(2019, 2019),
+    book_years=(2015, 2018),
+    non_english_queries=(
+        ("10.1590", "musica cultura", "es"),
+        ("10.4000", "langue politique", "fr"),
+    ),
+    non_english_years=(2026, 2026),
+    datacite_queries=(
+        ("types.resourceTypeGeneral:Dissertation AND subjects.subject:Archaeology", "humanities", 12),
+        ("types.resourceTypeGeneral:Software AND publicationYear:[2026 TO 2026]", "cs", 12),
+        ("types.resourceTypeGeneral:Dataset AND subjects.subject:Genetics", "biomed", 10),
+        ("types.resourceTypeGeneral:Report AND subjects.subject:Chemistry", "physics", 6),
+    ),
+    rfc_years=(1990, 2026),
+    nist_years=(1995, 2004),
+    scale=1.15,
+    dblp_fraction_factor=7.0,
+)
+
+GENERATIONS: Final[dict[int, Generation]] = {
+    1: GENERATION_1,
+    2: GENERATION_2,
+    3: GENERATION_3,
+    4: GENERATION_4,
+}
 
 
 def generation(number: int) -> Generation:

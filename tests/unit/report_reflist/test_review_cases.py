@@ -204,7 +204,7 @@ def test_an_erratum_with_other_pages_does_not_replace_the_doi() -> None:
     assert item.corrected is None and not item.applied
 
 
-def test_the_right_work_replaces_the_doi_marked_review_and_worded_as_probable() -> None:
+def test_the_right_work_is_named_but_its_doi_is_not_written_in() -> None:
     item = _elsewhere(
         {
             "10.9999/mel.2020.0201": Work(
@@ -214,11 +214,12 @@ def test_the_right_work_replaces_the_doi_marked_review_and_worded_as_probable() 
         f"Brennan, L. T., & Ochoa, R. (2020). {LIMPETS}. Marine Ecology Letters, 8(2), 201–219. "
         "https://doi.org/10.9999/jlv.2018.0077",
     )
-    (doi,) = item.applied
-    assert doi.review and doi.after == "10.9999/mel.2020.0201"
+    assert not item.applied and item.corrected is None
+    (doi,) = [c for c in item.changes if c.field == "doi"]
+    assert doi.review and not doi.applied and doi.after == "10.9999/mel.2020.0201"
     assert {r.provider for r in doi.refs} & {"crossref", "datacite", "doi_ra"}
-    assert "probably has the DOI 10.9999/mel.2020.0201" in item.sentence
-    assert item.corrected == item.text.replace("10.9999/jlv.2018.0077", "10.9999/mel.2020.0201")
+    assert "has the DOI 10.9999/mel.2020.0201" in item.sentence
+    assert "compare by hand" in item.sentence
 
 
 # --------------------------------------------------------------------------------- provenance, wording
@@ -300,7 +301,7 @@ def test_a_doi_only_reference_whose_doi_resolves_is_not_called_not_found() -> No
 def test_checking_the_corrected_list_again_changes_nothing() -> None:
     first = _run(PASTE_LIST, dict(WORKS))
     corrected = rx.corrected_text(first)
-    assert first.counts["changed"] >= 2
+    assert first.counts["changed"] >= 1
     second = _run(corrected, dict(WORKS))
     assert [c.describe() for i in second.items for c in i.applied] == []
     assert rx.corrected_text(second) == corrected

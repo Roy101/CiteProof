@@ -96,18 +96,18 @@ def test_run_page_has_the_reference_list(world: World) -> None:
     ):
         assert label.replace("'", "&#39;") in html or label in html
     assert 'data-verdict="ID_POINTS_ELSEWHERE"' in html
-    # the DOI replacement: marked review, with its reason, and a checkbox to leave it out
-    assert "10.9999/mel.2020.0201" in html and ">Review<" in html
+    # a printed DOI of another work is not replaced: the matching work's DOI is only reported
+    assert "10.9999/mel.2020.0201" in html and "Kept as given: correct the DOI by hand." in html
     # one checkbox per applied change; a DOI found for a reference that printed none is reported,
     # not applied, so it has no checkbox; a year is written only when the record is tied to the
     # reference firmly enough (VERIFICATION_PROTOCOL 7.3, corrected-list anchoring), so it is not
-    assert html.count("data-reflist-use=") == 2
+    assert html.count("data-reflist-use=") == 1
     assert "Copy corrected list" in html and "Copy list of problems" in html
     # the verdict code is in the badge's title, not printed; rules and evidence sit in a fold
     assert '<div class="muted mono">ID_POINTS_ELSEWHERE</div>' not in html
     assert html.count('<details class="reflist-evidence">') >= 5
     # each checkbox names its reference; the download follows the boxes (reflist.js)
-    assert 'Use in the corrected list<span class="visually-hidden"> (reference 2)</span>' in html
+    assert 'Use in the corrected list<span class="visually-hidden"> (reference 4)</span>' in html
     assert 'data-reflist-download="reflist-corrected-1"' in html
     # the filter starts at "Needs attention" and is shown by the script only
     assert 'data-reflist-filters data-default="attention" hidden' in html

@@ -1,0 +1,27 @@
+T.S. Stappenbeck and H. Miyoshi: The role of stromal stem cells in tissue regeneration and wound repair. Science 324, 1666 (2009).
+M. Sasaki, R. Abe, Y. Fujita, S. Ando, D. Inokuma, and H. Shimizu: Mesenchymal stem cells are recruited into wounded skin and contribute to wound repair by transdifferentiation into multiple skin cell type. J. Immunol. 180, 2581 (2008).
+M.F. Pittenger, A.M. Mackay, S.C. Beck, R.K. Jaiswal, R. Douglas, J.D. Mosca, M.A. Moorman, D.W. Simonetti, S. Craig, and D.R. Marshak: Multilineage potential of adult human mesenchymal stem cells. Science 284, 143 (1999).
+A.E. Grigoriadis, J.N.M. Heersche, and J.E. Aubin: Differentiation of muscle, fat, cartilage, and bone from progenitor cells present in a bone-derived clonal cell population: effect of dexamethasone. J. Cell Biol. 106, 2139 (1988).
+M. Guvendiren and J.A. Burdick: Stiffening hydrogels to probe short-and long-term cellular responses to dynamic mechanics. Nat. Commun. 3, 792 (2012).
+J.A. Burdick and G. Vunjak-Novakovic: Engineered microenvironments for controlled stem cell differentiation. Tissue Eng. A 15, 205 (2009).
+D.E. Discher, D.J. Mooney, and P.W. Zandstra: Growth factors, matrices, and forces combine and control stem cells. Science 324, 1673 (2009).
+D.E. Discher, P. Janmey, and Y.L. Wang: Tissue cells feel and respond to the stiffness of their substrate. Science 310, 1139 (2005).
+S.A. Ruiz and C.S. Chen: Emergence of patterned stem cell differentiation within multicellular structures. Stem Cells 26, 2921 (2008).
+R. McBeath, D.M. Pirone, C.M. Nelson, K. Bhadriraju, and C.S. Chen: Cell shape, cytoskeletal tension, and RhoA regulate stem cell lineage commitment. Dev. Cell 6, 483 (2004).
+A.I. Teixeira, G.A. Abrams, P.J. Bertics, C.J. Murphy, and P.F. Nealey: Epithelial contact guidance on well-defined micro- and nanostructured substrates. J. Cell Sci. 116, 1881 (2003).
+R.G. Flemming, C.J. Murphy, G.A. Abrams, S.L. Goodman, and P.F. Nealey: Effects of synthetic micro- and nano-structured surfaces on cell behavior. Biomaterials 20, 573 (1999).
+V.I. Sikavitsas, J.S. Temenoff, and A.G. Mikos: Biomaterials and bone mechanotransduction. Biomaterials 22, 2581 (2001).
+K.A. Kilian, B. Bugarija, B.T. Lahn, and M. Mrksich: Geometric cues for directing the differentiation of mesenchymal stem cells. Proc. Natl. Acad. Sci. U. S. A. 107, 4872 (2010).
+P. Viswanathan, M.G. Ondeck, S. Chirasatitsin, K. Ngamkham, G.C. Reilly, A.J. Engler, and G. Battaglia: 3D surface topology guides stem cell adhesion and differentiation. Biomaterials 52, 140 (2015).
+M. Guvendiren, J. Molde, R.M.D. Soares, and J. Kohn: Designing biomaterials for 3D printing. ACS Biomater. Sci. Eng. 2, 1679 (2016).
+S. Ji and M. Guvendiren: Recent advances in bioink design for 3D bioprinting of tissues and organs. Front. Bioeng. Biotechnol. 5, 23 (2017).
+S. Bose, S. Vahabzadeh, and A. Bandyopadhyay: Bone tissue engineering using 3D printing. Mater. Today 16, 496 (2013).
+S.J. Hollister: Porous scaffold design for tissue engineering. Nat. Mater. 4, 518 (2005).
+G. Jürgen, B. Thomas, B. Torsten, A.B. Jason, C. Dong-Woo, D.D. Paul, D. Brian, F. Gabor, L. Qing, A.M. Vladimir, M. Lorenzo, N. Makoto, S. Wenmiao, T. Shoji, V. Giovanni, B.F.W. Tim, X. Tao, J.Y. James, and M. Jos: Biofabrication: reappraising the definition of an evolving field. Biofabrication 8, 013001 (2016).
+V. Tangpasuthadol, S.M. Pendharkar, and J. Kohn: Hydrolytic degradation of tyrosine-derived polycarbonates, a class of new biomaterials. Part I: study of model compounds. Biomaterials 21, 2371 (2000).
+V. Tangpasuthadol, S.M. Pendharkar, R.C. Peterson, and J. Kohn: Hydrolytic degradation of tyrosine-derived polycarbonates, a class of new biomaterials. Part II: 3-yr study of polymeric devices. Biomaterials 21, 2379 (2000).
+S.D. Sommerfeld, Z. Zhang, M.C. Costache, S.L. Vega, and J. Kohn: Enzymatic surface erosion of high tensile strength polycarbonates based on natural phenols. Biomacromolecules 15, 830 (2014).
+G. Vozzi, A. Previti, D. De Rossi, and A. Ahluwalia: Microsyringe-based deposition of two-dimensional and three-dimensional polymer scaffolds with a well-defined geometry for application to tissue engineering. Tissue Eng. 8, 1089 (2002).
+M. Mariani, F. Rosatini, G. Vozzi, A. Previti, and A. Ahluwalia: Characterization of tissue-engineered scaffolds microfabricated with PAM. Tissue Eng. 12, 547 (2006).
+G. Criscenti, C. De Maria, E. Sebastiani, M. Tei, G. Placella, A. Speziali, G. Vozzi and G. Cerulli: Material and structural tensile properties of the human medial patello-femoral ligament. J. Mech. Behav. Biomed. Mater. 54, 141 (2016).
+S. Dobbenga, L.E. Fratila-Apachitei, and A.A. Zadpoor: Nanopattern-induced osteogenic differentiation of stem cells—a systematic review. Acta Biomater. 46, 3 (2016).

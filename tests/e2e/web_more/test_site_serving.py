@@ -215,14 +215,23 @@ def test_the_home_page_is_the_public_home_page(tmp_path: Path) -> None:
         assert json.loads(block) == HOME_GRAPH
         # what CiteProof is, beside the form, for a visitor without checks (and every crawler)
         assert 'class="section home-intro"' in text and branding.HOME_HEADLINE in text
-        assert branding.HOME_INTRO in text
+        assert f'<p class="lead">{branding.HOME_LEAD}</p>' in text
+        assert branding.ACCURACY_LINE in text
         for link in ("/accuracy.html", "/rules.html", "/privacy.html", "/browser/", "/about#download"):
             assert f'href="{link}"' in text, link
-        # the h1 of the page stays "New check"
-        assert re.findall(r"<h1[^>]*>(.*?)</h1>", text) == ["New check"]
+        # the h1 says what the page does, and comes (with its line) before the form
+        assert re.findall(r"<h1[^>]*>(.*?)</h1>", text) == [branding.HOME_H1]
+        assert '<h2 id="new-check-title">New check</h2>' in text
+        assert text.index(branding.HOME_LEAD) < text.index('<form class="check-form"')
         about_head = _head(client.get("/about").text)
         assert f'<link rel="canonical" href="{ORIGIN}/about">' in about_head
-        assert "ld+json" not in about_head and "google-site-verification" not in about_head
+        assert "google-site-verification" not in about_head
+        (about_block,) = re.findall(r'<script type="application/ld\+json">(.*?)</script>', about_head, re.S)
+        about_nodes = json.loads(about_block)["@graph"]
+        assert [n["@type"] for n in about_nodes] == ["AboutPage", "BreadcrumbList"]
+        assert about_nodes[0]["url"] == f"{ORIGIN}/about"
+        assert about_nodes[0]["about"]["@id"] == f"{ORIGIN}/#software"
+        assert [i["item"] for i in about_nodes[1]["itemListElement"]] == [f"{ORIGIN}/", f"{ORIGIN}/about"]
         # nothing is loaded from another site: only addresses of pages, never resources
         for page_text in (text, client.get("/about").text):
             for tag in re.findall(r"<(?:script|img|iframe|link)\b[^>]*>", page_text):

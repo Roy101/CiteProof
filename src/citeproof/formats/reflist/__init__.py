@@ -439,6 +439,7 @@ def read_reference_list(
         style_id = read_as
         author_date = grammar_for(read_as).family == "author-year"
         style_weak = False
+        style_contested = False
         second: str | None = None
     else:
         detection, use_labels, form = _choose(prepared, numbered)
@@ -450,6 +451,7 @@ def read_reference_list(
             detection.confidence.rank < Confidence.MEDIUM.rank or "style_undetected" in detection.reasons
         )
         second = detection.scores[1].style if len(detection.scores) > 1 else None
+        style_contested = detection.confidence.rank < Confidence.HIGH.rank
     # a download banner or a footer DOI line copied inside a reference, in any style
     # (:func:`~citeproof.formats.reflist.caps_author_year.page_furniture_line`)
     prepared = [
@@ -523,6 +525,7 @@ def read_reference_list(
             median_length=median,
             author_date=author_date,
             style_weak=style_weak,
+            style_contested=style_contested,
             parse_unstable=unstable,
             title_in_emphasis=in_emphasis,
             unstable_title=unstable_title,

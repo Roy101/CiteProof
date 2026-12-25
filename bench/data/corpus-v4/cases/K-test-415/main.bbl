@@ -1,0 +1,108 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acharya et~al.(2019)Acharya, Acosta, Adamov{\'a}, Adhya, Adler, Adolfsson, Aggarwal, Rinella, Agnello, Ahammed, et~al.]{acharya2019z6fq}
+S.~Acharya, F.~T. Acosta, D.~Adamov{\'a}, S.~P. Adhya, A.~Adler, J.~Adolfsson, M.~M. Aggarwal, G.~A. Rinella, M.~Agnello, Z.~Ahammed, et~al.
+\newblock Calibration of the photon spectrometer {PHOS} of the {ALICE} experiment.
+\newblock \emph{Journal of Instrumentation}, 14\penalty0 (05):\penalty0 P05025--P05025, 2019.
+\newblock \doi{10.1088/1748-0221/14/05/p05025}.
+
+\bibitem[Castaing(2019)]{castaing20197mhr}
+A.~Castaing.
+\newblock Embodying utopia in 1935: Poetry and the feminized nation.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.385}.
+
+\bibitem[Engstrom et~al.(2019)Engstrom, Tran, Tsipras, Schmidt, and Madry]{engstrom20194hmq}
+L.~Engstrom, B.~Tran, D.~Tsipras, L.~Schmidt, and A.~Madry.
+\newblock Exploring the landscape of spatial robustness.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June 2019, Long Beach, California, USA}, pages 1802--1811, 2019.
+
+\bibitem[Faivre-Moskalenko et~al.(2014)Faivre-Moskalenko, Bernaud, Thomas, Tartour, Beck, Iazykov, Danial, Lourdin, Muriaux, and Castelnovo]{faivremoskalenko20145aqc}
+C.~Faivre-Moskalenko, J.~Bernaud, A.~Thomas, K.~Tartour, Y.~Beck, M.~Iazykov, J.~Danial, M.~Lourdin, D.~Muriaux, and M.~Castelnovo.
+\newblock {RNA} control of {HIV}-1 particle size polydispersity.
+\newblock \emph{PLoS ONE}, 9\penalty0 (1):\penalty0 e83874, 2014.
+\newblock \doi{10.1371/journal.pone.0083874}.
+
+\bibitem[Granese et~al.(2019)Granese, Gitto, D{\textquoteright}Angelo, Falsaperla, Corsello, Amadore, Calagna, Fazzolari, Grasso, and Triolo]{granese2019cb2o}
+R.~Granese, E.~Gitto, G.~D{\textquoteright}Angelo, R.~Falsaperla, G.~Corsello, D.~Amadore, G.~Calagna, I.~Fazzolari, R.~Grasso, and O.~Triolo.
+\newblock Preterm birth: seven-year retrospective study in a single centre population.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 45, 2019.
+\newblock \doi{10.1186/s13052-019-0643-9}.
+
+\bibitem[Hoppu(2017)]{hoppu2017tugv}
+K.~Hoppu.
+\newblock Essential medicines for children.
+\newblock \emph{Clin Pharma and Therapeutics}, 101\penalty0 (6):\penalty0 718--720, 2017.
+\newblock \doi{10.1002/cpt.661}.
+
+\bibitem[Kitanaka et~al.(2004)Kitanaka, Miki, Hayashi, and Igarashi]{kitanaka2004njze}
+S.~Kitanaka, Y.~Miki, Y.~Hayashi, and T.~Igarashi.
+\newblock Promoter-specific repression of hepatocyte nuclear factor ({HNF})-1{\ensuremath{\beta}} and {HNF}-1{\ensuremath{\alpha}} transcriptional activity by an {HNF}-1{\ensuremath{\beta}} missense mutant associated with type 5 maturity-onset diabetes of the young with hepatic and biliary manifestations.
+\newblock \emph{The Journal of Clinical Endocrinology \& Metabolism}, 89\penalty0 (3):\penalty0 1369--1378, 2004.
+\newblock \doi{10.1210/jc.2003-031308}.
+
+\bibitem[Kondo et~al.(2017)Kondo, Fuke, Hifumi, Hatakeyama, Takei, Yamakawa, Inoue, and Nishida]{kondo2017mcde}
+Y.~Kondo, R.~Fuke, T.~Hifumi, J.~Hatakeyama, T.~Takei, K.~Yamakawa, S.~Inoue, and O.~Nishida.
+\newblock Early rehabilitation for the prevention of postintensive care syndrome in critically ill patients: a study protocol for a systematic review and meta-analysis.
+\newblock \emph{BMJ Open}, 7\penalty0 (3):\penalty0 e013828, 2017.
+\newblock \doi{10.1136/bmjopen-2016-013828}.
+
+\bibitem[Lu et~al.(2020)Lu, {Sanchez Perdomo}, Jiang, and Zheng]{lu2020dlo4}
+S.~Lu, Y.~P. {Sanchez Perdomo}, X.~Jiang, and B.~Zheng.
+\newblock Integrating eye-tracking to augmented reality system for surgical training.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 192, 2020.
+\newblock \doi{10.1007/s10916-020-01656-w}.
+
+\bibitem[Macgregor and Sun(2023)]{macgregor2023tkpl}
+P.~Macgregor and H.~Sun.
+\newblock Fast approximation of similarity graphs with kernel density estimation.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[Mart{\'\i}nez(2019)]{martinez2019lxqy}
+S.~Mart{\'\i}nez.
+\newblock Corrigendum to {\textquotedblleft}a probabilistic analysis of a discrete-time evolution in recombination{\textquotedblright} [adv. in appl. math. 91 (2017) 115{\textendash}136].
+\newblock \emph{Advances in Applied Mathematics}, 110:\penalty0 403--411, 2019.
+\newblock \doi{10.1016/j.aam.2019.03.001}.
+
+\bibitem[Ng and Loewy(2018)]{ng2018mbwh}
+E.~Ng and A.~D. Loewy.
+\newblock Guidelines for vitamin k prophylaxis in newborns.
+\newblock \emph{Paediatrics \& Child Health}, 23\penalty0 (6):\penalty0 394--397, 2018.
+\newblock \doi{10.1093/pch/pxy082}.
+
+\bibitem[Noelliste(2019)]{noelliste2019lvr4}
+E.~Noelliste.
+\newblock Bavarian german r-flapping: Evidence for a dialect-specific sonority hierarchy.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.789}.
+
+\bibitem[Scharf et~al.(2016)Scharf, Matos-Abiague, Han, Hankiewicz, and {\v{Z}}uti{\'c}]{scharf2016ty6o}
+B.~Scharf, A.~Matos-Abiague, J.~E. Han, E.~M. Hankiewicz, and I.~{\v{Z}}uti{\'c}.
+\newblock Tunneling planar hall effect in topological insulators: Spin valves and amplifiers.
+\newblock \emph{Physical Review Letters}, 117\penalty0 (16):\penalty0 166806, 2016.
+\newblock \doi{10.1103/physrevlett.117.166806}.
+
+\bibitem[Spaanenburg(1985)]{spaanenburg19854uru}
+L.~Spaanenburg.
+\newblock Editorial.
+\newblock \emph{Integration}, 3\penalty0 (3):\penalty0 159, 1985.
+\newblock \doi{10.1016/0167-9260(85)90001-x}.
+
+\bibitem[Spector and Levy(2016)]{spector2016ln36}
+T.~D. Spector and L.~Levy.
+\newblock Should healthy people take a vitamin d supplement in winter months?
+\newblock \emph{BMJ}, page i6183, 2016.
+\newblock \doi{10.1136/bmj.i6183}.
+
+\bibitem[Suzuki et~al.(2004)Suzuki, Supyani, Maruyama, and Hillman]{suzuki2004tgmu}
+N.~Suzuki, S.~Supyani, K.~Maruyama, and B.~I. Hillman.
+\newblock Complete genome sequence of mycoreovirus-1/cp9b21, a member of a novel genus within the family reoviridae, isolated from the chestnut blight fungus cryphonectria parasitica.
+\newblock \emph{Journal of General Virology}, 85\penalty0 (11):\penalty0 3437--3448, 2004.
+\newblock \doi{10.1099/vir.0.80293-0}.
+
+\end{thebibliography}

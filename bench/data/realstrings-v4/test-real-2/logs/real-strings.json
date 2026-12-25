@@ -1,0 +1,4503 @@
+{
+ "excluded_identities": 26757,
+ "excluded_journals": 39,
+ "generator": "real-strings@2.0",
+ "queries": [
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2015-01-13,until-pub-date:2015-02-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2016-12-05,until-pub-date:2017-01-04,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2017-02-10,until-pub-date:2017-03-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2018-09-17,until-pub-date:2018-10-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2019-07-20,until-pub-date:2019-08-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2020-12-14,until-pub-date:2021-01-13,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2021-11-04,until-pub-date:2021-12-04,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2022-06-12,until-pub-date:2022-07-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2023-09-19,until-pub-date:2023-10-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2024-01-17,until-pub-date:2024-02-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2025-10-24,until-pub-date:2025-11-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2026-09-16,until-pub-date:2026-10-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2015-01-13,until-pub-date:2015-02-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2016-03-18,until-pub-date:2016-04-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2017-08-15,until-pub-date:2017-09-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2018-08-20,until-pub-date:2018-09-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2019-08-26,until-pub-date:2019-09-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2020-02-26,until-pub-date:2020-03-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2021-08-26,until-pub-date:2021-09-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2022-05-27,until-pub-date:2022-06-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2023-05-23,until-pub-date:2023-06-22,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2024-03-04,until-pub-date:2024-04-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2025-09-10,until-pub-date:2025-10-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2026-04-04,until-pub-date:2026-05-04,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2015-02-04,until-pub-date:2015-03-06,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2016-02-17,until-pub-date:2016-03-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2017-06-17,until-pub-date:2017-07-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2018-06-28,until-pub-date:2018-07-28,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2019-12-15,until-pub-date:2020-01-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2020-10-06,until-pub-date:2020-11-05,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2021-05-24,until-pub-date:2021-06-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2022-02-13,until-pub-date:2022-03-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2023-02-25,until-pub-date:2023-03-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2024-11-27,until-pub-date:2024-12-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2025-10-10,until-pub-date:2025-11-09,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1365,type:journal-article,from-pub-date:2026-07-04,until-pub-date:2026-08-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2015-12-27,until-pub-date:2016-01-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2016-08-05,until-pub-date:2016-09-04,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2017-02-25,until-pub-date:2017-03-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2018-08-12,until-pub-date:2018-09-11,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2019-02-15,until-pub-date:2019-03-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2020-02-01,until-pub-date:2020-03-02,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2021-06-24,until-pub-date:2021-07-24,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2022-09-08,until-pub-date:2022-10-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2023-12-11,until-pub-date:2024-01-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2024-11-18,until-pub-date:2024-12-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2025-12-15,until-pub-date:2026-01-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3758,type:journal-article,from-pub-date:2026-09-12,until-pub-date:2026-10-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2015-09-08,until-pub-date:2015-10-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2016-11-18,until-pub-date:2016-12-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2017-09-02,until-pub-date:2017-10-02,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2018-12-15,until-pub-date:2019-01-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2019-10-08,until-pub-date:2019-11-07,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2020-11-07,until-pub-date:2020-12-07,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2021-01-15,until-pub-date:2021-02-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2022-11-17,until-pub-date:2022-12-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2023-07-09,until-pub-date:2023-08-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2024-09-26,until-pub-date:2024-10-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2025-03-23,until-pub-date:2025-04-22,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2026-08-17,until-pub-date:2026-09-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2015-08-16,until-pub-date:2015-09-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2016-03-18,until-pub-date:2016-04-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2017-06-15,until-pub-date:2017-07-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2018-11-15,until-pub-date:2018-12-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2019-03-28,until-pub-date:2019-04-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2020-11-20,until-pub-date:2020-12-20,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2021-05-09,until-pub-date:2021-06-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2022-10-26,until-pub-date:2022-11-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2023-08-05,until-pub-date:2023-09-04,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2024-07-04,until-pub-date:2024-08-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2025-07-02,until-pub-date:2025-08-01,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2026-02-21,until-pub-date:2026-03-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2015-11-24,until-pub-date:2015-12-24,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2016-09-10,until-pub-date:2016-10-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2017-02-01,until-pub-date:2017-03-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2018-01-20,until-pub-date:2018-02-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2019-01-23,until-pub-date:2019-02-22,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2020-12-09,until-pub-date:2021-01-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2021-06-07,until-pub-date:2021-07-07,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2022-02-21,until-pub-date:2022-03-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2023-04-28,until-pub-date:2023-05-28,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2024-08-26,until-pub-date:2024-09-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2025-11-14,until-pub-date:2025-12-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.21105,type:journal-article,from-pub-date:2026-05-28,until-pub-date:2026-06-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2015-09-17,until-pub-date:2015-10-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2016-01-02,until-pub-date:2016-02-01,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2017-08-24,until-pub-date:2017-09-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2018-02-01,until-pub-date:2018-03-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2019-10-19,until-pub-date:2019-11-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2020-01-12,until-pub-date:2020-02-11,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2021-10-26,until-pub-date:2021-11-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2022-02-17,until-pub-date:2022-03-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2023-12-07,until-pub-date:2024-01-06,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2024-07-28,until-pub-date:2024-08-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2025-07-19,until-pub-date:2025-08-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2026-06-01,until-pub-date:2026-07-01,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2015-03-02,until-pub-date:2015-04-01,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2016-11-12,until-pub-date:2016-12-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2017-08-08,until-pub-date:2017-09-07,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2018-07-03,until-pub-date:2018-08-02,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2019-11-10,until-pub-date:2019-12-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2020-12-25,until-pub-date:2021-01-24,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2021-11-15,until-pub-date:2021-12-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2022-02-21,until-pub-date:2022-03-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2023-05-23,until-pub-date:2023-06-22,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2024-07-21,until-pub-date:2024-08-20,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2025-08-09,until-pub-date:2025-09-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2026-02-16,until-pub-date:2026-03-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2015-12-22,until-pub-date:2016-01-21,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2016-10-11,until-pub-date:2016-11-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2017-08-16,until-pub-date:2017-09-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2018-10-17,until-pub-date:2018-11-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2019-06-14,until-pub-date:2019-07-14,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2020-06-13,until-pub-date:2020-07-13,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2021-12-19,until-pub-date:2022-01-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2022-01-21,until-pub-date:2022-02-20,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2023-12-03,until-pub-date:2024-01-02,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2024-12-20,until-pub-date:2025-01-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2025-05-19,until-pub-date:2025-06-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1557,type:journal-article,from-pub-date:2026-12-25,until-pub-date:2027-01-24,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2015-02-24,until-pub-date:2015-03-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2016-09-13,until-pub-date:2016-10-13,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2017-12-17,until-pub-date:2018-01-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2018-01-22,until-pub-date:2018-02-21,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2019-08-22,until-pub-date:2019-09-21,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2020-08-06,until-pub-date:2020-09-05,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2021-05-06,until-pub-date:2021-06-05,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2022-10-09,until-pub-date:2022-11-08,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2023-11-27,until-pub-date:2023-12-27,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2024-09-26,until-pub-date:2024-10-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2025-02-24,until-pub-date:2025-03-26,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.1617,type:journal-article,from-pub-date:2026-08-24,until-pub-date:2026-09-23,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2015-09-15,until-pub-date:2015-10-15,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2016-04-18,until-pub-date:2016-05-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2017-09-07,until-pub-date:2017-10-07,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2018-03-11,until-pub-date:2018-04-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2019-06-25,until-pub-date:2019-07-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2020-05-11,until-pub-date:2020-06-10,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2021-11-20,until-pub-date:2021-12-20,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2022-12-20,until-pub-date:2023-01-19,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2023-01-04,until-pub-date:2023-02-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2024-05-13,until-pub-date:2024-06-12,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2025-10-18,until-pub-date:2025-11-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+  "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2026-02-07,until-pub-date:2026-03-09,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [
+  [
+   "10.1007/s00025-015-0436-4",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00122-016-2824-x",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00222-014-0576-2",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00266-025-05330-9",
+   "7 usable references"
+  ],
+  [
+   "10.1007/s00284-025-04524-3",
+   "4 usable references"
+  ],
+  [
+   "10.1007/s00330-016-4623-9",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00373-016-1740-9",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00396-014-3496-1",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00415-015-7640-8",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00723-014-0630-7",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s00787-015-0674-8",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10151-014-1264-3",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10479-014-1771-7",
+   "1 usable references"
+  ],
+  [
+   "10.1007/s10518-014-9722-x",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10699-015-9414-2",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10773-014-2477-y",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10784-020-09519-y",
+   "4 usable references"
+  ],
+  [
+   "10.1007/s10815-014-0421-y",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10853-014-8796-9",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s10973-016-5987-4",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s11071-016-3221-3",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s11220-014-0103-y",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s11229-014-0648-2",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s11665-015-1389-1",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s11748-019-01160-0",
+   "3 usable references"
+  ],
+  [
+   "10.1007/s12134-015-0420-6",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s12288-015-0503-8",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s12298-016-0399-2",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s12665-014-4008-9",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s13198-014-0332-4",
+   "1 usable references"
+  ],
+  [
+   "10.1007/s40515-016-0036-0",
+   "7 usable references"
+  ],
+  [
+   "10.1007/s40797-016-0045-8",
+   "0 usable references"
+  ],
+  [
+   "10.1007/s40831-016-0109-x",
+   "0 usable references"
+  ],
+  [
+   "10.1057/palcomms.2017.78",
+   "1 usable references"
+  ],
+  [
+   "10.1057/palcomms.2017.79",
+   "0 usable references"
+  ],
+  [
+   "10.1057/palcomms.2017.80",
+   "0 usable references"
+  ],
+  [
+   "10.1057/palcomms.2017.82",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s11231-022-09345-y",
+   "2 usable references"
+  ],
+  [
+   "10.1057/s11369-017-0046-0",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41253-017-0044-7",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41260-017-0059-2",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41260-025-00426-y",
+   "9 usable references"
+  ],
+  [
+   "10.1057/s41261-017-0043-2",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41262-017-0060-6",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41262-017-0064-2",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41271-017-0089-5",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41278-017-0083-7",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41285-017-0047-0",
+   "2 usable references"
+  ],
+  [
+   "10.1057/s41285-017-0048-z",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41286-017-0033-y",
+   "2 usable references"
+  ],
+  [
+   "10.1057/s41286-018-0051-4",
+   "8 usable references"
+  ],
+  [
+   "10.1057/s41288-017-0060-5",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41289-017-0048-6",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41289-017-0050-z",
+   "1 usable references"
+  ],
+  [
+   "10.1057/s41291-017-0022-6",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41291-025-00310-y",
+   "3 usable references"
+  ],
+  [
+   "10.1057/s41307-018-0109-5",
+   "0 usable references"
+  ],
+  [
+   "10.1057/s41308-018-0063-7",
+   "8 usable references"
+  ],
+  [
+   "10.1057/s41311-025-00723-8",
+   "5 usable references"
+  ],
+  [
+   "10.1134/s0036024416020345",
+   "1 usable references"
+  ],
+  [
+   "10.1134/s0040601517090026",
+   "2 usable references"
+  ],
+  [
+   "10.1134/s0097807824603911",
+   "8 usable references"
+  ],
+  [
+   "10.1134/s0097807824606319",
+   "3 usable references"
+  ],
+  [
+   "10.1134/s0869864324010116",
+   "8 usable references"
+  ],
+  [
+   "10.1134/s1028334x23602638",
+   "3 usable references"
+  ],
+  [
+   "10.1134/s1028334x23602742",
+   "8 usable references"
+  ],
+  [
+   "10.1134/s1061934815100159",
+   "9 usable references"
+  ],
+  [
+   "10.1134/s1063783418020099",
+   "9 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4791-x",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4843-2",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4844-1",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4845-0",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4846-z",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4847-y",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4848-x",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4849-9",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4850-3",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4851-2",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4852-1",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4853-0",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4854-z",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4855-y",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4856-x",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4857-9",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4858-8",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4859-7",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4860-1",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-015-4861-0",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-017-6069-y",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-017-6077-y",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-017-6078-x",
+   "1 usable references"
+  ],
+  [
+   "10.1245/s10434-017-6084-z",
+   "0 usable references"
+  ],
+  [
+   "10.1245/s10434-019-07941-4",
+   "5 usable references"
+  ],
+  [
+   "10.1245/s10434-020-09316-6",
+   "7 usable references"
+  ],
+  [
+   "10.1245/s10434-020-09322-8",
+   "5 usable references"
+  ],
+  [
+   "10.1245/s10434-023-13926-1",
+   "3 usable references"
+  ],
+  [
+   "10.1245/s10434-024-16264-y",
+   "5 usable references"
+  ],
+  [
+   "10.1245/s10434-025-17180-5",
+   "5 usable references"
+  ],
+  [
+   "10.1365/s13291-015-0110-5",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-016-0133-6",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-016-0134-5",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-016-0135-4",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-017-0168-3",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-018-0184-y",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s13291-018-0186-9",
+   "4 usable references"
+  ],
+  [
+   "10.1365/s13291-026-00306-3",
+   "5 usable references"
+  ],
+  [
+   "10.1365/s35147-015-1277-5",
+   "1 usable references"
+  ],
+  [
+   "10.1365/s35147-015-1279-3",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35147-015-1280-x",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35147-015-1281-9",
+   "2 usable references"
+  ],
+  [
+   "10.1365/s35152-015-0794-y",
+   "1 usable references"
+  ],
+  [
+   "10.1365/s35152-015-0796-9",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35152-015-0807-x",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35152-015-0809-8",
+   "1 usable references"
+  ],
+  [
+   "10.1365/s35746-015-0198-7",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35746-015-0203-1",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35746-015-0204-0",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35746-015-0205-z",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35746-015-0206-y",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35764-019-00226-1",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35764-019-00230-5",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35764-019-00232-3",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s35764-024-00539-w",
+   "2 usable references"
+  ],
+  [
+   "10.1365/s35764-025-00575-0",
+   "1 usable references"
+  ],
+  [
+   "10.1365/s40112-015-0872-2",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-015-0873-1",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-015-0875-z",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-015-0876-y",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-016-1101-3",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-016-1102-2",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-016-1103-1",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-016-1104-0",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40112-016-1108-9",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40702-017-0328-z",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40702-017-0334-1",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40702-017-0335-0",
+   "7 usable references"
+  ],
+  [
+   "10.1365/s40702-017-0336-z",
+   "0 usable references"
+  ],
+  [
+   "10.1365/s40702-019-00578-7",
+   "7 usable references"
+  ],
+  [
+   "10.1365/s40702-022-00848-x",
+   "6 usable references"
+  ],
+  [
+   "10.1365/s40702-022-00854-z",
+   "4 usable references"
+  ],
+  [
+   "10.1365/s40702-023-00945-5",
+   "3 usable references"
+  ],
+  [
+   "10.1365/s43439-025-00164-2",
+   "6 usable references"
+  ],
+  [
+   "10.1557/adv.2018.584",
+   "3 usable references"
+  ],
+  [
+   "10.1557/adv.2018.592",
+   "7 usable references"
+  ],
+  [
+   "10.1557/adv.2018.599",
+   "8 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.345",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.350",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.351",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.355",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.356",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.357",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.358",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.361",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.362",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.363",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.366",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.367",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.370",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.373",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.374",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.375",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.376",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.377",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.378",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2016.380",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.307",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.314",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.325",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.327",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.329",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2017.346",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.287",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.321",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.327",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.332",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.333",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.340",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.341",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.351",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.353",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.362",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.364",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.368",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.369",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.370",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.371",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2018.385",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2019.111",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2019.189",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2019.194",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2019.195",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2019.198",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.117",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.119",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.123",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.135",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.137",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.138",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.139",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.140",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.141",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.143",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.144",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.145",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.147",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.150",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.152",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.155",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.156",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.158",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.159",
+   "0 usable references"
+  ],
+  [
+   "10.1557/jmr.2020.160",
+   "0 usable references"
+  ],
+  [
+   "10.1557/mrc.2017.66",
+   "9 usable references"
+  ],
+  [
+   "10.1557/s43577-021-00252-8",
+   "8 usable references"
+  ],
+  [
+   "10.1557/s43577-022-00266-w",
+   "9 usable references"
+  ],
+  [
+   "10.1557/s43577-025-00918-7",
+   "1 usable references"
+  ],
+  [
+   "10.1557/s43578-023-01251-y",
+   "4 usable references"
+  ],
+  [
+   "10.1557/s43578-024-01504-4",
+   "7 usable references"
+  ],
+  [
+   "10.1557/s43579-025-00730-z",
+   "1 usable references"
+  ],
+  [
+   "10.1617/s11527-014-0460-y",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0569-7",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0571-0",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0573-y",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0574-x",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0575-9",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0577-7",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0578-6",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0579-5",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0580-z",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0581-y",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0582-x",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0583-9",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0584-8",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0585-7",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0586-6",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0588-4",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0589-3",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-015-0591-9",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0886-5",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0889-2",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0925-2",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0945-y",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0946-x",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0947-9",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0948-8",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0952-z",
+   "3 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0953-y",
+   "4 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0956-8",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-016-0958-6",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-017-1124-5",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-017-1129-0",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-017-1132-5",
+   "1 usable references"
+  ],
+  [
+   "10.1617/s11527-017-1133-4",
+   "1 usable references"
+  ],
+  [
+   "10.1617/s11527-019-1395-0",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-020-01548-y",
+   "1 usable references"
+  ],
+  [
+   "10.1617/s11527-022-02038-z",
+   "2 usable references"
+  ],
+  [
+   "10.1617/s11527-023-02248-z",
+   "1 usable references"
+  ],
+  [
+   "10.1617/s11527-025-02604-1",
+   "4 usable references"
+  ],
+  [
+   "10.1617/s11527-025-02619-8",
+   "0 usable references"
+  ],
+  [
+   "10.1617/s11527-026-03228-9",
+   "4 usable references"
+  ],
+  [
+   "10.1631/fitee.1500306",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1500343",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1500347",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1500493",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1600004",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1600041",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1600996",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601021",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601054",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601338",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601363",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601401",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601726",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601735",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1601786",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1700418",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1800371",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1800386",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.1800571",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.2400766",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.2400799",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.2500164",
+   "0 usable references"
+  ],
+  [
+   "10.1631/fitee.dcai2015",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.a1600537",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.a1600636",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.b1600064",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.b1600075",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.b1600270",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.b1600343",
+   "0 usable references"
+  ],
+  [
+   "10.1631/jzus.b1700065",
+   "0 usable references"
+  ],
+  [
+   "10.21105/jose.00117",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00027",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00046",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00055",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00058",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00060",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00075",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00079",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00080",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00135",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00140",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00153",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00164",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00167",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00168",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00170",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00171",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00172",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00176",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00177",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00300",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00361",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00440",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00470",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00472",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00488",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00489",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00493",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00500",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00501",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00505",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00512",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00516",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00521",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00527",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00531",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00541",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00542",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00550",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.00556",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01022",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01027",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01056",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01098",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01109",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01111",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01130",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01132",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01159",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01160",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01167",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01168",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01179",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01186",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01189",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01190",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01193",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01203",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01207",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.01942",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02027",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02153",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02291",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02308",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02474",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02484",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02558",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02575",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02597",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02645",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02689",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02695",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02727",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02766",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02767",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02782",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02800",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02804",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02815",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02830",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02843",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02892",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02916",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02917",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02946",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02973",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.02989",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03060",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03065",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03094",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03095",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03114",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03127",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03168",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03210",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03247",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03272",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03283",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03285",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03297",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03594",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03780",
+   "6 usable references"
+  ],
+  [
+   "10.21105/joss.03829",
+   "5 usable references"
+  ],
+  [
+   "10.21105/joss.03849",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.03980",
+   "5 usable references"
+  ],
+  [
+   "10.21105/joss.03993",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.04014",
+   "0 usable references"
+  ],
+  [
+   "10.21105/joss.04050",
+   "9 usable references"
+  ],
+  [
+   "10.21105/joss.04062",
+   "4 usable references"
+  ],
+  [
+   "10.21105/joss.06440",
+   "4 usable references"
+  ],
+  [
+   "10.21105/joss.06638",
+   "7 usable references"
+  ],
+  [
+   "10.21105/joss.06881",
+   "7 usable references"
+  ],
+  [
+   "10.21105/joss.06964",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s0146411616080034",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s0146411616080162",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s0147687423020060",
+   "3 usable references"
+  ],
+  [
+   "10.3103/s0967091216120123",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s0967091218080132",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s1066369x15040052",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s1066369x1612001x",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120021",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120033",
+   "7 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120069",
+   "6 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120070",
+   "4 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120094",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120100",
+   "6 usable references"
+  ],
+  [
+   "10.3103/s1066369x16120112",
+   "6 usable references"
+  ],
+  [
+   "10.3103/s1066369x17090055",
+   "3 usable references"
+  ],
+  [
+   "10.3103/s1066369x17090080",
+   "5 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080017",
+   "7 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080029",
+   "7 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080030",
+   "4 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080042",
+   "4 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080054",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080066",
+   "3 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080078",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080091",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s1066369x18080108",
+   "7 usable references"
+  ],
+  [
+   "10.3103/s1066369x1808011x",
+   "9 usable references"
+  ],
+  [
+   "10.3103/s1068335616120034",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s1068364x16120085",
+   "4 usable references"
+  ],
+  [
+   "10.3103/s1068364x18080045",
+   "5 usable references"
+  ],
+  [
+   "10.3103/s1068371215040045",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s1068371218080060",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s1068371218080102",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s106837391808006x",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s1068373919120045",
+   "2 usable references"
+  ],
+  [
+   "10.3103/s1068798x18080105",
+   "3 usable references"
+  ],
+  [
+   "10.3103/s1068798x18080142",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s1068799821010104",
+   "1 usable references"
+  ],
+  [
+   "10.3103/s1068799825030158",
+   "0 usable references"
+  ],
+  [
+   "10.3103/s8756699023030123",
+   "7 usable references"
+  ],
+  [
+   "10.3758/s13414-015-1003-5",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13414-015-1039-6",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13414-015-1042-y",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13414-015-1045-8",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13414-019-01863-9",
+   "1 usable references"
+  ],
+  [
+   "10.3758/s13414-019-01893-3",
+   "8 usable references"
+  ],
+  [
+   "10.3758/s13415-015-0400-5",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13420-020-00412-x",
+   "1 usable references"
+  ],
+  [
+   "10.3758/s13420-023-00619-8",
+   "5 usable references"
+  ],
+  [
+   "10.3758/s13420-023-00620-1",
+   "2 usable references"
+  ],
+  [
+   "10.3758/s13421-015-0583-6",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13423-017-1258-z",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13423-017-1259-y",
+   "0 usable references"
+  ],
+  [
+   "10.3758/s13428-016-0774-5",
+   "0 usable references"
+  ],
+  [
+   "10.5194/acp-15-10219-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-15-10239-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-15-10251-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-15-10263-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-17-10435-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-17-10467-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-17-10477-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-17-10495-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-18-3563-2018",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-18-3589-2018",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-20-5513-2020",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-20-5527-2020",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-21-16911-2021",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/acp-22-15963-2022",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/adgeo-44-79-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/amt-8-3701-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/amt-8-3715-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/amt-8-3729-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/angeo-33-1135-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/angeo-35-1069-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/bg-12-5261-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/bg-12-5277-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/bg-14-3899-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/bg-14-3909-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/cp-11-1127-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/cp-11-1139-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/esd-12-1191-2021",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/esd-8-801-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/gh-72-377-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/gi-10-287-2021",
+   "3 usable references"
+  ],
+  [
+   "10.5194/gi-7-101-2018",
+   "1 usable references"
+  ],
+  [
+   "10.5194/gmd-8-2877-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/gmd-8-2893-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/gtes-3-51-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/hess-19-3875-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-19-3891-2015",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4363-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4379-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4403-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4419-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4433-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-21-4449-2017",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-24-2303-2020",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/hess-30-757-2026",
+   "citing journal of an excluded set"
+  ],
+  [
+   "10.5194/nhess-15-2059-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/nhess-15-2069-2015",
+   "0 usable references"
+  ],
+  [
+   "10.5194/os-13-661-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/os-13-673-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/polf-90-81-2022",
+   "5 usable references"
+  ],
+  [
+   "10.5194/tc-11-2111-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/tc-11-2117-2017",
+   "0 usable references"
+  ],
+  [
+   "10.5194/tc-9-1797-2015",
+   "0 usable references"
+  ],
+  [
+   "doi:10.1001/jama.297.3.278",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1001/jamaoncol.2017.3055",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1001/jamasurg.2019.1694",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/(sici)1097-4679(199910)55:10<1243::aid-jclp6>3.0.co;2-n",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/1097-4636(20010615)55:4<661::aid-jbm1061>3.0.co;2-f",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/1878-0261.12177",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/2013ja019510",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/2015jd024375",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/2017gl072910",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/9780470281819.ch4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/9781118659045.ch1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/9781119184096.ch6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/adfm.201705051",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/adma.200901055",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/adma.201305112",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/anie.200602866",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/app.39057",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/asi.21458",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/aur.2037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/bab.1142",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/bapi.200810058",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/bse.339",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/cam4.4031",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/cncr.24030",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/cncr.27636",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/cpa.3160400605",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/cphc.200300835",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/csr.1452",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/csr.1739",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/hbm.20376",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/hlca.202000203",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/humu.23165",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/ijc.34461",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/j.1941-9635.2018.tb01840.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/jbm.820280811",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/jbm.a.37277",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/jcc.540141112",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/jcp.28465",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/job.144",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/joc.6536",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/lary.26781",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/lt.20472",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/lt.22209",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/mas.20295",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/mas.21355",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/pi.2505",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/rcm.3112",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/smj.2131",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/smll.202304536",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/suco.201600155",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/suco.201900200",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1002/term.2095",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1006/jvbe.2001.1842",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/0-387-28273-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/1-4020-3669-8_11",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/3-540-46701-7_1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/3-7643-7343-1_9",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/5584_2014_78",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-1-4471-0123-9_54",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-030-38696-2_3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-030-66175-5_27",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-030-80519-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-531-18942-0_11",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-658-39097-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-3-662-63354-0_7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-94-007-0326-1_35",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/978-94-017-9088-8_3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/bf00277675",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/bf01077259",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/bf01086475",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/bf02639315",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00011-007-5184-9",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00018-016-2130-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00021-004-0116-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00021-004-0117-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00028-010-0087-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00126-014-0559-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00170-017-1433-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00170-018-1936-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00209-005-0824-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00254-006-0585-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00291-020-00607-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00339-004-2573-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00396-008-1975-y",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00408-006-0001-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s00415-025-13261-3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10439-016-1646-y",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10443-009-9095-5",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10462-025-11435-z",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10548-012-0274-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10549-010-1191-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10551-008-9721-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10551-016-3207-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10551-016-3213-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10611-011-9309-2",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10681-004-4750-2/metrics",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1007/s10758-022-09630-w",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10796-020-10007-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10825-020-01469-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10853-005-1208-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10853-007-2417-9",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s10936-017-9499-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11029-008-9011-3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11049-014-9260-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11071-018-4616-0",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11158-010-9112-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11172-008-0139-z",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11186-014-9221-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11187-011-9362-3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11202-009-0016-5",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11227-016-1845-1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11605-020-04765-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11665-023-07992-5/figures/10",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1007/s11709-019-0567-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s11784-016-0327-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s12541-015-0247-2",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s12599-016-0424-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s12599-020-00658-9",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s12649-013-9228-9/figures/6",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1007/s12649-020-01099-x/figures/8",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1007/s12651-015-0181-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s42114-018-0023-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1007/s43681-024-00653-w",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0005-1098(78)90050-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0008-8846(74)90007-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0008-8846(90)90117-g",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0008-8846(94)00125-i",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0009-2509(90)85008-2",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0010-0277(92)90030-l",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0022-1236(91)90136-s",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0022-5096(63)90060",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/0029-554x(73)90832-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0029-554x(81)90212-3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0168-9002(94)91265-3",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0301-0104(79)85207-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0370-2693(86)90914-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0749-596x(91)90027-h",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0749-596x(92)90007-k",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/0925-4005(91)80213-4",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/1044-0305(94)87009-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/b978-0-12-811529-9.00011-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/b978-075066256-7/50022-9",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.actbio.2007.05.009",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.actbio.2009.11.021",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.actpsy.2014.05.007",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.actpsy.2015.06.005",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.actpsy.2016.01.002",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.addma.2021.102212",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.agee.2004.01.015",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.anifeedsci.2014.10.003",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.aos.2007.05.003",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.apcatb.2010.03.028",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.bar.2017.11.005",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.biomaterials.2010.05.037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.biortech.2005.02.019",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.biortech.2006.03.029",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.biortech.2011.03.083",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.brat.2007.07.009",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.brat.2009.09.007",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.buildenv.2004.05.012",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cbpa.2006.07.024",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cbpb.2007.05.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ccell.2019.12.012",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ccr.2011.10.001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cede.2011.02.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cej.2016.11.063",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cell.2006.06.044",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.celrep.2017.02.016",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.celrep.2021.109883",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cemconcomp.2004.02.042",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cemconcomp.2015.10.016",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cemconres.2004.01.002",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cemconres.2005.11.022",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cemconres.2020.105979",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ceramint.2013.07.039",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ceramint.2015.09.048",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ceramint.2016.08.099",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ceramint.2021.04.128",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.chb.2008.08.015",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.chemosphere.2018.09.140",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cis.2008.08.011",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cis.2009.11.001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cja.2018.03.007",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cja.2020.09.030",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cjar.2020.10.002",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/j.cjar.2022.10.003",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/j.clcc.2013.12.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cognition.2008.03.010",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cognition.2010.08.018",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cognition.2012.04.005",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.compositesb.09.009",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/j.compositesb.2015.01.037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.compositesb.2019.01.015",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.compstruct.2005.09.037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.compstruct.2016.06.025",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2003.11.001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2008.07.023",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2009.12.039",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2010.09.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2011.07.032",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2013.03.011",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2013.11.077",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2014.03.009",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2016.03.060",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2016.08.053",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2017.06.053",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2017.07.215",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2017.08.121",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2019.117038",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2020.120235",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2021.123875",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2023.131918",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2023.132631",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.conbuildmat.2025.142365",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.concog.2007.04.008",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.concog.2014.04.001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.concog.2019.04.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.copbio.2013.03.009",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cpa.2016.06.005",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cpa.2019.102097",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cplett.2015.11.032",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cryogenics.2004.09.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cub.2012.02.007",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.cub.2020.08.096",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.diabet.2013.08.002",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ejphar.2011.04.055",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ejphar.2023.175718",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ejso.2018.04.018",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ejso.2023.107865",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.elecom.2006.03.021",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.energy.2020.117582",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engfracmech.2008.06.019",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engstruct.2006.05.008",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engstruct.2011.01.003",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engstruct.2011.06.014",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engstruct.2013.03.017",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.engstruct.2024.118385",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.epsl.2014.09.004",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.epsl.2019.01.054",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.gie.2014.04.042",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.heares.2022.108607",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.hpb.2022.12.009",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.icheatmasstransfer.2013.11.013",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijheatmasstransfer.2004.12.032",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijheatmasstransfer.2011.01.025",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijheatmasstransfer.2013.10.045",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijheatmasstransfer.2018.09.125",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijheatmasstransfer.2019.04.037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijhm.2005.06.001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijinfomgt.2020.102157",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.ijpe.2013.08.007",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1016/j.jcorpfin.2020.101889",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/j.jcorpfin.2023.102336",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1016/j/jastp.2006.08.06",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1023/a:1018628609742",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1023/b:jmsc.0000026932.06653.de",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1029/2004ja01078",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1029/2009015229",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1029/2011wr011098",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1029/2021wr030933",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1034/j.1600-0870.2002.201398.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0022-3514.51.6.1173",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0033-295x.108.3.624",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0096-1523.18.3.849",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0096-1523.21.1.109",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0096-1523.25.4.1097",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037//0278-7393.21.6.1595",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/0012-1649.33.4.669",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/0096-1523.33.3.716",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/a0013981",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/a0022368",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/a0027433",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/a0027867",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/h0028573",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1037/xge0000765",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/ncomms9485",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/ngeo1521",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/ngeo2999",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/nn1079",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/nnano.2016.159",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/onc.2010.416",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/s41413-023-00292-7",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/s41467-018-07280-0",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1038/srep01356",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1039/c5ta00078e",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1039/c9ta03473k",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1039/d1lc01069g",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1039/f19848002331",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1051/matecconf/201711502022",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1053/jhep.2000.9409",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1056/nejmoa041588",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1056/nejmoa1510764",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1056/nejmp1508472",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1057/9781137283023_8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1061/41142%28396%2940",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1063/1.2830005",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1063/1.556043",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1068/p140197",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1070/pu2006v049n10abeh006124",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1070/pu2008v051n04abeh006460",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.032668799",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.0407356102",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.0506654102",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.0608811103",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.0813200106",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.0909597107",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.1221764110",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1073/pnas.1222474110/suppl_file/sapp.pdf",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1073/pnas.2023123118",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1074/jbc.m112.377515",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/01690960143000254",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/01690965.2010.492642",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/01690965.2011.634179",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/02681102.2021.1893148",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/02724980443000647",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/07907184.2014.981162",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/08874417.2015.11645796",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/09540098908915642",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/09541440903211113",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/0960085x.2025.2506875",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/09658211.2019.1582677",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/09669582.2020.1788040",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/10406026.2016.1190249",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/14680629.2002.9689913",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/15332660802508430",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/1540496x.2021.1963296",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1080/16081625.2019.1620790",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1080/16081625.2021.1957001",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1080/17470218.2013.858170",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/19368623.2018.1493711",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/19648189.2015.1018448",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/20430795.2015.1118917",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/20445911.2012.675321",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1080/21697221.2022.2150477",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1090/pspum/007/0154092",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1091/mbc.10.3.785",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/acprof:oso/9780195367638.001.0001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/cjip/poac001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/femsre/fux039",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/genetics/77.1.55",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/isq/sqab011",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/jhered/esp106",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/jn/130.9.2285",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/mnras/stt2389",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/mnras/stv2477",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/mnras/stz2816",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1093/nar/gkl1089",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1097/wnr.0b013e3283308d57",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1098/rsbl.2012.0517",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1098/rsif.2018.0674",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1098/rstb.2016.0031",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1098/rstb.2020.0182",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1099/00207713-40-3-236",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrev.101.1012",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrev.108.783",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrevb.27.5098",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrevb.96.125438",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrevc.15.705",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrevc.7.2032",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1103/physrevc.72.034611",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1108/ara-12-2020-0268",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1108/ebr-09-2015-0104",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1108/ejmbe-12-2017-0068",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1108/jpmd-09-2015-0037",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1109/tdmr.2013.22965249",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1109/tmech.2019.2906859",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1109/tnse.2018.2877597",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1109/tvcg.2018.2832633",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/1467-8551.t01-1-00156",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/1467-8721.00090",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/brv.12715",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/cdev.12165",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/desc.12166",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/isj.12516",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1365-246x.1992.tb00085.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1365-2621.2005.tb07190",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1111/j.1469-8986.2004.00174",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1111/j.1477-2574.2009.00121.x.pmid:20495644;pmcid:pmc2814403",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1111/j.1550-7408.1975.tb05871.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1551-6709.2010.01114.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1749-6632.1995.tb38132.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1749-6632.2003.tb03220.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1749-6632.2010.05874.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1751-9020.2008.00183.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/j.1835-2561.2002.tb00202.x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1111/jgs.14324",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1115/1.2819282",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1134/s1028334x20090056/tables/5",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1134/s1028334x22070030/figures/5",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1134/s1028334x22700362/tables/2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1137/060659053",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1146/annurev.physchem.54.011002.1-03759",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1146/annurev.psych.54.10161.145041",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1152/physrev.1998.78.3.783",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1158/1078-0432.ccr-11-0641",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1159/000223945",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1162/0898929052879987",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1162/1054746041944803",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1162/jocn",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1162/jocn_a_00011",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1167/19.6.6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1172/jci65871.566",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1175/1520-0426(1999)0162.0.co;2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1175/1520-0426(2002)0192.0.co;2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1175/1520-0450(1966)0052.0.co;2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1177/0022034516648939",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0047287516643411",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0149206310388419",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0162243907303600",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0263775815598107",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0301006616684236",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/0361198119849",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1177/0967010615574766",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/1354066119850249",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/1362361311415876",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/1362361316687988",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/14614448211020752",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1177/147323001204000239",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1182/blood-2008-01-132837",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1186/gb-2001-3-1-reviews3001",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1186/s40168-016-0154-5",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1186/s40562-018-0130-y/figures/6",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1200/jco.2006.07.4062",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1200/jgo.18.90500",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1207/s1532690xci1703_1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.13155/33951",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.13155/39459",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.13365/j.jirm.2017.03.045",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.13688/j.cnki.chr.2020.19529",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.13723/j.yxysh.2023.03.004",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.14006/j.jzjgxb.2013.03.001",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.14132/j.2095-7963.2022.04.003",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.14670/hh-18-045",
+   "no open registry record (mEDRA)"
+  ],
+  [
+   "doi:10.14720//aas.2014.103.2.16",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1520/c0821-14.2",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.15243/jdmlm.2021.082.2585",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.15488/12130",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.1557/s43579-021-00121-0",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1617/s11527-014-0323-6",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1631/jzus.b1700346",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.16690/j.cnki.1007-9203.2024.18.040",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.1680/geot.2007.00129",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.17076/geo1690",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.17169/fqs-20.3.3343",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.17812/blj.2016.4322",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.18420/informatik2021-118",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.18420/oid2022_02",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.18632/oncotarget.343",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1890/070151",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.1917/s11527-017-1060-4",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.19660/j.issn.1671-0592.2022.12.08",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.19921/j.cnki.1009-2994.2024-10-0106-036",
+   "no open registry record (CNKI)"
+  ],
+  [
+   "doi:10.21046/2070-7401-2020-17-6-139-144",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2119/molmed.2009.00128",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2136/sssaj1999.6351055x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2148/benv.39.1.31",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2166/wst.2017.419",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2174/157016212799937218",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2204/iodp.pr.347.2014",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2204/iodp.sp.347.2012",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2298/psi1401005b",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1251126",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1251181",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1251511",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1251854",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1252054",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/1556394",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2307/412519",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2308/acch-52072",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.2308/accr-51539",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.24251/hicss.2018.631",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2495/str110401",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2514/2.5875",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.2775/296379",
+   "no open registry record (OP)"
+  ],
+  [
+   "doi:10.29007/3q4s",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.30844/i4sd.24.2.40",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3103/s1055134412040050",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3103/s1063457612040090",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3103/s1067821214060248",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.31044/1684-2499-2019-8-0-9-15",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.31219/osf.io/5v6nm",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.31234/osf.io/7pga2",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3133/cir1182",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3133/ofr20191096",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3141/1561-02",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.31557/apjcp.2021.22.6.1949",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3168/jds.s0022-0302(05)73126-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3189/002214308784409161",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3189/172756402781817752",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3189/s002214300001159x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3334/ornldaac/1247",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.3334/ornldaac/1736",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.3334/ornldaac/1850",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.3367/ufne.0182.201204f.0442",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3367/ufnr.0102.197011a.0345",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3389/conf.fnhum.2015.217.00169",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3389/fgene.2019.01278",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3389/fimmu.2020.01022",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/app14135746",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/cancers11121856",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/coatings9060369",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/cryst11091135",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/cryst9080393",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/eng5020041",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/ijms19020528",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/jemr18030017",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/ma12081266",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su11041093",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su12051786",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su13073828",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su132011172",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su132111975",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3390/su14084850",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.35940/ijrte.a1165.059120",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/app.71.6.1207",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/app.72.5.1218",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03193850",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03194059",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03195410",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03195840",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03196329",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03196788",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03199567",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03202431",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/bf03210528",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/mc.36.7.1103",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.3758/pbr.17.6821",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.3758/s13414-014-0769-1",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/s13421-013-0313-x",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/s13421-014-0455-5",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/s13423-017-1322-8",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3758/s13428-017-0863-0",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.3760/cma.j.issn.1001-0939.2020.03.013",
+   "no open registry record (ISTIC)"
+  ],
+  [
+   "doi:10.3785/j.issn.1008-9292.2020.02.02",
+   "no open registry record (ISTIC)"
+  ],
+  [
+   "doi:10.3969/j.issn.1001-5884.2022.03.007",
+   "no open registry record (ISTIC)"
+  ],
+  [
+   "doi:10.3969/j.issn.1674-9316.2024.13.018",
+   "no open registry record (ISTIC)"
+  ],
+  [
+   "doi:10.4319/lo.2001.46.3.0730",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.4324/9780203726532",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.4324/9780203968727",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.4416/jcst2017-00038",
+   "no open registry record (mEDRA)"
+  ],
+  [
+   "doi:10.48550/arxiv.1910.06403",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.48550/arxiv.2303.00366",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.5006/1.3294394",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5065/d6rr1w7m",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "doi:10.5067/aqua/modis/l3m/kd490/2018",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.5194/acp-16-8479-2016",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5194/acp-18-12683-2018",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5194/gmd-15-5021-2022",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5194/gmd-18-4601-2025",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5194/gmd-5-709-2012",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5334/joc.18",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5465/amr.1989.4279003",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5465/amr.1999.1893928",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5465/amr.2006.20208695",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5636/jgg.5.109",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5755/j02.ms.35298",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5937/gp24-23011",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.5964/jnc.v5i3.197",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.6019/pxd016225",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.6028/nist.sp.800-63-4.ipd",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.64898/2026.06.12.731853",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "doi:10.7527/s1000-6893.2022.27411",
+   "no open registry record (ISTIC)"
+  ],
+  [
+   "doi:10.7554/elife.38293",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2018-09-17,until-pub-date:2018-10-17,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1007,type:journal-article,from-pub-date:2026-09-16,until-pub-date:2026-10-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1057,type:journal-article,from-pub-date:2019-08-26,until-pub-date:2019-09-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2019-10-19,until-pub-date:2019-11-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1134,type:journal-article,from-pub-date:2026-06-01,until-pub-date:2026-07-01,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1245,type:journal-article,from-pub-date:2026-08-17,until-pub-date:2026-09-16,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.1631,type:journal-article,from-pub-date:2024-07-04,until-pub-date:2024-08-03,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.3103,type:journal-article,from-pub-date:2026-02-16,until-pub-date:2026-03-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2016-04-18,until-pub-date:2016-05-18,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ],
+  [
+   "https://api.crossref.org/works?filter=prefix:10.5194,type:journal-article,from-pub-date:2019-06-25,until-pub-date:2019-07-25,has-references:true&rows=20&sort=published&order=asc&select=DOI,container-title,ISSN,type,reference,issued",
+   "query failed: offline"
+  ]
+ ],
+ "test_counts": {
+  "doi_printed": 597,
+  "doi_stripped": 1083,
+  "domain.biomed": 310,
+  "domain.cs": 224,
+  "domain.humanities": 260,
+  "domain.multi": 465,
+  "domain.physics": 907,
+  "journals": 57,
+  "lists": 75,
+  "publisher.allerton": 155,
+  "publisher.copernicus": 320,
+  "publisher.fitee": 202,
+  "publisher.joss": 22,
+  "publisher.mrs": 214,
+  "publisher.palgrave": 260,
+  "publisher.pleiades": 218,
+  "publisher.psychonomic": 257,
+  "publisher.rilem": 78,
+  "publisher.springer": 220,
+  "publisher.springer-aso": 53,
+  "publisher.springer-fachmedien": 167,
+  "references": 2166
+ }
+}

@@ -1,0 +1,123 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bertsimas and McCord(2018)]{bertsimas2018xx5i}
+D.~Bertsimas and C.~McCord.
+\newblock Optimization over continuous and multi-dimensional decisions with observational data.
+\newblock In \emph{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pages 2966--2974, 2018.
+
+\bibitem[Bonnin(2026)]{bonnin2026it32}
+Louise Bonnin.
+\newblock {\guillemotleft} l{\textquoteright}usine {\`a} r{\^e}ves {\guillemotright}. production et r{\'e}ceptions du schlager en {RDA} (1949-1989).
+\newblock \emph{Revue d{\textquoteright}Allemagne et des pays de langue allemande}, 58\penalty0 (2):\penalty0 297--310, 2026.
+\newblock \doi{10.4000/17aq3}.
+
+\bibitem[Cai et~al.(2022)Cai, Mansimov, Lai, Su, Shu, and Zhang]{cai2022ntuo}
+D.~Cai, E.~Mansimov, Y.-A. Lai, Y.~Su, L.~Shu, and Y.~Zhang.
+\newblock Measuring and reducing model update regression in structured prediction for {NLP}.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Caragiannis et~al.(2016)Caragiannis, Procaccia, and Shah]{caragiannis20164eaz}
+I.~Caragiannis, A.~D. Procaccia, and N.~Shah.
+\newblock Truthful univariate estimators.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 127--135, 2016.
+
+\bibitem[Crisafulli et~al.(2019)Crisafulli, Caminiti, Chiera, Arasi, Salzano, Panasiti, Barbalace, and Pajno]{crisafulli2019oqdw}
+G.~Crisafulli, L.~Caminiti, F.~Chiera, S.~Arasi, G.~Salzano, I.~Panasiti, A.~Barbalace, and G.~B. Pajno.
+\newblock Omalizumab in children with severe allergic disease: a case series.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 13, 2019.
+\newblock \doi{10.1186/s13052-019-0602-5}.
+
+\bibitem[Engstrom et~al.(2019)Engstrom, Tran, Tsipras, Schmidt, and Madry]{engstrom2019qfw4}
+L.~Engstrom, B.~Tran, D.~Tsipras, L.~Schmidt, and A.~Madry.
+\newblock Exploring the landscape of spatial robustness.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June 2019, Long Beach, California, USA}, pages 1802--1811, 2019.
+
+\bibitem[Faivre-Moskalenko et~al.(2014)Faivre-Moskalenko, Bernaud, Thomas, Tartour, Beck, Iazykov, Danial, Lourdin, Muriaux, and Castelnovo]{faivremoskalenko2014bmex}
+C.~Faivre-Moskalenko, J.~Bernaud, A.~Thomas, K.~Tartour, Y.~Beck, M.~Iazykov, J.~Danial, M.~Lourdin, D.~Muriaux, and M.~Castelnovo.
+\newblock {RNA} control of {HIV}-1 particle size polydispersity.
+\newblock \emph{PLoS ONE}, 9\penalty0 (1):\penalty0 e83874, 2014.
+\newblock \doi{10.1371/journal.pone.0083874}.
+
+\bibitem[Garc{\'\i}a and Mujica(2019)]{garcia2019reop}
+P.~Garc{\'\i}a and R.~Mujica.
+\newblock A local approach for information transfer.
+\newblock \emph{Communications in Nonlinear Science and Numerical Simulation}, 70:\penalty0 326--333, 2019.
+\newblock \doi{10.1016/j.cnsns.2018.11.007}.
+
+\bibitem[Heuer et~al.(2018)Heuer, Vaucher, Haag, and Reiher]{heuer201854qb}
+M.~A. Heuer, A.~C. Vaucher, M.~P. Haag, and M.~Reiher.
+\newblock Integrated reaction path processing from sampled structure sequences.
+\newblock \emph{Journal of Chemical Theory and Computation}, 14\penalty0 (4):\penalty0 2052--2062, 2018.
+\newblock \doi{10.1021/acs.jctc.8b00019}.
+
+\bibitem[Holick(2010)]{holick2010dmrs}
+M.~F. Holick.
+\newblock The d-lemma: To screen or not to screen for 25-hydroxyvitamin d concentrations.
+\newblock \emph{Clinical Chemistry}, 56\penalty0 (5):\penalty0 729--731, 2010.
+\newblock \doi{10.1373/clinchem.2009.139253}.
+
+\bibitem[Hozman and Tich{\'y}(2018)]{hozman2018nzcp}
+J.~Hozman and T.~Tich{\'y}.
+\newblock {DG} framework for pricing european options under one-factor stochastic volatility models.
+\newblock \emph{Journal of Computational and Applied Mathematics}, 344:\penalty0 585--600, 2018.
+\newblock \doi{10.1016/j.cam.2018.05.064}.
+
+\bibitem[MacLeod et~al.(2016)MacLeod, Greff, Knoppert, Ito, and Rieder]{macleod2016uyzl}
+S.~MacLeod, M.~Greff, D.~Knoppert, S.~Ito, and M.~Rieder.
+\newblock An international asset map of clinicians, educators, and researchers pursuing better medicine use in children: Initial findings.
+\newblock \emph{Clinical Pharmacology \& Therapeutics}, 101\penalty0 (2):\penalty0 274--280, 2016.
+\newblock \doi{10.1002/cpt.460}.
+
+\bibitem[Moffat(2015)]{moffat2015gocs}
+J.~W. Moffat.
+\newblock Modified gravity black holes and their observable shadows.
+\newblock \emph{The European Physical Journal C}, 75\penalty0 (3):\penalty0 130, 2015.
+\newblock \doi{10.1140/epjc/s10052-015-3352-6}.
+
+\bibitem[Noelliste(2019)]{noelliste2019xw27}
+E.~Noelliste.
+\newblock Bavarian german r-flapping: Evidence for a dialect-specific sonority hierarchy.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.789}.
+
+\bibitem[Schweickert et~al.(2009)Schweickert, Pohlman, Pohlman, Nigos, Pawlik, Esbrook, Spears, Miller, Franczyk, Deprizio, et~al.]{schweickert2009642i}
+W.~D. Schweickert, M.~C. Pohlman, A.~S. Pohlman, C.~Nigos, A.~J. Pawlik, C.~L. Esbrook, L.~Spears, M.~Miller, M.~Franczyk, D.~Deprizio, et~al.
+\newblock Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial.
+\newblock \emph{The Lancet}, 373\penalty0 (9678):\penalty0 1874--1882, 2009.
+\newblock \doi{10.1016/s0140-6736(09)60658-9}.
+
+\bibitem[Steinberg et~al.(2017)Steinberg, Harmer, Schuster, and Kilaru]{steinberg20175w6c}
+G.~Steinberg, N.~J. Harmer, M.~Schuster, and S.~Kilaru.
+\newblock Woronin body-based sealing of septal pores.
+\newblock \emph{Fungal Genetics and Biology}, 109:\penalty0 53--55, 2017.
+\newblock \doi{10.1016/j.fgb.2017.10.006}.
+
+\bibitem[Syrbe(1984)]{syrbe1984ub7i}
+M.~Syrbe.
+\newblock Zuverl{\"a}ssigkeit von realzeitsystemen: Fehlermanagement.
+\newblock \emph{Inform. Spektrum}, 7\penalty0 (2):\penalty0 94--101, 1984.
+
+\bibitem[Urayama et~al.(2014)Urayama, Katoh, Fukuhara, Arie, Moriyama, and Teraoka]{urayama2014cois}
+S.-i. Urayama, Y.~Katoh, T.~Fukuhara, T.~Arie, H.~Moriyama, and T.~Teraoka.
+\newblock Rapid detection of magnaporthe oryzae chrysovirus 1-a from fungal colonies on agar plates and lesions of rice blast.
+\newblock \emph{Journal of General Plant Pathology}, 81\penalty0 (2):\penalty0 97--102, 2014.
+\newblock \doi{10.1007/s10327-014-0567-6}.
+
+\bibitem[Wang et~al.(2008)Wang, Chen, Yang, and Tang]{wang2008tqq5}
+C.-H. Wang, S.-J. Chen, L.-Y. Yang, and R.-B. Tang.
+\newblock Neonatal adrenal hemorrhage presenting as a multiloculated cystic mass.
+\newblock \emph{Journal of the Chinese Medical Association}, 71\penalty0 (9):\penalty0 481--484, 2008.
+\newblock \doi{10.1016/s1726-4901(08)70153-9}.
+
+\bibitem[Wills et~al.(2016)Wills, Iacocca, and Hoefer]{wills2016lwmi}
+P.~Wills, E.~Iacocca, and M.~A. Hoefer.
+\newblock Deterministic drift instability and stochastic thermal perturbations of magnetic dissipative droplet solitons.
+\newblock \emph{Physical Review B}, 93\penalty0 (14):\penalty0 144408, 2016.
+\newblock \doi{10.1103/physrevb.93.144408}.
+
+\end{thebibliography}

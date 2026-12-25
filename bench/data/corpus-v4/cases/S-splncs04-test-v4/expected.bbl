@@ -1,0 +1,51 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{bailey2018ykjp}
+Bailey, C., de~Lemos, R.: Evaluating self-adaptive authorisation infrastructures through gamification. In: 2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN). pp. 502--513. IEEE (2018). \doi{10.1109/dsn.2018.00058}
+
+\bibitem{birmpas2020xut5}
+Birmpas, G., Gan, J., Hollender, A., Coss{\'\i}o, F.J.M., Rajgopal, N., Voudouris, A.A.: Optimally deceiving a learning leader in stackelberg games. In: Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual (2020)
+
+\bibitem{engstrom2019ntyt}
+Engstrom, L., Tran, B., Tsipras, D., Schmidt, L., Madry, A.: Exploring the landscape of spatial robustness. In: Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June 2019, Long Beach, California, USA. pp. 1802--1811 (2019)
+
+\bibitem{fagin19866bf5}
+Fagin, R., Kuper, G.M., Ullman, J.D., Vardi, M.Y.: Updating logical databases. Adv. Comput. Res.  \textbf{3},  1--18 (1986)
+
+\bibitem{galangarcia2015kn5h}
+Gal{\'a}n-Garc{\'I}a, P., Puerta, J.G.D.L., G{\'o}mez, C.L., Santos, I., Bringas, P.G.: Supervised machine learning for the detection of troll profiles in twitter social network: application to a real case of cyberbullying. Logic Journal of IGPL p. jzv048 (2015). \doi{10.1093/jigpal/jzv048}
+
+\bibitem{hundsdorfer2009n662}
+Hundsdorfer, W., Mozartova, A., Spijker, M.N.: Stepsize conditions for boundedness in numerical initial value problems. SIAM Journal on Numerical Analysis  \textbf{47}(5),  3797--3819 (2009). \doi{10.1137/090745842}
+
+\bibitem{lee2013qgwf}
+Lee, H., Nakao, A.: User-assisted in-network caching in information-centric networking. Computer Networks  \textbf{57}(16),  3142--3153 (2013). \doi{10.1016/j.comnet.2013.07.008}
+
+\bibitem{moura20265swm}
+Moura, F., Canarinos, A.K., Cruz, L.G.d., Tonus, L.: Palavras dos editores convidados: Luto e hist{\'o}ria na cultura brasileira - da redemocratiza{\c{c}}{\~a}o aos nossos dias. Alea: Estudos Neolatinos  \textbf{28}(2) (2026). \doi{10.1590/1517-106x/2026e75335}
+
+\bibitem{provata2026qofs}
+Provata, D.: Politique culturelle et enseignement extrascolaire du {FLE} en gr{\`e}ce pendant l{\textquoteright}entre-deux-guerres. Documents pour l'histoire du fran{\c{c}}ais langue {\'e}trang{\`e}re ou seconde  \textbf{72} (2026). \doi{10.4000/17b6h}
+
+\bibitem{royce198973mg}
+Royce, B.: Database design for information retrieval. JASIS  \textbf{40}(5), ~361 (1989)
+
+\bibitem{scharf2016li2e}
+Scharf, B., Matos-Abiague, A., Han, J.E., Hankiewicz, E.M., {\v{Z}}uti{\'c}, I.: Tunneling planar hall effect in topological insulators: Spin valves and amplifiers. Physical Review Letters  \textbf{117}(16),  166806 (2016). \doi{10.1103/physrevlett.117.166806}
+
+\bibitem{speiser1967ks2o}
+Speiser, A.P.: {IFIP} - its structure and its aims. Aust. Comput. J.  \textbf{1}(1),  54--56 (1967)
+
+\bibitem{taguchi2016mftq}
+Taguchi, K., Imaeda, T., Sato, M., Tanaka, Y.: Photovoltaic chiral magnetic effect in weyl semimetals. Physical Review B  \textbf{93}(20),  201202 (2016). \doi{10.1103/physrevb.93.201202}
+
+\bibitem{wang201432y6}
+Wang, H., Huang, J.: Hybrid renewable energy investment in microgrid. In: 2014 IEEE International Conference on Smart Grid Communications (SmartGridComm). pp. 602--607. IEEE (2014). \doi{10.1109/smartgridcomm.2014.7007713}
+
+\bibitem{wyner1979imhg}
+Wyner, A.: An analog scrambling scheme which does not expand bandwidth, part {II}: Continuous time. IEEE Transactions on Information Theory  \textbf{25}(4),  415--425 (1979). \doi{10.1109/tit.1979.1056071}
+
+\end{thebibliography}

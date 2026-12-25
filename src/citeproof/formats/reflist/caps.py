@@ -95,6 +95,8 @@ from typing import Final
 
 from citeproof.core.refparse.authors import ParsedField, ParsedReference, make_uncertainty
 from citeproof.formats.reflist.caps_author_year import author_year_checks
+from citeproof.formats.reflist.caps_authors import author_list_checks
+from citeproof.formats.reflist.caps_fields import field_boundary_checks
 from citeproof.formats.reflist.numeric_caps import numeric_caps
 from citeproof.model.enums import Confidence
 from citeproof.model.fields import Uncertainty
@@ -105,6 +107,7 @@ CAP_REASONS: Final[tuple[str, ...]] = (
     "author_grammar_ambiguous",
     "author_list_shape_irregular",
     "corporate_author_suspected",
+    "field_boundary_ambiguous",
     "glued_label",
     "name_form_differs",
     "nested_quotes",
@@ -694,10 +697,20 @@ def _after_title(p: ParsedReference) -> ParsedField | None:
     return None
 
 
+#: A unit symbol after a number, then a full stop and a capitalised word (``at 45 °C. Review``,
+#: ``300 K. Journal``): the end of a sentence, not an initial (``fields.unit_stop@1``).
+_UNIT_STOP_RE: Final = re.compile(r"(?:[0-9]\s?|°\s?)([A-Z])\.\s+(?=[A-Z])")
+#: A part numeral after a comma, then a full stop and a capitalised word (``Old Norse, I.
+#: Population ...``): the title ends at the numeral (``fields.unit_stop@1``).
+_COMMA_NUMERAL_STOP_RE: Final = re.compile(r",\s+((?:X{0,3}(?:IX|IV|V?I{1,3}|V)))\.\s+(?=[A-Z][a-z])")
+
+
 def _sentence_breaks(text: str, *, venue: bool = False) -> list[int]:
     """Offsets of the full stops in ``text`` that end a sentence: not after an initial, a
     one-letter word or a common abbreviation, and in a venue (``venue``) not after a short
-    capitalised word either (``Eur. Phys. J.``)."""
+    capitalised word either (``Eur. Phys. J.``). A unit symbol after a number (``45 °C.``) and,
+    in a title, a part numeral after a comma (``Norse, I.``) do end a sentence when a
+    capitalised word follows."""
     out: list[int] = []
     for m in _SENTENCE_RE.finditer(text):
         word = m.group(1)
@@ -715,7 +728,11 @@ def _sentence_breaks(text: str, *, venue: bool = False) -> list[int]:
         ):
             continue  # "J. Inf. Process. Cybern": one abbreviated name, longer words in it
         out.append(m.end(1))
-    return out
+    for m in _UNIT_STOP_RE.finditer(text):
+        out.append(m.end(1))
+    if not venue:
+        out.extend(m.end(1) for m in _COMMA_NUMERAL_STOP_RE.finditer(text))
+    return sorted(set(out))
 
 
 def _has_numbers(p: ParsedReference) -> bool:
@@ -770,6 +787,12 @@ def _gap_words(p: ParsedReference, text: str, f: ParsedField) -> int:
 #: A part number that ends a title after a full stop (``Flows. Part I``, ``Part 2``): read by a
 #: numbered grammar as part of the title (``numeric.plain_letter_stop@1``).
 _PART_TAIL_RE: Final = re.compile(r"\.\s+Part\s+(?:[IVXLC]{1,6}|[0-9]{1,3}|[A-Z])$")
+_COMMA_CAPITAL_RE: Final = re.compile(r",\s+[A-Z]")
+#: A part number that ends a title in any grammar (``Models. I``, ``Lattices. Part II``): the
+#: reader keeps it in the title (``title.part_numeral@1``); the sentence before it is the title's.
+_ANY_PART_TAIL_RE: Final = re.compile(
+    r"\.\s+(?:(?:Part|Pt\.)\s+(?:[IVXL]{1,6}|[0-9]{1,3})|(?P<num>X{0,3}(?:IX|IV|V?I{0,3})))$"
+)
 
 
 def _title_contains_venue(p: ParsedReference, text: str, title: str) -> bool:
@@ -777,6 +800,14 @@ def _title_contains_venue(p: ParsedReference, text: str, title: str) -> bool:
         return True
     body = title.rstrip(".")
     if p.family == "numeric" and (m := _PART_TAIL_RE.search(body)) is not None:
+        body = body[: m.start()]
+    elif (
+        (m := _ANY_PART_TAIL_RE.search(body)) is not None
+        and (m.group("num") is None or m.group("num"))
+        and not any(_COMMA_CAPITAL_RE.search(_value(p, n)) for n in ("journal", "booktitle"))
+    ):
+        # a container with a comma and a capital inside ("Regionalisation and Disaggregation,
+        # J. Hydrol") may hold the subtitle that follows the part number
         body = body[: m.start()]
     return not _quoted_title(p, text) and bool(_sentence_breaks(body))
 
@@ -834,6 +865,29 @@ def _authors_irregular(p: ParsedReference, text: str) -> bool:
     return False
 
 
+#: A name printed as two capitalised words, neither an initial (``Zhang Wei``, ``Dimitriou Brigitta``).
+_TWO_WORD_NAME_RE: Final = re.compile(
+    r"[^\W\d_](?:['’]?[^\W\d_])+(?:-[^\W\d_]+)?\s[^\W\d_](?:['’]?[^\W\d_])+(?:-[^\W\d_]+)?"
+)
+
+
+def _name_order_unknown(p: ParsedReference, text: str, *, style_contested: bool) -> bool:
+    """Every name is printed as two whole words with no comma inside it and no initial, and
+    names are joined by commas only (no ``and``), as East Asian lists print family names
+    first (``Zhang Wei, Li Na``): the order of family and given name is not shown by the
+    text. Styles that print given names first join the last two names with ``and``; a single
+    such name is in doubt only when the list's style was not detected with certainty."""
+    if p.authors is None or not p.authors.rule_id.endswith("direct@1"):
+        return False
+    printed = _author_text(p, text).strip().rstrip(".")
+    if not printed or re.search(r"\b(?:and|und|et|y)\b|&", printed):
+        return False
+    names = [n.strip() for n in printed.split(",")]
+    if not all(_TWO_WORD_NAME_RE.fullmatch(n) is not None and n[:1].isupper() for n in names):
+        return False
+    return len(names) >= 2 or style_contested
+
+
 def _corporate(p: ParsedReference) -> bool:
     if p.authors is None:
         return False
@@ -859,10 +913,23 @@ def _quoted_name_in_authors(p: ParsedReference, text: str) -> bool:
     return False
 
 
+def _read_from_quotes(p: ParsedReference, text: str) -> bool:
+    """The title was read from between quotation marks, double or single."""
+    f = p.field("title")
+    return _quoted_title(p, text) or (f is not None and f.rule_id.endswith("title_quoted@1"))
+
+
 def _nested_quotes(title: str) -> bool:
     """An unbalanced double quotation mark inside the title: an inner quotation whose end
-    was taken for the end of the title, or the reverse."""
+    was taken for the end of the title, or the reverse. (A title read from between quotation
+    marks that still opens with one, ``'Reading Proust: 'Swann' and ...``, kept the outer mark
+    of a title whose inner quotation uses the same marks: ``caps.quote_left@1`` in
+    :func:`find_caps`.)"""
     return sum(title.count(q) for q in _QUOTES) % 2 == 1
+
+
+#: Quotation marks a title value read from between quotation marks should not start with.
+_LEADING_QUOTES: Final = frozenset("'\"‘’“”«»„‚")
 
 
 _M = Confidence.MEDIUM
@@ -875,6 +942,7 @@ def find_caps(
     *,
     split_reasons: Iterable[str] = (),
     style_weak: bool = False,
+    style_contested: bool = False,
 ) -> tuple[Cap, ...]:
     """The caps that apply to ``parsed``, read from ``text`` (module docstring)."""
     caps: list[Cap] = []
@@ -889,7 +957,7 @@ def find_caps(
             caps.append(Cap("title_internal_abbreviation", {"title": _M}))
         if _title_tail(parsed, text, title):
             caps.append(Cap("title_tail_ambiguous", {"title": _M}))
-        if _nested_quotes(title):
+        if _nested_quotes(title) or (title[:1] in _LEADING_QUOTES and _read_from_quotes(parsed, text)):
             caps.append(Cap("nested_quotes", {"title": _M}))
     if _numbers_inside_title(text, title):
         caps.append(Cap("numbers_inside_title", dict.fromkeys(_NUMBER_FIELDS, _M)))
@@ -948,6 +1016,10 @@ def find_caps(
     if title and _DOCUMENT_TYPE_MARK_RE.search(title) is not None:
         # ``caps.document_type_mark@1``: ``Lin Hao, Oru Danny. Title[J]. Journal, 2020``
         caps.append(Cap("author_grammar_ambiguous", {"title": _M, **names}))
+    if _name_order_unknown(parsed, text, style_contested=style_contested):
+        # ``caps.name_order_unknown@1``: ``Zhang Wei, Li Na. 2019.``: family-first or
+        # given-first cannot be told
+        caps.append(Cap("author_grammar_ambiguous", dict(names)))
     if _corporate(parsed):
         caps.append(Cap("corporate_author_suspected", names))
     if style_weak:
@@ -961,9 +1033,15 @@ def find_caps(
     seen = {c.reason for c in caps}
     # self-consistency checks of a reference read with a numbered grammar (:mod:`.numeric_caps`)
     # or with an author-year one (:mod:`.caps_author_year`); each returns nothing for the other
-    # family. One cap per reason code: a repeated reason joins the existing cap's fields, and a
+    # family. The author-list checks (:mod:`.caps_authors`) apply to every grammar. One cap
+    # per reason code: a repeated reason joins the existing cap's fields, and a
     # field named by both keeps the lower of the two limits (a cap never raises a confidence).
-    extra = [*numeric_caps(parsed, text), *author_year_checks(parsed, text, split_reasons)]
+    extra = [
+        *numeric_caps(parsed, text),
+        *author_year_checks(parsed, text, split_reasons),
+        *author_list_checks(parsed, text),
+        *field_boundary_checks(parsed, text),
+    ]
     for reason, fields in extra:
         if reason in seen:
             caps = [
@@ -1039,7 +1117,10 @@ def cap_reference(
     *,
     split_reasons: Iterable[str] = (),
     style_weak: bool = False,
+    style_contested: bool = False,
 ) -> tuple[ParsedReference, tuple[str, ...]]:
     """:func:`find_caps` then :func:`apply_caps`; also the reason codes of the caps applied."""
-    caps = find_caps(parsed, text, split_reasons=split_reasons, style_weak=style_weak)
+    caps = find_caps(
+        parsed, text, split_reasons=split_reasons, style_weak=style_weak, style_contested=style_contested
+    )
     return apply_caps(parsed, caps), tuple(sorted({c.reason for c in caps}))

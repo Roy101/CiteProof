@@ -1,0 +1,235 @@
+\begin{thebibliography}{42}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bailey and de~Lemos(2018)]{bailey2018g3ge}
+Christopher Bailey and Rogerio de~Lemos.
+\newblock Evaluating self-adaptive authorisation infrastructures through gamification.
+\newblock In \emph{2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)}, pages 502--513. IEEE, 2018.
+\newblock \doi{10.1109/dsn.2018.40058}.
+
+\bibitem[Bhatia et~al.(2018)Bhatia, Pacchiano, Flammarion, Bartlett, and Jordan]{bhatia2018dzcj}
+Kush Bhatia, Aldo Pacchiano, Nicolas Flammarion, Peter~L. Bartlett, and Michael~I. Jordan.
+\newblock Gen-oja: Simple \& efficient algorithm for streaming generalized eigenvector computation.
+\newblock In \emph{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pages 7016--7025, 2018.
+
+\bibitem[Bilokopytov(2019)]{bilokopytov2019fia3}
+Eugene Bilokopytov.
+\newblock Which multiplication operators are surjective isometries, 2019.
+
+\bibitem[Bove et~al.(2013)Bove, Dreyfus, Torre, and Pick]{bove2013gljz}
+L.~E. Bove, C.~Dreyfus, R.~Torre, and R.~M. Pick.
+\newblock Debye relaxation and 250 k anomaly in glass forming monohydroxy alcohols.
+\newblock \emph{The Journal of Chemical Physics}, 138\penalty0 (9):\penalty0 094505, 2013.
+
+\bibitem[Cai et~al.(2022)Cai, Mansimov, Lai, Su, Shu, and Zhang]{cai2022ovll}
+Deng Cai, Elman Mansimov, Yi-An Lai, Yixuan Su, Lei Shu, and Yi~Zhang.
+\newblock Measuring and reducing model update regression in structured prediction for {NLP}, 2022.
+
+\bibitem[Caldwell(2015)]{caldwell2015mthn}
+Megan~Elizabeth Caldwell.
+\newblock \emph{Northern Coast Salish Marine Resource Management}.
+\newblock PhD thesis, University of Alberta Library, 2015.
+
+\bibitem[Chabot(2019)]{chabot2019sghy}
+Alex Chabot.
+\newblock What{\textquoteright}s wrong with being a rhotic?
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.615}.
+
+\bibitem[Collaboration(2019)]{collaboration2019mglj}
+ALICE Collaboration.
+\newblock One-dimensional charged kaon femtoscopy in p-pb collisions at \$sqrts\_rm {NN}\$ = 5.02 {TeV}, 2019.
+
+\bibitem[Conti et~al.(2021)Conti, Kini, Psenak, Filsfils, Litkowski, and Bocci]{conti202176i4}
+Mauro Conti, S.~Kini, P.~Psenak, C.~Filsfils, S.~Litkowski, and M.~Bocci.
+\newblock Signaling entropy label capability and entropy readable label depth using is-is.
+\newblock Technical report, RFC Editor, 2021.
+
+\bibitem[Dai et~al.(2025)Dai, Chen, Yang, Zheng, and Pan]{dai2025tafx}
+Juntao Dai, Taiye Chen, Yaodong Yang, Qian Zheng, and Gang Pan.
+\newblock Mitigating reward over-optimization in {RLHF} via behavior-supported regularization, 2025.
+
+\bibitem[Deshmukh et~al.(2023)Deshmukh, Dasgupta, Krishnamurthy, Jiang, Agarwal, Theocharous, and Subramanian]{deshmukh2023hfio}
+Shripad~Vilasrao Deshmukh, Arpan Dasgupta, Balaji Krishnamurthy, Nan Jiang, Chirag Agarwal, Georgios Theocharous, and Jayakumar Subramanian.
+\newblock Explaining {RL} decisions with trajectories, 2023.
+
+\bibitem[George et~al.(2013)George, Johnson, Blinknorn, Ajwani, Ellis, and Bhole]{george2013xjl7}
+Ajesh George, Maree Johnson, Anthony Blinknorn, Shilpi Ajwani, Sharon Ellis, and Sameer Bhole.
+\newblock Views of pregnant women in south western sydney towards dental care and an oral{-}health program initiated by midwives, 2013.
+
+\bibitem[Guilfoyle et~al.(1992)Guilfoyle, Hung, and Travis]{guilfoyle1992mc3i}
+Eithne Guilfoyle, Henrietta Hung, and Lisa Travis.
+\newblock Spec of {IP} and spec of {VP}: Two subjects in austronesian languages.
+\newblock \emph{Natural Language \& Linguistic Theory}, 10\penalty0 (3):\penalty0 375--414, 1992.
+\newblock \doi{10.1007/bf00133368}.
+
+\bibitem[Gull and Quintero-P{\'e}rez(2013)]{gull2013lmxv}
+Emanuel Gull and Marina Quintero-P{\'e}rez.
+\newblock A glimpse of materials research in electrolyte aqueous solutions.
+\newblock \emph{Physica B: Condensed Matter}, 488\penalty0 (8):\penalty0 67--89, 2013.
+
+\bibitem[Guthke(2018)]{guthke2018znzr}
+Karl~S. Guthke.
+\newblock \emph{Exploring the Interior: Essays on Literary and Cultural History}.
+\newblock Open Book Publishers, 2018.
+\newblock ISBN 9781783743933.
+\newblock \doi{10.11647/obp.8126}.
+
+\bibitem[Hagmann et~al.(2023)Hagmann, Meier, and Riezler]{hagmann20235nul}
+Michael Hagmann, Philipp Meier, and Stefan Riezler.
+\newblock Towards inferential reproducibility of machine learning research, 2023.
+
+\bibitem[{Harris, Jesse A.Katy CarlsonCharles Clifton, Jr.Janet Dean Fodor} et~al.(2019){Harris, Jesse A.Katy CarlsonCharles Clifton, Jr.Janet Dean Fodor}, {Anagnostopoulou, ElenaMartin EveraertHenk van Riemsdijk}, Bayman, and Tukey]{harrisjesseakatycarl2019ogsj}
+{Harris, Jesse A.Katy CarlsonCharles Clifton, Jr.Janet Dean Fodor}, {Anagnostopoulou, ElenaMartin EveraertHenk van Riemsdijk}, Louis Bayman, and John~W. Tukey.
+\newblock Bavarian german r-flapping: New approaches to late medieval court records.
+\newblock \emph{Hist{\'o}ria da Educa{\c{c}}{\~a}o}, 30\penalty0 (5), 2019.
+\newblock \doi{10.1590/2236-3459/152925.pt}.
+
+\bibitem[Hennes and Stark(2014)]{hennes2014lr5r}
+Marc Hennes and Holger Stark.
+\newblock Self-induced polar order of active brownian particles in a harmonic trap.
+\newblock \emph{Physical Review Letters}, 112\penalty0 (23):\penalty0 238104, 2014.
+\newblock \doi{10.1103/physrevlett.112.238104}.
+
+\bibitem[Jenne and Kubes(2013)]{jenne2013bcds}
+Craig~N Jenne and Paul Kubes.
+\newblock Immune surveillance by the liver.
+\newblock \emph{Nature Immunology}, 10:\penalty0 996--1006, 2013.
+\newblock \doi{10.1038/ni.2691}.
+
+\bibitem[Kitagawa(2019)]{kitagawa20194px7}
+Chisato Kitagawa.
+\newblock The pro-head analysis of the japanese internally-headed relative clause.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.857}.
+
+\bibitem[Lazarus et~al.(2018)Lazarus, Husmeier, and Papamarkou]{lazarus2018vdhf}
+Alan Lazarus, Dirk Husmeier, and Theodore Papamarkou.
+\newblock Multiphase {MCMC} sampling for parameter inference in nonlinear ordinary differential equations.
+\newblock In \emph{International Conference on Artificial Intelligence and Statistics, AISTATS 2018, 9-11 April 2018, Playa Blanca, Lanzarote, Canary Islands, Spain}, pages 1252--1260, 2018.
+
+\bibitem[Lu et~al.(2020)Lu, {Sanchez Perdomo}, Jiang, and Zheng]{lu2020fjfs}
+Shang Lu, Yerly~Paola {Sanchez Perdomo}, Xianta Jiang, and Bin Zheng.
+\newblock Integrating eye-tracking to augmented reality system for surgical training.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 192, 2020.
+\newblock \doi{10.1590/1984-0411.98182-t}.
+
+\bibitem[Lutz(2026)]{lutz2026lxl2}
+Lo{\"\i}c Lutz.
+\newblock Rethinking exile: chronicles and economy in the nineteenth-century.
+\newblock \emph{Revue d{\textquoteright}Allemagne et des pays de langue allemande}, 58\penalty0 (2):\penalty0 375--381, 2026.
+
+\bibitem[Macgregor and Sun(2022)]{macgregor2022aivg}
+Peter Macgregor and He~Sun.
+\newblock {TraceMe}: Real-time contact tracing and early prevention of {COVID}-19 based on online social networks.
+\newblock In \emph{2022 IEEE 19th Annual Consumer Communications \& Networking Conference (CCNC)}, pages 893--896. IEEE, 2022.
+
+\bibitem[Maranh{\~a}o et~al.(2020)Maranh{\~a}o, Pereira, Calhau, Ravasco, Bozzetti, Laviano, Isenring, Bandera, {B. Huhmann}, Vieira-Marques, and Cruz-Correia]{maranhao2020aw3y}
+Priscila~A. Maranh{\~a}o, Ana~Margarida Pereira, Concei{\c{c}}{\~a}o Calhau, Paula Ravasco, Federico Bozzetti, Alessandro Laviano, Liz Isenring, Elisa~V. Bandera, Maureen {B. Huhmann}, Pedro Vieira-Marques, and Ricardo~J. Cruz-Correia.
+\newblock Nutrition information in oncology {\textemdash} extending the electronic patient-record data set.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 191, 2020.
+\newblock \doi{10.1007/s10916-020-01649-9}.
+
+\bibitem[Marucho(2018)]{marucho2018kp23}
+Marcelo Marucho.
+\newblock A java application to characterize biomolecules and nanomaterials in electrolyte aqueous solutions, 2018.
+
+\bibitem[Mohammadi et~al.(2019)Mohammadi, Fazeli, Poursina, Tehranian, Vakili, et~al.]{mohammadi2019zcec}
+A~Mohammadi, B~Fazeli, Z~Poursina, F~Tehranian, V~Vakili, et~al.
+\newblock {HTLV}-1-infected asymptomatic carriers compared to {HAM}/{TSP} patients over-express the apoptosis- and cytotoxicity-related molecules.
+\newblock \emph{Medical Microbiology and Immunology}, pages 1--0, 2019.
+\newblock \doi{10.1007/s00430-019-00625-6}.
+
+\bibitem[M{\"u}ller et~al.(2014)M{\"u}ller, Ruggeri, Kulik, Shimanovich, Mason, Knowles, and Dietler]{muller2014prrt}
+Thomas M{\"u}ller, Francesco~Simone Ruggeri, Andrzej~J. Kulik, Ulyana Shimanovich, Thomas~O. Mason, Tuomas P.~J. Knowles, and Giovanni Dietler.
+\newblock Nanoscale spatially resolved infrared spectra from single microdroplets.
+\newblock \emph{Lab Chip}, 14\penalty0 (7):\penalty0 1315--1319, 2014.
+\newblock \doi{10.1039/c3lc51219c}.
+
+\bibitem[Natschl{\"a}ger and Maass(2003)]{natschlager2003wwbf}
+Thomas Natschl{\"a}ger and Wolfgang Maass.
+\newblock Information dynamics and emergent computation in recurrent circuits of spiking neurons.
+\newblock In \emph{Advances in Neural Information Processing Systems 16 [Neural Information Processing Systems, NIPS 2003, December 8-13, 2003, Vancouver and Whistler, British Columbia, Canada]}, pages 1255--1262, 2003.
+
+\bibitem[Nguyen et~al.(2027)Nguyen, Saputra, {Van Huynh}, Nguyen, Khoa, Tuan, Nguyen, Hoang, Vu, Dutkiewicz, Chatzinotas, and Ottersten]{nguyen20275mro}
+Cong~T. Nguyen, Yuris~Mulya Saputra, Nguyen {Van Huynh}, Ngoc-Tan Nguyen, Tran~Viet Khoa, Bui~Minh Tuan, Diep~N. Nguyen, Dinh~Thai Hoang, Thang~X. Vu, Eryk Dutkiewicz, Symeon Chatzinotas, and Bjorn Ottersten.
+\newblock A comprehensive survey of enabling and emerging technologies for social distancing{\textemdash}part {II}: Emerging technologies and open issues.
+\newblock \emph{IEEE Access}, 8:\penalty0 154209--154236, 2027.
+\newblock \doi{10.1109/access.2020.3018124}.
+
+\bibitem[Rastkar et~al.(2025)Rastkar, Jamili, {De Santis}, and Rizzi]{rastkar2025j36m}
+Sabereh~Taghdisi Rastkar, Saeid Jamili, Enrico {De Santis}, and Antonello Rizzi.
+\newblock Graph-aug {LSTM} with weighted loss for enhanced energy forecasting.
+\newblock In \emph{2025 International Joint Conference on Neural Networks (IJCNN)}, pages 1--7. IEEE, 2025.
+\newblock \doi{10.1109/ijcnn64981.2025.11227264}.
+
+\bibitem[Ribeiro et~al.(2013)Ribeiro, Mari, and Quintana]{ribeiro2013fj54}
+W~Ribeiro, J~Mari, and M~Quintana.
+\newblock The impact of epidemic violence on the prevalence of psychiatric disorders in sao paulo and rio de janeiro, brazil.
+\newblock \emph{PLoS ONE}, 8\penalty0 (5):\penalty0 e63545, 2013.
+\newblock \doi{10.1371/journal.pone.0063545}.
+
+\bibitem[{Rudin, Deniz}(2018)]{rudindeniz2018ez6s}
+{Rudin, Deniz}.
+\newblock Head-based syntactic identity in sluicing.
+\newblock \emph{Linguistic Inquiry}, 2018.
+\newblock \doi{10.1162/ling_a_00308}.
+
+\bibitem[Sabuj and Hamamura(2017)]{sabuj20174if7}
+Saifur~Rahman Sabuj and Masanori Hamamura.
+\newblock Random cognitive radio network performance in rayleigh-lognormal environment.
+\newblock In \emph{2017 14th IEEE Annual Consumer Communications \& Networking Conference (CCNC)}, pages 992--997. IEEE, 2017.
+\newblock \doi{10.1109/ccnc.2017.7983268}.
+
+\bibitem[Sembok et~al.(2011)Sembok, Bakar, and Ahmad]{sembok2011ptsz}
+Tengku Mohd~T. Sembok, Zainab~Abu Bakar, and Fatimah Ahmad.
+\newblock Experiments in malay information retrieval.
+\newblock In \emph{Proceedings of the 2011 International Conference on Electrical Engineering and Informatics}, pages 1--5. IEEE, 2011.
+\newblock \doi{10.1109/ic-
+eei.2011.6021578}.
+
+\bibitem[Smallwood et~al.(2028)Smallwood, Bowles, and Hidalgo]{smallwood2028tilf}
+J.~Smallwood, W.~Bowles, and H.~Hidalgo.
+\newblock Chronic physical inactivity and insulin resistance in rural communities: a systematic review.
+\newblock \emph{American family physician}, 77\penalty0 (6):\penalty0 1139--1161, 2028.
+
+\bibitem[Stein et~al.(2010)Stein, Luppa, Br{\"a}hler, K{\"o}nig, and Riedel-Heller]{stein2010v5m3}
+Janine Stein, Melanie Luppa, Elmar Br{\"a}hler, Hans-Helmut K{\"o}nig, and Steffi~G. Riedel-Heller.
+\newblock The assessment of changes in cognitive functioning: Reliable change indices for neuropsychological instruments in the elderly {\textendash} a systematic review.
+\newblock \emph{Dementia and Geriatric Cognitive Disorders}, 29\penalty0 (3):\penalty0 275--286, 2010.
+\newblock \doi{10.1159/000289779}.
+
+\bibitem[Tellez et~al.(2024)Tellez, Mcqueen, and Noel]{tellez2024lm2f}
+U.~Tellez, C.~Mcqueen, and N.~Noel.
+\newblock Rethinking urban space: court drama and geography in the postwar.
+\newblock \emph{Natural Language \& Linguistic Theory}, 10\penalty0 (4):\penalty0 376--397, 2024.
+\newblock \doi{10.1007/bf00132099}.
+
+\bibitem[Truong and T{\^o}n(2019)]{truong2019epj2}
+Thai-Minh Truong and Long-Phuoc T{\^o}n.
+\newblock Augmenting a process model with state machine and business artifacts.
+\newblock In \emph{2019 International Conference on Advanced Computing and Applications (ACOMP)}, pages 7--15. IEEE, 2019.
+\newblock \doi{10.1038/sj.jp.7210963}.
+
+\bibitem[Witt et~al.(2016)Witt, Kvist, J{\o}rgensen, Hulscher, and Verkade]{witt2016n3iz}
+M~Witt, N~Kvist, MH~J{\o}rgensen, JB~Hulscher, and HJ~Verkade.
+\newblock Netherlands study group of biliary atresia registry ({NeSBAR}). prophylactic dosing of vitamin k to prevent bleeding.
+\newblock \emph{Pediatrics}, 137:\penalty0 e20154222, 2016.
+\newblock \doi{10.1542/peds.2015-4222}.
+
+\bibitem[Wyner(1978)]{wyner1978wcsz}
+A.~Wyner.
+\newblock An analog scrambling scheme which does not expand bandwidth, part {II}: Continuous time.
+\newblock \emph{IEEE Transactions on Information Theory}, 25\penalty0 (4):\penalty0 415--425, 1978.
+\newblock \doi{10.1109/tit.1979.1056071}.
+
+\bibitem[Yang et~al.(2024)Yang, Gao, and Mirzasoleiman]{yang2024bri3}
+Wenhan Yang, Jingdong Gao, and Baharan Mirzasoleiman.
+\newblock Better safe than sorry: Pre-training {CLIP} against targeted data poisoning and backdoor attacks.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 56096--56108, 2024.
+
+\end{thebibliography}

@@ -8,6 +8,9 @@ rules_hash, rules_href, error. -#}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_forms.html.j2" as forms %}
 
+{#- this page is not indexed (X-Robots-Tag: noindex); on a server that serves the website, the
+public rule reference is its rules.html, linked from the footer as "Rules" -#}
+
 {% macro project_picker(action, label) -%}
 <form class="filter-bar" method="get" action="{{ action }}" aria-label="Choose a project">
 <div class="field">
@@ -91,7 +94,7 @@ rules_hash, rules_href, error. -#}
 {% if rows %}
 {% if project_id %}<form method="post" action="/projects/{{ project_id | urlencode }}/rule-config" data-rule-config>
 {{ forms.csrf(csrf_token, csrf_field) }}{% endif %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="rules-table" data-sortable data-keynav>
 <caption class="visually-hidden">Rules{% if project_id %} and their configuration in {{ project_name }}{% endif %}</caption>
 <thead>
@@ -152,7 +155,7 @@ rules_hash, rules_href, error. -#}
 {% else %}
 <div class="form-error" role="alert">
 <p><strong><span class="mono">{{ pack.name }}</span> has {{ pack.errors | length | plural("error") }}:</strong></p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Errors in the rule pack</caption>
 <thead><tr><th scope="col">Location</th><th scope="col">Problem</th></tr></thead>
@@ -238,7 +241,7 @@ rules_hash, rules_href, error. -#}
 <section class="section" aria-labelledby="params-title">
 <h2 id="params-title">Checks and parameters</h2>
 {% if checks %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Named checks this rule calls and their parameters</caption>
 <thead><tr><th scope="col">Check</th><th scope="col">Parameters</th></tr></thead>
@@ -256,12 +259,12 @@ rules_hash, rules_href, error. -#}
 </section>
 <section class="section" aria-labelledby="def-title">
 <h2 id="def-title">Definition</h2>
-{% if preconditions %}<h3>Preconditions</h3><pre class="mono">{{ preconditions }}</pre>{% endif %}
+{% if preconditions %}<h3>Preconditions</h3><pre class="mono" tabindex="0" role="region" aria-label="Preconditions">{{ preconditions }}</pre>{% endif %}
 <h3>Conditions</h3>
-<pre class="mono">{{ conditions }}</pre>
-{% if required_evidence %}<h3>Required evidence</h3><pre class="mono">{{ required_evidence }}</pre>{% endif %}
+<pre class="mono" tabindex="0" role="region" aria-label="Conditions">{{ conditions }}</pre>
+{% if required_evidence %}<h3>Required evidence</h3><pre class="mono" tabindex="0" role="region" aria-label="Required evidence">{{ required_evidence }}</pre>{% endif %}
 <h3>Correction policy</h3>
-<pre class="mono">{{ correction_policy }}</pre>
+<pre class="mono" tabindex="0" role="region" aria-label="Correction policy">{{ correction_policy }}</pre>
 </section>
 {% endif %}
 {% endblock %}

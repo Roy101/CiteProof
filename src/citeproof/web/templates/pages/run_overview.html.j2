@@ -6,10 +6,18 @@ References page and the report. -#}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_findings.html.j2" as findings %}
 
+{#- The corrected .bib, the main deliverable, also beside the summary (a plain button: the page
+keeps one primary action), with a link to all downloads at the foot of the page. -#}
+{% macro summary_download() -%}
+{% for href, label in exports if href.endswith("/bib-corrected") %}
+<p class="summary-download"><a class="button" href="{{ href }}" data-download="bib-corrected-summary">Download corrected .bib</a> <a href="#downloads-title">All downloads</a></p>
+{% endfor %}
+{%- endmacro %}
+
 {% block page %}
 <div class="page-title">
 <h1>Run {{ run.number }} of {{ run.project_name }}</h1>
-<p class="muted">{{ ui.badge(run.status.status | run_status_tone, run.status.status | run_status_label) }} {{ "Full check" if manifest.command == "check" else manifest.command }}, {{ "online" if manifest.mode.value == "online" else manifest.mode.value }}, as of <span class="mono">{{ manifest.as_of_date }}</span>, started {{ run.status.started_at | when }}.{% if not run.is_latest %} <strong>A newer run of this project exists.</strong>{% endif %}</p>
+<p class="muted">{{ ui.badge(run.status.status | run_status_tone, run.status.status | run_status_label) }} {{ check_label }}, {{ "online" if manifest.mode.value == "online" else manifest.mode.value }}, as of <span class="mono">{{ manifest.as_of_date }}</span>, started {{ run.status.started_at | when }}.{% if not run.is_latest %} <strong>A newer run of this project exists.</strong>{% endif %}</p>
 </div>
 {% set lead %}
 <p class="lead"><strong>{{ view.publications | length | plural("publication") }}</strong> from {{ view.records | length | plural("record") }}{% if view.record_sources %} ({% for label, n in view.record_sources %}{% if not loop.first %}, {% endif %}{{ n }} {{ label }}{% endfor %}){% endif %}. Issues: {% for s in view.severities %}{% set n = view.severity_totals[loop.index0] %}{% if not loop.first %}, {% endif %}{{ n }} {{ s | severity_label | lower }}{{ "s" if n != 1 and s.value != "info" else "" }}{% endfor %}{% if view.suppressed_total %}; {{ view.suppressed_total }} suppressed{% endif %}.{% if view.input_problems %} <strong>{{ view.input_problems | length }} {{ "part" if view.input_problems | length == 1 else "parts" }} of the inputs could not be read.</strong>{% endif %}</p>
@@ -32,6 +40,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 {% if hl.rest %}<p class="headline-rest">{{ hl.rest }}</p>{% endif %}
 {{ lead }}
 {% if overview.action %}{{ ui.primary_action([overview.action]) }}{% endif %}
+{{ summary_download() }}
 </section>
 {{ ui.numbers_board(overview.title, overview.rows, overview.total) }}
 <div class="board-findings">
@@ -43,6 +52,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 <h2 id="summary-title">Summary</h2>
 {{ lead }}
 {% if overview.action %}{{ ui.primary_action([overview.action]) }}{% endif %}
+{{ summary_download() }}
 {{ findings_tables }}
 </section>
 {% endif %}
@@ -56,7 +66,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 {% set nonzero = view.verdict_rows | selectattr("publications") | list %}
 {% set zero = view.verdict_rows | rejectattr("publications") | list %}
 {% set unverified_publications = view.publications | selectattr("verdict", "none") | list | length %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Publications by verdict (the most serious verdict among each publication's records)</caption>
 <thead>
@@ -65,6 +75,10 @@ every screen; on a wide screen the board is placed in the left column. -#}
 <tbody>
 {% for row in nonzero %}
 <tr><th scope="row"><a class="badge-link" href="{{ run.run_id | run_url }}/references?verdict={{ row.code }}"><span class="badge tone-{{ 'corrected' if row.code == 'VERIFIED_WITH_CORRECTIONS' else row.tone }}" data-verdict="{{ row.code }}">{{ row.label }}</span></a></th><td class="muted hide-narrow">{% if row.code == "NOT_CHECKED" and view.unreadable %}{{ not_checked_with_unreadable }}{% else %}{{ row.code | verdict_meaning_code }}{% endif %}</td>{{ ui.num(row.publications) }}</tr>
+{% if row.code == "VERIFIED" and view.reference_lists | selectattr("doi_only") | list %}
+{#- a list checked by DOI only: its "Verified" compared the DOI and nothing else -#}
+<tr class="legend-row"><th scope="row">{{ ui.badge("verified", "Verified (by DOI only)") }}</th><td class="muted hide-narrow">Only the DOI was compared: a work with this DOI exists, but its other details were not checked.</td><td class="num muted">in Verified</td></tr>
+{% endif %}
 {% endfor %}
 {% if unverified_publications %}
 <tr><th scope="row">{{ ui.badge("neutral", "Not verified") }}</th><td class="muted hide-narrow">No verification result for this publication.</td>{{ ui.num(unverified_publications) }}</tr>
@@ -80,11 +94,11 @@ every screen; on a wide screen the board is placed in the left column. -#}
 <section class="section" aria-labelledby="issues-title">
 <h2 id="issues-title">Issues by category</h2>
 {% if view.category_rows %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Issues by category and severity</caption>
 <thead>
-<tr><th scope="col">Category</th>{% for s in view.severities %}<th scope="col" class="num">{{ ui.severity(s) }}</th>{% endfor %}<th scope="col" class="num">Suppressed</th></tr>
+<tr><th scope="col">Category</th>{% for s in view.severities %}<th scope="col" class="num">{{ ui.severity(s) }}</th>{% endfor %}<th scope="col" class="num"><span class="hide-narrow">Suppressed</span><abbr class="show-narrow" title="Suppressed">Supp.</abbr></th></tr>
 </thead>
 <tbody>
 {% for row in view.category_rows %}
@@ -102,7 +116,7 @@ every screen; on a wide screen the board is placed in the left column. -#}
 <h3>Compared with the baseline</h3>
 {% set suppressions_href = "/projects/" ~ (run.project_id | urlencode) ~ "/suppressions" %}
 {% if view.baseline_rows %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Issues by baseline state</caption>
 <thead>
@@ -124,8 +138,12 @@ every screen; on a wide screen the board is placed in the left column. -#}
 {% if exports %}
 <section class="section" aria-labelledby="downloads-title">
 <h2 id="downloads-title">Downloads</h2>
+{#- The corrected .bib is what most people come for: a button; the rest stay links. The page keeps one primary action (the summary's), so this button is not a second one. -#}
+{% for href, label in exports if href.endswith("/bib-corrected") %}
+<p class="download-main"><a class="button" href="{{ href }}" data-download="bib-corrected">Download corrected .bib</a> <span class="muted">Your .bib with the automatic fixes and approved corrections written in; every other entry stays byte for byte as it was.</span></p>
+{% endfor %}
 <ul class="link-list">
-{% for href, label in exports %}
+{% for href, label in exports if not href.endswith("/bib-corrected") %}
 <li><a href="{{ href }}">{{ label }}</a></li>
 {% endfor %}
 </ul>

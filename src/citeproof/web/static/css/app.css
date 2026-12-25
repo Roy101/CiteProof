@@ -130,6 +130,11 @@
   padding-left: 4px;
 }
 
+/* Shown only on a narrow screen (see .hide-narrow). */
+.show-narrow {
+  display: none;
+}
+
 /* ---------------------------------------------------------------- page structure */
 main {
   max-width: 1440px;
@@ -1313,6 +1318,12 @@ button.danger:hover {
     display: none;
   }
 
+  /* what a hidden column said, shown in the cell beside it (the reference page's issues:
+     the rule and the field under the severity, so the message gets the width) */
+  .show-narrow {
+    display: block;
+  }
+
   .footer-list {
     flex-direction: column;
   }
@@ -1563,4 +1574,194 @@ th .th-detail {
   font-size: var(--text-xs);
   font-weight: 400;
   white-space: nowrap;
+}
+
+/* the public home page for a first visit: its heading and one line across both columns, above
+   the form, so a phone shows them first */
+.home-lead {
+  grid-column: 1 / -1;
+  margin: 0 0 20px;
+  padding-top: 12px;
+  border-top: 3px solid var(--ink);
+}
+
+.home-lead h1 {
+  margin: 0 0 6px;
+}
+
+.home-lead .lead {
+  max-width: 90ch;
+  margin: 0;
+  color: var(--slate);
+}
+
+.new-check > h2:first-child {
+  margin-top: 0;
+}
+
+/* on a wide screen the intro stays beside the form while the form scrolls */
+@media (min-width: 961px) {
+  .page-grid > .home-intro {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------- the website's bar on the server */
+/* "Source code" and "Check references" on the right of the bar, drawn as on the website's
+   pages: a muted link and the chip (a white outline on graphite) */
+.site-header .repo-link,
+.site-header .session-link {
+  color: var(--bar-muted);
+  background-color: var(--bar);
+  text-decoration: none;
+}
+
+.site-header .repo-link:hover,
+.site-header .session-link:hover {
+  color: var(--bar-text);
+  text-decoration: underline;
+}
+
+.site-header .button.bar-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border: 1px solid var(--bar-muted);
+  text-decoration: none;
+}
+
+.site-header .button.bar-button:hover {
+  color: var(--bar-text);
+  background-color: var(--bar);
+  border-color: var(--bar-text);
+}
+
+@media (max-width: 720px) {
+  .site-header .button.bar-button {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* on a phone the bar keeps "Private session" (the only sign that the checks are private
+     to this browser), shortened when it must be; "Source code" is in the footer */
+  .header-meta .repo-link {
+    display: none;
+  }
+
+  .header-meta .session-link {
+    display: inline-block;
+    max-width: 30vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+}
+
+/* ---------------------------------------------------------------- section rules */
+/* in the app a section opens with a thin graphite rule; the thick rule stays above the page's
+   heading block and the New check form (the report keeps its own rules) */
+main .section {
+  border-top-width: 1px;
+}
+
+main .section.new-check {
+  border-top-width: var(--rule-strong);
+}
+
+/* what a pasted list in a DOI-only style gets: one bold line beside the style picker */
+.full-check-hint {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- result pages */
+
+/* The corrected .bib is the main download: one primary button, its note beside it. */
+.download-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+}
+
+/* The same download beside the summary, under the primary action. */
+.summary-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -12px 0 24px;
+}
+
+/* The error severity is a solid red chip on the app's pages, as "Likely fabricated" is;
+   a warning stays amber. */
+.badge.tone-error[data-severity="error"]:not([data-verdict]) {
+  color: var(--paper);
+  background-color: var(--error);
+  border-color: var(--error);
+  border-left-width: 1px;
+}
+
+/* "What to do" on a reference that was not found or whose identifier points elsewhere. */
+.what-to-do {
+  max-width: 72ch;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline);
+  border-left: var(--band) solid var(--ink);
+}
+
+.what-to-do h2 {
+  margin: 0 0 6px;
+  font-size: var(--text-md, 1rem);
+}
+
+.what-to-do ul {
+  margin: 6px 0;
+}
+
+@media (max-width: 720px) {
+  /* The run sections wrap instead of scrolling sideways, as a compact grid: every row starts
+     at the same left edge, and the block stays a few rows high. */
+  .toc.run-nav ul {
+    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    overflow-x: visible;
+  }
+
+  .toc.run-nav a,
+  .toc.run-nav li:first-child a {
+    height: 36px;
+    margin-left: -4px;
+    padding: 0 4px;
+  }
+
+  /* Citation keys in the "Affected" column: one per line (each key of a duplicate group
+     too), with no comma lines; a key breaks inside itself only when it is wider than the
+     column. */
+  table.findings td.affected > .item,
+  table.findings td.affected .item > a.key {
+    display: block;
+  }
+
+  table.findings td.affected .sep {
+    display: none;
+  }
+
+  table.findings td.affected .mono {
+    overflow-wrap: break-word;
+  }
 }

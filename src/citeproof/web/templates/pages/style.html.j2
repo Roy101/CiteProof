@@ -23,7 +23,7 @@
 <section class="section" aria-labelledby="renders-title">
 <h2 id="renders-title">Renderings</h2>
 {% if renders %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Style renderings of this run</caption>
 <thead>
@@ -49,7 +49,7 @@
 {% for r in renders if r.findings %}
 <details>
 <summary>Engine findings for <span class="mono">{{ r.style.name }}</span> ({{ r.findings | length }})</summary>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Engine findings</caption>
 <thead><tr><th scope="col">Code</th><th scope="col">Key</th><th scope="col">Field</th><th scope="col" class="num">Line</th></tr></thead>
@@ -87,7 +87,7 @@
 </form>
 <p class="muted" aria-live="polite" data-filter-count="style-table">{{ rows | length }} of {{ total | plural("compared reference") }} shown, in the order of the printed list; {{ different }} with differences.{% if rows %} Style <span class="mono">{{ rows[0].comparison.style.name }}</span>, {{ rows[0].comparison.level }} comparison.{% endif %}</p>
 {% if rows %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data comparison" id="style-table" data-keynav>
 <caption class="visually-hidden">Expected text and manuscript text of each reference, side by side</caption>
 <thead>
@@ -101,7 +101,7 @@
 <td class="wide">{{ side(row.expected_tokens, "del") }}</td>
 <td class="wide">{{ side(row.actual_tokens, "ins") }}</td>
 <td class="num mono">{{ c.token_ratio }}</td>
-<td class="wide">{% if row.identical %}{{ ui.badge("verified", "Identical") }}{% else %}{{ ui.badge("warning", row.changes | plural("difference")) }}{% endif %}{% for i in row.issues %}<div><span class="mono">{{ i.rule_id }}</span> {{ i.message }}</div>{% endfor %}</td>
+<td class="wide">{% if row.identical %}{{ ui.badge("verified", "Identical") }}{% else %}{{ ui.badge("warning", row.changes | plural("difference")) }}{% endif %}{% for i in row.issues %}<div><span class="mono">{{ i.rule_id }}</span> {{ i.message | message_text }}</div>{% endfor %}</td>
 </tr>
 {% endfor %}
 </tbody>

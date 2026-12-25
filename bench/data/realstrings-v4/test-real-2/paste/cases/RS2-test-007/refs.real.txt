@@ -1,0 +1,16 @@
+A. J. Stone and D. J. Wales, Chem. Phys. Lett. 128, 501 (1986).
+X. Lu, Z. Chen, and P. R. Schleyer, J. Am. Chem. Soc. 127, 20 (2005).
+H. F. Bettiger, J. Phys. Chem. B 109, 6922 (2005).
+H. Prinzbach, A. Weller, P. Landenberger, et al., Nature (London) 407, 60 (2000).
+F. Pichierri, Chem. Phys. Lett. 612, 198 (2014).
+M. M. Maslov and K. P. Katin, Chem. Phys. Lett. 644, 280 (2016).
+K. P. Katin and M. M. Maslov, Physica E 96, 6 (2018).
+R. W. Alder and J. N. Harvey, J. Am. Chem. Soc. 126, 2490 (2004).
+A. J. M. Nascimento and R. W. Nunes, Nanotechnology 24, 435707 (2013).
+I. N. Ioffe, O. N. Mazaleva, C. Chen, et al., Dalton Trans. 40, 11005 (2011).
+O. N. Mazaleva, I. N. Ioffe, and F. Jin, Inorg. Chem. 57, 4222 (2018).
+C. Adamo and V. Barone, J. Chem. Phys. 110, 6158 (1999).
+R. Krishman, J. S. Binkley, R. Seeger, and J. A. Pople, J. Chem. Phys. 72, 650 (1980).
+D. W. Boukhvalov and Y.-W. Son, ChemPhysChem 13, 1463 (2012).
+K. P. Katin, V. S. Prudkovskiy, and M. M. Maslov, Phys. Lett. A 381, 2686 (2017).
+K. P. Katin, V. S. Prudkovskiy, and M. M. Maslov, Physica E 81, 1 (2016).

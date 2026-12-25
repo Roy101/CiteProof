@@ -4,7 +4,7 @@ To check the references of a LaTeX paper before submission, check the `.tex` sou
 
 ## Steps
 
-1. **Collect the paper's files.** For a LaTeX project, use its folder: the `.tex` files, the `.bib` file and, after a compile, the `.aux` and `.bbl` files. From Overleaf, download the project as a `.zip` (**Menu**, then **Download**, **Source**). For a finished paper, the PDF alone is enough.
+1. **Collect the paper's files.** For a LaTeX project, use its folder: the `.tex` files, the `.bib` file and, after a compile, the `.aux` and `.bbl` files. From Overleaf, download the project as a `.zip` (**File**, then **Download**, then **Download as source (.zip)**). For a finished paper, the PDF alone is enough.
 {% if has_browser %}
 2. **Open the [browser edition]({{ browser_href }})** and drop the files, the folder or the `.zip` on the page. Keep **Full check** and press **Start check**.
 {% else %}
@@ -41,6 +41,22 @@ To check the references of a LaTeX paper before submission, check the `.tex` sou
 
 Every reference is also verified against the registries, as for a `.bib` file: see [fake references](fake-references.html), [DOIs](check-dois.html) and [retracted papers](retracted-references.html).
 
+## Overleaf projects
+
+CiteProof checks an Overleaf project from its files; it does not log in to Overleaf. In the editor, choose **File**, then **Download**, then **Download as source (.zip)**, and add the `.zip` to the checker{% if server %} on the [home page](./){% endif %} or the browser edition, or unpack it and run `citeproof check` on the folder. Compile the project in Overleaf first if you also want the `.bbl` it writes: download it from the logs and output files and add it beside the `.zip`.
+
+## Undefined citations and cited keys missing from the .bib
+
+CiteProof compares every key cited in the `.tex` files (or the `.aux` and `.bcf` files LaTeX writes) with the entries of the `.bib` file. A cited key with no entry is an error ([CP-COV-001](rules.html#CP-COV-001)): LaTeX prints it as **?** or as the key in bold, and the reference is missing from the paper. An entry that is never cited is reported too ([CP-COV-002](rules.html#CP-COV-002)); most styles leave it out of the reference list, so it does no harm, but it often marks a citation that was deleted by mistake.
+
+## Before you submit
+
+1. **Compile the paper**, so that the `.aux` and `.bbl` files match the text.
+2. **Check the project folder or its `.zip`**: the `.tex`, `.bib`, `.aux` and `.bbl` files together.
+3. **Fix the errors first**: cited keys missing from the `.bib` file, references flagged *Likely fabricated*, and DOIs that point to another paper.
+4. **Review the warnings**: details that differ from the registry record, duplicates, retracted works. Accept each correction only after reading the evidence behind it.
+5. **Run the style comparison** with the venue's `.bst` style (`--style`), with TeX installed.
+
 ## Checking a PDF
 
 CiteProof reads the reference list of a PDF that contains text, splits it into references, and marks each with the confidence of that split. Uncertain ones are reported ([CP-EXT-001](rules.html#CP-EXT-001)) rather than guessed. To turn the reference list of a PDF into a `.bib` file without looking anything up:
@@ -65,6 +81,7 @@ Rendering needs TeX (or pandoc for CSL output in document formats). The Docker i
 
 - **The browser edition cannot run TeX or pandoc**, so it reports the style comparison as unavailable. Use the desktop app with TeX installed, the Python package, or Docker for it.
 - **A scanned PDF without a text layer cannot be read.** CiteProof says so instead of guessing.
+- **A PDF or `.bbl` is read less reliably than a `.bib` file.** On the held-out test, most suggested corrections that came from the record of a different work were on `.bbl` and PDF input (16 on `.bbl`, 15 on PDF, 4 on `.bib`; see the [accuracy page](accuracy.html)). When you have the `.bib` file, check it too.
 - **Author-year PDFs.** In a PDF whose reference list has no labels, not every citation can be matched to its reference, so uncited references are not reported there ([CP-COV-002](rules.html#CP-COV-002)).
 - **biblatex styles.** Rendering with biblatex/biber styles is not supported yet and is reported as unavailable. The `.bcf` and `.bbl` files of a biblatex document are still read.
 - **No link to your editor.** CiteProof does not connect to Overleaf or another editor; it reads the files you give it.

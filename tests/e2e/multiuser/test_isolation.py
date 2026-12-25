@@ -695,7 +695,12 @@ def test_private_sessions_hide_the_settings(sessions: tuple[Any, dict[str, Perso
     assert first.client.get("/settings").status_code == 404
     home = first.client.get("/")
     assert "Private session" in home.text and 'href="/settings"' not in home.text
-    assert '<span class="muted account-label">Private session</span>' in home.text
+    # the label says what the session is and links to what is kept (About, privacy), never to settings
+    assert (
+        '<a class="muted account-label session-link" href="/about#privacy" title="Your checks are visible only to this browser.'
+        in home.text
+    )
+    assert ">Private session</a>" in home.text
     assert "Runs on this server." in home.text and "on this computer" not in home.text
 
 

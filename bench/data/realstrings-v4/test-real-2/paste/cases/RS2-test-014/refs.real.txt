@@ -1,0 +1,18 @@
+Sv Ivanova, E. Zhecheva, D. Nihtianova, M.L. Mladenov, and R. Stoyanova: Electrochemical intercalation of Li+ into nano domain Li4Mn5O12. J. Alloys Compd. 561, 252 (2013).
+S.S. Zhang: Liquid electrolyte lithium/sulfur battery: fundamental chemistry, problems, and solutions. J. Power Sources 231, 153 (2013).
+D. Jugovic and D. Uskokovic: A review of recent developments in the synthesis procedures of lithium iron phosphate powders. J. Power Sources 190, 538 (2009).
+R.J. Brodd and C. Helou: Cost comparison of producing high-performance Li-ion batteries in the U.S. and in China. J. Power Sources 231, 293 (2013).
+F. Cheng, Z. Tao, J. Liang, and J. Chen: Template-directed materials for rechargeable lithium-ion batteries. Chem. Mater. 20, 667 (2008).
+L.J. Fu, H. Liu, C. Li, Y.P. Wu, E. Rahm, R. Holze, and H.Q. Wu: Electrode materials for lithium secondary batteries prepared by sol–gel methods. Prog. Mater. Sci 50, 881 (2005).
+J. Chen, M.J. Vacchio, S. Wang, N. Chernova, P.Y. Zavalij, and M.S. Whittingham: The hydrothermal synthesis and characterization of olivines and related compounds for electrochemical applications. Solid State Ion. 178, 1676 (2008).
+B. Jin and H. Gu: Preparation and characterization of LiFePO4 cathode materials by hydrothermal method. Solid State Ion. 178, 1907 (2008).
+Y. Wang, B. Zhu, Y. Wang, and F. Wang: Solvothermal synthesis of LiFePO4 nanorods as high-performance cathode materials for lithium ion batteries. Ceram. Int. 42, 10297 (2016).
+X. Zhou, M. Chen, H. Bai, C. Su, L. Feng, and J. Guo: Preparation and electrochemical properties of spinel LiMn2O4 prepared by solid-state combustion synthesis. Vacuum 99, 49 (2014).
+Z. Shengkui, L. Letong, J. Jiqiong, L. Yanwei, W. Jian, L. Jiequn, and L. Yanhong: Preparation and electrochemical properties of Y-doped Li3V2(PO4)3 cathode materials for lithium batteries. J. Rare Earths 27, 134 (2009).
+F. Omenya, N.A. Chernova, R. Zhang, J. Fang, Y. Huang, F. Cohen, N. Dobrzynski, S. Senanayake, W. Xu, and M.S. Whittingham: Why substitution enhances the reactivity of LiFePO4. Chem. Mater. 25, 85 (2005).
+C.-W. Hu, T.-Y. Chen, K.-S. Shih, P.-J. Wu, H.-C. Su, C.-Y. Chian, A.-F. Huang, H.-W. Hsieh, C.-C. Chang, B.-Y. Shew, and C.-H. Lee: Real-time investigation on the influences of vanadium additives to the structural and chemical state evolutions of LiFePO4 for enhancing the electrochemical performance of lithium-ion battery. J. Power Sources 270, 449 (2014).
+J. Chong, S. Xun, X. Song, P. Ridgway, G. Liu, and V.S. Battaglia: Towards the understanding of coatings on rate performance of LiFePO4. J. Power Sources 200, 67 (2012).
+J. Wang, P. Liu, J. Hicks-Garner, E. Sherman, S. Soukiazian, M. Verbrugge, H. Tataria, J. Musser, and P. Finamore: Cycle-life model for graphite-LiFePO4 cells. J. Power Sources 196, 3942 (2011).
+L. Yan, J. Yu, and H. Luo: Ultrafine TiO2 nanoparticles on reduced graphene oxide as anode materials for lithium ion batteries. Appl. Mat. Today 8, 31 (2017).
+Y. Song, Y. Chen, J. Wu, Y. Fu, R. Zhou, S. Chen, and L. Wang: Hollow metal organic frameworks-derived porous ZnO/C nanocages as anode materials for lithium-ion batteries. J. Alloys Compd. 694, 1246 (2017).
+T. Sasaki, Y. Ukyo, and P. Novák: Memory effect in a lithium-ion battery. Nat. Mater. 12, 569 (2013).

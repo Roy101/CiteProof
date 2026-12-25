@@ -3,13 +3,17 @@
 Usage (``measure-all.sh`` runs it last)::
 
     python -m citeproof_bench.devtools.measure_summary --out OUT/summary.md \\
-        [--diag NAME=DIR ...] [--stress DIR] [--real-dev DIR] [--runs NAME=DIR ...]
+        [--diag NAME=DIR ...] [--real-set NAME ...] [--stress DIR] [--real-dev [NAME=]DIR ...]
+        [--runs NAME=DIR ...]
 
 ``--runs`` names a replay folder whose lenient misses are counted (:func:`replay_misses`).
 ``--diag`` names a :mod:`citeproof_bench.score.paste_diag` output (``summary.json``) of strict
-replays (dev and validation of corpus-v1, ``v2-paste-dev``); ``--stress`` a
-:mod:`citeproof_bench.stress` output (``cells.json``); ``--real-dev`` a
-:mod:`citeproof_bench.real_dev` output (``summary.json``).
+replays (dev and validation of corpus-v1, ``v2-paste-dev``, ``v3-paste-dev``, and the replays
+of real reference lists); ``--real-set`` marks a ``--diag`` set whose gold is the registry
+record and not the printed text (``test-real``, ``real-dev``, ``real-dev-2``: its T-P4, T-P4b,
+T-P4s and MM-clean figures are upper bounds); ``--stress`` a :mod:`citeproof_bench.stress`
+output (``cells.json``); ``--real-dev`` a :mod:`citeproof_bench.real_dev` output
+(``summary.json``; reader only, with the grammar each list was read with).
 
 **Internal targets** (stricter than the held-out gates, for the development sets; a count
 target fails on any instance):
@@ -26,6 +30,7 @@ T-P3        DOI read at high confidence that is not the printed DOI (genuine)   
 T-P5        merged records read ``readable``                                           0
 T-P9        harmful corrected-list changes                                             0
 MM-clean    ``METADATA_MISMATCH`` on ``genuine_clean`` the gold does not accept        0
+T-P14       references counted by ACC-gen or MM-clean, each once (the held-out gate)  0
 ACC-gen     accusing verdicts (integrity verdicts and ``METADATA_MISMATCH``) on         0
             genuine references the gold does not accept, aligned or through a merged
             record; one believed right needs a recorded adjudication, not a note
@@ -50,7 +55,8 @@ the share of word-noise references not read ``readable`` (the official T-P4 stra
 style is empty when none is).
 
 Each target is evaluated for every set overall, per style (every noise profile; T-P7 on clean
-text) and per noise profile (every style). The stress and real-dev sets are reader-only, so
+text), per noise profile (every style), and per style x noise cell (the failing cells are
+listed). The stress and real-dev sets are reader-only, so
 only T-P3, T-P4, T-P5 and T-P7 apply to them.
 """
 
@@ -73,6 +79,21 @@ def _zero(name: str, *keys: str) -> Check:
         if not any(k in c for k in keys):
             return None
         n = sum(int(c.get(k, 0)) for k in keys)
+        return n == 0, str(n)
+
+    check.__name__ = name
+    return check
+
+
+def _refs(name: str, key: str, fallback: Sequence[str]) -> Check:
+    """A count of distinct references (``key``); a listing made before that count existed
+    gives the sum of the ``fallback`` counts, which may count one reference twice."""
+    if_missing = _zero(name, *fallback)
+
+    def check(c: Counts) -> tuple[bool, str] | None:
+        if key not in c:
+            return if_missing(c)
+        n = int(c.get(key, 0))
         return n == 0, str(n)
 
     check.__name__ = name
@@ -102,6 +123,7 @@ TARGETS: Final[tuple[tuple[str, bool, Check | None, Check | None], ...]] = (
     ("T-P9", False, _zero("T-P9", "patches_harmful"), None),
     ("MM-clean", False, _zero("MM-clean", "false_mm_clean"), None),
     ("ACC-gen", False, _zero("ACC-gen", "accusing_gen"), None),
+    ("T-P14", False, _refs("T-P14", "tp14_refs", ("accusing_gen", "false_mm_clean")), None),
     ("SUG", False, _zero("SUG", "suggestions_wrong"), None),
     ("LINK", False, _zero("LINK", "wrong_link"), None),
     ("T-P4", False, _rate("core_wrong", "readable", 1, 1000), _rate("core_wrong", "readable", 1, 1000)),
@@ -190,11 +212,70 @@ def replay_misses(runs: Path) -> tuple[dict[str, int], list[str]]:
     return per, parts
 
 
+def _reader_cells(doc: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    return [
+        {
+            "style": src,
+            "noise": "clean",
+            "entries": c.get("strings", 0),
+            "unreadable_all": c.get("unreadable_all", 0),
+            "readable": c.get("readable_with_record", 0),
+            "core_wrong": c.get("core_wrong", 0),
+            "silent_doi": c.get("doi_disagree", 0),
+        }
+        for src, c in sorted(doc["counts"].items())
+        if src != "all"
+    ]
+
+
+def _cross_failures(cells: Sequence[Mapping[str, Any]], *, reader: bool) -> list[str]:
+    """``target: style/noise value, ...`` for every style x noise cell that fails a target."""
+    fails: dict[str, list[str]] = {}
+    pairs = sorted({(str(c["style"]), str(c["noise"])) for c in cells})
+    for style, noise in pairs:
+        rows = [c for c in cells if str(c["style"]) == style and str(c["noise"]) == noise]
+        for target, res in evaluate(rows, reader=reader, group="")[0][1].items():
+            if res is not None and not res[0]:
+                fails.setdefault(target, []).append(f"{style}/{noise} {res[1]}")
+    names = [t for t, *_ in TARGETS]
+    return [f"- {t}: {', '.join(fails[t])}" for t in names if t in fails]
+
+
+def _grammars(name: str, doc: Mapping[str, Any]) -> list[str]:
+    grammars = doc.get("grammars") or {}
+    every = grammars.get("all") or {}
+    if not every:
+        return []
+    total = sum(every.values())
+    lines = [
+        f"\n## {name}: grammar each list was read with\n",
+        f"{total} lists: "
+        + ", ".join(
+            f"{g} {n} ({100 * n / total:.1f}%)"
+            for g, n in sorted(every.items(), key=lambda kv: (-kv[1], kv[0]))
+        ),
+        "",
+        "| source | lists | grammars |",
+        "|---|---|---|",
+    ]
+    for src, counts in sorted(grammars.items()):
+        if src == "all":
+            continue
+        n = sum(counts.values())
+        lines.append(
+            f"| {src} | {n} | "
+            + ", ".join(f"{g} {k}" for g, k in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+            + " |"
+        )
+    return lines
+
+
 def summary_markdown(
     diags: Sequence[tuple[str, Path]],
     stress: Path | Sequence[Path] | None,
-    real_dev: Path | None,
+    real_dev: Path | Sequence[tuple[str, Path]] | None,
     runs: Sequence[tuple[str, Path]] = (),
+    real_sets: Sequence[str] = (),
 ) -> str:
     """The summary (module docstring)."""
     sets: list[tuple[str, list[Mapping[str, Any]], bool, list[str]]] = []
@@ -220,39 +301,41 @@ def summary_markdown(
             by_split.setdefault(str(c["split"]), []).append(c)
         for split, cells in sorted(by_split.items()):
             label = name if len(by_split) == 1 else f"{name}/{split}"
-            sets.append((label, cells, False, [f"partitions {doc.get('partitions')}, failed {len(failed)}"]))
+            extra = [f"partitions {doc.get('partitions')}, failed {len(failed)}", ""]
+            if name in real_sets:
+                extra.append(
+                    "Real reference lists: the gold is the registry record of the deposited DOI, not "
+                    "the printed text, so T-P4, T-P4b, T-P4s and MM-clean are upper bounds (a field the "
+                    "citing author wrote differently counts); every accusing verdict is a false one."
+                )
+            sets.append((label, cells, False, extra))
     folders = [] if stress is None else [stress] if isinstance(stress, Path) else list(stress)
     for folder in folders:
         cells = json.loads((folder / "cells.json").read_text(encoding="utf-8"))
         for part in sorted({str(c["part"]) for c in cells}):
             sets.append((part, [c for c in cells if c["part"] == part], True, []))
-    if real_dev is not None:
-        doc = json.loads((real_dev / "summary.json").read_text(encoding="utf-8"))
-        cells = [
-            {
-                "style": src,
-                "noise": "clean",
-                "entries": c.get("strings", 0),
-                "unreadable_all": c.get("unreadable_all", 0),
-                "readable": c.get("readable_with_record", 0),
-                "core_wrong": c.get("core_wrong", 0),
-                "silent_doi": c.get("doi_disagree", 0),
-            }
-            for src, c in sorted(doc["counts"].items())
-            if src != "all"
-        ]
+    readers = (
+        [] if real_dev is None else [("real-dev", real_dev)] if isinstance(real_dev, Path) else list(real_dev)
+    )
+    grammar_lines: list[str] = []
+    for name, folder in readers:
+        doc = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
         sets.append(
             (
-                "real-dev",
-                cells,
+                f"{name} (reader)",
+                _reader_cells(doc),
                 True,
-                ["T-P4 against the registry record (upper bound); T-P3 against the deposited DOI"],
+                [
+                    "reader only; T-P4 against the registry record (upper bound); "
+                    "T-P3 against the deposited DOI"
+                ],
             )
         )
+        grammar_lines += _grammars(name, doc)
 
     out: list[str] = ["# Paste path: development measurements against the internal targets", ""]
     out.append(
-        "Targets: T-P1, T-P13, T-P2, T-P3, T-P5, T-P9, MM-clean, ACC-gen, SUG and LINK are counts "
+        "Targets: T-P1, T-P13, T-P2, T-P3, T-P5, T-P9, MM-clean, ACC-gen, T-P14, SUG and LINK are counts "
         "that must be 0; T-P4, T-P4b and T-P4s <= 0.1% of the references read `readable`; T-P7 <= 5% on "
         "clean text. "
         "`-` = not applicable (reader-only sets) or nothing to count. Cells: PASS/FAIL and the "
@@ -302,6 +385,10 @@ def summary_markdown(
         details += _table("style", by_style)
         details.append("")
         details += _table("noise", by_noise)
+        cross = _cross_failures(cells, reader=reader)
+        details.append("")
+        details.append("Failing style x noise cells: " + ("none" if not cross else ""))
+        details += cross
     out.append("## Overview (overall value; FAIL if any style or noise profile fails)")
     out.append("")
     out += _table("set", overview)
@@ -309,6 +396,7 @@ def summary_markdown(
         out.append("")
         out += notes
     out += details
+    out += grammar_lines
     return "\n".join(out) + "\n"
 
 
@@ -317,9 +405,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--diag", action="append", default=[], help="NAME=DIR of a paste-diagnose output")
     ap.add_argument(
+        "--real-set", action="append", default=[], help="NAME of a --diag set of real reference lists"
+    )
+    ap.add_argument(
         "--stress", type=Path, action="append", default=[], help="a stress-format cells.json folder"
     )
-    ap.add_argument("--real-dev", type=Path)
+    ap.add_argument("--real-dev", action="append", default=[], help="[NAME=]DIR of a real-dev reader output")
     ap.add_argument("--runs", action="append", default=[], help="NAME=DIR of a replay (lenient misses)")
     a = ap.parse_args(argv)
     diags = []
@@ -327,7 +418,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         name, _, folder = d.partition("=")
         diags.append((name, Path(folder)))
     runs = [(n, Path(f)) for n, _, f in (r.partition("=") for r in a.runs)]
-    text = summary_markdown(diags, a.stress, a.real_dev, runs)
+    readers = []
+    for r in a.real_dev:
+        name, sep, folder = r.partition("=")
+        readers.append((name, Path(folder)) if sep else ("real-dev", Path(r)))
+    text = summary_markdown(diags, a.stress, readers or None, runs, a.real_set)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(text, encoding="utf-8")
     return 0

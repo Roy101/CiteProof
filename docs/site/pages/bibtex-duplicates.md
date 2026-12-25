@@ -1,4 +1,4 @@
-# How to find duplicate and incomplete BibTeX entries
+# How to find errors, duplicates and incomplete entries in a BibTeX file
 
 To find duplicate BibTeX entries, compare the entries of the `.bib` file by DOI or arXiv id and by title, authors, year and venue, and check each entry against the BibTeX or biblatex data model for missing fields and broken syntax. CiteProof, a free and open-source BibTeX checker, does both in one run: it groups entries that are the same publication, proposes the entry to keep and the citation keys to migrate, and reports missing required fields, duplicate keys, unbalanced braces and undefined `@string` macros. Your `.bib` file is never changed; corrected and merged copies are written next to it. Only `citeproof migrate-keys --write`, if you run it, rewrites citation keys in your `.tex` files.
 
@@ -24,6 +24,23 @@ To find duplicate BibTeX entries, compare the entries of the `.bib` file by DOI 
 3. For syntax and missing fields, run the full check: `citeproof check refs.bib`, and open `citeproof-out/report.html`.
 
 In the merged copy, the removed duplicates stay in the file as `@comment` blocks, so nothing is lost. `--merge probable` also merges the probable duplicates; review them first.
+
+## Where your BibTeX came from
+
+CiteProof checks every entry the same way wherever it was copied from, but each source has faults of its own. These are the common ones in computer science, with the rule that reports each:
+
+| Source | Typical fault | Rule |
+| --- | --- | --- |
+| Google Scholar | capitals lost because the title has no braces ("BERT" printed as "Bert"), reported when the style is known (`--style`, or `\bibliographystyle` with TeX installed) and it sets titles in sentence case | [CP-CONS-003](rules.html#CP-CONS-003) |
+| Google Scholar | `@article` for a conference paper | [CP-META-008](rules.html#CP-META-008) |
+| Google Scholar | the year of the preprint instead of the venue's | [CP-META-004](rules.html#CP-META-004) |
+| Google Scholar, Semantic Scholar | no DOI although the work has one | [CP-META-007](rules.html#CP-META-007) |
+| Semantic Scholar | an abbreviated venue, or no pages | [CP-META-005](rules.html#CP-META-005) or, for a conference name, [CP-META-011](rules.html#CP-META-011); [CP-META-013](rules.html#CP-META-013) |
+| DBLP | the arXiv (CoRR) record copied instead of the venue's record | [CP-STAT-003](rules.html#CP-STAT-003), when a registry links the two versions |
+| DBLP | a `crossref` field whose target entry was not copied | [CP-SYN-007](rules.html#CP-SYN-007) |
+| IEEE Xplore, ACM DL | the same conference written in several ways across entries | [CP-CONS-007](rules.html#CP-CONS-007) |
+| ACM DL, publisher pages | a required field missing, such as the title or the booktitle | [CP-SYN-004](rules.html#CP-SYN-004) |
+| arXiv | a `@misc` preprint whose published version is not linked | not reported: see [arXiv preprints](check-dois.html#arxiv-preprints-that-have-a-published-version) |
 
 ## What CiteProof reports
 

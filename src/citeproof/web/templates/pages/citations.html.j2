@@ -18,7 +18,7 @@ status_label, coverage (has_manuscript, listed, cited, uncited, missing), has_pa
 {% if not coverage.has_manuscript %}
 {{ ui.empty("No manuscript was checked (only a bibliography), so citations and coverage cannot be judged. Add the .tex, .aux or PDF file to the project and run the check again.") }}
 {% else %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Coverage of the bibliography by the citations</caption>
 <tbody>
@@ -67,7 +67,7 @@ status_label, coverage (has_manuscript, listed, cited, uncited, missing), has_pa
 </form>
 <p class="muted" aria-live="polite" data-filter-count="citations-table">{% if flt.active %}{{ rows | length }} of {{ total }} citations match.{% else %}{{ total | plural("citation") }}.{% endif %}</p>
 {% if rows %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="citations-table" data-sortable data-keynav>
 <caption class="visually-hidden">Citations in document order</caption>
 <thead>

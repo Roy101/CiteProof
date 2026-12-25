@@ -18,7 +18,7 @@ summary ((label, count)), evidence_page. -#}
 <section class="section" aria-labelledby="groups-title">
 <h2 id="groups-title">Duplicate groups</h2>
 {% if view.groups %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="groups-table" data-sortable data-keynav>
 <caption class="visually-hidden">Duplicate groups</caption>
 <thead>
@@ -47,7 +47,7 @@ summary ((label, count)), evidence_page. -#}
 <dt>Why canonical</dt><dd>{% if group.canonical_reason %}{{ group.canonical_reason | join("; ") }}{% else %}<span class="muted">none recorded</span>{% endif %}</dd>
 <dt>Rules</dt><dd>{% if group.triggered_rule_ids %}<span class="mono">{{ group.triggered_rule_ids | join(", ") }}</span>{% else %}<span class="muted">none</span>{% endif %}</dd>
 </dl>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Members</caption>
 <thead>
@@ -66,7 +66,7 @@ summary ((label, count)), evidence_page. -#}
 </table>
 </div>
 {% if g.pairs %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Pair evidence</caption>
 <thead>
@@ -88,7 +88,7 @@ summary ((label, count)), evidence_page. -#}
 </div>
 {% endif %}
 {% if group.consolidation %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Consolidated fields</caption>
 <thead>
@@ -109,7 +109,7 @@ summary ((label, count)), evidence_page. -#}
 </div>
 {% endif %}
 {% if group.proposed_diffs %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Proposed changes to the canonical entry (need approval)</caption>
 <thead>
@@ -146,7 +146,7 @@ summary ((label, count)), evidence_page. -#}
 <h2 id="migration-title">Key migration map</h2>
 {% if view.migrations %}
 <p class="section-intro">Citation keys to replace in the manuscript when the duplicates are consolidated ({{ result.key_migration_map.key_comparison | humanize }} key comparison). <span class="mono">citeproof migrate</span> applies it as a dry run first.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="migration-table" data-sortable data-keynav>
 <caption class="visually-hidden">Key migration map</caption>
 <thead>
@@ -173,7 +173,7 @@ summary ((label, count)), evidence_page. -#}
 <section class="section" aria-labelledby="related-title">
 <h2 id="related-title">Related publications</h2>
 <p class="section-intro">Preprints, extended versions and errata of each other. They are different publications and are never merged.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Related publications</caption>
 <thead>
@@ -199,7 +199,7 @@ summary ((label, count)), evidence_page. -#}
 {% if view.renames %}
 <section class="section" aria-labelledby="renames-title">
 <h2 id="renames-title">Identical keys on different publications</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Proposed key renames</caption>
 <thead>

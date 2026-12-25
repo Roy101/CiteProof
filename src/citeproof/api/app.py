@@ -56,6 +56,7 @@ import asyncio
 import base64
 import binascii
 import contextlib
+import copy
 import errno
 import hashlib
 import hmac
@@ -66,10 +67,12 @@ import logging
 import os
 import re
 import secrets
-from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
+import threading
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable, Collection, Mapping, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, TypeVar
@@ -86,6 +89,7 @@ from starlette.routing import Match
 from citeproof import __version__
 from citeproof.adapters.accounts import form_key
 from citeproof.adapters.platform import SystemName, user_data_dir
+from citeproof.api.usage_middleware import UsageMiddleware, trusted_ip
 from citeproof.branding import SUMMARY
 from citeproof.errors import (
     CiteProofError,
@@ -99,7 +103,13 @@ from citeproof.errors import (
     UsageError,
 )
 from citeproof.model.base import canonical_dumps, export_jsonable
-from citeproof.pipeline.service_impl import RETRY_AFTER_S, VISITOR_ADDRESS, HostedLimits
+from citeproof.pipeline.service_impl import (
+    RETRY_AFTER_S,
+    VISITOR_ADDRESS,
+    VISITOR_COUNTRY,
+    VISITOR_VIA_API,
+    HostedLimits,
+)
 from citeproof.pipeline.services import open_services
 from citeproof.pipeline.tenancy import (
     ACCOUNT_COOKIE,
@@ -110,6 +120,7 @@ from citeproof.pipeline.tenancy import (
     Tenant,
     cookie_name,
 )
+from citeproof.pipeline.usage import UsageCounter, counted_pages, objects_to_counting
 
 if TYPE_CHECKING:
     from citeproof.pipeline.service_impl import LocalServices
@@ -151,6 +162,7 @@ __all__ = [
     "request_cookie_name",
     "serve",
     "server_log_config",
+    "trusted_client_ip",
     "uvicorn_options",
     "visitor_address",
     "web_session_value",
@@ -181,6 +193,7 @@ ROUTE_MODULES: Final[tuple[str, ...]] = (
     "citations",
     "render",
     "stats",
+    "usage",
     "rules",
 )
 #: Web UI modules of ``citeproof.web``; each one that exposes ``router`` or ``register(app)`` is mounted.
@@ -232,7 +245,7 @@ MAX_SESSION_HOURS: Final = 400 * 24
 #: Seconds between two sweeps for expired private workspaces while the server runs.
 SWEEP_INTERVAL_S: Final = 300.0
 #: Routes that never need the bearer token (liveness checks).
-_OPEN_PATHS: Final = frozenset({f"{API_PREFIX}/health"})
+_OPEN_PATHS: Final = frozenset({f"{API_PREFIX}/health", f"{API_PREFIX}/usage"})
 _UNSAFE_METHODS: Final = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 _READ_METHODS: Final = frozenset({"GET", "HEAD"})
 _LOOPBACK_NAMES: Final = frozenset({"localhost", "localhost.", "ip6-localhost", "ip6-loopback"})
@@ -324,6 +337,15 @@ class ApiSettings:
     #: on the home page when the server serves the website.
     google_site_verification: str | None = None
     bing_site_verification: str | None = None
+    #: Folder of the usage totals (``citeproof serve --usage-dir``): the server counts visits
+    #: and checks as daily totals there, without keeping any address
+    #: (:mod:`citeproof.pipeline.usage`). Only on a public server with private sessions
+    #: (``hosted``); ``None``: nothing is counted.
+    usage_dir: Path | None = None
+    #: Addresses or networks of the reverse proxy besides loopback (``citeproof serve
+    #: --trusted-proxy``), whose ``X-Real-IP`` header is believed: the Docker bridge gateway
+    #: when nginx on the host reaches the server in a container. No other peer is believed.
+    trusted_proxies: tuple[str, ...] = ()
 
     @property
     def session_lifetime(self) -> timedelta:
@@ -853,24 +875,26 @@ def _has_route(request: Request) -> bool:
 _ADDRESS_KEY: Final = secrets.token_bytes(32)
 
 
-def visitor_address(request: Request) -> str | None:
-    """The opaque key of the visitor's network address on a server many people use: a keyed
-    hash of the ``X-Real-IP`` header that the reverse proxy on the same machine sets (the
-    nginx site file overwrites whatever a client sent). The header is trusted only from a
-    loopback or private address (nginx on this machine, or the Docker bridge in front of the
-    container); otherwise, and without the header, ``None``. The address itself is neither
-    kept nor logged."""
-    given = request.headers.get("x-real-ip", "").strip()
+def trusted_client_ip(
+    request: Request, proxies: Collection[str] = ()
+) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    """The visitor's network address in the ``X-Real-IP`` header that the reverse proxy
+    sets (the nginx site file overwrites whatever a client sent). The header is trusted only
+    from a loopback address (nginx on this machine) or one of ``proxies``
+    (``--trusted-proxy``: the Docker bridge gateway in front of the container); otherwise,
+    and without the header, ``None``. Callers keep the address in local variables only: it is
+    never stored or logged."""
     client = request.client.host if request.client is not None else ""
-    if not given or not client:
+    return trusted_ip(client, request.headers.get("x-real-ip", ""), proxies)
+
+
+def visitor_address(request: Request, proxies: Collection[str] = ()) -> str | None:
+    """The opaque key of the visitor's network address on a server many people use: a keyed
+    hash of the trusted ``X-Real-IP`` header (:func:`trusted_client_ip`), or ``None``. The
+    address itself is neither kept nor logged."""
+    if trusted_client_ip(request, proxies) is None:
         return None
-    try:
-        peer = ipaddress.ip_address(client)
-        ipaddress.ip_address(given)
-    except ValueError:
-        return None
-    if not (peer.is_loopback or peer.is_private):
-        return None
+    given = request.headers.get("x-real-ip", "").strip()
     return hmac.new(_ADDRESS_KEY, given.encode("ascii"), hashlib.sha256).hexdigest()[:24]
 
 
@@ -878,6 +902,7 @@ def _guard(
     settings: ApiSettings,
     tenancy: Tenancy | None = None,
     site: Site | None = None,
+    usage: UsageCounter | None = None,
 ) -> Callable[[Request, Callable[[Request], Awaitable[Response]]], Awaitable[Response]]:
     token = settings.token.get_secret_value().encode("utf-8") if settings.token is not None else None
     session = web_session_value(settings.token) if settings.token is not None else None
@@ -887,6 +912,7 @@ def _guard(
     allowed = frozenset(settings.allowed_hosts) if token is None and not loopback_only else frozenset()
     # names a reverse proxy on this machine passes on to a server on a loopback address
     proxied = frozenset(settings.allowed_hosts) if loopback_only else frozenset()
+    proxies = settings.trusted_proxies
 
     async def guard(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         path = request.url.path
@@ -924,10 +950,14 @@ def _guard(
                 )
         if response is None:
             hosted = tenancy is not None and tenancy.hosted is not None
-            address = VISITOR_ADDRESS.set(visitor_address(request) if hosted else None)
+            address = VISITOR_ADDRESS.set(visitor_address(request, proxies) if hosted else None)
+            country = VISITOR_COUNTRY.set(_visitor_country(request, usage, proxies))
+            via_api = VISITOR_VIA_API.set(api)
             try:
                 response = await call_next(request)
             finally:
+                VISITOR_VIA_API.reset(via_api)
+                VISITOR_COUNTRY.reset(country)
                 VISITOR_ADDRESS.reset(address)
                 if counted is not None and tenancy is not None:
                     tenancy.leave_request(counted)
@@ -952,6 +982,24 @@ def _guard(
         return response
 
     return guard
+
+
+def _visitor_country(
+    request: Request, usage: UsageCounter | None, proxies: Collection[str] = ()
+) -> Callable[[], str | None] | None:
+    """How to find the visitor's country, for a request that may start a check on a server
+    that counts its use. The country is looked up only when a check is accepted (the run
+    queue calls this), never for other requests. ``None`` (counted as unknown) for a browser
+    that objects to counting (GPC, DNT) and for a request that did not come through the
+    trusted proxy."""
+    if usage is None or request.method not in _UNSAFE_METHODS:
+        return None
+    if objects_to_counting({k.lower(): v for k, v in request.headers.items()}):
+        return None
+    ip = trusted_client_ip(request, proxies)
+    if ip is None:
+        return None
+    return lambda: usage.country_of(ip)
 
 
 def _has_session(request: Request, session: str | None) -> bool:
@@ -1295,6 +1343,18 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
                 svc.close()
             raise
 
+    counter: UsageCounter | None = None
+    if cfg.usage_dir is not None:
+        if tenancy is None or tenancy.hosted is None:
+            if owned:
+                svc.close()
+            raise UsageError(
+                "usage counting applies to a public server with private sessions only "
+                "(--private-sessions with --host or --allowed-host)"
+            )
+        counter = _open_counter(cfg.usage_dir)
+        svc.worker.usage = counter
+
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         sweeper = (
@@ -1302,15 +1362,24 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
             if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE
             else None
         )
+        flusher = asyncio.create_task(_flush_forever(counter)) if counter is not None else None
         try:
             yield
         finally:
-            if sweeper is not None:
-                sweeper.cancel()
-                with contextlib.suppress(asyncio.CancelledError):
-                    await sweeper
-            if owned:
-                svc.close()
+            for task in (sweeper, flusher):
+                if task is not None:
+                    task.cancel()
+                    with contextlib.suppress(asyncio.CancelledError):
+                        await task
+            # the checks stop first (a running one is asked to stop, the waiting ones are
+            # dropped), so that the totals written last count them as stopped
+            try:
+                if owned:
+                    svc.close()
+            finally:
+                if counter is not None:
+                    svc.worker.usage = None
+                    await run_in_threadpool(_close_counter, counter)
 
     app = FastAPI(
         title="CiteProof",
@@ -1335,15 +1404,131 @@ def create_app(settings: ApiSettings | None = None, *, services: LocalServices |
     app.state.api_routes = _register(app, "citeproof.api.routes", ROUTE_MODULES, prefix=API_PREFIX)
     app.state.web_modules = _register(app, "citeproof.web", WEB_MODULES, prefix=None)
     site = _without_routes(_load_site(cfg.site_dir), app)
+    # the public numbers of this server (GET /api/v1/usage, the website's live parts and the
+    # pages of the checker): computed at most once a minute
+    app.state.usage = counter
+    app.state.usage_summary = _summary_cache(counter)
+    if site is not None and counter is not None:
+        site = site.with_fragments(
+            _usage_fragments(app.state.usage_summary, counter), seconds=USAGE_SUMMARY_S
+        )
     # the public website beside the checker (None: none); read by the pages of the web UI
     app.state.site = site
-    app.middleware("http")(_guard(cfg, tenancy, site))
+    app.middleware("http")(_guard(cfg, tenancy, site, counter))
     app.add_middleware(BodyLimitMiddleware, settings=cfg)
     app.add_middleware(HeadAsGetMiddleware)
+    if counter is not None:
+        # outermost: it sees HEAD as HEAD and the answer as it leaves
+        pages = counted_pages(site.files if site is not None else ())
+        app.add_middleware(UsageMiddleware, counter=counter, pages=pages, proxies=cfg.trusted_proxies)
     if tenancy is not None and tenancy.mode is TenancyMode.PRIVATE and app.state.web_modules:
         # forms a visitor has open stay valid when the server restarts (an update)
         app.state.web_csrf_secret = form_key(workspace)
     return app
+
+
+#: Seconds between two writes of the usage totals, and between two looks at the country
+#: database file (a monthly replacement is picked up without a restart).
+USAGE_FLUSH_S: Final = 60.0
+USAGE_RELOAD_S: Final = 600.0
+#: Seconds the public usage numbers are kept once computed.
+USAGE_SUMMARY_S: Final = 60.0
+
+
+def _open_counter(folder: Path) -> UsageCounter:
+    """The usage counter of ``--usage-dir`` (its country database, when there is one)."""
+    from citeproof.adapters.ip_country import DATABASE_FILE, IpCountry
+
+    database = folder / DATABASE_FILE
+    countries = IpCountry.open(database) if database.exists() else None
+    return UsageCounter(folder, countries).open()
+
+
+def _close_counter(counter: UsageCounter) -> None:
+    try:
+        counter.close()
+    except Exception as exc:
+        _log.error("writing the usage totals at shutdown failed: %s", type(exc).__name__)
+
+
+async def _flush_forever(counter: UsageCounter) -> None:
+    """Write the usage totals every :data:`USAGE_FLUSH_S` (which also starts a new day at
+    midnight UTC, dropping the day's key) and look for a new country database every
+    :data:`USAGE_RELOAD_S`. An error never ends the task."""
+    loop = asyncio.get_running_loop()
+    last_reload = loop.time()
+    while True:
+        await asyncio.sleep(USAGE_FLUSH_S)
+        try:
+            await run_in_threadpool(counter.flush)
+            countries = counter.countries
+            if countries is not None and loop.time() - last_reload >= USAGE_RELOAD_S:
+                last_reload = loop.time()
+                await run_in_threadpool(countries.maybe_reload, today=datetime.now(UTC).date())
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            _log.error("writing the usage totals failed: %s", type(exc).__name__)
+
+
+def _summary_now() -> datetime:
+    """The time the public numbers are computed at (they end at the midnight UTC before it)."""
+    return datetime.now(UTC)
+
+
+def _summary_cache(counter: UsageCounter | None) -> Callable[[], dict[str, object]]:
+    """``app.state.usage_summary``: the public object of :func:`public_summary`, kept for
+    :data:`USAGE_SUMMARY_S`."""
+    from citeproof.pipeline.countries import load_countries
+    from citeproof.pipeline.usage import public_summary, summary_off, summary_unavailable
+
+    if counter is None:
+        return summary_off
+    countries = load_countries()
+    lock = threading.Lock()
+    kept: list[tuple[float, dict[str, object]]] = []
+
+    def summary() -> dict[str, object]:
+        now = time.monotonic()
+        with lock:
+            if kept and kept[0][0] > now:
+                return copy.deepcopy(kept[0][1])
+        totals = counter.snapshot()
+        body = (
+            summary_unavailable()
+            if totals is None
+            else public_summary(totals, now=_summary_now(), countries=countries)
+        )
+        with lock:
+            kept[:] = [(now + USAGE_SUMMARY_S, body)]
+        return copy.deepcopy(body)
+
+    return summary
+
+
+#: The live parts of the website's pages that a counting server fills in, and the templates
+#: (``citeproof/web/templates/site/``) that make them.
+USAGE_FRAGMENTS: Final[Mapping[str, str]] = {
+    "usage-online": "site/_usage_online.html.j2",
+    "counting-note": "site/_counting_note.html.j2",
+    "counting-privacy": "site/_counting_privacy.html.j2",
+}
+
+
+def _usage_fragments(
+    summary: Callable[[], dict[str, object]], counter: UsageCounter
+) -> dict[str, Callable[[], str]]:
+    """The fragments of :data:`USAGE_FRAGMENTS`, each rendered with ``usage`` (the public
+    object) and ``country_database`` (whether countries are looked up). A missing template
+    raises, and the page keeps its fallback."""
+    from citeproof.web.site_files import render_fragment
+
+    def fragment(template: str) -> Callable[[], str]:
+        return lambda: render_fragment(
+            template, usage=summary(), country_database=counter.countries is not None
+        )
+
+    return {name: fragment(template) for name, template in USAGE_FRAGMENTS.items()}
 
 
 def _load_site(folder: Path | None) -> Site | None:

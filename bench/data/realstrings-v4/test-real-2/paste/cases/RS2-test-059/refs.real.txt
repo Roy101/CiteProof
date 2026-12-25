@@ -1,0 +1,32 @@
+W. van der Lugt, Zintl ions as structural units in liquid alloys, Phys. Scripta, 1991, Vol. 1991, No. T39, P. 372–377.
+M.-L. Saboungi, W. Geertsma, and D.L. Price, Ordering in liquid alloys, Ann. Rev. Phys. Chem., 1990, Vol. 41, P. 207–244.
+V.F. Gantmakher, Chemical localization, Physics–Uspekhi, 2002, Vol. 45, No. 11, P. 1165–1174.
+V.T. Nguyen and J.E. Enderby, The electronic structure of lithium–based liquid semiconducting alloys, Philos. Mag., 1977, Vol. 35, No. 4, P. 1013–1019.
+W.F. Calaway and M.-L. Saboungi, Electrical resistivity of the Na–Pb system: measurements and interpretation, J. Phys. F: Met. Phys., 1983, Vol. 13, No. 6, P. 1213–1223.
+J.A. Meijer, W. Geertsma, and W. van der Lugt, Electrical resistivities of liquid alkali–lead and alkali–indium alloys, J. Phys. F: Met. Phys., 1985, Vol. 15, No. 4, P. 899–910.
+J.A. Meijer, G.J.B. Vinke, and W. van der Lugt, Resistivity of liquid Rb–Pb and Cs–Pb alloys, J. Phys. F: Met. Phys., 1986, Vol. 16, No. 7, P. 845–851.
+G. Steinleitner, W. Freyland, and F. Hensel, Electrical conductivity and excess volume of the liquid alloy system Li–Bi, Berichte der Bunsengesellschaft für Physikalische Chemie, 1975, Vol. 79, No. 12, P. 1186–1189.
+H.T.J. Reijers, M.-L. Saboungi, D.L. Price, J.W. Richardson, K.J. Volin, and W. van der Lugt, Structural properties of liquid alkali-metal – lead alloys: NaPb, KPb, RbPb, and CsPb, Phys. Rev. B, 1989, Vol. 40, No. 9, P. 6018–6029.
+K. Hochgesand and R. Winter, Structure of the equiatomic liquid alloys K–Sb, K–Bi, and Rb–Bi over a wide temperature range, J. Chem. Phys., 2000, Vol. 112, No. 17, P. 7551–7556.
+S.A. van der Aart, V.W.J. Verhoeven, P. Verkerk, and W. van der Lugt, Structure of liquid caesium–bismuth alloys studied by neutron diffraction, J. Chem. Phys., 2000, Vol. 112, No. 2, P. 857–863.
+M.-L. Saboungi, J. Marr, and M. Blander, Thermodynamic properties of a quasi-ionic alloy from electromotive force measurements: The Li–Pb system, J. Chem. Phys., 1978, Vol. 68, No. 4, P. 1375–1384.
+M.-L. Saboungi, S.J. Herron, and R. Kumar, Thermodynamic properties of molten sodium–lead alloys: EMF measurements and interpretation, Berichte der Bunsengesellschaft für Physikalische Chemie, 1985, Vol. 89, No. 4, P. 375–380.
+M.-L. Saboungi, S.R. Leonard, and J. Ellefson, Anomalous behavior of liquid K–Pb alloys: Excess stability, entropy and heat capacity, J. Chem. Phys., 1986, Vol. 85, No. 10, P. 6072–6081.
+C. van der Marel, A.B. van Oosten, W. Geertsma, and W. van der Lugt, The electrical resistivity of liquid Li–Sn, Na–Sn and Na–Pb alloys: strong effects of chemical interactions, J. Phys. F: Met. Phys., 1982, Vol. 12, No. 10, P. 2349–2361.
+W. Geertsma, J. Dijkstra, and W. van der Lugt, Electronic structure and charge-transfer-induced cluster formation in alkali–group-IV alloys, J. Phys. F: Met. Phys., 1984, Vol. 14, No. 8, P. 1833–1845.
+A. Petric, A.D. Pelton, and M.-L. Saboungi, Thermodynamic properties of liquid K–Bi alloys by electromotive force measurements, J. Phys. F: Met. Phys., 1988, Vol. 18, No. 7, P. 1473–1489.
+A. Petric, A.D. Pelton, and M.-L. Saboungi, Electromotive force measurements in molten Rb–Bi alloys with a rubidium β″–alumina electrolyte, J. Electrochem. Soc., 1988, Vol. 135, No. 11, P. 2754–2760.
+R.A. Khairulin, S.V. Stankus, R.N. Abdullaev, and V.A. Morozov, The interdiffusion in sodium–lead melts of compositions from 2.5 to 41.1 at. % Pb, J. Phase Equilib. Diffus., 2012, Vol. 33, No. 5, P. 369–374.
+R.N. Abdullaev, R.A. Khairulin, and S.V. Stankus, Interdiffusion in potassium–lead melts in a wide range of concentrations, Thermophysics and Aeromechanics, 2014, Vol. 21, No. 3, P. 347–353.
+R.A. Khairulin, S.V. Stankus, and R.N. Abdullaev, Volumetric properties of liquid K–Pb alloys, Thermophysics and Aeromechanics, 2015, Vol. 22, No. 3, P. 345–350.
+R.A. Khairulin, R.N. Abdullaev, and S.V. Stankus, “Chemical contraction” in rubidium–bismuth melts, Russ. J. Phys. Chem. A, 2017, Vol. 91, No. 10, P. 1946–1950.
+R.A. Khairulin, S.V. Stankus, and R.N. Abdullaev, Interdiffusion in lithium–lead melts, Thermophysics and Aeromechanics, 2017, Vol. 24, No. 5, P. 773–778.
+R.A. Khairulin, S.V. Stankus, and R.N. Abdullaev, Mutual diffusion in liquid rubidium–bismuth alloys, J. Engng Thermophys., 2018, Vol. 27, No. 3, P. 303–306.
+R.A. Khairulin, R.N. Abdullaev, and S.V. Stankus, Volume contraction in liquid caesium–bismuth alloys, Phys. Chem. Liq., 2020, Vol. 58, No. 2, P. 143–149.
+R.A. Khairulin, R.N. Abdullaev, and S.V. Stankus, Volumetric properties of the liquid Cs-Pb system, Phys. Chem. Liq., 2021, Vol. 59, No. 1, P. 162–168.
+R.A. Khairulin, S.V. Stankus, and A.S. Kosheleva, The interdiffusion in melts of tin–lead system of eutectic and near-eutectic composition, High Temp., 2008, Vol. 46, No. 2, P. 212–217.
+J.R. Franz, F. Brouers, and C. Holzhey, Metal–non-metal transition in liquid alloys with polyvalent components, J. Phys. F: Met. Phys., 1982, Vol. 12, No. 11, P. 2611–2623.
+J.C. Hesson, H. Shimotake, and J.M. Tralmer, Densities of molten sodium–lead and sodium–bismuth alloys, JOM - The Journal of the Minerals, Metals and Materials Society, 1968, Vol. 20, No. 2, P. 6–7.
+W. Martin, N.M. Keita, P. Lamparter, and S. Steeb, Structure and density of gold–cesium–melts. IV. Density measurements with Au–Cs–melts, Phys. Chem. Liq., 1980, Vol. 10, No. 1, P. 85–93.
+M. Soltwisch, D. Quitmann, H. Ruppersberg, and J.B. Suck, Dynamic of concentration fluctuations in a heterocoordinated binary liquid alloys, Phys. Rev. B, 1983, Vol. 28, No. 10, P. 5583–5598.
+R.N. Singh and F. Sommer, Segregation and immiscibility in liquid binary alloys, Rep. Prog. Phys., 1997, Vol. 60, No. 1, P. 57–150.

@@ -1,0 +1,17 @@
+# /etc/cron.d/citeproof-ip-country: fetch the IP-to-country database for the usage counts.
+#
+# A server started with --usage-dir counts visits and checks as daily totals, with the country
+# of each visit from the DB-IP IP to Country Lite database (https://db-ip.com, licensed
+# CC BY 4.0) in its usage folder. DB-IP publishes a new file on the first day of each month;
+# this job fetches it on the 3rd. The running server picks the new file up within 10 minutes,
+# without a restart. Without the file, counting works and every country is unknown.
+#
+# Docker: deploy/docker-run.sh writes this file itself, with its DATA_DIR and image, as:
+#   41 9 3 * * root docker run --rm --read-only --tmpfs /tmp:size=64m --cap-drop ALL --security-opt no-new-privileges:true --log-driver none -v /srv/citeproof:/data IMAGE citeproof data fetch ip-country --dir /data/usage 2>&1 | logger -t citeproof-ip-country
+#
+# What it prints (the month fetched, or an error) goes to the system log:
+#   journalctl -t citeproof-ip-country
+#
+# systemd and a virtual environment (deploy/systemd/citeproof.service, with the "server" extra:
+# pip install "citeproof[api,server]"):
+41 9 3 * * citeproof /opt/citeproof/bin/citeproof data fetch ip-country --dir /srv/citeproof/usage 2>&1 | logger -t citeproof-ip-country

@@ -202,6 +202,13 @@ POSITIVE: list[tuple[str, str, str, str, Confidence]] = [
         "author",
         Confidence.MEDIUM,
     ),
+    (
+        "field_boundary_ambiguous",
+        "apa",
+        "Quorvan, T. (1998). Peat cover after drainage. Zelt Health Perspect 106, Suppl 2: 737–742.",
+        "journal",
+        Confidence.MEDIUM,
+    ),
 ]
 
 

@@ -405,8 +405,10 @@ def test_real_dev_report_on_synthetic_strings(tmp_path: Path) -> None:
 def _fake_deposit(root: Path) -> Path:
     dep = root / "deposit"
     for rel, pid in (
-        ("snapshots-paste-v1.5", "R-dev-001.paste-apa7"),
-        ("snapshots-paste-v2.2", "R-test-201.docx-acm"),
+        ("snapshots-paste-v1.6", "R-dev-001.paste-apa7"),
+        ("snapshots-paste-v2.3", "R-test-201.docx-acm"),
+        ("snapshots-paste-v3.1", "R-test-301.paste-ieee-word"),
+        ("snapshots-test-real.1", "RS-test-001.paste-real"),
     ):
         (dep / rel).mkdir(parents=True)
         (dep / rel / "release.json").write_text(
@@ -440,11 +442,23 @@ def test_measure_all_dry_run_runs_every_step_in_order(tmp_path: Path) -> None:
     assert done.returncode == 0, done.stderr
     assert "measure_summary" in done.stdout
     v1 = (out / "runs" / "v1.log").read_text(encoding="utf-8")
-    assert "citeproof_bench.cli run" in v1 and "--strict" in v1 and "--track docx-acm,paste-apa7 " in v1
+    assert "citeproof_bench.cli run" in v1 and "--strict" in v1 and "--track paste-apa7 " in v1
+    # each deposit is replayed on its own tracks
+    assert "--track docx-acm " in (out / "runs" / "v2.log").read_text(encoding="utf-8")
     assert "full_reading" in (out / "citeproof-full").read_text(encoding="utf-8")
     assert "paste-diagnose" in (out / "v2-diag.log").read_text(encoding="utf-8")
     assert "citeproof_bench.cli stress" in (out / "stress.log").read_text(encoding="utf-8")
-    assert "real-dev] not present" in done.stdout
+    assert "devtools.house_styles" in (out / "house.log").read_text(encoding="utf-8")
+    v3 = (out / "runs" / "v3.log").read_text(encoding="utf-8")
+    assert "--track paste-ieee-word " in v3 and "corpus-v3" in v3 and "snapshots-paste-v3" in v3
+    tr = (out / "runs" / "tr.log").read_text(encoding="utf-8")
+    assert "--track paste-real " in tr and "realstrings-v3/test-real" in tr
+    assert "paste-diagnose" in (out / "v3-diag.log").read_text(encoding="utf-8")
+    assert "paste-diagnose" in (out / "tr-diag.log").read_text(encoding="utf-8")
+    assert not (out / "tr-score.log").exists()  # a real set is diagnosed, not scored
+    assert "--real-set test-real" in done.stdout and "v3-paste-dev=" in done.stdout
+    # no real-dev folder given: those sets are left out
+    assert not (out / "runs" / "rd.log").exists() and not (out / "runs" / "rd2.log").exists()
     bad = subprocess.run(  # noqa: S603 - fixed argv, no shell
         ["bash", str(script), "x"],  # noqa: S607 - bash on PATH
         env=env,
@@ -453,3 +467,45 @@ def test_measure_all_dry_run_runs_every_step_in_order(tmp_path: Path) -> None:
         check=False,
     )
     assert bad.returncode == 2
+
+
+def test_measure_all_dry_run_takes_the_real_sets_and_a_subset(tmp_path: Path) -> None:
+    script = BENCH / "devtools" / "measure_all.sh"
+    rd2 = tmp_path / "rd2"
+    (rd2 / "snapshots").mkdir(parents=True)
+    # recorded with OpenAlex answering nothing only: replayed with the variant openalex-gap
+    (rd2 / "snapshots" / "release.json").write_text(
+        json.dumps({"recordings": {"a5-gap-openalex": {"partitions": {"RD2-0001.paste-real": {}}}}}),
+        encoding="utf-8",
+    )
+    (rd2 / "real-dev-input").mkdir()
+    (rd2 / "real-dev-input" / "springer.jsonl").write_text("{}\n", encoding="utf-8")
+    out = tmp_path / "out"
+    env = {
+        **os.environ,
+        "DEPOSIT": str(_fake_deposit(tmp_path)),
+        "PY": sys.executable,
+        "DRY_RUN": "1",
+        "JOBS": "3",
+        "REALDEV2_SET": str(rd2),
+        "SETS": "real-dev-2,v1",
+    }
+    done = subprocess.run(  # noqa: S603 - fixed argv, no shell
+        ["bash", str(script), str(BENCH.parent), str(out)],  # noqa: S607 - bash on PATH
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert done.returncode == 0, done.stderr
+    rd2_log = (out / "runs" / "rd2.log").read_text(encoding="utf-8")
+    assert "--track paste-real " in rd2_log and "--jobs 3 " in rd2_log and "--strict" in rd2_log
+    assert "--variant openalex-gap " in rd2_log
+    assert "--variant default " in (out / "runs" / "v1.log").read_text(encoding="utf-8")
+    assert "cli real-dev --input" in (out / "real-dev-2.log").read_text(encoding="utf-8")
+    assert "--real-set real-dev-2" in done.stdout and "real-dev-2=" in done.stdout
+    assert (out / "runs" / "v1.log").exists()
+    for left_out in ("v2", "v3", "tr"):
+        assert not (out / "runs" / f"{left_out}.log").exists()
+    assert not (out / "stress.log").exists()

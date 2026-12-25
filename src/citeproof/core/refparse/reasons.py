@@ -21,6 +21,7 @@ __all__ = [
     "IDENTITY_UNRELIABLE_REASONS",
     "READING_ENTRY_REASONS",
     "READING_FIELD_REASONS",
+    "READING_NEUTRAL_REASONS",
     "READING_UNRELIABLE_REASONS",
     "REASONS",
     "checked_reasons",
@@ -210,19 +211,69 @@ READING_FIELD_REASONS: Final[frozenset[str]] = frozenset(
     }
 )
 
-#: Every reason code that means "this field, or this reference, was not read reliably": the
-#: identity reasons above, the field reasons and the reasons about the reference as a whole (a
-#: damaged, glued, too short or too long reference). A reference read from plain text receives an
+#: The registered reason codes that do NOT put a reading of plain text in doubt: how a list was
+#: split into references, text that was dropped before reading (a heading, deleted text, link
+#: labels), notes on a value that was read (a year suffix letter, a truncated author list), and
+#: the codes of other inputs (PDF glyphs and layout, citations in a text, cross-artifact links,
+#: BibTeX macros). Every other code of :data:`REASONS` means "not read reliably": a new code is
+#: therefore counted as unreliable until it is listed here, so a reader flag can never be
+#: forgotten by the verdict and the corrected list (tests/unit/registries).
+READING_NEUTRAL_REASONS: Final[frozenset[str]] = frozenset(
+    {
+        "author_list_truncated",
+        "author_year_citation_ambiguous",
+        "backref_stripped",
+        "cid_glyph_unmapped",
+        "citation_target_unresolved",
+        "column_order_uncertain",
+        "docx_deleted_text_dropped",
+        "docx_field_code_dropped",
+        "entry_split_by_blank_line",
+        "entry_split_by_indent",
+        "entry_split_by_line",
+        "entry_split_by_number",
+        "entry_split_by_opening",
+        "entry_split_by_paragraph",
+        "entry_split_by_spacing",
+        "label_only_identity",
+        "leading_text_dropped",
+        "ligature_unmapped",
+        "link_by_label_only",
+        "link_by_order_only",
+        "link_metadata_near_threshold",
+        "math_font_line_skipped",
+        "math_symbol_glyph",
+        "numbering_gap",
+        "numeric_citation_ambiguous",
+        "numeric_parenthesis_citation",
+        "orphan_lines",
+        "outside_clip_path",
+        "outside_page_box",
+        "page_label_unavailable",
+        "reference_heading_missing",
+        "reference_heading_stripped",
+        "section_end_uncertain",
+        "split_by_hyperref_anchor",
+        "superscript_citation_gated",
+        "superscript_footnote_ambiguous",
+        "undefined_macro_in_value",
+        "unknown_macro_dropped",
+        "web_link_label_removed",
+        "year_not_numeric",
+        "year_suffix_letter",
+    }
+)
+
+#: Every reason code that means "this field, or this reference, was not read reliably": every
+#: registered code that is not :data:`READING_NEUTRAL_REASONS` (the identity reasons above, the
+#: field reasons and the reasons about the reference as a whole: a damaged, glued, too short or
+#: too long reference, and any code added later). A reference read from plain text receives an
 #: accusing verdict or ``METADATA_MISMATCH`` only when no reason of :data:`READING_ENTRY_REASONS`
 #: is on the reference and none of these is on a field the verdict could rest on (title, authors,
 #: year, DOI, venue, volume, issue, pages); a detail of it is written into the corrected list only
 #: under the same test for that detail and for the fields the match rests on
 #: (VERIFICATION_PROTOCOL.md section 7.3, ``verdict.text_basis@1``; ``report.reflist_exports``).
-READING_UNRELIABLE_REASONS: Final[frozenset[str]] = (
-    IDENTITY_UNRELIABLE_REASONS
-    | READING_FIELD_REASONS
-    | frozenset({"entry_too_long", "entry_too_short", "glued_label", "no_year_no_identifier"})
-)
+READING_UNRELIABLE_REASONS: Final[frozenset[str]] = frozenset(REASONS) - READING_NEUTRAL_REASONS
 
 #: The reasons of :data:`READING_UNRELIABLE_REASONS` that make a whole reference unreliable when
 #: they are on the reference itself. A field reason on the reference (where the reader also
@@ -240,14 +291,15 @@ DOI_ONLY_REASON: Final = "style_checked_by_doi_only"
 #: (or ``unreadable`` without a clean DOI) by :func:`citeproof.formats.reflist.gate.doi_only`.
 #:
 #: The cap is the per-style release switch of EVALUATION.md section 2.17: a style is listed here,
-#: by its grammar id, when the lists it reads failed the held-out scoring (corpus-v3, section
-#: 13.30, rule pre-registered before the score). The website's accuracy page and the report then
+#: by its grammar id, when the lists it reads failed the held-out scoring (corpus-v4 for 0.2.2,
+#: section 13.32, rule written before the score). The website's accuracy page and the report then
 #: say so for that style.
 #:
-#: Capped in CiteProof 0.2.0 (corpus-v3): every grammar except ``chicago`` (Chicago author-date)
-#: and ``harvard`` (Harvard), the grammars of the only two benchmark styles that passed every hard
-#: gate and the target for readable references read wrong. Lists read with ``chicago`` or
-#: ``harvard`` are checked in full.
+#: Capped in CiteProof 0.2.2 (corpus-v4): every grammar except ``chicago`` (Chicago author-date),
+#: ``harvard`` (Harvard) and ``mla`` (MLA 9 and Chicago notes-bibliography), the grammars of the
+#: only benchmark styles that passed every hard gate and the target for readable references read
+#: wrong. ``apa`` is capped because most Springer lists are read with it. Lists read with
+#: ``chicago``, ``harvard`` or ``mla`` are checked in full.
 DOI_ONLY_STYLES: Final[frozenset[str]] = frozenset(
     {
         "acl",
@@ -261,7 +313,6 @@ DOI_ONLY_STYLES: Final[frozenset[str]] = frozenset(
         "generic-numeric",
         "ieee",
         "lncs",
-        "mla",
         "natbib",
         "plain",
         "siam",

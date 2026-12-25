@@ -28,7 +28,13 @@ def test_headings_get_unique_anchors_and_toc(site: ModuleType) -> None:
 
 def test_tables_are_wrapped_and_aligned_with_classes(site: ModuleType) -> None:
     page = site.render_markdown("# T\n\n| a | b | c |\n| :-- | --: | :-: |\n| 1 | 2 | 3 |\n")
-    assert '<div class="table-wrap"><table>' in page.body
+    # the scrolling wrapper can be reached with the keyboard (WCAG 2.1.1), as a code block can
+    assert (
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>'
+        in page.body
+    )
+    code = site.render_markdown("# T\n\n```\nciteproof check refs.bib\n```\n")
+    assert '<pre tabindex="0" role="region" aria-label="Code"><code>' in code.body
     assert 'class="num"' in page.body
     assert 'class="center"' in page.body
     assert "style=" not in page.body

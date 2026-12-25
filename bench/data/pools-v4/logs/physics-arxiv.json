@@ -1,0 +1,35 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 4,
+ "queries": [
+  "https://export.arxiv.org/api/query?search_query=cat%3Aastro-ph.IM%20AND%20submittedDate%3A%5B201701010000%20TO%20201712312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.mes-hall%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.AG%20AND%20submittedDate%3A%5B201501010000%20TO%20201512312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath.FA%20AND%20submittedDate%3A%5B201901010000%20TO%20201912312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.comp-ph%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.bio-ph%20AND%20submittedDate%3A%5B201401010000%20TO%20201412312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Ahep-th%20AND%20submittedDate%3A%5B202001010000%20TO%20202012312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Acond-mat.dis-nn%20AND%20submittedDate%3A%5B201801010000%20TO%20201812312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Aphysics.chem-ph%20AND%20submittedDate%3A%5B201301010000%20TO%20201312312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=cat%3Amath-ph%20AND%20submittedDate%3A%5B201601010000%20TO%20201612312359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+  "https://export.arxiv.org/api/query?search_query=au%3A%22ALICE%20Collaboration%22%20AND%20submittedDate%3A%5B201901010000%20TO%20201912312359%5D&start=0&max_results=40&sortBy=submittedDate&sortOrder=ascending"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [
+  [
+   "doi:10.1007/978-3-319-47066-5$\\_$3",
+   "no open registry record (DOI does not exist)"
+  ],
+  [
+   "doi:10.1103/physreva.88.063416",
+   "in an earlier set"
+  ],
+  [
+   "doi:10.1103/physrevlett.110.083602",
+   "in an earlier set"
+  ]
+ ],
+ "source": "physics-arxiv",
+ "works": 166
+}

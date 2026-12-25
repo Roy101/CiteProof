@@ -1,0 +1,19 @@
+Moerner, W.E., Angew. Chem. Int. Ed., 2015, vol. 54, no. 28, p. 8067.
+Betzig, E., Angew. Chem. Int. Ed., 2015, vol. 54, no. 28, p. 8034.
+Hettich, C., Schmitt, C., Zitzmann, J., et al., Science, 2002, vol. 298, no. 5592, p. 385.
+Eremchev, I.Yu., Lozing, N.A., Baev, A.A., Tarasevich, A.O., Gladush, M.G., Rozhentsov, A.A., and Naumov, A.V., JETP Lett., 2018, vol. 108, no. 1, p. 30.
+Gerasimova, M.A., Sizykh, A.G., and Slyusareva, E.A., J. Photochem. Photobiol. B, 2009, vol. 97, no. 3, p. 117.
+Osad’ko, I.S., JETP Lett., 2018, vol. 107, no. 11, p. 725.
+Vainer, Y.G., Sobolev, Y.I., Naumov, A.V., et al., Faraday Discuss., 2015, vol. 184, p. 237.
+Naumov, A.V., Gorshelev, A.A., Gladush, M.G., et al., Nano Lett., 2018, vol. 18, no. 10, p. 6129.
+Gladush, M.G., Anikushina, T.A., Gorshelev, A.A., Plakhotnik, T.V., and Naumov, A.V., J. Exp. Theor. Phys., 2019, vol. 128, no. 5, p. 655.
+Savostianov, A.O., Eremchev, I.Yu., Gorshelev, A.A., Orlov, S.V., Starukhin, A.S., and Naumov, A.V., Opt. Spectrosc., 2019, vol. 126, no. 1, p. 44.
+Kulik, S.I., Eremchev, I.Yu., Apel, P.Yu., Zagorski, D.L., and Naumova, A.V., J. Appl. Spectrosc., 2018, vol. 85, no. 5, p. 916.
+Huszka, G. and Gijs, M.A.M., Micro Nano Eng., 2019, vol. 2, p. 7.
+Von Diezmann, A., Shechtman, Y., and Moerner, W.E., Chem. Rev., 2017, vol. 117, no. 11, p. 7244.
+Pavani, S.R.P. and Piestun, R., Opt. Express, 2008, vol. 16, no. 26, p. 22048.
+Gahlmann, A., Ptacin, J.L., and Grover, G., Nano Lett., 2013, vol. 13, no. 3, p. 987.
+Abramochkin, E.G. and Volostnikov, V.G., Phys.-Usp., 2004, vol. 47, no. 12, p. 1177.
+Vorontsov, E.N., Kotova, S.P., Losevsky, N.N., Prokopova, D.V., and Samagin, S.A., Bull. Lebedev Phys. Inst., 2018, vol. 45, no. 3, p. 71.
+Naumov, A.V., Phys.-Usp., 2013, vol. 56, no. 6, p. 605.
+Naumov, A.V., Eremchev, I.Y., and Gorshelev, A.A., Eur. Phys. J. D, 2014, vol. 68, no. 11, p. 348.

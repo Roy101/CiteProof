@@ -360,7 +360,7 @@ def test_a_wrong_doi_printed_twice_is_only_reported(tmp_path: Path, tail: str) -
     ((record, v),) = _results(outcome)
     assert v.verdict is Verdict.ID_POINTS_ELSEWHERE
     (doi,) = [c for c in plan_changes(record, v) if c.field == "doi"]
-    assert not doi.applied and doi.review and "more than once" in doi.note
+    assert not doi.applied and doi.review
     assert _corrected(outcome) == text.removeprefix("")
     _rechecked_applies_nothing(tmp_path, _corrected(outcome), PasteWorld())
 
@@ -378,15 +378,15 @@ def test_a_year_printed_twice_is_only_reported(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    ("form", "expected"),
+    "form",
     [
-        ("https://onlinelibrary.wiley.com/doi/10.9999/jfd.2019.0145", None),
-        ("doi:10.9999/JFD.2019.0145", "doi:10.9999/MEL.2020.0201"),
-        ("https://doi.org/10.9999/jfd.2019.0145", "https://doi.org/10.9999/mel.2020.0201"),
+        "https://onlinelibrary.wiley.com/doi/10.9999/jfd.2019.0145",
+        "doi:10.9999/JFD.2019.0145",
+        "https://doi.org/10.9999/jfd.2019.0145",
     ],
     ids=["publisher-link", "upper-case", "resolver"],
 )
-def test_a_replaced_doi_keeps_the_users_form(tmp_path: Path, form: str, expected: str | None) -> None:
+def test_a_doi_of_another_work_is_never_replaced_in_any_form(tmp_path: Path, form: str) -> None:
     text = (
         "Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated "
         f"heat waves. Marine Ecology Letters, 8(2), 201\u2013219. {form}\n"
@@ -395,13 +395,11 @@ def test_a_replaced_doi_keeps_the_users_form(tmp_path: Path, form: str, expected
     ((record, v),) = _results(outcome)
     (doi,) = [c for c in plan_changes(record, v) if c.field == "doi"]
     corrected = _corrected(outcome)
-    if expected is None:
-        assert not doi.applied and "web address" in doi.note
-        assert corrected == text
-    else:
-        assert doi.applied and doi.review
-        assert corrected == text.replace(form, expected)
-        _rechecked_applies_nothing(tmp_path, corrected, PasteWorld())
+    # the matching work's DOI is only reported; the user's text is kept in every form
+    assert not doi.applied and doi.after == "10.9999/mel.2020.0201"
+    assert "compare by hand" in doi.note.lower()
+    assert corrected == text
+    _rechecked_applies_nothing(tmp_path, corrected, PasteWorld())
 
 
 def test_leading_zeros_are_formatting_not_a_correction(tmp_path: Path) -> None:

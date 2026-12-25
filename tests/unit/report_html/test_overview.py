@@ -297,7 +297,7 @@ def test_calm_only_without_error_findings_or_errors() -> None:
     assert headline(rows, 5).tone == "calm"
     assert headline(rows, 5, _key_findings(), errors=0).tone == "calm"
     errors = headline(rows, 5, _key_findings(), errors=2)
-    assert (errors.key, errors.tone) == ("2 issues of error severity need attention.", "warning")
+    assert (errors.key, errors.tone) == ("2 issues of error severity need attention.", "error")
     assert errors.alerts == (("errors", 2),)
     # a closer look still leads before generic errors, and is never calm
     closer = headline(_rows(AMBIGUOUS=1, VERIFIED=4), 5, _key_findings(), errors=2)
@@ -464,3 +464,16 @@ def test_summary_heading_is_the_key_clause_and_the_order_matches_the_web(which: 
         html.index('id="key-findings"'),
     ]
     assert order == sorted(order)
+
+
+def test_references_without_a_doi_in_a_doi_only_list_are_named_apart() -> None:
+    """A reference of a list checked by DOI only that has no DOI was readable: the sentence
+    says it has no DOI, never that it could not be read."""
+    rows = _rows(VERIFIED=1, NOT_CHECKED=3)
+    hl = headline(rows, 4, unreadable=3, no_doi=2)
+    assert "2 have no DOI, so they were not looked up" in hl.rest
+    assert "1 could not be read, so it was not looked up" in hl.rest
+    assert sum(n for _, n in hl.parts) == 4
+    only_doi = headline(_rows(VERIFIED=1, NOT_CHECKED=2), 3, unreadable=2, no_doi=2)
+    assert "could not be read" not in only_doi.rest
+    assert "2 have no DOI, so they were not looked up" in only_doi.rest

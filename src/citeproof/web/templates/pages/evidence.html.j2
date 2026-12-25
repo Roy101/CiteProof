@@ -19,7 +19,7 @@ preview_limit. The response body is text inside <pre>: autoescaping keeps any ma
 <dt>Request</dt><dd class="mono">{{ sent.method }} {{ sent.address }}</dd>
 </dl>
 {% if sent.parameters %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Query parameters</caption>
 <thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>

@@ -1,0 +1,9 @@
+# A development set recorded with OpenAlex answering nothing (recording profile a5-gap-openalex:
+# a zero OpenAlex request budget), so that a large set needs no OpenAlex requests, replayed
+# strictly. Used by measure_all.sh for real-dev-2 (EVALUATION.md section 2.18); not an ablation.
+
+[[variant]]
+name = "openalex-gap"
+profile = "a5-gap-openalex"
+strict = true
+description = "the a5-gap-openalex recording (OpenAlex answers nothing) replayed strictly"

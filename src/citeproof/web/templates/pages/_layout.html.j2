@@ -10,6 +10,9 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% if public_head %}
 <meta name="description" content="{{ public_head.description }}">
 <link rel="canonical" href="{{ public_head.canonical }}">
+{% if public_head.markdown %}
+<link rel="alternate" type="text/markdown" href="{{ public_head.markdown }}">
+{% endif %}
 {% for name, code in public_head.verification %}
 <meta name="{{ name }}" content="{{ code }}">
 {% endfor %}
@@ -40,7 +43,7 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% block header %}
 <a class="product" href="/">CiteProof</a>
 {% if shell.nav %}
-<nav class="topnav" aria-label="Main">
+<nav class="topnav" aria-label="Site">
 <ul>
 {% for item in shell.nav %}
 <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
@@ -49,13 +52,15 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 </nav>
 {% endif %}
 <span class="header-meta">
+{% if shell.public %}<a class="repo-link" href="{{ repository_url }}">Source code</a>{% endif %}
 {% if shell.offline %}<span class="badge tone-neutral" title="This server never contacts a registry">Offline server</span>{% endif %}
 {% if shell.account_name %}<span class="muted account-label" title="{{ shell.server_label }}"><span class="account-long">Signed in as </span>{{ shell.account_name }}{% if shell.account_admin %}<span class="account-long"> (administrator)</span>{% endif %}</span>
-{% elif shell.server_label == "Private session" %}<span class="muted account-label">{{ shell.server_label }}</span>
+{% elif shell.server_label == "Private session" %}<a class="muted account-label session-link" href="/about#privacy" title="Your checks are visible only to this browser.{% if shell.workspace_note %} {{ shell.workspace_note }}{% endif %}">{{ shell.server_label }}</a>
 {% else %}<span class="muted server-label">{{ shell.server_label }}</span>{% endif %}
 {% if shell.signed_in %}
 <form class="inline-form" method="post" action="/logout">{{ forms.csrf(csrf_token, csrf_field) }}<button type="submit" class="link-button">Sign out</button></form>
 {% endif %}
+{% if shell.public %}<a class="button primary small bar-button"{% if shell.at_home %} aria-current="page"{% endif %} href="/">{{ check_button }}</a>{% endif %}
 </span>
 {% endblock %}
 
@@ -91,14 +96,26 @@ Blocks: page (the page content), page_head (extra elements in <head>). -#}
 {% endblock %}
 
 {% block footer %}
+{% if shell.site_footer %}
+<nav class="footer-nav" aria-label="Guides and project pages">
+<ul class="footer-list">
+{% for item in shell.site_footer %}
+<li><a href="{{ item.href }}">{{ item.title }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+{% endif %}
 <ul class="footer-list">
 <li>CiteProof {{ shell.version }}</li>
-<li>Runs on {{ shell.where }}. Only a DOI, or a title with author surnames and a year, goes to the registries.</li>
+<li>Runs on {{ shell.where }}. Only a DOI, or a title with author surnames and a year, goes to the registries.{% if shell.site_footer %} {% if shell.counting %}This server keeps daily totals of visits and checks, never an address: <a href="/privacy.html#counting-on-this-website">what is counted</a>.{% else %}This server counts nothing.{% endif %}{% endif %}</li>
 {% if shell.can_delete_workspace %}
 <li>{{ shell.workspace_note }} <a href="/workspace/delete">Delete my checks now</a></li>
 {% endif %}
 <li><a href="/about">About</a></li>
 <li><a href="/about#download">Download</a></li>
+{% for item in shell.footer_nav %}
+<li><a href="{{ item.href }}">{{ item.title }}</a></li>
+{% endfor %}
 <li><a href="{{ repository_url }}">Source on GitHub</a></li>
 <li><a href="{{ docs_url }}/quick-start.html">Documentation</a></li>
 <li><a href="/api/v1/openapi.json">REST API description</a></li>

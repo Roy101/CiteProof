@@ -2,6 +2,146 @@
 
 All notable changes to CiteProof. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.2.2 (2026-12-25)
+
+### Reference lists
+
+- A list read as MLA or Chicago notes-bibliography is now checked in full, with or without a
+  DOI, like a list read as Harvard or Chicago author-date. Lists read as any other style (APA,
+  IEEE, Vancouver, ACM, Springer, Elsevier and the styles that are not recognised) stay checked
+  by DOI only. The decision comes from a new held-out test (EVALUATION.md, section 13.32),
+  written before the test was run: five of ten styles passed it (Harvard, Chicago author-date,
+  Chicago notes-bibliography, MLA and APA). ACM, Elsevier Harvard and IEEE each made a wrong
+  statement about a real reference, and ACM, Elsevier Harvard, Springer and Vancouver misread
+  more than 1 reference in 200 that they read as clear. APA lists stay checked by DOI only
+  because most Springer lists are read as APA.
+- A DOI that belongs to another work is no longer written into the corrected list. The DOI of
+  the matching work is reported so you can compare by hand. A DOI found by a search is never
+  written in either: only details from the record of the reference's own DOI are (in practice
+  pages, volume and issue).
+- A reference whose venue reading ran into another field (a part numeral, "In", a person's
+  name) is neither accused nor changed.
+- A pasted reference is called METADATA_MISMATCH only when the difference is confirmed
+  independently of the reading. Differences of form are reported, not charged: another
+  romanisation of a name (Wu and Woo, Yi and Lee, Sherbakov and Shcherbakov), short family
+  names, authors listed in another order, standard venue abbreviations (Proc., A&A, IEEE
+  TGRS), a proceedings record that names its series, a subtitle after ". " or a dash, a
+  number written as a word, a part number, and a registry year far from the printed one.
+- One work with an author problem is no longer reported as two works (HYBRID_SUSPECTED) when
+  the title, venue, year and locators agree.
+- A reference whose printed DOI does not resolve is not called fabricated when an indexed work
+  agrees on its authors, year, volume and first page, for example when the title is printed in
+  another language.
+- The reader lowers its confidence in a title that starts with what reads as the rest of an
+  author list (undotted initials, name particles such as von or van der, group authors, names
+  such as Ó Briain) or ends with an imprint, a part numeral or prose after a locator. Such a
+  reference is checked by its DOI only, or listed as not checked.
+- More title boundaries are treated as uncertain: a title that ends in a locator label
+  (`v.`, `p.`), in a volume before an abbreviated journal (Bluebook), in an abbreviated journal
+  cut at its first full stop (AGU, Copernicus), in initials, or that holds a translator's or
+  editor's note, a part number before a comma or a word broken at a line end. Names glued
+  together are now found with accented letters too.
+- A paper whose registry record lists only a group (a consortium, collaboration or
+  investigators byline) is not accused when the reference names the writing committee.
+- A reference whose DOI record holds the title in another language is not reported as two
+  works when another work carries the printed title; a title in a non-Latin script is not
+  called fabricated because a search for it finds nothing.
+- A DOI of another part of a series (Part I for a printed Part II) is not linked, and nothing is
+  written from it. Pages that only touch at one page no longer count as agreeing, so an erratum
+  deposited with the article's title does not change the issue or the pages. Volume, issue and
+  pages are not written while the title differs.
+- An abbreviated last page is written in full when the short form would be misread
+  (`1299–1308`, not `1299–308`).
+- No journal is suggested as an addition when the reference prints a venue that was not read.
+- A reference that prints the English title of a work registered under its original-language
+  title is not said to carry a DOI of another work when most printed names differ from the
+  record's only in form (a one-letter slip, one part of a compound name, `oe` for `ø`).
+- More romanisations of a name are one person: `ts`/`c` (Kuznecov), `ju`/`yu`, `w`/`v`,
+  `tsch`/`ch`, Hepburn and Kunrei Japanese (Tsuchiya, Tutiya), Jeong, Jung and Chung.
+- A venue printed with a place or edition in brackets (`Lancet (London, England)`, `J. Phys.
+  (Paris)`) or a place after an abbreviation is not charged as another venue.
+- An exact title by other people in the same journal (a special-issue introduction, a reply,
+  an annual report) in another year, volume or issue is no longer reported as a second work.
+- A transliterated original-language title (`Uderzhanie azota ...`) with a mistyped DOI is not
+  called fabricated.
+- Volume, issue and pages are written only from a record that names the printed journal; a
+  volume or issue only from a journal article's record (a proceedings record's volume counts
+  the series). A printed range inside or around the record's range with no end page in common
+  (a pinpoint citation) is not changed. IEEE pages followed by the year are now corrected like
+  the volume and issue. A volume or issue printed but not read is not suggested as missing.
+- The reader no longer takes the opening of an anonymous work's title (`Vitamin D: ...`) for
+  its author; a group author after a semicolon (Vancouver), upper-case family names joined by
+  `a`, `och`, `y` and the like (ISO 690), a title ending in a unit or part numeral (`45 °C.`,
+  `, I.`), names printed family first without a comma and a title in single quotes that holds
+  quoted words all lower the reading's confidence instead of producing a wrong field. So do a
+  venue that ends with a volume or a supplement or holds the editors' names, and a title that
+  ends with a note such as `(5 volumes.)`.
+- In a list with one reference per line, a line after a line that ends in a DOI starts a new
+  reference when it opens with a capital, so a reference that opens oddly is not merged with
+  the one before it.
+
+### Website and web interface
+
+- The home page says what CiteProof checks in its heading and first lines, names the
+  registries, and shows the measured result of the held-out test with a link to Accuracy.
+- The website and the checker share one top bar (Guides, Quick start, Accuracy, FAQ, About, a
+  Source code link and a Check references button).
+- About says who makes CiteProof and where, and gives a BibTeX entry to cite it.
+- Usage numbers: where this server counts visits, the usage page shows the visits, finished
+  checks and countries it counted, with their definitions and known errors, and says that
+  nothing is counted when counting is off. Once a week of counts with a finished check exists,
+  the home page also shows the finished checks and their countries; About says what is
+  counted and links to the usage page. The static website and the desktop app show no
+  numbers.
+- Guides for computer-science papers: venue policies on references (with their sources and
+  the date they were read), Overleaf projects, undefined citations, a list to work through
+  before submitting, a check of a conference template's own `.bst`, Google Scholar BibTeX
+  faults and arXiv preprints that have been published.
+- The table of reference styles and what is checked is built from the program's own list;
+  a list in a style checked by DOI only says so beside the result.
+- Result pages: "Download corrected .bib" is a button above the other downloads; finding messages show DOIs
+  without BibTeX braces, without internal code names and with "reference 1" for a numbered
+  list; a reference that was not found, or whose identifier points elsewhere, shows "What to
+  do" with title searches on DBLP and Crossref (opened only by the user); the Error chip is
+  red; on a phone the run sections wrap and affected keys are listed one per line.
+- Structured data: AboutPage and breadcrumbs for About, guide pages as articles, a fixed
+  first publication date, the labs and the university as the source organisation.
+
+### Usage counting on the public server
+
+- `citeproof serve --usage-dir DIR` (environment `CITEPROOF_USAGE_DIR`; a public server with
+  private sessions only, not on Windows) keeps daily totals of visits, page views and checks
+  in `DIR/usage.json`: no cookie, no script, no outside service, and no address or user-agent
+  string written anywhere. A visit is a page of the website, the checker or the About page
+  opened by a browser, counted once a day per network address through a keyed hash whose key
+  is replaced at midnight UTC. Crawlers, link previews, prefetches, files, the REST API, error
+  pages and browsers that send Global Privacy Control or Do Not Track are not counted as
+  visits. Checks are counted when they start and when they end, with the country of the
+  request that started them (country unknown when that request sent Global Privacy Control or
+  Do Not Track).
+- Countries come from the IP to Country Lite database by DB-IP (CC BY 4.0), kept in the same
+  folder: `citeproof data fetch ip-country --dir DIR` gets the current month. The running
+  server picks a new file up within 10 minutes. Without the file, or without the optional
+  `server` extra (`maxminddb`), every country is unknown.
+- `GET /api/v1/usage` gives the public numbers: totals since counting started, the last 30
+  days, and visits and finished checks by continent and country, with the dates they cover.
+  The privacy page of the server build says exactly what the server counts, filled in by the
+  server itself, and the Markdown copies of the pages point to it.
+- `citeproof usage show | check | reset` (an operator's command, hidden from the short help)
+  prints the totals, checks the file and the database, or starts the totals again and keeps
+  the former file.
+- `deploy/docker-run.sh` counts into `$DATA_DIR/usage` (`COUNT_VISITS=0` turns it off),
+  fetches the country database once and writes a monthly job for it; the systemd unit and
+  `deploy/README.md` ("Usage counting") do the same for a virtual environment.
+
+### Benchmark
+
+- Benchmark v4: pool generation 4, corpus-v4 (54 cases, 1,132 references; a paste track of 535
+  lists with 18,663 references in ten styles and eleven kinds of copy) and test-real-2 (75 real
+  reference lists, 2,166 references, from journals no earlier set used), disjoint from every
+  earlier corpus and development set. Scored once, with the scorer frozen beforehand.
+- corpus-v1, corpus-v2 and corpus-v3, with test-real, are development data from 0.2.2 on.
+
 ## 0.2.1 (2026-12-24)
 
 This release changes where CiteProof is served and adds an About page; reading and checking

@@ -1,3 +1,4 @@
+# ruff: noqa: RUF001
 """The outputs of a plain-text reference list (report.reflist_exports): the change planner
 (spans, overrun and formatting-only guards, the user's DOI form and dash, review marks), the
 DOI replacement rule both ways, the corrected list (order, untouched text, nothing deleted,
@@ -47,15 +48,18 @@ def _doi(changes: tuple[rx.Change, ...]) -> rx.Change:
 # --------------------------------------------------------------------------------- DOI of another work
 
 
-def test_high_match_replaces_the_doi_marked_review(report: Report) -> None:
+def test_even_a_high_match_never_replaces_a_doi_of_another_work(report: Report) -> None:
+    # ``reflist.doi_elsewhere@2``: the reference may cite the matching work with a wrong DOI, or
+    # mix two works; the text cannot tell, so the matching work's DOI is only reported
     record, v = entry(report, 2)
     assert v is not None and v.verdict is Verdict.ID_POINTS_ELSEWHERE
     assert rx.high_identity_match(v)
+    assert rx.printed_doi_names_other_work(v)
     c = _doi(rx.plan_changes(record, v))
-    assert c.applied and c.review
+    assert not c.applied and c.review
     assert (c.before, c.after) == ("10.9999/jfd.2019.0145", "10.9999/mel.2020.0201")
-    assert c.note.startswith("Check this:") and "title, authors and year" in c.note
-    assert c.evidence, "the replacement carries its evidence"
+    assert "may combine two works" in c.note and c.note.endswith("Compare by hand.")
+    assert c.evidence, "the reported DOI carries its evidence"
 
 
 @pytest.mark.parametrize(
@@ -215,7 +219,8 @@ def test_list_items_in_order_with_plain_labels(report: Report) -> None:
         "Likely fabricated",
         rx.UNREADABLE_LABEL,
     ]
-    assert rl.items[1].review
+    # a printed DOI of another work is reported, not written in
+    assert not rl.items[1].review and rl.items[1].corrected is None and rl.items[1].reported
     assert rl.items[6].corrected is None and rl.items[5].corrected is None
     assert rl.style == "apa" and rl.style_confidence == "high"
 
@@ -267,7 +272,7 @@ def test_json_export_is_stable_and_complete(report: Report) -> None:
     (lst,) = data["lists"]
     assert [e["verdict"] for e in lst["references"]][:2] == ["VERIFIED", "ID_POINTS_ELSEWHERE"]
     doi = next(c for c in lst["references"][1]["changes"] if c["field"] == "doi")
-    assert doi["applied"] is True and doi["review"] is True
+    assert doi["applied"] is False and doi["after"] == "10.9999/mel.2020.0201"
 
 
 def test_bib_keys_are_deterministic_and_cover_readable_references(report: Report) -> None:
@@ -275,7 +280,8 @@ def test_bib_keys_are_deterministic_and_cover_readable_references(report: Report
     keys = [line.split("{", 1)[1].rstrip(",") for line in bib.splitlines() if line.startswith("@")]
     assert len(keys) == len(set(keys)) and keys
     assert any(k.startswith("albrecht2019") for k in keys)
-    assert "10.9999/mel.2020.0201" in bib  # the corrected DOI, as in the corrected list
+    # the printed DOI, as in the corrected list: a DOI of another work is not replaced
+    assert "10.9999/jfd.2019.0145" in bib and "10.9999/mel.2020.0201" not in bib
 
 
 def test_no_files_without_a_reference_list(outcome: RunOutcome) -> None:
@@ -397,3 +403,76 @@ def test_the_pasted_name_is_the_canonical_one() -> None:
 )
 def test_a_title_edit_keeps_punctuation_and_case(before: str, after: str, expected: str | None) -> None:
     assert rx._title_like(before, after) == expected
+
+
+# -- pages that agree (reflist.pages_overlap@1) --------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("printed", "registry", "agree"),
+    [
+        ("40-58", "40-58", True),
+        ("40-58", "40-59", True),  # the same first page
+        ("40-58", "41-58", True),  # most pages shared
+        ("40-58", "57-70", True),  # two pages shared
+        ("40-58", "58-59", False),  # touches at the last page: the next item, an erratum
+        ("120-140", "100-120", False),  # touches at the first page
+        ("40-58", "70-80", False),
+        ("40", "40-58", True),
+    ],
+)
+def test_pages_agree_only_on_more_than_a_touching_page(printed: str, registry: str, agree: bool) -> None:
+    assert rx._pages_agree(printed, registry) is agree
+
+
+# -- an abbreviated last page (reflist.page_abbreviation@1) --------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "expected"),
+    [
+        ("1307–8", "1299-1308", "1299–1308"),  # the hundreds change: written in full
+        ("1307–08", "1299-1308", "1299–1308"),
+        ("480–1", "473-481", "473–81"),
+        ("441-5", "438-445", "438-45"),
+        ("12-5", "10-15", "10-15"),  # one or two digits: written in full
+        ("2210–21", "2205-2216", "2205–16"),
+        ("40–58", "41-59", "41–59"),
+    ],
+)
+def test_an_abbreviated_last_page_is_never_misread(before: str, after: str, expected: str) -> None:
+    assert rx._pages_like(before, after) == expected
+
+
+# -- a venue printed but not read (reflist.venue_unread@1) ---------------------------------------
+
+
+def _spanned(record: BibRecord, text: str, spans: dict[str, str]) -> BibRecord:
+    fields = {}
+    for name, value in spans.items():
+        start = text.index(value)
+        base = record.fields.get(name) or record.fields["title"]
+        fields[name] = base.model_copy(update={"value": value, "text_span": (start, start + len(value))})
+    return record.model_copy(update={"entry_text": text, "fields": fields})
+
+
+def test_a_venue_word_that_no_field_was_read_from_is_unread(report: Report) -> None:
+    record, _ = entry(report, 1)
+    text = "Orvanto, I. (2011). Fen fever in lowland villages. Euro Fen : Bulletin of Fevers, 16(3), 19–27."
+    spanned = _spanned(
+        record,
+        text,
+        {"title": "Fen fever in lowland villages", "volume": "16", "number": "3", "pages": "19–27"},
+    )
+    assert rx._venue_unread(spanned)
+
+
+def test_a_reference_with_no_venue_text_has_no_unread_venue(report: Report) -> None:
+    record, _ = entry(report, 1)
+    text = "Orvanto, I. (2011). Fen fever in lowland villages. 16(3), 19–27. https://doi.org/10.9999/Fen.1"
+    spanned = _spanned(
+        record,
+        text,
+        {"title": "Fen fever in lowland villages", "volume": "16", "number": "3", "pages": "19–27"},
+    )
+    assert not rx._venue_unread(spanned)

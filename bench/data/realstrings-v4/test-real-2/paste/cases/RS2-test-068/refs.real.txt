@@ -1,0 +1,22 @@
+L. Trotochaud, S.L. Young, J.K. Ranney, and S.W. Boettcher, J. Am. Chem. Soc. 136, 6744 (2014).
+D. Friebel, M.W. Louie, M. Bajdich, K.E. Sanwald, Y. Cai, A.M. Wise, M.-J. Cheng, D. Sokaras, T.-C. Weng, R. Alonso-Mori, R.C. Davis, J.R. Bargar, J.K. Norskov, A. Nilsson, and A.T. Bell, J. Am. Chem. Soc. 137, 1305 (2015).
+M.W. Louie and A.T. Bell, J. Am. Chem. Soc. 135, 12329 (2013).
+J.Y.C. Chen, L. Dang, H. Liang, W. Bi, J.B. Gerken, S. Jin, E.E. Alp, and S.S. Stahl, J. Am. Chem. Soc. 137, 15090 (2015).
+N. Li, D.K. Bediako, R.G. Hadt, D. Hayes, T.J. Kempa, F. von Cube, D.C. Bell, L.X. Chen, and D.G. Nocera, Proc. Natl. Acad. USA 114, 1486 (2017).
+D. Gonzalez-Flores, K. Klingan, P. Chernev, S. Loos, M.R. Mohammadi, C. Pasquini, P. Kubella, I. Zaharieva, R.D.L. Smith, and H. Dau, Sustain. Energy Fuels 2, 1986 (2018).
+R.D.L. Smith, C. Pasquini, S. Loos, P. Chernev, K. Klingan, P. Kubella, M.R. Mohammadi, D. González-Flores, and H. Dau, Energy Environ. Sci 11, 2476 (2018).
+M. Görlm, P. Chernev, F.J. Araujo, T. Reier, S. Dresp, B. Paul, R. Krähnert, H. Dau, and P. Strasser, J. Am. Chem. Soc. 138, 5603 (2016).
+B.M. Hunter, N.B. Thompson, A.M. Müller, G.R. Rossman, M.G. Hill, J.R. Winkler, and H.B. Gray, Joule 2, 747 (2018).
+B.M. Hunter, W. Hieringer, J.R. Winkler, H.B. Gray, and A.M. Mü, Energy Environ. Sci. 9, 1734 (2016).
+H. Xiao, H. Shin, and W.A. Goddard III, Proc. Natl. Acad. USA 115, 5872 (2018).
+Z.K. Goldsmith, A.K. Harshan, J.B. Gerken, M. Vörös, G. Galli, S.S. Stahl, and S. Hammes-Schiffer, Proc. Natl. Acad. USA 114, 3050 (2017).
+H. Bode, K. Dehmelt, and J. Witte, Electrochim. Acta 11, 1079 (1966).
+D.S. Hall, D.J. Lockwood, C. Bock, and B.R. MacDougall, Proc. R. Soc. A 471, 20140792 (2014).
+L. Gourrier, S. Deabate, T. Michel, M. Paillet, P. Hermet, J.-L. Bantignies, and F. Henn, J. Phys. Chem. C 115, 15067 (2011).
+R.D.L. Smith, M.S. Prévot, R.D. Fagan, Z. Zhang, P.A. Sedach, M.K.J. Siu, S. Trudel, and C.P. Berlinguette, Science 340, 60 (2013).
+R.D.L. Smith, M.S. Prévot, R.D. Fagan, S. Trudel, and C.P. Berlinguette, J. Am. Chem. Soc. 135, 11580 (2013).
+S. Grazulis, D. Chateigner, R.T. Downs, A.F.T. Yokochi, M. Quiró, L. Lutterotti, E. Manakova, J. Butkus, P. Moeck, and A. Le Bail, J. Appl. Cryst 42, 726 (2009).
+H.C. Greenwell, W. Jones, S.L. Rugen-Hankey, P.J. Holliman, and R.L. Thompson, Green Chem. 12, 688 (2010).
+G.B. Deacon and R.J. Phillips, Coord. Chem. Rev. 33, 227 (1980).
+G.B. Deacon, F. Huber, and R.J. Phillips, Inorganica Chim. Acta 104, 41 (1985).
+C.C.R. Sutton, G. da Silva, and G. V. Franks, Chem. A Eur. J. 21, 6801 (2015).

@@ -575,12 +575,13 @@ main > :last-child,
 }
 
 /* ---------------------------------------------------------------- sections */
-/* every second-level heading opens a section with the app's thick graphite rule; the page
-   head already ends in one, so the first section does not repeat it */
+/* every second-level heading opens a section with a thin graphite rule; only the page head
+   keeps the thick one, so a long page does not read as stripes. The first section does not
+   repeat the head's rule. */
 .doc .section {
   margin: 40px 0 0;
   padding-top: 12px;
-  border-top: var(--rule-strong) solid var(--ink);
+  border-top: 1px solid var(--ink);
 }
 
 .doc > .section:first-child,
@@ -601,7 +602,7 @@ main > :last-child,
 .doc > h2 {
   margin-top: 40px;
   padding-top: 12px;
-  border-top: var(--rule-strong) solid var(--ink);
+  border-top: 1px solid var(--ink);
 }
 
 /* the number of rows of a catalogue section, like the counts of the app's tabs */

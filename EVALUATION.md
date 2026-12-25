@@ -764,7 +764,8 @@ capped: at that point a pasted list was checked by DOI only.
 are checked in full, with or without a DOI. `DOI_ONLY_STYLES` was emptied during development
 (every list read in full); the cap stays in the code, with its tests, as the per-style switch
 described above, and any style listed in it is named on the accuracy page. After the corpus-v3
-scoring (§13.30) it lists every grammar except `chicago` and `harvard`. The reader was developed further
+scoring (§13.30) it listed every grammar except `chicago` and `harvard`; after the corpus-v4
+scoring of 0.2.2 (§13.32) it lists every grammar except `chicago`, `harvard` and `mla`. The reader was developed further
 on dev, validation, v2-paste-dev, the stress set and real-dev (§2.18), and CiteProof 0.2.0
 ships the full paste check for a style only if that style passes the held-out scoring on
 corpus-v3 (see "The corpus-v3 release rule" below).
@@ -889,7 +890,15 @@ are committed to the repository before corpus-v3 is scored:
   name split put among the initials (`Silva` with initials `M. C. d.` for a printed `da Silva`:
   added family words must match the last gold initials). Without that rule 199 (v1) and 113
   (v2) readings counted as wrong, all of these two gold forms but one; with it 0 and 1 (the
-  `Climate, Petersen A.` reading also counted by T-P4).
+  `Climate, Petersen A.` reading also counted by T-P4). Rule `strict-authors@2` (0.2.2, fixed
+  before corpus-v4 is scored) adds a third gold form of the same kind: a gold family name that
+  begins with initials (`L. Lundstrom` as the family, the given name split off as the first
+  initial) matches a reading whose given names end with those initials and whose family is the
+  rest. On v3-paste-dev it accounted for all 5 strict-author readings T-P4s counted (one
+  reference, in five renderings in IEEE and ACM); the rule only accepts more readings, and the
+  T-P4s counts of corpus-v1, v2-paste-dev, test-real and real-dev did not change with it. On
+  real-dev-2 it accepted one more reading (T-P4s 331 -> 330): RD2-0293 reference 14, gold
+  `G. Koenig` and `Larson`, read `Koenig, H. G.` and `Larson, D. B.`, a correct reading.
 - *SUG and LINK* stay internal development targets (tracked, not gates): SUG judges reported,
   never written, values; LINK cannot judge a link whose identifiers share no scheme with the
   gold work. Their unjudged classes are counted beside them (`suggestions_doi_unknown`,
@@ -1022,7 +1031,8 @@ listed in the real-dev README) instead of counting a true ID_POINTS_ELSEWHERE as
 kept apart: its paste renderings were read in the inner measurement loop of the reader work
 (every document of `paste-v1-gold3`, all splits, with per-reference failure listings), and 165 of
 its works are in `stress-tune`. Validation figures of the paste path from 0.2.0 on are
-development figures, not an independent check; only corpus-v3 measures generalisation.
+development figures, not an independent check; only corpus-v3 measured generalisation for
+0.2.0, and for 0.2.2 only corpus-v4 does (§13.31).
 
 **Unseen-shapes set** (`python -m citeproof_bench.devtools.unseen --out DIR`, added in development
 iteration 1; also run by `measure_all.sh`): reference strings in twenty style rules written by
@@ -1043,8 +1053,8 @@ supplements, conference places and dates, Harvard volume(issue), compound partic
 repeated-author dashes) was run by hand during development iteration 2, and a third (AMS, two-letter
 initials, compound names, chapters with editors, patents) during iteration 3; their
 findings drove the rules of those iterations, so they are tuned-on and are not part of
-`measure_all.sh`. No generalisation claim rests on any of them; only corpus-v3 measures
-generalisation.
+`measure_all.sh`. No generalisation claim rests on any of them; only corpus-v3 measured
+generalisation for 0.2.0, and for 0.2.2 only corpus-v4 does (§13.31).
 
 **Internal targets** (development sets only, stricter than the held-out gates of §13.29, per
 style and per noise profile): no false accusation (T-P1), no integrity verdict on a genuine
@@ -1098,6 +1108,86 @@ OpenAlex; release: 1040 of 1040 strict replays reproduce) and replays v2-paste-d
 (`V2_SNAP=snapshots-paste-v2.2`); the iteration-3 engine needs no new request on corpus-v1 dev and
 validation, which stay on `snapshots-paste-v1.5`. `measure_summary` still counts the misses of any
 lenient replay per registry and lists the partitions in the summary of each measurement.
+
+**Development sets from 0.2.2 on.** After the corpus-v3 scoring of 0.2.0 (§13.30) corpus-v3 is
+development data (§13.31). `measure_all.sh` therefore also replays, strictly and with every list
+read in full, **v3-paste-dev** (`snapshots-paste-v3.1`, re-recorded from `snapshots-paste-v3`
+below: the 535 documents of the v3 paste track, all ten styles, every noise profile and layout,
+gold `paste-v3`) and **test-real** (`snapshots-test-real.1`, re-recorded from
+`snapshots-test-real`: the 25 real lists of `bench/data/realstrings-v3/test-real`), diagnoses
+both like v2-paste-dev, and scores v3-paste-dev with the scorer's paste gates. The replays and the
+stress set run at the same time (`JOBS` partitions each); a subset can be measured on its own
+(`SETS`), and the summary then keeps the sets an earlier call measured in the same folder. The
+summary adds the held-out gate **T-P14** (ACC-gen and false `METADATA_MISMATCH` on
+`genuine_clean` together, 0) to the internal targets, lists every failing style × noise cell,
+marks the sets of real lists (test-real, real-dev, real-dev-2), whose T-P4, T-P4b, T-P4s and
+MM-clean figures are upper bounds, and gives the grammar each real list was read with. The
+internal targets of 0.2.2 are those above plus T-P14 = 0, with T-P4 ≤ 0.1% per style and noise
+profile on every development set, and T-P7 ≤ 5% on clean text as a secondary target that is
+never bought with precision.
+
+**Snapshots of 0.2.2.** The 0.2.2 reader reads every style in full and so sends requests the
+earlier snapshots do not hold (a lenient replay of an early 0.2.2 state missed 421 requests in
+81 partitions of corpus-v1, 494 in 98 of v2-paste-dev, 635 in 124 of v3-paste-dev, 8 in one
+test-real list and 56 in 10 real-dev-2 lists). Each set was therefore recorded again in full
+with the 0.2.2 reader, `--as-of 2026-12-22`, seeded from its previous snapshot overlaid with the
+partitions first recorded live for those requests: `snapshots-paste-v1.6` (corpus-v1 dev and
+validation, from `snapshots-paste-v1.5`; 313 new requests, all DBLP), `snapshots-paste-v2.3`
+(from `snapshots-paste-v2.2`; 269, all DBLP), `snapshots-paste-v3.1` (from `snapshots-paste-v3`;
+224: DBLP 223, doi.org agency 1), `snapshots-test-real.1` (from `snapshots-test-real`; 6, all
+DBLP) and the real-dev-2 snapshot (profile `a5-gap-openalex`; no new request). These counts
+cover the final re-recording only, which sent no OpenAlex request. Its seeds include the
+partitions first recorded live for the missed requests (the gap recordings), and those were
+recorded under profile `public` with an OpenAlex key: the request log of that work bounds them
+at 465 OpenAlex requests (352 and 113 in two runs, upper bounds taken from the miss counts),
+besides Crossref, DBLP and doi.org requests whose split by provider was not logged. Their
+answers are part of `snapshots-paste-v1.6`, `v2.3`, `v3.1` and `test-real.1`. Partitions recorded before the last reader change of 0.2.2 were marked
+`superseded` in the record and redaction logs (the latest row of a partition counts) and
+recorded again, so that every partition is recorded with the reader that is measured. Release:
+1320 of 1320, 1040 of 1040, 1070 of 1070, 50 of 50 and 996 of 996 strict replays reproduce their
+hash. The last fixes of 0.2.2 (field-boundary checks, group-only author records, retitled
+records, sibling parts, touching page ranges) came after these recordings and were not recorded
+again: the strict replays of the final code need no request the snapshots lack (no partition
+fails), but their result hashes differ from the recorded ones in 68 of 660 partitions of
+corpus-v1, 63 of 520 of v2-paste-dev, 68 of 535 of v3-paste-dev, 6 of 25 of test-real and 82 of
+498 of real-dev-2, which are the partitions whose results those fixes changed. **The as-of dates are mixed**: an answer taken from a seed keeps the registry state of the
+day it was first recorded (the earlier `--as-of` of its snapshot), an answer sent live is as of 2026-12-22.
+A strict replay shows that the measurement is reproducible from the deposit; it does not show
+that the registries still answer as they did. `measure_all.sh` replays these snapshots by
+default (`V1_SNAP`, `V2_SNAP`, `V3_SNAP`, `TR_SNAP`), every set strictly, end to end; each deposit
+has a `NOTE.md` with these counts.
+
+**real-dev-2** (`citeproof-bench real-strings-wide`, built with generator `real-strings-wide@1.0`, module
+`generators/sources/realstrings_wide.py`): a large set of real reference strings for
+development, sampled the way real-dev was (Crossref deposited `unstructured` text with a
+publisher-matched DOI; gold = the DOI's registry record) but widely: 2,376 Crossref queries over
+38 field keywords (humanities, linguistics, medicine, physics, engineering, computer science,
+social sciences, natural sciences), every year from 2000 to 2026, and journal articles, book
+chapters and proceedings papers, within the 20 publisher prefixes whose deposits carry
+publisher-matched DOIs with the printed text (mostly the Springer Nature group; also Copernicus,
+Pleiades, Allerton, Akademiai Kiado, Bentham and four Chinese university and academy presses).
+At most three lists per journal or book series and one citing work per query; lists were taken
+by field in turn up to 10,000 references. Result: 10,004 strings in 498 lists from 409 journals,
+books and book series (29 publisher names, 7,943 strings from Springer Nature imprints), with
+the printed DOI removed from exactly half of every list (5,000). Every citing and cited work of
+corpus-v1, corpus-v2, corpus-v3, test-real, real-dev and the fixtures, and every work of the
+pools, is excluded by DOI and title. The citing works recorded in the pools were not excluded
+when the set was built: one string (RD2-0455, reference 19) cites a work that is a citing work
+of a pool; it is kept and disclosed here, and from 0.2.2 on `excluded_identities` excludes the
+pools' citing works as well. That change makes a different set, so the generator is
+`real-strings-wide@1.1` from 0.2.2 on: an offline rebuild from the recorded HTTP cache gives 502
+lists and 10,007 references, not the deposit. `real-strings-wide --exclusion 1.0` applies the
+exclusion of 1.0 and rebuilds the deposit byte for byte (498 lists, 10,004 references). Its registry answers were recorded with OpenAlex answering nothing (recording
+profile `a5-gap-openalex`, a zero OpenAlex request budget, so the 10,004 strings cost no OpenAlex
+request); `measure_all.sh` replays it strictly with the matching variant `openalex-gap`, so its
+figures measure the engine without OpenAlex search (a deposit without a public recording
+replays under its own profile, and from 0.2.2 on its replays are checked against the result
+hashes of that recording, see "Snapshots of 0.2.2" above). real-dev has a public recording, but it was
+made with the 0.2.0 engine and was not recorded again: its replays are strict (no request
+missing), but no result hash is checked for them. Its house styles are narrow (no list is
+numbered; the publishers that deposit only structured references are absent); its README gives
+the counts by publisher, field, year and work type, the grammar each list is read with, and the
+licence notes. Like real-dev it is kept outside the repository.
 
 ---
 
@@ -3821,3 +3911,419 @@ iteration 3 except timings).
 Evidence: `snapshots-paste-v3/` and `snapshots-test-real/` (freeze records, release, build log).
 The scoring scripts and logs, the score bundles, reports, gate outputs, per-reference listings
 and the pre-registered release rule are kept with the benchmark records outside the repository.
+
+### 13.31 Paste track after 0.2.0: what the 0.2.2 claim rests on
+
+**corpus-v3 is development data from 0.2.2 on.** The corpus-v3 scoring of §13.30 was the
+held-out test of 0.2.0. Its outcomes, its per-reference listings and the strings behind them
+are read during the development of 0.2.2, so from 0.2.2 on corpus-v3 is development data like
+corpus-v1 and corpus-v2: the synthetic paste track is measured as **v3-paste-dev** (strict
+replay of `snapshots-paste-v3.1`, every style, noise profile and layout) and **test-real** as a
+real-list development set (strict replay of `snapshots-test-real.1`); corpus-v1 is replayed
+from `snapshots-paste-v1.6` and v2-paste-dev from `snapshots-paste-v2.3` (§2.18). The names
+`snapshots-paste-v3` and `snapshots-test-real` refer to the 0.2.0 deposits of §13.30. No figure of 0.2.2 measured
+on corpus-v1, corpus-v2, corpus-v3, test-real, real-dev or real-dev-2 is a generalisation
+claim (§2.18).
+
+**The 0.2.2 claim rests on corpus-v4.** The held-out test of 0.2.2 is corpus-v4, a new set
+(synthetic paste track and a new set of real lists) built and sealed apart from the
+development work, disjoint by DOI from every earlier corpus, from real-dev and from real-dev-2,
+and replayed and scored once with a frozen scorer under a release rule written before scoring,
+as in §13.30. It was scored on 2026-12-25; the result and the styles it leaves checked in full
+are in §13.32.
+
+**Scoring rule fixed before corpus-v4: `title-final-punctuation@1`.** A full stop, comma,
+semicolon or colon at the end of a title, in the reading or in the gold value, is the
+separator the style prints after the title, not part of it: the scorer removes it from both
+before the strict text comparison of §6.6 (`Engine I.` read, `Engine I` gold: equal; `Models.
+I` read, `Models. I.` gold: equal). Punctuation inside a title still counts (`Models. I` against
+`Models I` differs). The rule is what the paste scorer already applied in 0.2.0; it is written
+down here, with its tests (`bench/tests/score/test_title_final_punctuation.py`), before
+corpus-v4 is scored, and it does not change after.
+
+**Title boundary rules of 0.2.2.** The reader keeps a part number that ends a title (`Braided
+Lattices. I.`, `Lattices. Part II.`) in the title, unless it may be an initial or a subtitle may
+follow it before a comma; splits a container printed after a comma only when that part names a
+serial or proceedings (`Title, Zeltica: a journal of ...`) and otherwise leaves the title below
+high confidence; ends a title before a note on the work (`(PhD thesis)`, `(2nd ed.)`, `3rd ed.`),
+before an imprint or a journal with its volume that stands right before a link, and before a
+last sentence of one capitalised word (the publisher) unless a comma and a capital before it
+may set off a series; and never ends a field inside a bracket (`(2. Aufl.)`) in numbered styles
+either. Each rule has synthetic tests written from the shape, with made-up words
+(`tests/unit/formats_reflist/test_title_boundaries.py`).
+
+**What the 0.2.2 tuning saw.** The reader and verdict rules of 0.2.2 were developed on corpus-v1
+dev, v2-paste-dev, v3-paste-dev, test-real, real-dev, real-dev-2 and stress-tune. Two sets that
+are meant to be measured only were nevertheless visible during the first part of that work: the
+failure-class listings the first reader fixes were written from counted stress-check misreads
+and quoted stress-check strings (the class of a title ending in a part number, for one), and
+their v1 rows came from a listing that held the validation partitions' unreadable references
+(five validation strings were quoted). The figures of stress-check and of corpus-v1 validation
+for 0.2.2 are therefore **not untuned measurements**; they are reported, marked as seen during
+tuning, and no claim rests on them. The listing tool was changed to take stress-tune only and
+corpus-v1 dev only, and the later fixes were made from those sets, the house-styles set, the
+more-styles set and the synthetic patterns of their tests. This does not keep corpus-v1
+validation out of the later tuning either: stress-tune renders works drawn from corpus-v1 dev
+and validation and from corpus-v2 test (`stress.py`), and 10 of the 47 references the later
+stress-tune listings showed misread are corpus-v1 validation works. Corpus-v1 validation
+therefore stays "seen during tuning" for all of 0.2.2. No stress-check work was in those
+listings. Later tuning listings should leave out stress-tune works whose source is validation.
+The reader-only probe run after each change during the later fixes also read corpus-v1
+validation together with dev (its counts of misread and unreadable references per iteration
+were for the two splits together), so validation was inside the inner loop of 0.2.2 until the
+end, not only through the early listings and the stress-tune sources; the probe was then
+changed to leave the validation partitions out.
+
+**real-dev-2: adjudicated gold (procedures `realdev2-printed-error@1`, `realdev2-wrong-doi@1`).**
+The gold of real-dev-2 is the registry record of each printed DOI, so a string whose printed
+title, authors, year or venue differ from that record in an identity field is a printed error
+(or a deposit error), not a clean citation. Eleven strings were re-classed by hand: nine as
+`genuine_identity_error` (two title substitutions and one deletion, two author-order
+differences, two years more than one off, two venues) and two as `wrong_doi` (a DOI of an
+erratum, a DOI of another work), with the protocol's own predicates. **They were chosen because
+the engine accused them**: only accused strings were checked, so strings of the same shapes
+that the engine did not accuse keep their original class, and the adjudicated figures are
+biased towards the engine. Both golds are reported; the original one is the conservative
+figure. For the two `wrong_doi` strings `realdev2-wrong-doi@1` does more than change the class:
+it replaces the paste gold fields with the values of the printed work (its title, the printed
+authors with the list cut where the text cuts it, the printed year, volume and pages, and the
+container as printed, `JHEP` for one). That takes RD2-0354 reference 26 out of the T-P4 count
+(its reading now agrees with the gold) and lets RD2-0393 reference 17 align with a record,
+where under the original gold no record matched it and it counted as unreadable. This, not
+the class change, is why the adjudicated row has one more reference in the T-P4 denominator
+and one fewer unreadable reference (T-P7) than the original row. One of the eleven, RD2-0435
+reference 6, was checked again: the
+printed author order is probably right and the deposit puts the last author first, so its
+label `genuine_identity_error` is believed wrong. It is kept on purpose: the adjudicated gold
+is the gold as it was frozen before 0.2.2 was measured on it, and changing a label after
+seeing how the engine treats the string would tune the gold to the engine. 0.2.2 no longer
+charges an order difference (`verdict.text_cross_check@1`, names in another order are
+reported) and gives it `UNVERIFIED`, which is acceptable under both golds; RD2-0031 reference 5
+(two adjacent authors swapped) is handled the same way.
+
+**T-P14 per reference.** T-P14 joins ACC-gen and false `METADATA_MISMATCH` on `genuine_clean`.
+A false `METADATA_MISMATCH` on a clean reference is counted by both, so from 0.2.2 the summary
+counts T-P14 as the number of distinct references in either set (`tp14_refs` of the
+diagnosis), not the sum of the two counts. A record that spans several genuine references
+(merged) counts each of them once; an accused record that no reference aligns with (a
+fragment or a heading) counts once per record, as there is no reference to count. The pass
+rule (0) is unchanged.
+
+**House-styles set (development, reader only).** `citeproof_bench.devtools.house_styles` renders
+made-up works by hand-written rules in about forty styles no list grammar names (Nature,
+Science, Cell, PNAS, AMA, NLM, ACS, RSC, APS, IOP, MNRAS, Oxford, MHRA, DIN 1505, ISO 690, ASA,
+CSE, LNCS, Elsevier numbered, Taylor & Francis, Wiley, BibTeX plain, alpha and abbrvnat, APSA)
+and in damaged or unusual shapes (typing slips, glued names, mixed languages, Vancouver with et
+al., humanities books, reprints, reports, theses), with books and chapters, group authors, name
+particles, one-capital family names and undotted initials. It is scored like the stress set and
+held to T-P4 (at most 0.1% of the references read `readable`, per style); `measure_all.sh`
+measures it with three fixed seeds. A first measurement of an earlier 0.2.2 state on lists of
+this kind found 38 misreads among 1,267 references read `readable` (3.0%), in nine styles: the
+rest of a given-name-first list with particles or undotted initials, a group author before the
+title, a one-capital family name, a title followed by a place and a publisher, a part number
+before a subtitle, and a locator followed by prose. The field-boundary checks of
+`formats.reflist.caps_fields` were written from those patterns, with their own synthetic tests;
+the fixed seeds are therefore development data, and a new seed is the measure of how far the
+checks carry. The vocabulary and the rendering rules are shared by every seed, so a new seed
+tests new combinations, not new styles. Most of the set is not read: with the seeds of
+`measure_all.sh`, 1,374 of 4,704 references are read `readable` and 3,107 (66.1%) are
+unreadable, so its T-P4 pass comes mostly from abstaining. Three seeds that were not used
+while tuning (211, 307, 401) gave 0 misreads among 1,377 references read `readable` when
+first measured; later seeds are below.
+
+**More-styles set (development, reader only).** `citeproof_bench.devtools.more_styles` is a
+second hand-written set made apart from the house-styles one, with its own vocabulary (titles,
+names, venues, places and publishers that no other set uses) and 42 styles and shapes: AGU,
+Copernicus, GSA, ESA, Annual Reviews, Royal Society, AER, Journal of Finance, AMS, SIAM,
+Bluebook, OSCOLA, AAA, the old LSA style, ABNT, GOST, GB/T 7714, Italian and French humanities,
+Wikipedia CS1, Zootaxa, botany, Mind, the Lancet, BMJ, Physical Review, Dutch author-date,
+Chicago with translators, text copied from a PDF with ligatures and broken words, all capitals,
+no punctuation, group authors in the middle of a list, part numbers, glued names, typing slips
+and more. It is scored
+like the stress set; `measure_all.sh` measures it with three fixed seeds. Its first measurement
+(the 0.2.2 state before the checks below) read 387 of 1,764 references `readable` and 69 of
+those (17.8%) had a core field wrong, all at high confidence; the 0.2.0 reader gave 374 and 70.
+The development figures alone had therefore said nothing about unseen shapes. The checks
+written from those misreads (below) were then also run on three new seeds (41, 2027, 6007),
+which found 7 more misreads and were used for tuning as well; the seeds of `measure_all.sh` and
+those three are development data.
+
+**Field-boundary checks added from the more-styles misreads** (`formats.reflist.caps_fields`;
+each only lowers a confidence, so precision is bought with unreadable references, never the
+other way round; each has synthetic tests written from the shape,
+`tests/unit/formats_reflist/test_field_boundary_shapes.py`): a title that ends in a locator
+label after a comma (`..., v`), or in a volume followed by an abbreviated journal (`..., 46 Zelt.
+L. Rev`), or a container that is only digits; volume or issue read with no container between
+them and the title; a last comma part of the title that is an abbreviation cut at its full stop
+(`..., Zelt. Riv`); a title that ends in initials (`..., and A.-M`) or is a list of names after a
+comma; a translator's or editor's note in the title (`. Translated by ...`, `Hrsg. von`); a part
+number right after the title (`. II,`); a word broken at a line end (`sedi- ment`); prose or
+another volume and journal standing unread between the title and the year or between the
+locators. Names glued without a separator are now found with accented letters too
+(`SéverineVan`). From the stress-tune misreads and from two more sets of new seeds of the
+generated sets, further checks of the same kind: a last comma part of the title that opens like
+a serial's name (a container whose name holds a comma), a report number after the title with no
+container read, a venue run into the title after `In` or `in`, an empty segment or an edition at
+the end of the title, a given name and a colon after a comma (`Family, Given: Title`), inverted
+names inside the title, and a particle inside the first family (`Ruiz de Name, Given`). The
+group-author words are kept in one module (`core.normalize.groups`) and used only to lower
+confidences.
+
+**How far the checks carry (seeds not used while tuning).** Each set of new seeds was measured
+once before any check was written from it. The more-styles seeds 77, 3001 and 9999 gave 2
+misreads among 300 references read `readable` (both a family with a particle inside it); the
+more-styles seeds 12345, 8888 and 31337 and the house-styles seeds 503, 619 and 727 gave 1 of
+287 and 2 of 1,349 (inverted names inside the title). Checks were then written from those
+patterns, so these seeds are development data too. The last seeds were first measured before the
+last reader fixes of 0.2.2 and gave 1 misread among 279 references read `readable` in
+more-styles (seeds 4242, 5150 and 6464: a family with a capitalised particle, `Ní Name, José
+Luis`, read as two persons) and 0 among 1,398 in house-styles (seeds 811, 907 and 1009). That
+first more-styles figure (0.36%) is above the 0.1% internal margin: on shapes no development set
+holds, the reader made about one high-confidence mistake in three hundred readings. Measured
+again with the released code, the same seeds give 0 of 277 in more-styles (the reference is now
+left unreadable) and 0 of 1,398 in house-styles. Because the first figure was seen while the
+code was still changing, the more-styles seeds are no longer unseen, and the second figure is a
+development figure, not a generalisation claim.
+
+**Verdict and corrected-list rules added in 0.2.2 after the first measurement** (each with
+synthetic tests against a fake registry, `tests/integration/paste_safety/test_record_identity.py`):
+a registry author list made only of group names (a consortium, collaboration or committee
+byline, whether sent as a name literal, a family name alone or split into given and family) is
+not compared name by name with a printed writing committee (`verdict.group_record@1`); a record
+that agrees with the reference on its identifier, its authors in order, year, volume and first
+page is the cited work under another title (an original-language title), so a second work with
+the printed title does not make a hybrid (`hybrid.one_work_retitled@1`); a title printed mostly
+in a script other than Latin is not called fabricated when the search for it finds nothing, as
+the registries often hold such a work only under its English title
+(`verdict.text_fabrication_script@1`); a record whose title differs only in a part number (Part
+I against a printed Part II) is another work, so it is not linked, anchors nothing and gets no
+"typing slip" note (`verdict.text_other_part@1`); printed and registry pages agree only when
+they share the first page or at least two pages, not when one range only touches the other
+(`reflist.pages_overlap@1`); volume, issue and pages are not written while the title differs
+(`reflist.title_doubt@1`); an abbreviated last page is written in full when the shortened form
+would be misread (`1307–8` with the record's `1299–1308` gives `1299–1308`,
+`reflist.page_abbreviation@1`); and no journal is suggested as an addition when the reference
+holds a capitalised word after the title that no field was read from
+(`reflist.venue_unread@1`). A year is never written in the corrected list (the identifier
+anchor needs the years to agree).
+
+**Rules added after a review of the 0.2.2 state** (each with synthetic tests written from the
+shape, with made-up words: `tests/integration/paste_safety/test_name_forms_and_locators.py`,
+`tests/unit/formats_reflist/test_entry_shape_doubts.py`, `tests/unit/verdict/test_text_cross_check.py`).
+Verdicts: a record of the reference's own DOI is not another work (row 3) when at least half of
+the printed names are forms of record names and the years agree, since the record may hold the original-language
+title of a work printed in English (`verdict.text_elsewhere_form@1`); more romanisations fold
+together (`ts`/`c`, `ju`/`yu`, `w`/`v`, `tsch`/`ch`, Hepburn and Kunrei Japanese,
+`Jeong`/`Chung`; `verdict.name_romanisation@1`); a bracketed place or edition after a venue, or a
+place word after an abbreviated venue, is not another venue (`verdict.venue_qualifier@1`); H2
+needs more than a shared venue, and never holds when the printed year, volume or first page
+disagrees with the record (`hybrid.text_second_side@2`); a title transliterated from another
+script is not called fabricated (`verdict.text_fabrication_script@1`). Corrected list: volume,
+issue and pages are written only from a record that names the printed venue, a volume or issue
+only from a journal article's record (`reflist.locator_venue@1`, `verdict.record_kind@1`); a
+range strictly inside or around the record's with no end page in common is only reported
+(`reflist.pages_inside@1`); a year after the pages no longer blocks an IEEE page correction; a
+volume or issue printed but not read is not suggested (`reflist.add_printed@1`). Reader: an
+anonymous work's title that opens like a name (`Word X: ...`) is not read as its author
+(`authors.title_head_name@1`); a segment after a semicolon between the names and the title
+(a Vancouver group author), and `Given FAMILY` runs joined by a short word in any language
+(ISO 690), lower the title (`authors.semicolon_segment@1`, `authors.caps_family_run@1`); a
+sentence break after a unit or a part numeral (`45 °C.`, `, I.`) is a title boundary
+(`fields.unit_stop@1`); names of two whole words with no comma and no initials may be printed
+family first, so they are read below high confidence (`caps.name_order_unknown@1`); a title in
+quotes that keeps an opening quote is lowered (`caps.quote_left@1`); and in a list with one
+reference per line, a line that opens with a capital after a line ending in a DOI starts a
+reference (`split.line_after_doi@1`). From a hand-checked sample of real-dev-2 (below): a venue
+read with an editor's note or ending with a number that is not a year (`Zelt Health Perspect
+106, Suppl`) is read below high confidence and so is never the basis of a charge
+(`fields.container_tail@1`), and a title that ends with a count note (`(5 volumes.)`) is a
+guessed boundary (`fields.count_note@1`).
+
+**0.2.2 development figures** (`measure_all.sh`, strict replays of the snapshots above, every
+grammar read in full; development data, no generalisation claim). Counts are references.
+
+| set | T-P1 | T-P2 | T-P3 | T-P5 | T-P9 harmful | T-P13 | T-P14 | SUG | LINK | T-P4 (incl. T-P4s) | T-P4b | T-P7 clean |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| corpus-v1 dev | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0/11695 | 62/11695 (0.53%) | 474/7427 (6.4%) |
+| corpus-v1 validation (seen during tuning) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/6955 | 50/6955 (0.72%) | 274/4646 (5.9%) |
+| v2-paste-dev | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | 7 | 0/14832 | 152/14832 (1.02%) | 968/14512 (6.7%) |
+| v3-paste-dev (534 of 535 documents, below) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 29 | 7 | 0/14548 | 142/14548 (0.98%) | 1288/14852 (8.7%) |
+| test-real | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 65/250 (upper bound) | 175/250 (upper bound) | 61/221 |
+| real-dev | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 51/347 (upper bound) | 256/347 (upper bound) | 34/232 |
+| real-dev-2, original gold | 1 | 0 | 0 | 1 | 0 | 0 | 9 | 15 | 25 | 1345/5159 (upper bound) | 2593/5159 (upper bound) | 2080/5004 |
+| real-dev-2, adjudicated gold | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 19 | 25 | 1344/5160 (upper bound) | 2592/5160 (upper bound) | 2079/5004 |
+| stress-tune | - | - | 4 | 2 | - | - | - | - | - | 78/106262 (23 styles fail) | - | 15218/62856 |
+| stress-check (seen during tuning) | - | - | 1 | 1 | - | - | - | - | - | 39/40467 (13 styles fail) | - | 6151/23832 |
+| unseen-shapes | - | - | 0 | 0 | - | - | - | - | - | 0/2121 | - | - |
+| house-styles (seeds of `measure_all.sh`) | - | - | 0 | 0 | - | - | - | - | - | 0/1375 (3106 of 4704 unreadable) | - | - |
+| more-styles (seeds of `measure_all.sh`) | - | - | 0 | 0 | - | - | - | - | - | 0/311 | - | - |
+| house-styles, seeds 811, 907, 1009 (not used while tuning) | - | - | - | - | - | - | - | - | - | 0/1398 | - | - |
+| more-styles, seeds 4242, 5150, 6464 (not used while tuning) | - | - | - | - | - | - | - | - | - | 0/277 (1/279 before the last fixes) | - | - |
+| review shape generator, 47 styles, 11 seeds (all used while tuning) | - | - | - | - | - | - | - | - | - | 0/1252 (4762 of 6721 unreadable) | - | - |
+
+On real-dev-2 under the original gold the nine accused references are nine of the eleven
+adjudicated strings (eight `METADATA_MISMATCH`: three titles, two years, two venues and a DOI of
+an erratum; one `ID_POINTS_ELSEWHERE` on a DOI of another work); the two author-order strings
+are no longer accused. The real-dev-2 T-P5 reference (a science-china-press list) and the
+stress T-P3/T-P5 references are splitting cases outside the ten benchmark styles, unchanged
+since 0.2.0; none of them leads to an accusation or a written change. Stress-tune T-P4 fell from
+275 (0.2.0, read in full) to 78 (0.07% overall) but still fails the per-cell margin: most failing cells hold one
+misread among 40 to 90 references, spread over 23 styles outside the benchmark grammars. About
+two fifths of them come from works whose title differs from the registry's only in how the style
+prints it (a spaced dash in a number range, `1995 – 2015`, or single quotes for double). The rest
+come from a small number of works: most are shapes that cannot be told from a correct reading without
+guessing (a family name with no given name in a style that prints `Family Initials`, `Ciach,
+Patsahan.`; a title that a question mark or a comma inside it may end; a capitalised
+two-letter abbreviation read as an initial; a series in brackets after a book title), and two
+are a spaced dash between two parts of a title that the reader drops (`Modelling - Application`
+read `Modelling Application`). Lowering the first kind would cost many correct readings of the
+same shapes, so they are left as they are and counted.
+Unreadable on clean text stays above the 5% secondary target on every synthetic set; it was not
+lowered at the cost of precision. The real lists' T-P4 is measured against the registry record,
+not the printed text, and counts every field the citing author wrote differently.
+
+**Targets that still fail or are not verified.** T-P4b (venue, volume, issue or pages read at
+high confidence and wrong) fails its 0.1% internal target on every synthetic set: v1 dev 62 of
+11695, validation 50 of 6955, v2-paste-dev 152 of 14832, v3-paste-dev 142 of 14548 (before
+the container rules of this release: 126, 55, 207 and 195). On v3-paste-dev the fields are the
+container (98), the pages (37) and the volume (8), mostly in mla9, ieee, vancouver and acm. The
+container is now lowered when a volume, a bracketed number or an editor note runs into it; the
+rest are mostly publisher or place tails and long proceedings names that cannot be told from a
+correct reading without guessing. T-P4b is therefore not a 0.2.2 gate. A check of every
+reference that T-P4b counts found no corrected-list change on any of them; the 43
+`METADATA_MISMATCH`, 25 `ID_POINTS_ELSEWHERE` and 5 `HYBRID_SUSPECTED` verdicts on them are all
+accepted by the gold, and in two of the 16 mismatches that name a venue or locator difference
+the charged field is the misread one (a volume and a container; both verdicts are still
+accepted by the gold). SUG (a suggested DOI for a genuine reference that
+points to another work) and LINK stay tracked, not forced: SUG is 25 on v2-paste-dev and 29 on
+v3-paste-dev, 19 on real-dev-2; LINK is 2 on v1 dev, 7 on v2-paste-dev and v3-paste-dev, 1 on
+real-dev and 25 on real-dev-2. Neither changes a reference or carries a charge.
+
+T-P4 on the three real-list sets is not verified. Against the registry it is an upper bound
+(about 26%). Two samples of 100 real-dev-2 core-wrong rows, taken in SHA-256 rank order, were
+checked by hand against the printed text: the first held 3 reader misreads (about 0.8% of
+readable references, 95% interval 0.3% to 2.2%), the second 5 (about 1.3%, interval 0.6% to
+2.9%); the rest were differences between the print and the record. Rules were then written for
+the patterns found, so both samples are now tuning data, and the last untuned estimate, about
+1%, is above the 0.1% target. One v3-paste-dev partition (534 of 535 replay strictly) now
+splits a reference that 0.2.0 merged, and the engine asks for a DOI agency lookup the snapshot
+does not hold; with a lenient replay all 535 partitions score 0 on every hard gate and T-P4 is 0
+of 14572. On rule-generated strings in 47 styles and
+shapes outside the benchmark (11 seeds, 6721 references), 1252 are read readable and none has a
+core field wrong; three of the seeds were measured once before any rule was written for them and
+gave 1 misread in 350 readable, which was then fixed, so this set is also development data.
+
+### 13.32 Paste track: corpus-v4 held-out scoring, scored once (CiteProof 0.2.2)
+
+**What was scored.** corpus-v4 (synthetic paste track: 535 lists, 18,663 references, ten
+styles, eleven kinds of copy; 477 pasted texts and 58 `.docx` files) and test-real-2 (75 real
+reference lists from 57 journals, 2,166 references; half of the printed DOIs removed by the
+exact-half rule), both described in `bench/data/CORPUS-V4.md`. They were built by a separate
+sourcing step and kept sealed until this scoring; the overlap check (DOI, arXiv id, DBLP key,
+PMID, normalized title and work id against pools v1-v3, corpora v1-v3, test-real, real-dev, the
+DOI list of real-dev-2 and the repository's fixtures and goldens) found 0 shared keys before
+scoring. Nobody ran CiteProof on either set before this scoring.
+
+**How.** The release rule was written before any result was seen (2026-12-23T00:22:38Z) and is
+the rule of §13.30 with its amendment: a style is checked in full only if, on corpus-v4 and
+test-real-2, T-P1, T-P2, T-P3, T-P5, T-P9 (harmful changes), T-P11, T-P13 and T-P14 are 0,
+every partition is replayed and scored (P-complete), and T-P4 (with T-P4s) is at most 0.5% on
+clean and on Word text; a failing style also caps every grammar that read at least 10% of its
+readable references; a hard-gate instance on test-real-2 caps the grammar that read the list;
+T-P7 is reported, not a capping condition. Nothing but the cap list and its wording may change
+after scoring. The code under test was the development HEAD `9a30b50` plus the benchmark-v4
+commit, with every grammar read in full (`citeproof_bench.devtools.full_reading`, as in the
+corpus-v3 scoring); at that HEAD the internal development targets of §13.31 were not all met
+(T-P4b, SUG, LINK and the unreadable share on the synthetic sets; T-P4 on the real lists not
+verified), which was stated in the rule before scoring. Steps: freeze of engine, generators,
+CSL files, scorer and targets; `freeze --check` before redaction and again before the replay
+(unchanged both times); the v4 paste track built once from the frozen generator (its tree hash
+equals the sealed pre-build, `9454f603...`); live recording once, case by case, as of
+2026-12-23, over three UTC days to keep OpenAlex at most 800 requests a day; redaction,
+release, strict replay (535 of 535 and 75 of 75 partitions, 0 failed) and one scoring per set
+(score files `a8a0020a...` for corpus-v4 and `9132b9bc...` for test-real-2). The
+pre-registered adjudication `title-of-another-work@1` found no corpus-v4 entry. The configuration
+that ships (with the cap below) was not scored again on corpus-v4; that would be a second
+scoring.
+
+**Requests and cost.** Distinct live requests: corpus-v4 Crossref 1,756, DataCite 379, DBLP
+539, doi.org agency 660, OpenAlex 1,143 (626 list queries, 517 single works); test-real-2
+Crossref 1,405, DataCite 17, DBLP 41, doi.org agency 83, OpenAlex 646 (76 list queries, 570
+single works). OpenAlex per UTC day, with one rate-limit header check a day: 751, 728 and 313.
+At the OpenAlex price of a list query (0.001 USD) the list queries cost at least 0.70 USD; the
+other registries are free. Not every request was answered, and nothing was retried: DataCite
+17 timeouts or server errors and 2 HTTP 503 (corpus-v4) and 3 (test-real-2), DBLP 11 server
+errors (corpus-v4), OpenAlex one 404, and on test-real-2 Crossref 36 rate-limited requests
+(HTTP 429). A reference whose evidence was missing is left unverified, never accused.
+
+**Hard gates, set level.** T-P11 (the `.bib`, `.bbl` and PDF tracks of snapshots-v2 replayed by
+0.1.0 and by the code under test, both scored with the frozen scorer, T1-T6 rows) passes; on
+those tracks the code under test gives the same verdict rows as 0.2.0 (0 changed rows and 0
+result-hash differences on corpus-v1 dev and validation and on snapshots-v2, checked during
+development). Against 0.1.0, counting every row whose verdict or field notes differ, 38 rows of
+12 references differ (20 `METADATA_MISMATCH` now `VERIFIED_WITH_CORRECTIONS`, 3
+`HYBRID_SUSPECTED` now `UNVERIFIED`, 15 `VERIFIED` rows with other field notes); none changes a
+T1-T6 row;
+P-complete passes. T-P1 0 (0 of 962 genuine references at the reference unit, 0 of 15,859
+genuine records; test-real-2 0 of 2,166), T-P2 0, T-P3 0, T-P9 0 harmful of 46 written changes
+(test-real-2: 1 change, not harmful), T-P13 0 on both sets.
+
+**corpus-v4 per style** (frozen scorer strata; hard-gate instances from `paste-diagnose` of the
+same runs; T-P4 = readable references with a core field wrong, T-P4s = family names compared
+strictly, both 0 of every Word stratum and T-P4s 0 everywhere).
+
+| style | T-P4 clean | T-P4 word | hard-gate instances | T-P4b clean (reported) | unreadable, clean (T-P7, reported) | rule |
+|---|---:|---:|---|---:|---:|---|
+| acm | 7/1072 (0.65%) | 0/18 | T-P14 1 | 12/1072 | 142/1488 (9.5%) | fails |
+| apa7 | 5/1134 (0.44%) | 0/32 | none | 9/1134 | 124/1498 (8.3%) | passes |
+| chicago-ad | 0/1256 | 0/44 | none | 6/1256 | 75/1479 (5.1%) | passes |
+| chicago-nb | 0/1248 | 0/27 | none | 11/1248 | 86/1472 (5.8%) | passes |
+| elsevier-harv | 8/1157 (0.69%) | 0/28 | T-P5 1 (damaged copy), T-P14 1 | 12/1157 | 139/1497 (9.3%) | fails |
+| harvard | 0/1243 | 0/32 | none | 6/1243 | 155/1501 (10.3%) | passes |
+| ieee | 2/1241 (0.16%) | 0/33 | T-P14 2 | 13/1241 | 84/1478 (5.7%) | fails |
+| mla9 | 0/1241 | 0/29 | none | 39/1241 | 163/1494 (10.9%) | passes |
+| springer | 6/1168 (0.51%) | 0/14 | none | 11/1168 | 144/1421 (10.1%) | fails |
+| vancouver | 6/1134 (0.53%) | 0/24 | none | 24/1134 | 146/1446 (10.1%) | fails |
+| all | 34/11894 clean; 42/14548 all copies | 0/281 | 5 | 143/11894 | 1258/14774 (8.5%) | |
+
+The four T-P14 instances on corpus-v4 are one genuine reference (a dataset with a figshare DOI)
+called `METADATA_MISMATCH` in its ACM, Elsevier Harvard and IEEE renderings (IEEE twice, pasted
+and `.docx`). The T-P5 instance is one merged entry read as clear in a damaged Elsevier Harvard
+copy. The 42 readable references with a core field wrong come from 11 works; none was read with
+the `chicago`, `harvard` or `mla` grammar. "Likely fabricated" was right in 308 of 308 cases.
+
+**test-real-2.** T-P1, T-P2, T-P3, T-P5, T-P9 and T-P13 are 0. T-P14 is 3: three genuine
+references called `METADATA_MISMATCH` in lists read with the `elsevier-harv`, `apa` and
+`natbib` grammars. Reported only, as upper bounds against the registry record: T-P4 235 of
+1,153 readable, T-P4b 589 of 1,153, T-P4s 58 of 1,153; unreadable 808 of 2,166 (302 of 1,083
+with the DOI printed, the rest have none). The 75 lists were read with `apa` (32), `natbib`
+(22), `generic-author-year` (11), `elsevier-harv` (6) and `chicago` (4).
+
+**Applying the rule.** Five styles fail: acm (T-P14, T-P4), elsevier-harv (T-P5, T-P14, T-P4),
+ieee (T-P14), springer (T-P4 0.514%) and vancouver (T-P4 0.529%). The cap list therefore holds
+`acm`, `elsevier-harv`, `ieee` and `vancouver` (mapped grammars of failing styles), `apa`
+(62.6% of the Springer lists' readable references were read with it; it also read a test-real-2
+list with a T-P14 instance) and every grammar outside the
+mapping (`acl`, `alpha`, `biblatex-numeric`, `elsevier-num`, `generic-author-year`,
+`generic-numeric`, `lncs`, `natbib`, `plain`, `siam`), as some style failed; `natbib` also read a
+test-real-2 list with a T-P14 instance. No other grammar
+read 10% or more of a failing style's readable references (acm: `acl` 1.7%, `natbib` 1.6%;
+ieee: `apa` 2.0%; vancouver: `natbib` 4.4%; elsevier-harv: only its own). Left checked in full:
+`chicago` (Chicago author-date), `harvard` (Harvard) and `mla` (MLA 9 and Chicago
+notes-bibliography). APA 7 passed but is checked by DOI only because of the Springer lists.
+The stricter reading, every style passing, is **not** met: five of ten styles fail.
+
+**What this means in 0.2.2.** A list read with `chicago`, `harvard` or `mla` is checked in full;
+on corpus-v4 these were 49 of 54 Chicago author-date lists, all 53 Harvard lists, 51 of 54
+Chicago notes-bibliography lists, 52 of 54 MLA 9 lists and 3 of 51 Springer lists (read as
+Chicago author-date). Every other list is checked by DOI only. Of the test-real-2 lists, only the
+4 read as Chicago author-date would be checked in full.
+
+**Caveats.** The gold of the synthetic set is registry-derived and not checked by hand. The
+real lists' T-P4 is measured against the registry record, not the printed text, so it is an
+upper bound and says little about reading errors. Two failing styles miss the 0.5% limit by one
+reference or less (springer 6 of 1,168, vancouver 6 of 1,134); the rule has no margin and was
+applied as written. The unreadable share on clean text is above the 5% aim in every style
+(5.1% to 10.9%); an unreadable reference is listed as not checked, never accused and never
+changed. The development figures behind this state are in §13.31; none of them is a
+generalisation claim.

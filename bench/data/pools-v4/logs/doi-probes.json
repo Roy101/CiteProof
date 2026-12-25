@@ -1,0 +1,11 @@
+{
+ "answered": 57,
+ "asked": 57,
+ "queries": [
+  "https://doi.org/ra/"
+ ],
+ "request_failures": [],
+ "requests_sent": 3,
+ "rows": 18615,
+ "source": "doi-probes"
+}

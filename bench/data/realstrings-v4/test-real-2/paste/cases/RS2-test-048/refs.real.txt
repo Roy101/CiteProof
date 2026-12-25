@@ -1,0 +1,12 @@
+V. K. Avilov, V. S. Aleshnovskii, A. V. Bez- rukova, et al., Computational Mathematics and Mathematical Physics 67, 1106 (2021). https://doi.org/10.1134/S0965542521070046
+J. Kurbatova, F. Tatarinov, A. Molchanov, et al., Environ. Res. Lett. 8, 045028 (2013). https://doi.org/10.1088/1748-9326/8/4/045028
+W. Anggraeni, R. A. Vinarti, and Y. D. Kurniawati, Procedia Computer Science 72, 630 (2015).
+K. Hocke and N. Kampfer, Atmos. Chem. Phys. 9, 4197 (2009).
+A. Gluhovsky and A. Ernest, Journal of Applied Meteorology and Climatology 46, 1125 (2007). https://doi.org/10.1175/JAM2512.1
+D. A. Dickey and W. Fuller, Journal of the American Statistical. 74, 427 (1979).
+M. H. Alsharif, J. Kim, and J. H. Kim, Energies. 10, 587 (2017).
+M. L. Brocardo, I. Traore, I. Wonggang, and M. S. Obaidat, International Journal of Communication Systems 30, e3259 (2017). https://doi.org/10.1002/dac.3259
+S. Makridakis, E. Spiliotis, and V. Assimakopoulos, PLoS ONE 13, e0194889 (2018). https://doi.org/10.1371/journal.pone.0194889
+M. Tong, H. Duan, and L. He, Environmental Science and Pollution Research 28, 31370 (2021).
+K. Leerbeck, P. Bacher, R. G. Junker, et al., Applied Energy 277, 115527 (2020).
+A. Rahman and M. M. Hasan, Open Journal of Statistics 7, 560 (2017). https://doi.org/10.4236/ojs.2017.74038

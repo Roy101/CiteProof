@@ -1,0 +1,235 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baldwin(2009)]{baldwin2009h6lw}
+Michael~K. Baldwin.
+\newblock {xDOC}: a system for {XML} based document annotation and searching.
+\newblock In \emph{Proceedings of the 47th Annual Southeast Regional Conference}, pages 1--3. ACM, 2009.
+\newblock \doi{10.1145/1566445.1566557}.
+
+\bibitem[Boughattas et~al.(2010)Boughattas, Ming, and Ressayre]{boughattas2010hiyc}
+S.~Boughattas, Yifei Ming, and J.-P. Ressayre.
+\newblock Bootstrapping, part i.
+\newblock \emph{Annals of Pure and Applied Logic}, 161\penalty0 (4):\penalty0 513--533, 2010.
+\newblock \doi{10.1016/j.apal.2009.03.004}.
+
+\bibitem[Charmaz(2006)]{charmaz2006lcz6}
+K~Charmaz.
+\newblock \emph{Constructing grounded theory}.
+\newblock Sage Publications Ltd, London, 2006.
+
+\bibitem[Clark et~al.(2019)Clark, Khaled, Kohn, and Armoskaite]{clark20196p3h}
+Madeline Clark, Najia Khaled, Miriam Kohn, and Solveiga Armoskaite.
+\newblock Let{\textquoteright}s talk emotions: A case study on affective grammar.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.678}.
+
+\bibitem[Clarke et~al.(2014)Clarke, Hawkins, Sadler, Harding, McKevitt, Godfrey, Dickerson, Farrin, Kalra, Smithard, and Forster]{clarke2014zeqv}
+David~J Clarke, R~Hawkins, E~Sadler, G~Harding, C~McKevitt, M~Godfrey, J~Dickerson, A~J Farrin, L~Kalra, D~Smithard, and A~Forster.
+\newblock Introducing structured caregiver training in stroke care: findings from the {TRACS} process evaluation study.
+\newblock \emph{BMJ Open}, 4\penalty0 (4):\penalty0 e004473, 2014.
+\newblock \doi{10.1136/bmjopen-2013-004474}.
+
+\bibitem[Cole-Will(1984)]{colewill1984465j}
+Rebecca. Cole-Will.
+\newblock \emph{Copper Inuit antler technology, Banks Island, N.W.T.}
+\newblock PhD thesis, University of Alberta Library, 1984.
+
+\bibitem[Courtney et~al.(2021)Courtney, Hebert, Robison, and Haynes]{courtney2021aggj}
+V.~Courtney, Y.~Y. Hebert, O.~D. Robison, and R.~Haynes.
+\newblock Chronic sleep duration and renal function decline in rural communities: a case-control study.
+\newblock \emph{PLoS ONE}, 9\penalty0 (9), 2021.
+
+\bibitem[Crispe(2016)]{crispe2016nqwh}
+Ian~N Crispe.
+\newblock Hepatocytes as immunological agents.
+\newblock \emph{The Journal of Immunology}, 196\penalty0 (1):\penalty0 17--21, 2016.
+\newblock \doi{10.4049/jimmunol.1506668}.
+
+\bibitem[Dang et~al.(2020)Dang, Li, Tao, Zhang, and Qi]{dang2020ktcv}
+Hao Dang, Miao Li, Xingxiang Tao, Ge~Zhang, and Xingqun Qi.
+\newblock {LVSegNet}: A novel deep learning-based framework for left ventricle automatic segmentation using magnetic resonance imaging.
+\newblock \emph{IEEE Access}, 8:\penalty0 154209--154236, 2020.
+\newblock \doi{10.1109/access.2020.3018124}.
+
+\bibitem[DAVIS et~al.(2013)DAVIS, MEHROTRA, HOLL, and DASKIN]{davis20132z2u}
+ASHLEY DAVIS, SANJAY MEHROTRA, JANE HOLL, and MARK~S. DASKIN.
+\newblock {NURSE} {STAFFING} {UNDER} {DEMAND} {UNCERTAINTY} {TO} {REDUCE} {COSTS} {AND} {ENHANCE} {PATIENT} {SAFETY}.
+\newblock \emph{Computer Networks}, 57\penalty0 (16):\penalty0 3178--3191, 2013.
+\newblock \doi{10.1016/j.comnet.2013.07.034}.
+
+\bibitem[Fagin et~al.(1986)Fagin, Kuper, Ullnan, and Vardi]{fagin1986exen}
+Ronald Fagin, Gabriel~M. Kuper, Jeffrey~D. Ullnan, and Moshe~Y. Vardi.
+\newblock Updating logical databases.
+\newblock \emph{Adv. Comput. Res.}, 3:\penalty0 1--18, 1986.
+
+\bibitem[Fenske and Allolio(2010)]{fenske2010szdl}
+W.~Fenske and B.~Allolio.
+\newblock The syndrome of inappropriate secretion of antidiuretic hormone: Diagnostic and therapeutic advances.
+\newblock \emph{Hormone and Metabolic Research}, 42:\penalty0 691, 2010.
+\newblock \doi{10.1055/s-0030-1255117}.
+
+\bibitem[Gao et~al.(2024)Gao, Garsole, Agarwal, and Liu]{gao2024y4lj}
+Jerry Gao, Prerna Garsole, Radhika Agarwal, and Shengqiang Liu.
+\newblock {AI} test modeling and analysis for intelligent chatbot mobile app - a case study on wysa.
+\newblock In \emph{2024 IEEE International Conference on Artificial Intelligence Testing (AITest)}, pages 132--141. IEEE, 2024.
+\newblock \doi{10.1109/aitest62860.2024.00024}.
+
+\bibitem[Garcia(2026)]{garcia2026wbke}
+Gecia~Aline Garcia.
+\newblock Cultura material escolar e patrim{\^o}nio educativo: di{\'a}logos com francesca pizzigoni.
+\newblock \emph{Hist{\'o}ria da Educa{\c{c}}{\~a}o}, 30, 2026.
+\newblock \doi{10.1590/2236-3459/152574.pt}.
+
+\bibitem[Garg(2024)]{garg20243rdg}
+Aryan Garg.
+\newblock A novel power analysis attack against {CRYSTALS}-dilithium implementation.
+\newblock In \emph{2024 IEEE European Test Symposium (ETS)}, pages 1--6. IEEE, 2024.
+
+\bibitem[{Hall, Tracy AlanTracy Alan HallUrsula Kleinhenz}(1999)]{halltracyalantracyal1999oll2}
+{Hall, Tracy AlanTracy Alan HallUrsula Kleinhenz}.
+\newblock \emph{Studies on the phonological word}.
+\newblock 1999.
+
+\bibitem[Hayes et~al.(2013)Hayes, White, and {Wharram, Douglas}]{hayes2013jzph}
+Bruce Hayes, James White, and {Wharram, Douglas}.
+\newblock Phonological naturalness and phonotactic learning.
+\newblock \emph{Linguistic Inquiry}, 44\penalty0 (1):\penalty0 45--75, 2013.
+
+\bibitem[Hoerler et~al.(2019)Hoerler, Jenkins, and Assad]{hoerler2019fnkk}
+S~B Hoerler, S~Jenkins, and D~Assad.
+\newblock Evaluating oral health in pregnant women: Knowledge, attitudes and practices of health professionals.
+\newblock \emph{Journal of dental hygiene : JDH}, 93:\penalty0 16--22, 2019.
+
+\bibitem[Hofman et~al.(1997)Hofman, Ott, Breteler, Bots, Slooter, van Harskamp, van Duijn, {Van Broeckhoven}, and Grobbee]{hofman1997ey4g}
+Albert Hofman, Alewijn Ott, Monique~MB Breteler, Michiel~L Bots, Arjen~JC Slooter, Frans van Harskamp, Cornelia~N van Duijn, Christine {Van Broeckhoven}, and Diederick~E Grobbee.
+\newblock Atherosclerosis, apolipoprotein e, and prevalence of dementia and alzheimer's disease in the rotterdam study.
+\newblock \emph{The Lancet}, 349\penalty0 (9046):\penalty0 151--154, 1997.
+\newblock \doi{10.1016/s0140-673-
+6(96)09328-2}.
+
+\bibitem[Huggins(2012)]{huggins2012ylhp}
+F.~A. Huggins.
+\newblock Maternal dietary fibre intake and preterm birth in primary care patients: a randomized controlled trial.
+\newblock \emph{Pediatrics}, 136\penalty0 (12), 2012.
+
+\bibitem[Kamide(2013)]{kamide2013ysgw}
+N.~Kamide.
+\newblock Embedding-based methods for trilattice logic.
+\newblock In \emph{2013 IEEE 43rd International Symposium on Multiple-Valued Logic}, pages 237--242. IEEE, 2013.
+\newblock \doi{10.1109/ismvl.2013.25}.
+
+\bibitem[Latronico and Bolton(2011)]{latronico2011j7he}
+Nicola Latronico and Charles~F Bolton.
+\newblock Critical illness polyneuropathy and myopathy: a major cause of muscle weakness and paralysis.
+\newblock \emph{The Lancet Neurology}, 10\penalty0 (10):\penalty0 931--941, 2011.
+\newblock \doi{10.1016/s1474-4422(11)70178-8}.
+
+\bibitem[Li and Liao(2018)]{li2018rg5o}
+Zhen Li and Qi~Liao.
+\newblock Harnessing uncertainty in vulnerability market.
+\newblock In \emph{2018 27th International Conference on Computer Communication and Networks (ICCCN)}, pages 1--9. IEEE, 2018.
+\newblock \doi{10.1109/icccn.2018.8487368}.
+
+\bibitem[Macino and Cogoni(1999)]{macino1999kwdy}
+Giuseppe Macino and Carlo Cogoni.
+\newblock Gene silencing in neurospora crassa requires a protein homologous to {RNA}-dependent {RNA} polymerase.
+\newblock \emph{Nature}, 399\penalty0 (6732):\penalty0 168--169, 1999.
+\newblock \doi{10.1038/20215}.
+
+\bibitem[Marchi et~al.(2019)Marchi, Rinki, Shah, Dove, Terpak, Curtis, et~al.]{marchi2019qlc3}
+KS~Marchi, C~Rinki, M~Shah, M~Dove, C~Terpak, MP~Curtis, et~al.
+\newblock Medical provider promotion of oral health and women{\textquoteright}s receipt of dental care during pregnancy.
+\newblock \emph{Maternal and Child Health Journal}, 23:\penalty0 890--902, 2019.
+\newblock \doi{10.1007/s10995-018-02714-z}.
+
+\bibitem[Miranda et~al.(2010)Miranda, Rodrigues, Tost{\~o}es, Leite, Zimmerman, Carrondo, Alves, and Rodrigues]{miranda20104t56}
+J.P. Miranda, A.~Rodrigues, R.M. Tost{\~o}es, S.~Leite, H.~Zimmerman, M.J. Carrondo, P.C. Alves, and M.A.V. Rodrigues.
+\newblock Extending hepatocyte functionality for drug-testing applications using high-viscosity alginate{\textendash}encapsulated three-dimensional cultures in bioreactors.
+\newblock \emph{Tissue Engineering Part C: Methods}, 16:\penalty0 1223--1232, 2010.
+\newblock \doi{10.1089/ten.tec.2009.0784}.
+
+\bibitem[Mleziva(1975)]{mleziva1975q7ao}
+Miroslav Mleziva.
+\newblock Semantics based on states of affairs.
+\newblock \emph{Kybernetika}, 11\penalty0 (5):\penalty0 319--335, 1975.
+
+\bibitem[{National Institute of Standards and Technology (US)}(1995)]{nationalinstituteofs19952w2o}
+{National Institute of Standards and Technology (US)}.
+\newblock Federal building grounding and bonding requirements for telecommunications.
+\newblock Technical report, National Institute of Standards and Technology (U.S.), 1995.
+
+\bibitem[Neto et~al.(2020)Neto, Vicente, and Castro]{neto2020vdmo}
+Francisco A.~Cruz Neto, Andr{\'e}s G.~Jir{\'o}n Vicente, and Luis~B. Castro.
+\newblock Field theory of disordered elastic interfaces at 3-loop order: The {\ensuremath{\beta}}-function.
+\newblock \emph{The European Physical Journal C}, 80\penalty0 (4):\penalty0 348, 2020.
+
+\bibitem[Nettle(2015)]{nettle2015cgc5}
+Daniel Nettle.
+\newblock \emph{Tyneside Neighbourhoods: Deprivation, Social Life and Social Behaviour in One British City}.
+\newblock Open Book Publishers, 2015.
+\newblock ISBN 9781783741885.
+\newblock \doi{10.11647/obp.0084}.
+
+\bibitem[Noelliste(2019)]{noelliste2019qfqm}
+Erin Noelliste.
+\newblock Bavarian german r-flapping: Evidence for a dialect-specific sonority hierarchy.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.789}.
+
+\bibitem[Palma-Guerrero et~al.(2013)Palma-Guerrero, Hall, Kowbel, Welch, Taylor, Brem, and Glass]{palmaguerrero2013h7rn}
+Javier Palma-Guerrero, Charles~R. Hall, David Kowbel, Juliet Welch, John~W. Taylor, Rachel~B. Brem, and N.~Louise Glass.
+\newblock Genome wide association identifies novel loci involved in fungal communication.
+\newblock \emph{PLoS Genetics}, 9\penalty0 (8):\penalty0 e1003669, 2013.
+\newblock \doi{10.1371/journal.pgen.1003668}.
+
+\bibitem[Papapanou(2015)]{papapanou2015xohj}
+Panos~N. Papapanou.
+\newblock Systemic effects of periodontitis: lessons learned from research on atherosclerotic vascular disease and adverse pregnancy outcomes.
+\newblock \emph{International Dental Journal}, 65:\penalty0 283--291, 2015.
+\newblock \doi{10.1111/idj.12185}.
+
+\bibitem[Patankar et~al.(2002)Patankar, Mali, and Prabhakaran]{patankar20023aau}
+J~Z Patankar, V~P Mali, and K~Prabhakaran.
+\newblock Promoter-specific repression of hepatocyte nuclear factor ({HNF})-1{\ensuremath{\beta}} and {HNF}-1{\ensuremath{\alpha}} transcriptional activity by an {HNF}-1{\ensuremath{\beta}} missense mutant associated with type 5 maturity-onset diabetes of the young with hepatic and biliary manifestations.
+\newblock \emph{Journal of postgraduate medicine}, 48\penalty0 (3):\penalty0 239--240, 2002.
+
+\bibitem[Sadaka et~al.(2020)Sadaka, Levy, and Yahav]{sadaka2020mpth}
+Roy Sadaka, Omer Levy, and Eran Yahav.
+\newblock Structural language models of code.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event}, pages 245--256, 2020.
+
+\bibitem[Tattermusch et~al.(2012)Tattermusch, Skinner, Chaussabel, Banchereau, Berry, McNab, O'Garra, Taylor, and Bangham]{tattermusch2012vo3a}
+Sonja Tattermusch, Jason~A. Skinner, Damien Chaussabel, Jacques Banchereau, Matthew~P. Berry, Finlay~W. McNab, Anne O'Garra, Graham~P. Taylor, and Charles R.~M. Bangham.
+\newblock Systems biology approaches reveal a specific interferon-inducible signature in {HTLV}-1 associated myelopathy.
+\newblock \emph{PLoS Pathogens}, 8\penalty0 (1):\penalty0 e1002480, 2012.
+\newblock \doi{10.1007/s00220-015-2499-1}.
+
+\bibitem[van~der Vaart and Drossaert(2017)]{vandervaart2017ue3s}
+Rosalie van~der Vaart and Constance Drossaert.
+\newblock Development of the digital health literacy instrument: Measuring a broad spectrum of health 1.0 and health 2.0 skills.
+\newblock \emph{Journal of Medical Internet Research}, 19\penalty0 (1):\penalty0 e27, 2017.
+\newblock \doi{10.2196/jmir.6709}.
+
+\bibitem[Walsh et~al.(2003)Walsh, Wilson-Costello, Zadell, Newman, and Fanaroff]{walsh2003rt4h}
+Michele~C Walsh, Deanna Wilson-Costello, Arlene Zadell, Nancy Newman, and Avroy Fanaroff.
+\newblock Safety, reliability, and validity of a physiologic definition of bronchopulmonary dysplasia.
+\newblock \emph{Journal of Perinatology}, 23\penalty0 (6):\penalty0 451--456, 2003.
+\newblock \doi{10.1038/sj.jp.7210964}.
+
+\bibitem[Zha et~al.(2015)Zha, Chen, Wu, and Wang]{zha20156ujq}
+Dace Zha, Changpeng Chen, Jinping Wu, and Manman Wang.
+\newblock Observation of nanophase segregation in {LiCl} aqueous solutions from transient grating experiments.
+\newblock \emph{International Journal of Modern Physics B}, 29\penalty0 (09):\penalty0 1550061, 2015.
+
+\bibitem[{Zhijian Wu} et~al.(){Zhijian Wu}, {Zhilong Tang}, {Jun Zou}, {Lishan Kang}, and {Mingbiao Li}]{zhijianwunde34u}
+{Zhijian Wu}, {Zhilong Tang}, {Jun Zou}, {Lishan Kang}, and {Mingbiao Li}.
+\newblock An evolutionary algorithm for solving parameter identification problems in elliptic systems.
+\newblock In \emph{Proceedings of the 2004 Congress on Evolutionary Computation (IEEE Cat. No.04TH8753)}, pages 803--808. IEEE.
+\newblock \doi{10.1109/cec.2004.1330942}.
+
+\end{thebibliography}

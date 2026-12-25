@@ -40,7 +40,7 @@ nothing here is typed by hand. Each affected key links to its entry in the .bib 
 </section>
 <div class="board-findings">
 {% for table in example.findings[:1] %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="findings">
 <caption>{{ table.caption }}</caption>
 {% if table.rows %}

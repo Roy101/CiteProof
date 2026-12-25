@@ -1,0 +1,30 @@
+Bogler R (2001) The influence of leadership style on teacher job satisfaction. Educ Adm Q 37(5):662–683.
+Brauckmann S, Eder F (2019) Führungsforschung im Bildungsbereich: Schulleitung im Spannungsfeld erweiterter Rechte und Pflichten. Z Bild 9(1):5–15. https://doi.org/10.1007/s35834-019-00242-6
+Brauckmann S, Pashiardis P (2011) A validation study of the leadership styles of a holistic leadership theoretical framework. Int J Educ Manag 25(1):11–32. https://doi.org/10.1108/09513541111100099
+Chen FF (2007) Sensitivity of goodness of fit indexes to lack of measurement invariance. Struct Equ Model 14(3):464–504.
+Clement J (2014) Managing mandated educational change. Sch Leadersh Manag 34(1):39–51.
+Demski D (2017) Evidenzbasierte Schulentwicklung. Empirische Analyse eines Steuerungsparadigmas (Schulentwicklungsforschung). Springer, Wiesbaden
+Eyal O, Roth G (2011) Principals’ leadership and teachers’ motivation. J Educ Adm 49(3):256–275.
+Furtner M, Baldegger U (2013) Self-Leadership und Führung. Theorien, Modelle und praktische Umsetzung. Springer Gabler, Wiesbaden
+Göhlich M (2018) Geschichte der Organisationspädagogik. In: Göhlich M, Schröer A, Weber SM (eds) Handbuch Organisationspädagogik (Organisation und Pädagogik, vol 17. Springer Fachmedien Wiesbaden, Wiesbaden, pp 17–28.
+Gumus S, Bellibas MS, Esen M, Gumus E (2018) A systematic review of studies on leadership models in educational research from 1980 to 2014. Educ Manag Adm Leadersh 46(1):25–48.
+Hallinger P, Murphy J (1985) Assessing the instructional management behavior of principals. Elem Sch J 86(2):217–247.
+Heissel A, Pietrek A, Flunger B, Fydrich T, Rapp MA, Heinzel S, Vansteenkiste M (2018) The validation of the German Basic Psychological Need Satisfaction and Frustration Scale in the context of mental health. Eur J Health Psychol 25(4):119–132. https://doi.org/10.1027/2512-8442/a000017
+Kovjanic S, Schuh SC, Jonas K (2013) Transformational leadership and performance: an experimental investigation of the mediating effects of basic needs satisfaction and work engagement. J Occup Organ Psychol.
+Kuha J (2004) AIC and BIC. Comparisons of assumptions and performance. Sociol Methods Res 33(2):188–229. https://doi.org/10.1177/0049124103262065
+Kwakman K (2003) Factors affecting teachers’ participation in professional learning activities. Teach Teach Educ 19(2):149–170. https://doi.org/10.1016/S0742-051X(02)00101-4
+Leithwood K, Jantzi D (2005) A review of transformational school leadership research 1996–2005. Leadersh Policy Sch 4(3):177–199. https://doi.org/10.1080/15700760500244769
+Leithwood K, Jantzi D (2006) Transformational school leadership for large-scale reform. Effects on students, teachers, and their classroom practices. Sch Eff Sch Improv 17(2):201–227. https://doi.org/10.1080/09243450600565829
+Mayrowetz D (2008) Making sense of distributed leadership. Exploring the multiple usages of the concept in the field. Educ Adm Q 44(3):424–435.
+McCarley TA, Peters ML, Decman JM (2016) Transformational leadership related to school climate. Educ Manag Adm Leadersh 44(2):322–342. https://doi.org/10.1177/1741143214549966
+Musca SC, Kamiejski R, Nugier A, Méot A, Er-Rafiy A, Brauer M (2011) Data with hierarchical structure: impact of intraclass correlation and sample size on type-I error. Front Psychol 2:74.
+Nguni S, Sleegers P, Denessen E (2006) Transformational and transactional leadership effects on teachers’ job satisfaction, organizational commitment, and organizational citizenship behavior in primary schools: the Tanzanian case. Sch Eff Sch Improv 17(2):145–177.
+Ninković SR, Knežević Florić OČ (2018) Transformational school leadership and teacher self-efficacy as predictors of perceived collective teacher efficacy. Educ Manag Adm Leadersh 46(1):49–64. https://doi.org/10.1177/1741143216665842
+Pashiardis P, Brauckmann S (2019) New Public Management in education: a call for the edupreneurial leader? Leadersh Policy Sch 18(3):485–499. https://doi.org/10.1080/15700763.2018.1475575
+Revelle W, Zinbarg RE (2009) Coefficients Alpha, Beta, Omega, and the glb. Psychometrika 74(1):145–154.
+Satorra A, Bentler PM (2001) A scaled difference chi-square test statistic for moment structure analysis. Psychometrika 66(4):507–514.
+Schmidt-Huber M, Dörr S, Maier GW (2014) Die Entwicklung und Validierung eines evidenzbasierten Kompetenzmodells effektiver Führung (LEaD: Leadership Effectiveness and Development). Zeitschrift Für Arbeits- Und Organisationspsychologie A&o 58(2):80–94.
+Shamir B, House RJ, Arthur MB (1993) The motivational effects of charismatic leadership. A self-concept based theory. Organ Sci 4(4):577–594. https://doi.org/10.1287/orsc.4.4.577
+Terhart E (2013) Teacher resistance against school reform: Reflecting an inconvenient truth. Sch Leadersh Manag 33(5):486–500. https://doi.org/10.1080/13632434.2013.793494
+Wang S, Chen C-C, Dai C-L, Richardson GB (2018) A call for, and beginner’s guide to, measurement invariance testing in evolutionary psychology. Evol Psychol Sci 4(2):166–178.
+Yukl G (1999) An evaluation of conceptual weaknesses in transformational and charismatic leadership theories. Leadersh Q 10(2):285–305. https://doi.org/10.1016/S1048-9843(99)00013-2

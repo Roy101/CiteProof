@@ -1,0 +1,119 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Cagri Ulusoy} et~al.(2015){Cagri Ulusoy}, Schmid, Kaynak, Tillack, and Cressler]{cagriulusoy20157b3i}
+A.~{Cagri Ulusoy}, R.~L. Schmid, M.~Kaynak, B.~Tillack, and J.~D. Cressler.
+\newblock High-performance w-band {LNA} and {SPDT} switch in 0.13\&\#x00b5;m {SiGe} {HBT} technology.
+\newblock In \emph{2015 IEEE Radio and Wireless Symposium (RWS)}, pages 162--164. IEEE, 2015.
+\newblock \doi{10.1109/rws.2015.7129716}.
+
+\bibitem[del Jesus et~al.(2011)del Jesus, G{\'a}mez, Gonz{\'a}lez, and Puerta]{deljesus2011knvw}
+M.~J. del Jesus, J.~A. G{\'a}mez, P.~Gonz{\'a}lez, and J.~M. Puerta.
+\newblock On the discovery of association rules by means of evolutionary algorithms.
+\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 1\penalty0 (5):\penalty0 397--415, 2011.
+\newblock \doi{10.1002/widm.18}.
+
+\bibitem[Fenske and Allolio(2010)]{fenske2010xdtt}
+W.~Fenske and B.~Allolio.
+\newblock The syndrome of inappropriate secretion of antidiuretic hormone: Diagnostic and therapeutic advances.
+\newblock \emph{Hormone and Metabolic Research}, 42\penalty0 (10):\penalty0 691--702, 2010.
+\newblock \doi{10.1055/s-0030-1255117}.
+
+\bibitem[Harris et~al.(1998)Harris, Ohwada, and Lammertsma]{harris1998xfah}
+N.~J. Harris, T.~Ohwada, and K.~Lammertsma.
+\newblock Protonation enthalpies in fluorosulfonic acid usingab initio self-consistent reaction field theory.
+\newblock \emph{Journal of Computational Chemistry}, 19\penalty0 (2):\penalty0 250--257, 1998.
+\newblock \doi{10.1002/(sici)1096-987x(19980130)19:2<250::aid-jcc18>3.0.co;2-l}.
+
+\bibitem[Hikita(2011)]{hikita2011peuv}
+M.~Hikita.
+\newblock Fundamental principles and application of diagnosis for {GIS} using partial discharge measurements.
+\newblock In \emph{Proceedings of the 2011 International Conference on Electrical Engineering and Informatics}, pages 1--6. IEEE, 2011.
+\newblock \doi{10.1109/iceei.2011.6021849}.
+
+\bibitem[Ishibashi et~al.(2022)Ishibashi, Higa, and Furukawa]{ishibashi2022sip5}
+H.~Ishibashi, K.~Higa, and T.~Furukawa.
+\newblock Multi-task manifold learning for small sample size datasets.
+\newblock \emph{Neurocomputing}, 473:\penalty0 138--157, 2022.
+\newblock \doi{10.1016/j.neucom.2021.11.043}.
+
+\bibitem[Kashaev and Mari{\~n}o(2015)]{kashaev2015axxw}
+R.~Kashaev and M.~Mari{\~n}o.
+\newblock Operators from mirror curves and the quantum dilogarithm.
+\newblock \emph{Communications in Mathematical Physics}, 346\penalty0 (3):\penalty0 967--994, 2015.
+\newblock \doi{10.1007/s00220-015-2499-1}.
+
+\bibitem[Krishnan et~al.(2016)Krishnan, Zachariah, Venugopal, Mohanan, Harikrishnan, Sanjay, Jeyaseelan, and Thankappan]{krishnan2016f6mw}
+M.~N. Krishnan, G.~Zachariah, K.~Venugopal, P.~P. Mohanan, S.~Harikrishnan, G.~Sanjay, L.~Jeyaseelan, and K.~R. Thankappan.
+\newblock Prevalence of coronary artery disease and its risk factors in kerala, south india: a community-based cross-sectional study.
+\newblock \emph{BMC Cardiovascular Disorders}, 16\penalty0 (1):\penalty0 12, 2016.
+\newblock \doi{10.1186/s12872-016-0189-3}.
+
+\bibitem[Lu et~al.(2020)Lu, {Sanchez Perdomo}, Jiang, and Zheng]{lu2020j3bb}
+S.~Lu, Y.~P. {Sanchez Perdomo}, X.~Jiang, and B.~Zheng.
+\newblock Integrating eye-tracking to augmented reality system for surgical training.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 192, 2020.
+\newblock \doi{10.1007/s10916-020-01656-w}.
+
+\bibitem[Luksan(1982)]{luksan1982xevh}
+L.~Luksan.
+\newblock Quasi-newton methods without projections for unconstrained minimization.
+\newblock \emph{Kybernetika}, 18\penalty0 (4):\penalty0 290--306, 1982.
+
+\bibitem[Math et~al.(2017)Math, Li, de~Groot, and Niemegeers]{math2017n5cr}
+C.~B. Math, H.~Li, S.~H. de~Groot, and I.~Niemegeers.
+\newblock Fair decentralized data-rate congestion control for v2v communications.
+\newblock In \emph{2017 24th International Conference on Telecommunications (ICT)}, pages 1--7. IEEE, 2017.
+\newblock \doi{10.1109/ict.2017.7998229}.
+
+\bibitem[Poongodi et~al.(2021)Poongodi, Hamdi, Malviya, Sharma, Dhiman, and Vimal]{poongodi2021a5bf}
+M.~Poongodi, M.~Hamdi, M.~Malviya, A.~Sharma, G.~Dhiman, and S.~Vimal.
+\newblock Correction to: Diagnosis and combating {COVID}-19 using wearable oura smart ring with deep learning methods.
+\newblock \emph{Personal and Ubiquitous Computing}, 26\penalty0 (1):\penalty0 37--37, 2021.
+\newblock \doi{10.1007/s00779-021-01553-0}.
+
+\bibitem[Rai and Daum{\'e}(2009)]{rai2009wsxl}
+P.~Rai and H.~Daum{\'e}, III.
+\newblock Multi-label prediction via sparse infinite {CCA}.
+\newblock In \emph{Advances in Neural Information Processing Systems 22: 23rd Annual Conference on Neural Information Processing Systems 2009. Proceedings of a meeting held 7-10 December 2009, Vancouver, British Columbia, Canada}, pages 1518--1526, 2009.
+
+\bibitem[Shen et~al.(2018)Shen, Liu, and Fu]{shen2018rs3t}
+H.~Shen, J.~Liu, and L.~Fu.
+\newblock Self-learning monte carlo with deep neural networks.
+\newblock \emph{Physical Review B}, 97\penalty0 (20):\penalty0 205140, 2018.
+\newblock \doi{10.1103/physrevb.97.205140}.
+
+\bibitem[Vijayaraghavan et~al.(2018)Vijayaraghavan, Willaert, and Cuthbertson]{vijayaraghavan2018popa}
+B.~K.~T. Vijayaraghavan, X.~Willaert, and B.~H. Cuthbertson.
+\newblock Should {ICU} clinicians follow patients after {ICU} discharge? no.
+\newblock \emph{Intensive Care Medicine}, 44\penalty0 (9):\penalty0 1542--1544, 2018.
+\newblock \doi{10.1007/s00134-018-5117-9}.
+
+\bibitem[Xue et~al.(2018)Xue, Yan, Zhang, and Xiong]{xue2018co4w}
+Q.~Xue, Y.~Yan, R.~Zhang, and H.~Xiong.
+\newblock Regulation of {iNOS} on immune cells and its role in diseases.
+\newblock \emph{International Journal of Molecular Sciences}, 19\penalty0 (12):\penalty0 3805, 2018.
+\newblock \doi{10.3390/ijms19123805}.
+
+\bibitem[Yang et~al.(2018)Yang, Shao, Chen, and Zhao]{yang2018p5qx}
+T.~Yang, J.~Shao, Y.~Chen, and Y.~Zhao.
+\newblock Parameter estimation of multi component {LFM} signals based on nonlinear mode decomposition and {FrFT}.
+\newblock In \emph{2018 Tenth International Conference on Advanced Computational Intelligence (ICACI)}, pages 204--209. IEEE, 2018.
+\newblock \doi{10.1109/icaci.2018.8377607}.
+
+\bibitem[Zhang et~al.(2016)Zhang, Hisano, Tani, Kondo, Kanematsu, and Suzuki]{zhang2016ec52}
+R.~Zhang, S.~Hisano, A.~Tani, H.~Kondo, S.~Kanematsu, and N.~Suzuki.
+\newblock A capsidless {ssRNA} virus hosted by an unrelated {dsRNA} virus.
+\newblock \emph{Nature Microbiology}, 1\penalty0 (1):\penalty0 15001, 2016.
+\newblock \doi{10.1038/nmicrobiol.2015.1}.
+
+\bibitem[Zhu et~al.(2021)Zhu, Sedler, Grier, Ahad, Davenport, Kaufman, Giovannucci, and Pandarinath]{zhu2021i7dr}
+F.~Zhu, A.~R. Sedler, H.~A. Grier, N.~Ahad, M.~A. Davenport, M.~T. Kaufman, A.~Giovannucci, and C.~Pandarinath.
+\newblock Deep inference of latent dynamics with spatio-temporal super-resolution using selective backpropagation through time.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 2331--2345, 2021.
+
+\end{thebibliography}

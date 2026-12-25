@@ -315,8 +315,9 @@ def test_the_sample_list_and_the_paste_hint_are_the_same_in_the_app_and_the_brow
 
 
 def test_what_a_pasted_list_gets_is_worded_the_same_everywhere() -> None:
-    """Harvard and Chicago author-date lists are checked in full, every other style by DOI only
-    (core.refparse.reasons.DOI_ONLY_STYLES), and a partly read reference is never changed:
+    """Harvard, Chicago author-date, MLA and Chicago notes-bibliography lists are checked in full,
+    every other style by DOI only (core.refparse.reasons.DOI_ONLY_STYLES), and a partly read
+    reference is never changed:
     "compare by hand". Every surface says so, and none says that every style is checked in full."""
     from citeproof.cli.app import build_app
 
@@ -343,7 +344,8 @@ def test_what_a_pasted_list_gets_is_worded_the_same_everywhere() -> None:
         )
     }
     for name, text in flat.items():
-        assert "Harvard or Chicago author-date" in text or "Harvard and Chicago author-date" in text, name
+        for style in ("Harvard", "Chicago author-date", "MLA", "Chicago notes-bibliography"):
+            assert style in text, (name, style)
         assert "by DOI only" in text, name
         assert "Every reference that can be read is checked in full" not in text, name
         assert "every change to a partly read reference" not in text, name

@@ -53,6 +53,7 @@ COMMAND_MODULES: Final[tuple[str, ...]] = (
     "engines",
     "serve",
     "users",
+    "usage",
 )
 
 _HELP: Final = """Check the references of a paper against the scholarly registries.

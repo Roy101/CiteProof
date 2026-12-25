@@ -60,17 +60,25 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from citeproof import __version__
 from citeproof.branding import (
+    ACCURACY_LINE,
+    CHECK_BUTTON,
     CONTAINER_IMAGE,
     DOCS_URL,
+    FULL_CHECK_HINT,
     HOME_DESCRIPTION,
+    HOME_H1,
     HOME_HEADLINE,
-    HOME_INTRO,
+    HOME_LEAD,
     HOME_TITLE,
+    IDENTITY,
     LOCAL_ADDRESS,
     PACKAGE_URL,
+    PASTE_FULL_STYLES,
     PASTE_HINT,
     PASTE_SCOPE,
     REPOSITORY_URL,
+    SERVER_BAR,
+    SITE_FOOTER,
     SUMMARY,
     tagline_html,
 )
@@ -95,8 +103,10 @@ from citeproof.pipeline.tenancy import (
     cookie_name,
     lifetime_text,
 )
+from citeproof.pipeline.usage import GEO_SOURCE_URL
 from citeproof.report.html_report import (
     GENERATOR_ID,
+    NOT_CHECKED_WITH_NO_DOI,
     NOT_CHECKED_WITH_UNREADABLE,
     VERDICT_LABEL,
     VERDICT_MEANING,
@@ -108,11 +118,11 @@ from citeproof.report.html_report import (
     record_label,
 )
 from citeproof.report.reflist_exports import list_file_names
-from citeproof.web.about import release_links
+from citeproof.web.about import citation_bibtex, release_links
 from citeproof.web.filters import WEB_FILTERS, record_url, run_url, safe_output
 from citeproof.web.overview import build_overview, fold_findings
 from citeproof.web.samples import SAMPLE_LIST, SAMPLE_PLACEHOLDER
-from citeproof.web.site_files import Site
+from citeproof.web.site_files import Site, usage_of
 from citeproof.web.uploads import UploadBatch, UploadLimits, collect_uploads, project_name_for
 
 if TYPE_CHECKING:
@@ -218,6 +228,14 @@ def _environment() -> Environment:
     env.globals["paste_placeholder"] = SAMPLE_PLACEHOLDER
     env.globals["paste_hint"] = PASTE_HINT
     env.globals["paste_scope"] = PASTE_SCOPE
+    env.globals["paste_full_styles"] = PASTE_FULL_STYLES
+    env.globals["geo_source_url"] = GEO_SOURCE_URL
+    env.globals["full_check_hint"] = FULL_CHECK_HINT
+    env.globals["check_button"] = CHECK_BUTTON
+    env.globals["accuracy_line"] = ACCURACY_LINE
+    # the public summary of this server's counts (``citeproof.pipeline.usage``): a page that
+    # shows it gets it in its context; everywhere else it is None (counting off)
+    env.globals["usage"] = None
     # the footer's links to the source code and the documentation (render_page replaces
     # docs_url with "" on a server that serves the website itself)
     env.globals["repository_url"] = REPOSITORY_URL
@@ -244,6 +262,16 @@ class Shell:
 
     nav: tuple[NavItem, ...]
     run_nav: tuple[NavItem, ...] = ()
+    #: On a server that serves the website: the bar is the website's, with the checker as its
+    #: button, and the app's other pages are in the footer.
+    public: bool = False
+    footer_nav: tuple[NavItem, ...] = ()
+    #: On a server that serves the website: the website's footer links (guides and project
+    #: pages, :data:`citeproof.branding.SITE_FOOTER`), and whether the server counts its use.
+    site_footer: tuple[NavItem, ...] = ()
+    counting: bool = False
+    #: The page is the checker's start page (``/``), which the bar's button opens.
+    at_home: bool = False
     breadcrumbs: tuple[NavItem, ...] = ()
     notices: tuple[tuple[str, str], ...] = ()
     scripts: tuple[str, ...] = ()
@@ -266,7 +294,7 @@ class Shell:
 
 #: Global navigation: ``(title, path)``; an entry is shown only when the app serves its path.
 _GLOBAL_NAV: Final[tuple[tuple[str, str], ...]] = (
-    ("Projects", "/"),
+    ("Checks", "/"),
     ("Rules", "/rules"),
     ("Snapshots", "/snapshots"),
     ("Settings", "/settings"),
@@ -415,12 +443,43 @@ def _settings(request: Request) -> Any:
     return request.app.state.settings
 
 
-def _global_nav(request: Request, current: str) -> tuple[NavItem, ...]:
+def _app_pages(request: Request, current: str) -> tuple[NavItem, ...]:
+    """The app's own pages this person may open (:data:`_GLOBAL_NAV`)."""
     shapes = _route_shapes(request.app)
     tenant = tenant_of(request)
     # on a shared server, the settings (of the person who runs it) are for administrators only
     hidden = {"/settings"} if _tenancy(request) is not None and not (tenant and tenant.admin) else set()
     return tuple(NavItem(t, p, p == current) for t, p in _GLOBAL_NAV if p in shapes and p not in hidden)
+
+
+def _global_nav(request: Request, current: str) -> tuple[NavItem, ...]:
+    """The bar's pages. On a server that serves the website, the website's own bar
+    (:data:`citeproof.branding.SERVER_BAR`, the same labels in the same order as its pages), and
+    the checker is the bar's button; elsewhere the app's pages."""
+    if site_of(request) is not None:
+        return tuple(NavItem(label, f"/{page}", f"/{page}" == current) for label, page in SERVER_BAR)
+    return _app_pages(request, current)
+
+
+def _footer_pages(request: Request) -> tuple[NavItem, ...]:
+    """On a server that serves the website, the app's pages the bar leaves out (the rules,
+    snapshots, settings), linked from the footer instead. The rule catalogue of this server
+    is "Rules on this server", apart from the website's rule reference ("Rules")."""
+    if site_of(request) is None:
+        return ()
+    return tuple(
+        NavItem("Rules on this server", item.href) if item.href == "/rules" else item
+        for item in _app_pages(request, "")
+        if item.href not in {"/", "/about"}
+    )
+
+
+def _site_footer(request: Request) -> tuple[NavItem, ...]:
+    """The website's footer links, for the checker's pages of a server that serves it."""
+    site = site_of(request)
+    if site is None:
+        return ()
+    return tuple(NavItem(label, f"/{page}") for label, page in SITE_FOOTER if site.answers(f"/{page}"))
 
 
 def run_nav(request: Request, run_id: str, active: str, counts: Mapping[str, int]) -> tuple[NavItem, ...]:
@@ -438,8 +497,9 @@ def run_nav(request: Request, run_id: str, active: str, counts: Mapping[str, int
         count = counts.get(count_key) if count_key is not None else None
         href = base + suffix
         if list_only and suffix == "/corrections":
-            # a reference list's changes are in its corrected list, on the overview
-            href, title = base + "#reference-list", "Corrected list"
+            # a reference list's changes are in its corrected list, on the overview; the count
+            # of .bib corrections says nothing about it, so the tab shows none
+            href, title, count = base + "#reference-list", "Corrected list", None
         out.append(NavItem(title, href, suffix == active, count))
     if "/projects/{}/suppressions" in shapes:
         project_id = run_id.rsplit("-", 1)[0]
@@ -532,6 +592,8 @@ class PublicHead:
     image: str
     json_ld: Markup | None = None
     verification: tuple[tuple[str, str], ...] = ()
+    #: The page's Markdown copy on this server (``/about.md``), or ``None``.
+    markdown: str | None = None
 
 
 def site_of(request: Request) -> Site | None:
@@ -580,11 +642,50 @@ def public_head(request: Request, path: str) -> PublicHead | None:
             verification=verification,
         )
     return PublicHead(
-        title="About CiteProof: how it checks references, privacy, downloads",
-        description=SUMMARY,
+        title=ABOUT_TITLE,
+        description=ABOUT_DESCRIPTION,
         canonical=f"{site.origin}{path}",
         image=image,
+        json_ld=_json_ld(about_json_ld(site.origin, path)),
+        markdown="/about.md" if site.answers("/about.md") else None,
     )
+
+
+#: The ``<title>`` and meta description of the About page (a description of at most 155
+#: characters, like every page of the website).
+ABOUT_TITLE: Final = "About CiteProof: how it checks references, privacy, downloads"
+ABOUT_DESCRIPTION: Final = (
+    "Who makes CiteProof and where, how it checks references against scholarly registries, "
+    "what this server keeps, downloads and how to cite it."
+)
+
+
+def about_json_ld(origin: str, path: str = "/about") -> dict[str, Any]:
+    """Structured data of the About page: an ``AboutPage`` about the program (described in
+    full on the home page, referred to here by ``@id``) and its breadcrumbs."""
+    url = f"{origin}{path}"
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "@id": f"{url}#page",
+                "url": url,
+                "name": ABOUT_TITLE,
+                "description": ABOUT_DESCRIPTION,
+                "inLanguage": "en",
+                "about": {"@id": f"{origin}/#software", "name": "CiteProof", "url": f"{origin}/"},
+                "isPartOf": {"@id": f"{origin}/#website"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{origin}/"},
+                    {"@type": "ListItem", "position": 2, "name": "About", "item": url},
+                ],
+            },
+        ],
+    }
 
 
 # ----------------------------------------------------------------------------- rendering
@@ -617,6 +718,11 @@ def render_page(
     account = _account(request)
     shell = Shell(
         nav=_global_nav(request, current),
+        public=site_of(request) is not None,
+        footer_nav=_footer_pages(request),
+        site_footer=_site_footer(request),
+        counting=getattr(request.app.state, "usage", None) is not None,
+        at_home=request.url.path == "/",
         run_nav=tuple(run_items),
         breadcrumbs=tuple(breadcrumbs),
         notices=tuple(shown),
@@ -723,7 +829,7 @@ class LoadedRun:
 
     def breadcrumbs(self, *extra: NavItem) -> tuple[NavItem, ...]:
         return (
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(self.project_name, f"/projects/{quote(self.project_id, safe='')}"),
             NavItem(f"Run {self.number}", run_url(self.run_id)),
             *extra,
@@ -947,8 +1053,10 @@ def _projects_page(
         # CiteProof is: the home page of the website is this page there
         "home_intro": site_of(request) is not None and not rows and services.registry.workspace is not None,
         "home_headline": HOME_HEADLINE,
-        "home_intro_text": HOME_INTRO,
+        "home_h1": HOME_H1,
+        "home_lead": HOME_LEAD,
         "home_browser": (site := site_of(request)) is not None and "/browser/" in site.files,
+        "usage": usage_of(request),
         **_style_context(request, options),
     }
     return render_page(
@@ -989,6 +1097,8 @@ def _about_page(request: Request) -> HTMLResponse:
     kind = _server_kind(request)
     context = {
         "summary": SUMMARY,
+        "identity": IDENTITY,
+        "citation": citation_bibtex(__version__),
         "server_kind": kind,
         "server_offline": bool(getattr(settings, "offline", False)),
         "lifetime": None if tenancy is None else lifetime_text(tenancy.lifetime),
@@ -1012,6 +1122,7 @@ def _about_page(request: Request) -> HTMLResponse:
         "container_image": CONTAINER_IMAGE,
         "local_address": LOCAL_ADDRESS,
         "repository_label": REPOSITORY_URL.split("://", 1)[-1],
+        "usage": usage_of(request),
     }
     return render_page(
         request,
@@ -1203,7 +1314,7 @@ def _project_page(
         },
         title=info.name,
         current="/",
-        breadcrumbs=(NavItem("Projects", "/"), NavItem(info.name, f"/projects/{quote(project_id, safe='')}")),
+        breadcrumbs=(NavItem("Checks", "/"), NavItem(info.name, f"/projects/{quote(project_id, safe='')}")),
         scripts=("upload.js",),
         status_code=status_code,
     )
@@ -1310,7 +1421,7 @@ async def progress_page(request: Request, run_id: str) -> Response:
         title=f"Run {run_number(run_id)} of {info.name}",
         current="/",
         breadcrumbs=(
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(info.name, f"/projects/{quote(status.project_id, safe='')}"),
             NavItem(f"Run {run_number(run_id)}", f"{run_url(run_id)}/progress"),
         ),
@@ -1404,7 +1515,7 @@ async def queue_page(request: Request, ticket: str) -> Response:
         title=f"Queued check of {info.name}",
         current="/",
         breadcrumbs=(
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(info.name, f"/projects/{quote(state.project_id, safe='')}"),
         ),
         scripts=("progress.js",),
@@ -1439,7 +1550,7 @@ async def queue_json(request: Request, ticket: str) -> Response:
 # ----------------------------------------------------------------------------- run overview
 #: Downloads offered on the run overview: ``(export format, label, needs the check command)``.
 _EXPORTS: Final[tuple[tuple[str, str, bool], ...]] = (
-    ("html", "HTML report", False),
+    ("html", "HTML report (print or share)", False),
     ("json", "JSON report", False),
     ("sarif", "SARIF", False),
     ("csv", "CSV tables (zip)", False),
@@ -1497,7 +1608,10 @@ def _overview(request: Request, run_id: str) -> Response:
             "exports": exports,
             "exports_base": reflist_base,
             "reflist_files": list_file_names(view.reference_lists),
-            "not_checked_with_unreadable": NOT_CHECKED_WITH_UNREADABLE,
+            "not_checked_with_unreadable": NOT_CHECKED_WITH_NO_DOI
+            if view.no_doi
+            else NOT_CHECKED_WITH_UNREADABLE,
+            "check_label": _check_label(report.manifest.command, view),
             "evidence_base": "/evidence/" if has_page(request, "/evidence/{}") else None,
         },
         title=f"Run {loaded.number} of {loaded.project_name}",
@@ -1506,6 +1620,18 @@ def _overview(request: Request, run_id: str) -> Response:
         run_items=run_nav(request, run_id, "", loaded.counts()),
         breadcrumbs=loaded.breadcrumbs(),
     )
+
+
+def _check_label(command: str, view: ReportView) -> str:
+    """What the run's status line calls the run: "DOI-only check" when every reference comes
+    from a list checked by DOI only, "Full check" for another check, else the command."""
+    if command != "check":
+        return command
+    lists = view.reference_lists
+    listed = sum(len(rl.items) for rl in lists)
+    if lists and all(rl.doi_only for rl in lists) and listed == len(view.records):
+        return "DOI-only check"
+    return "Full check"
 
 
 @router.get("/runs/{run_id}", response_class=HTMLResponse)
@@ -1671,6 +1797,27 @@ def printed_copy_ids(view: ReportView) -> frozenset[str]:
     return frozenset(out)
 
 
+#: Verdicts whose reference page shows "What to do" with title searches on DBLP and Crossref.
+_SEARCH_VERDICTS: Final = frozenset({Verdict.LIKELY_FABRICATED, Verdict.ID_POINTS_ELSEWHERE})
+_TITLE_NOISE: Final = re.compile(r"[{}\\]+")
+
+
+def title_searches(record: Any, verdict: Verdict | None) -> tuple[tuple[str, str], ...]:
+    """``(site, URL)`` searches for the reference's title, for a reference that was not found
+    or whose identifier points elsewhere; empty for every other verdict or without a title.
+    The page only links them: nothing is sent until the user opens one."""
+    if verdict not in _SEARCH_VERDICTS:
+        return ()
+    title = " ".join(_TITLE_NOISE.sub("", record.field_value("title") or "").split())[:300]
+    if not title:
+        return ()
+    q = quote(title, safe="")
+    return (
+        ("DBLP", f"https://dblp.org/search?q={q}"),
+        ("Crossref", f"https://search.crossref.org/search/works?q={q}&from_ui=yes"),
+    )
+
+
 def _reference_detail(request: Request, run_id: str, record_id: str) -> Response:
     loaded = _finished_run(request, run_id)
     if isinstance(loaded, Response):
@@ -1697,9 +1844,12 @@ def _reference_detail(request: Request, run_id: str, record_id: str) -> Response
             "v": row.verification,
             "decisions": decisions,
             "citations": citations,
+            # a check of a .bib or a list alone reads no citations: "cited 0 times" would mislead
+            "citations_read": bool(loaded.report.result.citations),
             "reasons": verdict_reasons(row),
             "points_elsewhere": row.verification is not None
             and row.verification.verdict is Verdict.ID_POINTS_ELSEWHERE,
+            "searches": title_searches(row.record, row.verification.verdict if row.verification else None),
             "is_printed_copy": printed,
             "evidence_base": evidence_base,
             "self_href": record_url(record_id, run_id),

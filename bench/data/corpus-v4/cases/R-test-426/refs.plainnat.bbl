@@ -1,0 +1,206 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acharya et~al.(2020)Acharya, Adamov{\'a}, Adhya, Adler, Adolfsson, Aggarwal, {Aglieri Rinella}, Agnello, Agrawal, Ahammed, et~al.]{acharya2020sft5}
+S.~Acharya, D.~Adamov{\'a}, S.~P. Adhya, A.~Adler, J.~Adolfsson, M.~M. Aggarwal, G.~{Aglieri Rinella}, M.~Agnello, N.~Agrawal, Z.~Ahammed, et~al.
+\newblock Scattering studies with low-energy kaon-proton femtoscopy in proton-proton collisions at the {LHC}.
+\newblock \emph{Physical Review Letters}, 124\penalty0 (9):\penalty0 092301, 2020.
+\newblock \doi{10.1103/physrevlett.124.092301}.
+
+\bibitem[Adewale et~al.(2024)Adewale, Lee, Hadachi, and da~Silva]{adewale2024z255}
+Ayobami Adewale, Chris Lee, Amnir Hadachi, and Nicolly~Lima da~Silva.
+\newblock Knowledge distillation neural network for predicting car-following behaviour of human-driven and autonomous vehicles.
+\newblock In \emph{2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)}, pages 615--620. IEEE, 2024.
+\newblock \doi{10.48550/arxiv.2411.05618}.
+
+\bibitem[Alon et~al.(2020)Alon, Sadaka, Levy, and Yahav]{alon2020bwv2}
+Uri Alon, Roy Sadaka, Omer Levy, and Eran Yahav.
+\newblock Structural language models of code.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event}, pages 245--256, 2020.
+
+\bibitem[Anabalon et~al.(2020)Anabalon, de~Wit, and Oliva]{anabalon2020yijo}
+Andres Anabalon, Bernard de~Wit, and Julio Oliva.
+\newblock Supersymmetric traversable wormholes.
+\newblock \emph{Journal of High Energy Physics}, 2020\penalty0 (9):\penalty0 109, 2020.
+\newblock \doi{10.1007/jhep09(2020)109}.
+
+\bibitem[Bellazzi et~al.(2011)Bellazzi, Ferrazzi, and Sacchi]{bellazzi2011zvpc}
+Riccardo Bellazzi, Fulvia Ferrazzi, and Lucia Sacchi.
+\newblock Predictive data mining in clinical medicine: a focus on selected methods and applications.
+\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 1\penalty0 (5):\penalty0 416--430, 2011.
+\newblock \doi{10.1002/widm.18}.
+
+\bibitem[Conti et~al.(2013)Conti, Gasti, and Teoli]{conti2013327r}
+Mauro Conti, Paolo Gasti, and Marco Teoli.
+\newblock A lightweight mechanism for detection of cache pollution attacks in named data networking.
+\newblock \emph{Computer Networks}, 57\penalty0 (16):\penalty0 3178--3191, 2013.
+\newblock \doi{10.1016/j.comnet.2013.07.034}.
+
+\bibitem[Crawford et~al.(2028)Crawford, Kay, and Lester]{crawford2028qda7}
+Z.~Crawford, K.~A. Kay, and P.~Lester.
+\newblock Tensor network study of gravitational lensing near zero temperature.
+\newblock \emph{Physics Letters A}, 378\penalty0 (8):\penalty0 1014--1032, 2028.
+\newblock \doi{10.1016/j.physleta.2028.10.009}.
+
+\bibitem[Crisafulli et~al.(2027)Crisafulli, Caminiti, Chiera, Arasi, Salzano, Panasiti, Barbalace, and Pajno]{crisafulli2027rocz}
+Giuseppe Crisafulli, Lucia Caminiti, Fernanda Chiera, Stefania Arasi, Giuseppina Salzano, Ilenia Panasiti, Andrea Barbalace, and Giovanni~Battista Pajno.
+\newblock Omalizumab in children with severe allergic disease: a case series.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 13, 2027.
+\newblock \doi{10.1186/s13052-019-0602-5}.
+
+\bibitem[Date(2009)]{date2009rqx5}
+C.~J. Date.
+\newblock \emph{{SQL} and Relational Theory - How to Write Accurate {SQL} Code}.
+\newblock MIT Press, 2009.
+\newblock ISBN 978-0-596-52306-0.
+
+\bibitem[DAVIS et~al.(2014)DAVIS, MEHROTRA, HOLL, and DASKIN]{davis2014nzcs}
+ASHLEY DAVIS, SANJAY MEHROTRA, JANE HOLL, and MARK~S. DASKIN.
+\newblock {NURSE} {STAFFING} {UNDER} {DEMAND} {UNCERTAINTY} {TO} {REDUCE} {COSTS} {AND} {ENHANCE} {PATIENT} {SAFETY}.
+\newblock \emph{Asia-Pacific Journal of Operational Research}, 31\penalty0 (01):\penalty0 1450005, 2014.
+\newblock \doi{10.1142/s0217595914500018}.
+
+\bibitem[{Deutschmann, Mats}(2003)]{deutschmannmats200372ac}
+{Deutschmann, Mats}.
+\newblock \emph{Apologising in British English}.
+\newblock 2003.
+
+\bibitem[Haas(1989)]{haas1989av6f}
+Andrew~R. Haas.
+\newblock A parsing algorithm for unification grammar.
+\newblock \emph{Comput. Linguistics}, 15\penalty0 (4):\penalty0 219--232, 1989.
+
+\bibitem[Haynes(2015)]{haynes201523i2}
+Nell Haynes.
+\newblock \emph{Social Media in Northern Chile}.
+\newblock UCL Press, 2015.
+\newblock ISBN 9781910634592.
+\newblock \doi{10.14324/111.9781910634592}.
+
+\bibitem[Hillman et~al.(2004)Hillman, Supyani, Kondo, and Suzuki]{hillman20047q27}
+Bradley~I. Hillman, S.~Supyani, Hideki Kondo, and Nobuhiro Suzuki.
+\newblock A reovirus of the fungus cryphonectria parasitica that is infectious as particles and related to the coltivirus genus of animal pathogens.
+\newblock \emph{Journal of Virology}, 78\penalty0 (2):\penalty0 892--898, 2004.
+\newblock \doi{10.1128/jvi.78.2.192-898.2004}.
+
+\bibitem[Hsu et~al.(1995)Hsu, Hsu, and Schwartz]{hsu1995fzbe}
+Stephen~M Hsu, Stephen~M Hsu, and Lyle~H Schwartz.
+\newblock A glimpse of materials research in china.
+\newblock Technical report, National Institute of Standards and Technology, 1995.
+
+\bibitem[{Innovative Medicines Initiative (IMI2)}()]{innovativemedicinesindgkc5}
+{Innovative Medicines Initiative (IMI2)}.
+\newblock 10th call for proposals.
+
+\bibitem[Khalili et~al.(2014)Khalili, {Haj Sheikholeslami}, Bakhtiyari, Azizi, Momenan, and Hadaegh]{khalili2014mfu4}
+Davood Khalili, Farhad {Haj Sheikholeslami}, Mahmood Bakhtiyari, Fereidoun Azizi, Amir~Abbas Momenan, and Farzad Hadaegh.
+\newblock The incidence of coronary heart disease and the population attributable fraction of its risk factors in tehran: A 10-year population-based cohort study.
+\newblock \emph{PLoS ONE}, 9\penalty0 (8):\penalty0 e105804, 2014.
+\newblock \doi{10.1371/journal.pone.0083874}.
+
+\bibitem[Liu et~al.(2019)Liu, He, Chanyaswad, Wang, and Mittal]{liu2019jvhy}
+Changchang Liu, Xi~He, Thee Chanyaswad, Shiqiang Wang, and Prateek Mittal.
+\newblock Investigating statistical privacy frameworks from the perspective of hypothesis testing.
+\newblock \emph{Proceedings on Privacy Enhancing Technologies}, 2019\penalty0 (3):\penalty0 233--254, 2019.
+\newblock \doi{10.2478/popets-2019-0043}.
+
+\bibitem[Malhotra et~al.(2022)Malhotra, Saini, Malhotra, and Popli]{malhotra2022k65m}
+Vikas Malhotra, Gurpreet~Singh Saini, Sumit Malhotra, and Renu Popli.
+\newblock Switched pseudo-current mirror inverter for low-power, thermally stable and robust ring oscillator.
+\newblock \emph{Integration}, 82:\penalty0 20--28, 2022.
+
+\bibitem[McHugh and Ma(2015)]{mchugh2015oqfo}
+Matthew~D. McHugh and Chenjuan Ma.
+\newblock Hospital nursing and 30-day readmissions among medicare patients with heart failure, acute myocardial infarction, and pneumonia.
+\newblock \emph{Injury}, 46\penalty0 (4):\penalty0 564--571, 2015.
+\newblock \doi{10.1016/j.injury.2014.11.035}.
+
+\bibitem[Merchant et~al.(2018)Merchant, Sutherland, Liu, Pitiphat, and Dasanayake]{merchant2018iuuo}
+Anwar~T Merchant, Melanie~W Sutherland, Jihong Liu, Waranuch Pitiphat, and Ananda Dasanayake.
+\newblock Periodontal treatment among mothers with mild to moderate periodontal disease and preterm birth: reanalysis of {OPT} trial data accounting for selective survival.
+\newblock \emph{International Journal of Epidemiology}, 47:\penalty0 1670--1678, 2018.
+\newblock \doi{10.1093/ije/dyy089}.
+
+\bibitem[Miguel(2026)]{miguel2026yljn}
+Luis~Felipe Miguel.
+\newblock {CINQUENTA} {ANOS} {DE} {CRISE}: O {CASAMENTO} {FRACASSADO} {ENTRE} {CAPITALISMO} e {DEMOCRACIA}.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, \penalty0 (127), 2026.
+\newblock \doi{10.1590/0102-001032lm/127}.
+
+\bibitem[Ming and Li(2024)]{ming2024olw6}
+Yifei Ming and Yixuan Li.
+\newblock Understanding retrieval-augmented task adaptation for vision-language models, 2024.
+
+\bibitem[Monien(1974)]{monien19746tm6}
+Burkhard Monien.
+\newblock Beschreibung von zeitkomplexit{\"a}tsklassen bei turingmaschinen durch andere automatenmodelle.
+\newblock \emph{J. Inf. Process. Cybern.}, 10\penalty0 (1):\penalty0 37--51, 1974.
+
+\bibitem[Morrissey et~al.(2022)Morrissey, Walling, Wilson, Pemberton, Clutton-Brock, and Kruuk]{morrissey2022eucj}
+Michael~B. Morrissey, Craig~A. Walling, Alastair~J. Wilson, Josephine~M. Pemberton, Tim~H. Clutton-Brock, and Loeske E.~B. Kruuk.
+\newblock Data from: Genetic analysis of life-history constraint and evolution in a wild ungulate population, 2022.
+
+\bibitem[Osterberg(2000)]{osterberg2000ra3w}
+J{\"u}rgen Osterberg.
+\newblock \emph{{GIMP} - anspruchsvolle Grafikbearbeitung unter Linux und Windows: Version 1.2}.
+\newblock dpunkt.verlag, 2000.
+\newblock ISBN 978-3-932588-46-4.
+
+\bibitem[Pertea et~al.(2016)Pertea, Kim, Pertea, Leek, Loros, and Salzberg]{pertea2016ffgz}
+Mihaela Pertea, Daehwan Kim, Geo~M Pertea, Jeffrey~T Leek, Jennifer~J Loros, and Steven~L Salzberg.
+\newblock Transcript-level expression analysis of {RNA}-seq experiments with {HISAT}, {StringTie} and ballgown.
+\newblock \emph{Nature Protocols}, 11\penalty0 (9):\penalty0 1650--1669, 2016.
+\newblock \doi{10.1038/nprot.2016.095}.
+
+\bibitem[Sanchis-Gomar et~al.(2016)Sanchis-Gomar, Perez-Quilis, Leischik, and Lucia]{sanchisgomar20167ptn}
+Fabian Sanchis-Gomar, Carme Perez-Quilis, Roman Leischik, and Alejandro Lucia.
+\newblock Epidemiology of coronary heart disease and acute coronary syndrome.
+\newblock \emph{Annals of Translational Medicine}, 4\penalty0 (13):\penalty0 256--256, 2016.
+\newblock \doi{10.21037/atm.2016.06.33}.
+
+\bibitem[Scharf et~al.(2016)Scharf, Matos-Abiague, Han, Hankiewicz, and {\v{Z}}uti{\'c}]{scharf2016kdvx}
+Benedikt Scharf, Alex Matos-Abiague, Jong~E. Han, Ewelina~M. Hankiewicz, and Igor {\v{Z}}uti{\'c}.
+\newblock Tunneling planar hall effect in topological insulators: Spin valves and amplifiers.
+\newblock \emph{Physical Review Letters}, 117\penalty0 (16):\penalty0 166806, 2016.
+\newblock \doi{10.1103/physrevlett.117.166806}.
+
+\bibitem[Shen et~al.(2018)Shen, Liu, and Fu]{shen2018czng}
+Huitao Shen, Junwei Liu, and Liang Fu.
+\newblock Self-learning monte carlo with deep neural networks.
+\newblock \emph{Physical Review B}, 97\penalty0 (20):\penalty0 205140, 2018.
+\newblock \doi{10.1103/physrevb.97.205940}.
+
+\bibitem[Shi et~al.(2024)Shi, Zhang, and Kong]{shi2024nsbu}
+Yun Shi, Gang Zhang, and Min Kong.
+\newblock Path planning of welding robot based on deep learning.
+\newblock \emph{Paladyn}, 15\penalty0 (1):\penalty0 20240002, 2024.
+\newblock \doi{10.1515/pjbr-2024-0002}.
+
+\bibitem[{University of Oslo Institute of Health and Society}(2020)]{universityofosloinst20203vun}
+{University of Oslo Institute of Health and Society}.
+\newblock \emph{Rehabilitation needs, service provision and costs in the first year following traumatic injuries}.
+\newblock Institute of Health and Society, 2020.
+
+\bibitem[White and Sivitanides(2005)]{white2005moie}
+Garry White and Marcos Sivitanides.
+\newblock Cognitive differences between procedural programming and object oriented programming.
+\newblock \emph{Information Technology and Management}, 6\penalty0 (4):\penalty0 333--350, 2005.
+\newblock \doi{10.1007/s10799-005-3899-2}.
+
+\bibitem[Yusuf et~al.(2015)Yusuf, Tsakos, Ntouva, Murphy, Porter, Newton, et~al.]{yusuf20156zs3}
+H~Yusuf, G~Tsakos, A~Ntouva, M~Murphy, J~Porter, T~Newton, et~al.
+\newblock Differences by age and sex in general dental practitioners' knowledge, attitudes and behaviours in delivering prevention.
+\newblock \emph{British Dental Journal}, 219:\penalty0 E7, 2015.
+\newblock \doi{10.1038/sj.bdj.2015.711}.
+
+\bibitem[Zhang et~al.(2016)Zhang, Sun, Che, Shan, and Zhu]{zhang20166a6a}
+Yan-qing Zhang, Niu-yi Sun, Wen-ru Che, Rong Shan, and Zhen-gang Zhu.
+\newblock A novel method to evaluate spin diffusion length of pt.
+\newblock \emph{Physica B: Condensed Matter}, 488:\penalty0 67--71, 2016.
+\newblock \doi{10.1016/j.physb.7016.02.009}.
+
+\end{thebibliography}

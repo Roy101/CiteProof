@@ -370,7 +370,7 @@ def _name_words(text: str) -> list[str]:
 
 
 def _strict_name_ok(read: str, gold: Mapping[str, Any]) -> bool:
-    """One family name read against one gold author under rule ``strict-authors@1``.
+    """One family name read against one gold author under rule ``strict-authors@2``.
 
     The strict family comparison (:func:`fold_family_full`) is the default. Two gold forms
     cannot be compared that way, because the gold itself does not keep the boundary the printed
@@ -378,11 +378,22 @@ def _strict_name_ok(read: str, gold: Mapping[str, Any]) -> bool:
     compared as the set of its words (the reading ``Richard, Kayne`` holds the same words); and
     a gold name whose particle or first family word was stored among the initials (``Silva``
     with initials ``M. C. d.`` for a printed ``da Silva``) accepts a read family that adds
-    words before the gold family whose first letters are the last gold initials."""
+    words before the gold family whose first letters are the last gold initials. Rule
+    ``strict-authors@2`` adds the reverse case: a gold family that opens with initials (``L.
+    Lundstrom``, a registry's middle initial stored in the family slot) accepts the read family
+    without them when the read given names end with those initials (``Lundstrom, S. L.``)."""
     family = fold_family_full(read)
     want = fold_family_full(str(gold.get("family") or ""))
     if family == want:
         return True
+    lead: list[str] = []
+    gold_family_words = str(gold.get("family") or "").split()
+    while len(gold_family_words) > 1 and re.fullmatch(r"[^\W\d_]\.", gold_family_words[0]):
+        lead.append(gold_family_words.pop(0)[0].casefold())
+    if lead and family == fold_family_full(" ".join(gold_family_words)) and "," in read:
+        given = [w[0] for w in _name_words(read.split(",", 1)[1])]
+        if given[len(given) - len(lead) :] == lead:
+            return True
     if gold.get("literal"):
         return sorted(_name_words(read)) == sorted(_name_words(str(gold.get("family") or "")))
     words = _name_words(read.split(",", 1)[0])

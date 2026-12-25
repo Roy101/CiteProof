@@ -1,0 +1,202 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Anagnostopoulou, ElenaMartin EveraertHenk van Riemsdijk}(2006)]{anagnostopoulouelena2006om3u}
+{Anagnostopoulou, ElenaMartin EveraertHenk van Riemsdijk}.
+\newblock \emph{The Blackwell companion to syntax}.
+\newblock 2006.
+
+\bibitem[Anzenbacher and Anzenbacherov{\'a}(2001)]{anzenbacher20016cwd}
+P.~Anzenbacher and E.~Anzenbacherov{\'a}.
+\newblock Cytochromes p450 and metabolism of xenobiotics.
+\newblock \emph{Cellular and Molecular Life Sciences}, 58:\penalty0 737--747, 2001.
+\newblock \doi{10.1007/pl00000897}.
+
+\bibitem[{Baker, Victor R.Derek J. BlundellAndrew C. Scott}(1998)]{bakervictorrderekjbl1998bn76}
+{Baker, Victor R.Derek J. BlundellAndrew C. Scott}.
+\newblock \emph{Lyell: The past is key to the present}.
+\newblock 1998.
+
+\bibitem[Branco and Karnopp(2026)]{branco2026vegm}
+Bruna da~Silva Branco and Lodenir~Becker Karnopp.
+\newblock A cultura como consumo no {\^a}mbito da libras e da forma{\c{c}}{\~a}o docente.
+\newblock \emph{Educar em Revista}, 42, 2026.
+\newblock \doi{10.1007/s10995-018-02714-z}.
+
+\bibitem[Burton and Ferreira(2017)]{burton2017cfaj}
+V.~Burton and T.~A. Ferreira.
+\newblock Verifiable summaries in data lakes: fast consensus protocols.
+\newblock In \emph{2017 24th International Conference on Telecommunications (ICT)}, pages 2--9. IEEE, 2017.
+
+\bibitem[Chabot(2019)]{chabot2019lu2k}
+Alex Chabot.
+\newblock What{\textquoteright}s wrong with being a rhotic?
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.618}.
+
+\bibitem[d'Amore(2022)]{damore2022ydjg}
+Francesco d'Amore.
+\newblock \emph{On the collective behaviors of bio-inspired distributed systems. (Sur les comportements collectifs de syst{\`e}mes distribu{\'e}s bio-inspir{\'e}s)}.
+\newblock PhD thesis, C{\^o}te d'Azur University, Nice, France, 2022.
+
+\bibitem[Engstrom et~al.(2019)Engstrom, Tran, Tsipras, Schmidt, and Madry]{engstrom2019admq}
+Logan Engstrom, Brandon Tran, Dimitris Tsipras, Ludwig Schmidt, and Aleksander Madry.
+\newblock Exploring the landscape of spatial robustness.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June 2019, Long Beach, California, USA}, pages 1802--1811, 2019.
+
+\bibitem[Guenther et~al.(1999)Guenther, Espy-Wilson, Boyce, Matthies, Zandipour, and Perkell]{guenther1999hl7e}
+F.~H. Guenther, C.~Y. Espy-Wilson, S.~E. Boyce, M.~L. Matthies, M.~Zandipour, and J.~S. Perkell.
+\newblock Articulatory tradeoffs reduce acoustic variability during american english /r/ production.
+\newblock \emph{The Journal of the Acoustical Society of America}, 105\penalty0 (5):\penalty0 2854--2865, 1999.
+\newblock \doi{10.1121/1.426900}.
+
+\bibitem[Hoppu(2017)]{hoppu2017ejo4}
+K~Hoppu.
+\newblock Essential medicines for children.
+\newblock \emph{Clinical Pharmacology \& Therapeutics}, 101:\penalty0 716--720, 2017.
+\newblock \doi{10.1002/cpt.661}.
+
+\bibitem[Hsueh(1987)]{hsueh1987li45}
+Mei-Chen Hsueh.
+\newblock \emph{Measurement-Based Reliability/performability Models}.
+\newblock PhD thesis, University of Illinois Urbana-Champaign, USA, 1987.
+
+\bibitem[Ishibashi et~al.(2022)Ishibashi, Higa, and Furukawa]{ishibashi2022jlzp}
+Hideaki Ishibashi, Kazushi Higa, and Tetsuo Furukawa.
+\newblock Multi-task manifold learning for small sample size datasets.
+\newblock \emph{Neurocomputing}, 473:\penalty0 138--157, 2022.
+\newblock \doi{10.1016/j.neucom.2021.11.043}.
+
+\bibitem[Kashaev and Mari{\~n}o(2015)]{kashaev2015m7fj}
+Rinat Kashaev and Marcos Mari{\~n}o.
+\newblock Operators from mirror curves and the quantum dilogarithm.
+\newblock \emph{Communications in Mathematical Physics}, 346\penalty0 (3):\penalty0 967--994, 2015.
+\newblock \doi{10.1007/s00220-015-2499-1}.
+
+\bibitem[Kim et~al.(2020)Kim, Hong, and Lee]{kim2020zfy6}
+Byung~Su Kim, Deog~Ki Hong, and Jong-Wan Lee.
+\newblock Into the conformal window: Multirepresentation gauge theories.
+\newblock \emph{Physical Review D}, 101\penalty0 (5):\penalty0 056008, 2020.
+\newblock \doi{10.1103/physrevd.101.056008}.
+
+\bibitem[Klein et~al.(2023)Klein, Kr{\"a}mer, and No{\'e}]{klein2023skag}
+Leon Klein, Andreas Kr{\"a}mer, and Frank No{\'e}.
+\newblock Equivariant flow matching, 2023.
+
+\bibitem[{Kramer, Ruth}(2015)]{kramerruth2015svne}
+{Kramer, Ruth}.
+\newblock \emph{The Morphosyntax of Gender}.
+\newblock Oxford University Press, 2015.
+\newblock ISBN 9780199679935.
+\newblock \doi{10.1093/acprof:oso/9780199679935.001.0001}.
+
+\bibitem[Lee et~al.(2010)Lee, Milgrom, Huebner, and Conrad]{lee2010o75j}
+Rosanna Shuk-Yin Lee, Peter Milgrom, Colleen~E. Huebner, and Douglas~A. Conrad.
+\newblock Dentists' perceptions of barriers to providing dental care to pregnant women.
+\newblock \emph{Women's Health Issues}, 20:\penalty0 359--365, 2010.
+\newblock \doi{10.1016/j.whi.2010.05.007}.
+
+\bibitem[Leonardi et~al.(2012)Leonardi, Piovani, Scalfi, Piotti, Giannini, and Menozzi]{leonardi2012yhlw}
+Stefano Leonardi, Paolo Piovani, Marta Scalfi, Andrea Piotti, Raffaello Giannini, and Paolo Menozzi.
+\newblock Data from: Effect of habitat fragmentation on the genetic diversity of peripheral populations of beech in central italy, 2012.
+
+\bibitem[Liao et~al.(2025)Liao, Hu, Liu, and Jiang]{liao202542ql}
+Wenxi Liao, Shao Hu, Zhitong Liu, and Xin Jiang.
+\newblock Test generation with weak supervision: a adaptive approach.
+\newblock In \emph{2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 3225--3231. IEEE, 2025.
+
+\bibitem[Liu et~al.(2024)Liu, Liu, Zhou, Gao, Qiao, and Wang]{liu2024olph}
+Yong Liu, Yuejun Liu, Yongbin Zhou, Yiwen Gao, Zehua Qiao, and Huaxin Wang.
+\newblock A novel power analysis attack against {CRYSTALS}-dilithium implementation.
+\newblock In \emph{2024 IEEE European Test Symposium (ETS)}, pages 1--6. IEEE, 2024.
+\newblock \doi{10.1109/ets61313.2024.10567325}.
+
+\bibitem[Maranh{\~a}o et~al.(2020)Maranh{\~a}o, Pereira, Calhau, Ravasco, Bozzetti, Laviano, Isenring, Bandera, {B. Huhmann}, Vieira-Marques, and Cruz-Correia]{maranhao2020hfso}
+Priscila~A. Maranh{\~a}o, Ana~Margarida Pereira, Concei{\c{c}}{\~a}o Calhau, Paula Ravasco, Federico Bozzetti, Alessandro Laviano, Liz Isenring, Elisa~V. Bandera, Maureen {B. Huhmann}, Pedro Vieira-Marques, and Ricardo~J. Cruz-Correia.
+\newblock Analysis on abrasive waterjet cutting of glazed vitreous tiles using taguchi-based {RSM}.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 191, 2020.
+
+\bibitem[Morais et~al.(2018)Morais, N{\'o}brega, and Carvalho]{morais2018zaoy}
+Sheila Coelho Ramalho~Vasconcelos Morais, Maria Miriam Lima~da N{\'o}brega, and Emilia Campos~de Carvalho.
+\newblock Cross-mapping of results and nursing interventions: contribution to the practice.
+\newblock \emph{Revista Brasileira de Enfermagem}, 71\penalty0 (4):\penalty0 1883--1890, 2018.
+\newblock \doi{10.1590/0034-7167-2017-0324}.
+
+\bibitem[Morrissey et~al.(2022)Morrissey, Walling, Wilson, Pemberton, Clutton-Brock, and Kruuk]{morrissey2022echd}
+Michael~B. Morrissey, Craig~A. Walling, Alastair~J. Wilson, Josephine~M. Pemberton, Tim~H. Clutton-Brock, and Loeske E.~B. Kruuk.
+\newblock Data from: Genetic analysis of life-history constraint and evolution in a wild ungulate population, 2022.
+
+\bibitem[{Nespor, MarinaIrene Vogel}(1986)]{nespormarinairenevog1986orpi}
+{Nespor, MarinaIrene Vogel}.
+\newblock \emph{Prosodic phonology}.
+\newblock 1986.
+
+\bibitem[Ogino et~al.(2023)Ogino, Sakai, and Sugimoto]{ogino2023dwa7}
+Takahiro Ogino, Tadakatsu Sakai, and Shigeki Sugimoto.
+\newblock Stringy excited baryons in holographic quantum chromodynamics.
+\newblock \emph{Progress of Theoretical and Experimental Physics}, 2020\penalty0 (5):\penalty0 053B04, 2023.
+\newblock \doi{10.1093/ptep/ptaa045}.
+
+\bibitem[{Pal Chaudhuri} et~al.(2018){Pal Chaudhuri}, Ghosh, Dutta, and {Pal Choudhury}]{palchaudhuri2018zh7s}
+Parimal {Pal Chaudhuri}, Soumyabrata Ghosh, Adip Dutta, and Somshubhro {Pal Choudhury}.
+\newblock \emph{A New Kind of Computational Biology: Cellular Automata Based Models for Genomics and Proteomics}.
+\newblock Springer Singapore, 2018.
+\newblock ISBN 9789811316388.
+\newblock \doi{10.1007/978-981-13-1639-5}.
+
+\bibitem[Rathnayake et~al.(2021)Rathnayake, Bell, Oliveira, and Mullin]{rathnayake20212not}
+Ayoma~K Rathnayake, Carl~C. Bell, Lucas Emanuel Silva~e Oliveira, and B~Mullin.
+\newblock Data from: The bane of modern society and the quest for cures.
+\newblock \emph{Virology}, 520\penalty0 (7):\penalty0 40--58, 2021.
+
+\bibitem[Rawal et~al.(2017)Rawal, Yadav, and Kumar]{rawal20173m3y}
+Gautam Rawal, Sankalp Yadav, and Raj Kumar.
+\newblock Post-intensive care syndrome: An overview.
+\newblock \emph{Journal of Translational Internal Medicine}, 5\penalty0 (2):\penalty0 90--92, 2017.
+\newblock \doi{10.48550/arxiv.2302.04054}.
+
+\bibitem[Shen et~al.(2018)Shen, Ma, and Wang]{shen20187u3l}
+Zhihong Shen, Hao Ma, and Kuansan Wang.
+\newblock A web-scale system for scientific knowledge exploration.
+\newblock In \emph{Proceedings of ACL 2018, System Demonstrations}, pages 87--92. Association for Computational Linguistics, 2018.
+\newblock \doi{10.48550/arxiv.1805.12216}.
+
+\bibitem[Siapera(2019)]{siapera2019c56c}
+Eugenia Siapera.
+\newblock Organised and ambient digital racism: Multidirectional flows in the irish digital sphere.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.406}.
+
+\bibitem[Steinberg et~al.(2017)Steinberg, Harmer, Schuster, and Kilaru]{steinberg2017lxxi}
+Gero Steinberg, Nicholas~J. Harmer, Martin Schuster, and Sreedhar Kilaru.
+\newblock Woronin body-based sealing of septal pores.
+\newblock \emph{Fungal Genetics and Biology}, 109:\penalty0 53--55, 2017.
+\newblock \doi{10.1016/j.fgb.2017.10.007}.
+
+\bibitem[Taguchi et~al.(2016)Taguchi, Imaeda, Sato, and Tanaka]{taguchi2016jf7s}
+Katsuhisa Taguchi, Tatsushi Imaeda, Masatoshi Sato, and Yukio Tanaka.
+\newblock Photovoltaic chiral magnetic effect in weyl semimetals.
+\newblock \emph{Physical Review B}, 93\penalty0 (20):\penalty0 201202, 2016.
+\newblock \doi{10.1103/physrevb.93.201202}.
+
+\bibitem[Thompson and Do(2019)]{thompson2019jc55}
+Arthur~Lewis Thompson and Youngah Do.
+\newblock Defining iconicity: An articulation-based methodology for explaining the phonological structure of ideophones.
+\newblock \emph{Glossa: a journal of general linguistics}, 3\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.872}.
+
+\bibitem[Yusuf et~al.(2015)Yusuf, Tsakos, Ntouva, Murphy, Porter, Newton, and Watt]{yusuf2015ksyo}
+H.~Yusuf, G.~Tsakos, A.~Ntouva, M.~Murphy, J.~Porter, T.~Newton, and R.~G. Watt.
+\newblock Prevalence of coronary artery disease and its risk factors in kerala, south india: a community-based cross-sectional study.
+\newblock \emph{British Dental Journal}, 219\penalty0 (6):\penalty0 E7--E7, 2015.
+
+\bibitem[Zhu et~al.(2014)Zhu, Mao, and Yuille]{zhu2014jbs3}
+Jun Zhu, Junhua Mao, and Alan~L. Yuille.
+\newblock Learning from weakly supervised data by the expectation loss {SVM} (e-{SVM}) algorithm.
+\newblock In \emph{Advances in Neural Information Processing Systems 27: Annual Conference on Neural Information Processing Systems 2014, December 8-13 2014, Montreal, Quebec, Canada}, pages 1125--1133, 2014.
+
+\end{thebibliography}

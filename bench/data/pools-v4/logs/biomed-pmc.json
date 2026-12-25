@@ -1,0 +1,91 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 4,
+ "queries": [
+  "pmc esearch: pulmonology",
+  "pmc esearch: allergy",
+  "pmc esearch: neonatology",
+  "pmc esearch: palliative care",
+  "pmc esearch: rehabilitation",
+  "pmc esearch: emergency medicine",
+  "pmc esearch: virology",
+  "pmc esearch: parasitology",
+  "pmc esearch: nursing",
+  "pmc esearch: occupational health"
+ ],
+ "request_failures": [
+  [
+   "https://api.crossref.org/works/10.1136/bmjopen-2016-014650",
+   "http 429"
+  ]
+ ],
+ "requests_sent": 1,
+ "skipped": [
+  [
+   "doi:10.1136/bmjopen-2016-014650",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "pmc:PMC10701821",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC10701826",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC10986337",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC12289279",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC12876703",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC5707540",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC5767917",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7771095",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7773026",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC7932481",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8047907",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8241387",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC8377804",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC9290692",
+   "fewer than 20 structured references"
+  ],
+  [
+   "pmc:PMC9328579",
+   "fewer than 20 structured references"
+  ]
+ ],
+ "source": "biomed-pmc",
+ "works": 285
+}

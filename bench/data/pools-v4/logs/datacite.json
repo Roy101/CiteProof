@@ -1,0 +1,15 @@
+{
+ "inputs_sha256": {},
+ "pool_generation": 4,
+ "queries": [
+  "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADissertation%20AND%20subjects.subject%3AArchaeology&page%5Bsize%5D=100&sort=created",
+  "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ASoftware%20AND%20publicationYear%3A%5B2026%20TO%202026%5D&page%5Bsize%5D=100&sort=created",
+  "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADataset%20AND%20subjects.subject%3AGenetics&page%5Bsize%5D=100&sort=created",
+  "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3AReport%20AND%20subjects.subject%3AChemistry&page%5Bsize%5D=100&sort=created"
+ ],
+ "request_failures": [],
+ "requests_sent": 0,
+ "skipped": [],
+ "source": "datacite",
+ "works": 41
+}

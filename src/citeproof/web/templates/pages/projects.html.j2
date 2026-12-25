@@ -2,15 +2,28 @@
 pasted, paste_limit, server_offline, max_upload, style_choices, chosen_style, other_style,
 offline_chosen, read_as_choices, chosen_read_as; home_intro (show what CiteProof is in place of
 the empty project list: a server that serves the website, a visitor without checks), with
-home_headline, home_intro_text and home_browser (pages/_home_intro.html.j2). -#}
+home_h1 and home_lead (the page's heading and the line under it, then), home_headline and
+home_browser (pages/_home_intro.html.j2); usage (global: the server's public summary of its
+counts, or None). -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "pages/_forms.html.j2" as forms %}
 
 {% block page %}
 <div class="page-grid{% if not projects and not home_intro %} single{% endif %}">
+{% if home_intro %}
+{#- the public home page for a first visit: what it does comes first, above the form -#}
+<div class="home-lead">
+<h1>{{ home_h1 }}</h1>
+<p class="lead">{{ home_lead }}</p>
+</div>
+{% endif %}
 <section class="section new-check" aria-labelledby="new-check-title">
+{% if home_intro %}
+<h2 id="new-check-title">New check</h2>
+{% else %}
 <h1 id="new-check-title">New check</h1>
+{% endif %}
 {% if projects or workspace is none %}
 <p class="section-intro">Paste a reference list or add the paper's files, then start the check.</p>
 {% else %}
@@ -30,9 +43,15 @@ home_headline, home_intro_text and home_browser (pages/_home_intro.html.j2). -#}
 {{ forms.csrf(csrf_token, csrf_field) }}
 {{ forms.reference_inputs("new", max_upload, pasted, paste_limit, read_as_choices=read_as_choices, chosen_read_as=chosen_read_as) }}
 <div class="field">
+{% if shell.can_delete_workspace %}
+<label for="new-name">Name of this check <span class="muted">(optional)</span></label>
+<input id="new-name" name="name" type="text" value="{{ name }}" maxlength="120" placeholder="e.g. Thesis chapter 2" aria-describedby="new-name-help">
+<p class="help" id="new-name-help">Shown in your list of checks. Your own files are not changed.</p>
+{% else %}
 <label for="new-name">Project name <span class="muted">(optional)</span></label>
 <input id="new-name" name="name" type="text" value="{{ name }}" maxlength="120" placeholder="e.g. Thesis chapter 2" aria-describedby="new-name-help">
 <p class="help" id="new-name-help">Copied into a new project folder on {{ shell.where }}; your originals are not changed.</p>
+{% endif %}
 </div>
 {{ forms.check_options("new", style_choices, chosen_style, other_style, offline_chosen, server_offline) }}
 <div class="actions">
@@ -46,11 +65,11 @@ home_headline, home_intro_text and home_browser (pages/_home_intro.html.j2). -#}
 {% else %}
 <section class="section" aria-labelledby="projects-title">
 <div class="section-head">
-<h2 id="projects-title">Recent projects</h2>
+<h2 id="projects-title">{{ "Your checks" if shell.can_delete_workspace else "Recent projects" }}</h2>
 {% if shell.can_delete_workspace and projects %}<a class="delete-link" href="/workspace/delete">Delete my checks now</a>{% endif %}
 </div>
 {% if projects %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" data-sortable data-keynav>
 <caption class="visually-hidden">Projects and their latest run</caption>
 <thead>

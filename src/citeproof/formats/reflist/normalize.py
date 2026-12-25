@@ -1,5 +1,5 @@
 # Typographic spaces, ligatures and bullets are the subject matter of this module.
-# ruff: noqa: RUF001
+# ruff: noqa: RUF001, RUF002
 """Line normalization of a plain-text reference list, before it is split into references.
 
 Every line keeps its number in the canonical text (:mod:`citeproof.formats.reflist.canonical`)
@@ -29,7 +29,10 @@ Within a line: Unicode NFC; non-breaking and other typographic spaces become a s
 characters and a soft hyphen inside the line are
 dropped (a soft hyphen at the end of a line is kept for the joiner); the ligatures ``ﬁ ﬂ ﬀ ﬃ ﬄ``
 are spelled out; a list bullet at the start of the line (``•``, ``▪``, ``◦``, ``‣``, ``·``, or a
-hyphen, asterisk or en dash followed by a space) is dropped; runs of white space become one
+hyphen, asterisk or en dash followed by a space) is dropped, except that a hyphen or en dash is
+kept when the line before ends in the middle of a sentence (a word in lower case, a comma or a
+semicolon): a wrapped line then begins with a dash of the text (``the patient`` / ``– the
+risks``, rule ``reflist.dash_continuation@1``); runs of white space become one
 space. The leading white space of the line is kept as its ``indent`` (hanging indents). Pure and
 deterministic.
 """
@@ -69,6 +72,7 @@ _LIGATURES: Final = {
 }
 _SOFT_HYPHEN: Final = "­"
 _BULLET_RE: Final = re.compile(r"^(?:[•▪◦‣·]\s*|[-*–]\s+)")
+_MARK_BULLET_RE: Final = re.compile(r"^(?:[•▪◦‣·]\s*|\*\s+)")
 _SPACE_RUN_RE: Final = re.compile(r"\s+")
 
 #: Link labels of web pages (PubMed Central, publishers) copied along with the references.
@@ -178,14 +182,24 @@ def _indent(raw: str) -> int:
     return width
 
 
-def _clean(raw: str) -> str:
+def _clean(raw: str, *, keep_dash: bool = False) -> str:
     text = unicodedata.normalize("NFC", raw)
     text = text.translate(_ZERO_WIDTH).translate(_SPACES).translate(_LIGATURES)
     text = text.strip()
     if _SOFT_HYPHEN in text[:-1]:
         text = text[:-1].replace(_SOFT_HYPHEN, "") + text[-1]
-    text = _BULLET_RE.sub("", text)
+    text = (_MARK_BULLET_RE if keep_dash else _BULLET_RE).sub("", text)
     return _SPACE_RUN_RE.sub(" ", text).strip()
+
+
+def _mid_sentence(previous: str) -> bool:
+    """True when a line ends in the middle of a sentence: with a comma, a semicolon or a word in
+    lower case that is not part of a web address."""
+    words = previous.split()
+    if not words:
+        return False
+    last = words[-1]
+    return last[-1] in ",;" or (last.isalpha() and last.islower())
 
 
 def clean_text(raw: str) -> str:
@@ -213,7 +227,8 @@ def normalize_list(text: str) -> NormalizedList:
             damage = "invisible_control_characters"
         else:
             raw_clean = raw
-        cleaned = _clean(raw_clean)
+        previous = lines[-1].text if lines else ""
+        cleaned = _clean(raw_clean, keep_dash=_mid_sentence(previous))
         if _REPLACEMENT in cleaned:
             damage = "text_encoding_damaged"
         if cleaned and _WEB_LABEL_RE.search(cleaned):

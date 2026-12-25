@@ -1,0 +1,41 @@
+Ashby, F. G., Alfonso-Reese, L. A., Turken, A. U., & Waldron, E. M. (1998). A neuropsychological theory of multiple systems in category learning. Psychological Review, 105(3), 442–481.
+Ashby, F. G., & Maddox, W. T. (2005). Human category learning. Annual Review of Psychology, 56(1), 149–178. https://doi.org/10.1146/annurev.psych.56.091103.070217
+Bogacz, R., Wagenmakers, E.-J., Forstmann, B. U., & Nieuwenhuis, S. (2010). The neural basis of the speed–accuracy tradeoff. Trends in Neurosciences, 33(1), 10–16. https://doi.org/10.1016/j.tins.2009.09.002
+Bradlow, A. R., & Pisoni, D. B. (1999). Recognition of spoken words by native and nonnative listeners: Talker-, listener-, and item-related factors. The Journal of the Acoustical Society of America, 106(4), 2074–2085.
+Brodbeck, C., Bhattasali, S., Cruz Heredia, A. A., Resnik, P., Simon, J. Z., & Lau, E. (2022). Parallel processing in speech perception with local and global representations of linguistic context. eLife, 11, Article e72056.
+Brown, B., Tusmagambet, B., Rahming, V., Tu, C. Y., DeSalvo, M. B., & Wiener, S. (2023). Searching for the “native” speaker: A preregistered conceptual replication and extension of Reid, Trofimovich, and O’Brien (2019). Applied psycholinguistics, 44(4), 475–494.
+Chandrasekaran, B., Koslov, S. R., & Maddox, W. T. (2014a). Toward a dual-learning systems model of speech category learning. Frontiers in Psychology, 5. https://doi.org/10.3389/fpsyg.2014.00825
+Chandrasekaran, B., Yi, H.-G., Smayda, K. E., & Maddox, W. T. (2016). Effect of explicit dimensional instruction on speech category learning. Attention, Perception & Psychophysics, 78(2), 566–582. https://doi.org/10.3758/s13414-015-0999-x
+Cheng, L. S., Burgess, D., Vernooij, N., Solís-Barroso, C., McDermott, A., & Namboodiripad, S. (2021). The problematic concept of native speaker in psycholinguistics: Replacing vague and harmful terminology with inclusive and accurate measures. Frontiers in psychology, 12, Article 715843.
+Di Liberto, G. M., O’Sullivan, J. A., & Lalor, E. C. (2015). Low-frequency cortical entrainment to speech reflects phoneme-level processing. Current Biology, 25(19), 2457–2465.
+Feng, G., Yi, H. G., & Chandrasekaran, B. (2019). The role of the human auditory corticostriatal network in speech learning. Cerebral Cortex, 29(10), 4077–4089.
+Gabay, Y., Roark, C. L., & Holt, L. L. (2023). Impaired and spared auditory category learning in developmental dyslexia. Psychological Science, 34(4), 468–480.
+Heffernan, E. M., Adema, J. D., & Mack, M. L. (2021). Identifying the neural dynamics of category decisions with computational model-based functional magnetic resonance imaging. Psychonomic Bulletin & Review, 28(5), 1638–1647.
+Knowlton, B. (1999). What can neuropsychology tell us about category learning? Trends in Cognitive Sciences, 3(4), 123–124.
+LaRiviere, C. (1975). Contributions of fundamental frequency and formant frequencies to speaker identification. Phonetica, 31(3/4), 185–197. https://doi.org/10.1159/000259668
+Lavner, Y., Rosenhouse, J., & Gath, I. (2001). The prototype model in speaker identification by human listeners. International Journal of Speech Technology, 4(1), 63–74.
+Levi, S. V. (2019). Methodological considerations for interpreting the language familiarity effect in talker processing. Wiley Interdisciplinary Reviews. Cognitive Science, 10(2), Article e1483.
+Maddox, W. T., Chandrasekaran, B., Smayda, K., & Yi, H.-G. (2013). Dual systems of speech category learning across the lifespan. Psychology and Aging, 28(4), 1042–1056. https://doi.org/10.1037/a0034969
+Mary Zarate, J., Tian, X., Woods, K. J. P., & Poeppel, D. (2015). Multiple levels of linguistic and paralinguistic features contribute to voice recognition. Scientific Reports, 5(1), Article 11475.
+McHaney, J. R., Roark, C. L., McGinley, M. J., & Chandrasekaran, B. (2024). Combining pupillometry and drift-diffusion models reveals auditory category learning dynamics. bioRxiv. https://doi.org/10.1101/2024.04.16.589753
+McLaughlin, D. E., Carter, Y. D., Cheng, C. C., & Perrachione, T. K. (2019). Hierarchical contributions of linguistic knowledge to talker identification: Phonological versus lexical familiarity. Attention, Perception, & Psychophysics, 81(4), 1088–1107. https://doi.org/10.3758/s13414-019-01778-5
+Milne, A. E., Bianco, R., Poole, K. C., Zhao, S., Oxenham, A. J., Billig, A. J., & Chait, M. (2021). An online headphone screening test based on dichotic pitch. Behavior Research Methods, 53(4), 1551–1562.
+Minda, J. P., Roark, C. L., Kalra, P., & Cruz, A. (2024). Single and multiple systems in categorization and category learning. Nature Reviews Psychology.
+Myers, C. E., Interian, A., & Moustafa, A. A. (2022). A practical introduction to using the drift diffusion model of decision-making in cognitive psychology, neuroscience, and health sciences. Frontiers in Psychology, 13, Article 1039172. https://doi.org/10.3389/fpsyg.2022.1039172
+Nomura, E. M., & Reber, P. J. (2008). A review of medial temporal lobe and caudate contributions to visual category learning. Neuroscience and Biobehavioral Reviews, 32(2), 279–291. https://doi.org/10.1016/j.neubiorev.2007.07.006
+Paulon, G., De Iorio, M., Guglielmi, A., & Ieva, F. (2018). Joint modeling of recurrent events and survival: A Bayesian non-parametric approach. Biostatistics. https://doi.org/10.1093/biostatistics/kxy026
+Paulon, G., Llanos, F., Chandrasekaran, B., & Sarkar, A. (2021). Bayesian semiparametric longitudinal drift-diffusion mixed models for tone learning in adults. Journal of the American Statistical Association, 116(535), 1114–1127.
+Perrachione, T. K. (2018). Recognizing speakers across languages. In S. Frühholz & P. Belin (Eds.), The Oxford handbook of voice perception (pp. 514–538). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780198743187.013.23
+Perrachione, T. K., Furbeck, K. T., & Thurston, E. J. (2019). Acoustic and linguistic factors affecting perceptual dissimilarity judgments of voices. The Journal of the Acoustical Society of America, 146(5), 3384–3399. https://doi.org/10.1121/1.5126697
+Poldrack, R. A., & Packard, M. G. (2003). Competition among multiple memory systems: Converging evidence from animal and human brain studies. Neuropsychologia, 41(3), 245–251. https://doi.org/10.1016/S0028-3932(02)00157-4
+Ratcliff, R. (1978). A theory of memory retrieval. Psychological Review, 85(2), 59–108.
+Ratcliff, R., & McKoon, G. (2008). The diffusion decision model: Theory and data for two-choice decision tasks. Neural Computation, 20(4), 873–922. https://doi.org/10.1162/neco.2008.12-06-420
+Ratcliff, R., Smith, P. L., Brown, S. D., & McKoon, G. (2016). Diffusion Decision Model: Current Issues and History. Trends in Cognitive Sciences, 20(4), 260–281.
+Roark, C. L., & Holt, L. L. (2018). Task and distribution sampling affect auditory category learning. Attention, Perception, & Psychophysics, 80(7), 1804–1822. https://doi.org/10.3758/s13414-018-1552-5
+Roark, C. L., Paulon, G., Sarkar, A., & Chandrasekaran, B. (2021). Comparing perceptual category learning across modalities in the same individuals. Psychonomic Bulletin & Review, 28(3), 898–909.
+Roark, C. L., Paulon, G., Rebaudo, G., McHaney, J. R., Sarkar, A., & Chandrasekaran, B. (2022). Individual differences in working memory impact the trajectory of nonnative speech category learning.
+Roark, C. L., Paulon, G., Rebaudo, G., McHaney, J. R., Sarkar, A., & Chandrasekaran, B. (2024). Individual differences in working memory impact the trajectory of nonnative speech category learning. PLoS One, 19(6), Article e0297917.
+Sambur, M. (1975). Selection of acoustic features for speaker identification. IEEE Transactions on Acoustics, Speech, and Signal Processing, 23(2), 176–182. https://doi.org/10.1109/TASSP.1975.1162664
+Skoog Waller, S., Eriksson, M., & Sörqvist, P. (2015). Can you hear my age? Influences of speech rate and speech spontaneity on estimation of speaker age. Frontiers in Psychology, 6. https://doi.org/10.3389/fpsyg.2015.00978
+Smith, P. L., & Vickers, D. (1988). The accumulator model of two-choice discrimination. Journal of Mathematical Psychology, 32(2), 135–168.
+Soli, S. D., & Wong, L. L. N. (2008). Assessment of speech intelligibility in noise with the hearing in noise test. International Journal of Audiology, 47(6), 356–361.

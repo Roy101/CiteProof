@@ -1,0 +1,220 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allal-Ch{\'e}rif(2011)]{allalcherif2011zv45}
+Oihab Allal-Ch{\'e}rif.
+\newblock Drivindus case study: Choosing an e-business solution.
+\newblock In \emph{IFIP Advances in Information and Communication Technology}, pages 428--435. Springer Berlin Heidelberg, 2011.
+\newblock ISBN 9783642233296.
+\newblock \doi{10.1007/978-3-642-23330-2_47}.
+
+\bibitem[Balsters and de~Brock(2003)]{balsters2003grmw}
+H.~Balsters and E.~O de~Brock.
+\newblock An object-oriented framework for managing cooperating legacy databases.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 311--316. Springer Berlin Heidelberg, 2003.
+\newblock ISBN 9783540408604.
+\newblock \doi{10.1007/978-3-540-45242-3_32}.
+
+\bibitem[{Cagri Ulusoy} et~al.(2015){Cagri Ulusoy}, Schmid, Kaynak, Tillack, and Cressler]{cagriulusoy2015qrpb}
+A.~{Cagri Ulusoy}, Robert~L. Schmid, Mehmet Kaynak, Bernd Tillack, and John~D. Cressler.
+\newblock High-performance w-band {LNA} and {SPDT} switch in 0.13\&\#x00b5;m {SiGe} {HBT} technology.
+\newblock In \emph{2015 IEEE Radio and Wireless Symposium (RWS)}, pages 162--164. IEEE, 2015.
+\newblock \doi{10.1186/s12998-016-0113-z}.
+
+\bibitem[Caragiannis et~al.(2016)Caragiannis, Procaccia, and Shah]{caragiannis2016brxn}
+Ioannis Caragiannis, Ariel~D. Procaccia, and Nisarg Shah.
+\newblock Truthful univariate estimators.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 127--135, 2016.
+
+\bibitem[{Culicover, PeterDenis DelfittoMartin EveraertArnold EversFrits Stuurman}(1992)]{culicoverpeterdenisd1992suhm}
+{Culicover, PeterDenis DelfittoMartin EveraertArnold EversFrits Stuurman}.
+\newblock \emph{Going Romance and beyond}.
+\newblock 1992.
+
+\bibitem[DAVIS et~al.(2014)DAVIS, MEHROTRA, HOLL, and DASKIN]{davis2014foam}
+ASHLEY DAVIS, SANJAY MEHROTRA, JANE HOLL, and MARK~S. DASKIN.
+\newblock {NURSE} {STAFFING} {UNDER} {DEMAND} {UNCERTAINTY} {TO} {REDUCE} {COSTS} {AND} {ENHANCE} {PATIENT} {SAFETY}.
+\newblock \emph{Asia-Pacific Journal of Operational Research}, 31\penalty0 (01):\penalty0 1450005, 2014.
+\newblock \doi{10.1142/s0217595914500055}.
+
+\bibitem[Deleris et~al.(2006)]{deleris2006ljr7}
+A~Deleris et~al.
+\newblock Hierarchical action and inhibition of plant dicer-like proteins in antiviral defense.
+\newblock \emph{Science}, 313:\penalty0 68--71, 2006.
+\newblock \doi{10.1126/science.1128214}.
+
+\bibitem[Dunkel et~al.(2019)Dunkel, Hermoso, and R{\"u}ckauf]{dunkel2019g4sf}
+J{\"u}rgen Dunkel, Ram{\'o}n Hermoso, and Florian R{\"u}ckauf.
+\newblock Exploiting user movements to derive recommendations in large facilities.
+\newblock In \emph{Advances in Intelligent Systems and Computing}, pages 123--131. Springer International Publishing, 2019.
+\newblock ISBN 9783319996073.
+\newblock \doi{10.1007/978-3-319-99608-0_14}.
+
+\bibitem[Gabler(2018)]{gabler2018kobb}
+Hans~Walter Gabler.
+\newblock \emph{Text Genetics in Literary Modernism and Other Essays}.
+\newblock Open Book Publishers, 2018.
+\newblock ISBN 9781783743636.
+\newblock \doi{10.11647/obp.0120}.
+
+\bibitem[George et~al.(2013)George, Johnson, Blinkhorn, Ajwani, Ellis, and Bhole]{george2013gax3}
+Ajesh George, Maree Johnson, Anthony Blinkhorn, Shilpi Ajwani, Sharon Ellis, and Sameer Bhole.
+\newblock Views of pregnant women in south western sydney towards dental care and an oral{-}health program initiated by midwives.
+\newblock \emph{Health Promotion Journal of Australia}, 24:\penalty0 178--184, 2013.
+\newblock \doi{10.1071/he13040}.
+
+\bibitem[Guenther et~al.(1999)Guenther, Espy-Wilson, Boyce, Matthies, Zandipour, and Perkell]{guenther1999wsxe}
+Frank~H. Guenther, Carol~Y. Espy-Wilson, Suzanne~E. Boyce, Melanie~L. Matthies, Majid Zandipour, and Joseph~S. Perkell.
+\newblock Articulatory tradeoffs reduce acoustic variability during american english /r/ production.
+\newblock \emph{The Journal of the Acoustical Society of America}, 105\penalty0 (5):\penalty0 2854--2865, 1999.
+\newblock \doi{10.1121/1.426900}.
+
+\bibitem[Haneke(1989)]{haneke1989skjf}
+Wilhelm Haneke.
+\newblock Situative arbeitsorganisation am beispiel it-gest{\"u}tzter sachbearbeitung in der {\"o}ffentlichen verwaltung.
+\newblock \emph{Angew. Inform.}, 31\penalty0 (11/12):\penalty0 508--523, 1989.
+
+\bibitem[Junge(2013)]{junge2013hu7w}
+Oliver Junge.
+\newblock Embedding-based methods for trilattice logic.
+\newblock In \emph{Proceedings of the 2013 IEEE 43rd International Symposium on Multiple-Valued Logic}, pages 237--242. IEEE, 2013.
+\newblock \doi{10.1109/ismvl.2013.25}.
+
+\bibitem[Kirby et~al.(2008)Kirby, Cornish, and Smith]{kirby2008yzys}
+Simon Kirby, Hannah Cornish, and Kenny Smith.
+\newblock Cumulative cultural evolution in the laboratory: An experimental approach to the origins of structure in human language.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 105\penalty0 (31):\penalty0 10681--10686, 2008.
+\newblock \doi{10.1515/jtim-2016-0016}.
+
+\bibitem[Krishnan et~al.(2016)Krishnan, Zachariah, Venugopal, Mohanan, Harikrishnan, Sanjay, et~al.]{krishnan2016z5kl}
+MN~Krishnan, G~Zachariah, K~Venugopal, PP~Mohanan, S~Harikrishnan, G~Sanjay, et~al.
+\newblock Prevalence of coronary artery disease and its risk factors in kerala, south india: a community-based cross-sectional study.
+\newblock \emph{BMC Cardiovascular Disorders}, 2016.
+\newblock \doi{10.1186/s12872-016-0189-3}.
+
+\bibitem[{Lasnik, Howard}(1989)]{lasnikhoward1989wizp}
+{Lasnik, Howard}.
+\newblock \emph{Essays on Anaphora}.
+\newblock Springer Netherlands, 1989.
+\newblock ISBN 9781556080913.
+\newblock \doi{10.1007/978-94-009-2542-7}.
+
+\bibitem[Lee et~al.(2025)Lee, Wang, Kuan, Ciou, Tsai, Chang, Li, Kubota, Huang, Sato-Shimokawara, and Yamaguchi]{lee2025u5rz}
+Chang-Shing Lee, Mei-Hui Wang, Wen-Kai Kuan, Zong-Han Ciou, Yi-Lin Tsai, Wei-Shan Chang, Lian-Chao Li, Naoyuki Kubota, Tzong-Xiang Huang, Eri Sato-Shimokawara, and Toru Yamaguchi.
+\newblock A study on {AI}-{FML} robotic agent for student learning behavior ontology construction, 2025.
+
+\bibitem[Lipman(2018)]{lipman20185d4j}
+Joseph Lipman.
+\newblock On the fundamental class of an essentially smooth scheme-map.
+\newblock \emph{Algebraic Geometry}, pages 131--159, 2018.
+\newblock \doi{10.14231/ag-2018-005}.
+
+\bibitem[Loch et~al.()Loch, Gattaz, and R{\"o}ssler]{lochndjbmm}
+Alexandre~Andrade Loch, Wagner~Farid Gattaz, and Wulf R{\"o}ssler.
+\newblock Mental healthcare in south america with a focus on brazil: past, present, and future.
+\newblock \emph{Current Opinion in Psychiatry}, 201;29:\penalty0 264--269.
+\newblock \doi{10.1097/yco.0000000000000259}.
+
+\bibitem[Mozhgani et~al.(2018)Mozhgani, Zarei-Ghobadi, Teymoori-Rad, Mokhtari-Azad, Mirzaie, et~al.]{mozhgani201847ba}
+S-H Mozhgani, M~Zarei-Ghobadi, M~Teymoori-Rad, T~Mokhtari-Azad, M~Mirzaie, et~al.
+\newblock Human t{-}lymphotropic virus 1 ({HTLV}{-}1) pathogenesis: A systems virology study.
+\newblock \emph{Journal of Cellular Biochemistry}, 119:\penalty0 3968--3979, 2018.
+\newblock \doi{10.1002/jcb.26546}.
+
+\bibitem[Nitrini et~al.(2009)Nitrini, Bottino, Albala, et~al.]{nitrini2009ka4q}
+R~Nitrini, CM~Bottino, C~Albala, et~al.
+\newblock Prevalence of dementia in latin america: a collaborative study of population-based cohorts.
+\newblock \emph{International Psychogeriatrics}, 21\penalty0 (4):\penalty0 622--630, 2009.
+\newblock \doi{10.1017/s1041610209009430}.
+
+\bibitem[Noelliste(2019)]{noelliste2019ekl3}
+Erin Noelliste.
+\newblock Quantifier scope in russian.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+
+\bibitem[Nordlund(2019)]{nordlund2019tksl}
+Sanna Nordlund.
+\newblock Agent defocusing in two-participant clauses in finnish sign language.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.801}.
+
+\bibitem[Pan et~al.(2018)Pan, Zhong, Zhuo, and Tan]{pan2018grfq}
+Dongxin Pan, Chengwen Zhong, Congshan Zhuo, and Wei Tan.
+\newblock A unified gas kinetic scheme for transport and collision effects in plasma.
+\newblock \emph{Applied Sciences}, 8\penalty0 (5):\penalty0 746, 2018.
+\newblock \doi{10.3390/app8050746}.
+
+\bibitem[Ponga and Sun(2018)]{ponga2018q4v7}
+M.~Ponga and D.~Sun.
+\newblock A unified framework for heat and mass transport at the atomic scale, 2018.
+
+\bibitem[Quintero-P{\'e}rez et~al.(2013)Quintero-P{\'e}rez, Jansen, Wall, van~den Berg, Hoekstra, and Bethlem]{quinteroperez2013ehy2}
+Marina Quintero-P{\'e}rez, Paul Jansen, Thomas~E. Wall, Joost~E. van~den Berg, Steven Hoekstra, and Hendrick~L. Bethlem.
+\newblock Static trapping of polar molecules in a traveling wave decelerator.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (13):\penalty0 133003, 2013.
+\newblock \doi{10.1103/physrevlett.110.117601}.
+
+\bibitem[{Roberts, IanLuigi Rizzi}(2004)]{robertsianluigirizzi200473xb}
+{Roberts, IanLuigi Rizzi}.
+\newblock The structure of {IP} and {CP}.
+\newblock page 297. Oxford University PressNew York, NY, 2004.
+\newblock ISBN 9780195159486.
+\newblock \doi{10.1093/oso/9780195159486.003.0010}.
+
+\bibitem[Schrem et~al.(2004)Schrem, Klempnauer, and Borlak]{schrem2004xh2z}
+Harald Schrem, J{\"u}rgen Klempnauer, and J{\"u}rgen Borlak.
+\newblock Liver-enriched transcription factors in liver function and development. part {II}: the c/{EBPs} and d site-binding protein in cell cycle control, carcinogenesis, circadian gene regulation, liver regeneration, apoptosis, and liver-specific gene regulation.
+\newblock \emph{Pharmacological Reviews}, 56\penalty0 (2):\penalty0 291--330, 2004.
+\newblock \doi{10.1124/pr.56.2.6}.
+
+\bibitem[S{\'e}randour and Meyer(2026)]{serandour2026vd4n}
+Audrey S{\'e}randour and Teva Meyer.
+\newblock Pour une g{\'e}ographie politique des espaces fiscaux du nucl{\'e}aire : une comparaison entre france et {\'e}tats-unis.
+\newblock \emph{L{\textquoteright}Espace Politique}, 57, 2026.
+\newblock \doi{10.4000/16509}.
+
+\bibitem[Shudya et~al.(2006)Shudya, de~Almeidab, Lyc, et~al.]{shudya20066pls}
+M~Shudya, ML~de~Almeidab, S~Lyc, et~al.
+\newblock Impact of pediatric critical illness and injury on families: A systematic literature review.
+\newblock \emph{Pediatrics}, 118\penalty0 (3):\penalty0 S203--S218, 2006.
+\newblock \doi{10.1542/peds.2006-0951b}.
+
+\bibitem[Siapera(2019)]{siapera2019bzng}
+Eugenia Siapera.
+\newblock Organised and ambient digital racism: Multidirectional flows in the irish digital sphere.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.405}.
+
+\bibitem[Singer and Araujo(2026)]{singer2026y45f}
+Andr{\'e} Singer and Cicero Araujo.
+\newblock {OS} {ENIGMAS} {DE} {LULA} 3.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, \penalty0 (128), 2026.
+\newblock \doi{10.48550/arxiv.1807.04183}.
+
+\bibitem[Stalker et~al.(2021)Stalker, Tafuri, and Rekka]{stalker2021cioc}
+Deborah Stalker, W.L. Tafuri, and Eleni~A. Rekka.
+\newblock Daughters and mothers against breast cancer ({DAMES}): {ANALYSIS} {OF} {SYMPTOMATIC} {AND} {ASYMPTOMATIC} {DOGS} {NATURALLY} {INFECTED} {WITH} {LEISHMANIA} {CHAGASI}.
+\newblock \emph{The American Journal of Tropical Medicine and Hygiene}, 70\penalty0 (2):\penalty0 618--639, 2021.
+
+\bibitem[Warburg et~al.(2022)Warburg, Miani, Brack, and Hauberg]{warburg20227rp6}
+Frederik Warburg, Marco Miani, Silas Brack, and S{\o}ren Hauberg.
+\newblock Measuring and reducing model update regression in structured prediction for {NLP}.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Weibull(2024)]{weibull2024ifux}
+Kajsa Weibull.
+\newblock \emph{Emergency Vehicle Approaching : Warning Drivers Using Cooperative Intelligent Transport Systems}.
+\newblock Link{\"o}ping University Electronic Press, 2024.
+\newblock ISBN 9789180758048.
+\newblock \doi{10.3384/9789180758055}.
+
+\bibitem[Xia et~al.(2017)Xia, Even, Huang, and Deng]{xia2017nmw5}
+J.~Xia, R.~Even, R.~Huang, and L.~Deng.
+\newblock {RTP}/{RTCP} extension for {RTP} splicing notification.
+\newblock Technical report, RFC Editor, 2017.
+
+\end{thebibliography}

@@ -182,7 +182,11 @@ def reference_identity(r: GoldReference) -> set[str]:
 
 
 #: Pool and corpus folders of every benchmark major, in order.
-_EARLIER: Final[tuple[tuple[str, str], ...]] = (("pools", "corpus"), ("pools-v2", "corpus-v2"))
+_EARLIER: Final[tuple[tuple[str, str], ...]] = (
+    ("pools", "corpus"),
+    ("pools-v2", "corpus-v2"),
+    ("pools-v3", "corpus-v3"),
+)
 
 
 def _check_disjoint(

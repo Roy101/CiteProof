@@ -93,7 +93,8 @@ def run_source(
     ``pool_generation`` selects the queries and rank salts
     (:mod:`citeproof_bench.generators.sources.generation`); ``exclude`` is the pool folder (or
     the pool folders) of the earlier generations whose works must not occur again (by work
-    identity).
+    identity); from generation 4 on it may also name corpus folders, fixture folders and DOI
+    lists (:meth:`Exclusion.from_paths`).
     """
     if name not in SOURCES:
         raise ValueError(f"unknown source {name!r}; expected one of {', '.join(SOURCES)}")
@@ -106,7 +107,17 @@ def run_source(
             f"pool generation {gen.number} needs --exclude for every earlier generation "
             f"({gen.number - 1} pool folders)"
         )
-    exclusion = Exclusion.from_pools(*(e / "genuine" for e in excluded)) if excluded else None
+    if gen.number > 3 and name not in ("surnames", "doi-probes"):
+        pool_dirs = sum(1 for e in excluded if (e / "genuine").is_dir())
+        if pool_dirs < gen.number - 1:
+            raise ValueError(
+                f"pool generation {gen.number} needs --exclude for every earlier pool generation "
+                f"({gen.number - 1} pool folders; {pool_dirs} given)"
+            )
+    if gen.number > 3 and name not in ("surnames", "doi-probes"):
+        exclusion: Exclusion | None = Exclusion.from_paths(*excluded)
+    else:
+        exclusion = Exclusion.from_pools(*(e / "genuine" for e in excluded)) if excluded else None
     fetcher = Fetcher(raw_dir / "http-cache", offline=offline)
     inputs: dict[str, str] = {}
     try:

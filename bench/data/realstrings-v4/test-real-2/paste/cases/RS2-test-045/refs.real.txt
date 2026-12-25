@@ -1,0 +1,26 @@
+Abrate, G., and G. Viglia. 2016. Strategic and tactical price decisions in hotel revenue management. Tourism Management 55: 123–132.
+Arenoe, B., J.P.I.V.D. Rest, and P. Kattuman. 2015. Game theoretic pricing models in hotel revenue management: An equilibrium choice-based conjoint analysis approach. Tourism Management 51: 96–102.
+Boyd, E.A., and I.C. Bilegan. 2003. Revenue Management and E-Commerce. Management Science 49 (10): 1363–1386.
+Chatwin, R.E. 2000. Optimal dynamic pricing of perishable products with stochastic demand and a finite set of prices. European Journal of Operational Research 125 (1): 149–174.
+Chiang, W.C., J.C.H. Chen, and X. Xu. 2007. An overview of research on revenue management: Current issues and future research. International Journal of Revenue Management 1 (1): 97–128.
+Feng, Y., and B. Xiao. 2000. A continuous-time yield management model with multiple prices and reversible price changes. Management Science 46 (5): 644–657.
+Gallego, G., and M. Hu. 2014. Dynamic Pricing of Perishable Assets Under Competition. Management Science 60 (5): 1241–1259.
+Grauberger, W., and A. Kimms. 2016. Revenue management under horizontal and vertical competition within airline alliances. Omega 59: 228–237.
+Koupriouchina, L., J.P.V.D. Rest, and Z. Schwartz. 2014. On revenue management and the use of occupancy forecasting error measures. International Journal of Hospitality Management 41: 104–114.
+Lee, L.H., E.P. Chew, and M.S. Sim. 2007. A heuristic to solve a sea cargo revenue management problem. OR Spectrum 29 (1): 123–136.
+Lee, L.H., E.P. Chew, and M.S. Sim. 2009. A revenue management model for sea cargo. International Journal of Operational Research 6 (2): 195–222.
+Lin, K.Y. 2004. A sequential dynamic pricing model and its applications. Naval Research Logistics 51 (4): 501–521.
+Lina, K.Y., and S.Y. Sibdari. 2009. Dynamic price competition with discrete customer choices. European Journal of Operational Research 197 (3): 969–980.
+Liu, D., and H.L. Yang. 2013. Optimal slot control model of container sea-rail intermodal transport based on revenue management. Procedia - Social and Behavioral Sciences 96: 1250–1259.
+Liu, Q., and D. Zhang. 2013. Dynamic pricing competition with strategic customers under vertical product differentiation. Management Science 59 (1): 84–101.
+Netessine, S., and R.A. Shumsky. 2005. Revenue management games: horizontal and vertical competition. Management Science 51 (5): 813–831.
+Nagurney, A. 1999. Network Economics: A Variational Inequality Approach, 2nd ed. Boston: Kluwer Academic Press.
+Ødegaard, F., and J.G. Wilson. 2016. Dynamic pricing of primary products and ancillary services. European Journal of Operational Research 251 (2): 586–599.
+Sibdari, S., and D.F. Pyke. 2010. A competitive dynamic pricing model when demand is interdependent over time. European Journal of Operational Research 207 (1): 330–338.
+Sierag, D.D., G.M. Koole, R.D.V.D. Mei, J.I.V.D. Rest, and B. Zwart. 2015. Revenue management under customer choice behaviour with cancellations and overbooking. European Journal of Operational Research 246 (1): 170–185.
+Talluri, K., and G. Van Ryzin. 2004. Revenue management under a general discrete choice model of consumer behavior. Management Science 50 (1): 15–33.
+Wang, Y., Q. Meng, and Y. Du. 2015. Liner container seasonal shipping revenue management. Transportation Research Part B: Methodology 82: 141–161.
+Wen, X., C. Xu, and Q. Hu. 2016. Dynamic capacity management with uncertain demand and dynamic price. International Journal of Production Economics 175: 121–131.
+Zhao, W., and Y.S. Zheng. 2000. Optimal dynamic pricing for perishable assets with nonhomogeneous demand. Management Science 46 (3): 375–388.
+Zhuang, W., and Z.F. Li. 2012. Dynamic pricing with two revenue streams. Operations Research Letters 40 (1): 46–51.
+Zurheide, S., and K. Fischer. 2012. A revenue management slot allocation model for liner shipping networks. Maritime Economics & Logistics 14 (3): 334–361.

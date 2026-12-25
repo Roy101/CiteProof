@@ -1,0 +1,107 @@
+{
+ "inputs_sha256": {
+  "dblp.dtd": "2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6",
+  "dblp.xml.gz": "31486f93f3b82f1373f4aa9cdfeb7b2bdb0ac2f9fc3875e5066e607724585400"
+ },
+ "pool_generation": 4,
+ "queries": [],
+ "request_failures": [
+  [
+   "https://api.crossref.org/works/10.2200/s00211ed1v01y200909hlt004",
+   "http 301"
+  ],
+  [
+   "https://api.crossref.org/works/10.2200/s00352ed1v01y201105mas010",
+   "http 301"
+  ],
+  [
+   "https://api.crossref.org/works/10.2200/s00518ed2v01y201306csl006",
+   "http 301"
+  ],
+  [
+   "https://api.crossref.org/works/10.2200/s00690ed1v01y201512spt015",
+   "http 301"
+  ],
+  [
+   "https://api.crossref.org/works/10.2200/s00927ed1v01y201906aat007",
+   "http 301"
+  ]
+ ],
+ "requests_sent": 8,
+ "skipped": [
+  [
+   "dblp:books/wi/13/HyniewskaNP13",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:conf/wdag/BelletGH20",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2006-06566",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2010-02561",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2011-04798",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2303-17877",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2306-00360",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:journals/corr/abs-2402-15957",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/basesearch/Liu16j",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/basesearch/Park20c",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/basesearch/Rey18",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/us/Garg24",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:phd/us/Lee25",
+   "no open registry record (DataCite)"
+  ],
+  [
+   "dblp:series/synthesis/2009Wong",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/synthesis/2011Tobias",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/synthesis/2013GeneserethK",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/synthesis/2016Domingo-Ferrer",
+   "no open registry record (Crossref)"
+  ],
+  [
+   "dblp:series/synthesis/2019Tang",
+   "no open registry record (Crossref)"
+  ]
+ ],
+ "source": "cs-dblp",
+ "works": 576
+}

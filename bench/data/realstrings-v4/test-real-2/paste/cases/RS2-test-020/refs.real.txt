@@ -1,0 +1,10 @@
+Mishra A, Reddy US (2020) Machine learning approach for wart treatment selection: prominence on performance assessment. Netw Model Anal Health Inform Bioinforma 9:1–14
+Keel S, Lee PY, Scheetz J, Li Z, Kotowicz MA, MacIsaac RJ, He M (2018) Feasibility and patient acceptability of a novel artificial intelligence-based screening model for diabetic retinopathy at endocrinology outpatient services: a pilot study. Sci Rep 8(1):1–6.
+Johnson KW, Soto JT, Glicksberg BS, Shameer K, Miotto R, Ali M, Ashley E, Dudley JT (2018) Artificial intelligence in cardiology. J Am Coll Cardiol 71(23):2668–2679.
+Pandey SK, Janghel RR (2019) Recent deep learning techniques, challenges and its applications for medical healthcare system: A review. Neural Process Lett 50(2):1907–1935
+Khozeimeh F, Alizadehsani R, Roshanzamir M, Khosravi A, Layegh P, Nahavandi S (2017) An expert system for selecting wart treatment method. Comput Biol Med 81:167–175
+Akben SB (2018) Predicting the success of wart treatment methods using decision tree based fuzzy informative images. Biocybernetics Biomed Eng 38(4):819–827
+Jia W, Deng Y, Xin C, Liu X, Pedrycz W (2019) A classification algorithm with linear discriminant analysis and axiomatic fuzzy sets. Math Found Comput 2(1):73–81
+Abdar M, Wijayaningrum VN, Hussain S, Alizadehsani R, Plawiak P, Acharya UR, Makarenkov V (2019) Iapso-airs: A novel improved machine learning-based system for wart disease treatment. J Med Syst 43(7):220.
+Ghiasi MM, Zendehboudi S (2019) Decision tree-based methodology to select a proper approach for wart treatment. Comput Biol Med 108:400–409.
+Praveen SP, Srinivasu PN, Shafi J, Wozniak M, Ijaz MF (2022) Resnet-32 and fastai for diagnoses of ductal carcinoma from 2d tissue slides. Sci Rep 12(1):20804.

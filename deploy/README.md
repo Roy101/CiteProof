@@ -13,6 +13,7 @@ another name, replace `citeproof.usask.ca` in `nginx/citeproof.conf` and in the 
 | `systemd/citeproof.service` | The same from a Python virtual environment, with the strongest style sandbox. |
 | `citeproof.env.example` | Template of the root-only file with the contact email and API keys. |
 | `cron/citeproof-cleanup` | Hourly cleanup of expired workspaces (a backup for the server's own cleanup). |
+| `cron/citeproof-ip-country` | Monthly fetch of the IP-to-country database for the usage counts (see "Usage counting"). |
 
 **One server, the whole public site.** The release image carries the public website as well:
 the guides, the accuracy, privacy and FAQ pages, the rule reference, the browser edition,
@@ -20,8 +21,10 @@ the guides, the accuracy, privacy and FAQ pages, the rule reference, the browser
 (`CITEPROOF_SITE_DIR=/opt/citeproof-site`, the environment form of `citeproof serve --site-dir`), at the same addresses they had on the
 former GitHub Pages site (`/guides.html`, `/accuracy.html`, `/browser/` and so on). The
 checker stays at `/`, and `/about` is the hub. Updating the image updates both; nothing else
-is copied to the VM. The website's pages set no cookies and count nothing. The usage numbers
-on `/usage.html` are those of the day the image was built (the page shows that date).
+is copied to the VM. The website's pages set no cookies and contain no counting script. The
+server itself keeps daily totals of visits and checks (see "Usage counting" below) and shows
+them on `/usage.html`; the GitHub and PyPI numbers there are those of the day the image was
+built (the page shows that date).
 
 **What visitors get.** No sign-in. Each browser gets a private workspace that nobody else can
 open. It is deleted about 2 hours after its last visit (within a few minutes), and at once
@@ -29,7 +32,8 @@ with **Delete my checks now** at the foot of every page, which also stops the vi
 waiting or running checks. A deleted session's cookie is never accepted again.
 
 **What the server keeps.** Only those workspaces, in `/srv/citeproof/workspace/.sessions/`,
-readable by the CiteProof user only. nginx keeps no access log and logs only start-up
+readable by the CiteProof user only, and the daily usage totals in `/srv/citeproof/usage/`,
+which hold no personal data (see "Usage counting"). nginx keeps no access log and logs only start-up
 problems. CiteProof logs warnings and its own errors, each as one line with the error type,
 the page template and an incident number: never an address, a request, a file name or a
 reference. The registries receive a DOI, or a title with author surnames and a year, never
@@ -50,7 +54,11 @@ the place in the queue.
 
 **Limits per network address.** nginx passes the visitor's address to CiteProof as
 `X-Real-IP` (it replaces anything a client sent). CiteProof keeps only a keyed hash of it in
-memory, never logs or stores it, and uses it for the limit of 10 checks per address. Every
+memory, never logs or stores it, and uses it for the limit of 10 checks per address (and, with
+usage counting, for the daily totals: see "Usage counting"). CiteProof believes `X-Real-IP`
+only from loopback and from the address given with `--trusted-proxy`, which `docker-run.sh`
+sets to the gateway of the Docker bridge (the way nginx on the host reaches the container);
+another container or another host of the network cannot claim an address. Every
 nginx limit and that one apply **per network address**, so a whole lab, workshop or campus
 network behind one public address (NAT, eduroam) shares them. The nginx numbers (100
 connections at once per address, 60 forms a minute per browser, 12 check starts a minute per
@@ -72,7 +80,7 @@ change `--checks-per-address` in the systemd unit); 30 is the largest value.
 - The deploy files of the release on the VM:
 
 ```bash
-git clone --depth 1 --branch v0.2.1 https://github.com/Roy101/CiteProof.git ~/citeproof
+git clone --depth 1 --branch v0.2.2 https://github.com/Roy101/CiteProof.git ~/citeproof
 cd ~/citeproof
 ```
 
@@ -129,7 +137,7 @@ sudo sh deploy/docker-run.sh
 ```
 
 The script makes `/srv/citeproof` (owned by user id 10001, the user inside the image, readable
-by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.1`, starts the
+by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.2`, starts the
 container on `127.0.0.1:8000` with 3 GB of memory, 2 processors and rotated logs, writes the
 cleanup job and waits until the server answers. It restarts with the machine.
 `SESSION_HOURS=6`, `MEMORY=6g` or `CPUS=4` before `sh` change those settings.
@@ -138,7 +146,7 @@ cleanup job and waits until the server answers. It restarts with the machine.
 the first `docker pull` on the VM fails with `denied` until you change it once: on GitHub,
 open your profile > Packages > citeproof > Package settings > Change visibility > Public. Then
 check from any machine without logging in: `docker logout ghcr.io; docker pull
-ghcr.io/roy101/citeproof:0.2.1`.
+ghcr.io/roy101/citeproof:0.2.2`.
 
 The style engines (bibtex, pandoc) then run with resource limits only. For the bubblewrap
 sandbox add `SANDBOX=1` (it loosens Docker's own confinement so that bubblewrap can start; see
@@ -176,8 +184,8 @@ itself, and its only argument is the host name, never a version:
 
 ```bash
 cd ~/citeproof
-git fetch --depth 1 origin tag v0.2.1
-git -c advice.detachedHead=false checkout v0.2.1
+git fetch --depth 1 origin tag v0.2.2
+git -c advice.detachedHead=false checkout v0.2.2
 sudo sh deploy/docker-run.sh
 ```
 
@@ -200,21 +208,22 @@ sudo cp deploy/nginx/citeproof.conf /etc/nginx/sites-available/citeproof
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-The change of 0.2.1 only adds file types to `gzip_types` (the website's files are then sent
-compressed); it is optional, and the website works without it. If you use a university
-certificate and changed `ssl_certificate` and `ssl_certificate_key` in your copy of
-`nginx/citeproof.conf`, `git checkout` refuses while that change is there: run
-`git stash` first, and after the copy above put your two certificate paths back into
-`/etc/nginx/sites-available/citeproof` before `nginx -t`.
+In 0.2.2 only a comment of the file changed, so installing it again is not needed. The change
+of 0.2.1 only adds file types to `gzip_types` (the website's files are then sent compressed);
+it is optional, and the website works without it. If you use a university certificate and
+changed `ssl_certificate` and `ssl_certificate_key` in your copy of `nginx/citeproof.conf`,
+`git checkout` refuses while that change is there: run `git stash` first, and after the copy
+above put your two certificate paths back into `/etc/nginx/sites-available/citeproof` before
+`nginx -t`.
 
 Roll back to an earlier release the same way, with its tag: its own `docker-run.sh` names its
 own image and passes only the options that release knows.
 
 ```bash
 cd ~/citeproof
-git fetch --depth 1 origin tag v0.2.0
-git -c advice.detachedHead=false checkout v0.2.0
-sudo sh deploy/docker-run.sh            # roll back to 0.2.0 (it has no website: checker only)
+git fetch --depth 1 origin tag v0.2.1
+git -c advice.detachedHead=false checkout v0.2.1
+sudo sh deploy/docker-run.sh            # roll back to 0.2.1
 docker restart citeproof                # or just restart the running one
 ```
 
@@ -223,8 +232,27 @@ Tools verification tags into `/etc/citeproof/citeproof.env`
 (`CITEPROOF_GOOGLE_SITE_VERIFICATION=`, `CITEPROOF_BING_SITE_VERIFICATION=`) and run
 `sudo sh deploy/docker-run.sh` again; the server writes them on its home page.
 
-Without Docker: `sudo /opt/citeproof/bin/pip install "citeproof[api]==0.2.1"` then
-`sudo systemctl restart citeproof` (roll back with the old version number). The Python
+Without Docker, take the release's files as above, install the package and the unit of the
+release, and restart:
+
+```bash
+cd ~/citeproof                      # the checkout of the new tag
+sudo /opt/citeproof/bin/pip install "citeproof[api,server]==0.2.2"
+sudo cp deploy/systemd/citeproof.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl restart citeproof
+```
+
+When updating from 0.2.1, run these once before the restart. The unit of 0.2.2 counts usage
+in `/srv/citeproof/usage`, and the `server` extra brings `maxminddb`, which reads the country
+database (without it every country is unknown):
+
+```bash
+sudo install -d -m 700 -o citeproof -g citeproof /srv/citeproof/usage
+sudo -u citeproof /opt/citeproof/bin/citeproof data fetch ip-country --dir /srv/citeproof/usage
+sudo cp deploy/cron/citeproof-ip-country /etc/cron.d/
+```
+
+Roll back the same way with the old version number and that release's unit. The Python
 package does not carry the website: without Docker the server answers the checker only.
 
 Update only to a version whose GitHub release is published, not a draft: the page About
@@ -236,6 +264,68 @@ drops the waiting ones and exits. Visitors keep their workspaces and open forms 
 in the data folder). While it restarts, nginx shows a page that retries by itself; a visitor
 whose check was stopped is told to start it again. Update the system with `sudo apt update &&
 sudo apt upgrade` as usual.
+
+## Usage counting
+
+The server counts how much it is used, as daily totals, and shows them on `/usage.html`
+(`GET /api/v1/usage` gives the same numbers as JSON). `docker-run.sh` turns it on with
+`--usage-dir /data/usage` (that is, `/srv/citeproof/usage`); the systemd unit with
+`--usage-dir /srv/citeproof/usage`. `COUNT_VISITS=0` (before `sh`, or in
+`/etc/citeproof/citeproof.env`) turns it off; the pages then say that the server counts
+nothing.
+
+**What is counted.** A page of the website, the checker or the About page opened by a
+browser, each page at most once a day per network address (a whole lab behind one address
+counts once); a visit is a network address with at least one such page that day. Each check
+started, finished, or failed or stopped, from the web form or the REST API. Never counted:
+files, the browser edition's page and its checks (they run in the visitor's browser), REST API
+requests other than the checks they start, errors, redirects, link previews, crawlers and other automated clients,
+requests without `X-Real-IP` or from a peer other than loopback and `--trusted-proxy` (the
+health probe), and browsers that send
+Global Privacy Control or Do Not Track (their checks count without a country).
+
+**What is kept, and where.** Only `/srv/citeproof/usage/usage.json`: per day, the numbers of
+visits, page views, checks started, finished and failed, checks started through the REST
+API, visits and finished checks per country, page views per page, and the month of the
+country database used. No address, no user agent, no hash of either. While the
+server runs, the visitor's address is used in memory for the country lookup (for a check,
+only once it is accepted) and for a keyed
+hash that recognises a repeat visit the same day; the key is replaced and every hash dropped
+at midnight UTC. The folder sits beside the workspace, not inside it, so the cleanup and
+**Delete my checks now** never touch it, and it survives updates. It holds no personal data,
+so unlike the workspace it **may** be backed up. Core files are off (`--ulimit core=0`,
+`LimitCORE=0`), so a crash writes neither the day's key nor an uploaded paper to disk.
+
+**What is published.** `/usage.html`, the home and About pages and `GET /api/v1/usage` show
+the totals up to the end of the previous UTC day, never the current day, so a single visit or
+check cannot be watched as it happens.
+
+**Countries.** From the DB-IP "IP to Country Lite" database (https://db-ip.com, licensed
+CC BY 4.0; the Usage and privacy pages carry the attribution). It is not part of the image:
+`docker-run.sh` fetches it once into the usage folder on the first install (a failure is only
+a warning) and writes `/etc/cron.d/citeproof-ip-country`, which fetches the new month's file
+on the 3rd of each month; the running server picks it up within 10 minutes. With systemd,
+fetch it once and install `cron/citeproof-ip-country` (the commands are at the top of
+`systemd/citeproof.service`). Without the file every country is "unknown" and counting works
+all the same.
+
+**Reading and resetting the totals.** These work while the server runs:
+
+```bash
+sudo docker exec citeproof citeproof usage show --dir /data/usage            # totals, per day, per page
+sudo docker exec citeproof citeproof usage show --dir /data/usage --json     # the file itself
+sudo docker exec citeproof citeproof usage check --dir /data/usage           # is the file (and the database) sound?
+sudo docker exec citeproof citeproof usage reset --dir /data/usage --yes     # start again (the old file is kept)
+```
+
+With systemd: `sudo -u citeproof /opt/citeproof/bin/citeproof usage show --dir
+/srv/citeproof/usage`, and so on. A damaged `usage.json` is never overwritten: the server logs
+one error, counts nothing until it is fixed, and `usage check` says what is wrong.
+
+**Before you deploy it,** send the privacy page's section "Counting on this website" (as the
+server shows it at `/privacy.html#counting-on-this-website`) to the university's Access and
+Privacy office, and ask whether they want a privacy impact assessment. Do not describe the
+counting as approved unless they have said so.
 
 ## 8. Delete all visitor data at once
 
@@ -254,6 +344,7 @@ This also ends every session (the key that signs the cookies is in that folder).
 | CiteProof | `docker logs citeproof` (rotated: 3 files of 10 MB) or `journalctl -u citeproof` |
 | nginx | `/var/log/nginx/citeproof-error.log` (start-up problems only) |
 | Cleanup job | `journalctl -t citeproof-cleanup` (the workspaces it removed, or its error) |
+| Country database job | `journalctl -t citeproof-ip-country` (the month fetched, or its error) |
 
 Each CiteProof error line names an incident number; a visitor who reports a problem can be
 matched to it only by the time. Watch:

@@ -158,7 +158,9 @@ def test_about_page_on_this_computer(tmp_path: Path) -> None:
         assert response.headers["content-security-policy"] == CONTENT_SECURITY_POLICY
         text, _ = page(world.client, "/about")
         flat = _flat(text)
-        assert "<h1>About CiteProof</h1>" in text and branding.SUMMARY in flat
+        assert "<h1>About CiteProof</h1>" in text and f'<p class="lead">{branding.IDENTITY}</p>' in text
+        # who makes it and where, before anything else
+        assert flat.index(branding.IDENTITY) < flat.index("What it does")
         assert "<title>About CiteProof - CiteProof</title>" in text
         # the navigation marks it; a second <nav> has its own label
         assert '<li><a href="/about" aria-current="page">About</a></li>' in text
@@ -228,7 +230,7 @@ def test_every_page_links_to_about_downloads_source_and_documentation(tmp_path: 
             # the tagline is unchanged, once
             assert footer.count('<p class="tagline">') == 1
             assert branding.tagline_html() in footer
-        nav = world.client.get("/").text.split('<nav class="topnav" aria-label="Main">', 1)[1]
+        nav = world.client.get("/").text.split('<nav class="topnav" aria-label="Site">', 1)[1]
         nav = nav.split("</nav>", 1)[0]
         assert nav.index('href="/settings"') < nav.index('<a href="/about">About</a>')
 

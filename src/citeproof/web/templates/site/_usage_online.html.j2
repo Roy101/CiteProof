@@ -1,0 +1,92 @@
+{#- The body of "Online use" on the Usage page of a server that counts (the usage-online part of
+docs/site/templates/usage.html.j2): this server's own counts. Context: usage, the public summary
+of citeproof.pipeline.usage (format 1): every number a non-negative int, the *_text fields
+ready-formatted English. Only the website's existing classes; no script. Never "people",
+"users" or the like: a visit is a visit. -#}
+{% macro n(value) %}{{ "{:,}".format(value) }}{% endmacro %}
+{% macro plural(value, one, many) %}{{ n(value) }} {{ one if value == 1 else many }}{% endmacro %}
+{% macro by_country(rows, what, unknown) %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<caption class="visually-hidden">{{ what }} by continent and country</caption>
+<thead>
+<tr>
+<th scope="col">Continent</th>
+<th scope="col">Countries</th>
+<th scope="col" class="num">{{ what }}</th>
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr>
+<th scope="row">{{ row.continent }}</th>
+<td>{% for c in row.countries %}{{ c.name }} <span class="muted">({{ n(c.count) }})</span>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<td class="num">{{ n(row.total) }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if unknown %}
+<p class="muted">Country not known: {{ n(unknown) }}.</p>
+{% endif %}
+{% endmacro %}
+{% if not usage.counting %}
+<p class="notice">This server counts no visits.</p>
+{% elif not usage.available %}
+<p class="notice">Counting has started. The numbers are published by whole UTC days: the first appear after the end of the first day.</p>
+{% elif usage.days_counted == 0 %}
+<p class="notice">Counting started on {{ usage.since_text }}. The numbers are published by whole UTC days: the first appear after the end of that day.</p>
+{% else %}
+<ul class="figures" aria-label="This server's numbers at a glance">
+<li><span class="figure">{{ n(usage.totals.visits) }}</span><span class="figure-label">{{ "Visit" if usage.totals.visits == 1 else "Visits" }}</span></li>
+<li><span class="figure">{{ n(usage.totals.checks_finished) }}</span><span class="figure-label">{{ "Check finished" if usage.totals.checks_finished == 1 else "Checks finished" }}</span></li>
+{% if usage.countries.checks %}
+<li><span class="figure">{{ n(usage.countries.checks) }}</span><span class="figure-label">{{ "Country" if usage.countries.checks == 1 else "Countries" }} with a finished check, on {{ plural(usage.continents.checks, "continent", "continents") }}</span></li>
+{% else %}
+<li><span class="figure">{{ n(usage.days_counted) }}</span><span class="figure-label">{{ "Day" if usage.days_counted == 1 else "Days" }} counted</span></li>
+{% endif %}
+</ul>
+<p>Counted by this server since {{ usage.since_text }} ({{ plural(usage.days_counted, "day", "days") }}), {{ usage.read_at_text }}. The current day is added after it ends.{% if usage.incomplete_days %} On {{ plural(usage.incomplete_days, "day", "days") }} the visits reached a daily limit, so the visit counts of {{ "that day are" if usage.incomplete_days == 1 else "those days are" }} incomplete.{% endif %}</p>
+{% set long = usage.days_counted > 30 %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<caption class="visually-hidden">Totals since counting started{% if long %} and in the last 30 days{% endif %}</caption>
+<thead>
+<tr>
+<th scope="col">Count</th>
+<th scope="col" class="num">Since {{ usage.since_text }}</th>
+{% if long %}<th scope="col" class="num">Last 30 days</th>{% endif %}
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Visits</th><td class="num">{{ n(usage.totals.visits) }}</td>{% if long %}<td class="num">{{ n(usage.last_30_days.visits) }}</td>{% endif %}</tr>
+<tr><th scope="row">Page views</th><td class="num">{{ n(usage.totals.page_views) }}</td>{% if long %}<td class="num">{{ n(usage.last_30_days.page_views) }}</td>{% endif %}</tr>
+<tr><th scope="row">Checks started</th><td class="num">{{ n(usage.totals.checks_started) }}</td>{% if long %}<td class="num">{{ n(usage.last_30_days.checks_started) }}</td>{% endif %}</tr>
+<tr><th scope="row">Checks finished</th><td class="num">{{ n(usage.totals.checks_finished) }}</td>{% if long %}<td class="num">{{ n(usage.last_30_days.checks_finished) }}</td>{% endif %}</tr>
+</tbody>
+</table>
+</div>
+{% if usage.checks_by_continent %}
+<h3>Finished checks by country</h3>
+<p class="muted">{{ plural(usage.countries.checks, "country", "countries") }} on {{ plural(usage.continents.checks, "continent", "continents") }}.</p>
+{{ by_country(usage.checks_by_continent, "Finished checks", usage.unknown.checks) }}
+{% endif %}
+{% if usage.visits_by_continent %}
+<h3>Visits by country</h3>
+<p class="muted">{{ plural(usage.countries.visits, "country", "countries") }} on {{ plural(usage.continents.visits, "continent", "continents") }}.</p>
+{{ by_country(usage.visits_by_continent, "Visits", usage.unknown.visits) }}
+{% endif %}
+<h3>What the numbers mean</h3>
+<ul>
+<li><strong>A visit</strong> is one network address (an IPv4 address, or an IPv6 /64 prefix) on one UTC day with at least one page view. A whole lab behind one address counts once, and an address that comes back on three days counts as three visits. A visit is not a person.</li>
+<li><strong>A page view</strong> is a browser opening a page of this website or the checker's home or About page, each page at most once a day per address. Reloads, crawlers, link previews, REST API requests and browsers that send Do Not Track or Global Privacy Control are not counted as page views.</li>
+<li><strong>A check</strong> is a check started on this server, however it was started: the web form, the REST API or a script. It is finished when it ended with a result. The countries count finished checks.</li>
+<li><strong>Not counted:</strong> the browser edition (<a href="/browser/">/browser/</a>), which runs in your browser, and the program's other editions (desktop app, command line, Docker image, Python package), which send nothing.</li>
+<li><strong>Known errors:</strong> a scraper that imitates a browser exactly is counted; an older browser, or one that withholds its navigation headers, is not; an address that changes during a day, or a visit before and after a server restart on the same day, counts twice. A shared network, VPN or proxy can place a visit or a check in the wrong country, and a script can start checks from any country it has an address in.</li>
+</ul>
+{% if usage.geo_source %}
+<p class="muted">Countries from the IP to Country Lite database by <a href="https://db-ip.com">DB-IP</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+{% endif %}
+<p class="muted"><a href="/privacy.html#counting-on-this-website">How this server counts</a></p>
+{% endif %}

@@ -1,0 +1,169 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{15}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Bendjaballah et~al\mbox{.}(1998)]%
+        {bendjaballah1998dzte}
+\bibfield{author}{\bibinfo{person}{C. Bendjaballah}, \bibinfo{person}{J.M. Leroy}, {and} \bibinfo{person}{A. Vourdas}.} \bibinfo{year}{1998}\natexlab{}.
+\newblock \showarticletitle{Rate distortion and detection in quantum communication}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Information Theory}} \bibinfo{volume}{44}, \bibinfo{number}{4} (\bibinfo{year}{1998}), \bibinfo{pages}{1658--1665}.
+\newblock
+\href{https://doi.org/10.1109/18.681346}{doi:\nolinkurl{10.1109/18.681346}}
+
+
+\bibitem[Fagin et~al\mbox{.}(1986)]%
+        {fagin1986edcz}
+\bibfield{author}{\bibinfo{person}{Ronald Fagin}, \bibinfo{person}{Gabriel~M. Kuper}, \bibinfo{person}{Jeffrey~D. Ullman}, {and} \bibinfo{person}{Moshe~Y. Vardi}.} \bibinfo{year}{1986}\natexlab{}.
+\newblock \showarticletitle{Updating Logical Databases}.
+\newblock \bibinfo{journal}{\emph{Adv. Comput. Res.}}  \bibinfo{volume}{3} (\bibinfo{year}{1986}), \bibinfo{pages}{1--18}.
+\newblock
+
+
+\bibitem[Hozman and Tich{\'y}(2018)]%
+        {hozman20183uv3}
+\bibfield{author}{\bibinfo{person}{Ji{\v{r}}{\'\i} Hozman} {and} \bibinfo{person}{Tom{\'a}{\v{s}} Tich{\'y}}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{DG} framework for pricing European options under one-factor stochastic volatility models}.
+\newblock \bibinfo{journal}{\emph{J. Comput. Appl. Math.}}  \bibinfo{volume}{344} (\bibinfo{year}{2018}), \bibinfo{pages}{585--600}.
+\newblock
+\href{https://doi.org/10.1016/j.cam.2018.05.064}{doi:\nolinkurl{10.1016/j.cam.2018.05.064}}
+
+
+\bibitem[Liu et~al\mbox{.}(2019)]%
+        {liu2019rydu}
+\bibfield{author}{\bibinfo{person}{Changchang Liu}, \bibinfo{person}{Xi He}, \bibinfo{person}{Thee Chanyaswad}, \bibinfo{person}{Shiqiang Wang}, {and} \bibinfo{person}{Prateek Mittal}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Investigating Statistical Privacy Frameworks from the Perspective of Hypothesis Testing}.
+\newblock \bibinfo{journal}{\emph{Proceedings on Privacy Enhancing Technologies}} \bibinfo{volume}{2019}, \bibinfo{number}{3} (\bibinfo{year}{2019}), \bibinfo{pages}{233--254}.
+\newblock
+\href{https://doi.org/10.2478/popets-2019-0045}{doi:\nolinkurl{10.2478/popets-2019-0045}}
+
+
+\bibitem[Liu et~al\mbox{.}(2025)]%
+        {liu2025f624}
+\bibfield{author}{\bibinfo{person}{Yuejiang Liu}, \bibinfo{person}{Jubayer~Ibn Hamid}, \bibinfo{person}{Annie Xie}, \bibinfo{person}{Yoonho Lee}, \bibinfo{person}{Max Du}, {and} \bibinfo{person}{Chelsea Finn}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Bidirectional Decoding: Improving Action Chunking via Guided Test-Time Sampling}. In \bibinfo{booktitle}{\emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}}.
+\newblock
+
+
+\bibitem[Matt(2011)]%
+        {matt2011xuui}
+\bibfield{author}{\bibinfo{person}{Susan~J. Matt}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Current Emotion Research in History: Or, Doing History from the Inside Out}.
+\newblock \bibinfo{journal}{\emph{Emotion Review}} \bibinfo{volume}{3}, \bibinfo{number}{1} (\bibinfo{year}{2011}), \bibinfo{pages}{117--124}.
+\newblock
+\href{https://doi.org/10.1177/1754073910384416}{doi:\nolinkurl{10.1177/1754073910384416}}
+
+
+\bibitem[Mleziva(1975)]%
+        {mleziva1975yier}
+\bibfield{author}{\bibinfo{person}{Miroslav Mleziva}.} \bibinfo{year}{1975}\natexlab{}.
+\newblock \showarticletitle{Semantics based on states of affairs}.
+\newblock \bibinfo{journal}{\emph{Kybernetika}} \bibinfo{volume}{11}, \bibinfo{number}{5} (\bibinfo{year}{1975}), \bibinfo{pages}{319--335}.
+\newblock
+
+
+\bibitem[Nordlund(2019)]%
+        {nordlund20196tto}
+\bibfield{author}{\bibinfo{person}{Sanna Nordlund}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Agent defocusing in two-participant clauses in Finnish Sign Language}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{2019}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.801}{doi:\nolinkurl{10.5334/gjgl.801}}
+
+
+\bibitem[Park and Cho(2025)]%
+        {park2025ywdz}
+\bibfield{author}{\bibinfo{person}{Ji~Won Park} {and} \bibinfo{person}{Kyunghyun Cho}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Semiparametric conformal prediction}. In \bibinfo{booktitle}{\emph{International Conference on Artificial Intelligence and Statistics, AISTATS 2025, Mai Khao, Thailand, 3-5 May 2025}}. \bibinfo{pages}{3880--3888}.
+\newblock
+
+
+\bibitem[Poole and Giraud(2019)]%
+        {poole2019co7o}
+\bibfield{author}{\bibinfo{person}{Elizabeth Poole} {and} \bibinfo{person}{Eva Giraud}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Right-Wing Populism and Mediated Activism: Creative Responses and Counter-Narratives Special Collection}.
+\newblock \bibinfo{journal}{\emph{Open Library of Humanities}} \bibinfo{volume}{5}, \bibinfo{number}{1} (\bibinfo{year}{2019}).
+\newblock
+\href{https://doi.org/10.16995/olh.438}{doi:\nolinkurl{10.16995/olh.438}}
+
+
+\bibitem[Sanchis(0000)]%
+        {sanchisndf62z}
+\bibfield{author}{\bibinfo{person}{E. Sanchis}.} \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \showarticletitle{Designing new agent-based applications architectures with the {AGP} methodology}. In \bibinfo{booktitle}{\emph{WET ICE 2003. Proceedings. Twelfth IEEE International Workshops on Enabling Technologies: Infrastructure for Collaborative Enterprises, 2003.}} \bibinfo{publisher}{IEEE Comput. Soc}, \bibinfo{pages}{395--400}.
+\newblock
+\href{https://doi.org/10.1109/enabl.2003.1231443}{doi:\nolinkurl{10.1109/enabl.2003.1231443}}
+
+
+\bibitem[Sun et~al\mbox{.}(2017)]%
+        {sun2017vcjd}
+\bibfield{author}{\bibinfo{person}{Xiucong Sun}, \bibinfo{person}{Chao Han}, {and} \bibinfo{person}{Pei Chen}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Instantaneous {GNSS} attitude determination: A Monte Carlo sampling approach}.
+\newblock \bibinfo{journal}{\emph{Acta Astronautica}}  \bibinfo{volume}{133} (\bibinfo{year}{2017}), \bibinfo{pages}{24--29}.
+\newblock
+\href{https://doi.org/10.1016/j.actaastro.2017.01.006}{doi:\nolinkurl{10.1016/j.actaastro.2017.01.006}}
+
+
+\bibitem[Walkden(2019)]%
+        {walkden2019rpxn}
+\bibfield{author}{\bibinfo{person}{George Walkden}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{The many faces of uniformitarianism in linguistics}.
+\newblock \bibinfo{journal}{\emph{Glossa: a journal of general linguistics}} \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{2019}).
+\newblock
+\href{https://doi.org/10.5334/gjgl.888}{doi:\nolinkurl{10.5334/gjgl.888}}
+
+
+\bibitem[Wiesinger(2026)]%
+        {wiesinger2026aunn}
+\bibfield{author}{\bibinfo{person}{Evelyn Wiesinger}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{R{\'e}flexions sur le cr{\'e}ole guyanais de la fin du xixe si{\`e}cle : entre {\guillemotleft} langue standard {\guillemotright} et {\guillemotleft} langue naturelle {\guillemotright}}.
+\newblock \bibinfo{journal}{\emph{Archip{\'e}lies}}  \bibinfo{volume}{21} (\bibinfo{year}{2026}).
+\newblock
+\href{https://doi.org/10.4000/16lrk}{doi:\nolinkurl{10.4000/16lrk}}
+
+
+\bibitem[Yan et~al\mbox{.}(2018)]%
+        {yan2018as32}
+\bibfield{author}{\bibinfo{person}{Francis~Y. Yan}, \bibinfo{person}{Jestin Ma}, \bibinfo{person}{Greg~D. Hill}, \bibinfo{person}{Deepti Raghavan}, \bibinfo{person}{Riad~S. Wahby}, \bibinfo{person}{Philip~Alexander Levis}, {and} \bibinfo{person}{Keith Winstein}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Pantheon: the training ground for Internet congestion-control research}. In \bibinfo{booktitle}{\emph{Proceedings of the 2018 USENIX Annual Technical Conference, USENIX ATC 2018, Boston, MA, USA, July 11-13, 2018}}. \bibinfo{pages}{731--743}.
+\newblock
+
+
+\end{thebibliography}

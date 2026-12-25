@@ -1,0 +1,38 @@
+Adams, W. J., & Mamassian, P. (2004). The effects of task and saliency on latencies for colour and motion processing. Proceedings:Biological sciences, 271(1535), 139-146. https://doi.org/10.1098/rspb.2003.2566
+Berkley, M. A., Kitterle, F., & Watkins, D. W. (1975). Grating visibility as a function of orientation and retinal eccentricity. Vision research, 15(2), 239–244.
+Block, R. A., Hancock, P. A., & Zakay, D. (2010). How cognitive load affects duration judgments: A meta-analytic review. Acta psychologica, 134(3), 330–343.
+Block, R. A., & Zakay, D. (1997). Prospective and retrospective duration judgments: A meta-analytic review. Psychonomic Bulletin & Review, 4(2), 184–197. https://doi.org/10.3758/bf03209393
+Carrasco, M., Evert, D. L., Chang, I., & Katz, S. M. (1995). The eccentricity effect: Target eccentricity affects performance on conjunction searches. Perception & psychophysics, 57(8), 1241–1261. https://doi.org/10.3758/bf03208380
+Carrasco, M., McLean, T. L., Katz, S. M., & Frieder, K. S. (1998). Feature asymmetries in visual search: effects of display duration, target eccentricity, orientation and spatial frequency. Vision research, 38(3), 347–374.
+Costa, M., Bonetti, L., Vignali, V., Lantieri, C., & Simone, A. (2018). The role of peripheral vision in vertical road sign identification and discrimination. Ergonomics, 61(12), 1619–1634.
+Droit-Volet, S. (2010). Stop using time reproduction tasks in a comparative perspective without further analyses of the role of the motor response: The example of children [Article]. European Journal of Cognitive Psychology, 22(1), 130–148. https://doi.org/10.1080/09541440902738900
+Eagleman, D. M., & Pariyadath, V. (2009). Is subjective duration a signature of coding efficiency? Philosophical Transactions of the Royal Society B: Biological Sciences, 364(1525), 1841–1851.
+Grondin, S. (2001). From physical time to the first and second moments of psychological time. Psychological Bulletin, 127(1), 22–44.
+Haigh, A., Apthorp, D., & Bizo, L. A. (2021). The role of Weber’s law in human time perception. Attention, Perception, & Psychophysics, 83(1), 435–447. https://doi.org/10.3758/s13414-020-02128-6
+Hart, S. G. (2006). Nasa-Task Load Index (NASA-TLX); 20 Years Later. Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 50(9), 904–908. https://doi.org/10.1177/154193120605000909
+He, T. (2019). A Review of the Study of Time Perception. Advances in Psychology, 9(7), 1290-1297. https://doi.org/10.12677/AP.2019.97159
+Hertzum, M. (2021). Reference values and subscale patterns for the task load index (TLX): a meta-analytic review [Review]. Ergonomics, 64(7), 869–878.
+Isham, E. A., Le, C. H., & Ekstrom, A. D. (2018). Rightward and leftward biases in temporal reproduction of objects represented in central and peripheral spaces. Neurobiology of Learning and Memory, 153, 71–78. https://doi.org/10.1016/j.nlm.2017.12.006
+Joseph, L. S., Tadin, D., Nyquist, J. B., & Corn, A. L. (2009). Spatial and temporal limits of motion perception across variations in speed, eccentricity, and low vision. Journal of vision, 9(1), 1–14.
+Jovanovic, L., & Mamassian, P. (2019). When an Event Is Perceived Depends on Where We Attend. I-Perception, 10(3), 1-10, Article 2041669519858096. https://doi.org/10.1177/2041669519858096
+Koenderink, J. J., Bouman, M. A., Bueno de Mesquita, A. E., & Slappendel, S. (1978). Perimetry of contrast detection thresholds of moving spatial sine patterns. II. The far peripheral visual field (eccentricity 0 degrees-50 degrees). Journal of the Optical Society of America, 68(6), 850–854.
+Li, M. S., Abbatecola, C., Petro, L. S., & Muckli, L. (2021). Numerosity Perception in Peripheral Vision. Frontiers in Human Neuroscience, 15, 1-11, Article 750417. https://doi.org/10.3389/fnhum.2021.750417
+Long, G. M., & Beaton, R. J. (1981). The effects of stimulus numerosity, retinal location, and rod contrast on perceived duration of brief visual stimuli. Perception & psychophysics, 29(4), 389–394. https://doi.org/10.3758/bf03207349
+Matthews, W. J., & Meck, W. H. (2016). Temporal cognition: Connecting subjective time to perception, attention, and memory. Psychological Bulletin, 142, 865–907. https://doi.org/10.1037/bul0000045
+New, J. J., & Scholl, B. J. (2009). Subjective time dilation: Spatially local, object-based, or a global visual experience? [Article]. Journal of vision, 9(2), 1-11, Article 4.
+Peirce, J., Gray, J. R., Simpson, S., MacAskill, M., Hochenberger, R., Sogo, H., Kastman, E., & Lindelov, J. K. (2019). PsychoPy2: Experiments in behavior made easy [Article]. Behavior Research Methods, 51(1), 195–203.
+Rosenholtz, R. (2016). Capabilities and Limitations of Peripheral Vision. Annual Review of Vision Science, 2, 437–457. https://doi.org/10.1146/annurev-vision-082114-035733
+Rosenholtz, R., Huang, J., Raj, A., Balas, B. J., & Ilie, L. (2012). A summary statistic representation in peripheral vision explains visual search. Journal of vision, 12(4), 1–17.
+Scurry, A. N., Dutcher, D., Werner, J. S., & Jiang, F. (2019). Age-Related Effects on Cross-Modal Duration Perception. Multisensory Research, 32(8), 693–714. https://doi.org/10.1163/22134808-20191461
+Seifried, T., & Ulrich, R. (2011). Exogenous visual attention prolongs perceived duration. Attention, Perception, & Psychophysics, 73, 68–85.
+Simpson, M. J. (2017). Mini-review: Far peripheral vision. Vision research, 140, 96–105. https://doi.org/10.1016/j.visres.2017.08.001
+Staugaard, C. F., Petersen, A., & Vangkilde, S. (2016). Eccentricity effects in vision and attention. Neuropsychologia, 92, 69–78.
+Tadin, D., Nyquist, J. B., Lusk, K. E., Corn, A. L., & Lappin, J. S. (2012). Peripheral Vision of Youths with Low Vision: Motion Perception, Crowding, and Visual Search. Investigative Ophthalmology & Visual Science, 53(9), 5860–5868.
+Terao, M., Watanabe, J., Yagi, A., & Nishida, S. (2008). Reduction of stimulus visibility compresses apparent time intervals. Nature Neuroscience, 11(5), 541–542. https://doi.org/10.1038/nn.2111
+Tootell, R. B. H., Silverman, M. S., Switkes, E., & De Valois, R. L. (1982). Deoxyglucose Analysis of Retinotopic Organization in Primate Striate Cortex. Science, 218(4575), 902–904.
+Traschutz, A., Zinke, W., & Wegener, D. (2012). Speed change detection in foveal and peripheral vision. Vision research, 72, 1–13.
+Upadhyayula, A., Phillips, I., & Flombaum, J. (2023). Eccentricity advances arrival to visual perception. Journal of experimental psychology: General, 1-12.
+Vater, C., Kredel, R., & Hossner, E. J. (2017). Detecting Target Changes in Multiple Object Tracking With Peripheral Vision: More Pronounced Eccentricity Effects for Changes in Form Than in Motion. Journal of Experimental Psychology-Human Perception and Performance, 43(5), 903–913. https://doi.org/10.1037/xhp0000376
+Vater, C., Wolfe, B., & Rosenholtz, R. (2022). Peripheral vision in real-world tasks: A systematic review. Psychonomic Bulletin & Review, 29(5), 1531–1557. https://doi.org/10.3758/s13423-022-02117-w
+Wearden, J. (2016). The Psychology of Time Perception. Palgrave Macmillan London.
+Wolfe, B., Dobres, J., Rosenholtz, R., & Reimer, B. (2017). More than the Useful Field: Considering peripheral vision in driving. Applied Ergonomics, 65, 316–325. https://doi.org/10.1016/j.apergo.2017.07.009

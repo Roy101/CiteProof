@@ -1,6 +1,14 @@
-# How to check the DOIs in a BibTeX file
+# How to check the DOIs and details of BibTeX entries
 
-To check the DOIs in a BibTeX file, resolve each DOI, compare the record it leads to with the title, authors and year of the entry, and look for DOIs that are malformed, unregistered or shared by two entries. CiteProof, a free and open-source reference checker, does this for every entry of a `.bib` file and reports a DOI that belongs to a different paper as `ID_POINTS_ELSEWHERE`. Corrections come only from registry records, and none is written into your files without your approval.
+To check the DOIs in a BibTeX file, resolve each DOI, compare the record it leads to with the title, authors and year of the entry, and look for DOIs that are malformed, unregistered or shared by two entries. CiteProof, a free and open-source reference checker, does this for every entry of a `.bib` file and reports a DOI that belongs to a different paper as *Identifier points elsewhere*. Corrections come only from registry records, and none is written into your files without your approval.
+
+## Three checks of every DOI
+
+CiteProof checks each DOI in three steps:
+
+1. **Well-formed**: the DOI is written as a DOI (`10.` followed by a prefix, a slash and a suffix), not hidden in a URL or broken by a space ([CP-INT-008](rules.html#CP-INT-008), [CP-INT-010](rules.html#CP-INT-010)).
+2. **Resolves**: doi.org knows the DOI ([CP-INT-011](rules.html#CP-INT-011)).
+3. **Matches**: the record the DOI leads to has the entry's title, authors and year ([CP-INT-002](rules.html#CP-INT-002), and the field rules below).
 
 ## Steps
 
@@ -40,6 +48,30 @@ citeproof fix refs.bib --approve-autofix --write
 
 An unreachable doi.org never produces "DOI does not exist"; run the check again later.
 
+## Entries copied from Google Scholar or a publisher page
+
+CiteProof compares an entry copied from Google Scholar, DBLP or a publisher's page with the registry record of the work, so the faults such exports often carry are reported field by field:
+
+| Fault | Rule |
+| --- | --- |
+| The year is none of the record's years, for example the preprint's year when the venue's record was matched | [CP-META-004](rules.html#CP-META-004) |
+| The entry has no DOI, but the work has one | [CP-META-007](rules.html#CP-META-007) |
+| The venue is abbreviated or written in another form than the record's | [CP-META-005](rules.html#CP-META-005) |
+| Venues are abbreviated in some entries and written out in others | [CP-CONS-001](rules.html#CP-CONS-001) |
+| `@article` for a conference paper, or `@inproceedings` for a journal article | [CP-META-008](rules.html#CP-META-008) |
+| An author dropped or added compared with the record (a list that ends in "and others" is not reported) | [CP-META-014](rules.html#CP-META-014) |
+
+## arXiv preprints that have a published version
+
+CiteProof reports an arXiv preprint as superseded ([CP-STAT-003](rules.html#CP-STAT-003)) when a published version of it is known from one of these:
+
+- a Crossref `is-preprint-of` relation of the matched record;
+- the DOI in the arXiv record's journal reference;
+- a DataCite `IsPreprintOf` relation;
+- another entry of the same `.bib` file that the preprint is linked to, in which case both versions are reported together ([CP-DUP-005](rules.html#CP-DUP-005)).
+
+The published version is suggested, and you approve it: replacing a reference is your decision. Many ICLR, NeurIPS and ICML papers have no DOI and no such link; then CiteProof does not report the preprint.
+
 ## Where corrections come from
 
 Every proposed value comes from a registry record (Crossref, DataCite, OpenAlex, DBLP, arXiv, PubMed, Europe PMC or Semantic Scholar), and the report links it to that record and to the rule that proposed it. Values are never guessed. Automatic fixes to the fields that identify a work (title, authors, year, DOI) are only taken from a lookup of an identifier that is already in your entry and that no registry contradicts, so they never take values from the record a wrong DOI points to. Any other change is a suggestion you review against the evidence shown.
@@ -54,7 +86,7 @@ Every proposed value comes from a registry record (Crossref, DataCite, OpenAlex,
 
 ### How do I check whether a DOI in my .bib points to the right paper?
 
-Run the check and look for `ID_POINTS_ELSEWHERE` ([CP-INT-002](rules.html#CP-INT-002)). CiteProof resolves the DOI and compares the record's title, authors and year with your entry; when they do not belong to the same work, the finding names the record the DOI leads to.
+Run the check and look for *Identifier points elsewhere* ([CP-INT-002](rules.html#CP-INT-002)). CiteProof resolves the DOI and compares the record's title, authors and year with your entry; when they do not belong to the same work, the finding names the record the DOI leads to.
 
 ### Can CiteProof add missing DOIs to my bibliography?
 

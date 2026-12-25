@@ -30,6 +30,7 @@ import dataclasses
 import importlib
 import ipaddress
 import os
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Any, Final
@@ -58,6 +59,8 @@ SITE_DIR_ENV: Final = "CITEPROOF_SITE_DIR"
 #: Search-engine verification codes, written on the home page when the website is served.
 GOOGLE_VERIFICATION_ENV: Final = "CITEPROOF_GOOGLE_SITE_VERIFICATION"
 BING_VERIFICATION_ENV: Final = "CITEPROOF_BING_SITE_VERIFICATION"
+#: Folder of the usage totals of a public server (``--usage-dir``).
+USAGE_DIR_ENV: Final = "CITEPROOF_USAGE_DIR"
 
 SERVE_HELP: Final = f"""Start the REST API (and the web UI, when installed) on this computer.
 
@@ -133,6 +136,8 @@ def build_app(
     site_dir: Path | None = None,
     google_site_verification: str | None = None,
     bing_site_verification: str | None = None,
+    usage_dir: Path | None = None,
+    trusted_proxies: tuple[str, ...] = (),
 ) -> Any:
     """The ASGI application of the REST API and web UI (it opens and closes its own services).
     ``hosted``: a public server with private sessions, which many people use at once; it gets
@@ -165,6 +170,8 @@ def build_app(
         site_dir=site_dir,
         google_site_verification=google_site_verification,
         bing_site_verification=bing_site_verification,
+        usage_dir=usage_dir,
+        trusted_proxies=trusted_proxies,
         **extra,
     )
     return api.create_app(settings)
@@ -307,6 +314,30 @@ def serve(
             show_default=False,
         ),
     ] = None,
+    usage_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--usage-dir",
+            help="On a public server with private sessions behind a proxy that passes on X-Real-IP: "
+            "count visits and checks as daily totals in this folder, without cookies and without "
+            f"keeping any address (or set {USAGE_DIR_ENV}).",
+            metavar="DIR",
+            envvar=USAGE_DIR_ENV,
+            show_envvar=False,
+            show_default=False,
+        ),
+    ] = None,
+    trusted_proxy: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--trusted-proxy",
+            help="Believe the X-Real-IP header also from this address or network (repeatable), "
+            "besides loopback: the gateway of the Docker bridge when nginx on the host reaches "
+            "this server in a container. No other peer is believed.",
+            metavar="ADDR",
+            show_default=False,
+        ),
+    ] = None,
     *,
     g: GlobalOptions,
 ) -> None:
@@ -378,6 +409,23 @@ def serve(
                 "--checks-per-address applies to a public server with private sessions only "
                 "(--private-sessions with --host or --allowed-host)"
             )
+    if usage_dir is not None:
+        if sys.platform == "win32":
+            raise UsageError("--usage-dir needs POSIX file locks: it is not available on Windows")
+        if not (private and public):
+            raise UsageError(
+                "--usage-dir applies to a public server with private sessions only "
+                "(--private-sessions with --host or --allowed-host)"
+            )
+    proxies: list[str] = []
+    for given in trusted_proxy or ():
+        try:
+            network = ipaddress.ip_network(given.strip(), strict=False)
+        except ValueError:
+            raise UsageError(
+                f"--trusted-proxy {given}: give an IP address or a network such as 172.17.0.1"
+            ) from None
+        proxies.append(str(network.network_address) if network.num_addresses == 1 else str(network))
     # the public name of a server many people use behind an HTTPS proxy (citeproof.usask.ca)
     public_name = next((h for h in allowed if not is_loopback(h.strip("[]"))), None)
     behind_proxy = public_name is not None and secure_cookies and private
@@ -447,6 +495,15 @@ def serve(
             "computer passes on."
         )
     site = _folder(site_dir, "website folder") if site_dir is not None else None
+    usage = _usage_folder(usage_dir) if usage_dir is not None else None
+    if usage is not None:
+        for line in usage_notes(usage):
+            c.note(line)
+    if (usage is not None or checks_per_address is not None) and in_container and not proxies:
+        c.note(
+            "X-Real-IP is believed only from loopback: behind the Docker bridge, pass its gateway "
+            "with --trusted-proxy (deploy/docker-run.sh does), or no visit and no address is seen."
+        )
     app = build_app(
         roots=sorted(set(roots)),
         token=token,
@@ -466,6 +523,8 @@ def serve(
         site_dir=site,
         google_site_verification=os.environ.get(GOOGLE_VERIFICATION_ENV, "").strip() or None,
         bing_site_verification=os.environ.get(BING_VERIFICATION_ENV, "").strip() or None,
+        usage_dir=usage,
+        trusted_proxies=tuple(dict.fromkeys(proxies)),
     )
     shown = f"[{address}]" if ":" in address and not address.startswith("[") else address
     if in_container and not is_loopback(address) and behind_proxy:
@@ -532,6 +591,43 @@ def _users_file(raw: Path) -> Path:
             f"users file {raw} has no accounts",
             hint=f"Add one with 'citeproof users add NAME --users {raw}'.",
         )
+    return full
+
+
+def usage_notes(folder: Path) -> list[str]:
+    """What ``serve`` says at start-up about counting into ``folder``."""
+    from citeproof.adapters.ip_country import DATABASE_FILE, IpCountryError, inspect_database
+
+    lines = [f"  Counting visits and checks as daily totals in {folder} (no addresses kept)."]
+    database = folder / DATABASE_FILE
+    try:
+        info = inspect_database(database)
+    except IpCountryError as exc:
+        hint = f"citeproof data fetch ip-country --dir {folder}"
+        if not database.exists():
+            lines.append(f"  Countries: unknown (no IP-to-country database in {folder}: {hint}).")
+        else:
+            lines.append(f"  Countries: unknown ({exc}).")
+    else:
+        lines.append(f"  Countries from the IP to Country Lite database by DB-IP ({info.month}), CC BY 4.0.")
+    return lines
+
+
+def _usage_folder(raw: Path) -> Path:
+    """The folder of ``--usage-dir``, made (readable by this user only) when it is missing."""
+    expanded = Path(os.path.expanduser(os.fspath(raw)))
+    full = (expanded if expanded.is_absolute() else Path.cwd() / expanded).resolve()
+    if not full.parent.is_dir():
+        raise InputError(
+            f"usage folder {raw}: its parent folder does not exist",
+            hint="Create the folder first or choose an existing one.",
+        )
+    try:
+        full.mkdir(mode=0o700, exist_ok=True)
+    except OSError as exc:
+        raise InputError(f"usage folder {raw} cannot be made ({type(exc).__name__})") from None
+    if not full.is_dir():
+        raise InputError(f"usage folder {raw} is not a folder")
     return full
 
 

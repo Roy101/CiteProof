@@ -1,0 +1,12 @@
+Moosavi, S. M., Chidambaram, A., Talirz, L., Haranczyk, M., Stylianou, K. C., & Smit, B. (2019). Capturing chemical intuition in synthesis of metal-organic frameworks. Nat Commun, 10(1), 539. https://doi.org/10.1038/s41467-019-08483-9
+Talirz, L., & SeyedMohamadMoosavi. (2019). Ltalirz/sycofinder: Release v0.2.0. Zenodo.
+Lambard, G., Sasaki, T. T., Sodeyama, K., Ohkubo, T., & Hono, K. (2022). Optimization of direct extrusion process for Nd-Fe-B magnets using active learning assisted by machine learning and Bayesian optimization. Scripta Materialia, 209, 114341.
+Matsuda, S., Lambard, G., & Sodeyama, K. (2022). Data-driven automated robotic experiments accelerate discovery of multi-component electrolyte for rechargeable Li–O2 batteries. CR-PHYS-SC, 3(4). https://doi.org/10.1016/j.xcrp.2022.100832
+Osada, K., Kutsukake, K., Yamamoto, J., Yamashita, S., Kodera, T., Nagai, Y., Horikawa, T., Matsui, K., Takeuchi, I., & Ujihara, T. (2020). Adaptive Bayesian optimization for epitaxial growth of Si thin films under various constraints. Materials Today Communications, 25, 101538. https://doi.org/10.1016/j.mtcomm.2020.101538
+Lan, G., Tomczak, J. M., Roijers, D. M., & Eiben, A. E. (2022). Time efficiency in optimization with a Bayesian-Evolutionary algorithm. Swarm and Evolutionary Computation, 69, 100970. https://doi.org/10.1016/j.swevo.2021.100970
+Tian, Y., Luković, M. K., Erps, T., Foshey, M., & Matusik, W. (2021). AutoOED: Automated Optimal Experiment Design Platform (No. arXiv:2104.05959). arXiv. https://doi.org/10.48550/arXiv.2104.05959
+Ishii, A., Kamijyo, R., Yamanaka, A., & Yamamoto, A. (2022). BOXVIA: Bayesian optimization executable and visualizable application. SoftwareX, 18, 101019.
+Bajan, C., & Lambard, G. (2025). MADGUI: Multi-Application Design Graphical User Interface for active learning assisted by Bayesian optimization. Chemometrics and Intelligent Laboratory Systems, 258, 105323. https://doi.org/10.1016/j.chemolab.2025.105323
+tisimst, Sjögren, R., Lafage, R., mwang, Vidner, O., Antoine-Averland, Valle, E., Andrei, Imoto, H., Schueller, J., Dietrich, J., Becker, M. R., Todd, & Fehlner, A. (2024). Relf/pyDOE3: 1.0.4. Zenodo.
+Shields, B. J., Stevens, J., Li, J., Parasram, M., Damani, F., Alvarado, J. I. M., Janey, J. M., Adams, R. P., & Doyle, A. G. (2021). Bayesian reaction optimization as a tool for chemical synthesis. Nature, 590(7844), 89–96.
+Guo, J., Ranković, B., & Schwaller, P. (2023). Bayesian Optimization for Chemical Reactions. CHIMIA, 77(1-2), 31–38.

@@ -3,8 +3,8 @@ message: "If you use CiteProof in your research, please cite it using these meta
 type: software
 title: CiteProof
 abstract: "CiteProof is a free, open-source, rule-based reference checker that verifies BibTeX, LaTeX and PDF references and pasted reference lists against scholarly registries and flags likely fabricated, wrong or retracted citations."
-version: "0.2.1"
-date-released: "2026-12-24"
+version: "0.2.2"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/Roy101/CiteProof"
 url: "https://citeproof.usask.ca"

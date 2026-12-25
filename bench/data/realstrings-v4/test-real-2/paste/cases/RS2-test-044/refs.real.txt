@@ -1,0 +1,46 @@
+N. Barsan and U. Weimar, J. Electroceram. 7, 143 (2001).
+N. Yamazoe and K. Shimanoe, Sens. Actuators B 128, 566 (2008).
+K. Wetchakun, T. Samerjai, N. Tamaekong, et al., Sens. Actuators B 160, 580 (2011).
+D. W. Kim, I. S. Hwang, S. J. Kwon, et al., Nano Lett. 7, 3041 (2007).
+S. K. Poznyak, D. V. Talapin, and A. I. Kulak, J. Phys. Chem. B 105, 4816 (2001).
+N. W. Wang, Y. H. Yang, and G. H. Yang, J. Phys. Chem. C 113, 15480 (2009).
+C. Y. Lin, Y. Y. Fang, C. W. Lin, et al., Sens. Actuators B 146, 28 (2010).
+L. Xu, Y. Su, S. Li, et al., J. Phys. Chem. B 111, 760 (2007).
+M. Agrawal, S. Gupta, A. Pich, et al., Chem. Mater. 21, 5343 (2009).
+M. Law, L. E. Greene, A. Radenovic, et al., J. Phys. Chem. B 110, 22652 (2006).
+W. Chiu, P. Khiew, M. Cloke, et al., J. Phys. Chem. C 114, 8212 (2010).
+G. Korotcenkov, Sens. Actuators B 107, 209 (2005).
+B. P. J. de Lacy Costello, R. J. Ewen, N. M. Ratcliffe, and P. S. Sivanand, Sens. Actuators B 92, 159 (2003).
+K. Zakrzewska, Thin Solid Films 391, 229 (2001).
+Ch. Wang, L. Yin, L. Zhang, et al., Sensors 10, 2088 (2010).
+V. V. Krivetskiy, M. N. Rumyantseva, and A. M. Gaskov, Russ. Chem. Rev. 82, 917 (2013).
+A. V. Marikutsa, M. N. Rumyantseva, E. A. Konstantinova, et al., J. Phys. Chem. C 118, 21541 (2014).
+G. F. Fine, L. M. Cavanagh, A. Afonja, and R. Binions, Sensors 10, 5469 (2010).
+M. C. Carotta, M. Benetti, E. Ferrari, et al., Sens. Actuators B 126, 672 (2007).
+L. I. Trakhtenberg, G. N. Gerasimov, V. F. Gromov, et al., Sens. Actuators B 169, 32 (2012).
+J. Szuber, G. Czempik, R. Larciprete, and B. Adamowicz, Sens. Actuators B 70, 177 (2000).
+I. Tanaka, M. Mizuno, and H. Adachi, Phys. Rev. B 56, 3536 (1997).
+D. Kohl, Sens. Actuators B 18, 71 (1989).
+O. Lang, C. Pettenkofer, J. F. Sánchez-Royo, et al., J. Appl. Phys. 86, 5687 (1999).
+H. Yang, S. Wang, and Y. Yang, Cryst. Eng. Commun. 14, 1135 (2012).
+N. Singh, C. Yan, and P. S. Lee, Sens. Actuators B 150, 19 (2010).
+W. Göpel, G. Rocker, and R. Feierabend, Phys. Rev. B 28, 3427 (1983).
+P. Prathap, G. G. Devi, Y. P. V. Subbaiah, et al., Curr. Appl. Phys. 8, 120 (2008).
+L. C. Jimenez, H. A. Mendez, B. A. Paez, et al., Brazil. J. Phys. 36, 1017 (2006).
+N. Yamazoe and K. Shimanoe, Sens. Actuators B 158, 28 (2011).
+D. A. Panayotov, S. P. Burrows, J. T. Yates, and J. R. Morris, J. Phys. Chem. C 115, 22400 (2011).
+M. Batzill and U. Diebold, Prog. Surf. Sci. 79, 47 (2005).
+C.-S. Lee, I.-D. Kim, and J.-H. Lee, Sens. Actuators B 181, 463 (2013).
+X.-J. Zhang and G.-J. Qiao, Appl. Surf. Sci. 258, 6643 (2012).
+G. N. Gerasimov, M. I. Ikim, P. S. Timashev, V. F. Gromov, T. V. Belysheva, E. Yu. Spiridonova, V. N. Bagratashvili, and L. I. Trakhtenberg, Russ. J. Phys. Chem. A 89, 1059 (2015).
+S. Ch. Lee, H. Y. Choi, S. J. Lee, et al., Sens. Actuators B 138, 446 (2009).
+M. M. Natile and A. Glisenti, J. Phys. Chem. B 110, 2515 (2006).
+Sh. Matsushima, J. Teraoka, N. Miura, and N. Yamazoe, Jpn. J. Appl. Phys. 27, 1798 (1988).
+V. V. Malyshev and A. V. Pislyakov, Sens. Actuators B 96, 413 (2003).
+V. V. Malyshev and A. V. Pislyakov, Sens. Actuators B 123, 71 (2007).
+V. V. Malyshev and A. V. Pislyakov, Sens. Actuators B 134, 913 (2008).
+V. V. Malyshev and A. V. Pislyakov, J. Anal. Chem. 64, 90 (2009).
+V. V. Malyshev and A. V. Pislyakov, J. Anal. Chem. 69, 123 (2014).
+M. N. Rumyantseva, V. V. Kovalenko, A. M. Gaskov, and T. Pagnier, Russ. J. Gen. Chem. 78, 1081 (2008).
+L. I. Trakhtenberg, G. N. Gerasimov, V. F. Gromov, et al., Sens. Actuators B 209, 562 (2015).
+A. Trovarelli, Catal. Rev. Sci. Eng. 38, 439 (1996).

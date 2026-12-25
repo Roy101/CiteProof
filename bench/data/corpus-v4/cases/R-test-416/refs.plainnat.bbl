@@ -1,0 +1,177 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Beattie and Spector(2019)]{beattie2019fnck}
+Lynette Beattie and Tim~D Spector.
+\newblock Extending hepatocyte functionality for the prevention of postintensive care syndrome in critically ill patients: a study protocol for a systematic review and meta-analysis.
+\newblock \emph{Dementia and Geriatric Cognitive Disorders}, 29\penalty0 (8):\penalty0 276--289, 2019.
+
+\bibitem[Bilokopytov(2019)]{bilokopytov2019rsmq}
+Eugene Bilokopytov.
+\newblock Which multiplication operators are surjective isometries?
+\newblock \emph{Journal of Mathematical Analysis and Applications}, 480\penalty0 (1):\penalty0 123368, 2019.
+\newblock \doi{10.1016/j.jmaa.2019.07.058}.
+
+\bibitem[Chiba et~al.(2013)Chiba, Lin, Kondo, Kanematsu, and Suzuki]{chiba2013cvv2}
+Sotaro Chiba, Yu-Hsin Lin, Hideki Kondo, Satoko Kanematsu, and Nobuhiro Suzuki.
+\newblock A novel betapartitivirus {RnPV6} from rosellinia necatrix tolerates host {RNA} silencing but is interfered by its defective {RNAs}.
+\newblock \emph{Journal of Virology}, 87\penalty0 (12):\penalty0 6727--6738, 2013.
+
+\bibitem[Dan et~al.(2019)Dan, Wang, Zhang, Zhou, and Ravikumar]{dan2019gede}
+Chen Dan, Hong Wang, Hongyang Zhang, Yuchen Zhou, and Pradeep Ravikumar.
+\newblock Optimal analysis of subset-selection based l\_p low rank approximation, 2019.
+
+\bibitem[{Dan Foreman-Mackey} et~al.(2026){Dan Foreman-Mackey}, {Adrian Price-Whelan}, {Will Vousden}, {Geoffrey Ryan}, {Matt Pitkin}, {Thomas Vandal}, {V{\'\i}ctor Zabalza}, jsheyl, {Emily Rice}, {Michael Smith}, et~al.]{danforemanmackey2026nzk5}
+{Dan Foreman-Mackey}, {Adrian Price-Whelan}, {Will Vousden}, {Geoffrey Ryan}, {Matt Pitkin}, {Thomas Vandal}, {V{\'\i}ctor Zabalza}, jsheyl, {Emily Rice}, {Michael Smith}, et~al.
+\newblock dfm/corner.py: v2.3.0, 2026.
+
+\bibitem[Danvy and Talcott(2009)]{danvy20097d5z}
+Olivier Danvy and Carolyn~L. Talcott.
+\newblock Editorial.
+\newblock \emph{Higher-Order and Symbolic Computation}, 22\penalty0 (4):\penalty0 293--293, 2009.
+\newblock \doi{10.1007/s10990-010-9052-x}.
+
+\bibitem[Greg{\'o}rio et~al.(2012)Greg{\'o}rio, Tomlinson, Gerolin, Kieling, Moreira, Razzouk, and Mari]{gregorio2012nyiq}
+Guilherme Greg{\'o}rio, Mark Tomlinson, Jer{\^o}nimo Gerolin, Christian Kieling, Hugo~Cogo Moreira, Denise Razzouk, and Jair de~Jesus Mari.
+\newblock Differences by age and sex in general dental practitioners' knowledge, attitudes and behaviours in delivering prevention.
+\newblock \emph{Revista Brasileira de Psiquiatria}, 34\penalty0 (4):\penalty0 434--439, 2012.
+
+\bibitem[Harris et~al.(1998)Harris, Ohwada, and Lammertsma]{harris1998qdos}
+Nathan~J. Harris, Tomohiko Ohwada, and Koop Lammertsma.
+\newblock Protonation enthalpies in fluorosulfonic acid usingab initio self-consistent reaction field theory.
+\newblock \emph{Journal of Computational Chemistry}, 19\penalty0 (2):\penalty0 250--257, 1998.
+\newblock \doi{10.1002/(sici)1096-987x(19980130)19:2<250::aid-jcc18>3.0.co;2-l}.
+
+\bibitem[{Hayes, BruceJames White}(2013)]{hayesbrucejameswhite2013fmns}
+{Hayes, BruceJames White}.
+\newblock Phonological naturalness and phonotactic learning.
+\newblock \emph{Linguistic Inquiry}, 44:\penalty0 45, 2013.
+\newblock \doi{10.1162/ling_a_00119}.
+
+\bibitem[Herbert et~al.(2021)Herbert, Cherry, Mcgill, and Wiseman]{herbert2021g47u}
+N.~D. Herbert, F.~H. Cherry, U.~Mcgill, and M.~G. Wiseman.
+\newblock Signatures of entanglement growth in pulsar timing arrays.
+\newblock \emph{Communications in Nonlinear Science and Numerical Simulation}, 70\penalty0 (6):\penalty0 327--341, 2021.
+
+\bibitem[Heuer et~al.(2018)Heuer, Vaucher, Haag, and Reiher]{heuer2018wpxt}
+Michael~A. Heuer, Alain~C. Vaucher, Moritz~P. Haag, and Markus Reiher.
+\newblock Integrated reaction path processing from sampled structure sequences, 2018.
+
+\bibitem[Jenne and Kubes(2013)]{jenne20135chi}
+Craig~N Jenne and Paul Kubes.
+\newblock Immune surveillance by the liver.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0 (4):\penalty0 1452--1457, 2013.
+\newblock \doi{10.1073/pnas.1213755110}.
+
+\bibitem[Jin and Ma(2022)]{jin2022kqcv}
+Billy Jin and Will Ma.
+\newblock Online bipartite matching with advice: Tight robustness-consistency tradeoffs for the two-stage model, 2022.
+
+\bibitem[Lee et~al.(2017)Lee, Sohn, Jung, Byun, and Lee]{lee2017biiz}
+Jeong~Ae Lee, Bong~Won Sohn, Taehyun Jung, Do-Young Byun, and Jee~Won Lee.
+\newblock Korean {VLBI} network calibrator survey ({KVNCS}). 1. source catalog of {KVN} single-dish flux density measurement in the k and q bands.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 228\penalty0 (2):\penalty0 22, 2017.
+\newblock \doi{10.3847/1538-4365/228/2/21}.
+
+\bibitem[Longmore et~al.(2017)Longmore, Collins, Pfeifer, Fox, Mulero-P{\'a}zm{\'a}ny, Bezombes, Goodwin, {De Juan Ovelar}, Knapen, and Wich]{longmore2017z37a}
+S.~N. Longmore, R.~P. Collins, S.~Pfeifer, S.~E. Fox, M.~Mulero-P{\'a}zm{\'a}ny, F.~Bezombes, A.~Goodwin, M.~{De Juan Ovelar}, J.~H. Knapen, and S.~A. Wich.
+\newblock Topological quantum criticality and symmetry breaking in weyl semimetals.
+\newblock \emph{International Journal of Remote Sensing}, 38\penalty0 (8-10):\penalty0 2623--2638, 2017.
+
+\bibitem[Loreau et~al.(2014)Loreau, Vranckx, Desouter-Lecomte, Vaeck, and Dalgarno]{loreau2014kkw4}
+J.~Loreau, S.~Vranckx, M.~Desouter-Lecomte, N.~Vaeck, and A.~Dalgarno.
+\newblock Photodissociation and radiative association of {HeH}+ in the metastable triplet state.
+\newblock \emph{Lab Chip}, 14\penalty0 (7):\penalty0 1315--1319, 2014.
+\newblock \doi{10.1039/c3lc51219c}.
+
+\bibitem[M{\"a}kitie et~al.(2003)M{\"a}kitie, Doria, Kooh, Cole, Daneman, and Sochett]{makitie20037wxj}
+O.~M{\"a}kitie, A.~Doria, S.~W. Kooh, W.~G. Cole, A.~Daneman, and E.~Sochett.
+\newblock Early treatment improves growth and biochemical and radiographic outcome in x-linked hypophosphatemic rickets.
+\newblock \emph{The Journal of Clinical Endocrinology \& Metabolism}, 88\penalty0 (8):\penalty0 3591--3597, 2003.
+\newblock \doi{10.1210/jc.2003--
+030036}.
+
+\bibitem[Mickens(2004)]{mickens2004oc4c}
+Ronald~E Mickens.
+\newblock \emph{Mathematical Methods for the Natural and Engineering Sciences}.
+\newblock WORLD SCIENTIFIC, 2004.
+\newblock ISBN 9789812387509.
+\newblock \doi{10.1142/5466}.
+
+\bibitem[Nadeu(2014)]{nadeu2014rfmd}
+Marianna Nadeu.
+\newblock Stress- and speech rate-induced vowel quality variation in catalan and spanish.
+\newblock \emph{Journal of Phonetics}, 46:\penalty0 1--22, 2014.
+\newblock \doi{10.1016/j.wocn.2014.05.003}.
+
+\bibitem[Naemura et~al.(2017)Naemura, Kakehi, Yoshida, Hashida, Koizumi, and Fukushima]{naemura2017wtsp}
+Takeshi Naemura, Yasuaki Kakehi, Shunsuke Yoshida, Tomoko Hashida, Naoya Koizumi, and Shogo Fukushima.
+\newblock Inter-personal displays: Augmenting the physical world where people get together.
+\newblock In \emph{Human-Harmonized Information Technology, Volume 2}, pages 173--196. Springer Japan, 2017.
+\newblock ISBN 9784431565338.
+\newblock \doi{10.1007/978-4-431-56535-2_6}.
+
+\bibitem[Rrkka et~al.(2019)Rrkka, Kourounakis, and Pantelidou]{rrkka20197fcm}
+Eleni~A. Rrkka, Panos~N. Kourounakis, and Maria Pantelidou.
+\newblock Xenobiotic metabolising enzymes: Impact on pathologic conditions, drug interactions and drug.
+\newblock \emph{Current Topics in Medicinal Chemistry}, 19\penalty0 (4):\penalty0 276--291, 2019.
+\newblock \doi{10.2174/1568026619666190129122727}.
+
+\bibitem[Rydberg(1987)]{rydberg1987cwma}
+Roger Rydberg.
+\newblock From the chairman.
+\newblock \emph{Data Base}, 18\penalty0 (2):\penalty0 3, 1987.
+
+\bibitem[Schmerl(2011)]{schmerl2011fzua}
+Sebastian Schmerl.
+\newblock \emph{Ans{\"a}tze zur systematischen Ableitung von Signaturen: Methoden im Entwicklungsprozess einer Signatur}.
+\newblock PhD thesis, Brandenburg University of Technology, 2011.
+
+\bibitem[Sun et~al.(2017)Sun, Han, and Chen]{sun2017e32o}
+Xiucong Sun, Chao Han, and Pei Chen.
+\newblock Instantaneous {GNSS} attitude determination: A monte carlo sampling approach.
+\newblock \emph{Acta Astronautica}, 133:\penalty0 24--29, 2017.
+\newblock \doi{10.1016/j.actaastro.1017.01.006}.
+
+\bibitem[Vita(2026)]{vita2026sof2}
+{\'A}lvaro~de Vita.
+\newblock Rethinking exile: chronicles and geography in the interwar.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, \penalty0 (127), 2026.
+\newblock \doi{10.1590/0102-001034lm/618}.
+
+\bibitem[Wang et~al.(2008)Wang, Chen, Yang, and Tang]{wang2008zxw7}
+Chung-Hao Wang, Shu-Jen Chen, Ling-Yu Yang, and Ren-Bin Tang.
+\newblock Neonatal adrenal hemorrhage presenting as a multiloculate cystic mass.
+\newblock \emph{Journal of the Chinese Medical Association}, 71:\penalty0 481--484, 2008.
+\newblock \doi{10.1016/s1726-4901(08)70153-9}.
+
+\bibitem[Whitney and Huerta(2019)]{whitney2019m5xl}
+Z.~Whitney and N.~Q. Huerta.
+\newblock Constraints on the thermal conductivity from cosmic microwave background anisotropies.
+\newblock \emph{The Journal of Chemical Physics}, 148\penalty0 (9):\penalty0 153111--153118, 2019.
+\newblock \doi{10.1063/1.4801792}.
+
+\bibitem[Whittle(2018)]{whittle2018iekx}
+Bruno Whittle.
+\newblock Correction to: Self-referential propositions.
+\newblock \emph{Synthese}, 196\penalty0 (6):\penalty0 2541--2541, 2018.
+\newblock \doi{10.1007/s11229-01-
+8-1714-y}.
+
+\bibitem[Yang et~al.(2017)Yang, Shao, Chen, and Zhao]{yang2017ydkp}
+Tiantian Yang, Jie Shao, Yongliang Chen, and Yihe Zhao.
+\newblock Parameter estimation of multi component {LFM} signals based on nonlinear mode decomposition and {FrFT}.
+\newblock In \emph{2017 14th IEEE Annual Consumer Communications \& Networking Conference (CCNC)}, pages 992--997. IEEE, 2017.
+\newblock \doi{10.1109/ccnc.2017.7983268}.
+
+\bibitem[Zheng and Tian(2019)]{zheng20196vqv}
+Meijuan Zheng and Zhigang Tian.
+\newblock Liver-mediated adaptive immune tolerance.
+\newblock \emph{Frontiers in Immunology}, 10:\penalty0 2525, 2019.
+\newblock \doi{10.3389/fimmu.2019.02525}.
+
+\end{thebibliography}

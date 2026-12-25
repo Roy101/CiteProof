@@ -1,0 +1,320 @@
+\begin{thebibliography}{53}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Aguilar Cruz} and {{\'A}lvarez Guayara}(2021)]{aguilarcruz2021xlwn}
+Paola~Julie {Aguilar Cruz} and Henry~Alberto {{\'A}lvarez Guayara}.
+\newblock A serious game to learn english: The case of bethe1challenge.
+\newblock \emph{International Journal of Serious Games}, 8\penalty0 (4):\penalty0 65--80, 2021.
+\newblock \doi{10.17083/ijsg.v8i4.448}.
+
+\bibitem[Bean(2021)]{bean2021vulx}
+P.~Bean.
+\newblock Exact results for the hubble constant in weyl semimetals.
+\newblock \emph{The European Physical Journal C}, 76\penalty0 (2):\penalty0 450--462, 2021.
+\newblock \doi{10.1140/epjc/s10052-021-4710-x}.
+
+\bibitem[Bertrand et~al.(2015)Bertrand, Doclo, Gannot, Ono, and van Waterschoot]{bertrand2015x3cl}
+Alexander Bertrand, Simon Doclo, Sharon Gannot, Nobutaka Ono, and Toon van Waterschoot.
+\newblock Special issue on wireless acoustic sensor networks and ad hoc microphone arrays.
+\newblock \emph{Signal Processing}, 107:\penalty0 1--3, 2015.
+\newblock \doi{10.1016/j.sigpro.2014.10.001}.
+
+\bibitem[Birmpas et~al.(2021)Birmpas, Gan, Hollender, Marmolejo-Coss{\'\i}o, Rajgopal, and Voudouris]{birmpas2021tykq}
+Georgios Birmpas, Jiarui Gan, Alexandros Hollender, Francisco~J. Marmolejo-Coss{\'\i}o, Ninad Rajgopal, and Alexandros~A. Voudouris.
+\newblock Optimally deceiving a learning leader in stackelberg games.
+\newblock \emph{Journal of Artificial Intelligence Research}, 72:\penalty0 507--531, 2021.
+\newblock \doi{10.1613/jair.1.12542}.
+
+\bibitem[Carr and Simpson(2018)]{carr2018h6ee}
+Elliot~J. Carr and Matthew~J. Simpson.
+\newblock Rapid calculation of maximum particle lifetime for diffusion in complex geometries.
+\newblock \emph{The Journal of Chemical Physics}, 148\penalty0 (9):\penalty0 094113, 2018.
+\newblock \doi{10.1063/1-
+.5019180}.
+
+\bibitem[Chandra et~al.(2017)Chandra, Singh, Rannot, Yadav, Bhatt, Tickoo, Ghosal, Kothari, Gaur, Goyal, et~al.]{chandra2017ibcb}
+P.~Chandra, K.K. Singh, R.C. Rannot, K.K. Yadav, H.~Bhatt, A.K. Tickoo, B.~Ghosal, M.~Kothari, K.K. Gaur, A.~Goyal, et~al.
+\newblock Multiwavelength study of {VHE} emission from markarian 501 using {TACTIC} observations during april{\textendash}may, 2012.
+\newblock \emph{New Astronomy}, 54:\penalty0 42--51, 2017.
+\newblock \doi{10.1016/j.newast.2017.01.004}.
+
+\bibitem[Chang et~al.(2012)Chang, Zhang, and Liu]{chang2012ndyt}
+Shwu-Shin Chang, Zhenyu Zhang, and Yi~Liu.
+\newblock {RNA} interference pathways in fungi: Mechanisms and functions.
+\newblock \emph{Annual Review of Microbiology}, 66:\penalty0 305--323, 2012.
+\newblock \doi{10.1146/annurev-micro-092611-150138}.
+
+\bibitem[Chen et~al.(2022)Chen, Zhou, Chen, and Zou]{chen2022s7pm}
+Ziyi Chen, Yi~Zhou, Rong-Rong Chen, and Shaofeng Zou.
+\newblock Open problem: Black-box reductions and adaptive gradient methods for nonconvex optimization.
+\newblock In \emph{International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA}, pages 3794--3834, 2022.
+
+\bibitem[Dahl and Maharshak(2009)]{dahl2009jkqb}
+Veronica Dahl and Erez Maharshak.
+\newblock {DNA} replication as a model for computational linguistics.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 346--355. Springer Berlin Heidelberg, 2009.
+\newblock ISBN 9783642022630.
+\newblock \doi{10.1007/978-3-642-02611-9_80}.
+
+\bibitem[Dubin et~al.(2012)Dubin, Martz, Eisenstatt, Fox, Logar, and Kolls]{dubin2012vptu}
+Patricia~J. Dubin, Ashley Martz, Jessica~R. Eisenstatt, Michael~D. Fox, Alison Logar, and Jay~K. Kolls.
+\newblock Interleukin-23-mediated inflammation in pseudomonas aeruginosa pulmonary infection.
+\newblock \emph{Infection and Immunity}, 80:\penalty0 398--409, 2012.
+\newblock \doi{10.1128/iai.05821-11}.
+
+\bibitem[Ergen et~al.(2009)Ergen, {Di Marco}, and Fischione]{ergen2009knnz}
+Sinem~Coleri Ergen, Piergiuseppe {Di Marco}, and Carlo Fischione.
+\newblock {MAC} protocol engine for sensor networks.
+\newblock In \emph{GLOBECOM 2009 - 2009 IEEE Global Telecommunications Conference}, pages 1--8. IEEE, 2009.
+\newblock \doi{10.1109/glocom.2009.5426066}.
+
+\bibitem[Ferro(2013)]{ferro2013a4y2}
+Luciano Ferro.
+\newblock \emph{Aplica{\c{c}}{\~a}o da rede neural {MLP} (Multilayer Perceptron) em ind{\'u}stria de pisos e revestimentos do P{\'o}lo Cer{\^a}mico de Santa Gertrudes - {SP}}.
+\newblock PhD thesis, Sao Paulo State University, Brazil, 2013.
+
+\bibitem[Fuller and Westbrook(2009)]{fuller2009w5pk}
+Y.~Fuller and O.~Westbrook.
+\newblock Revisiting program synthesis for adaptive entity resolution.
+\newblock In \emph{GLOBECOM 2009 - 2009 IEEE Global Telecommunications Conference}, pages 2--14. IEEE, 2009.
+
+\bibitem[Galluccio et~al.(2008)Galluccio, Leonardi, Morabito, and Palazzo]{galluccio2008owou}
+Laura Galluccio, Alessandro Leonardi, Giacomo Morabito, and Sergio Palazzo.
+\newblock Timely and energy-efficient communications in rural infostation systems.
+\newblock \emph{IEEE Wireless Communications}, 15\penalty0 (3):\penalty0 48--53, 2008.
+\newblock \doi{10.1103/physrevapplied.6.054017}.
+
+\bibitem[Gao et~al.(2019)Gao, Zhao, Li, and Tong]{gao2019do5h}
+Qinquan Gao, Yan Zhao, Gen Li, and Tong Tong.
+\newblock Image super-resolution using knowledge distillation.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 527--541. Springer International Publishing, 2019.
+\newblock ISBN 9783030208899.
+\newblock \doi{10.1007/978-3-030-20890-5_34}.
+
+\bibitem[Ghosal(2012)]{ghosal2012az3o}
+Sandip Ghosal.
+\newblock Capstan friction model for {DNA} ejection from bacteriophages.
+\newblock \emph{Physical Review Letters}, 109\penalty0 (24):\penalty0 248105, 2012.
+\newblock \doi{10.1103/physrevlett.109-
+.248105}.
+
+\bibitem[Hillman et~al.(2003)Hillman, Supyani, Kondo, and Suzuki]{hillman2003nqmh}
+Bradley~I. Hillman, S.~Supyani, Hideki Kondo, and Nobuhiro Suzuki.
+\newblock A reovirus of the fungus cryphonectria parasitica that is infectious as particles and related to the coltivirus genus of animal pathogens.
+\newblock \emph{Journal of Virology}, 78\penalty0 (2):\penalty0 892--898, 2003.
+\newblock \doi{10.1128/jvi.78.2.892-898.2004}.
+
+\bibitem[Hoang et~al.(2019)Hoang, {Khanh Dam}, Kamei, Lo, and Ubayashi]{hoang2019wuwo}
+Thong Hoang, Hoa {Khanh Dam}, Yasutaka Kamei, David Lo, and Naoyasu Ubayashi.
+\newblock {DeepJIT}: An end-to-end deep learning framework for just-in-time defect prediction.
+\newblock In \emph{2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)}, pages 34--45. IEEE, 2019.
+\newblock \doi{10.1109/msr.2019.00016}.
+
+\bibitem[Jung(2008)]{jung2008m3ko}
+Marie-Louise Jung.
+\newblock \emph{From health to e-health: understanding citizens' acceptance of online health care}.
+\newblock PhD thesis, Lule{\r{a}} University of Technology, Sweden, 2008.
+
+\bibitem[Kim et~al.(2012)Kim, Coenen, and Hardiker]{kim2012dpbq}
+Tae~Youn Kim, Amy Coenen, and Nicholas Hardiker.
+\newblock Semantic mappings and locality of nursing diagnostic concepts in {UMLS}.
+\newblock \emph{Journal of Biomedical Informatics}, 45\penalty0 (1):\penalty0 93--100, 2012.
+\newblock \doi{10.1016/j.jbi.2011.09.002}.
+
+\bibitem[Lee et~al.(2009)Lee, Chang, Choudhary, Aalto, Maiti, Bamford, and Liu]{lee20094wyk}
+Heng-Chi Lee, Shwu-Shin Chang, Swati Choudhary, Antti~P. Aalto, Mekhala Maiti, Dennis~H. Bamford, and Yi~Liu.
+\newblock {qiRNA} is a new type of small interfering {RNA} induced by {DNA} damage.
+\newblock \emph{Nature}, 459\penalty0 (7244):\penalty0 274--277, 2009.
+\newblock \doi{10.1038/nature08042}.
+
+\bibitem[Lee et~al.(2017)Lee, Sohn, Jung, Byun, and Lee]{lee2017fcoy}
+Jeong~Ae Lee, Bong~Won Sohn, Taehyun Jung, Do-Young Byun, and Jee~Won Lee.
+\newblock Korean {VLBI} network calibrator survey ({KVNCS}). 1. source catalog of {KVN} single-dish flux density measurement in the k and q bands.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 228\penalty0 (2):\penalty0 22, 2017.
+\newblock \doi{10.3847/1538-4365/228/2/22}.
+
+\bibitem[Li and Ming(2024)]{li2024d56k}
+Yixuan Li and Yifei Ming.
+\newblock Understanding retrieval-augmented task adaptation for.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 35719--35743, 2024.
+
+\bibitem[Lima et~al.(2019)Lima, Azevedo, Brzozowska, Cartucho, Dias, Gon{\c{c}}alves, Kinarullathil, Lawless, Lima, Luz, Miraldo, Piazza, Silva, Veiga, and Ventura]{lima20193wo4}
+Pedro~U. Lima, Carlos Azevedo, Emilia Brzozowska, Jo{\~a}o Cartucho, Tiago~J. Dias, Jo{\~a}o Gon{\c{c}}alves, Mithun Kinarullathil, Guilherme Lawless, Oscar Lima, Rute Luz, Pedro Miraldo, Enrico Piazza, Miguel Silva, Tiago Veiga, and Rodrigo Ventura.
+\newblock {SocRob}@home: Integrating {AI} components in a domestic robot system.
+\newblock \emph{KI - K{\"u}nstliche Intelligenz}, 33\penalty0 (4):\penalty0 343--356, 2019.
+\newblock \doi{10.1007/s13218-019-00593-2}.
+
+\bibitem[Liu et~al.(2019)Liu, He, Chanyaswad, Wang, and Mittal]{liu20193fr4}
+Changchang Liu, Xi~He, Thee Chanyaswad, Shiqiang Wang, and Prateek Mittal.
+\newblock Investigating statistical privacy frameworks from the perspective of hypothesis testing.
+\newblock \emph{Proceedings on Privacy Enhancing Technologies}, 2019\penalty0 (3):\penalty0 233--254, 2019.
+\newblock \doi{10.2478/popets-2019-0045}.
+
+\bibitem[Lombardo et~al.(2019)Lombardo, Passanisi, Gasbarro, Tuccari, Ieni, and Salzano]{lombardo2019hd3l}
+Fortunato Lombardo, Stefano Passanisi, Albino Gasbarro, Giovanni Tuccari, Antonio Ieni, and Giuseppina Salzano.
+\newblock Hepatomegaly and type 1 diabetes: a clinical case of mauriac{\textquoteright}s syndrome.
+\newblock \emph{Italian Journal of Pediatrics}, 45:\penalty0 3, 2019.
+\newblock \doi{10.1186/s13052-018-0598-2}.
+
+\bibitem[Mac{\'e} et~al.(2016)Mac{\'e}, Jagannathan, and Pi{\'e}chon]{mace20165ydr}
+Nicolas Mac{\'e}, Anuradha Jagannathan, and Fr{\'e}d{\'e}ric Pi{\'e}chon.
+\newblock Fractal dimensions of wave functions and local spectral measures on the fibonacci chain.
+\newblock \emph{Physical Review B}, 93\penalty0 (20):\penalty0 205153, 2016.
+\newblock \doi{10.1103/physrevb.93.205153}.
+
+\bibitem[M{\"a}kitie et~al.(2003)M{\"a}kitie, Doria, Kooh, Cole, Daneman, and Sochett]{makitie20032gl7}
+O.~M{\"a}kitie, A.~Doria, S.~W. Kooh, W.~G. Cole, A.~Daneman, and E.~Sochett.
+\newblock Early treatment improves growth and biochemical and radiographic outcome in x-linked hypophosphatemic rickets.
+\newblock \emph{The Journal of Clinical Endocrinology \& Metabolism}, 88:\penalty0 3591--3597, 2003.
+\newblock \doi{10.1210/jc.2003-030036}.
+
+\bibitem[M{\'e}rida-Casermeiro et~al.(2002)M{\'e}rida-Casermeiro, Mu{\~n}oz-P{\'e}rez, and Garc{\'\i}a-Bernal]{meridacasermeiro2002mktw}
+Enrique M{\'e}rida-Casermeiro, Jos{\'e} Mu{\~n}oz-P{\'e}rez, and M.A. Garc{\'\i}a-Bernal.
+\newblock An associative multivalued recurrent network.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 509--518. Springer Berlin Heidelberg, 2002.
+\newblock ISBN 9783540001317.
+\newblock \doi{10.1007/4-540-36131-6_52}.
+
+\bibitem[Mickens(2004)]{mickens2004dkj4}
+Ronald~E Mickens.
+\newblock \emph{Mathematical Methods for the Natural and Engineering Sciences}.
+\newblock Infix Akademische Verlagsgesellschaft, 2004.
+\newblock ISBN 9789812387509.
+\newblock \doi{10.1142/5466}.
+
+\bibitem[{M{\"u}ller, F. Max}(1864)]{mullerfmax1864ggxf}
+{M{\"u}ller, F. Max}.
+\newblock \emph{Lectures on the science of language, second series}.
+\newblock 1864.
+
+\bibitem[{Nilsen, {\O}ysteinArtemis Alexiadou}(2004)]{nilsenoysteinartemis2004gaak}
+{Nilsen, {\O}ysteinArtemis Alexiadou}.
+\newblock Domains for adverbs.
+\newblock \emph{Lingua}, 114:\penalty0 809, 2004.
+\newblock \doi{10.1016/s0024-3841(03)00052-4}.
+
+\bibitem[Norman et~al.(2020)Norman, Mcneil, Short, and Bradford]{norman20206ct2}
+O.~Norman, X.~Mcneil, X.~G. Short, and X.~M. Bradford.
+\newblock Anomalous gravitational lensing and edge states in ultracold fermi gases.
+\newblock \emph{Nuclear Physics B}, 932\penalty0 (9):\penalty0 541--554, 2020.
+\newblock \doi{10.1016/j.nuclphysb.2020.08.041}.
+
+\bibitem[Ponga and Sun(2018)]{ponga2018uc6i}
+M.~Ponga and D.~Sun.
+\newblock A unified framework for heat and mass transport at the atomic scale, 2018.
+
+\bibitem[Quintero and Banks(2024)]{quintero2024yxwu}
+L.~Quintero and U.~F. Banks.
+\newblock On the the hubble constant of chiral dwarf galaxies.
+\newblock \emph{The Journal of Chemical Physics}, 140\penalty0 (6):\penalty0 53721--53737, 2024.
+
+\bibitem[Ressayre et~al.(2012)Ressayre, Dani, and Ishibashi]{ressayre2012bkfj}
+J.-P. Ressayre, A.~R. Dani, and Hideaki Ishibashi.
+\newblock Gen-oja: Self-referential propositions.
+\newblock \emph{Real-Time Systems}, 53\penalty0 (10):\penalty0 613--636, 2012.
+
+\bibitem[Roh and Lee(2016)]{roh2016eosm}
+Hee-Tae Roh and Jang-Won Lee.
+\newblock Residential demand response scheduling with multiclass appliances in the smart grid.
+\newblock \emph{IEEE Transactions on Smart Grid}, 7\penalty0 (1):\penalty0 94--104, 2016.
+\newblock \doi{10.1109/tsg.2015.2445491}.
+
+\bibitem[Rudin(2019)]{rudin2019dzt5}
+Deniz Rudin.
+\newblock Head-based syntactic identity in sluicing.
+\newblock \emph{Linguistic Inquiry}, 50\penalty0 (2), 2019.
+\newblock \doi{10.1162/ling_a_00308}.
+
+\bibitem[Sahraoui et~al.(2022)Sahraoui, Lucia, {Maria Vegni}, Kerrache, Amadeo, and Korichi]{sahraoui2022lt4h}
+Yesin Sahraoui, Ludovica~De Lucia, Anna {Maria Vegni}, Chaker~Abdelaziz Kerrache, Marica Amadeo, and Ahmed Korichi.
+\newblock {TraceMe}: Real-time contact tracing and early prevention of {COVID}-19 based on online social networks.
+\newblock In \emph{2022 IEEE 19th Annual Consumer Communications \& Networking Conference (CCNC)}, pages 893--896. IEEE, 2022.
+\newblock \doi{10.1109/ccnc49033.2022.9700684}.
+
+\bibitem[Sanchis()]{sanchisnd6zxd}
+E.~Sanchis.
+\newblock Designing new agent-based applications architectures with the {AGP} methodology.
+\newblock In \emph{WET ICE 2003. Proceedings. Twelfth IEEE International Workshops on Enabling Technologies: Infrastructure for Collaborative Enterprises, 2003.}, pages 395--400. IEEE Comput. Soc.
+\newblock \doi{10.1109/enabl.2003.1231443}.
+
+\bibitem[Santhanakumar et~al.(2017)Santhanakumar, Adalarasan, and Rajmohan]{santhanakumar2017s76s}
+M.~Santhanakumar, R.~Adalarasan, and M.~Rajmohan.
+\newblock Analysis on abrasive waterjet cutting of glazed vitreous tiles using taguchi-based {RSM}.
+\newblock \emph{International Journal of Manufacturing Technology and Management}, 31\penalty0 (5):\penalty0 472, 2017.
+\newblock \doi{10.1504/ijmtm.2017.088456}.
+
+\bibitem[Schneider(2024)]{schneider2024v5cd}
+Howard Schneider.
+\newblock Simulation of non-primate intelligence vs human intelligence vs superhuman {AGI} vs alien-like {AGI}.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 155--164. Springer Nature Switzerland, 2024.
+\newblock ISBN 9783031655715.
+\newblock \doi{10.1007/978-3-031-65572-2_17}.
+
+\bibitem[{Schwarzschild, RogerMichael ErlewineYasutada Sudo}(2010)]{schwarzschildrogermi2010wzii}
+{Schwarzschild, RogerMichael ErlewineYasutada Sudo}.
+\newblock \emph{{MIT} workshop on comparatives}.
+\newblock 2010.
+
+\bibitem[Serre and Perkins(2015)]{serre2015otf5}
+Jean-Pierre Serre and Chris Perkins.
+\newblock Social and political dimensions of the {OpenStreetMap} project: Towards a critical geographical research agenda.
+\newblock In \emph{Mathematics and Visualization}, pages 143--166. Springer International Publishing, 2015.
+\newblock ISBN 9783319142791.
+\newblock \doi{10.1007/978-3-319-14280-7_8}.
+
+\bibitem[Singer and Araujo(2026)]{singer2026pjsx}
+Andr{\'e} Singer and Cicero Araujo.
+\newblock {OS} {ENIGMAS} {DE} {LULA} 3.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, \penalty0 (128), 2026.
+\newblock \doi{10.1590/0102-128031as/128}.
+
+\bibitem[Spaanenburg(1985)]{spaanenburg1985kedf}
+L.~Spaanenburg.
+\newblock Editorial.
+\newblock \emph{Integration}, 3\penalty0 (3):\penalty0 159, 1985.
+\newblock \doi{10.6028/nist.ir.5812v2}.
+
+\bibitem[Szavits-Nossan et~al.(2014)Szavits-Nossan, Eden, Morris, MacPhee, Evans, and Allen]{szavitsnossan2014rtqy}
+Juraj Szavits-Nossan, Kym Eden, Ryan~J. Morris, Cait~E. MacPhee, Martin~R. Evans, and Rosalind~J. Allen.
+\newblock Inherent variability in the kinetics of autocatalytic protein self-assembly.
+\newblock \emph{Physical Review Letters}, 113\penalty0 (9):\penalty0 098101, 2014.
+\newblock \doi{10.1103/physrevlett.113.098101}.
+
+\bibitem[Urayama et~al.(2014)]{urayama2014se4f}
+S~Urayama et~al.
+\newblock Rapid detection of magnaporthe oryzae chrysovirus 1-a from fungal colonies on agar plates and lesions of rice blast.
+\newblock \emph{Journal of General Plant Pathology}, 81:\penalty0 97--102, 2014.
+\newblock \doi{10.1007/s10327-014-0567-6}.
+
+\bibitem[Vaucher et~al.(2017)Vaucher, Mokshin, Wiese, and Loos]{vaucher20173q54}
+Alain~C. Vaucher, A~V Mokshin, Kay~Joerg Wiese, and Pierre-Fran{\c{c}}ois Loos.
+\newblock Korean {VLBI} network calibrator survey ({KVNCS}). 1. source catalog of {KVN} single-dish flux density measurement in fullerenes.
+\newblock \emph{Algebraic Geometry}, pages 132--146, 2017.
+
+\bibitem[Vinks(2017)]{vinks2017aytw}
+AA~Vinks.
+\newblock Precision medicine{\textemdash}nobody is average.
+\newblock \emph{Clinical Pharmacology \& Therapeutics}, 101:\penalty0 304--307, 2017.
+\newblock \doi{10.1002/cpt.600}.
+
+\bibitem[Wyner(1979)]{wyner1979s6dz}
+A.~Wyner.
+\newblock An analog scrambling scheme which does not expand bandwidth, part {II}: Continuous time.
+\newblock \emph{IEEE Transactions on Information Theory}, 25\penalty0 (4):\penalty0 415--425, 1979.
+\newblock \doi{10.1109/tit.1979.1056072}.
+
+\bibitem[Yang et~al.(2015)]{yang2015chxl}
+Mou Yang et~al.
+\newblock Valley detection using a graphene gradual pn junction with spin{\textendash}orbit coupling: An analytical conductance calculation.
+\newblock \emph{Acta Astronautica}, 379\penalty0 (30-31):\penalty0 1732--1736, 2015.
+\newblock \doi{10.1016/j.physleta.2015.04.043}.
+
+\bibitem[Zha et~al.(2016)Zha, Chen, and Wang]{zha20167zvd}
+Dace Zha, Changpeng Chen, and Manman Wang.
+\newblock Effect of {SW} defect on structural and transport properties of silicene nanoribbons, 2016.
+
+\end{thebibliography}

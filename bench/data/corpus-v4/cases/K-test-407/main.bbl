@@ -1,0 +1,98 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alon et~al.(2020)Alon, Sadaka, Levy, and Yahav]{alon2020euv2}
+U.~Alon, R.~Sadaka, O.~Levy, and E.~Yahav.
+\newblock Structural language models of code.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event}, pages 245--256, 2020.
+
+\bibitem[Bell et~al.(2012)Bell, Phillips, Paquette, Offenbacher, and Wilder]{bell2012ye2j}
+K.~P. Bell, C.~Phillips, D.~W. Paquette, S.~Offenbacher, and R.~S. Wilder.
+\newblock Dental hygienists' knowledge and opinions of oral-systemic connections: implications for education.
+\newblock \emph{Journal of dental education}, 76\penalty0 (6):\penalty0 682--694, 2012.
+
+\bibitem[Bertsimas and McCord(2018)]{bertsimas2018yi2u}
+D.~Bertsimas and C.~McCord.
+\newblock Optimization over continuous and multi-dimensional decisions with observational data.
+\newblock In \emph{Advances in Neural Information Processing Systems 31: Annual Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8, 2018, Montr{\'e}al, Canada}, pages 2966--2974, 2018.
+
+\bibitem[Branco and Karnopp(2026)]{branco2026mvhx}
+B.~d.~S. Branco and L.~B. Karnopp.
+\newblock A cultura como consumo no {\^a}mbito da libras e da forma{\c{c}}{\~a}o docente.
+\newblock \emph{Educar em Revista}, 42, 2026.
+\newblock \doi{10.1590/1984-0411.98171}.
+
+\bibitem[Caragiannis et~al.(2016)Caragiannis, Procaccia, and Shah]{caragiannis2016l2yu}
+I.~Caragiannis, A.~D. Procaccia, and N.~Shah.
+\newblock Truthful univariate estimators.
+\newblock In \emph{Proceedings of the 33nd International Conference on Machine Learning, ICML 2016, New York City, NY, USA, June 19-24, 2016}, pages 127--135, 2016.
+
+\bibitem[Dean(2004)]{dean20043zye}
+T.~Dean.
+\newblock Gender and insult in an italian city: Bologna in the later middle ages.
+\newblock \emph{Social History}, 29\penalty0 (2):\penalty0 217--231, 2004.
+\newblock \doi{10.1080/0307102042000207868}.
+
+\bibitem[Harris et~al.(1998)Harris, Ohwada, and Lammertsma]{harris19983dfr}
+N.~J. Harris, T.~Ohwada, and K.~Lammertsma.
+\newblock Protonation enthalpies in fluorosulfonic acid usingab initio self-consistent reaction field theory.
+\newblock \emph{Journal of Computational Chemistry}, 19\penalty0 (2):\penalty0 250--257, 1998.
+\newblock \doi{10.1002/(sici)1096-987x(19980130)19:2<250::aid-jcc18>3.0.co;2-l}.
+
+\bibitem[Jenne and Kubes(2013)]{jenne2013ecaq}
+C.~N. Jenne and P.~Kubes.
+\newblock Immune surveillance by the liver.
+\newblock \emph{Nature Immunology}, 14\penalty0 (10):\penalty0 996--1006, 2013.
+\newblock \doi{10.1038/ni.2691}.
+
+\bibitem[Kasahara and Takada(2021)]{kasahara2021na2u}
+S.~Kasahara and K.~Takada.
+\newblock Stealth updates of visual information by leveraging change blindness and computational visual morphing.
+\newblock \emph{ACM Trans. Appl. Percept.}, 18\penalty0 (4):\penalty0 1--17, 2021.
+\newblock \doi{10.1145/3486581}.
+
+\bibitem[Kitagawa(2019)]{kitagawa2019f4je}
+C.~Kitagawa.
+\newblock The pro-head analysis of the japanese internally-headed relative clause.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.857}.
+
+\bibitem[la~Tour et~al.(2024)la~Tour, Henzinger, and Saulpic]{latour20245sm7}
+M.~D. la~Tour, M.~Henzinger, and D.~Saulpic.
+\newblock Making old things new: A unified algorithm for differentially private clustering.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 12046--12086, 2024.
+
+\bibitem[Luksan(1982)]{luksan1982udzf}
+L.~Luksan.
+\newblock Quasi-newton methods without projections for unconstrained minimization.
+\newblock \emph{Kybernetika}, 18\penalty0 (4):\penalty0 290--306, 1982.
+
+\bibitem[Peters et~al.(2008)Peters, Poulter, Warner, Beckett, Burch, and Bulpitt]{peters2008ws3r}
+R.~Peters, R.~Poulter, J.~Warner, N.~Beckett, L.~Burch, and C.~Bulpitt.
+\newblock Smoking, dementia and cognitive decline in the elderly, a systematic review.
+\newblock \emph{BMC Geriatrics}, 8\penalty0 (1):\penalty0 36, 2008.
+\newblock \doi{10.1186/1471-2318-8-36}.
+
+\bibitem[Villa-Garc{\'\i}a(2019{\natexlab{a}})]{villagarcia2019qufu}
+J.~Villa-Garc{\'\i}a.
+\newblock Recomplementation in english and spanish: Delineating the cp space.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019{\natexlab{a}}.
+\newblock \doi{10.5334/gjgl.845}.
+
+\bibitem[Villa-Garc{\'\i}a(2019{\natexlab{b}})]{villagarcia2019znzg}
+J.~Villa-Garc{\'\i}a.
+\newblock Recomplementation in english and spanish: Delineating the cp space.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019{\natexlab{b}}.
+\newblock \doi{10.5334/gjgl.845}.
+
+\bibitem[Villalonga et~al.(2016)Villalonga, Pomares, and Banos]{villalonga2016okss}
+C.~Villalonga, H.~Pomares, and O.~Banos.
+\newblock Analysis of the innovation outputs in mhealth for patient monitoring.
+\newblock In \emph{2016 15th International Conference on Ubiquitous Computing and Communications and 2016 International Symposium on Cyberspace and Security (IUCC-CSS)}, pages 124--131. IEEE, 2016.
+\newblock \doi{10.1109/iucc-css.2016.025}.
+
+\end{thebibliography}

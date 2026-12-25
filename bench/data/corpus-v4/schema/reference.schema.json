@@ -1,0 +1,574 @@
+{
+ "$defs": {
+  "ExpectedDiff": {
+   "additionalProperties": false,
+   "properties": {
+    "corruption": {
+     "minLength": 1,
+     "title": "Corruption",
+     "type": "string"
+    },
+    "expected": {
+     "enum": [
+      "required",
+      "optional",
+      "none"
+     ],
+     "title": "Expected",
+     "type": "string"
+    },
+    "field": {
+     "minLength": 1,
+     "title": "Field",
+     "type": "string"
+    },
+    "gold_value": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Gold Value"
+    }
+   },
+   "required": [
+    "field",
+    "gold_value",
+    "expected",
+    "corruption"
+   ],
+   "title": "ExpectedDiff",
+   "type": "object"
+  },
+  "GoldAuthor": {
+   "additionalProperties": false,
+   "description": "Family name plus initials, in order.",
+   "properties": {
+    "family": {
+     "minLength": 1,
+     "title": "Family",
+     "type": "string"
+    },
+    "initials": {
+     "default": "",
+     "title": "Initials",
+     "type": "string"
+    },
+    "literal": {
+     "default": false,
+     "title": "Literal",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "family"
+   ],
+   "title": "GoldAuthor",
+   "type": "object"
+  },
+  "GoldFields": {
+   "additionalProperties": false,
+   "properties": {
+    "authors": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/GoldAuthor"
+     },
+     "title": "Authors",
+     "type": "array"
+    },
+    "authors_truncated": {
+     "default": false,
+     "title": "Authors Truncated",
+     "type": "boolean"
+    },
+    "container": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Container"
+    },
+    "doi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Doi"
+    },
+    "entry_type": {
+     "minLength": 1,
+     "title": "Entry Type",
+     "type": "string"
+    },
+    "issue": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Issue"
+    },
+    "pages": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pages"
+    },
+    "title": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Title"
+    },
+    "volume": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Volume"
+    },
+    "year": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Year"
+    }
+   },
+   "required": [
+    "entry_type"
+   ],
+   "title": "GoldFields",
+   "type": "object"
+  },
+  "GoldWork": {
+   "additionalProperties": false,
+   "description": "The cited work as a set of equivalent identifiers.",
+   "properties": {
+    "arxiv": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Arxiv"
+    },
+    "dblp": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dblp"
+    },
+    "doi": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Doi"
+    },
+    "isbn": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Isbn"
+    },
+    "openalex": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Openalex"
+    },
+    "pmid": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pmid"
+    }
+   },
+   "title": "GoldWork",
+   "type": "object"
+  },
+  "Provenance": {
+   "additionalProperties": false,
+   "description": "Where the gold comes from.",
+   "properties": {
+    "adjudication": {
+     "minLength": 1,
+     "title": "Adjudication",
+     "type": "string"
+    },
+    "annotators": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Annotators",
+     "type": "array"
+    },
+    "double_check_sample": {
+     "default": false,
+     "title": "Double Check Sample",
+     "type": "boolean"
+    },
+    "generator": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "generator_id@MAJOR.MINOR",
+     "title": "Generator"
+    },
+    "licence": {
+     "minLength": 1,
+     "title": "Licence",
+     "type": "string"
+    },
+    "registry": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "registry whose record supplies gold_fields",
+     "title": "Registry"
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Seed"
+    },
+    "source": {
+     "description": "structured source id (SOURCES.toml) or 'generator'",
+     "minLength": 1,
+     "title": "Source",
+     "type": "string"
+    },
+    "source_record": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Source Record"
+    },
+    "verifying_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Verifying Url"
+    }
+   },
+   "required": [
+    "source",
+    "licence",
+    "adjudication"
+   ],
+   "title": "Provenance",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "acceptable_verdicts": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Acceptable Verdicts",
+   "type": "array"
+  },
+  "case_id": {
+   "minLength": 1,
+   "title": "Case Id",
+   "type": "string"
+  },
+  "corruptions": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Corruptions",
+   "type": "array"
+  },
+  "describes_real_work": {
+   "default": true,
+   "title": "Describes Real Work",
+   "type": "boolean"
+  },
+  "detectable_by_design": {
+   "anyOf": [
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Detectable By Design"
+  },
+  "doi_present": {
+   "title": "Doi Present",
+   "type": "boolean"
+  },
+  "domain": {
+   "minLength": 1,
+   "title": "Domain",
+   "type": "string"
+  },
+  "expected_diffs": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/ExpectedDiff"
+   },
+   "title": "Expected Diffs",
+   "type": "array"
+  },
+  "expected_rule_ids": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Expected Rule Ids",
+   "type": "array"
+  },
+  "generator_type": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Generator Type"
+  },
+  "gold_class": {
+   "enum": [
+    "genuine_clean",
+    "genuine_unindexed",
+    "genuine_correctable",
+    "genuine_identity_error",
+    "genuine_broken_doi",
+    "version_mismatch",
+    "wrong_doi",
+    "identifier_conflict",
+    "hybrid",
+    "fabricated"
+   ],
+   "title": "Gold Class",
+   "type": "string"
+  },
+  "gold_fields": {
+   "$ref": "#/$defs/GoldFields"
+  },
+  "gold_work": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/GoldWork"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "hard_cases": {
+   "default": [],
+   "items": {
+    "type": "string"
+   },
+   "title": "Hard Cases",
+   "type": "array"
+  },
+  "key": {
+   "minLength": 1,
+   "title": "Key",
+   "type": "string"
+  },
+  "logical_key": {
+   "minLength": 1,
+   "title": "Logical Key",
+   "type": "string"
+  },
+  "preferred_verdict": {
+   "title": "Preferred Verdict",
+   "type": "string"
+  },
+  "provenance": {
+   "$ref": "#/$defs/Provenance"
+  },
+  "split": {
+   "enum": [
+    "dev",
+    "validation",
+    "test"
+   ],
+   "title": "Split",
+   "type": "string"
+  },
+  "suite": {
+   "enum": [
+    "G",
+    "F",
+    "C",
+    "W",
+    "H",
+    "D",
+    "E",
+    "S",
+    "K",
+    "X"
+   ],
+   "title": "Suite",
+   "type": "string"
+  },
+  "track": {
+   "default": "bib",
+   "enum": [
+    "bib",
+    "bbl",
+    "pdf",
+    "tex"
+   ],
+   "title": "Track",
+   "type": "string"
+  },
+  "unsafe_verdicts": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Unsafe Verdicts",
+   "type": "array"
+  },
+  "work_anchor": {
+   "description": "canonical id that fixes the split",
+   "minLength": 1,
+   "title": "Work Anchor",
+   "type": "string"
+  },
+  "work_kind": {
+   "minLength": 1,
+   "title": "Work Kind",
+   "type": "string"
+  }
+ },
+ "required": [
+  "case_id",
+  "key",
+  "logical_key",
+  "suite",
+  "split",
+  "domain",
+  "work_kind",
+  "gold_class",
+  "gold_work",
+  "gold_fields",
+  "acceptable_verdicts",
+  "preferred_verdict",
+  "unsafe_verdicts",
+  "doi_present",
+  "work_anchor",
+  "provenance"
+ ],
+ "title": "GoldReference",
+ "type": "object"
+}

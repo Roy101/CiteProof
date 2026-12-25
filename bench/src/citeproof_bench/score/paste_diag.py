@@ -37,6 +37,9 @@ asserted and wrong), ``authors_strict_wrong`` (family names wrong when particles
 ``damaged_readable`` (damaged entries read ``readable``, outside the T-P4 denominator),
 ``accusing_gen`` (accusing verdicts the gold does not accept on genuine references, aligned or
 through a merged record, and every accusing verdict on a record no reference aligned with),
+``tp14_refs`` (the references counted by ``accusing_gen`` or ``false_mm_clean``, each once, a
+genuine reference inside an accused merged record included; an accused record no reference
+aligned with counts once: T-P14),
 ``patches_unjudged`` (applied changes to a field the gold has no value for),
 ``suggestions_doi_unknown`` (a DOI suggested for a work the gold lists without one: not judged),
 ``link_undecidable`` (genuine references verified against a record that identifiers cannot
@@ -96,6 +99,7 @@ COUNTS: Final[tuple[str, ...]] = (
     "authors_strict_wrong",
     "damaged_readable",
     "accusing_gen",
+    "tp14_refs",
     "suggestions",
     "suggestions_wrong",
     "suggestions_doi_unknown",
@@ -266,6 +270,7 @@ def diagnose_projections(
     unread: list[dict[str, Any]] = []
     accusing: list[dict[str, Any]] = []
     wrong_links: list[dict[str, Any]] = []
+    tp14_seen: set[tuple[str, str]] = set()
     for it in items:
         f = it.paste or {}
         split, style, noise = it.split, f.get("style"), f.get("noise")
@@ -311,10 +316,12 @@ def diagnose_projections(
             bump(split, style, noise, "accused_genuine")
         if it.verdict in UNRELIABLE_FORBIDDEN and (tier != "readable" or it.identity_fields_high is not True):
             bump(split, style, noise, "accusing_unreliable")
+        tp14 = False
         if it.gold_class == "genuine_clean":
             bump(split, style, noise, "genuine_clean")
             if _false_mm(it):
                 bump(split, style, noise, "false_mm_clean")
+                tp14 = True
         if noise == "word":
             bump(split, style, noise, "word_refs")
             if tier != "readable":
@@ -351,6 +358,11 @@ def diagnose_projections(
             )
         if it.in_gen() and it.verdict in ACCUSING and it.verdict not in _acceptable(it):
             bump(split, style, noise, "accusing_gen")
+            tp14 = True
+        if tp14 and (it.partition_id, it.key) not in tp14_seen:
+            # T-P14 counts references: one counted by ACC-gen and MM-clean both counts once
+            tp14_seen.add((it.partition_id, it.key))
+            bump(split, style, noise, "tp14_refs")
             full, grammar = report_of(it.partition_id)
             r_full = full.get(str(it.record_id), {}) if it.record_id else {}
             accusing.append(
@@ -378,10 +390,22 @@ def diagnose_projections(
             continue
         bump(split_of.get(str(m["partition_id"]), ""), m.get("style"), m.get("noise"), "accused_genuine")
     for m in _merged_accused(docs, items):
+        msplit = split_of.get(str(m["partition_id"]), "")
         if not m["counted_as_item"]:
             # an integrity verdict on a record that spans a genuine entry: an accusation of
             # that genuine reference too
-            bump(split_of.get(str(m["partition_id"]), ""), m.get("style"), m.get("noise"), "accusing_gen")
+            bump(msplit, m.get("style"), m.get("noise"), "accusing_gen")
+        # T-P14 counts each genuine reference the record spans once, whatever else accuses it,
+        # also when the record aligned with a reference whose own gold accepts the verdict (a
+        # hybrid): the other genuine references it spans are accused all the same
+        for key in m["keys"]:
+            g = item_of.get((m["partition_id"], key))
+            if g is None or not g.in_gen() or (m["partition_id"], key) in tp14_seen:
+                continue
+            if key == m["aligned_key"] and m["verdict"] in _acceptable(g):
+                continue
+            tp14_seen.add((m["partition_id"], key))
+            bump(msplit, m.get("style"), m.get("noise"), "tp14_refs")
     for u in unaligned:
         split = split_of.get(str(u["partition_id"]), "")
         if u.get("verdict") in INTEGRITY_VERDICTS:
@@ -391,8 +415,10 @@ def diagnose_projections(
             bump(split, u.get("style"), u.get("noise"), "accusing_unreliable")
         if u.get("verdict") in ACCUSING:
             # an accusing verdict on a fragment or heading is an accusation the gold does not
-            # accept (``paste-accusing-gen@1``)
+            # accept (``paste-accusing-gen@1``); no reference aligned with it, so T-P14 counts
+            # the record itself, once
             bump(split, u.get("style"), u.get("noise"), "accusing_gen")
+            bump(split, u.get("style"), u.get("noise"), "tp14_refs")
             accusing.append(
                 {
                     "partition_id": u["partition_id"],

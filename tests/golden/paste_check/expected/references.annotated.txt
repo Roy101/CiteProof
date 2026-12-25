@@ -1,10 +1,10 @@
 CiteProof reference list check
-Run result 751f07dd66a8e48febf3d18ce26e84814497a98e7b566cbb07a60258cdca0ce3, as of 2026-12-12.
+Run result cddd97e0a18a62f0a87d9c059e1248deb36b02c5628cbb5296b81db41e715329, as of 2026-12-12.
 Results come from registry records; a reference marked 'Review' was changed and should be looked at.
 
 List: refs.txt
 Read as APA (detected).
-7 references: 6 checked, 1 not checked (could not be read); 2 references changed in the corrected list, and 2 with differences to compare by hand.
+7 references: 6 checked, 1 not checked (could not be read); 1 reference changed in the corrected list, and 3 with differences to compare by hand.
 Changed references keep your text: only the changed details are written in, and the formatting is not changed. Every other reference is your text exactly as given.
 
 1. Albrecht, K., & Moreno, P. (2019). Sediment transport in braided river channels. Journal of Fluvial Dynamics, 12(3), 145–167. https://doi.org/10.9999/jfd.2019.0145
@@ -15,9 +15,8 @@ Changed references keep your text: only the changed details are written in, and 
 
 2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/jfd.2019.0145
    Result: Identifier points elsewhere [ID_POINTS_ELSEWHERE]
-   The DOI 10.9999/jfd.2019.0145 belongs to another work. The work that matches its title, authors and year probably has the DOI 10.9999/mel.2020.0201; it is used in the corrected list for you to check.
-   Review: DOI: 10.9999/jfd.2019.0145 -> 10.9999/mel.2020.0201 (Check this: the DOI in your text belongs to another work; this DOI belongs to the work that matches the title, authors and year.)
-   Corrected: 2. Brennan, L. T., Ochoa, R., & Sato, H. (2020). Thermal tolerance of intertidal limpets under repeated heat waves. Marine Ecology Letters, 8(2), 201–219. https://doi.org/10.9999/mel.2020.0201
+   The DOI 10.9999/jfd.2019.0145 belongs to another work. The work that matches its title and authors has the DOI 10.9999/mel.2020.0201, but the reference may combine two works, so its DOI is not changed: compare by hand.
+   Not changed: DOI: 10.9999/jfd.2019.0145 -> 10.9999/mel.2020.0201 (The DOI in your text belongs to another work, whose title or authors differ from your reference. This DOI belongs to the work that matches the title and authors, but the reference may combine two works, so it is not written in. Compare by hand.)
    CP-DUP-009 (warning): '2.' shares an identifier with 1. but their titles and authors differ; one identifier is probably wrong.
    CP-INT-002 (error): The identifier of '2.' resolves to a different work; best match by metadata: '10.9999/mel.2020.0201'.
    Evidence: https://doi.org/10.9999/mel.2020.0201

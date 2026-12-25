@@ -266,8 +266,10 @@ def _scope_request(client: str, header: str | None) -> Any:
 def test_the_visitor_address_is_trusted_only_from_the_proxy() -> None:
     from_proxy = visitor_address(_scope_request("127.0.0.1", "203.0.113.7"))
     assert from_proxy is not None and "203.0.113.7" not in from_proxy
-    # the Docker bridge in front of the container is a private address too
-    assert visitor_address(_scope_request("172.17.0.1", "203.0.113.7")) == from_proxy
+    # the Docker bridge gateway in front of the container only when named (--trusted-proxy)
+    assert visitor_address(_scope_request("172.17.0.1", "203.0.113.7"), ("172.17.0.1",)) == from_proxy
+    assert visitor_address(_scope_request("172.17.0.1", "203.0.113.7")) is None
+    assert visitor_address(_scope_request("172.17.0.5", "203.0.113.7"), ("172.17.0.1",)) is None
     assert visitor_address(_scope_request("127.0.0.1", "198.51.100.1")) != from_proxy
     assert visitor_address(_scope_request("8.8.8.8", "203.0.113.7")) is None  # not the proxy
     assert visitor_address(_scope_request("127.0.0.1", None)) is None

@@ -1,0 +1,11 @@
+Abelló A, Darmont J, Etcheverry L, Golfarelli M, Mazón J‑N, Naumann F, Pedersen T, Rizzi SB, Trujillo J, Vassiliadis P, Vossen G (2013) Fusion cubes: Towards self-service business intelligence. Int J Data Warehous Min 9:66–88.
+Bani-Hani I, Tona O, Carlsson S (2018) From an information consumer to an information author: a new approach to business intelligence. J Organ Comput Electron Commer 28:157–171. https://doi.org/10.1080/10919392.2018.1444358
+Chaudhuri S, Dayal U, Narasayya V (2011) An overview of business intelligence technology. Commun ACM 54:88–98.
+Kari M, Weber F, Schütte R (2019) Datengetriebene Entscheidungsfindung aus strategischer und operativer Perspektive im Handel. HMD 56:914–931.
+Lennerholt C, van Laere J, Söderström E (2021) User-related challenges of self-service business intelligence. Inf Syst Manag 38:309–323.
+Lennerholt C, van Laere J, Söderström E (2022) Success factors for managing the SSBI challenges of the AQUIRE framework. J Decis Syst. https://doi.org/10.1080/12460125.2022.2057006
+Parker L (2014) Qualitative perspectives: Through a methodological lens. Qual Res Account Manag 11:13–28.
+Qu SQ, Dumay J (2011) The qualitative research interview. Qual Res Account Manag 8:238–264. https://doi.org/10.1108/11766091111162070
+Town P, Thabtah F (2019) Data analytics tools: A user perspective. J Info Knowl Manag 18:1950002. https://doi.org/10.1142/S0219649219500023
+Watson HJ (2009) Tutorial: Business intelligence – past, present, and future. CAIS. https://doi.org/10.17705/1CAIS.02539
+Welch C, Marschan-Piekkari R, Penttinen H, Tahvanainen M (2002) Corporate elites as informants in qualitative international business research. Int Bus Rev 11:611–628. https://doi.org/10.1016/S0969-5931(02)00039-2

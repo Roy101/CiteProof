@@ -64,7 +64,7 @@ def build_overview(view: ReportView, run_href: str) -> Overview:
         total=total,
         title=view.board_title,
         rows=rows,
-        headline=headline(rows, total, view.key_findings, errors, view.unreadable),
+        headline=headline(rows, total, view.key_findings, errors, view.unreadable, view.no_doi),
         action=primary_action(
             rows,
             errors,

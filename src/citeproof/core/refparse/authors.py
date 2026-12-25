@@ -946,6 +946,19 @@ def _terminator(text: str, toks: Sequence[_Tok], stop: int) -> Literal["strong",
     return None
 
 
+def _et_al_then_title(toks: Sequence[_Tok], parse: _ListParse) -> bool:
+    """``refparse.authors.et_al_end@1`` (pasted text only): a list that ends in ``et al``
+    without a full stop, followed by a capitalised word or an opening quotation mark
+    (``Pilla ML, Childers BR, et al Value predictors ...``). ``et al`` closes an author list
+    whatever follows it, so the next word starts the title."""
+    if not parse.truncated or parse.stop < 2 or parse.stop >= len(toks):
+        return False
+    last, nxt = toks[parse.stop - 1], toks[parse.stop]
+    if not (_is_word(last, "al") and _is_word(toks[parse.stop - 2], "et")) or nxt.start <= last.end:
+        return False
+    return nxt.kind == "name" or (nxt.kind == "punct" and nxt.text in _OPEN_QUOTES)
+
+
 _EDITOR_RE: Final = re.compile(
     r"\s*(?:\(\s*(?:[Ee]ds?|[Hh]rsg|[Ee]ditors?)\.?\s*\)|,\s*(?:[Ee]ditors?|[Ee]ds?\.|[Ee]d\.)(?=[\s,.;:]|$))"
 )
@@ -1130,6 +1143,8 @@ def parse_authors(
         if parse is None:
             continue
         term = _terminator(text, toks, parse.stop)
+        if term is None and plain and _et_al_then_title(toks, parse):
+            term = "strong"
         if term is None or (term == "weak" and not allow_weak):
             continue
         candidates.append(

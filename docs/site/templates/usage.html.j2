@@ -11,7 +11,7 @@ visit_country_count, counting, repository, fmt (number formatter).
 {% macro cell(value, label) %}<li>{% if value is none %}<span class="figure-none">not available yet</span>{% else %}<span class="figure">{{ fmt(value) }}</span>{% endif %}<span class="figure-label">{{ label }}</span></li>{% endmacro %}
 {% macro figure(value) %}{% if value is none %}<span class="muted">not available yet</span>{% else %}{{ fmt(value) }}{% endif %}{% endmacro %}
 {% macro by_country(rows, what) %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table>
 <caption class="visually-hidden">{{ what }} by continent and country</caption>
 <thead>
@@ -35,9 +35,12 @@ visit_country_count, counting, repository, fmt (number formatter).
 {% endmacro %}
 {% block content %}
 {% call m.page_head("Usage numbers", "", root, current) %}
-<p class="lead">How much CiteProof is used, as far as it can be counted honestly.
-{% if usage_day %}
-These numbers were read on {{ usage_day }} (UTC){% if server %}, when this release of CiteProof was built; they are read again for the next release{% else %} and are refreshed once a day{% endif %}.
+<p class="lead">How much CiteProof is used: what can be counted, each figure with its source and date.
+{% if server %}
+The numbers of this server come from the server itself, without cookies.
+{% if usage_day %}The GitHub and PyPI figures were read on {{ usage_day }} (UTC), when this release of CiteProof was built; they are read again for the next release.{% else %}No numbers from GitHub or PyPI were read when this release was built.{% endif %}
+{% elif usage_day %}
+These numbers were read on {{ usage_day }} (UTC) and are refreshed once a day.
 {% else %}
 No numbers were read when this copy of the website was built.
 {% endif %}
@@ -54,11 +57,13 @@ No numbers were read when this copy of the website was built.
 {% set shown = [(usage.release_downloads, "Downloads of release files"), (usage.forks, "Forks on GitHub")] %}
 {% endif %}
 {% set shown = shown + [(usage.stars, "Stars on GitHub"), (usage.pypi_last_month, "Downloads from PyPI in the last 30 days")] %}
-{#- the strip of figures only when there is a figure to show; otherwise the sections below say
-"not available yet" line by line -#}
-{% if shown | selectattr(0, "ne", none) | list %}
+{#- the strip of figures only with a figure to show, and never a tile of 0 or of a number not
+read: those stay rows of the tables below. On the server the strip is that of the server's own
+numbers, in "Online use". -#}
+{% set tiles = shown | rejectattr(0, "none") | rejectattr(0, "equalto", 0) | list %}
+{% if tiles and not server %}
 <ul class="figures" aria-label="The numbers at a glance">
-{% for value, label in shown %}
+{% for value, label in tiles %}
 {{ cell(value, label) }}
 {% endfor %}
 </ul>
@@ -66,7 +71,11 @@ No numbers were read when this copy of the website was built.
 
 <section class="section" aria-labelledby="online-use">
 <h2 id="online-use">Online use</h2>
-{% if not counting %}
+{% if server %}
+{#- the server puts its own numbers here when it counts (web/site_files.py); the text between
+the markers is what is true when it does not -#}
+<!--citeproof:usage-online--><p class="notice">This server counts no visits.</p><!--/citeproof:usage-online-->
+{% elif not counting %}
 <p class="notice">This copy of the website counts nothing, so it has no numbers on how the website and the browser edition are used.</p>
 {% else %}
 <ul class="checklist">
@@ -99,7 +108,7 @@ Visits to this website: <span class="muted">not available yet</span>.
 
 <section class="section" aria-labelledby="project">
 <h2 id="project">Open-source project</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table>
 <thead>
 <tr>
@@ -142,7 +151,9 @@ Visits to this website: <span class="muted">not available yet</span>.
 <section class="section" aria-labelledby="sources">
 <h2 id="sources">How the numbers are made</h2>
 <ul>
-{% if counting %}
+{% if server %}
+<li><strong>Online use</strong> is counted by this server itself, when its owner switches counting on: the definitions and the known errors are under <a href="#online-use">Online use</a>, and <a href="privacy.html#counting-on-this-website">the privacy page</a> says what is kept.</li>
+{% elif counting %}
 <li><strong>Online use</strong> comes from <a href="https://www.goatcounter.com/">GoatCounter</a>, an open-source counter that sets no cookies. It counts the same visitor at most once per page, and a visitor's finished checks at most once, within a few hours, so the real numbers can be higher: the figure for online checks counts visitors who finished at least one check. The country comes from GoatCounter, which derives it from the network address and does not keep that address. Only online checks are counted; offline checks and replays contact nothing. <a href="privacy.html#counting-on-this-website">What exactly is sent</a>.</li>
 {% else %}
 <li><strong>Online use</strong> is not counted by this copy of the website.</li>

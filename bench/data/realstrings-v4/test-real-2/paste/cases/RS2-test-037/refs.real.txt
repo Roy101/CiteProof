@@ -1,0 +1,19 @@
+vom Brocke J, Hevner A, Maedche A (2020) Introduction to Design Science Research. In: vom Brocke J, Hevner A, Maedche A (Hrsg) Design Science Research. Cases. Springer, S 1–13.
+Cope R, Remington A (2022) The strengths and abilities of autistic people in the workplace. Autism Adulthood 4(1):22–31.
+Crane L, Adams F, Harper G, Welch J, Pellicano E (2019) ‘Something needs to change’: Mental health experiences of young autistic adults in England. Autism 23(2):477–493.
+Davies J, Heasman B, Livesey A, Walker A, Pellicano E, Remington A (2023) Access to employment: A comparison of autistic, neurodivergent and neurotypical adults’ experiences of hiring processes in the United Kingdom. Autism 27(6):1746–1763. https://doi.org/10.1177/13623613221145377
+Deuchler J, Hepperle D, Wölfel M (2022) Asymmetric Normalization in Social Virtual Reality Studies. 2022 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW), S 51–53.
+Ewert J, Kniepkamp S, Wanka A (2024) Partizipation und soziale Exklusion. In: Kernebeck S, Fischer F (Hrsg) Partizipative Technikentwicklung im Sozial- und Gesundheitswesen: Interdisziplinäre Konzepte und Methoden, 1. Aufl. Hogrefe, S 94–105.
+Finn M, Flower RL, Leong HM, Hedley D (2023) ‘If I’m just me, I doubt I’d get the job’: A qualitative exploration of autistic people’s experiences in job interviews. Autism 27(7):2086–2097. https://doi.org/10.1177/13623613231153480
+Flower RL, Dickens LM, Hedley D (2021) Barriers to Employment: Raters’ Perceptions of Male Autistic and Non-Autistic Candidates During a Simulated Job Interview and the Impact of Diagnostic Disclosure. Autism Adulthood 3(4):300–309.
+Gedikli C, Miraglia M, Connolly S, Bryan M, Watson D (2023) The relationship between unemployment and wellbeing: an updated meta-analysis of longitudinal evidence. Eur J Work Organ Psychol 32(1):128–144. https://doi.org/10.1080/1359432X.2022.2106855
+Jerald J (2015) The VR Book: Human-Centered Design for Virtual Reality, 1. Aufl. Association for Computing Machinery, Morgan & Claypool.
+Lai M‑C, Kassee C, Besney R, Bonato S, Hull L, Mandy W, Szatmari P, Ameis SH (2019) Prevalence of co-occurring mental health diagnoses in the autism population: a systematic review and meta-analysis. Lancet Psychiatry 6(10):819–829. https://doi.org/10.1016/S2215-0366(19)30289-5
+Lever AG, Geurts HM (2016) Psychiatric Co-occurring Symptoms and Disorders in Young, Middle-Aged, and Older Adults with Autism Spectrum Disorder. J Autism Dev Disord 46(6):1916–1930. https://doi.org/10.1007/s10803-016-2722-8
+Mousteri V, Daly M, Delaney L (2018) The scarring effect of unemployment on psychological well-being across Europe. Soc Sci Res 72:146–169. https://doi.org/10.1016/j.ssresearch.2018.01.007
+Sanders EB‑N, Stappers PJ (2008) Co-creation and the new landscapes of design. CoDesign 4(1):5–18.
+Sasson NJ, Morrison KE (2019) First impressions of adults with autism improve with diagnostic disclosure and increased autism knowledge of peers. Autism 23(1):50–59. https://doi.org/10.1177/1362361317729526
+Sasson NJ, Faso DJ, Nugent J, Lovell S, Kennedy DP, Grossman RB (2017) Neurotypical Peers are Less Willing to Interact with Those with Autism based on Thin Slice Judgments. Sci Rep 7(1):40700.
+Steffen JH, Gaskin JE, Meservy TO, Jenkins JL, Wolman I (2019) Framework of Affordances for Virtual Reality and Augmented Reality. J Manag Inf Syst 36(3):683–729. https://doi.org/10.1080/07421222.2019.1628877
+Venable J, Pries-Heje J, Baskerville R (2016) FEDS: a Framework for Evaluation in Design Science Research. Eur J Inf Syst 25(1):77–89. https://doi.org/10.1057/ejis.2014.36
+Zhuang S, Tan DW, Reddrop S, Dean L, Maybery M, Magiati I (2023) Psychosocial factors associated with camouflaging in autistic people and its relationship with mental health and well-being: A mixed methods systematic review. Clin Psychol Rev 105:102335.

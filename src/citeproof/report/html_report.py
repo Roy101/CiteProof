@@ -68,6 +68,7 @@ __all__ = [
     "FINDING_PHRASES",
     "GENERATOR_ID",
     "KEY_FINDINGS",
+    "NOT_CHECKED_WITH_NO_DOI",
     "NOT_CHECKED_WITH_UNREADABLE",
     "NOT_VERIFIED_CODE",
     "REPORT_PRINT_TEMPLATE",
@@ -158,6 +159,11 @@ VERDICT_MEANING: Final[Mapping[Verdict, str]] = {
 #: The meaning of "Not checked" in a run with references of a list that could not be read.
 NOT_CHECKED_WITH_UNREADABLE: Final = (
     "Not looked up: no registry answered, or the reference could not be read."
+)
+#: The same, in a run with references of a list checked by DOI only that have no DOI.
+NOT_CHECKED_WITH_NO_DOI: Final = (
+    "Not looked up: no registry answered, the reference could not be read, or it has no DOI in "
+    "a list checked by DOI only."
 )
 
 SEVERITY_TONE: Final[Mapping[Severity, str]] = {
@@ -744,8 +750,10 @@ class ReportView:
     primary: BoardRow | None = None
     #: The plain-text reference lists of the run (pasted text, .txt, .docx, .odt), in path order.
     reference_lists: tuple[ReferenceList, ...] = ()
-    #: References of those lists that could not be read (so were never looked up).
+    #: References of those lists that could not be read (so were never looked up), and of
+    #: them those of a list checked by DOI only that have no DOI.
     unreadable: int = 0
+    no_doi: int = 0
 
     @property
     def board_title(self) -> str:
@@ -841,8 +849,10 @@ def _count(n: int, word: str, plural: str | None = None) -> str:
     return f"{n} {word if n == 1 else (plural or word + 's')}"
 
 
-def _meaning(verdict: Verdict, unreadable: int) -> str:
+def _meaning(verdict: Verdict, unreadable: int, no_doi: int = 0) -> str:
     """The meaning of ``verdict`` in the legend of a run (module constants)."""
+    if verdict is Verdict.NOT_CHECKED and no_doi:
+        return NOT_CHECKED_WITH_NO_DOI
     if verdict is Verdict.NOT_CHECKED and unreadable:
         return NOT_CHECKED_WITH_UNREADABLE
     return VERDICT_MEANING[verdict]
@@ -930,14 +940,15 @@ def board_rows(
 
 @dataclass(frozen=True, slots=True)
 class Headline:
-    """The board in words. ``key`` is the first sentence (the worst finding); ``tone`` is
-    ``error`` (a reference looks fabricated: a small red marker), ``warning`` (another error
-    leads: a small amber marker), ``calm`` or empty (no marker); the text itself is always
-    ink. ``rest`` says the other figures. ``parts`` holds the figure of every group of
-    publications the sentence names, in the order named; they add up to the number of
-    publications. ``alerts`` holds the figures of the error findings outside the board that
-    the sentence also names (retracted works, cited keys missing from the bibliography, issues
-    of error severity); they count other things and are not part of that sum."""
+    """The board in words. ``key`` is the first sentence (the worst finding); ``tone`` is ``error``
+    (a reference looks fabricated, or issues of error severity lead: a small red marker,
+    like the Error chips), ``warning`` (another error leads: a small amber marker), ``calm``
+    or empty (no marker); the text itself is always ink. ``rest`` says the other figures.
+    ``parts`` holds the figure of every group of publications the sentence names, in the
+    order named; they add up to the number of publications. ``alerts`` holds the figures of
+    the error findings outside the board that the sentence also names (retracted works,
+    cited keys missing from the bibliography, issues of error severity); they count other
+    things and are not part of that sum."""
 
     key: str
     tone: str
@@ -973,6 +984,12 @@ _STATUS: Final[tuple[tuple[str, Callable[[int, str], str]], ...]] = (
     (
         "unreadable",
         lambda n, who: f"{who} could not be read, so {_verb(n, 'it was', 'they were')} not looked up",
+    ),
+    (
+        "no_doi",
+        lambda n, who: (
+            f"{who} {_verb(n, 'has', 'have')} no DOI, so {_verb(n, 'it was', 'they were')} not looked up"
+        ),
     ),
     ("not_verified", lambda n, who: f"{who} {_verb(n, 'was', 'were')} not verified by this command"),
 )
@@ -1027,6 +1044,7 @@ def headline(
     findings: Sequence[FindingRow] = (),
     errors: int = 0,
     unreadable: int = 0,
+    no_doi: int = 0,
 ) -> Headline:
     """The sentence beside the board, built from its rows by fixed templates.
 
@@ -1044,7 +1062,11 @@ def headline(
         groups[_GROUP_OF.get(row.code, "not_verified")] += row.count
     # references of a pasted list that could not be read are "not checked" too, but were never
     # looked up: they are named apart from those no registry answered for
-    moved = min(unreadable, groups["no_answer"])
+    # ... and those of a list checked by DOI only that have no DOI are named apart again
+    moved = min(no_doi, unreadable, groups["no_answer"])
+    groups["no_answer"] -= moved
+    groups["no_doi"] += moved
+    moved = min(unreadable - moved, groups["no_answer"])
     groups["no_answer"] -= moved
     groups["unreadable"] += moved
     parts: list[tuple[str, int]] = []
@@ -1090,9 +1112,10 @@ def headline(
         key = f"{_count(n, 'reference')} {_verb(n, 'needs', 'need')} a closer look."
     if not key and errors:
         alerts.append(("errors", errors))
+        # red, like the Error chips of the issues it counts
         key, tone = (
             f"{_count(errors, 'issue')} of error severity {_verb(errors, 'needs', 'need')} attention.",
-            "warning",
+            "error",
         )
     n = take("correctable")
     if n:
@@ -1813,6 +1836,12 @@ def build_view(
         if item.read_tier is ReadTier.UNREADABLE
         and (item.verification is None or item.verification.verdict is Verdict.NOT_CHECKED)
     )
+    no_doi = sum(
+        1
+        for rl in reference_list_views
+        for item in rl.items
+        if item.no_doi and (item.verification is None or item.verification.verdict is Verdict.NOT_CHECKED)
+    )
     list_nav = (
         (NavItem("reference-list", "Reference list", sum(len(rl.items) for rl in reference_list_views)),)
         if reference_list_views
@@ -1850,7 +1879,8 @@ def build_view(
         verdict_rows=verdict_rows,
         not_verified=not_verified,
         verdict_meanings=tuple(
-            (VERDICT_LABEL[v], VERDICT_TONE[v], _meaning(v, unreadable), v.value) for v in VERDICT_ORDER
+            (VERDICT_LABEL[v], VERDICT_TONE[v], _meaning(v, unreadable, no_doi), v.value)
+            for v in VERDICT_ORDER
         ),
         severities=COUNTED_SEVERITIES,
         severity_totals=severity_totals,
@@ -1878,7 +1908,7 @@ def build_view(
         datasets=_sorted_items(versions.datasets),
         input_problems=input_problems,
         board=board,
-        headline=headline(board, len(publications), key_findings, severity_totals[0], unreadable),
+        headline=headline(board, len(publications), key_findings, severity_totals[0], unreadable, no_doi),
         primary=primary_action(
             board,
             severity_totals[0],
@@ -1888,6 +1918,7 @@ def build_view(
         ),
         reference_lists=reference_list_views,
         unreadable=unreadable,
+        no_doi=no_doi,
     )
 
 

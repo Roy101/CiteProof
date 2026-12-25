@@ -22,7 +22,11 @@ import pytest
 
 from citeproof.adapters.clock import FakeClock
 from citeproof.config.models import CiteProofConfig, ProviderConfig, ReportConfig, RunOptions
-from citeproof.core.refparse.reasons import IDENTITY_UNRELIABLE_REASONS
+from citeproof.core.refparse.reasons import (
+    IDENTITY_UNRELIABLE_REASONS,
+    READING_ENTRY_REASONS,
+    READING_UNRELIABLE_REASONS,
+)
 from citeproof.formats.reflist import read_reference_list
 from citeproof.model.enums import ReadTier, RunMode, Verdict
 from citeproof.model.record import BibRecord
@@ -154,6 +158,51 @@ def test_a_reason_on_an_identity_field_holds_every_verdict_and_correction_back(
 ) -> None:
     monkeypatch.setattr(parse_stage, "text_records", _reading_with(code, where))
     _assert_held_back(_run(tmp_path, LIST))
+
+
+#: The fields an accusation, a metadata mismatch or a written change may rest on.
+BASIS = ("title", "author", "year", "doi", "journal", "volume", "number", "pages")
+
+
+def _reading_with_everywhere(code: str, fields: tuple[str, ...]) -> Callable[..., tuple[BibRecord, ...]]:
+    real = parse_stage.text_records
+
+    def text_records(*args: object, **kwargs: object) -> tuple[BibRecord, ...]:
+        out = []
+        for r in real(*args, **kwargs):  # type: ignore[arg-type]
+            for name in fields:
+                r = _with_reason(r, code, name)
+            out.append(r)
+        return tuple(out)
+
+    return text_records
+
+
+def _assert_not_charged(outcome: RunOutcome) -> None:
+    for record, v in _pairs(outcome):
+        assert v.verdict not in NEVER, (v.verdict, record.raw_text)
+        assert not [c for c in plan_changes(record, v) if c.applied], record.raw_text
+    for rl in reference_lists(outcome.report):
+        for item in rl.items:
+            assert item.corrected is None, item.text
+
+
+@pytest.mark.parametrize("code", sorted(READING_ENTRY_REASONS - IDENTITY_UNRELIABLE_REASONS))
+def test_any_other_reason_on_the_reference_holds_every_accusation_and_correction_back(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: str
+) -> None:
+    # every code of READING_ENTRY_REASONS, including any added later, on the reference
+    monkeypatch.setattr(parse_stage, "text_records", _reading_with(code, "entry"))
+    _assert_not_charged(_run(tmp_path, LIST))
+
+
+@pytest.mark.parametrize("code", sorted(READING_UNRELIABLE_REASONS))
+def test_any_reason_on_the_fields_holds_every_accusation_and_correction_back(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: str
+) -> None:
+    # every code that means "not read reliably", on every field a verdict or a change rests on
+    monkeypatch.setattr(parse_stage, "text_records", _reading_with_everywhere(code, BASIS))
+    _assert_not_charged(_run(tmp_path, LIST))
 
 
 def test_a_mononym_title_word_with_its_doi_is_held_back_with_a_plain_reason(tmp_path: Path) -> None:

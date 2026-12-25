@@ -369,3 +369,89 @@ def test_docker_run_takes_a_host_name(argument: str | None, tmp_path: Path) -> N
     done = subprocess.run(command, capture_output=True, text=True, check=False)
     assert done.returncode == 0, done.stderr
     assert done.stdout.strip() == f"reached {argument or 'citeproof.usask.ca'}"
+
+
+# ----------------------------------------------------------------------------- usage counting
+IP_COUNTRY_CRON = DEPLOY / "cron" / "citeproof-ip-country"
+
+
+def test_docker_run_counts_into_its_own_folder() -> None:
+    """The usage totals live in $DATA_DIR/usage (owned by the image's user, beside the
+    workspace, never inside it), the server gets --usage-dir only from an image that has it,
+    and COUNT_VISITS=0 turns counting off."""
+    text = DOCKER_RUN.read_text(encoding="utf-8")
+    assert 'install -d -m 700 -o 10001 -g 10001 "$data" "$data/workspace" "$data/usage"' in text
+    assert 'usage="--usage-dir /data/usage"' in text
+    assert re.search(r"--workspace /data/workspace \\\n\s+\$proxy \$usage\n", text)
+    assert 'grep -q -- "--usage-dir"' in text
+    assert 'if [ "$count" != "0" ]; then' in text and 'count="${count:-1}"' in text
+    assert "sed -n 's/^COUNT_VISITS=//p' \"$env_file\"" in text
+    # the database is fetched once at install, with the hardening of the other one-off containers
+    assert 'citeproof data fetch ip-country --dir /data/usage \\\n                || echo "warning:' in text
+
+
+def test_only_the_bridge_gateway_may_pass_on_an_address() -> None:
+    """X-Real-IP is believed from loopback and the Docker bridge gateway only (never from
+    another container or host of the network), and no core file is written."""
+    text = DOCKER_RUN.read_text(encoding="utf-8")
+    assert 'grep -q -- "--trusted-proxy"' in text
+    assert "docker network inspect bridge --format '{{range .IPAM.Config}}{{.Gateway}}{{end}}'" in text
+    assert 'proxy="--trusted-proxy ${gateway:-172.17.0.1}"' in text
+    assert "--ulimit core=0 \\\n" in text
+    unit = (DEPLOY / "systemd" / "citeproof.service").read_text(encoding="utf-8")
+    assert "\nLimitCORE=0\n" in unit
+    assert "--trusted-proxy" not in unit  # nginx on the same machine: loopback
+
+
+def test_docker_run_writes_the_monthly_database_job() -> None:
+    text = DOCKER_RUN.read_text(encoding="utf-8")
+    line = next(row for row in text.splitlines() if row.startswith("41 9 3 * * root docker run"))
+    for part in (
+        "--rm",
+        "--read-only",
+        "--cap-drop ALL",
+        "--security-opt no-new-privileges:true",
+        "--log-driver none",
+        "-v ${data}:/data ${image}",
+        "citeproof data fetch ip-country --dir /data/usage",
+        "| logger -t citeproof-ip-country",
+    ):
+        assert part in line, part
+    assert "chmod 644 /etc/cron.d/citeproof-ip-country" in text
+    assert "rm -f /etc/cron.d/citeproof-ip-country" in text  # counting off: no job
+
+
+def test_the_systemd_setup_counts_too() -> None:
+    unit = SYSTEMD.read_text(encoding="utf-8")
+    assert "--workspace /srv/citeproof/workspace \\\n    --usage-dir /srv/citeproof/usage\n" in unit
+    assert _directives_ini(unit, "ReadWritePaths") == ["/srv/citeproof"]  # the usage folder is inside
+    assert '"citeproof[api,server]==' in unit
+    cron = IP_COUNTRY_CRON.read_text(encoding="utf-8")
+    active = [row for row in cron.splitlines() if row.strip() and not row.lstrip().startswith("#")]
+    assert active == [
+        "41 9 3 * * citeproof /opt/citeproof/bin/citeproof data fetch ip-country --dir /srv/citeproof/usage "
+        "2>&1 | logger -t citeproof-ip-country"
+    ]
+
+
+def _directives_ini(text: str, name: str) -> list[str]:
+    return [m.group(1).strip() for m in re.finditer(rf"(?m)^{re.escape(name)}=(.*)$", text)]
+
+
+def test_nginx_still_passes_the_address_and_keeps_no_log() -> None:
+    """Counting reads the visitor's address from X-Real-IP, which nginx sets from the
+    connection (replacing what a client sent); nginx itself still logs no request."""
+    text = NGINX.read_text(encoding="utf-8")
+    assert _directives(text, "proxy_set_header").count("X-Real-IP $remote_addr") >= 2
+    for block in _server_blocks(text):
+        assert _directives(block, "access_log") == ["off"]
+
+
+def test_counting_is_documented_for_the_operator() -> None:
+    readme = (DEPLOY / "README.md").read_text(encoding="utf-8")
+    assert "## Usage counting" in readme
+    for part in ("citeproof usage show", "citeproof usage check", "citeproof usage reset", "COUNT_VISITS=0"):
+        assert part in readme, part
+    assert "CC BY 4.0" in readme and "db-ip.com" in readme
+    env = ENV_EXAMPLE.read_text(encoding="utf-8")
+    assert re.search(r"(?m)^COUNT_VISITS=$", env)

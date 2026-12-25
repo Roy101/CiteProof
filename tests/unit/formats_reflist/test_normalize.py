@@ -96,5 +96,22 @@ def test_list_bullets_are_dropped(bullet: str) -> None:
     assert norm.lines[0].text == "Smith, J. (2019). A title."
 
 
+@pytest.mark.parametrize("dash", ["- ", "\u2013 "])
+@pytest.mark.parametrize("before", ["beyond the river", "beyond the river,", "beyond the river;"])
+def test_a_dash_that_continues_a_wrapped_line_is_kept(dash: str, before: str) -> None:
+    norm = normalize_list(
+        f"[3] K. Quorvan, \u201cDrift {before}\n{dash}the quiet banks,\u201d Zelt. Riv., 2019."
+    )
+    assert norm.lines[1].text == f"{dash}the quiet banks,\u201d Zelt. Riv., 2019."
+
+
+@pytest.mark.parametrize(
+    "before", ["Zelt. Riv., 2019.", "Zelt Riv 12:45-67", "https://doi.org/10.9999/x.abc", ""]
+)
+def test_a_dash_after_a_finished_line_is_a_bullet(before: str) -> None:
+    norm = normalize_list(f"{before}\n- Quorvan, K. (2019). Drift. Zelt. Riv.")
+    assert norm.lines[1].text == "Quorvan, K. (2019). Drift. Zelt. Riv."
+
+
 def test_a_hyphenated_name_at_the_start_is_not_a_bullet() -> None:
     assert normalize_list("-Smith").lines[0].text == "-Smith"

@@ -1,0 +1,92 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bagchi et~al.(2019)Bagchi, Bhattacharjee, and Nasipuri]{bagchi2019w6d2}
+Parama Bagchi, Debotosh Bhattacharjee, and Mita Nasipuri.
+\newblock Reg3dfaceptcd: Registration of 3d point clouds using a common set of landmarks for alignment of human face images.
+\newblock \emph{KI - K{\"u}nstliche Intelligenz}, 33\penalty0 (4):\penalty0 369--387, 2019.
+\newblock \doi{10.1007/s13218-019-00593-2}.
+
+\bibitem[Dan et~al.(2019)Dan, Wang, Zhang, Zhou, and Ravikumar]{dan2019xcn5}
+Chen Dan, Hong Wang, Hongyang Zhang, Yuchen Zhou, and Pradeep Ravikumar.
+\newblock Optimal analysis of subset-selection based l\_p low-rank approximation.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 2537--2548, 2019.
+
+\bibitem[Ergen et~al.(2009)Ergen, {Di Marco}, and Fischione]{ergen2009l5g4}
+Sinem~Coleri Ergen, Piergiuseppe {Di Marco}, and Carlo Fischione.
+\newblock {MAC} protocol engine for sensor networks.
+\newblock In \emph{GLOBECOM 2009 - 2009 IEEE Global Telecommunications Conference}, pages 1--8. IEEE, 2009.
+\newblock \doi{10.1109/glocom.2009.5426066}.
+
+\bibitem[Faivre-Moskalenko et~al.(2014)Faivre-Moskalenko, Bernaud, Thomas, Tartour, Beck, Iazykov, Danial, Lourdin, Muriaux, and Castelnovo]{faivremoskalenko2014jw6d}
+Cendrine Faivre-Moskalenko, Julien Bernaud, Audrey Thomas, Kevin Tartour, Yvonne Beck, Maksym Iazykov, John Danial, Morgane Lourdin, Delphine Muriaux, and Martin Castelnovo.
+\newblock {RNA} control of {HIV}-1 particle size polydispersity.
+\newblock \emph{PLoS ONE}, 9\penalty0 (1):\penalty0 e83874, 2014.
+\newblock \doi{10.1371/journal.pone.0083874}.
+
+\bibitem[Finnoff et~al.(1992)Finnoff, Hergert, and Zimmermann]{finnoff1992ifdi}
+William Finnoff, Ferdinand Hergert, and Hans-Georg Zimmermann.
+\newblock Extended regularization methods for nonconvergent model selection.
+\newblock In \emph{Advances in Neural Information Processing Systems 5, [NIPS Conference, Denver, Colorado, USA, November 30 - December 3, 1992]}, pages 228--235, 1992.
+
+\bibitem[Hayden et~al.(2016)Hayden, Nezami, Qi, Thomas, Walter, and Yang]{hayden2016appa}
+Patrick Hayden, Sepehr Nezami, Xiao-Liang Qi, Nathaniel Thomas, Michael Walter, and Zhao Yang.
+\newblock Holographic duality from random tensor networks.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (11):\penalty0 9, 2016.
+\newblock \doi{10.1007/jhep11(2016)009}.
+
+\bibitem[Ishibashi et~al.(2022)Ishibashi, Higa, and Furukawa]{ishibashi2022z7zx}
+Hideaki Ishibashi, Kazushi Higa, and Tetsuo Furukawa.
+\newblock Multi-task manifold learning for small sample size datasets.
+\newblock \emph{Neurocomputing}, 473:\penalty0 138--157, 2022.
+\newblock \doi{10.1016/j.neucom.2021.11.043}.
+
+\bibitem[Kaunismaa and Guerzhoy(2023)]{kaunismaa2023mrn7}
+Jackson Kaunismaa and Michael Guerzhoy.
+\newblock How do {ConvNets} understand image intensity?
+\newblock In \emph{The First Tiny Papers Track at ICLR 2023, Tiny Papers @ ICLR 2023, Kigali, Rwanda, May 5, 2023}, 2023.
+
+\bibitem[Konukoglu et~al.(2007)Konukoglu, Acar, Paik, Beaulieu, Rosenberg, and Napel]{konukoglu20077jbm}
+E.~Konukoglu, B.~Acar, D.S. Paik, C.F. Beaulieu, J.~Rosenberg, and S.~Napel.
+\newblock Polyp enhancing level set evolution of colon wall: Method and pilot study.
+\newblock \emph{IEEE Transactions on Medical Imaging}, 26\penalty0 (12):\penalty0 1649--1656, 2007.
+\newblock \doi{10.1109/tmi.2007.901429}.
+
+\bibitem[Lima et~al.(2019)Lima, Azevedo, Brzozowska, Cartucho, Dias, Gon{\c{c}}alves, Kinarullathil, Lawless, Lima, Luz, Miraldo, Piazza, Silva, Veiga, and Ventura]{lima2019z2ki}
+Pedro~U. Lima, Carlos Azevedo, Emilia Brzozowska, Jo{\~a}o Cartucho, Tiago~J. Dias, Jo{\~a}o Gon{\c{c}}alves, Mithun Kinarullathil, Guilherme Lawless, Oscar Lima, Rute Luz, Pedro Miraldo, Enrico Piazza, Miguel Silva, Tiago Veiga, and Rodrigo Ventura.
+\newblock {SocRob}@home: Integrating {AI} components in a domestic robot system.
+\newblock \emph{KI - K{\"u}nstliche Intelligenz}, 33\penalty0 (4):\penalty0 343--356, 2019.
+\newblock \doi{10.1007/s13218-019-00618-w}.
+
+\bibitem[Math et~al.(2017)Math, Li, de~Groot, and Niemegeers]{math2017o35a}
+Chetan~Belagal Math, Hong Li, Sonia~Heemstra de~Groot, and Ignas Niemegeers.
+\newblock Fair decentralized data-rate congestion control for v2v communications.
+\newblock In \emph{2017 24th International Conference on Telecommunications (ICT)}, pages 1--7. IEEE, 2017.
+\newblock \doi{10.1109/ict.2017.7998229}.
+
+\bibitem[Monien(1974)]{monien1974pyhj}
+Burkhard Monien.
+\newblock Beschreibung von zeitkomplexit{\"a}tsklassen bei turingmaschinen durch andere automatenmodelle.
+\newblock \emph{J. Inf. Process. Cybern.}, 10\penalty0 (1):\penalty0 37--51, 1974.
+
+\bibitem[Oesterling et~al.(2024)Oesterling, Verdun, Glynn, Long, Paes, Vithana, Cardone, and Calmon]{oesterling2024f4pi}
+Alex Oesterling, Claudio~Mayrink Verdun, Alexander Glynn, Carol~Xuan Long, Lucas~Monteiro Paes, Sajani Vithana, Martina Cardone, and Fl{\'a}vio~P. Calmon.
+\newblock Multi-group proportional representation in retrieval.
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Pesce et~al.(2022)Pesce, Loureiro, Krzakala, and Zdeborov{\'a}]{pesce20223ywq}
+Luca Pesce, Bruno Loureiro, Florent Krzakala, and Lenka Zdeborov{\'a}.
+\newblock Subspace clustering in high-dimensions: Phase transitions \& statistical-to-computational gap.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Wu et~al.(2014)Wu, Leshem, and Wijnholds]{wu2014qr4a}
+Yuntao Wu, Amir Leshem, and Stefan~J. Wijnholds.
+\newblock A computationally efficient calibration algorithm for the {LOFAR} radio astronomical array.
+\newblock In \emph{2014 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, pages 5402--5406. IEEE, 2014.
+\newblock \doi{10.1109/icassp.2014.6854635}.
+
+\end{thebibliography}

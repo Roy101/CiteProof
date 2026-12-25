@@ -1,7 +1,7 @@
-"""A reference style capped to "checked by DOI only" (EVALUATION.md sections 2.17 and 13.30).
+"""A reference style capped to "checked by DOI only" (EVALUATION.md sections 2.17 and 13.32).
 
-A style whose lists miss the readable-but-wrong target or a hard threshold on the held-out scoring (corpus-v3) is listed in
-``DOI_ONLY_STYLES``. In 0.2.0 every grammar is capped except ``chicago`` and ``harvard``. A
+A style whose lists miss the readable-but-wrong target or a hard threshold on the held-out scoring (corpus-v4) is listed in
+``DOI_ONLY_STYLES``. In 0.2.2 every grammar is capped except ``chicago``, ``harvard`` and ``mla``. A
 capped style's references are never read as ``readable``: a reference with a clean
 DOI is checked by that DOI alone (``identifier_only``), one without is ``unreadable``. Both
 carry ``style_checked_by_doi_only``, which makes the identity fields unreliable, so such a
@@ -38,12 +38,12 @@ def test_the_capped_styles_are_reference_grammar_styles() -> None:
     assert set(DOI_ONLY_STYLES) <= set(STYLE_NAMES)
 
 
-#: The grammars whose lists passed the corpus-v3 scoring (EVALUATION.md section 13.30).
-_FULL: frozenset[str] = frozenset({"chicago", "harvard"})
+#: The grammars whose lists passed the corpus-v4 scoring (EVALUATION.md section 13.32).
+_FULL: frozenset[str] = frozenset({"chicago", "harvard", "mla"})
 
 
-def test_the_shipped_cap_is_every_grammar_but_chicago_and_harvard() -> None:
-    """The cap list decided by the pre-registered corpus-v3 rule (section 2.17)."""
+def test_the_shipped_cap_is_every_grammar_but_chicago_harvard_and_mla() -> None:
+    """The cap list decided by the pre-registered corpus-v4 rule (section 13.32)."""
     from citeproof.report.reflist_exports import STYLE_NAMES
 
     assert set(STYLE_NAMES) - DOI_ONLY_STYLES == _FULL
@@ -151,11 +151,17 @@ Morrow, Paul, Ada Quill, and Dana Senn. 2021. "Measuring Lantern Efficiency in C
 
 Brask, Eli. 2017. "A Survey of Invented Harbour Ledgers." Annals of Made-up History 30 (2): 101-18. https://doi.org/10.9999/amh.2017.0101."""
 
+_MLA = """Talvane, Rina, and Mikko Oskera. "Seasonal Drift in Upland Pasture Soils." Journal of Fictional Agronomy, vol. 12, no. 3, 2019, pp. 211-29, https://doi.org/10.9999/jfa.2019.0113.
 
-@pytest.mark.parametrize(("text", "grammar"), [(_HARVARD, "harvard"), (_CHICAGO, "chicago")])
+Morrow, Paul, et al. "Measuring Lantern Efficiency in Coastal Towns." Review of Imaginary Engineering, vol. 8, no. 1, 2021, pp. 45-60, https://doi.org/10.9999/rie.2021.0045.
+
+Brask, Eli. "A Survey of Invented Harbour Ledgers." Annals of Made-up History, vol. 30, no. 2, 2017, pp. 101-18, https://doi.org/10.9999/amh.2017.0101."""
+
+
+@pytest.mark.parametrize(("text", "grammar"), [(_HARVARD, "harvard"), (_CHICAGO, "chicago"), (_MLA, "mla")])
 @pytest.mark.parametrize("chosen", [False, True])
-def test_harvard_and_chicago_lists_are_checked_in_full(text: str, grammar: str, chosen: bool) -> None:
-    """The two grammars that passed the corpus-v3 scoring read their lists in full, detected or
+def test_harvard_chicago_and_mla_lists_are_checked_in_full(text: str, grammar: str, chosen: bool) -> None:
+    """The three grammars that passed the corpus-v4 scoring read their lists in full, detected or
     chosen with "read as"."""
     reading = read_reference_list(text, words=words(), style=grammar if chosen else "detect")
     assert reading.style == grammar

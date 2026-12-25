@@ -9,7 +9,7 @@ evidence_page, sarif_href. -#}
 {% import "pages/_review.html.j2" as review %}
 
 {% macro issues_table(table_id, table_rows, filterable, run, states, rules_href, suppress_href, evidence_page) -%}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data issues" id="{{ table_id }}" data-sortable data-keynav{% if filterable %} data-filterable{% endif %}>
 <caption class="visually-hidden">Issues, one row per finding</caption>
 <thead>
@@ -29,7 +29,7 @@ evidence_page, sarif_href. -#}
 <tr data-severity="{{ issue.severity.value }}" data-rule="{{ issue.rule_id }}">
 <td class="nowrap" data-sort="{{ loop.index0 }}">{{ ui.severity(issue.severity) }}</td>
 <th scope="row" class="nowrap">{% if rules_href %}<a class="mono" href="{{ rules_href }}{{ issue.rule_id }}">{{ issue.rule_id }}</a>{% else %}<span class="mono">{{ issue.rule_id }}</span>{% endif %}<div class="muted">{{ issue.category | category_label }}</div></th>
-<td class="wide">{{ issue.message }}
+<td class="wide">{{ issue.message | message_text }}
 {% if issue.field %}<div class="muted">Field <span class="mono">{{ issue.field }}</span></div>{% endif %}
 {{ diff.issue_change(issue.original, issue.expected) -}}
 {% if issue.evidence %}<div class="muted">Evidence: {{ review.evidence(issue.evidence, run.run_id, evidence_page) }}</div>{% endif %}

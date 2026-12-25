@@ -32,7 +32,7 @@ rendered list to compare); a form with a paste box shows the list's style next t
 </div>
 {% endif %}
 {% if style_field or read_as_choices %}
-<details class="more-options"{% if other_style %} open{% endif %}>
+<details class="more-options"{% if other_style or offline_chosen %} open{% endif %}>
 <summary>More options</summary>
 {% if style_field %}
 <div class="field style-field">
@@ -42,20 +42,29 @@ rendered list to compare); a form with a paste box shows the list's style next t
 </div>
 {% endif %}
 {% if read_as_choices %}{{ read_as_field(prefix, read_as_choices, chosen_read_as) }}{% endif %}
+{#- a check that contacts no registry is for those who know they want one: under More options -#}
+{% if not server_offline %}{{ offline_field(prefix, offline_chosen) }}{% endif %}
 </details>
+{% elif not server_offline %}
+{{ offline_field(prefix, offline_chosen) }}
 {% endif %}
-<div class="field check">
 {% if server_offline %}
+<div class="field check">
 <input id="{{ prefix }}-offline" name="offline" type="checkbox" value="1" checked disabled aria-describedby="{{ prefix }}-offline-help">
 <label for="{{ prefix }}-offline">Offline: do not contact registries</label>
 <p class="help" id="{{ prefix }}-offline-help">This server was started with <span class="mono">--offline</span>, so every check runs offline.</p>
-{% else %}
+</div>
+{% endif %}
+</fieldset>
+{%- endmacro %}
+
+{#- The choice to check without contacting any registry. -#}
+{% macro offline_field(prefix, offline_chosen) -%}
+<div class="field check">
 <input id="{{ prefix }}-offline" name="offline" type="checkbox" value="1"{% if offline_chosen %} checked{% endif %} aria-describedby="{{ prefix }}-offline-help">
 <label for="{{ prefix }}-offline">Offline: do not contact registries</label>
 <p class="help" id="{{ prefix }}-offline-help">Without registry lookups the references are parsed and checked for consistency, but not verified.</p>
-{% endif %}
 </div>
-</fieldset>
 {%- endmacro %}
 
 {#- How a reference list is read: detected, or a style chosen because it was read wrongly. -#}
@@ -67,7 +76,7 @@ rendered list to compare); a form with a paste box shows the list's style next t
 <option value="{{ value }}"{% if value == chosen_read_as %} selected{% endif %}>{{ label }}</option>
 {% endfor %}
 </select>
-<p class="help" id="{{ prefix }}-read-as-help">Leave it on Detect. Choose a style only if references are read wrongly.</p>
+<p class="help" id="{{ prefix }}-read-as-help"><strong class="full-check-hint">{{ full_check_hint }}</strong> {{ paste_full_styles }} Choose a style only if the result shows references read wrongly. <a href="{{ docs_url }}/reference-lists.html#styles-and-what-is-checked">Styles and what is checked</a></p>
 </div>
 {%- endmacro %}
 
@@ -78,6 +87,8 @@ rendered list to compare); a form with a paste box shows the list's style next t
 <span class="dropzone-title">Drop files here or choose them</span>
 <span class="help" id="{{ prefix }}-files-help">.bib, .tex, .bbl, .aux or PDF files, a reference list as .txt, .docx or .odt, or a .zip of the LaTeX project folder. Up to {{ max_upload | filesize }} in total.</span>
 </label>
+<p class="help pdf-hint">A PDF must contain its text: a scanned PDF cannot be read. The .bib file or the LaTeX source gives a more reliable result than the PDF.</p>
+<p class="help overleaf-hint">From Overleaf: <strong>File</strong>, then <strong>Download</strong>, then <strong>Download as source (.zip)</strong> gives the project as a .zip; add it here.</p>
 <input id="{{ prefix }}-files" name="files" type="file" multiple accept=".bib,.tex,.bbl,.aux,.bcf,.pdf,.zip,.txt,.docx,.odt,application/pdf,application/zip,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" aria-describedby="{{ prefix }}-files-help">
 <ul class="dropzone-list mono" data-dropzone-list aria-live="polite"></ul>
 </div>
@@ -95,7 +106,7 @@ upload.js when Start check is pressed with nothing to check (the server says the
 </div>
 <textarea id="{{ prefix }}-pasted" name="pasted" class="paste-box mono" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="{{ prefix }}-pasted-error {{ prefix }}-pasted-help" placeholder="{{ paste_placeholder }}">
 {{ pasted | data_text }}</textarea>
-<p class="help" id="{{ prefix }}-pasted-help">{{ paste_hint }} {{ paste_scope }} {{ paste_limit }}</p>
+<p class="help" id="{{ prefix }}-pasted-help">{{ paste_hint }}{% if not read_as_choices %} {{ paste_scope }}{% endif %} {{ paste_limit }}</p>
 <p class="field-error" id="{{ prefix }}-pasted-error" data-paste-error hidden></p>
 </div>
 {% if read_as_choices %}{{ read_as_field(prefix, read_as_choices, chosen_read_as) }}{% endif %}

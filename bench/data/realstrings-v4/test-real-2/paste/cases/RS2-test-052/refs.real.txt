@@ -1,0 +1,20 @@
+Ahissar, M., & Hochstein, S. (2004). The reverse hierarchy theory of visual perceptual learning. Trends in Cognitive Sciences, 8(10), 457–464. doi: 10.1016/j.tics.2004.08.011
+Bar, M. (2004). Visual objects in context. Nature Reviews Neuroscience, 5(8), 617–629.
+Coltheart, V., Mondy, S., & Coltheart, M. (2005). Repetition blindness for novel objects. Visual Cognition, 12(3), 519–540. doi: 10.1080/13506280444000427
+Dilks, D., Julian, J., Paunov, A. M., & Kanwisher, N. (2013). The occipital place area is causally and selectively involved in scene perception. The Journal of Neuroscience, 33(4), 1331–1336.
+Dux, P. E., & Coltheart, V. (2008). Repetition blindness and repetition priming: Effects of featural differences between targets and distractors on RSVP dual-target search. Memory & Cognition, 36(4), 776–790.
+Epstein, R. A., & Higgins, J. S. (2007). Differential parahippocampal and retrosplenial involvement in three types of visual scene recognition. Cerebral Cortex, 17(7), 1680–1693. doi: 10.1093/cercor/bhl079
+Epstein, R. A., & Morgan, L. K. (2012). Neural responses to visual scenes reveals inconsistencies between fMRI adaptation and multivoxel pattern analysis. Neuropsychologia, 50(4), 530–543. doi: 10.1016/j.neuropsychologia.2011.09.042
+Fei-Fei, L., Iyer, A., Koch, C., & Perona, P. (2007). What do we perceive in a glance of a real-world scene? Journal of Vision, 7(1), 10.
+Greene, M. R., & Oliva, A. (2009a). Recognition of natural scenes from global properties: Seeing the forest without representing the trees. Cognitive Psychology, 58(2), 137–176. doi: 10.1016/j.cogpsych.2008.06.001
+Greene, M. R., & Oliva, A. (2009b). The briefest of glances: The time course of natural scene understanding. Psychological Science, 20(4), 464–472. doi: 10.1111/j.1467-9280.2009.02316.x
+Greene, M. R., & Oliva, A. (2010). High-level aftereffects to global scene properties. Journal of Experimental Psychology: Human Perception and Performance, 36(6), 1430–1442. doi: 10.1037/a0019058
+Harris, I. M., & Dux, P. E. (2005a). Orientation-invariant object recognition: Evidence from repetition blindness. Cognition, 95(1), 73–93.
+Hayward, W. G., Zhou, G., Man, W.-F., & Harris, I. M. (2010). Repetition blindness for rotated objects. Journal of Experimental Psychology: Human Perception and Performance, 36(1), 57–73. doi: 10.1037/a0017447
+Konkle, T., Brady, T. F., Alvarez, G. A., & Oliva, A. (2010). Scene memory is more detailed than you think: The role of categories in visual long-term memory. Psychological Science, 21(11), 1551–6. doi: 10.1177/0956797610385359
+Morris, A. L., & Still, M. L. (2008). Now you see it, now you don’t: Repetition blindness for nonwords. Journal of Experimental Psychology Learning, Memory, and Cognition, 34(1), 146–166.
+Naughtin, C. K., Tamber-Rosenau, B. J., & Dux, P. E. (2013). The neural basis of temporal individuation and its capacity limits in the human brain. Journal of Neurophysiology.
+Park, S., & Chun, M. M. (2009). Different roles of the parahippocampal place area (PPA) and retrosplenial cortex (RSC) in panoramic scene perception. NeuroImage, 47(4), 1747–1756.
+Park, S., Chun, M. M., & Johnson, M. K. (2010). Refreshing and integrating visual scenes in scene-selective cortex. Journal of Cognitive Neuroscience, 22(12), 2813–22. doi: 10.1162/jocn.2009.21406
+Schyns, P. G., & Oliva, A. (1994). From blobs to boundary edges: Evidence for time and spatial scale dependent scene recognition. Psychological Science, 5(4), 195–200.
+Walther, D. B., Caddigan, E., Fei-Fei, L., & Beck, D. M. (2009). Natural scene categories revealed in distributed patterns of activity in the human brain. The Journal of Neuroscience, 29(34), 10573–10581.

@@ -1,0 +1,210 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Blessinger and Bliss(2016)]{anon2016tzxz}
+Patrick Blessinger and TJ~Bliss, editors.
+\newblock \emph{Open Education: International Perspectives in Higher Education}.
+\newblock Open Book Publishers, 2016.
+\newblock ISBN 9781783742783.
+\newblock \doi{10.11647/obp.0103}.
+
+\bibitem[Dong et~al.(2025)Dong, Chowdhury, Phan, Jenkinson, Verjans, and Liao]{dong2025pa4f}
+Nanyu Dong, Townim Chowdhury, Hieu Phan, Mark Jenkinson, Johan Verjans, and Zhibin Liao.
+\newblock From healthy scans to annotated tumors: A tumor fabrication framework for 3d brain mri synthesis.
+\newblock In \emph{2025 International Conference on Digital Image Computing: Techniques and Applications (DICTA)}, pages 1--8. IEEE, 2025.
+\newblock \doi{10.1109/dicta68720.2025.11302477}.
+
+\bibitem[Dresler(2000)]{dresler2000ay55}
+Stefan Dresler.
+\newblock \emph{Gruppenkommunikation {\"u}ber verbindungsorientierte Netze}, volume~66 of \emph{DISDBIS}.
+\newblock Infix Akademische Verlagsgesellschaft, 2000.
+\newblock ISBN 978-3-89838-466-7.
+
+\bibitem[Faivre-Moskalenko et~al.(2014)Faivre-Moskalenko, Bernaud, Thomas, Tartour, Beck, Iazykov, Danial, Lourdin, Muriaux, and Castelnovo]{faivremoskalenko20145xgx}
+Cendrine Faivre-Moskalenko, Julien Bernaud, Audrey Thomas, Kevin Tartour, Yvonne Beck, Maksym Iazykov, John Danial, Morgane Lourdin, Delphine Muriaux, and Martin Castelnovo.
+\newblock {RNA} control of {HIV}-1 particle size polydispersity.
+\newblock \emph{PLoS ONE}, 9\penalty0 (1):\penalty0 e83874, 2014.
+\newblock \doi{10.1371/journal.pone.4083874}.
+
+\bibitem[Finnoff et~al.(1992)Finnoff, Hergert, and Zimmermann]{finnoff1992kah3}
+William Finnoff, Ferdinand Hergert, and Hans-Georg Zimmermann.
+\newblock Extended regularization methods for nonconvergent model selection.
+\newblock In \emph{Advances in Neural Information Processing Systems 5, [NIPS Conference, Denver, Colorado, USA, November 30 - December 3, 1992]}, pages 228--235, 1992.
+
+\bibitem[Gavrilescu et~al.(2003)Gavrilescu, Munteanu, Schelkens, and Cornelis]{gavrilescu2003p6l7}
+A.I. Gavrilescu, A.~Munteanu, P.~Schelkens, and J.~Cornelis.
+\newblock Embedded multiple description scalar quantizers for progressive image transmission.
+\newblock In \emph{2003 International Conference on Multimedia and Expo. ICME '03. Proceedings (Cat. No.03TH8698)}, pages I--525. IEEE, 2003.
+\newblock \doi{10.1109/icme.2003.1220970}.
+
+\bibitem[George et~al.(2017)George, Ajwani, Bhole, Dahlen, Reath, Korda, et~al.]{george2017n4ee}
+A~George, S~Ajwani, S~Bhole, HG~Dahlen, J~Reath, A~Korda, et~al.
+\newblock Knowledge, attitude and practises of dentists towards oral health care during pregnancy: A cross sectional survey in new south wales, australia.
+\newblock \emph{Australian Dental Journal}, 62:\penalty0 301--310, 2017.
+\newblock \doi{10.1111/adj.12505}.
+
+\bibitem[Hagmann et~al.(2014)Hagmann, Nakagawa, and Peyrard]{hagmann2014n3l3}
+Johannes-Geert Hagmann, Naoko Nakagawa, and Michel Peyrard.
+\newblock Characterization of the low-temperature properties of a simplified protein model.
+\newblock \emph{Physical Review E}, 89\penalty0 (1):\penalty0 012705, 2014.
+\newblock \doi{10.1103/physreve.89.012705}.
+
+\bibitem[Hayden et~al.(2016)Hayden, Nezami, Qi, Thomas, Walter, and Yang]{hayden20164kb6}
+Patrick Hayden, Sepehr Nezami, Xiao-Liang Qi, Nathaniel Thomas, Michael Walter, and Zhao Yang.
+\newblock Holographic duality from random tensor networks.
+\newblock \emph{Journal of High Energy Physics}, 2016\penalty0 (11):\penalty0 9, 2016.
+\newblock \doi{10.1007/jhep11(2716)009}.
+
+\bibitem[Hundsdorfer et~al.(2009)Hundsdorfer, Mozartova, and Spijker]{hundsdorfer20096bb2}
+W.~Hundsdorfer, A.~Mozartova, and M.~N. Spijker.
+\newblock Stepsize conditions for boundedness in numerical initial value problems.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 47\penalty0 (5):\penalty0 3797--3819, 2009.
+\newblock \doi{10.1137/090745842}.
+
+\bibitem[{Jones, Michael}(1993)]{jonesmichael19934mc3}
+{Jones, Michael}.
+\newblock \emph{Sardinian syntax}.
+\newblock 1993.
+
+\bibitem[Kasahara and Takada(2021)]{kasahara2021gpsq}
+Shunichi Kasahara and Kazuma Takada.
+\newblock Stealth updates of visual information by leveraging change blindness and computational visual morphing.
+\newblock \emph{ACM Transactions on Applied Perception}, 18\penalty0 (4):\penalty0 1--17, 2021.
+\newblock \doi{10.1145/3486581}.
+
+\bibitem[Kawashima et~al.(1999)Kawashima, Sandler, Ernst, Takahashi, Roubidoux, Goldman, Fishman, and Dunnick]{kawashima1999x2jg}
+Akira Kawashima, Carl~M. Sandler, Randy~D. Ernst, Naoki Takahashi, Marilyn~A. Roubidoux, Stanford~M. Goldman, Elliot~K. Fishman, and N.~Reed Dunnick.
+\newblock Gene silencing in neurospora crassa requires a protein homologous to {RNA}-dependent {RNA} polymerase.
+\newblock \emph{Nature}, 399\penalty0 (6732):\penalty0 166--169, 1999.
+
+\bibitem[Kennedy et~al.(2016)Kennedy, Hill, Aiello, and Allen]{kennedy20167m5c}
+Helen Kennedy, Rosemary~Lucy Hill, Giorgia Aiello, and William Allen.
+\newblock The work that visualisation conventions do.
+\newblock \emph{Information, Communication \& Society}, 19\penalty0 (6):\penalty0 715--735, 2016.
+\newblock \doi{10.1080/1369118x.2016.1153126}.
+
+\bibitem[Khalili et~al.(2014)Khalili, Sheikholeslami, Bakhtiyari, and Azizi]{khalili201475h2}
+D~Khalili, FH~Sheikholeslami, M~Bakhtiyari, and F~Azizi.
+\newblock The incidence of coronary heart disease and the population attributable fraction of its risk factors in tehran: A 10-year population-based cohort study.
+\newblock \emph{PLoS ONE}, 9\penalty0 (8):\penalty0 1--7, 2014.
+\newblock \doi{10.1371/journal.pone.0105804}.
+
+\bibitem[Kline et~al.(1995)Kline, Palmer, Burkett, Craig, and Skeels]{kline1995astj}
+Steven~W Kline, Mark~E Palmer, William Burkett, Diane Craig, and Jack~A Skeels.
+\newblock Plant spatial configuration application protocol version 1.0:: volume 2.
+\newblock Technical report, National Institute of Standards and Technology, 1995.
+
+\bibitem[Kompe(1997)]{anon1997i3ik}
+Ralf Kompe, editor.
+\newblock \emph{Prosody in Speech Understanding Systems}.
+\newblock Springer Berlin Heidelberg, 1997.
+\newblock ISBN 9783540635802.
+\newblock \doi{10.1007/3-540-63580-7}.
+
+\bibitem[Kondo et~al.(2017)Kondo, Fuke, Hifumi, et~al.]{kondo2017xcld}
+Y~Kondo, R~Fuke, T~Hifumi, et~al.
+\newblock Early rehabilitation for the prevention of postintensive care syndrome in critically ill patients: A study protocol for a systemic review and meta-analysis.
+\newblock \emph{BMJ Open}, 7\penalty0 (4):\penalty0 e013828, 2017.
+\newblock \doi{10.1136/bmjopen-2016-013828}.
+
+\bibitem[Larochelle and Hinton(2010)]{larochelle2010up5o}
+Hugo Larochelle and Geoffrey~E. Hinton.
+\newblock Learning to combine foveal glimpses with a third-order boltzmann machine.
+\newblock In \emph{Advances in Neural Information Processing Systems 23: 24th Annual Conference on Neural Information Processing Systems 2010. Proceedings of a meeting held 6-9 December 2010, Vancouver, British Columbia, Canada}, pages 1243--1251, 2010.
+
+\bibitem[Liu et~al.(2022)Liu, Li, Yang, Wai, Hong, Nie, and Wang]{liu202272tn}
+Boyi Liu, Jiayang Li, Zhuoran Yang, Hoi-To Wai, Mingyi Hong, Yu~Marco Nie, and Zhaoran Wang.
+\newblock Bidirectional decoding: Improving action chunking via guided test-time sampling.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Lu et~al.(2020)Lu, {Sanchez Perdomo}, Jiang, and Zheng]{lu2020qsmt}
+Shang Lu, Yerly~Paola {Sanchez Perdomo}, Xianta Jiang, and Bin Zheng.
+\newblock Revisiting bloom filter cascades for hierarchical link prediction.
+\newblock \emph{Journal of Medical Systems}, 44\penalty0 (11):\penalty0 192, 2020.
+\newblock \doi{10.1007/s10916-020-01656-w}.
+
+\bibitem[Michaeli et~al.(2019)]{michaeli201922qx}
+S~Michaeli et~al.
+\newblock The viral f-box protein p0 induces an {ER}-derived autophagy degradation pathway for the clearance of membrane-bound {AGO1}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116:\penalty0 22872--22883, 2019.
+\newblock \doi{10.1073/pnas.1912222116}.
+
+\bibitem[Ntsiea et~al.(2014)Ntsiea, {Van Aswegen}, Lord, and {Olorunju S}]{ntsiea2014767q}
+MV~Ntsiea, H~{Van Aswegen}, S~Lord, and S~{Olorunju S}.
+\newblock The effect of a workplace intervention programme on return to work after stroke: a randomised controlled trial.
+\newblock \emph{Clinical Rehabilitation}, 29\penalty0 (7):\penalty0 663--673, 2014.
+\newblock \doi{10.1177/02692155-
+14554241}.
+
+\bibitem[Paraskevopoulos et~al.(2024)Paraskevopoulos, Anagnostopoulou, Chalas, Karagianni, and Bamidis]{paraskevopoulos2024fck3}
+Evangelos Paraskevopoulos, Alexandra Anagnostopoulou, Nikolas Chalas, Maria Karagianni, and Panagiotis Bamidis.
+\newblock Unravelling the multisensory learning advantage: Different patterns of within and across frequency-specific interactions drive uni- and multisensory neuroplasticity.
+\newblock \emph{NeuroImage}, 291:\penalty0 120582, 2024.
+\newblock \doi{10.1016/j.neuroimage.2024.120583}.
+
+\bibitem[Park et~al.(2024)Park, Tibshirani, and Cho]{park2024dqnk}
+Ji~Won Park, Robert Tibshirani, and Kyunghyun Cho.
+\newblock Semiparametric conformal prediction, 2024.
+
+\bibitem[Patankar et~al.(2002)Patankar, Mali, and Prabhakaran]{patankar2002znsc}
+J~Z Patankar, V~P Mali, and K~Prabhakaran.
+\newblock Neonatal adrenal hemorrhagic pseudocyst.
+\newblock \emph{Journal of postgraduate medicine}, 48:\penalty0 239--240, 2002.
+
+\bibitem[Ryan et~al.(2025)Ryan, Rosenblum, and Sopher]{ryan20256aec}
+A.~Ryan, B.~Rosenblum, and N.~Sopher.
+\newblock Content delivery network interconnection ({CDNI}) capacity capability advertisement extensions.
+\newblock Technical report, RFC Editor, 2025.
+
+\bibitem[{Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}(2007)]{samovarlarryarichard2007j2ik}
+{Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}.
+\newblock \emph{Communication between cultures}.
+\newblock 2007.
+
+\bibitem[{Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}(2018)]{samovarlarryarichard2018glcc}
+{Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}.
+\newblock \emph{Undocumented Migrants and Healthcare: Eight}.
+\newblock Open Book Publishers, 2018.
+\newblock ISBN 9781783744787.
+\newblock \doi{10.11647/obp.0139}.
+
+\bibitem[SANCHEZ et~al.(2004)SANCHEZ, DIAZ, ZERPA, NEGRON, CONVIT, and TAPIA]{sanchez20047q7g}
+MARTIN~A. SANCHEZ, NILKA~L. DIAZ, OLGA ZERPA, EMILIA NEGRON, JACINTO CONVIT, and FELIX~J. TAPIA.
+\newblock Redundancy of the two dicer genes in transgene-induced posttranscriptional gene silencing in neurospora crassa.
+\newblock \emph{The American Journal of Tropical Medicine and Hygiene}, 70\penalty0 (6):\penalty0 618--624, 2004.
+
+\bibitem[Skraba and Wang(2014)]{skraba2014qjt6}
+Primoz Skraba and Bei Wang.
+\newblock Interpreting feature tracking through the lens of robustness.
+\newblock In \emph{Mathematics and Visualization}, pages 19--37. Springer International Publishing, 2014.
+\newblock ISBN 9783319040981.
+\newblock \doi{10.1007/978-3-319-04099-8_2}.
+
+\bibitem[Thompson and Do(2019)]{thompson2019pqhl}
+Arthur~Lewis Thompson and Youngah Do.
+\newblock Defining iconicity: An articulation-based methodology for explaining the phonological structure of ideophones.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.872}.
+
+\bibitem[W{\"a}tzel et~al.(2016)W{\"a}tzel, Pavlyukh, Sch{\"a}ffer, and Berakdar]{watzel2016rh2f}
+Jonas W{\"a}tzel, Yaroslav Pavlyukh, Alexander Sch{\"a}ffer, and Jamal Berakdar.
+\newblock Optical vortex driven charge current loop and optomagnetism in fullerenes, 2016.
+
+\bibitem[Wiesinger(2026)]{wiesinger20263guc}
+Evelyn Wiesinger.
+\newblock R{\'e}flexions sur le cr{\'e}ole guyanais de la fin du xixe si{\`e}cle : entre {\guillemotleft} langue standard {\guillemotright} et {\guillemotleft} langue naturelle {\guillemotright}.
+\newblock \emph{Archip{\'e}lies}, 21, 2026.
+\newblock \doi{10.4000/16lrk}.
+
+\bibitem[Williams(2016)]{williams2016qdme}
+Tim Williams.
+\newblock \emph{Final Technical Report on the results of the {UNESCO}/Korean Funds-in-Trust Project: Support for the Preparation for the World Heritage Serial Nomination of the Silk Roads in South Asia, 2013-2016}.
+\newblock UCL Institute of Archaeology, 2016.
+\newblock ISBN 9780995613201.
+\newblock \doi{10.14324/000.bk.1524854}.
+
+\end{thebibliography}

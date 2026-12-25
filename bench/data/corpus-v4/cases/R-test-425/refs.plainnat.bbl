@@ -1,0 +1,215 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allan et~al.(2012)Allan, Bragg, and Unbehagen]{allan201227s2}
+D.~Allan, A.~Bragg, and P.~Unbehagen.
+\newblock {IS}-{IS} extensions supporting {IEEE} 802.1aq shortest path bridging.
+\newblock Technical report, RFC Editor, 2012.
+
+\bibitem[Anabal{\'o}n et~al.(2020)Anabal{\'o}n, de~Wit, and Oliva]{anabalon20207463}
+Andr{\'e}s Anabal{\'o}n, Bernard de~Wit, and Julio Oliva.
+\newblock Supersymmetric traversable wormholes.
+\newblock \emph{Journal of High Energy Physics}, 2020\penalty0 (9):\penalty0 109, 2020.
+\newblock \doi{10.1007/jhep09(2020)109}.
+
+\bibitem[Ananthakrishnan and Narayanan()]{ananthakrishnanndfc56}
+S.~Ananthakrishnan and S.~Narayanan.
+\newblock An automatic prosody recognizer using a coupled multi-stream acoustic model and a syntactic-prosodic language model.
+\newblock In \emph{Proceedings. (ICASSP '05). IEEE International Conference on Acoustics, Speech, and Signal Processing, 2005.}, volume~1, pages 269--272. IEEE.
+\newblock \doi{10.1109/icassp.2005.1415102}.
+
+\bibitem[Bendjaballah et~al.(1998)Bendjaballah, Leroy, and Vourdas]{bendjaballah1998bmfg}
+C.~Bendjaballah, J.M. Leroy, and A.~Vourdas.
+\newblock Rate distortion and detection in quantum communication.
+\newblock \emph{IEEE Transactions on Information Theory}, 44\penalty0 (4):\penalty0 1658--1665, 1998.
+\newblock \doi{10.1109/18.681346}.
+
+\bibitem[Bitzer et~al.(2023)Bitzer, Meister, and Zimmer]{bitzer202355o3}
+Matthias Bitzer, Mona Meister, and Christoph Zimmer.
+\newblock Hierarchical-hyperplane kernels for actively learning gaussian process models of nonstationary systems.
+\newblock In \emph{International Conference on Artificial Intelligence and Statistics, 25-27 April 2023, Palau de Congressos, Valencia, Spain}, pages 7897--7912, 2023.
+
+\bibitem[Blumenthal et~al.(2026)Blumenthal, Schaten, Mackner, Bardey, Barth, Buchegger, Ehses, Heide, Holliber, Huemer, et~al.]{blumenthal20262hmn}
+Moritz Blumenthal, Philip Schaten, Daniel Mackner, Christian Bardey, Ingrid Barth, Viktoria Buchegger, Philipp Ehses, Martin Heide, Tina Holliber, Markus Huemer, et~al.
+\newblock mrirecon/bart: version 1.0.00, 2026.
+
+\bibitem[Castaing(2019)]{castaing2019fmqd}
+Anne Castaing.
+\newblock Embodying utopia in 1935: Poetry and the feminized nation.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.385}.
+
+\bibitem[Collaboration(2019)]{collaboration2019ljyu}
+ALICE Collaboration.
+\newblock Scattering studies with low-energy kaon-proton femtoscopy in proton-proton collisions at the {LHC}, 2019.
+
+\bibitem[del Jesus et~al.(2011)del Jesus, G{\'a}mez, Gonz{\'a}lez, and Puerta]{deljesus2011usny}
+Mar{\'\i}a~J. del Jesus, Jos{\'e}~A. G{\'a}mez, Pedro Gonz{\'a}lez, and Jos{\'e}~M. Puerta.
+\newblock On the discovery of association rules by means of evolutionary algorithms.
+\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 1\penalty0 (5):\penalty0 397--415, 2011.
+\newblock \doi{10.1002/widm.18}.
+
+\bibitem[Demark{-}Wahnefried et~al.(2013)Demark{-}Wahnefried, Jones, Snyder, Sloane, Kimmick, Hughes, Badr, Miller, Burke, and Lipkus]{demarkwahnefried2013p7gh}
+Wendy Demark{-}Wahnefried, Lee~W. Jones, Denise~C. Snyder, Richard~J. Sloane, Gretchen~G. Kimmick, Daniel~C. Hughes, Hoda~J. Badr, Paige~E. Miller, Lora~E. Burke, and Isaac~M. Lipkus.
+\newblock Genome wide association identifies novel loci involved in fungal communication.
+\newblock \emph{PLoS Genetics}, 9\penalty0 (8):\penalty0 e1003669, 2013.
+
+\bibitem[Fjeldsoe et~al.(2009)Fjeldsoe, Marshall, and Miller]{fjeldsoe2009iioo}
+Brianna~S. Fjeldsoe, Alison~L. Marshall, and Yvette~D. Miller.
+\newblock Behavior change interventions delivered by mobile telephone short-message service.
+\newblock \emph{American Journal of Preventive Medicine}, 36\penalty0 (2):\penalty0 165--173, 2009.
+\newblock \doi{10.1016/j.amepre.2002.09.040}.
+
+\bibitem[{Hall, Tracy AlanTracy Alan HallUrsula Kleinhenz} et~al.(2019){Hall, Tracy AlanTracy Alan HallUrsula Kleinhenz}, {M{\"u}ller, F. Max}, Castaing, and Hiliquin]{halltracyalantracyal2019btom}
+{Hall, Tracy AlanTracy Alan HallUrsula Kleinhenz}, {M{\"u}ller, F. Max}, Anne Castaing, and Marie Hiliquin.
+\newblock Current emotion research in the semantics of english. a study in subatomic semantics.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, 2019.
+
+\bibitem[Handayanto et~al.(2012)Handayanto, Whidhiasih, Irwan, and Herlawati]{handayanto2012aycr}
+Rahmadya~Trias Handayanto, Retno~N. Whidhiasih, Dadan Irwan, and Herlawati Herlawati.
+\newblock Real-time surveillance system using pattern matching.
+\newblock In \emph{2012 Sixth UKSim/AMSS European Symposium on Computer Modeling and Simulation}, pages 238--242. IEEE, 2012.
+\newblock \doi{10.1038/sj.jp.7210963}.
+
+\bibitem[Harris and Carlson(2019)]{harris2019prpo}
+Jesse~A. Harris and Katy Carlson.
+\newblock Correlate not optional: {PP} sprouting and parallelism in {\textquotedblleft}much less{\textquotedblright} ellipsis.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.707}.
+
+\bibitem[Hillman et~al.(2004)Hillman, Supyani, Kondo, and Suzuki]{hillman2004yawu}
+Bradley~I. Hillman, S.~Supyani, Hideki Kondo, and Nobuhiro Suzuki.
+\newblock A reovirus of the fungus cryphonectria parasitica that is infectious as particles and related to the coltivirus genus of animal pathogens.
+\newblock \emph{Journal of Virology}, 78:\penalty0 892--898, 2004.
+\newblock \doi{10.1128/jvi.78.2.892-898.2004}.
+
+\bibitem[Jin and Ma(2022)]{jin2022k5bl}
+Billy Jin and Will Ma.
+\newblock Online bipartite matching with advice: Tight robustness-consistency tradeoffs for the two-stage model.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Kaplan(2018)]{kaplan20184pxr}
+H.~Kaplan.
+\newblock Internationalizing {IPv6} using 128-bit unicode.
+\newblock Technical report, RFC Editor, 2018.
+
+\bibitem[Latronico and Bolton(2011)]{latronico20116rpf}
+Nicola Latronico and Charles~F Bolton.
+\newblock Critical illness polyneuropathy and myopathy: a major cause of muscle weakness and paralysis.
+\newblock \emph{The Lancet Neurology}, 10\penalty0 (10):\penalty0 931--941, 2011.
+\newblock \doi{10.1016/s1474-4422(11)70178-8}.
+
+\bibitem[Lu et~al.(2017)Lu, Mok, and Jin]{lu2017evmx}
+Shufang Lu, P.Y. Mok, and Xiaogang Jin.
+\newblock A new design concept: 3d to 2d textile pattern design for garments.
+\newblock \emph{Computer-Aided Design}, 89:\penalty0 35--49, 2017.
+\newblock \doi{10.1002/qua.24042}.
+
+\bibitem[MacLeod et~al.(2015)MacLeod, Hill, Koren, and Rane]{macleod20157sdr}
+S.~MacLeod, S.~Hill, G.~Koren, and A.~Rane.
+\newblock \emph{Optimizing Treatment for Children in the Developing World}.
+\newblock Springer International Publishing AG, Cham, Switzerland, 2015.
+
+\bibitem[Marino et~al.(2025)Marino, Wesley, Kendrick, Sutherland, Schwartz, and Crowe]{marino2025jc72}
+G.~Marino, K.~Wesley, Q.~Z. Kendrick, W.~S. Sutherland, X.~L. Schwartz, and E.~Crowe.
+\newblock Association of statin use with preterm birth among kidney transplant recipients.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (5):\penalty0 31--42, 2025.
+\newblock \doi{10.1186/s13052-025-0208-8}.
+
+\bibitem[Martinez and Farias(2014)]{martinez2014v3ca}
+Helard~Becerra Martinez and Myl{\`e}ne C.~Q. Farias.
+\newblock An objective model for audio-visual quality.
+\newblock In \emph{SPIE Proceedings}, volume 9016, page 90160P. SPIE, 2014.
+\newblock \doi{10.1117/12.2042425}.
+
+\bibitem[Martinez-Garcia et~al.(2014)Martinez-Garcia, Calabrese, Hernandez-Garcia, and Lopez]{martinezgarcia2014tr6s}
+Ricardo Martinez-Garcia, Justin~M. Calabrese, E.~Hernandez-Garcia, and C.~Lopez.
+\newblock Minimal mechanisms for vegetation patterns in semiarid regions, 2014.
+
+\bibitem[Marucho(2019)]{marucho2019dcvu}
+Marcelo Marucho.
+\newblock A java application to characterize biomolecules and nanomaterials in electrolyte aqueous solutions.
+\newblock \emph{Computer Physics Communications}, 242:\penalty0 104--119, 2019.
+\newblock \doi{10.48550/arxiv.1801.07201}.
+
+\bibitem[Meixner(1995)]{meixner1995luxi}
+Hubertus Meixner.
+\newblock \emph{Zum Einfluss partizipativer Entwicklungstechniken auf die Benutzerfreundlichkeit von Programmsystemen: eine Feldstudie}.
+\newblock PhD thesis, RWTH Aachen University, Germany, 1995.
+
+\bibitem[Mokshin and Galimzyanov(2018)]{mokshin2018bddl}
+A~V Mokshin and B~N Galimzyanov.
+\newblock Self-consistent description of local density dynamics in simple liquids. the case of molten lithium.
+\newblock \emph{Journal of Physics: Condensed Matter}, 30\penalty0 (8):\penalty0 085102, 2018.
+\newblock \doi{10.1088/1361-648x/aaa7bc}.
+
+\bibitem[Morrissey et~al.(2022)Morrissey, Walling, Wilson, Pemberton, Clutton-Brock, and Kruuk]{morrissey2022zq3t}
+Michael~B. Morrissey, Craig~A. Walling, Alastair~J. Wilson, Josephine~M. Pemberton, Tim~H. Clutton-Brock, and Loeske E.~B. Kruuk.
+\newblock Data from: Genetic analysis of life-history constraint and evolution in a wild ungulate population, 2022.
+
+\bibitem[Nitrini et~al.(2009)Nitrini, Bottino, Albala, {Custodio Capu{\~n}ay}, Ketzoian, {Llibre Rodriguez}, Maestre, {Te Ramos-Cerqueira}, and Caramelli]{nitrini2009kmjd}
+Ricardo Nitrini, C{\'a}ssio~M.C. Bottino, Cecilia Albala, Nilton~Santos {Custodio Capu{\~n}ay}, Carlos Ketzoian, Juan~J. {Llibre Rodriguez}, Gladys~E. Maestre, Ana resa~A. {Te Ramos-Cerqueira}, and Paulo Caramelli.
+\newblock Prevalence of dementia in latin america: a collaborative study of population-based cohorts.
+\newblock \emph{International Psychogeriatrics}, 21\penalty0 (4):\penalty0 622--630, 2009.
+\newblock \doi{10.1017/s1041610209990639}.
+
+\bibitem[Razzouk(2017)]{razzouk2017fibm}
+D~Razzouk.
+\newblock \emph{Estimating costs of residential services. Mental Health Economics: The costs and benefits of psychiatric care}.
+\newblock Springer International Publishing, Cham, 1st ed edition, 2017.
+
+\bibitem[Richardson and Hessey(2009)]{richardson2009m2dt}
+Kathleen Richardson and Sue Hessey.
+\newblock Archiving the self? facebook as biography of social and relational memory.
+\newblock \emph{Journal of Information, Communication and Ethics in Society}, 7\penalty0 (1):\penalty0 25--38, 2009.
+\newblock \doi{10.1108/14779960910938070}.
+
+\bibitem[Schweicket et~al.(2009)Schweicket, Pohlman, Pohlman, et~al.]{schweicket2009bc5b}
+WD~Schweicket, MC~Pohlman, AS~Pohlman, et~al.
+\newblock Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial.
+\newblock \emph{The Lancet}, 373\penalty0 (9678):\penalty0 1874--1882, 2009.
+\newblock \doi{10.1016/s0140-6736(09)60658-9}.
+
+\bibitem[Speiser(1967)]{speiser1967f33c}
+Ambros~P. Speiser.
+\newblock {IFIP} - its structure and its aims.
+\newblock \emph{Aust. Comput. J.}, 1\penalty0 (1):\penalty0 54--56, 1967.
+
+\bibitem[{The World Bank}()]{theworldbanknddxa4}
+{The World Bank}.
+\newblock Population ages 0{\textendash}14.
+
+\bibitem[Usherwood(2010)]{usherwood20104ox3}
+Bob Usherwood.
+\newblock The public replication by david {McMenemy}: 2009, london, facet publishing, 240pp, {\textsterling}39.95, {ISBN} 9781856046169.
+\newblock \emph{Journal of Librarianship and Information Science}, 42\penalty0 (1), 2010.
+\newblock \doi{10.1177/0961000609358138}.
+
+\bibitem[Vijayaraghavan et~al.(2018)Vijayaraghavan, Willaert, and Cuthbertson]{vijayaraghavan2018niiq}
+Bharath Kumar~Tirupakuzhi Vijayaraghavan, Xavier Willaert, and Brian~H. Cuthbertson.
+\newblock Should {ICU} clinicians follow patients after {ICU} discharge? no.
+\newblock \emph{Intensive Care Medicine}, 44\penalty0 (9):\penalty0 1542--1544, 2018.
+\newblock \doi{10.1007/S00134-018-5117-9}.
+
+\bibitem[Wu et~al.(2014)Wu, Leshem, and Wijnholds]{wu2014ho3h}
+Yuntao Wu, Amir Leshem, and Stefan~J. Wijnholds.
+\newblock A computationally efficient calibration algorithm for the {LOFAR} radio astronomical array.
+\newblock In \emph{2014 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, pages 5402--5406. IEEE, 2014.
+\newblock \doi{10.1371/journal.pone.0083874}.
+
+\bibitem[Xu et~al.(2021)Xu, Kini, Psenak, Filsfils, Litkowski, and Bocci]{xu2021biv5}
+X.~Xu, S.~Kini, P.~Psenak, C.~Filsfils, S.~Litkowski, and M.~Bocci.
+\newblock Signaling entropy label capability and entropy readable label depth using {IS}-{IS}.
+\newblock Technical report, RFC Editor, 2021.
+
+\bibitem[Zhang et~al.(2015)Zhang, Donofrio, Shalf, and Jung]{zhang2015zk6e}
+Jie Zhang, David Donofrio, John Shalf, and Myoungsoo Jung.
+\newblock Integrating 3d resistive memory cache into {GPGPU} for energy-efficient data processing.
+\newblock In \emph{2015 International Conference on Parallel Architecture and Compilation (PACT)}, pages 496--497. IEEE, 2015.
+\newblock \doi{10.1109/pact.2015.60}.
+
+\end{thebibliography}

@@ -31,6 +31,7 @@ from __future__ import annotations
 import contextlib
 import gc
 import hashlib
+import logging
 import os
 import re
 import secrets
@@ -48,7 +49,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Protocol
 
 from citeproof import __version__
 from citeproof.adapters.clock import Clock, Sleeper, SystemClock
@@ -123,6 +124,8 @@ __all__ = [
     "UPLOAD_FOLDER",
     "UPLOAD_SUFFIXES",
     "VISITOR_ADDRESS",
+    "VISITOR_COUNTRY",
+    "VISITOR_VIA_API",
     "WINDOWS_RESERVED_NAMES",
     "ClosingWorkspace",
     "HostedLimits",
@@ -228,6 +231,8 @@ class RunStoppedError(CiteProofError):
     code = "run.stopped"
 
 
+_log = logging.getLogger(__name__)
+
 #: Seconds a client told "busy" (HTTP 429 or 503 from CiteProof itself) waits before it tries again.
 RETRY_AFTER_S: Final = 120
 
@@ -236,6 +241,26 @@ RETRY_AFTER_S: Final = 120
 #: server for a request a reverse proxy on the same machine passed on (``X-Real-IP``);
 #: ``None`` elsewhere, and then no per-address limit applies.
 VISITOR_ADDRESS: ContextVar[str | None] = ContextVar("citeproof_visitor_address", default=None)
+#: How to find the country of the visitor of the request being handled (two letters), on a
+#: server that counts its use (``citeproof serve --usage-dir``), for requests that may start a
+#: check; set by the server, never for a browser that sent Global Privacy Control or Do Not
+#: Track. It is called only when a check is accepted, so no other request has its address
+#: looked up. ``None`` elsewhere: such a check counts with the unknown country ``ZZ``.
+VISITOR_COUNTRY: ContextVar[Callable[[], str | None] | None] = ContextVar(
+    "citeproof_visitor_country", default=None
+)
+#: Whether the request being handled came through the REST API (``/api/``), for the count of
+#: checks started through it.
+VISITOR_VIA_API: ContextVar[bool] = ContextVar("citeproof_visitor_via_api", default=False)
+
+
+class UsageSink(Protocol):
+    """Where the run worker reports the checks it starts and ends, on a server that counts
+    its use (:class:`citeproof.pipeline.usage.UsageCounter`)."""
+
+    def check_started(self, *, api: bool) -> None: ...
+
+    def check_ended(self, country: str, *, ok: bool) -> None: ...
 
 
 @dataclass
@@ -876,6 +901,9 @@ class QueuedRun:
     owner: str | None = None
     #: the visitor's network address key (:data:`VISITOR_ADDRESS`), for the per-address limit
     address: str | None = None
+    #: on a server that counts its use: the country of the request that started the check
+    #: (``ZZ``: unknown), for the count of finished checks; ``None``: the check is not counted
+    country: str | None = None
     future: Future[RunResult] | None = None
     run_id: str | None = None
     started: threading.Event = field(default_factory=threading.Event)
@@ -977,6 +1005,8 @@ class RunWorker:
         self.max_pending = max_pending
         #: longest wait of a deletion for its owner's checks to stop
         self.stop_wait_s = STOP_WAIT_S
+        #: where started and ended checks are counted (``citeproof serve --usage-dir``)
+        self.usage: UsageSink | None = None
 
     def _check_room(self, env: RunEnvironment, address: str | None, *, held: int = 0) -> None:
         """Raise :class:`QueueFullError` when the queue owner of ``env`` (or the network
@@ -1116,7 +1146,31 @@ class RunWorker:
             with self._lock:
                 self._pending.remove(job)
             self._finish(job, RunStoppedError(STOP_RESTART))
+            return job
+        self._count_start(job)
         return job
+
+    def _count_start(self, job: QueuedRun) -> None:
+        """Count an accepted check (a counting error is logged, never raised)."""
+        usage = self.usage
+        if usage is None:
+            return
+        try:
+            find = VISITOR_COUNTRY.get()
+            job.country = (find() if find is not None else None) or "ZZ"
+            usage.check_started(api=VISITOR_VIA_API.get())
+        except Exception as exc:
+            _log.error("counting a started check failed: %s", type(exc).__name__)
+
+    def _count_end(self, job: QueuedRun, outcome: RunResult | BaseException) -> None:
+        """Count a check that ended (a counting error is logged, never raised)."""
+        usage = self.usage
+        if usage is None or job.country is None:
+            return
+        try:
+            usage.check_ended(job.country, ok=not isinstance(outcome, BaseException))
+        except Exception as exc:
+            _log.error("counting an ended check failed: %s", type(exc).__name__)
 
     def _order(self) -> list[QueuedRun]:
         """The waiting runs in the order they will start: in turns by queue owner (the owner
@@ -1174,6 +1228,7 @@ class RunWorker:
     def _finish(self, job: QueuedRun, outcome: RunResult | BaseException) -> None:
         fut = job.future
         assert fut is not None
+        self._count_end(job, outcome)
         if isinstance(outcome, BaseException):
             if not self.keep_results:
                 outcome = outcome.with_traceback(None)  # the frames hold the run's data
@@ -1386,7 +1441,9 @@ class RunWorker:
                     self._pending.remove(job)
                     job.request = job.env = job.on_started = None
                     assert job.future is not None
-                    job.future.set_exception(RunStoppedError(STOP_RESTART))
+                    stopped = RunStoppedError(STOP_RESTART)
+                    self._count_end(job, stopped)
+                    job.future.set_exception(stopped)
                 if self._running is not None:
                     self._running.stop_reason = STOP_RESTART
                     self._running.stop.set()

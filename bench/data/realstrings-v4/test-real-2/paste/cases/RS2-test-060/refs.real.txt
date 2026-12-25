@@ -1,0 +1,12 @@
+M.Kh. Pravdina, I.K. Kabardin, V.I. Polyakova, D.V. Kulikov, V.G. Meledin, V.A. Pavlov, M.R. Gordienko, and N.I. Yavorsky, Hydraulic flow instability in a Ranque tube, J. Appl. Mech. Tech. Phys., 2020, Vol. 61, No. 3, P. 384–390.
+R. Hilsch, The use of the expansion of gases in a centrifugal field as cooling process, Rev. Sci. Instruments, 1947, Vol. 18, No. 2, P. 108–113.
+K. Stephan, S. Lin, M. Durst, F. Huang, and D. Seher, An investigation of energy separation in a vortex tube, Intern. J. Heat Mass Transfer, 1983, Vol. 25, No. 3, P. 341–348.
+Chang-Soo Kim and Chang-Hyun Sohn, Dynamic characteristics of an unsteady flow through a vortex tube, J. Mech. Sci. Technol. (KSME Inter. J.), 2006, Vol. 20, No. 12, P. 2209–2217.
+Yunpeng Xue, Maziar Arjomandi, and Richard Kelso, Experimental study of the thermal separation in a vortex tube, Experim. Therm. Fluid Sci., 2013, Vol. 46, P. 175–182.
+N. Li, Z.Y. Zeng, Z. Wang, X.H. Han, and G.M. Chen, Experimental study of the energy separation in a vortex tube, Inter. J. Refrigeration, 2015, Vol. 55, P. 93–101.
+B. Ahlborn and S. Groves, Secondary flow in a vortex tube, Fluid Dyn. Res., 1997, Vol. 21, No. 2, P. 73–86.
+D.G. Akhmetov, T.D. Akhmetov, and V.A. Pavlov, Flow structure in a Ranque-Hilsch vortex tube, Dokl. Phys., 2018, Vol. 480, No. 6, P. 235–238.
+T.B. Bendjamin and B.J.S. Barnard, A study of the motion of a cavity of a rotating liquid, J. Fluid Mech., 1964, Vol. 19, P. 193–209.
+I.K. Kabardin, LDA-based experimental study of flow crisis in the Ranque-Hilsch vortex tube, Thermophysics and Aeromechanics, 2022, Vol. 29, No. 5, P. 673–681.
+V.A. Arbuzov, Yu.N. Dubnishchev, A.V. Lebedev, M.Kh. Pravdina, and N.I. Yavorsky, Observation of large-scale hydrodynamic structures in a vortex tube and the Ranque effect, Tech. Phys. Let., 1997, Vol. 23, No. 12, P. 938–940.
+I.K. Kabardin, N.I. Yavorsky, V.G. Meledin, M.Kh. Pravdina, and M.R. Gordienko, Regime analysis in Ranque tubes with circular and square working channels, J. Appl. Mech. Tech. Phys., 2020, Vol. 61, No. 1, P. 37–44.

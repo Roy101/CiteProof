@@ -537,6 +537,7 @@ def gate(
     author_date: bool,
     style_weak: bool,
     parse_unstable: bool,
+    style_contested: bool = False,
     title_in_emphasis: bool = False,
     unstable_title: bool = True,
     lines: Sequence[str] = (),
@@ -546,6 +547,7 @@ def gate(
     :func:`emphasis_overlap` (documents only). A reference longer than the entry limit is
     unreadable at once: no cap and no other test is run on it (its text may be very long).
     ``lines`` are the reference's lines before joining (for :func:`line_start_head`).
+    ``style_contested``: the list's style was detected below HIGH (:mod:`.caps`).
     ``unstable_title``: the readings of an unstable parse disagree on where the title ends in a
     way that leaves this title in doubt (``False`` when the other reading only runs the same
     title on into the next field)."""
@@ -554,7 +556,9 @@ def gate(
     if shape == "entry_too_long":
         reasons.add(shape)
         return GateResult(ReadTier.UNREADABLE, tuple(sorted(reasons)), _lowered(parsed, reasons))
-    capped, cap_reasons = cap_reference(parsed, text, split_reasons=split_reasons, style_weak=style_weak)
+    capped, cap_reasons = cap_reference(
+        parsed, text, split_reasons=split_reasons, style_weak=style_weak, style_contested=style_contested
+    )
     reasons.update(cap_reasons)
     hard: list[str] = []
     hard.extend(sorted(_DAMAGE_REASONS & reasons))

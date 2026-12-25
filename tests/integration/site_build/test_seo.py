@@ -165,13 +165,29 @@ def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -
     assert data["isAccessibleForFree"] is True
     assert data["url"] == f"https://{DOMAIN}/"
     assert data["downloadUrl"] == "https://github.com/example-owner/citeproof/releases/latest"
-    assert data["softwareVersion"] == "0.2.1"
-    assert data["datePublished"] == "2026-12-24"  # from CITATION.cff, for the same version
-    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.1"
+    assert data["softwareVersion"] == "0.2.2"
+    # the first release (the oldest CHANGELOG heading), never the build date; the last release
+    # date from CITATION.cff, for the same version
+    assert data["datePublished"] == "2026-12-17"
+    assert data["dateModified"] == "2026-12-25"
+    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.2"
     assert data["softwareHelp"] == {"@type": "CreativeWork", "url": f"https://{DOMAIN}/quick-start.html"}
     assert data["sameAs"] == [
         "https://github.com/example-owner/citeproof",
         "https://pypi.org/project/citeproof/",
+        "https://github.com/example-owner/citeproof/pkgs/container/citeproof",
+    ]
+    usask = {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Saskatchewan",
+        "url": "https://www.usask.ca",
+    }
+    assert data["sourceOrganization"] == [
+        {"@type": "Organization", "name": name, "url": url, "parentOrganization": usask}
+        for name, url in (
+            ("Software Research Lab", "https://srlab.usask.ca/"),
+            ("Interactive Software Engineering Lab", "https://ise.usask.ca/"),
+        )
     ]
     assert data["author"] == {"@id": f"https://{DOMAIN}/#author"}
     assert "Semantic Scholar" in " ".join(data["featureList"])
@@ -197,6 +213,11 @@ def test_home_graph_names_the_site_the_source_and_the_author(
         "name": "Palash Ranjan Roy",
         "url": "https://palashroy.me",
         "sameAs": ["https://github.com/Roy101", "https://palashroy.me"],
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Saskatchewan",
+            "url": "https://www.usask.ca",
+        },
     }
     # one description of the program wherever it is described
     assert website["description"] == _node(home, "SoftwareApplication")["description"] == site.SITE_SUMMARY
@@ -330,8 +351,25 @@ def test_guides_are_described_as_articles(site: ModuleType, domain_bundle: dict[
     pages = site.render_pages(settings, ROOT / "docs" / "site")
     assert _node(pages["check-dois.html"].decode(), "TechArticle")["dateModified"] == "2026-12-01"
     assert "dateModified" not in _node(pages["accuracy.html"].decode(), "TechArticle")
+    # datePublished: the commit that added the page's own source; never after dateModified
+    settings = site.Settings(
+        domain=DOMAIN,
+        page_dates=(("check-dois.html", "2026-12-01"),),
+        page_first_dates=(("check-dois.html", "2026-11-20"), ("accuracy.html", "2026-10-02")),
+    )
+    pages = site.render_pages(settings, ROOT / "docs" / "site")
+    dois = _node(pages["check-dois.html"].decode(), "TechArticle")
+    assert (dois["datePublished"], dois["dateModified"]) == ("2026-11-20", "2026-12-01")
+    assert _node(pages["accuracy.html"].decode(), "TechArticle")["datePublished"] == "2026-10-02"
+    # from the repository's history: the same for every build, and only for listed pages
+    first = dict(site.git_page_first_dates(ROOT))
+    if first:
+        assert set(first) <= {p.file for p in site.PAGES}
+        assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) for d in first.values())
+        assert first == dict(site.git_page_first_dates(ROOT))
     # pages that are not guides are not articles
-    for name in ("faq.html", "quick-start.html", "privacy.html"):
+    assert {"quick-start.html", "ci.html"} <= site.ARTICLE_PAGES
+    for name in ("faq.html", "privacy.html", "rules.html", "usage.html"):
         assert "TechArticle" not in domain_bundle[name].decode(), name
 
 
@@ -513,8 +551,8 @@ def test_citation_cff(site: ModuleType) -> None:
     assert cff["cff-version"] == "1.2.0"
     assert cff["title"] == "CiteProof"
     assert cff["type"] == "software"
-    assert str(cff["version"]) == "0.2.1"
-    assert str(cff["date-released"]) == "2026-12-24"
+    assert str(cff["version"]) == "0.2.2"
+    assert str(cff["date-released"]) == "2026-12-25"
     assert cff["license"] == "MIT"
     assert cff["repository-code"] == "https://github.com/Roy101/CiteProof"
     assert cff["url"] == "https://citeproof.usask.ca"
@@ -524,7 +562,7 @@ def test_citation_cff(site: ModuleType) -> None:
     assert "email" not in author and "orcid" not in author
     assert cff["abstract"] == site.SITE_SUMMARY
     assert tuple(cff["keywords"]) == site.KEYWORDS
-    assert site.citation_release(ROOT) == ("0.2.1", "2026-12-24")
+    assert site.citation_release(ROOT) == ("0.2.2", "2026-12-25")
 
 
 def test_readme_uses_the_same_description_and_no_keyword_line(site: ModuleType) -> None:

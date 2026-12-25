@@ -1,0 +1,10 @@
+Kellogg, D. Q., Gold, A. J., Cox, S., Addy, K., & August, P. V. (2010). A geospatial approach for assessing denitrification sinks within lower-order catchments. Ecological Engineering, 36(11), 1596–1606.
+Rabalais, N. N., Turner, R. E., & Scavia, D. (2002). Beyond science into policy: Gulf of mexico hypoxia and the mississippi river: Nutrient policy development for the mississippi river watershed reflects the accumulated scientific evidence that the increase in nitrogen loading is the primary factor in the worsening of hypoxia in the northern gulf of mexico. BioScience, 52(2), 129–142. https://doi.org/10.1641/0006-3568(2002)052[0129:BSIPGO]2.0.CO;2
+Pebesma, E. J. (2018). Simple Features for R: Standardized Support for Spatial Vector Data. The R Journal, 10(1), 439–446.
+Zeileis, A., & Grothendieck, G. (2005). Zoo: S3 infrastructure for regular and irregular time series. Journal of Statistical Software, 14(6), 1–27.
+Pebesma, E. J. (2004). Multivariable geostatistics in S: The gstat package. Computers & Geosciences, 30, 683–691.
+Gräler, B., Pebesma, E. J., & Heuvelink, G. (2016). Spatio-temporal interpolation using gstat. The R Journal, 8, 204–218. https://doi.org/10.32614/RJ-2016-014
+Bivand, R. S., Pebesma, E. J., & Gomez-Rubio, V. (2013). Applied spatial data analysis with R, second edition. Springer, NY. https://doi.org/10.1007/978-1-4614-7618-4
+Bengtsson, H. (2021). A Unifying Framework for Parallel and Distributed Processing in R using Futures. In The R Journal. https://doi.org/10.32614/RJ-2021-048
+Pebesma, E. J., Mailund, T., & Hiebert, J. (2016). Measurement units in R. R Journal, 8(2), 486–494.
+Jin, S., Homer, C., Yang, L., Danielson, P., Dewitz, J., Li, C., Zhu, Z., Xian, G., & Howard, D. (2019). Overall methodology design for the united states national land cover database 2016 products. Remote Sensing, 11(24), 2971. https://doi.org/10.3390/rs11242971

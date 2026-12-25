@@ -10,6 +10,9 @@ make sense on a server:
 * ``when(dt)``: a UTC timestamp as ``2026-12-11 09:00 UTC``.
 * ``filesize(n)``: ``12.3 KiB``.
 * ``plural(n, word)``: ``1 record`` / ``3 records``.
+* ``message_text(text)``: a finding message as shown on a page, without the BibTeX braces
+  around a DOI, without an enum name in parentheses and with ``reference 1`` for the quoted key
+  ``'1.'`` of a pasted list. The exports keep the message as it is.
 
 Every filter is pure: the same value gives the same text.
 """
@@ -39,6 +42,7 @@ __all__ = [
     "data_text",
     "filesize",
     "input_format_label",
+    "message_text",
     "plural",
     "record_url",
     "review_reason",
@@ -196,6 +200,27 @@ _DOC_REF: Final = re.compile(
 )
 
 
+#: ``'{10.1000/x}'`` -> ``'10.1000/x'``: BibTeX braces around a DOI shown in a message.
+_BRACED_DOI: Final = re.compile(r"\{(10\.[0-9]{4,9}/[^{}\s]+)\}")
+#: `` (LIKELY_FABRICATED)``: an enum name in parentheses at the end of a sentence.
+_ENUM_NAME: Final = re.compile(r" \((?:[A-Z]+_)+[A-Z]+\)(?=[.;,:]?(?:\s|$))")
+#: ``'12.'``, or ``12.`` after "with": the key of an entry of a pasted numbered list.
+_LIST_KEY: Final = re.compile(r"'([0-9]{1,4})\.'|(?<=\bwith )([0-9]{1,4})\.(?= but\b)")
+
+
+def message_text(text: str | None) -> str:
+    """A finding message for a page: ``DOI '{10.1/x}' of '3.' ... (LIKELY_FABRICATED).``
+    becomes ``DOI '10.1/x' of reference 3 ...``. Only the display changes."""
+    if not text:
+        return ""
+    out = _BRACED_DOI.sub(r"\1", text)
+    out = _ENUM_NAME.sub("", out)
+    out = _LIST_KEY.sub(lambda m: f"reference {m.group(1) or m.group(2)}", out)
+    if out.startswith("reference "):
+        out = "R" + out[1:]
+    return out.replace("Reference reference ", "Reference ")
+
+
 def user_text(text: str | None) -> str:
     """Text of a definition without references to the project's own documents
     (``(docs/STATISTICS.md section 2.1)``)."""
@@ -308,6 +333,7 @@ WEB_FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
     "correction_reason": correction_reason,
     "review_reason": review_reason,
     "user_text": user_text,
+    "message_text": message_text,
     "data_text": data_text,
     "input_format_label": input_format_label,
     "percent": percent,

@@ -50,7 +50,7 @@ COPY src ./src
 
 # Exact versions and hashes from uv.lock: the same libraries as every other install, so the
 # same inputs, configuration and evidence snapshot give the same result_hash.
-RUN uv export --frozen --no-emit-project --extra api --extra pandoc \
+RUN uv export --frozen --no-emit-project --extra api --extra pandoc --extra server \
         --format requirements-txt --output-file /tmp/requirements.txt \
  && uv build --wheel --out-dir /tmp/dist \
  && uv venv --python /usr/local/bin/python3.12 /opt/citeproof \

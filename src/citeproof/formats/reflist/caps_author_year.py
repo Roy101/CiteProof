@@ -63,11 +63,17 @@ _M: Final = Confidence.MEDIUM
 _L: Final = Confidence.LOW
 _NAME_FIELDS: Final = ("author", "editor")
 
-#: Two names glued together: a capitalised word with a lower-case run of four or more letters,
-#: then a capital and a lower-case letter (``EdwardCorbett``).
-_GLUED_NAMES_RE: Final = re.compile(r"(?<![^\W\d_])(?P<head>[A-Z][a-z]{4,})[A-Z][a-z]")
+#: Two names glued together: a capitalised word with a lower-case run of three or more letters,
+#: then a capital and a lower-case letter (``EdwardCorbett``, ``CélineVan``; accented letters
+#: count as letters). A name prefix with an inner capital (``VanderPlas``) is a prefix only at
+#: the start of the word, where the match starts.
+_GLUED_NAMES_RE: Final = re.compile(
+    r"(?<![^\W\d_])(?P<head>[A-ZÀ-ÖØ-Þ][a-zß-öø-ÿ]{3,})[A-ZÀ-ÖØ-Þ][a-zß-öø-ÿ]"
+)
 #: Name prefixes printed with an inner capital (``VanderPlas``, ``DellaPietra``).
-_INNER_CAPITAL_PREFIXES: Final = frozenset({"vander", "vanden", "vande", "della", "delle", "dalla"})
+_INNER_CAPITAL_PREFIXES: Final = frozenset(
+    {"vander", "vanden", "vande", "vonder", "della", "delle", "dalla", "dela", "fitz", "abou"}
+)
 #: An initial glued to a name (``A.Keith-Lucas``) or a capital glued to a name (``GHarlow``).
 _GLUED_INITIAL_RE: Final = re.compile(
     r"(?<![^\W\d_])[A-Z]\.[A-Z][a-z]{2,}"  # "A.Keith-Lucas"

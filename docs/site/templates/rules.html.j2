@@ -16,13 +16,22 @@ correction, formats.
 {{ m.toc_nav(ns.counted, "Categories") }}
 <article class="doc wide">
 <p>A rule only fires on evidence. When it lists <em>required evidence</em>, the named registry must have answered with those fields; a registry that was unavailable never produces a finding. A <em>suggested fix</em> waits for your approval; an <em>automatic fix</em> may be applied by <code>citeproof fix --approve-autofix</code>, and only with values taken from registry records. Severities can be changed or rules switched off per project (<code>citeproof rules list</code>, or the Rules page of the web interface).</p>
+<section class="cs-rules" aria-labelledby="before-a-submission">
+<h2 id="before-a-submission">Most relevant before a computer-science submission</h2>
+<p>The rules about whether a conference or journal paper's references hold up: fabricated or mixed-up references, DOIs that point elsewhere, cited keys missing from the bibliography, superseded preprints and retracted works.</p>
+<ul>
+{% for rule_id, title in submission_rules %}
+<li><a href="#{{ rule_id }}"><code>{{ rule_id }}</code></a> {{ title }}</li>
+{% endfor %}
+</ul>
+</section>
 <p class="muted">Severity: <span class="badge tone-error">Error</span> <span class="badge tone-warning">Warning</span> <span class="badge tone-info">Info</span>. Scope says what one finding is about: an entry, a citation, a group of entries or the whole document.</p>
 {#- the guide that explains how to use the rules of a category, by category -#}
 {% set guides = {
-  "syntax": ("bibtex-duplicates.html", "Find duplicate and incomplete BibTeX entries"),
+  "syntax": ("bibtex-duplicates.html", "Find errors, duplicates and incomplete entries in a BibTeX file"),
   "integrity": ("fake-references.html", "How to check a paper for fake or hallucinated citations"),
-  "duplicates": ("bibtex-duplicates.html", "Find duplicate and incomplete BibTeX entries"),
-  "consistency": ("bibtex-duplicates.html", "Find duplicate and incomplete BibTeX entries"),
+  "duplicates": ("bibtex-duplicates.html", "Find errors, duplicates and incomplete entries in a BibTeX file"),
+  "consistency": ("bibtex-duplicates.html", "Find errors, duplicates and incomplete entries in a BibTeX file"),
   "style": ("latex-pdf-references.html", "Check LaTeX and PDF references before submission"),
   "status": ("retracted-references.html", "Find retracted papers in a reference list"),
   "coverage": ("latex-pdf-references.html", "Check LaTeX and PDF references before submission"),
@@ -34,7 +43,7 @@ correction, formats.
 {% if section.category in guides %}
 <p class="help">Guide: <a href="{{ guides[section.category][0] }}">{{ guides[section.category][1] }}</a>.</p>
 {% endif %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="rules">
 <colgroup>
 <col class="c-rule">

@@ -1,0 +1,49 @@
+Abdi, H. and Williams, L. J.: Principal component analysis, WIREs Comp. Stat., 2, 433–459, 10.1002/wics.101, 2010.
+Amit, H., Choblet, G., Olson, P., Monteux, J., Deschamps, F., Langlais, B., and Tobie, G.: Towards more realistic core-mantle boundary heat flux patterns: a source of diversity in planetary dynamos, Prog. Earth Planet. Sci., 2, 26, 10.1186/s40645-015-0056-3, 2015.
+Arnould, M., Coltice, N., Flament, N., and Mallard, C.: Plate tectonics and mantle controls on plume dynamics, Earth Planet. Sc. Lett., 547, 116439, 10.1016/j.epsl.2020.116439, 2020.
+Besse, J. and Courtillot, V.: Apparent and true polar wander and the geometry of the geomagnetic field over the last 200 Myr, J. Geophys. Res., 107, EPM 6-1–EPM 6-31, 10.1029/2000JB000050, 2002.
+Billen, M. I.: Modeling the dynamics of subducting slabs, Annu. Rev. Earth Planet. Sci., 36, 325–356, 10.1146/annurev.earth.36.031207.124129, 2008.
+Bocher, M., Coltice, N., Fournier, A., and Tackley, P. J.: A sequential data assimilation approach for the joint reconstruction of mantle convection and surface tectonics, Geophys. J. Int., 204, 200–214, 2016.
+Bower, D. J., Gurnis, M., and Flament, N.: Assimilating lithosphere and slab history in 4-D Earth models, Phys. Earth Planet. Int., 238, 8–22, 10.1016/j.pepi.2014.10.013, 2015.
+Bunge, H.-P., Hagelberg, C., and Travis, B.: Mantle circulation models with variational data assimilation: inferring past mantle flow and structure from plate motion histories and seismic tomography, Geophys. J. Int., 152, 280–301, 2003.
+Burke, K., Steinberger, B., Torsvik, T. H., and Smethurst, M. A.: Plume Generation Zones at the margins of Large Low Shear Velocity Provinces on the core–mantle boundary, Earth Planet. Sc. Lett., 265, 49–60, 10.1016/j.epsl.2007.09.042, 2008.
+Čadek, O. and Fleitout, L.: Effect of lateral viscosity variations in the top 300 km on the geoid and dynamic topography, Geophys. J. Int., 152, 566–580, 2003.
+Cambiotti, G., Ricard, Y., and Sabadini, R.: New insights into mantle convection true polar wander and rotational bulge readjustment, Earth Planet. Sc. Lett., 310, 538–543, 10.1016/j.epsl.2011.08.009, 2011.
+Cammarano, F., Tackley, P., and Boschi, L.: Seismic, petrological and geodynamical constraints on thermal and compositional structure of the upper mantle: global thermochemical models, Geophys. J. Int., 187, 1301–1318, 2011.
+Cao, X., Flament, N., and Müller, R. D.: Coupled evolution of plate tectonics and basal mantle structure, Geochem. Geophys. Geosyst., 22, e2020GC009244, 2021.
+Coltice, N., Gérault, M., and Ulvrová, M.: A mantle convection perspective on global tectonics, Earth Sci. Rev., 165, 120–150, 2017.
+Coltice, N., Husson, L., Faccenna, C., and Arnould, M.: What drives tectonic plates?, Sci. Adv., 5, eaax4295, 10.1126/sciadv.aax4295, 2019.
+Courtillot, V. and Besse, J.: Magnetic field reversals, polar wander, and core-mantle coupling, Science, 237, 1140–1147, 1987.
+Crameri, F., Tackley, P., Meilick, I., Gerya, T., and Kaus, B.: A free plate surface and weak oceanic crust produce single-sided subduction on Earth, Geophys. Res. Lett., 39, L03306, 10.1029/2011GL050046, 2012.
+Crough, S. T. and Jurdy, D. M.: Subducted lithosphere, hotspots, and the geoid, Earth Planet. Sc. Lett., 48, 15–22, 1980.
+Dannberg, J., Gassmoeller, R., Thallner, D., LaCombe, F., and Sprain, C.: Changes in core-mantle boundary heat flux patterns throughout the supercontinent cycle, Geophys. J. Int., 237, 1251–1274, 10.1093/gji/ggae075, 2024.
+Davaille, A. and Romanowicz, B.: Deflating the LLSVPs: Bundles of Mantle Thermochemical Plumes Rather Than Thick Stagnant “Piles”, Tectonics, 39, 10, 2020.
+Durand, S., Debayle, E., Ricard, Y., Zaroli, C., and Lambotte, S.: Confirmation of a change in the global shear velocity pattern at around 1000 km depth, Geophys. J. Int., 211, 1628–1639, 2017.
+Dziewonski, A. M. and Anderson, D. L.: Preliminary reference Earth model, Phys. Earth Planet. Int., 25, 297–356, 10.1016/0031-9201(81)90046-7, 1981.
+Dziewonski, A. M., Hager, B. H., and O'Connell, R. J.: Large-scale heterogeneities in the lower mantle, J. Geophys. Res., 82, 239–255, 1977.
+Dziewonski, A. M., Lekic, V., and Romanowicz, B. A.: Mantle Anchor Structure: An argument for bottom up tectonics, Earth Planet. Sc. Lett., 299, 69–79, 10.1016/j.epsl.2010.08.013, 2010.
+Flament, N.: Present-day dynamic topography and lower-mantle structure from palaeogeographically constrained mantle flow models, Geophys. J. Int., 216, 2158–2182, 10.1093/gji/ggz120, 2019.
+Flament, N., Gurnis, M., Williams, S., Seton, M., Skogseid, J., Heine, C., and Müller, R. D.: Topographic asymmetry of the South Atlantic from global models of mantle flow and lithospheric stretching, Earth Planet. Sc. Lett., 387, 107–119, 10.1016/j.epsl.2013.11.017, 2014.
+Flament, N., Bodur, Ö. F., Williams, S. E., and Merdith, A. S.: Assembly of the basal mantle structure beneath Africa, Nature, 603, 846–851, 10.1038/s41586-022-04538-y, 2022.
+Frasson, T., Labrosse, S., Nataf, H.-C., Coltice, N., and Flament, N.: Supplementary data to Frasson et al. 2024 [Data set], Zenodo [data set], 10.5281/zenodo.10868304, 2024.
+Garnero, E. J. and Helmberger, D. V.: A very slow basal layer underlying large-scale low-velocity anomalies in the lower mantle beneath the Pacific: evidence from core phases, Phys. Earth Planet. Int., 91, 161–176, 1995.
+Garnero, E. J. and McNamara, A. K.: Structure and dynamics of Earth's lower mantle, Science, 320, 626–628, 10.1126/science.1148028, 2008.
+Glatzmaier, G. A., Coe, R. S., Hongre, L., and Roberts, P. H.: The role of the Earth's mantle in controlling the frequency of geomagnetic reversals, Nature, 401, 885–890, 1999.
+Goldreich, P. and Toomre, A.: Some remarks on polar wandering, J. Geophys. Res., 74, 2555–2567, 1969.
+Greff-Lefftz, M. and Besse, J.: Sensitivity experiments on True Polar Wander, Geochem. Geophy. Geosy., 15, 4599–4616, 10.1002/2014GC005504, 2014.
+Gross, R. S. and Vondrák, J.: Astrometric and space-geodetic observations of polar wander, Geophys. Res. Lett., 26, 2085–2088, 10.1029/1999GL900422, 1999.
+Guerri, M., Cammarano, F., and Tackley, P.: Modelling Earth's surface topography: Decomposition of the static and dynamic components, Phys. Earth Planet. Int., 261, 172–186, 2016.
+Gumerov, N. A. and Duraiswami, R.: Recursive computation of spherical harmonic rotation coefficients of large degree, in: Excursions in Harmonic Analysis, Volume 3: The February Fourier Talks at the Norbert Wiener Center, Springer, 105–141, 10.1007/978-3-319-13230-3_5, 2015.
+Hager, B. H.: Subducted slabs and the geoid: Constraints on mantle rheology and flow, J. Geophys. Res., 89, 6003–6015, 1984.
+Hager, B. H., Clayton, R. W., Richards, M. A., Comer, R. P., and Dziewonski, A. M.: Lower mantle heterogeneity, dynamic topography and the geoid, Nature, 313, 541–545, 1985.
+Kirschvink, J. L., Ripperdan, R. L., and Evans, D. A.: Evidence for a large-scale reorganization of Early Cambrian continental masses by inertial interchange true polar wander, Science, 277, 541–545, 1997.
+Kutzner, C. and Christensen, U. R.: Simulated geomagnetic reversals and preferred virtual geomagnetic pole paths, Geophys. J. Int., 157, 1105–1118, 10.1111/j.1365-246X.2004.02309.x, 2004.
+Lay, T. and Helmberger, D. V.: A shear velocity discontinuity in the lower mantle, Geophys. Res. Lett., 10, 63–66, 1983.
+Liu, X. and Zhong, S.: The long-wavelength geoid from three-dimensional spherical models of thermal and thermochemical mantle convection, J. Geophys. Res.-Solid, 120, 4572–4596, 10.1002/2015JB012016, 2015.
+Mao, W. and Zhong, S.: Constraints on mantle viscosity from itermediate-wavelength geoid anomalies in mantle convection models with plate motion history, J. Geophys. Res.-Solid, 126, e2020JB021561, 2021.
+Merdith, A. S., Williams, S. E., Collins, A. S., Tetley, M. G., Mulder, J. A., Blades, M. L., Young, A., Armistead, S. E., Cannon, J., Zahirovic, S., and Müller, R. D.: Extending full-plate tectonic models into deep time: Linking the Neoproterozoic and the Phanerozoic, Earth-Sci. Rev., 214, 103477, 2021.
+Mosca, I., Cobden, L., Deuss, A., Ritsema, J., and Trampert, J.: Seismic and mineralogical structures of the lower mantle from probabilistic tomography, J. Geophys. Res., 117, B06304, 2012.
+Mound, J. E. and Davies, C. J.: Longitudinal structure of Earth's magnetic field controlled by lower mantle heat flow, Nat. Geosci., 16, 380–385, 2023.
+Müller, R. D., Flament, N., Cannon, J., Tetley, M. G., Williams, S. E., Cao, X., Bodur, Ö. F., Zahirovic, S., and Merdith, A.: A tectonic-rules-based mantle reference frame since 1 billion years ago – implications for supercontinent cycles and plate–mantle system evolution, Solid Earth, 13, 1127–1159, 2022.
+Munk, W. H. and MacDonald, G. J.: The rotation of the Earth; a geophysical discussion, Cambridge University Press, 10.1017/S0016756800060726, 1960.
+Nakagawa, T. and Tackley, P. J.: Lateral variations in CMB heat flux and deep mantle seismic velocity caused by a thermal–chemical-phase boundary layer in 3D spherical convection, Earth Planet. Sc. Lett., 271, 348–358, 2008.

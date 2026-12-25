@@ -1,0 +1,213 @@
+\begin{thebibliography}{37}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{\'A}lvarez et~al.(2026){\'A}lvarez, {Parada G.}, Due{\~n}as, and Arroyo]{alvarez20263i73}
+Guillermo~Chinarro {\'A}lvarez, Hugo~A. {Parada G.}, Juan~Carlos Due{\~n}as, and David Arroyo.
+\newblock On the design of {PUF}-based authentication protocols for {IIoT}.
+\newblock In \emph{Lecture Notes in Networks and Systems}, pages 374--379. Springer Nature Switzerland, 2026.
+\newblock ISBN 9783032169945.
+\newblock \doi{10.1007/978-9-032-16995-2_33}.
+
+\bibitem[Boyd et~al.(2012)Boyd, McKernan, Mullin, and Old]{boyd20122xe2}
+H~Boyd, S~McKernan, B~Mullin, and A~Old.
+\newblock Improving healthcare through the use of co-design.
+\newblock \emph{The New Zealand medical journal}, 125:\penalty0 76--87, 2012.
+
+\bibitem[{Chei Sian Lee} et~al.(2010){Chei Sian Lee}, Goh, and Chua]{cheisianlee20106gro}
+{Chei Sian Lee}, Dion Hoe-Lian Goh, and Alton~Y.K. Chua.
+\newblock An analysis of knowledge management mechanisms in healthcare portals.
+\newblock \emph{Journal of Librarianship and Information Science}, 42\penalty0 (1):\penalty0 20--44, 2010.
+\newblock \doi{10.1177/0961000609351371}.
+
+\bibitem[Chiba et~al.(2013)Chiba, Lin, Kondo, Kanematsu, and Suzuki]{chiba2013ibxf}
+Sotaro Chiba, Yu-Hsin Lin, Hideki Kondo, Satoko Kanematsu, and Nobuhiro Suzuki.
+\newblock A novel victorivirus from a phytopathogenic fungus, rosellinia necatrix, is infectious as particles and targeted by {RNA} silencing.
+\newblock \emph{Journal of Virology}, 87:\penalty0 6727--6738, 2013.
+\newblock \doi{10.1128/jvi.00557-13}.
+
+\bibitem[Dubin et~al.(2012)Dubin, Martz, Eisenstatt, Fox, Logar, and Kolls]{dubin201264wx}
+Patricia~J. Dubin, Ashley Martz, Jessica~R. Eisenstatt, Michael~D. Fox, Alison Logar, and Jay~K. Kolls.
+\newblock The d-lemma: To screen or not to screen for 25-hydroxyvitamin d concentrations.
+\newblock \emph{Infection and Immunity}, 80\penalty0 (1):\penalty0 398--409, 2012.
+
+\bibitem[Faivre-Moskalenko et~al.(2014)Faivre-Moskalenko, Bernaud, Thomas, Tartour, Beck, Iazykov, Danial, Lourdin, Muriaux, and Castelnovo]{faivremoskalenko2014qcmp}
+Cendrine Faivre-Moskalenko, Julien Bernaud, Audrey Thomas, Kevin Tartour, Yvonne Beck, Maksym Iazykov, John Danial, Morgane Lourdin, Delphine Muriaux, and Martin Castelnovo.
+\newblock {RNA} control of {HIV}-1 particle size polydispersity, 2014.
+
+\bibitem[Fjeldsoe et~al.(2009)Fjeldsoe, Marshall, and Miller]{fjeldsoe20097ogw}
+Brianna~S. Fjeldsoe, Alison~L. Marshall, and Yvette~D. Miller.
+\newblock \emph{Behavior Change Interventions Delivered by Mobile Telephone Short-Message Service}, volume~36.
+\newblock 2009.
+\newblock \doi{10.1016/j.amepre.2008.09.040}.
+
+\bibitem[Haake(1989)]{haake1989np2w}
+Gisela Haake.
+\newblock Der testarbeitsplatz f{\"u}r die systemsoftware des kommunikationssystems hicom.
+\newblock \emph{Inform. Spektrum}, 12\penalty0 (6):\penalty0 331--336, 1989.
+
+\bibitem[Hayashi et~al.(2018)Hayashi, Ogino, Sakai, and Sugimoto]{hayashi2018e3wd}
+Yasuhiro Hayashi, Takahiro Ogino, Tadakatsu Sakai, and Shigeki Sugimoto.
+\newblock Stringy excited baryons in holographic quantum chromodynamics.
+\newblock \emph{Algebraic Geometry}, pages 131--159, 2018.
+\newblock \doi{10.14231/ag-2018-005}.
+
+\bibitem[Heidolph(2027)]{heidolph2027wvg3}
+Karl~Erich Heidolph.
+\newblock Context relations among sentences in a generative grammar.
+\newblock \emph{Kybernetika}, 2\penalty0 (3):\penalty0 274--281, 2027.
+
+\bibitem[Holden and Vazquez(2027)]{holden20276hku}
+H.~Holden and U.~Vazquez.
+\newblock Lattice study of charge density waves near zero temperature.
+\newblock \emph{Computer Physics Communications}, 242\penalty0 (6):\penalty0 105--122, 2027.
+\newblock \doi{10.1016/j.cpc.2027.08.097}.
+
+\bibitem[Hsu et~al.(1995)Hsu, Hsu, and Schwartz]{hsu1995mm3l}
+Stephen~M Hsu, Stephen~M Hsu, and Lyle~H Schwartz.
+\newblock A glimpse of materials research in china.
+\newblock Technical report, National Institute of Standards and Technology, 1995.
+
+\bibitem[{International Organization for Standardization}(2016)]{internationalorganiz2016p4ao}
+{International Organization for Standardization}.
+\newblock \emph{{ISO}/{TR} 12300: Health informatics: Principles of mapping between terminological systems}.
+\newblock Associa{\c{c}}{\~a}o Brasileira de Normas T{\'e}cnicas, Brasil, 2016.
+
+\bibitem[Kaye and Beattie(2015)]{kaye20155u5i}
+Paul~M. Kaye and Lynette Beattie.
+\newblock Lessons from other diseases: granulomatous inflammation in leishmaniasis.
+\newblock \emph{Seminars in Immunopathology}, 38:\penalty0 249--260, 2015.
+\newblock \doi{10.1007/s00281-015-0548-7}.
+
+\bibitem[Kondo et~al.(2019)Kondo, Chiba, Maruyama, Andika, and Suzuki]{kondo2019cz2g}
+Hideki Kondo, Sotaro Chiba, Kazuyuki Maruyama, Ida~Bagus Andika, and Nobuhiro Suzuki.
+\newblock Early rehabilitation for the prevention of postintensive care syndrome in critically ill patients: a study protocol for a systematic review and meta-analysis.
+\newblock \emph{Virus Research}, 262:\penalty0 37--47, 2019.
+
+\bibitem[Lee et~al.(2015)]{lee2015nhwg}
+Jeong~Ae Lee et~al.
+\newblock Korean {VLBI} network calibrator survey ({KVNCS}). 1. source catalog of {KVN} single-dish flux density measurement in the k and q bands.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 228\penalty0 (2):\penalty0 22, 2015.
+\newblock \doi{10.3847/1538-4365/228/2/22}.
+
+\bibitem[Li et~al.(2023)Li, Yuan, Wang, Zhu, Li, Liu, and Zhang]{li2023eyeb}
+Wentong Li, Yuqian Yuan, Song Wang, Jianke Zhu, Jianshu Li, Jian Liu, and Lei Zhang.
+\newblock Point2mask: Point-supervised panoptic segmentation via optimal transport, 2023.
+
+\bibitem[Luksan(1982)]{luksan1982grsd}
+Ladislav Luksan.
+\newblock Quasi-newton methods without projections for unconstrained minimization.
+\newblock \emph{Kybernetika}, 18\penalty0 (4):\penalty0 290--306, 1982.
+
+\bibitem[Markiewicz et~al.(2026)Markiewicz, Brett, Hanke, C{\^o}t{\'e}, Cipollini, McCarthy, {Papadopoulos Orfanos}, Jarecka, Cheng, Larson, et~al.]{markiewicz2026ehu5}
+Christopher~J. Markiewicz, Matthew Brett, Michael Hanke, Marc-Alexandre C{\^o}t{\'e}, Ben Cipollini, Paul McCarthy, Dimitri {Papadopoulos Orfanos}, Dorota Jarecka, Christopher~P. Cheng, Eric Larson, et~al.
+\newblock nipy/nibabel: 5.4.1, 2026.
+
+\bibitem[Mart{\'\i}nez(2016)]{martinez2016fyjn}
+Servet Mart{\'\i}nez.
+\newblock Modeling fluid{\textquoteright}s dynamics with master equations in ultrametric spaces representing the treelike structure of capillary networks.
+\newblock \emph{Entropy}, 18\penalty0 (7):\penalty0 249, 2016.
+
+\bibitem[Moura et~al.(2026)Moura, Canarinos, Cruz, and Tonus]{moura20263tsw}
+Fadul Moura, Ana~Karla Canarinos, Lua Gill~da Cruz, and Leonardo Tonus.
+\newblock Palavras dos editores convidados: Luto e hist{\'o}ria na cultura brasileira - da redemocratiza{\c{c}}{\~a}o aos nossos dias.
+\newblock \emph{Alea: Estudos Neolatinos}, 28, 2026.
+\newblock \doi{10.1590/1517-106x/2026e75335}.
+
+\bibitem[{NCASRI}(2019)]{ncasri2019tjrt}
+{NCASRI}.
+\newblock \emph{Final report of the national clinical audit of specialist rehabilitation following major injury}.
+\newblock Northwick Park Hospital, London, 2019.
+
+\bibitem[Neto et~al.(2020)Neto, Vicente, and Castro]{neto2020zzjj}
+Francisco A.~Cruz Neto, Andr{\'e}s G.~Jir{\'o}n Vicente, and Luis~B. Castro.
+\newblock Comment on {\textquotedblleft}dirac fermions in som{\textendash}raychaudhuri space-time with scalar and vector potential and the energy momentum distributions [eur. phys. j. c (2019) 79:541]{\textquotedblright}.
+\newblock \emph{The European Physical Journal C}, 80\penalty0 (4):\penalty0 348, 2020.
+\newblock \doi{10.1140/epjc/s10052-020-7914-x}.
+
+\bibitem[Ntsiea et~al.(2014)Ntsiea, {Van Aswegen}, and Lord]{ntsiea2014ocg3}
+MV~Ntsiea, H~{Van Aswegen}, and S~Lord.
+\newblock The effect of a workplace intervention programme on return to work after stroke: a randomised controlled trial.
+\newblock \emph{Clinical Rehabilitation}, 29:\penalty0 663--673, 2014.
+\newblock \doi{10.1177/0269215514554241}.
+
+\bibitem[Palanki and Kolavennu(2002)]{palanki200235fu}
+S.~Palanki and S.~Kolavennu.
+\newblock Synthesis of gain scheduling controllers for nonlinear batch processes.
+\newblock In \emph{Proceedings of the 2002 American Control Conference (IEEE Cat. No.CH37301)}, pages 2162--2167 vol.3. IEEE, 2002.
+\newblock \doi{10.1109/acc.2002.1023957}.
+
+\bibitem[Pardella(2011)]{pardella2011fhal}
+Gregor~L. Pardella.
+\newblock \emph{Efficient Polynomial-Time Algorithms for Special Graph Partitioning Problems}.
+\newblock PhD thesis, University of Cologne, 2011.
+
+\bibitem[Poongodi et~al.(2021)Poongodi, Hamdi, Malviya, Sharma, Dhiman, and Vimal]{poongodi20213ykp}
+M.~Poongodi, Mounir Hamdi, Mohit Malviya, Ashutosh Sharma, Gaurav Dhiman, and S.~Vimal.
+\newblock Correction to: Diagnosis and combating {COVID}-19 using wearable oura smart ring with deep learning methods.
+\newblock \emph{Personal and Ubiquitous Computing}, 26\penalty0 (1):\penalty0 37--37, 2021.
+\newblock \doi{10.1007/s00779-021-01553-0}.
+
+\bibitem[Quispel and Maes(2014)]{quispel20142acp}
+Annemarie Quispel and Alfons Maes.
+\newblock Would you prefer pie or cupcakes? preferences for data visualization designs of professionals and laypeople in graphic design.
+\newblock \emph{Journal of Visual Languages \& Computing}, 25\penalty0 (2):\penalty0 107--116, 2014.
+\newblock \doi{10.1016/j.jvlc.2013.11.007}.
+
+\bibitem[Rai and Daum{\'e}(2009)]{rai2009rihh}
+Piyush Rai and Hal Daum{\'e}, III.
+\newblock Multi-label prediction via sparse infinite {CCA}.
+\newblock In \emph{Advances in Neural Information Processing Systems 22: 23rd Annual Conference on Neural Information Processing Systems 2009. Proceedings of a meeting held 7-10 December 2009, Vancouver, British Columbia, Canada}, pages 1524--1526, 2009.
+
+\bibitem[Saari()]{saarindbgkb}
+Donald~G. Saari.
+\newblock Condorcet domains: A geometric perspective.
+\newblock In \emph{Studies in Choice and Welfare}, pages 161--182. Springer Berlin Heidelberg.
+\newblock ISBN 9783540791270.
+\newblock \doi{10.1007/978-3-540-79128-7_9}.
+
+\bibitem[Steinberg et~al.(2017)Steinberg, Harmer, Schuster, and Kilaru]{steinberg2017njag}
+Gero Steinberg, Nicholas~J. Harmer, Martin Schuster, and Sreedhar Kilaru.
+\newblock Woronin body-based sealing of septal pores.
+\newblock \emph{Fungal Genetics and Biology}, 109:\penalty0 53--55, 2017.
+\newblock \doi{10.1016/j.fgb.2017.10.006}.
+
+\bibitem[{Swearingen MBJKP}(2011)]{swearingenmbjkp2011nkvy}
+{Swearingen MBJKP}.
+\newblock \emph{Manual of Critical Care Nursing: Nursing Interventions and Collaborative Management}.
+\newblock Mosby Elsevier, St. Louis Missouri, 6th ed. edition, 2011.
+
+\bibitem[Trendelkamp-Schroer and No{\'e}(2013)]{trendelkampschroer2013kzyh}
+Benjamin Trendelkamp-Schroer and Frank No{\'e}.
+\newblock Efficient bayesian estimation of markov model transition matrices with given stationary distribution.
+\newblock \emph{The Journal of Chemical Physics}, 138\penalty0 (16):\penalty0 164113, 2013.
+\newblock \doi{10.1063/1.4801325}.
+
+\bibitem[Villa-Garc{\'\i}a(2019)]{villagarcia20193siy}
+Julio Villa-Garc{\'\i}a.
+\newblock Recomplementation in english and spanish: Delineating the {CP} space.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.845}.
+
+\bibitem[Vita(2026)]{vita2026e7cb}
+{\'A}lvaro~de Vita.
+\newblock Teoria pol{\'\i}tica realista e justi{\c{c}}a rawlsiana.
+\newblock \emph{Lua Nova: Revista de Cultura e Pol{\'\i}tica}, \penalty0 (127), 2026.
+\newblock \doi{10.1590/0102-127041av/127}.
+
+\bibitem[Walkden(2019)]{walkden2019tfk3}
+George Walkden.
+\newblock The many faces of uniformitarianism in linguistics.
+\newblock \emph{Glossa: a journal of general linguistics}, 4\penalty0 (1), 2019.
+\newblock \doi{10.5334/gjgl.888}.
+
+\bibitem[Zhang et~al.(2015)Zhang, {Mathews Griner}, Ju, Duveau, Guha, Petrus, Wen, Maeda, Shinn, Ferrer, Conlon, Bamford, O{\textquoteright}Shea, Thomas, and Waldmann]{zhang2015m5x3}
+Meili Zhang, Lesley~A. {Mathews Griner}, Wei Ju, Damien~Y. Duveau, Rajarshi Guha, Michael~N. Petrus, Bernard Wen, Michiyuki Maeda, Paul Shinn, Marc Ferrer, Kevin~D. Conlon, Richard~N. Bamford, John~J. O{\textquoteright}Shea, Craig~J. Thomas, and Thomas~A. Waldmann.
+\newblock Selective targeting of {JAK}/{STAT} signaling is potentiated by bcl-xl blockade in {IL}-2{\textendash}dependent adult t-cell leukemia.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 112\penalty0 (40):\penalty0 12480--12485, 2015.
+\newblock \doi{10.1073/pnas.1516208112}.
+
+\end{thebibliography}

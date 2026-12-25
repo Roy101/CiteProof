@@ -5,65 +5,59 @@ reference in list order with its result in plain words, its rule ids, its eviden
 the changes the corrected list makes to it. The files of the ``reflist`` report format are
 built from it (:func:`export_files`); the HTML report and the web run page show the same rows.
 
-**Changes** (:func:`plan_changes`). A detail of a reference is changed only when all of these
-hold, otherwise it is reported and left as it is:
+**Changes** (:func:`plan_changes`). Only volume, issue (``number``), pages and, rarely, a title
+are ever written into the corrected list, and only from the record of the reference's own DOI.
+A detail of a reference is changed only when all of these hold, otherwise it is reported and
+left as it is:
 
-* the registry record is anchored (:func:`_anchor`, since 0.2.0): either by the
-  reference's own DOI, read reliably, which leads to the record, and the record agrees with the
-  reference on title, first author and year; or by a match found by a search that agrees at
-  HIGH on title, every author family name, year and the venue, volume or pages, with nothing
-  of venue, volume, issue and pages disagreeing. Every field the anchor rests on was read at
-  HIGH without a reason of :data:`~citeproof.core.refparse.reasons.READING_UNRELIABLE_REASONS`,
-  and the reference carries no reason of ``READING_ENTRY_REASONS``;
-* a record found by a search never changes the title, year, volume, issue or pages: only a
-  DOI can be replaced from it;
-* a DOI that names one version of a work with several (``verdict.version_doi@1``: a
-  repository version, a concept DOI, an arXiv version, a preprint or its published article) is
-  never written: "another version of this work has DOI X" is reported for review;
-
-* the reference was read (tier ``readable`` or ``identifier_only``; an ``unreadable`` one is
-  always copied as it is) and the registries found it (``VERIFIED_WITH_CORRECTIONS``);
-* the field is one of DOI, year, volume, issue (``number``), pages and title; author names,
-  venues and publishers are written differently in every style, so they are only reported;
+* the reference was read (tier ``readable``; a ``partly read`` reference, tier
+  ``identifier_only``, and an ``unreadable`` one are copied as they are) and the registries found
+  it (``VERIFIED_WITH_CORRECTIONS``);
+* the registry record is anchored by the reference's own DOI (:func:`_anchor`): the DOI was read
+  reliably and leads to the record, and the record agrees with the reference on title (a title
+  that differs in its part number, ``Part I`` for ``Part II``, does not agree), first author and
+  the exact year. Every field the anchor rests on was read at HIGH without a reason of
+  :data:`~citeproof.core.refparse.reasons.READING_UNRELIABLE_REASONS`, and the reference carries
+  no reason of ``READING_ENTRY_REASONS``. As the year must agree exactly, a year is never
+  written; the guards on a year below are kept for a record that may one day anchor it;
+* what a record found by a search holds is never written (``reflist.search_doi@1``, since
+  0.2.2: not even the DOI), only reported, to compare by hand; a DOI for a reference that prints
+  none is never added: a work can have several DOIs (a preprint, a reprint, a co-published
+  version), and the one found may not be the version cited;
+* a DOI that belongs to another work is never replaced (``reflist.doi_elsewhere@2``): when the
+  record of the printed DOI disagrees with the reference on title or authors, the reference may
+  cite the work its title names with a wrong DOI, or mix two works, and the text cannot tell
+  which; a DOI that names one version of a work with several (``verdict.version_doi@1``) is
+  never written either;
+* author names, venues and publishers are written differently in every style, so they are only
+  reported;
 * the field was read at ``high`` (or ``exact``) confidence and its characters are known
-  (``text_span``);
+  (``text_span``) and found in the text exactly as the user gave it;
 * the difference is more than formatting (case, punctuation, dash forms, ``&`` for ``and``,
   leading zeros of a volume, issue or page number), and the registry value is not a part of
-  the value read (that is a reading that ran past the field, not an error in the reference),
-  nor a value of which the value read is a part (a reading that stopped short, such as the
-  ``614`` of a printed volume ``613-614``); a volume or issue is changed only when both
-  values are single numbers, without a range or list;
-* the value read occurs once in the reference: a DOI printed twice (``doi:`` and a link), or a
-  year printed again elsewhere in the reference, is only reported, so the corrected reference
-  never holds two different values;
-* a DOI is changed only where the reference prints it after a resolver (``https://doi.org/``,
-  ``dx.doi.org``, ``doi:``) or on its own; a DOI inside a publisher's link is only reported;
-* a title that differs by one or two characters (a typing slip on either side) is reported, not
-  changed; a title is changed only when the registry title follows the same case convention
-  (sentence or title case) as the reference; inserted words keep the registry's punctuation at
-  the joins (a subtitle colon, a question mark);
-* the characters of the field are found in the text exactly as the user gave it;
+  the value read (a reading that ran past the field), nor a value of which the value read is a
+  part (a reading that stopped short, such as the ``614`` of a printed volume ``613-614``); a
+  volume or issue is changed only when both values are single numbers, without a range or list;
+* the value read occurs once in the reference, so the corrected reference never holds two
+  different values;
+* a volume, issue or pages change is safe (:func:`_locator_doubt`): the printed pages and the
+  record's share their first page or at least two pages (``reflist.pages_overlap@1``: a range
+  that only touches the other at one page is the next item of the issue, an erratum or a
+  supplement), the number is not part of a joined value and is not another locator's value;
+  and the record's title differs from the printed one only in form (``reflist.title_doubt@1``:
+  a record with another title may be another item with the same details);
+* the record is the same version of the work: when its venue differs, or its year differs while
+  its pages are missing or differ, it may be a preprint or an earlier version, so volume, issue
+  and pages are only reported;
+* a title that differs by one or two characters (a typing slip on either side) or in a part
+  number is reported, not changed; a title is changed only when the registry title follows the
+  same case convention (sentence or title case) as the reference;
 * the DOI the reference prints was read reliably: a DOI read at a lower confidence (cut across
   lines, glued to a word) makes every difference of the reference a "review" item that is
   reported and never applied.
 
-* the registry record is the same version of the work: when its venue differs, or its year
-  differs while its pages are missing or differ, the record may be a preprint or an earlier
-  version, so year, volume, issue and pages are only reported; a year that differs by one is
-  marked Review (preprint, online-first and print years differ legitimately).
-
-A DOI that belongs to another work (``ID_POINTS_ELSEWHERE``) is replaced only when the right
-work was matched by title, every author family name and year, nothing of venue and pages
-disagrees, the reference was read reliably, and its DOI was confirmed by a DOI registry
-(Crossref, DataCite or doi.org); the change is marked **Review**, with the evidence, and can
-be left out. Anything less is reported only. Titles and a DOI changed after a search are marked
-review as well. A "partly read" reference (tier ``identifier_only``: its DOI was read reliably,
-its other details were not) is looked up by that DOI, but nothing is written into the corrected
-list for it: every difference is reported, to compare by hand. A DOI for a reference that
-prints none is never added, only reported: a work can have several DOIs (a preprint, a reprint, a
-co-published version), and the one found may not be the version cited. A change keeps the user's form:
-the DOI prefix (``https://doi.org/``, ``doi:``), the dash of a page range and the case
-convention of the title.
+A change keeps the user's form: the dash of a page range (a shortened end page is shortened the
+same way, ``reflist.page_abbreviation@1``) and the case convention of the title.
 
 **Corrected list** (:func:`corrected_text`). Same references, same order. A reference without
 an applied change is the user's text exactly as given; a changed reference is the user's text
@@ -90,6 +84,7 @@ from typing import ClassVar, Final, Literal
 
 from rapidfuzz.distance import Levenshtein
 
+from citeproof.branding import FULL_CHECK_ADD
 from citeproof.core.refparse.reasons import DOI_ONLY_REASON as DOI_ONLY_REASON
 from citeproof.core.refparse.reasons import DOI_ONLY_STYLES as DOI_ONLY_STYLES
 from citeproof.core.refparse.reasons import (
@@ -98,8 +93,14 @@ from citeproof.core.refparse.reasons import (
     READING_UNRELIABLE_REASONS,
     REASONS,
 )
+from citeproof.core.verdict.crosscheck import (
+    irregular_venue_reading,
+    part_numbers_differ,
+    titles_differ_only_in_form,
+)
 from citeproof.core.verdict.policy import (
     ENVELOPE_RULE,
+    RECORD_KIND_RULE,
     TEXT_BASIS_RULE,
     TEXT_SEARCH_IDENTITY_RULE,
     VERSION_DOI_RULE,
@@ -118,6 +119,7 @@ from citeproof.model.enums import (
     RetractionStatus,
     Severity,
     Verdict,
+    WorkKind,
 )
 from citeproof.model.evidence import EvidenceRef
 from citeproof.model.fields import Diagnostic, FieldValue, Provenance, Uncertainty
@@ -148,6 +150,7 @@ __all__ = [
     "high_identity_match",
     "list_file_names",
     "plan_changes",
+    "printed_doi_names_other_work",
     "problems_text",
     "reference_list_csv",
     "reference_list_json",
@@ -556,6 +559,13 @@ class ReferenceList:
             line = f"Read as {self.style_name} (detected)."
         return f"{line} {DOI_ONLY_STYLE_NOTE}" if self.doi_only else line
 
+    @property
+    def full_check_hint(self) -> str:
+        """For a list checked by DOI only, what a full check needs (shown on the HTML pages
+        only: the exports keep :attr:`style_line`, which already says the style is checked by
+        DOI only, so this adds only what to do)."""
+        return FULL_CHECK_ADD if self.doi_only else ""
+
 
 # --------------------------------------------------------------------------------- helpers
 def _fold(text: str | None) -> str:
@@ -619,11 +629,20 @@ def _plain_registry_value(diff: FieldDiff) -> str | None:
     return after
 
 
+#: Pages of this many digits or more keep their last page in full when only one digit would be
+#: dropped (``1299-1308``, not ``1299-308``).
+_FULL_LAST_PAGE_DIGITS: Final = 4
+#: Fewest digits of a first page whose last page may be shortened (``438-45``; ``10-15`` stays).
+_SHORT_PAGES_MIN_DIGITS: Final = 3
+
+
 def _pages_like(before: str, after: str) -> str:
     """``after`` with the dash of ``before`` (an en dash in ``before`` gives an en dash in the
     result), and with its end page shortened as ``before`` shortens its own (``441-5`` and
     ``438-445`` give ``438-45``: the digits that differ from the first page, at least as many as
-    ``before`` prints)."""
+    ``before`` prints). A shortened end page that would drop only one leading digit of a page of
+    four or more digits (``1307-8`` and ``1299-1308`` would give ``1299-308``), or of a page of
+    one or two digits, is written in full (``1299-1308``, ``10-15``)."""
     m = re.search(r"--|[\u2010-\u2015\u2212-]", before)
     dash = m.group(0) if m else "-"
     spaced = re.search(r"\s(?:--|[\u2010-\u2015\u2212-])\s", before) is not None
@@ -644,6 +663,14 @@ def _pages_like(before: str, after: str) -> str:
         while same < len(first) and first[same] == last[same]:
             same += 1
         keep = max(len(last) - same, len(parts[1]), 1)
+        if len(first) < _SHORT_PAGES_MIN_DIGITS or (
+            len(first) >= _FULL_LAST_PAGE_DIGITS and keep >= len(first) - 1
+        ):
+            # ``reflist.page_abbreviation@1``: dropping only the thousands digit when the
+            # hundreds change (``1299-308``) reads as a range that ends before it starts; the
+            # last page is written in full (``1299-1308``), as is a page of one or two digits
+            # (``10-15``, never ``10-5``)
+            keep = len(last)
         after = f"{first}-{last[-keep:]}"
     return _DASHES.sub(f" {dash} " if spaced else dash, after)
 
@@ -756,6 +783,13 @@ def _anchor(record: BibRecord, v: VerificationResult) -> Literal["identifier", "
         return None
     if READING_ENTRY_REASONS & set(record.uncertainty.reasons):
         return None
+    if irregular_venue_reading(record) is not None:
+        # the venue starts like text of another field: the reading crossed a field boundary
+        return None
+    if any(d.field == "title" and part_numbers_differ(d.before, d.after) for d in v.field_differences):
+        # ``verdict.text_other_part@1``: the record's title has another part number than the
+        # printed one: it may be another part of a series, whatever else agrees
+        return None
     if not all(_confident(record.fields.get(name)) for name in ("title", "author", "year")):
         return None
     levels = _levels(v)
@@ -789,6 +823,34 @@ def _anchor(record: BibRecord, v: VerificationResult) -> Literal["identifier", "
     if levels.get("authors") != "all_family":
         return None
     return "match"
+
+
+#: Title and author levels at which a record agrees with a reference on its identity.
+_SAME_TITLE_LEVELS: Final = frozenset({"exact", "near"})
+_NO_AUTHOR_LEVELS: Final = frozenset({"none"})
+_ELSEWHERE_SIGNAL: Final = "id.resolves_to_other_work"
+
+
+def printed_doi_names_other_work(v: VerificationResult) -> bool:
+    """``reflist.doi_elsewhere@2``: the DOI the reference prints leads to a record whose title or
+    authors disagree with the reference (``id.resolves_to_other_work``, or a candidate retrieved
+    by that DOI whose title compares below ``near`` or whose authors share no family name). Such
+    a DOI is never replaced in the corrected list: the reference may cite the work its title
+    names with a wrong DOI, or it may mix two works (a hybrid), and the text cannot tell which."""
+    if any(s.code == _ELSEWHERE_SIGNAL for s in v.signals):
+        return True
+    for m in (v.best_match, *v.alternatives):
+        if m is None:
+            continue
+        levels = {c.field: c.level for c in m.comparisons}
+        if levels.get("identifier") != "same":
+            continue
+        title = levels.get("title")
+        if (title is not None and title != "missing" and title not in _SAME_TITLE_LEVELS) or (
+            levels.get("authors") in _NO_AUTHOR_LEVELS
+        ):
+            return True
+    return False
 
 
 def _version_dois(v: VerificationResult) -> dict[str, str]:
@@ -855,9 +917,10 @@ _SUSPECT_FIELD: Final = "This part of your text was not read reliably."
 _STYLE_ONLY: Final = "The difference is only in formatting."
 _OVERRUN: Final = "The registry value is part of your text (it was read past this detail)."
 _MISMATCH: Final = "Compare with the registry record before changing."
-_ELSEWHERE_REVIEW: Final = (
-    "Check this: the DOI in your text belongs to another work; this DOI belongs to the work that matches "
-    "the title, authors and year."
+_ELSEWHERE_BY_HAND: Final = (
+    "The DOI in your text belongs to another work, whose title or authors differ from your reference. "
+    "This DOI belongs to the work that matches the title and authors, but the reference may combine "
+    "two works, so it is not written in. Compare by hand."
 )
 _ELSEWHERE_ONLY: Final = (
     "The DOI in your text belongs to another work, and no work matched the title, authors, year, venue "
@@ -871,8 +934,6 @@ _OTHER_VERSION: Final = (
     "The registry record may be another version of this work (a preprint or an earlier version), whose "
     "year, volume, issue and pages can differ. Compare by hand."
 )
-_YEAR_REVIEW: Final = "Check this: preprint, online-first and print years can differ by one."
-_SEARCH_REVIEW: Final = "Check this: found by a search on the title and authors."
 _TITLE_REVIEW: Final = "Check the capitalisation of names in the title."
 #: The note of every difference of a "partly read" reference (tier ``identifier_only``).
 _PARTLY_READ: Final = (
@@ -890,6 +951,10 @@ _DOI_ONLY_STYLE_REPORTED: Final = "Compare by hand."
 _UNANCHORED: Final = (
     "The registry record was not tied to this reference firmly enough (by its own DOI, or by its "
     "title, first author, year and venue) for this detail to be written in. Compare by hand."
+)
+_SEARCH_DOI: Final = (
+    "Found by a search on the title and authors, not through the DOI in your text: a DOI from such a "
+    "record is never written in. Compare by hand."
 )
 _SEARCH_LOCATOR: Final = (
     "Found by a search, not through the DOI in your text: title, year, volume, issue and pages are never "
@@ -922,6 +987,14 @@ _TWO_HEADS: Final = (
 _SLIP: Final = (
     "The titles differ by one or two letters: a typing slip in your text or in the registry record. "
     "Check which spelling is right."
+)
+_OTHER_PART: Final = (
+    "The titles differ in a part number: the registry record may be another part of the series. "
+    "Compare by hand."
+)
+_TITLE_DOUBT: Final = (
+    "The registry title differs from yours, so the record may be another item with these "
+    "details (another part, an erratum, a reprint). Compare by hand."
 )
 _UNDERRUN: Final = "The rest of the registry value is already in your text next to this detail."
 _REPEATED: Final = (
@@ -1034,6 +1107,8 @@ def _span_change(record: BibRecord, diff: FieldDiff, review: bool, note: str) ->
         # not a number: another way of naming the issue, not a number to correct
         return _only_reported(diff, _NOT_A_NUMBER)
     folded_before, folded_after = fold(printed), fold(after)
+    if diff.field == "title" and part_numbers_differ(printed, after):
+        return _only_reported(diff, _OTHER_PART)
     if diff.field == "title" and Levenshtein.distance(folded_before, folded_after, score_cutoff=2) <= 2:
         return _only_reported(diff, _SLIP)
     if (
@@ -1120,7 +1195,10 @@ _JOINED_BEFORE_RE: Final = re.compile(r"(?:[&/+,]|[0-9](?:--|[\u2010-\u2015\u221
 _JOINED_AFTER_RE: Final = re.compile(r"^(?:[&/+]|,[0-9]|(?:--|[\u2010-\u2015\u2212-])[0-9]|[0-9A-Za-z])")
 #: What may follow a page span that makes it one part of a page list (``145-167, 170-175``,
 #: ``146-167+e1``, ``1-5; 9-12``, ``12 & 14``).
-_PAGES_AFTER_RE: Final = re.compile(r"^(?:\s*[,;&]\s*[A-Za-z]?[0-9]|\s*\+|[0-9A-Za-z])")
+#: A year after the pages (``pp. 145-176, 2019,`` in IEEE) is no second part of a page list.
+_PAGES_AFTER_RE: Final = re.compile(
+    r"^(?:\s*[,;&]\s*(?!(?:1[5-9][0-9]{2}|20[0-9]{2})\s*(?:[,.;)]|$))[A-Za-z]?[0-9]|\s*\+|[0-9A-Za-z])"
+)
 #: What may stand before a page span that makes it a later part of a page list.
 _PAGES_BEFORE_RE: Final = re.compile(
     r"(?:[0-9]\s*(?:--|[\u2010-\u2015\u2212-])\s*[A-Za-z]?[0-9]+\s*[,;&]\s*|[0-9]\+|[&/+])$"
@@ -1130,6 +1208,15 @@ _LOCATOR_DOUBT: Final = (
     "joined issue such as 7&8, a page list, or the year), so it is not changed. Compare by hand."
 )
 _YEAR_LIKE_RE: Final = re.compile(r"(?:1[5-9][0-9]{2}|20[0-9]{2})")
+_VENUE_UNCONFIRMED: Final = (
+    "The registry record does not name the printed journal (it names none, or another name), so "
+    "it may be another version of the work (a conference paper or a chapter); this number is "
+    "not changed. Compare by hand."
+)
+_PART_VOLUME: Final = (
+    "The registry record is a conference paper or a chapter, whose volume is often the series' "
+    "volume rather than the book's own, so it is not changed. Compare by hand."
+)
 
 
 _LETTER_LOCATOR_RE: Final = re.compile(r"[A-Za-z]")
@@ -1205,12 +1292,60 @@ def _page_bounds(value: str | None) -> tuple[int, int] | None:
     return (first, last) if last >= first else None
 
 
+#: Fewest pages two ranges with different first pages must share to agree
+#: (``reflist.pages_overlap@1``): consecutive items of an issue often share their boundary page.
+_PAGES_OVERLAP_MIN: Final = 2
+
+
 def _pages_agree(printed: str | None, registry: str | None) -> bool:
-    """Printed and registry pages are the same, share the first page, or overlap."""
+    """Printed and registry pages are the same, share the first page, or share at least
+    :data:`_PAGES_OVERLAP_MIN` pages; a range that only touches the other at its first or last
+    page (``120-140`` and ``100-120``: the next item of the issue) does not agree."""
     a, b = _page_bounds(printed), _page_bounds(registry)
     if a is None or b is None:
         return False
-    return a[0] == b[0] or (a[0] <= b[1] and b[0] <= a[1])
+    return a[0] == b[0] or min(a[1], b[1]) - max(a[0], b[0]) + 1 >= _PAGES_OVERLAP_MIN
+
+
+def _pinpoint_or_span(printed: str | None, registry: str | None) -> bool:
+    """``reflist.pages_inside@1``: the printed range lies strictly inside the registry's range,
+    or strictly around it, with neither end page shared (``150-155`` against ``145-167``): a
+    pinpoint citation of some pages of the article, or a range that holds more than the article.
+    Either is what the author meant to print as often as a slip, so it is not changed."""
+    a, b = _page_bounds(printed), _page_bounds(registry)
+    if a is None or b is None or a[0] == b[0] or a[1] == b[1]:
+        return False
+    inside = b[0] < a[0] and a[1] < b[1]
+    around = a[0] < b[0] and b[1] < a[1]
+    return inside or around
+
+
+def _record_kind(v: VerificationResult) -> str | None:
+    """The kind of the record the locator differences come from (``verdict.record_kind@1``)."""
+    return next((t.result for t in v.trace if t.rule == RECORD_KIND_RULE), None)
+
+
+#: Record kinds whose volume and issue number the journal reference prints.
+_VOLUME_KINDS: Final = frozenset({WorkKind.JOURNAL_ARTICLE.value})
+
+
+def _locator_venue_doubt(record: BibRecord, diff: FieldDiff, v: VerificationResult) -> str | None:
+    """``reflist.locator_venue@1``: why a volume, issue or pages change may not be written, or
+    ``None``:
+
+    * the record's venue is not the printed one: missing (a record with no container may be a
+      conference or chapter version of the work), or not found to be the same name;
+    * a volume or issue from a record that is not a journal article: a proceedings paper's or a
+      chapter's record usually holds the series' volume (LNCS, SPIE), not the book's own."""
+    printed_venue = any(name in record.fields for name in ("journal", "booktitle", "journaltitle"))
+    level = _levels(v).get("venue")
+    if printed_venue and level not in _LOCATOR_AGREE:
+        return _VENUE_UNCONFIRMED
+    if diff.field in ("volume", "number"):
+        kind = _record_kind(v)
+        if kind is not None and kind not in _VOLUME_KINDS:
+            return _PART_VOLUME
+    return None
 
 
 def _locator_doubt(
@@ -1253,7 +1388,11 @@ def _locator_doubt(
     start, end = fv.text_span
     before, after_text = text[max(0, start - 3) : start], text[end : end + 4]
     if diff.field == "pages":
-        if _PAGES_BEFORE_RE.search(text[max(0, start - 24) : start]) or _PAGES_AFTER_RE.match(after_text):
+        if _PAGES_BEFORE_RE.search(text[max(0, start - 24) : start]) or _PAGES_AFTER_RE.match(
+            text[end : end + 12]
+        ):
+            return True
+        if _pinpoint_or_span(printed_pages, registry_pages):
             return True
     elif _JOINED_BEFORE_RE.search(before) or _JOINED_AFTER_RE.match(after_text):
         return True
@@ -1286,12 +1425,57 @@ def _locator_doubt(
     return False
 
 
-def _review_of(record: BibRecord, diff: FieldDiff, v: VerificationResult) -> tuple[bool, str]:
-    if diff.basis is DiffBasis.SEARCH_MATCH and diff.field in ("doi", "title", "year"):
-        return True, _SEARCH_REVIEW
-    if diff.field == "year" and _levels(v).get("year") != "exact":
-        return True, _YEAR_REVIEW
-    return False, ""
+_VENUE_ADD_FIELDS: Final = frozenset({"journal", "booktitle", "journaltitle"})
+#: A web address or a DOI in the text (never a venue).
+_LINK_RE: Final = re.compile(r"(?:https?://|www\.|doi:\s*|10\.[0-9]{4,9}/)\S*", re.IGNORECASE)
+#: A capitalised word of three letters or more.
+_VENUE_WORD_RE: Final = re.compile(r"(?<![\w'\u2019-])[A-Z\u00c0-\u00de][a-z\u00df-\u00ff]{2,}")
+
+
+def _venue_unread(record: BibRecord) -> bool:
+    """After the title, the reference text holds a capitalised word that no field was read from
+    (outside web addresses and DOIs): a venue may be printed there."""
+    text = record.entry_text or ""
+    title = record.fields.get("title")
+    if title is None or title.text_span is None:
+        return False
+    covered = sorted(f.text_span for f in record.fields.values() if f.text_span is not None)
+    pos = title.text_span[1]
+    for start, end in covered:
+        if end <= pos:
+            continue
+        if start > pos and _VENUE_WORD_RE.search(_LINK_RE.sub(" ", text[pos:start])) is not None:
+            return True
+        pos = max(pos, end)
+    return _VENUE_WORD_RE.search(_LINK_RE.sub(" ", text[pos:])) is not None
+
+
+def _unread_text(record: BibRecord) -> str:
+    """The reference text outside every field read from it, web addresses and DOIs removed."""
+    text = record.entry_text or ""
+    spans = sorted(f.text_span for f in record.fields.values() if f.text_span is not None)
+    out: list[str] = []
+    pos = 0
+    for start, end in spans:
+        if start > pos:
+            out.append(text[pos:start])
+        pos = max(pos, end)
+    out.append(text[pos:])
+    return _LINK_RE.sub(" ", " ".join(out))
+
+
+def _printed_unread(record: BibRecord, diff: FieldDiff) -> bool:
+    """``reflist.add_printed@1``: the number a registry would add as the volume or issue is
+    printed in the text but was not read into any field (``J. Hydrol. 121, 68-87``): it is
+    not missing, so it is not suggested."""
+    if diff.op is not DiffOp.ADD or diff.field not in ("volume", "number") or not diff.after:
+        return False
+    value = _fold_number(_plain_registry_value(diff))
+    if not value:
+        return False
+    return any(
+        _fold_number(tok) == value for tok in re.findall(r"(?<![0-9])[0-9]+(?![0-9])", _unread_text(record))
+    )
 
 
 def plan_changes(record: BibRecord, v: VerificationResult | None) -> tuple[Change, ...]:
@@ -1305,6 +1489,12 @@ def plan_changes(record: BibRecord, v: VerificationResult | None) -> tuple[Chang
     ):
         return ()
     diffs = sorted(v.field_differences, key=lambda d: (d.field, d.op.value, d.after or ""))
+    if _venue_unread(record):
+        # ``reflist.venue_unread@1``: the text prints words after the title that no field was
+        # read from, so a venue the registry adds is most likely printed there, unread: it is
+        # not suggested as missing
+        diffs = [d for d in diffs if not (d.op is DiffOp.ADD and d.field in _VENUE_ADD_FIELDS)]
+    diffs = [d for d in diffs if not _printed_unread(record, d)]
     if v.verdict is Verdict.METADATA_MISMATCH:
         return tuple(_only_reported(d, _MISMATCH) for d in diffs)
     if DOI_ONLY_REASON in record.uncertainty.reasons:
@@ -1324,7 +1514,11 @@ def plan_changes(record: BibRecord, v: VerificationResult | None) -> tuple[Chang
             elif d.field == "doi" and d.after is not None and d.after.casefold() in versions:
                 out.append(_only_reported(d, _DOI_VERSION.format(doi=d.after)))
             elif d.field == "doi" and matched and d.op is DiffOp.CHANGE and _from_doi_registry(d, v):
-                out.append(_span_change(record, d, True, _ELSEWHERE_REVIEW))
+                # ``reflist.doi_elsewhere@2``: the printed DOI leads to a record that disagrees
+                # with the reference on title or authors; whether the reference cites the work
+                # its title names (a wrong DOI) or mixes two works cannot be told from the
+                # text, so the DOI of the matching work is reported, never written in
+                out.append(_only_reported(d, _ELSEWHERE_BY_HAND))
             elif d.field == "doi" and matched:
                 out.append(_only_reported(d, _ELSEWHERE_UNREGISTERED))
             else:
@@ -1334,6 +1528,12 @@ def plan_changes(record: BibRecord, v: VerificationResult | None) -> tuple[Chang
         return ()
     other_version = _other_version(v)
     anchor = _anchor(record, v)
+    title_differs = any(
+        d.field == "title"
+        and d.op is DiffOp.CHANGE
+        and not titles_differ_only_in_form(d.before, _plain_registry_value(d))
+        for d in diffs
+    )
     changes: list[Change] = []
     for d in diffs:
         if low_doi:
@@ -1346,15 +1546,26 @@ def plan_changes(record: BibRecord, v: VerificationResult | None) -> tuple[Chang
             changes.append(_only_reported(d, _OTHER_VERSION))
         elif d.op is DiffOp.ADD and d.field == "doi" and d.after is not None:
             changes.append(_only_reported(d, _DOI_ADD_ONLY))
+        elif d.field == "doi" and d.op is not DiffOp.ADD and printed_doi_names_other_work(v):
+            changes.append(_only_reported(d, _ELSEWHERE_BY_HAND))
+        elif d.field == "doi" and d.basis is not DiffBasis.IDENTIFIER_LOOKUP:
+            # ``reflist.search_doi@1``: a DOI found by a search is reported, never written in
+            changes.append(_only_reported(d, _SEARCH_DOI))
         elif d.basis is not DiffBasis.IDENTIFIER_LOOKUP and d.field in _SEARCH_NEVER:
             changes.append(_only_reported(d, _SEARCH_LOCATOR))
         elif anchor is None:
             changes.append(_only_reported(d, _UNANCHORED))
         elif d.op is DiffOp.CHANGE and d.field in _LOCATORS and _locator_doubt(record, d, diffs, v):
             changes.append(_only_reported(d, _LOCATOR_DOUBT))
+        elif d.op is DiffOp.CHANGE and d.field in _LOCATORS and (why := _locator_venue_doubt(record, d, v)):
+            changes.append(_only_reported(d, why))
+        elif d.op is DiffOp.CHANGE and d.field in _LOCATORS and title_differs:
+            # ``reflist.title_doubt@1``: the record's title differs from the printed one beyond
+            # form, so whether the record is the cited item is in doubt; its volume, issue and
+            # pages are reported, never written
+            changes.append(_only_reported(d, _TITLE_DOUBT))
         elif d.op is DiffOp.CHANGE:
-            review, note = _review_of(record, d, v)
-            changes.append(_span_change(record, d, review, note))
+            changes.append(_span_change(record, d, False, ""))
         else:
             changes.append(_only_reported(d, _SUSPECT_FIELD if d.op is DiffOp.ADD else _NOT_IN_TEXT))
     return tuple(changes)
@@ -1525,7 +1736,6 @@ def _verdict_sentence(record: BibRecord, v: VerificationResult | None, changes: 
         return "No result for this reference."
     doi = _matched_doi(v)
     where = _registry(v.best_match.candidate_id) if v.best_match is not None else "the registries"
-    applied = [c for c in changes if c.applied]
     verdict = v.verdict
     if verdict is Verdict.VERIFIED:
         return f"Found in {where}" + (f" ({doi})." if doi else ".")
@@ -1547,10 +1757,18 @@ def _verdict_sentence(record: BibRecord, v: VerificationResult | None, changes: 
             if printed
             else "Its identifier belongs to another work."
         )
-        if applied:
+        found = next(
+            (
+                c
+                for c in changes
+                if c.field == "doi" and c.op == "change" and c.after and c.note == _ELSEWHERE_BY_HAND
+            ),
+            None,
+        )
+        if found is not None:
             text += (
-                " The work that matches its title, authors and year probably has the DOI "
-                f"{applied[0].after}; it is used in the corrected list for you to check."
+                f" The work that matches its title and authors has the DOI {found.after}, but the "
+                "reference may combine two works, so its DOI is not changed: compare by hand."
             )
         return text
     if verdict is Verdict.IDENTIFIER_CONFLICT:

@@ -1,0 +1,41 @@
+Ahadzadeh AS, Sharif SP, Ong FS, Khong KW (2015) Integrating health belief model and technology acceptance model: an investigation of health-related internet use. J Med Internet Res 17(2):e3564.
+AlDossary S, Martin-Khan MG, Bradford NK, Smith AC (2017) A systematic review of the methodologies used to evaluate telemedicine service initiatives in hospital facilities. Int J Med Inf 97:171–194. https://doi.org/10.1016/j.ijmedinf.2016.10.012
+Ball S, Hoskins Kate, Maguire Meg, Braun A (2011) Disciplinary texts: a policy analysis of national and local behaviour policies. Crit Stud Educ 52:1–14. https://doi.org/10.1080/17508487.2011.536509
+Bastani K, Namavari H, Shaffer J (2019) Latent Dirichlet allocation (LDA) for topic modeling of the CFPB consumer complaints. Expert Syst Appl 127:256–271.
+Burns WK, Milton AF, Lee AB (1977) Optical waveguide parabolic coupling horns. Appl Phys Lett 30:28–30. https://doi.org/10.1063/1.89199
+Capano G, Howlett M (2020) The knowns and unknowns of policy instrument analysis: policy tools and the current research agenda on policy mixes. Sage Open 10:2158244019900568.
+Chen J, Yi C, Wang Y, Bi T (2022) Do honored cities achieve a sustainable development? A quasi-natural experimental study based on “national civilized city” campaign in China. Sustainability 14:16872. https://doi.org/10.3390/su142416872
+Chi C (1994) Integrating traditional medicine into modern health care systems: examining the role of Chinese medicine in Taiwan. Soc Sci Med 39:307–321. https://doi.org/10.1016/0277-9536(94)90127-9
+Dai S, Zhang W, Lan L (2022) Quantitative evaluation of China’s ecological protection compensation policy based on PMC index model. Int J Environ Res Public Health 19:10227.
+Dieng-Kuntz R, Minier D, Růžička M et al. (2006) Building and using a medical ontology for knowledge management and cooperative work in a health care network. Comput Biol Med 36:871–892.
+DiMaggio P, Nag M, Blei D (2013) Exploiting affinities between topic modeling and the sociological perspective on culture: application to newspaper coverage of U.S. government arts funding. Poetics 41:570–606. https://doi.org/10.1016/j.poetic.2013.08.004
+Du N, Wu P, Yuan M, Li Z (2021) Performance evaluation of combining with medical and old-age care in pension institutions of China: a two-stage data envelopment analysis. Risk Manag Health Policy 14:4211–4222.
+Estrada MAR (2010) The policy modeling research consistency index (PMC-index). Soc Sci Res Net 1689475.
+Feng ZL, Glinskaya E, Chen HT et al. (2020) Long-term care system for older adults in China: policy landscape, challenges, and future prospects. Lancet 396:1362–1372.
+Hersh WR, Hickam DH, Severance SM et al. (2006) Diagnosis, access and outcomes: update of a systematic review of telemedicine services. J Telemed Telecare 12:3–31.
+Hlebec V, Srakar A, Majcen B (2016) Care for the elderly in Slovenia: a combination of informal and formal care. Rev Za Soc Polit 23:159–179. https://doi.org/10.3935/rsp.v23i2.1317
+Ho A (2020) Are we ready for artificial intelligence health monitoring in elder care? BMC Geriatr 20:358.
+Horner B, Boldy DP (2008) The benefit and burden of “ageing-in-place” in an aged care community. Aust Health Rev 32(2):356–365. https://doi.org/10.1071/ah080356
+Huang G, Shen X, Zhang X, Gu W (2023) Quantitative evaluation of China’s central-level land consolidation policies in the past forty years based on the text analysis and PMC-Index model. Land 12(9):1814. https://doi.org/10.3390/land12091814
+Jelodar H, Wang YL, Yuan C et al. (2019) Latent Dirichlet Allocation (LDA) and topic modeling: models, applications, a survey. Multimed Tools Appl 78:15169–15211. https://doi.org/10.1007/s11042-018-6894-4
+Kane RL, Roebuck-Spencer T, Short P et al. (2007) Identifying and monitoring cognitive deficits in clinical populations using Automated Neuropsychological Assessment Metrics (ANAM) tests. Arch Clin Neuropsychol 22:S115–S126.
+Karlsson S, Edberg A-K, Westergren A, Hallberg IR (2008) Functional ability and health complaints among older people with a combination of public and informal care vs. public care only. Scand J Caring Sci 22(1):136–148. https://doi.org/10.1111/j.1471-6712.2007.00549.x
+Kolade OR, Porat-Dahlerbruch J, Makhmutov R et al. (2024) Strategies for engaging older adults and informal caregivers in health policy development: a scoping review. Health Res Policy Syst 22(1):26. https://doi.org/10.1186/s12961-024-01107-9
+Kuang B, Han J, Lu X et al. (2020) Quantitative evaluation of China’s cultivated land protection policies based on the PMC-Index model. Land Use Policy 99:105062. https://doi.org/10.1016/j.landusepol.2020.105062
+Li MY, Peng PY, Ao YB et al. (2024) Equity in public decision-making: a dynamic comparative study of urban–rural elderly care institution resource allocation in China. Humanit Soc Sci Commun 11(1):1–16. https://doi.org/10.1057/s41599-024-04041-x
+Liu YW, Li J, Xu Y (2022) Quantitative evaluation of high-tech industry policies based on the PMC-Index model: a case study of China’s Beijing-Tianjin-Hebei region. Sustainability 14(15):9338.
+Lu CR, Wang B, Chen TG, Yang JJ (2022) A document analysis of peak carbon emissions and carbon neutrality policies based on a PMC index model in China. Int J Environ Res Public Health 19(15):9312.
+Luo YN, Su BB, Zheng XY (2021) Trends and challenges for population and health during population aging—China, 2015–2050. China CDC Wkly 3(28):593–598.
+Oliver K, Lorenc T, Innvær S (2014) New directions in evidence-based policy research: a critical analysis of the literature. Health Res Policy Syst 12:1–11. https://doi.org/10.1186/1478-4505-12-34
+OuYang Z (2023) A review of literature on the integration of medical care and elderly care in China based on CiteSpace. Aging Res 10:1790.
+Pani-Harreman KE, van Duren JMA, Kempen GIJM, Bours GJJW (2022) The conceptualisation of vital communities related to ageing in place: a scoping review. Eur J Ageing 19:49–62.
+Saary MJ (2008) Radar plots: a useful way for presenting multivariate health care data. J Clin Epidemiol 61(4):311–317. https://doi.org/10.1016/j.jclinepi.2007.04.021
+Sander M, Oxlund B, Jespersen A et al. (2015) The challenges of human population ageing. Age Ageing 44(2):185–187.
+Sang M, Jiang J, Huang X et al. (2024) Spatial and temporal changes in population distribution and population projection at county level in China. Humanit Soc Sci Commun 11(1):1–13. https://doi.org/10.1057/s41599-024-02784-1
+Schmidt M (2008) The Sankey diagram in energy and material flow management. J Ind Ecol 12(2):173–185.
+Sharp D, Lorenc A, Little P et al. (2018) Complementary medicine and the NHS: experiences of integration with UK primary care. Eur J Integr Med 24:8–16.
+Song PP, Tang W (2019) The community-based integrated care system in Japan: Health care and nursing care challenges posed by super-aged society. Biosci Trends 13(3):279–281. https://doi.org/10.5582/bst.2019.01173
+Tan XD, Zhang YN, Shao HY (2019) Healthy China 2030, a breakthrough for improving health. Glob Health Promot 26(4):96–99.
+Wang JC, Wang YH, Cai H et al. (2020) Analysis of the status quo of the Elderly’s demands of medical and elderly care combination in the underdeveloped regions of Western China and its influencing factors: a case study of Lanzhou. BMC Geriatr 20:338. https://doi.org/10.1186/s12877-020-01616-6
+Wang NN, Wang WB, Song T et al. (2022) A quantitative evaluation of water resource management policies in China based on the PMC index model. Water Policy 24(12):1859–1875. https://doi.org/10.2166/wp.2022.108
+Wang QW, Ma Y, Chen J (2023) Elderly care policy in China: its evolutionary path and implications on governance. Innov Aging 7:1026. https://doi.org/10.1093/geroni/igad104.3298

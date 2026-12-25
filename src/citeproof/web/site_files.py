@@ -27,15 +27,29 @@ How the files are answered (:func:`load_site` reads the folder once, at start-up
 
 A missing or invalid ``site.json`` makes :func:`load_site` raise :class:`SiteUnavailable`;
 the server then logs one warning and runs without the website (the checker is unaffected).
+
+Live parts (:meth:`Site.with_fragments`). A page of the server build may hold a part that the
+server fills in when it answers, between two HTML comments,
+``<!--citeproof:NAME-->fallback<!--/citeproof:NAME-->``. The fallback is what is true when
+the server does not fill it in. :func:`load_site` notes, for each page, the names it holds
+and keeps such pages in memory (they are small). With a fragment for a name, the page is
+answered from memory with the fragment's HTML in place of the fallback (the comments stay),
+an ``ETag`` of the answered bytes, and the result kept for a minute. A fragment that fails,
+or a name without a fragment, keeps the fallback: a page never fails because of a live part.
+The pages of the browser edition (below ``/browser/``) are never changed: ``bundle.json``
+pins their bytes. Without fragments every file is answered exactly as before.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
-from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+import threading
+import time
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Final
 
@@ -44,6 +58,8 @@ from starlette.responses import FileResponse, Response
 
 __all__ = [
     "BROWSER_PREFIX",
+    "FRAGMENT_SECONDS",
+    "MARKER_RE",
     "MEDIA_TYPES",
     "SITE_FORMAT",
     "SITE_JSON",
@@ -51,6 +67,8 @@ __all__ = [
     "SiteFile",
     "SiteUnavailable",
     "load_site",
+    "render_fragment",
+    "usage_of",
 ]
 
 #: The file of a server build that describes it.
@@ -62,6 +80,12 @@ BROWSER_PREFIX: Final = "/browser/"
 #: Added to both policies of the website: no other site may show these pages in a frame.
 _FRAME_ANCESTORS: Final = "frame-ancestors 'none'"
 
+_log = logging.getLogger(__name__)
+
+#: A live part of a page: ``<!--citeproof:NAME-->fallback<!--/citeproof:NAME-->``.
+MARKER_RE: Final = re.compile(rb"<!--citeproof:([a-z][a-z0-9-]{0,40})-->(.*?)<!--/citeproof:\1-->", re.DOTALL)
+#: How long a page with live parts is kept once filled in (seconds).
+FRAGMENT_SECONDS: Final = 60.0
 #: The media type of each file extension of the website, fixed here (the system's table
 #: differs between machines and lacks some of these types).
 MEDIA_TYPES: Final[Mapping[str, str]] = {
@@ -122,6 +146,14 @@ class Site:
     files: Mapping[str, SiteFile]
     #: ``{address: target}`` of the redirects (``/browser`` -> ``/browser/``).
     redirects: Mapping[str, str]
+    #: ``{address: (bytes, names)}`` of the pages with live parts (never the browser edition).
+    marked: Mapping[str, tuple[bytes, tuple[str, ...]]] = field(default_factory=dict)
+    #: ``{name: fragment}``: the HTML of each live part this server fills in.
+    fragments: Mapping[str, Callable[[], str]] = field(default_factory=dict)
+    fragment_seconds: float = FRAGMENT_SECONDS
+    _cache: dict[str, tuple[float, bytes, str]] = field(default_factory=dict, compare=False, repr=False)
+    _cache_lock: threading.Lock = field(default_factory=threading.Lock, compare=False, repr=False)
+    _failed: set[str] = field(default_factory=set, compare=False, repr=False)
 
     def answers(self, path: str) -> bool:
         """Whether ``path`` is an address of the website (a file or a redirect)."""
@@ -136,6 +168,71 @@ class Site:
             redirects={k: v for k, v in self.redirects.items() if k not in gone},
         )
 
+    def with_fragments(
+        self, fragments: Mapping[str, Callable[[], str]], *, seconds: float = FRAGMENT_SECONDS
+    ) -> Site:
+        """This website with ``fragments`` filling in the live parts of its pages (see the
+        module documentation)."""
+        return replace(
+            self,
+            fragments=dict(fragments),
+            fragment_seconds=seconds,
+            _cache={},
+            _cache_lock=threading.Lock(),
+            _failed=set(),
+        )
+
+    def _fragment(self, name: str) -> bytes | None:
+        make = self.fragments.get(name)
+        if make is None:
+            return None
+        try:
+            text = make()
+            if not isinstance(text, str):
+                raise TypeError("a fragment must be text")
+            return text.encode("utf-8")
+        except Exception as exc:  # the fallback stays: a page never fails because of a live part
+            key = f"{name}:{type(exc).__name__}"
+            if key not in self._failed:
+                self._failed.add(key)
+                _log.error("the live part %s of the website is not filled in: %s", name, type(exc).__name__)
+            return None
+
+    def _filled(self, path: str) -> tuple[bytes, str] | None:
+        """The page at ``path`` with its live parts filled in (``None``: answer the file)."""
+        if not self.fragments or path.startswith(BROWSER_PREFIX):
+            return None
+        page = self.marked.get(path)
+        if page is None or not any(n in self.fragments for n in page[1]):
+            return None
+        now = time.monotonic()
+        with self._cache_lock:
+            kept = self._cache.get(path)
+        if kept is not None and kept[0] > now:
+            return kept[1], kept[2]
+        parts: dict[str, bytes | None] = {name: self._fragment(name) for name in sorted(set(page[1]))}
+
+        def fill(match: re.Match[bytes]) -> bytes:
+            name = match.group(1).decode("ascii")
+            inner = parts.get(name)
+            if inner is None:
+                return match.group(0)
+            return (
+                b"<!--citeproof:"
+                + match.group(1)
+                + b"-->"
+                + inner
+                + b"<!--/citeproof:"
+                + match.group(1)
+                + b"-->"
+            )
+
+        body = MARKER_RE.sub(fill, page[0])
+        etag = f'"{hashlib.sha256(body).hexdigest()[:32]}"'
+        with self._cache_lock:
+            self._cache[path] = (now + self.fragment_seconds, body, etag)
+        return body, etag
+
     def policy(self, path: str) -> str:
         """The Content-Security-Policy of the website's file at ``path``."""
         if path.startswith(BROWSER_PREFIX) and self.browser_policy is not None:
@@ -149,13 +246,17 @@ class Site:
         if target is not None:
             return Response(status_code=301, headers={"Location": target, "Cache-Control": "no-cache"})
         found = self.files[path]
+        filled = self._filled(path)
+        etag = found.etag if filled is None else filled[1]
         headers = {
-            "ETag": found.etag,
+            "ETag": etag,
             "Cache-Control": "no-cache",
             "Content-Security-Policy": self.policy(path),
         }
-        if _etag_matches(request.headers.get("if-none-match", ""), found.etag):
+        if _etag_matches(request.headers.get("if-none-match", ""), etag):
             return Response(status_code=304, headers=headers)
+        if filled is not None:
+            return Response(filled[0], media_type=found.media_type, headers=headers)
         return FileResponse(found.path, media_type=found.media_type, headers=headers)
 
 
@@ -231,6 +332,14 @@ def load_site(folder: Path) -> Site:
         redirects[name] = name + "/"
     if browser_policy is None and any(p.startswith(BROWSER_PREFIX) for p in files):
         raise SiteUnavailable(f"{SITE_JSON} has no browser_csp, but the website has a browser edition")
+    marked: dict[str, tuple[bytes, tuple[str, ...]]] = {}
+    for address, found in files.items():
+        if not address.endswith(".html") or address.startswith(BROWSER_PREFIX):
+            continue
+        raw = found.path.read_bytes()
+        names = tuple(m.group(1).decode("ascii") for m in MARKER_RE.finditer(raw))
+        if names:
+            marked[address] = (raw, names)
     return Site(
         root=root,
         origin=origin,
@@ -239,4 +348,27 @@ def load_site(folder: Path) -> Site:
         home_json_ld=home,
         files=files,
         redirects=redirects,
+        marked=marked,
     )
+
+
+def render_fragment(template: str, **context: Any) -> str:
+    """The HTML of the template ``template`` of the web pages (``site/...``) with
+    ``context``: a live part of the website. Raises when the template is missing or fails;
+    :meth:`Site.with_fragments` then keeps the page's fallback."""
+    from citeproof.web.views import TEMPLATES
+
+    return TEMPLATES.get_template(template).render(**context).strip()
+
+
+def usage_of(request: Request) -> dict[str, object] | None:
+    """The public usage numbers of this server for the context of its pages (``usage``):
+    the object of ``GET /api/v1/usage``, or ``None`` when the server does not count."""
+    state = request.app.state
+    if getattr(state, "usage", None) is None:
+        return None
+    summary = getattr(state, "usage_summary", None)
+    if not callable(summary):
+        return None
+    result = summary()
+    return result if isinstance(result, dict) else None

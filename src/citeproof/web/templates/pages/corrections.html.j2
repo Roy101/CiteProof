@@ -10,7 +10,7 @@ self_href, bulk_action, evidence_page. -#}
 
 {#- The changed fields of one correction; fixed column widths so that every card lines up. -#}
 {% macro diff_table(c, run, evidence_page) -%}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data diff-table fixed">
 <caption class="visually-hidden">Changed fields</caption>
 <colgroup><col class="col-field"><col class="col-change"><col class="col-basis"><col class="col-evidence"></colgroup>
@@ -165,7 +165,7 @@ self_href, bulk_action, evidence_page. -#}
 <section class="section" aria-labelledby="review-title">
 <h2 id="review-title">Entries to review by hand</h2>
 <p class="section-intro">These records need a person to look at them, for the reasons given (a pending decision, an uncertain verdict, a duplicate).{% if exports %} The .bib entries among them are listed in the review .bib export.{% endif %}</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="review-table" data-sortable data-keynav>
 <caption class="visually-hidden">Records that need review</caption>
 <thead>

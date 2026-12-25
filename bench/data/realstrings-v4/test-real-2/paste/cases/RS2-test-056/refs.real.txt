@@ -1,0 +1,16 @@
+Zhang, Z., Tong, Q., Huang, X.: An efficient YOLO network with CSPCBAM, Ghost, and Cluster-NMS for underwater target detection. IEEE Access 12, 30562–30576 (2024). https://doi.org/10.1109/ACCESS.2024.3368878
+Jin, G., Liu, F., Wu, H., Song, Q.: Deep learning-based framework for expansion, recognition and classification of underwater acoustic signal. J. Exp. Theor. Artif. Intell. 32(2), 205–218 (2020)
+Tung, P.-H., Jeng, G.-S., Lai, B.-C., Hung, Y.-X.: Automated optimization for FPGA-based sonar object recognition systems. In: 2024 IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), pp. 349–353. IEEE, Taipei, Taiwan (2024). https://doi.org/10.1109/APCCAS62602.2024.10808639
+Yan, Y., Ling, Y., Huang, K., Chen, G.: An efficient real-time accelerator for high-accuracy DNN-based optical flow estimation in FPGA. J. Syst. Archit. 136, 102818 (2023)
+Wang, Q., He, B., Zhang, Y., Yu, F., Huang, X., Yang, R.: An autonomous cooperative system of multi-AUV for underwater targets detection and localization. Eng. Appl. Artif. Intell. 121, 105907 (2023).
+Wang, Q., Zhang, Y., He, B.: Intelligent marine survey: lightweight multi-scale attention adaptive segmentation framework for underwater target detection of AUV. IEEE Trans. Autom. Sci. Eng. 22, 1913–1927 (2025). https://doi.org/10.1109/TASE.2024.3371963
+Guo, Z., Wang, C., Yang, G., Huang, Z., Li, G.: MSFT-YOLO: improved YOLOv5 based on transformer for detecting defects of steel surface. Sensors 22(9), 3467 (2022)
+Xu, S., Zhang, M., Chen, J., Zhong, Y.: YOLO-HyperVision: a vision transformer backbone-based enhancement of YOLOv5 for detection of dynamic traffic information. Egypt. Inform. J. 27, 100523 (2024).
+Liu, K., Peng, L., Tang, S.: Underwater object detection using TC-YOLO with attention mechanisms. Sensors (Basel) 23(5), 2567 (2023).
+Zhao, M., Hu, C., Wei, F., Wang, K., Wang, C., Jiang, Y.: Real-time underwater image recognition with FPGA embedded system for convolutional neural network. Sensors 19(2), 350 (2019)
+Zhao, D.-D., Mao, W.-B., Chen, P., Dang, Y.-J., Liang, R.-H.: FPGA-based real-time synchronous parallel system for underwater acoustic positioning and navigation. IEEE Trans. Ind. Electron. 71(3), 3199–3207 (2023)
+Cai, L., Wang, C., Xu, Y.: A real-time FPGA accelerator based on Winograd algorithm for underwater object detection. Electronics 10(23), 2889 (2021)
+Song, Q., Dai, Y., Lu, H., Jin, G.: High-throughput systolic array-based accelerator for hybrid transformer-CNN networks. J. King Saud Univ. Comput. Inf. Sci. 36(8), 102194 (2024).
+Chen, X., Yuan, M., Fan, C., Chen, X., Li, Y., Wang, H.: Research on an underwater object detection network based on dual-branch feature extraction. Electronics 12(16), 3413 (2023)
+Li, X., Wei, Y., Li, J., Duan, W., Zhang, X., Huang, Y.: Improved YOLOv7 algorithm for small object detection in unmanned aerial vehicle image scenarios. Appl. Sci. (2024). https://doi.org/10.3390/app14041664
+Amin, R.A., Hasan, M., Wiese, V., Obermaisser, R.: FPGA-based real-time object detection and classification system using YOLO for edge computing. IEEE Access 12, 73268–73278 (2024). https://doi.org/10.1109/ACCESS.2024.3404623

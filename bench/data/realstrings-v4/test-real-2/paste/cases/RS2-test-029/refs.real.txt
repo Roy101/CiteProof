@@ -1,0 +1,18 @@
+I. Torre, A. Tomadin, A. K. Geim, and M. Polini, Phys. Rev. B 92, 165433 (2015); arXiv: 1508.00363.
+L. Levitov and G. Falkovich, Nat. Phys. 12, 672 (2016); arXiv: 1508.00836.
+D. A. Bandurin, I. Torre, R. K. Kumar, M. Ben Shalom, A. Tomadin, A. Principi, G. H. Auton, E. Khestanova, K. S. Novoselov, I. V. Grigorieva, L. A. Ponomarenko, A. K. Geim, and M. Polini, Science (Washington, DC, U. S.) 351, 1055 (2016); arXiv: 1509.04165.
+J. Crossno, J. K. Shi, K. Wang, X. Liu, A. Harzheim, A. Lucas, S. Sachdev, P. Kim, T. Taniguchi, K. Watanabe, T. A. Ohki, and K. C. Fong, Science (Washington, DC, U. S.) 351, 1058 (2016); arXiv: 1509.04713.
+R. Krishna Kumar, D. A. Bandurin, F. M. D. Pellegrino, et al., Nat. Phys. 13, 1182 (2017); arXiv: 1703.06672.
+D. A. Bandurin, A. V. Shytov, L. S. Levitov, R. K. Kumar, A. I. Berdyugin, M. Ben Shalom, I. V. Grigorieva, A. K. Geim, and G. Falkovich, Nat. Commun. 9, 4533 (2018); arXiv: 1806.03231.
+P. J. W. Moll, P. Kushwaha, N. Nandi, B. Schmidt, and A. P. Mackenzie, Science (Washington, DC, U.S.) 351, 1061 (2016); arXiv: 1509.05691.
+J. Gooth, F. Menges, N. Kumar, V. Sü, C. Shekhar, Y. Sun, U. Drechsler, R. Zierold, C. Felser, and B. Gotsmann, Nat. Commun. 9, 4093 (2018); arXiv: 1706.05925.
+H. Guo, E. Ilseven, G. Falkovich, and L. S. Levitov, Proc. Natl. Acad. Sci. U. S. A. 114, 3068 (2017); arXiv: 1607.07269.
+A. Lucas, J. Crossno, K. C. Fong, P. Kim, and S. Sachdev, Phys. Rev. B 93, 075426 (2016); arXiv: 1510.01738.
+A. Lucas, R. A. Davison, and S. Sachdev, Proc. Natl. Acad. Sci. U. S. A. 113, 9463 (2016); arXiv: 1604.08598.
+B. N. Narozhny, I. V. Gornyi, A. D. Mirlin, and J. Schmalian, Ann. Phys. 529, 1700043 (2017); arXiv: 1704.03494.
+B. N. Narozhny, Ann. Phys. 411, 167979 (2019); arXiv: 1905.09686.
+W. Thomson and J. P. Joule, Phil. Trans. R. Soc. London 143, 357 (1853).
+M. S. Foster and I. L. Aleiner, Phys. Rev. B 79, 085415 (2009); arXiv: 0810.4342.
+E. I. Kiselev and J. Schmalian, Phys. Rev. B 99, 035430 (2019); arXiv: 1806.03933.
+G. Falkovich and L. Levitov, Phys. Rev. Lett. 119, 066601 (2017); arXiv: 1607.00986.
+J. Erdmenger, I. Matthaiakakis, R. Meyer, and D. R. Fernández, Phys. Rev. B 98, 195143 (2018); arXiv: 1806.10635.

@@ -587,8 +587,56 @@ def test_measure_summary_marks_every_internal_target(tmp_path: Any) -> None:
     text = summary_markdown([("v1", d)], s, None)
     assert "| v1 | PASS 0 | FAIL 1 (1 styles, 1 noises fail)" in text
     # the later paste targets (ACC-gen, SUG, LINK, T-P4b, T-P4s): not on stress sets
-    row = "| stress-tune | - | - | - | PASS 0 | PASS 0 | - | - | - | - | - | PASS 0/30 | - | - | PASS 1/40 |"
+    row = "| stress-tune | - | - | - | PASS 0 | PASS 0 | - | - | - | - | - | - | PASS 0/30 | - | - | PASS 1/40 |"  # noqa: E501
     assert row in text
+    # the failing style x noise cells are listed
+    assert "- T-P4: ieee/clean 1/80" in text and "- T-P13: ieee/clean 1" in text
+
+
+def test_measure_summary_t_p14_real_sets_and_grammars(tmp_path: Any) -> None:
+    import json
+
+    from citeproof_bench.devtools.measure_summary import evaluate, main
+
+    base = {"split": "dev", "noise": "clean", "refs": 10, "readable": 9, "unreadable": 0, "core_wrong": 0}
+    cells = [
+        {**base, "style": "real-a", "accusing_gen": 0, "false_mm_clean": 1},
+        {**base, "style": "real-b", "noise": "nodoi", "accusing_gen": 0, "false_mm_clean": 0},
+    ]
+    rows = dict(evaluate(cells, reader=False, group="style"))
+    assert rows["real-a"]["T-P14"] == (False, "1") and rows["real-b"]["T-P14"] == (True, "0")
+    assert rows["all"]["ACC-gen"] == (True, "0")
+    d = tmp_path / "rd2-diag"
+    d.mkdir()
+    (d / "summary.json").write_text(json.dumps({"cells": cells, "partitions": 2, "failed_partitions": []}))
+    r = tmp_path / "reader"
+    r.mkdir()
+    (r / "summary.json").write_text(
+        json.dumps(
+            {
+                "counts": {
+                    "all": {"strings": 20, "unreadable_all": 1, "readable_with_record": 18, "core_wrong": 0},
+                    "pub-a": {
+                        "strings": 20,
+                        "unreadable_all": 1,
+                        "readable_with_record": 18,
+                        "core_wrong": 0,
+                    },
+                },
+                "grammars": {"all": {"apa": 3, "vancouver": 1}, "pub-a": {"apa": 3, "vancouver": 1}},
+            }
+        )
+    )
+    out = tmp_path / "summary.md"
+    assert main(["--out", str(out), "--diag", f"real-dev-2={d}", "--real-set", "real-dev-2",
+                 "--real-dev", f"real-dev-2={r}"]) == 0  # fmt: skip
+    text = out.read_text(encoding="utf-8")
+    assert "are upper bounds" in text
+    assert "| real-dev-2 (reader) |" in text
+    assert (
+        "4 lists: apa 3 (75.0%), vancouver 1 (25.0%)" in text and "| pub-a | 4 | apa 3, vancouver 1 |" in text
+    )
+    assert "- T-P14: real-a/clean 1" in text
 
 
 def test_read_back_takes_the_whole_joined_token() -> None:
@@ -740,3 +788,82 @@ def test_strict_author_rule_keeps_real_misreads_and_skips_gold_forms() -> None:
     # a longer reading than the gold is wrong; a correct prefix is not
     assert _strict_authors_wrong(["Arne, K.", "Bolt, P."], [g("Arne", "K.")])
     assert not _strict_authors_wrong(["Arne, K."], [g("Arne", "K."), g("Bolt", "P.")])
+
+
+def test_strict_author_rule_accepts_a_gold_family_that_opens_with_an_initial() -> None:
+    from citeproof_bench.score.extraction import _strict_authors_wrong
+
+    def g(family: str, initials: str = "") -> dict[str, object]:
+        return {"family": family, "initials": initials, "literal": False}
+
+    # ``strict-authors@2``: the registry stored a middle initial in the family slot
+    assert not _strict_authors_wrong(["Orvanto, S. L."], [g("L. Orvanto", "S.")])
+    assert not _strict_authors_wrong(["Orvanto, Sanna L."], [g("L. Orvanto", "S.")])
+    # the read given names do not end with that initial: another name
+    assert _strict_authors_wrong(["Orvanto, S. K."], [g("L. Orvanto", "S.")])
+    assert _strict_authors_wrong(["Belquist, S. L."], [g("L. Orvanto", "S.")])
+
+
+def test_measure_summary_t_p14_counts_each_reference_once() -> None:
+    from citeproof_bench.devtools.measure_summary import evaluate
+
+    base = {"split": "dev", "noise": "clean", "refs": 10, "readable": 9, "unreadable": 0, "core_wrong": 0}
+    # one reference counted by ACC-gen and MM-clean both
+    cells = [{**base, "style": "real-a", "accusing_gen": 1, "false_mm_clean": 1, "tp14_refs": 1}]
+    rows = dict(evaluate(cells, reader=False, group="style"))
+    assert rows["real-a"]["T-P14"] == (False, "1")
+    # a listing made before the count existed: the sum
+    old = [{**base, "style": "real-a", "accusing_gen": 1, "false_mm_clean": 1}]
+    assert dict(evaluate(old, reader=False, group="style"))["real-a"]["T-P14"] == (False, "2")
+
+
+def test_excluded_identities_hold_the_works_that_cite_the_pool_works(tmp_path: Any) -> None:
+    import json
+    from pathlib import Path
+
+    from citeproof_bench.generators.sources import realstrings
+
+    pools = Path(__file__).resolve().parents[2] / "data" / "pools-v3" / "genuine" / "humanities.jsonl"
+    src = next(line for line in pools.read_text(encoding="utf-8").splitlines() if '"citing_work"' in line)
+    work = json.loads(src)
+    pool = tmp_path / "pool-x" / "genuine"
+    pool.mkdir(parents=True)
+    (pool / "w.jsonl").write_text(src + "\n", encoding="utf-8")
+    keys = realstrings.excluded_identities(tmp_path, tmp_path, ["pool-x"], [])
+    assert work["citing"]["citing_work"].lower() in keys
+
+
+def test_t_p14_counts_a_reference_once_whatever_counts_it() -> None:
+    from citeproof_bench.score.paste_diag import diagnose_projections
+
+    p = _split_case()
+    # k1, a genuine reference, accused with METADATA_MISMATCH: ACC-gen and MM-clean both count it
+    p.data["verifications"][0]["verdict"] = "METADATA_MISMATCH"
+    (cell,) = diagnose_projections([p], _gold(), {})["cells"]
+    assert cell["accusing_gen"] >= 2  # k1 and the unaligned fragment r4
+    # k1 once, and the fragment r4, which no reference aligned with, once
+    assert cell["tp14_refs"] == 2
+
+
+def test_t_p14_counts_a_genuine_reference_inside_a_record_whose_own_accusation_is_accepted() -> None:
+    from citeproof_bench.score.paste_diag import diagnose_projections
+
+    gold = _gold()
+    # k1 prints a wrong DOI for a real work: its gold accepts ID_POINTS_ELSEWHERE
+    gold.references[(CASE, "k1")].update(
+        gold_class="wrong_doi",
+        describes_real_work=True,
+        preferred_verdict="ID_POINTS_ELSEWHERE",
+        acceptable_verdicts=["ID_POINTS_ELSEWHERE"],
+    )
+    gold.references[(CASE, "k2")].update(
+        gold_class="genuine_clean", suite="G", gold_work={"doi": "10.1000/k2"}, detectable_by_design=False
+    )
+    # one record runs k1 and k2 together and aligns with k1, whose gold accepts the verdict;
+    # k2, a genuine reference, is accused all the same
+    merged = _record("m", 1, 3, TITLES["k1"])
+    merged["raw"] = f"{TITLES['k1']}. {TITLES['k2']}."
+    records = [merged, _record("r3", 5, 6, TITLES["k3"])]
+    verifs = [_verif("m", "ID_POINTS_ELSEWHERE"), _verif("r3", "VERIFIED", doi="10.1000/k3")]
+    (cell,) = diagnose_projections([_projection(records, verifs, [])], gold, {})["cells"]
+    assert cell["tp14_refs"] == 1

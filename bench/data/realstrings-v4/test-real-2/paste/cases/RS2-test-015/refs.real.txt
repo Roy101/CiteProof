@@ -1,0 +1,49 @@
+Altan MA, Orman K, Babacan Y, et al., 2024. Special memristor and memristor-based compact neuron circuit. Journal of Circuits, Systems and Computers, 33(5):2450091. https://doi.org/10.1142/S0218126624500919
+Ascoli A, Corinto F, 2013. Memristor models in a chaotic neural circuit. International Journal of Bifurcation and Chaos, 23(3):1350052.
+Babacan Y, Kaçar F, Gürkan K, 2016. A spiking and bursting neuron circuit based on memristor. Neurocomputing, 203: 86–91. https://doi.org/10.1016/j.neucom.2016.03.060
+Brütt M, Kaernbach C, 2021. On the role of the excitation/inhibition balance of homeostatic artificial neural networks. Entropy, 23(12): 1681.
+Buzsáki G, Draguhn A, 2004. Neuronal oscillations in cortical networks. Science, 304(5679):1926–1929. https://doi.org/10.1126/science.1099745
+Chen L, Li XL, Tjia M, et al., 2022. Homeostatic plasticity and excitation-inhibition balance: the good, the bad, and the ugly. Current Opinion in Neurobiology, 75:102553.
+Chen ZQ, Tang H, Wang ZL, et al., 2015. Design and circuit implementation for a novel charge-controlled chaotic memristor system. Journal of Applied Analysis & Computation, 5(2):251–261. https://doi.org/10.11948/2015023
+Cheng S, Wang NG, Arnold DP, 2007. Modeling of magnetic vibrational energy. harvesters using equivalent circuit representations. Journal of Micromechanics and Microengineering, 17(11):2328. https://doi.org/10.1088/0960-1317/17/11/021
+Chua L, 1971. Memristor–the missing circuit element. IEEE Transactions on Circuit Theory, 18(5):507–519. https://doi.org/10.1109/TCT.1971.1083337
+Dagar S, Chowdhury SR, Bapi RS, et al., 2016. Near-infrared spectroscopy-electroencephalography-based brain-state-dependent electrotherapy: a computational approach based on excitation-inhibition balance hypothesis. Frontiers in Neurology, 7:123. https://doi.org/10.3389/fneur.2016.00123
+Douglas RJ, Martin KAC, 2004. Neuronal circuits of the neocortex. Annual Review of Neuroscience, 27:419–451.
+Du SC, Deng Q, Hong QH, et al., 2022. A memristor-based circuit design and implementation for blocking on Pavlov associative memory. Neural Computing and Applications, 34(17):14745–14761. https://doi.org/10.1007/s00521-022-07162-z
+Froemke RC, Merzenich MM, Schreiner CE, 2007. A synaptic memory trace for cortical receptive field plasticity. Nature, 450(7168):425–429. https://doi.org/10.1038/nature06289
+Gao R, Peterson EJ, Voytek B, 2017. Inferring synaptic excitation/inhibition balance from field potentials. NeuroImage, 158:70–78.
+Graas EL, Brown EA, Lee RH, 2004. An FPGA-based approach to high-speed simulation of conductance-based neuron models. Neuroinformatics, 2(4):417–435. https://doi.org/10.1385/NI:2:4:417
+Guo YT, Ma J, 2025. An electromechanical arm model controlled by artificial muscles. Science China Technological Sciences, 68(4):1420403. https://doi.org/10.1007/s11431-024-2855-3
+Guo YT, Ma J, Zhang XF, et al., 2024. Memristive oscillator to memristive map, energy characteristic. Science China Technological Sciences, 67(5): 1567–1578. https://doi.org/10.1007/s11431-023-2637-1
+Hou S, Wang HD, Fan DG, et al., 2024. The effects of negative regulation on the dynamical transition in epileptic network. International Journal of Bifurcation and Chaos, 34(3):2450038.
+Indiveri G, Linares-Barranco B, Hamilton TJ, et al., 2011. Neuromorphic silicon neuron circuits. Frontiers in Neuroscience, 5:73. https://doi.org/10.3389/fnins.2011.00073
+Isaac JTR, Crair MC, Nicoll RA, et al., 1997. Silent synapses during development of thalamocortical inputs. Neuron, 18(2):269–280.
+Izhikevich EM, 2006. Dynamical Systems in Neuroscience: the Geometry of Excitability and Bursting. MIT Press, Cambridge, Massachusetts, USA.
+Jia JE, Wang CN, Zhang XF, et al., 2024. Energy and self-adaption in a memristive map neuron. Chaos, Solitons & Fractals, 182:114738.
+Jia JN, Yang FF, Ma J, 2023. A bimembrane neuron for computational neuroscience. Chaos, Solitons & Fractals, 173: 113689.
+Jia JN, Xie Y, Wang CN, et al., 2024. Thermosensitive doublemembrane neurons and their network dynamics. Physica Scripta, 99(11):115030.
+Katz LC, Shatz CJ, 1996. Synaptic activity and the construction of cortical circuits. Science, 274(5290): 1133–1138. https://doi.org/10.1126/science.274.5290.1133
+Kirischuk S, 2022. Keeping excitation-inhibition ratio in balance. International Journal of Molecular Sciences, 23(10): 5746. https://doi.org/10.3390/ijms23105746
+Lei Z, Ma J, 2025. Coherence resonance and energy dynamics in a memristive map neuron. Chaos: An Interdisciplinary Journal of Nonlinear Science, 35(2):023158. https://doi.org/10.1063/5.0251352
+Li CL, Yang YY, Du JR, et al., 2021. A simple chaotic circuit with magnetic flux-controlled memristor. The European Physical Journal Special Topics, 230(7): 1723–1736.
+Li ZJ, Chen KJ, 2023. Neuromorphic behaviors in a neuron circuit based on current-controlled Chua corsage memristor. Chaos, Solitons & Fractals, 175:114017.
+Liu F, Li HY, Hu W, et al., 2024. Review of neural network model acceleration techniques based on FPGA platforms. Neurocomputing, 610:128511. https://doi.org/10.1016/j.neucom.2024.128511
+Ma J, 2023. Biophysical neurons, energy, and synapse controllability: a review. Journal of Zhejiang University-SCIENCE A (Applied Physics & Engineering), 24(2): 109–129. https://doi.org/10.1631/jzus.A2200469
+Ma J, Yang ZQ, Yang LJ, et al., 2019. A physical view of computational neurodynamics. Journal of Zhejiang University-SCIENCE A (Applied Physics & Engineering), 20(9):639–659. https://doi.org/10.1631/jzus.A1900273
+Mao YD, Dong YJ, Lu ZZ, et al., 2025. Second-order locally active memristor based neuronal circuit. Chaos, Solitons & Fractals, 195:116279.
+Moon J, Leeb SB, 2016. Power electronic circuits for magnetic energy harvesters. IEEE Transactions on Power Electronics, 31(1):270–279. https://doi.org/10.1109/TPEL.2015.2401336
+Pershin YV, di Ventra M, 2011. Memory effects in complex materials and nanoscale systems. Advances in Physics, 60(2):145–227.
+Schroedermeier A, Ludois DC, 2017. Integrated inductor and capacitor with co-located electric and magnetic fields. IEEE Transactions on Industry Applications, 53(1):380–390.
+Shao Y, Wu FQ, Wang QY, 2024. Synchronization and complex dynamics in locally active threshold memristive neurons with chemical synapses. Nonlinear Dynamics, 112(15):13483–13502.
+Shi F, Cao YH, Banerjee S, et al., 2025. A neuronal circuit based on a second-order memristor. Nonlinear Dynamics, 113(10):12165–12183. https://doi.org/10.1007/s11071-024-10662-3
+Shi SY, Liang Y, Li YQ, et al., 2024. A neuron circuit based on memristor and negative capacitor: dynamics analysis and hardware implementation. Chaos, Solitons & Fractals, 180:114534. https://doi.org/10.1016/j.chaos.2024.114534
+Sporns O, 2010. Networks of the Brain. MIT Press, Cambridge, Massachusetts, USA.
+Strukov DB, Snider GS, Stewart DR, et al., 2008. The missing memristor found. Nature, 453(7191):80–83.
+Wan JY, Wu FQ, Ma J, et al., 2024. Dynamics and synchronization of neural models with memristive membranes under energy coupling. Chinese Physics B, 33(5):050504.
+Wang BC, Lv M, Zhang XF, et al., 2024. Dynamics in a lightsensitive neuron with two capacitive variables. Physica Scripta, 99(5):055225.
+Wang CH, Luo ZQ, 2022. A review of the optimal design of neural networks based on FPGA. Applied Sciences, 12(21): 10771. https://doi.org/10.3390/app122110771
+Wang CN, Tang J, Ma J, 2019. Minireview on signal exchange between nonlinear circuits and neurons via field coupling. The European Physical Journal Special Topics, 228(10):1907–1924. https://doi.org/10.1140/epjst/e2019-800193-8
+Wang XJ, 2010. Neurophysiological and computational principles of cortical rhythms in cognition. Physiological Reviews, 90(3):1195–1268. https://doi.org/10.1152/physrev.00035.2008
+Wu FQ, Wang RB, 2023. Synchronization in memristive HR neurons with hidden coexisting firing and lower energy under electrical and magnetic coupling. Communications in Nonlinear Science and Numerical Simulation, 126: 107459.
+Xu Q, Ding XC, Wang N, et al., 2024b. Spiking activity in a memcapacitive and memristive emulator-based bionic circuit. Chaos, Solitons & Fractals, 187:115339.
+Yang FF, Ma J, Ren GD, 2024a. A Josephson junction-coupled neuron with double capacitive membranes. Journal of Theoretical Biology, 578:111686.

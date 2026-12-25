@@ -1,0 +1,22 @@
+Rahib L, Smith BD, Aizenberg R, Rosenzweig AB, Fleshman JM, Matrisian LM. Projecting cancer incidence and deaths to 2030: the unexpected burden of thyroid, liver, and pancreas cancers in the United States. Cancer Res. 2014;74(11):2913–21.
+Ilic M, Ilic I. Epidemiology of pancreatic cancer. World J Gastroenterol. 2016;22(44):9694–705.
+Duffy MJ, Sturgeon C, Lamerz R, et al. Tumor markers in pancreatic cancer: a European Group on Tumor Markers (EGTM) status report. Ann Oncol. 2010;21(3):441–7.
+Locker GY, Hamilton S, Harris J, et al. ASCO 2006 update of recommendations for the use of tumor markers in gastrointestinal cancer. J Clin Oncol. 2006;24(33):5313–5327.
+Gui JC, Yan WL, Liu XD. CA19-9 and CA242 as tumor markers for the diagnosis of pancreatic cancer: a meta-analysis. Clin Exp Med. 2014;14(2):225–33.
+Ghatnekar O, Andersson R, Svensson M, et al. Modelling the benefits of early diagnosis of pancreatic cancer using a biomarker signature. Int J Cancer. 2013;133(10):2392–7.
+Mayerle J, Kalthoff H, Reszka R, et al. Metabolic biomarker signature to differentiate pancreatic ductal adenocarcinoma from chronic pancreatitis. Gut. 2018;67(1):128–37.
+Yee KO, Connolly CM, Duquette M, Kazerounian S, Washington R, Lawler J. The effect of thrombospondin-1 on breast cancer metastasis. Breast Cancer Res Treat. 2009;114(1):85–96.
+Suehiro T, Shimada M, Matsumata T, Taketomi A, Yamamoto K, Sugimachi K. Thrombomodulin inhibits intrahepatic spread in human hepatocellular-carcinoma. Hepatology. 1995;21(5):1285–90.
+Nakazawa F, Koyama T, Shibamiya A, Hirosawa S. Characterization of thrombomodulin gene mutations of the 5’-regulatory region. Atherosclerosis. 2002;164(2):385–7.
+Liauw J, Hoang S, Choi M, et al. Thrombospondins 1 and 2 are necessary for synaptic plasticity and functional recovery after stroke. J Cereb Blood Flow Metab. 2008;28(10):1722–32.
+Bornstein P, Agah A, Kyriakides TR. The role of thrombospondins 1 and 2 in the regulation of cell-matrix interactions, collagen fibril formation, and the response to injury. Int J Biochem Cell Biol. 2004;36(6):1115–25.
+Adams JC, Lawler J. The thrombospondins. Int J Biochem Cell Biol. 2004;36(6):961–8.
+Lopes N, Gregg D, Vasudevan S, Hassanain H, Goldschmidt-Clermont P, Kovacic H. Thrombospondin 2 regulates cell proliferation induced by Rac1 redox-dependent signaling. Mol Cell Biol. 2003;23(15):5401–8.
+Lawler PR, Lawler J. Molecular basis for the regulation of angiogenesis by thrombospondin-1 and -2. Cold Spring Harb Perspect Med. 2012;2(5):a006627.
+Kazerounian S, Yee KO, Lawler J. Thrombospondins in cancer. Cell Mol Life Sci. 2008;65(5):700–12.
+Rendtlew Danielsen JM, Knudsen LM, Dahl IM, Lodahl M, Rasmussen T. Dysregulation of CD47 and the ligands thrombospondin 1 and 2 in multiple myeloma. Br J Haematol. 2007;138(6):756–60.
+Zhang J, Hao N, Liu W, et al. In-depth proteomic analysis of tissue interstitial fluid for hepatocellular carcinoma serum biomarker discovery. Br J Cancer. 2017;117(11):1676–84.
+Chen PC, Tang CH, Lin LW, et al. Thrombospondin-2 promotes prostate cancer bone metastasis by the up-regulation of matrix metalloproteinase-2 through down-regulating miR-376c expression. J Hematol Oncol. 2017;10(1):33.
+Kim J, Bamlet WR, Oberg AL, et al. Detection of early pancreatic ductal adenocarcinoma with thrombospondin-2 and CA19-9 blood markers. Sci Transl Med. 2017.
+Roudnicky F, Yoon SY, Poghosyan S, et al. Alternative transcription of a shorter, non-anti-angiogenic thrombospondin-2 variant in cancer-associated blood vessels. Oncogene. 2018;37(19):2573–2585.
+Chang IW, Li CF, Lin VC, et al. Prognostic impact of Thrombospodin-2 (THBS2) overexpression on patients with urothelial carcinomas of upper urinary tracts and bladders. J Cancer. 2016;7(11):1541–9.

@@ -12,8 +12,8 @@ Container image: `ghcr.io/roy101/citeproof`
 
 CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`),
 the PDF of your paper, or a reference list you paste or give as `.txt`, `.docx` or `.odt`
-(APA, MLA, IEEE, Harvard, Vancouver, Chicago and others; Harvard and Chicago author-date are
-checked in full, other styles by DOI only in 0.2.0 and 0.2.1), and checks each reference against Crossref,
+(APA, MLA, IEEE, Harvard, Vancouver, Chicago and others; Harvard, Chicago and MLA are checked
+in full, other styles by DOI only in 0.2.2), and checks each reference against Crossref,
 DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction
 Watch. It tells you:
 
@@ -46,8 +46,9 @@ decide what to apply.
   minimum needed to look a reference up: a DOI or other public identifier, or a title with author
   surnames and a year. The command line, desktop app, Docker image and REST API never send
   usage data and need no sign-up and no CiteProof or vendor account; the only accounts are the
-  optional local ones you create on your own server with `citeproof users add`. (The website can count anonymous visits and finished checks
-  in its browser edition, without cookies; see its privacy page.)
+  optional local ones you create on your own server with `citeproof users add`. (The public
+  server at citeproof.usask.ca keeps daily totals of visits and checks, without cookies and
+  without keeping any address; the browser edition is not counted. See its privacy page.)
 
 ## Four ways to use CiteProof
 
@@ -138,11 +139,13 @@ one up. The web interface, the desktop app and the browser edition have a **Past
 tab with a *Paste your reference list* box for the same lists (by default up to 500 references or 200,000
 characters).
 
-In versions 0.2.0 and 0.2.1 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard or Chicago
-author-date is checked in full, with or without a DOI: each reference is read into its authors,
-title, year, venue and DOI and looked up like a `.bib` entry. A list read as any other style is
-checked by DOI only: on the held-out test (EVALUATION.md, section 13.30) only these two of ten
-styles passed. In a list checked by DOI only, a reference is never called
+In version 0.2.2 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard, Chicago
+author-date, MLA or Chicago notes-bibliography is checked in full, with or without a DOI: each
+reference is read into its authors, title, year, venue and DOI and looked up like a `.bib` entry.
+A list read as any other style (APA, IEEE, Vancouver, ACM, Springer, Elsevier and others) is
+checked by DOI only: on the held-out test (EVALUATION.md, section 13.32) five of ten styles passed
+(these four and APA), and APA lists stay checked by DOI only because most Springer lists, which did
+not pass, are read as APA. In a list checked by DOI only, a reference is never called
 fabricated, a reference without a DOI is listed but not checked, and no detail is written into
 the corrected list. In every style, a reference CiteProof cannot read reliably is never accused
 or changed: if only its DOI was read, it is looked up by that DOI and you compare by hand. One

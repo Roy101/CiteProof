@@ -145,7 +145,7 @@ def test_build_overview_of_the_sample() -> None:
     assert sum(n for _, n in overview.headline.parts) == overview.total
     # no verdict asks for a look, but there is an issue of error severity: the sentence is not
     # the calm one and the action names it
-    assert overview.headline.tone == "warning"
+    assert overview.headline.tone == "error"  # red, like the Error chips
     assert overview.headline.key == "1 issue of error severity needs attention."
     assert overview.action is not None
     assert overview.action.href == "/runs/x/issues?severity=error"

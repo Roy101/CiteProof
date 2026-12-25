@@ -40,6 +40,14 @@ def test_a_doi_only_list_says_so_once_and_names_references_without_a_doi(doi_onl
     assert f">{rx.NO_DOI_LABEL}<" in html
     assert rx.UNREADABLE_LABEL not in html
     assert "refs.txt, line" in html and "uploads/" not in html
+    # the sentence agrees with the table: no DOI, not "could not be read"; the status line says
+    # what kind of check this was, and the "checked by DOI only" rule is not said twice in bold
+    rest = html.split('class="headline-rest">', 1)[1].split("</p>", 1)[0]
+    assert "could not be read" not in rest
+    assert "2 have no DOI, so they were not looked up" in rest
+    assert "DOI-only check," in html and "Full check," not in html
+    assert f"<strong>{rx.FULL_CHECK_ADD}</strong>" not in html
+    assert shown.count("checked by DOI only") <= 2
 
 
 def test_the_corrections_page_of_a_doi_only_list_writes_nothing_in(doi_only_world: World) -> None:

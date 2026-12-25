@@ -1,0 +1,122 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chiba et~al.(2016)Chiba, Lin, Kondo, Kanematsu, and Suzuki]{chiba2016w3bx}
+Sotaro Chiba, Yu-Hsin Lin, Hideki Kondo, Satoko Kanematsu, and Nobuhiro Suzuki.
+\newblock A novel betapartitivirus {RnPV6} from rosellinia necatrix tolerates host {RNA} silencing but is interfered by its defective {RNAs}.
+\newblock \emph{Virus Research}, 219:\penalty0 62--72, 2016.
+\newblock \doi{10.1016/j.virusres.2015.10.017}.
+
+\bibitem[Cortes et~al.(2014)Cortes, Mohri, and Syed]{cortes2014egla}
+C.~Cortes, M.~Mohri, and U.~Syed.
+\newblock Deep boosting.
+\newblock In \emph{Proceedings of the 31th International Conference on Machine Learning, ICML 2014, Beijing, China, 21-26 June 2014}, pages 1179--1187, 2014.
+
+\bibitem[DAVIS et~al.(2014)DAVIS, MEHROTRA, HOLL, and DASKIN]{davis2014vvzl}
+A.~DAVIS, S.~MEHROTRA, J.~HOLL, and M.~S. DASKIN.
+\newblock {NURSE} {STAFFING} {UNDER} {DEMAND} {UNCERTAINTY} {TO} {REDUCE} {COSTS} {AND} {ENHANCE} {PATIENT} {SAFETY}.
+\newblock \emph{Asia-Pacific Journal of Operational Research}, 31\penalty0 (01):\penalty0 1450005, 2014.
+\newblock \doi{10.1142/s0217595914500055}.
+
+\bibitem[Dragan et~al.(2018)Dragan, Veglia, Geisinger, and Alexander]{dragan20185ul4}
+I.~F. Dragan, V.~Veglia, M.~L. Geisinger, and D.~C. Alexander.
+\newblock Dental care as a safe and essential part of a healthy pregnancy.
+\newblock \emph{Compendium of continuing education in dentistry (Jamesburg, N.J. : 1995)}, 39\penalty0 (2):\penalty0 86--91; quiz 92, 2018.
+
+\bibitem[Hagmann et~al.(2023)Hagmann, Meier, and Riezler]{hagmann20234wuk}
+M.~Hagmann, P.~Meier, and S.~Riezler.
+\newblock Towards inferential reproducibility of machine learning research.
+\newblock In \emph{The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023}, 2023.
+
+\bibitem[Li and Liao(2018)]{li2018d5lg}
+Z.~Li and Q.~Liao.
+\newblock Harnessing uncertainty in vulnerability market.
+\newblock In \emph{2018 27th International Conference on Computer Communication and Networks (ICCCN)}, pages 1--9. IEEE, 2018.
+\newblock \doi{10.1109/icccn.2018.8487368}.
+
+\bibitem[Marchi et~al.(2019)Marchi, Rinki, Shah, Dove, Terpak, Curtis, and Braveman]{marchi20196hje}
+K.~S. Marchi, C.~Rinki, M.~Shah, M.~Dove, C.~Terpak, M.~P. Curtis, and P.~Braveman.
+\newblock Medical provider promotion of oral health and women{\textquoteright}s receipt of dental care during pregnancy.
+\newblock \emph{Maternal and Child Health Journal}, 23\penalty0 (7):\penalty0 890--902, 2019.
+\newblock \doi{10.1007/s10995-018-02714-z}.
+
+\bibitem[Ming and Li(2024)]{ming2024pmkr}
+Y.~Ming and Y.~Li.
+\newblock Understanding retrieval-augmented task adaptation for vision-language models.
+\newblock In \emph{Forty-first International Conference on Machine Learning, ICML 2024, Vienna, Austria, July 21-27, 2024}, pages 35719--35743, 2024.
+
+\bibitem[Morsali and Shalchian(2022)]{morsali20225xz7}
+M.~M. Morsali and M.~Shalchian.
+\newblock Switched pseudo-current mirror inverter for low-power, thermally stable and robust ring oscillator.
+\newblock \emph{Integration}, 82:\penalty0 20--28, 2022.
+\newblock \doi{10.1016/j.vlsi.2021.08.012}.
+
+\bibitem[Moura et~al.(2026)Moura, Canarinos, Cruz, and Tonus]{moura2026l66g}
+F.~Moura, A.~K. Canarinos, L.~G.~d. Cruz, and L.~Tonus.
+\newblock Palavras dos editores convidados: Luto e hist{\'o}ria na cultura brasileira - da redemocratiza{\c{c}}{\~a}o aos nossos dias.
+\newblock \emph{Alea: Estudos Neolatinos}, 28\penalty0 (2), 2026.
+\newblock \doi{10.1590/1517-106x/2026e75335}.
+
+\bibitem[Ng and Loewy(2018)]{ng2018cyxk}
+E.~Ng and A.~D. Loewy.
+\newblock Guidelines for vitamin k prophylaxis in newborns.
+\newblock \emph{Paediatrics \& Child Health}, 23\penalty0 (6):\penalty0 394--397, 2018.
+\newblock \doi{10.1093/pch/pxy082}.
+
+\bibitem[Paquette et~al.(2015)Paquette, Bell, Phillips, Offenbacher, and Wilder]{paquette20155sdr}
+D.~W. Paquette, K.~P. Bell, C.~Phillips, S.~Offenbacher, and R.~S. Wilder.
+\newblock Dentists' knowledge and opinions of oral-systemic disease relationships: relevance to patient care and education.
+\newblock \emph{Journal of dental education}, 79\penalty0 (6):\penalty0 626--635, 2015.
+
+\bibitem[Radford et~al.(2018)Radford, Sutton, Sach, Holmes, Watkins, Forshaw, Jones, Hoffman, O{\textquoteright}Connor, Tyerman, et~al.]{radford2018njno}
+K.~Radford, C.~Sutton, T.~Sach, J.~Holmes, C.~Watkins, D.~Forshaw, T.~Jones, K.~Hoffman, R.~O{\textquoteright}Connor, R.~Tyerman, et~al.
+\newblock Early, specialist vocational rehabilitation to facilitate return to work after traumatic brain injury: the {FRESH} feasibility {RCT}.
+\newblock \emph{Health Technology Assessment}, 22\penalty0 (33):\penalty0 1--124, 2018.
+\newblock \doi{10.3310/hta22330}.
+
+\bibitem[Rafajlowicz(1984)]{rafajlowicz1984duf2}
+E.~Rafajlowicz.
+\newblock Optimization of measurements for state estimation in parabolic distributed systems.
+\newblock \emph{Kybernetika}, 20\penalty0 (5):\penalty0 413--422, 1984.
+
+\bibitem[Spaanenburg(1985)]{spaanenburg1985ntvq}
+L.~Spaanenburg.
+\newblock Editorial.
+\newblock \emph{Integration}, 3\penalty0 (3):\penalty0 159, 1985.
+\newblock \doi{10.1016/0167-9260(85)90001-x}.
+
+\bibitem[Stewart(1998)]{stewart1998xfxv}
+J.~J.~P. Stewart.
+\newblock Symmetry groups for unit cells in solids.
+\newblock \emph{Journal of Computational Chemistry}, 19\penalty0 (2):\penalty0 168--180, 1998.
+\newblock \doi{10.1002/(sici)1096-987x(19980130)19:2<168::aid-jcc9>3.0.co;2-s}.
+
+\bibitem[Suzuki et~al.(2004)Suzuki, Supyani, Maruyama, and Hillman]{suzuki2004fzxk}
+N.~Suzuki, S.~Supyani, K.~Maruyama, and B.~I. Hillman.
+\newblock Complete genome sequence of mycoreovirus-1/cp9b21, a member of a novel genus within the family reoviridae, isolated from the chestnut blight fungus cryphonectria parasitica.
+\newblock \emph{Journal of General Virology}, 85\penalty0 (11):\penalty0 3437--3448, 2004.
+\newblock \doi{10.1099/vir.0.80293-0}.
+
+\bibitem[Urayama et~al.(2014)Urayama, Katoh, Fukuhara, Arie, Moriyama, and Teraoka]{urayama2014mrio}
+S.-i. Urayama, Y.~Katoh, T.~Fukuhara, T.~Arie, H.~Moriyama, and T.~Teraoka.
+\newblock Rapid detection of magnaporthe oryzae chrysovirus 1-a from fungal colonies on agar plates and lesions of rice blast.
+\newblock \emph{Journal of General Plant Pathology}, 81\penalty0 (2):\penalty0 97--102, 2014.
+\newblock \doi{10.1007/s10327-014-0567-6}.
+
+\bibitem[Wyner(1979)]{wyner1979mbdq}
+A.~Wyner.
+\newblock An analog scrambling scheme which does not expand bandwidth, part {II}: Continuous time.
+\newblock \emph{IEEE Transactions on Information Theory}, 25\penalty0 (4):\penalty0 415--425, 1979.
+\newblock \doi{10.1109/tit.1979.1056071}.
+
+\bibitem[Zeng et~al.(2011)Zeng, Yu, and Ding]{zeng2011vktp}
+G.~Zeng, L.~Yu, and C.~Ding.
+\newblock An executing method for time and energy optimization in heterogeneous computing.
+\newblock In \emph{2011 IEEE/ACM International Conference on Green Computing and Communications}, pages 69--74. IEEE, 2011.
+\newblock \doi{10.1109/greencom.2011.20}.
+
+\end{thebibliography}

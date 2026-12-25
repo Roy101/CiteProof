@@ -1,0 +1,17 @@
+Dehaene, S., Bossini, S., & Giraux, P. (1993). The mental representation of parity and number magnitude. Journal of Experimental Psychology: General, 122, 371–396.
+Dixon, P. (2008). Models of accuracy in repeated-measures designs. Journal of Memory and Language, 59, 447–456. doi: 10.1016/j.jml.2007.11.004
+Fattorini, E., Pinto, M., Rotondaro, F., & Doricchi, F. (2015). Perceiving numbers does not cause automatic shifts of spatial attention. Cortex, 73, 298–316. doi: 10.1016/j.cortex.2015.09.007
+Fischer, M. H., Castel, A. D., Dodd, M. D., & Pratt, J. (2003). Perceiving numbers causes spatial shifts of attention. Nature Neuroscience, 6, 555–556. doi: 10.1038/nn1066
+Fischer, M. H., Mills, R. A., & Shaki, S. (2010). How to cook a SNARC: Number placement in text rapidly changes spatial-numerical associations. Brain and Cognition, 72, 333–336.
+Fischer, M. H., Shaki, S., & Cruise, A. (2009). It takes just one word to quash a SNARC. Experimental Psychology, 56, 361–366. doi: 10.1027/1618-3169.56.5.361
+Gevers, W., Santens, S., Dhooge, E., Chen, Q., Van den Bossche, L., Fias, W., & Verguts, T. (2010). Verbal-spatial and visuospatial coding of number-space interactions. Journal of Experimental Psychology: General, 139, 180–190. doi: 10.1037/a0017688
+Gevers, W., Verguts, T., Reynvoet, B., Fias, W., & Caessens, B. (2006). Numbers and space: A computational model of the SNARC effect. Journal of Experimental Psychology: Human Perception and Performance, 32, 32–44.
+Glover, S., & Dixon, P. (2004). Likelihood ratios: A simple and flexible statistic for empirical psychologists. Psychonomic Bulletin & Review, 11, 791–806. doi: 10.3758/BF03196706
+Herrera, A., Macizo, P., & Semenza, C. (2008). The role of working memory in the association between number magnitude and space. Acta Psychologica, 128, 225–237. doi: 10.1016/j.actpsy.2008.01.002
+Ishihara, M., Jacquin-Courtois, S., Flory, V., Salemme, R., Imanaka, K., & Rossetti, Y. (2006). Interaction between space and number representations during motor preparation in manual aiming. Neuropsychologia, 44, 1009–1016. doi: 10.1016/j.neuropsychologia.2005.11.008
+Pashler, H., & Baylis, G. C. (1991). Procedural learning: II. Intertrial repetition effects in speeded-choice tasks. Journal of Experimental Psychology: Learning, Memory, and Cognition, 17, 33–48.
+Rabbitt, P. M. (1968). Repetition effects and signal classification strategies in serial choice-response tasks. Quarterly Journal of Experimental Psychology, 20, 232–240.
+Smith, M. C. (1968). Repetition effect and short-term memory. Journal of Experimental Psychology, 77, 435–439.
+Smith, E. E., Chase, W. G., & Smith, P. G. (1973). Stimulus and response repetition effects in retrieval from short-term memory: Trace decay and memory search. Journal of Experimental Psychology, 98, 413–422.
+van Dijck, J. P., & Fias, W. (2011). A working memory account for spatial–numerical associations. Cognition, 119, 114–119.
+Zorzi, M., Priftis, K., & Umiltà, C. (2002). Brain damage: Neglect disrupts the mental number line. Nature, 417, 138–139.

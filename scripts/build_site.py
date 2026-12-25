@@ -19,7 +19,8 @@ Settings (a command-line option wins over the environment variable):
     hand-off script, and it holds ``site.json`` (:data:`SITE_JSON`), from which the server
     takes the address, the content security policies and the home page's structured data.
     Pages may link to the server's own pages (the home page and ``about``). A server build
-    never counts visits and carries no verification tags (the server writes those itself).
+    carries no counting script and no verification tags: the server counts visits itself when
+    started with ``--usage-dir`` (filling in the build's live parts) and writes the tags itself.
     ``redirect``: a page at every address of the former website (:data:`OLD_DOMAIN`) that
     sends the visitor to the same page at :data:`DEFAULT_DOMAIN`, for GitHub Pages.
 ``--domain`` / ``SITE_DOMAIN``
@@ -87,7 +88,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import csv
 import dataclasses
 import datetime as dt
 import functools
@@ -121,29 +121,36 @@ import citeproof
 from citeproof.adapters.clock import FakeClock, SystemClock
 from citeproof.adapters.http.cache import OfflineTerminal
 from citeproof.branding import (
+    FULL_CHECK_HINT,
     HOME_DESCRIPTION,
     HOME_HEADLINE,
     HOME_INTRO,
     HOME_TITLE,
+    IDENTITY,
     LIST_INPUT,
     PARTLY_READ,
     PASTE_HINT,
     PASTE_LABEL,
     PASTE_SCOPE,
+    SERVER_BAR,
+    SITE_BAR,
     SUMMARY,
     TAGLINE_TEXT,
     tagline_html,
 )
 from citeproof.config.models import CiteProofConfig, InputConfig, RunOptions
+from citeproof.core.refparse.reasons import DOI_ONLY_STYLES
 from citeproof.model.enums import CorrectionMode, RuleCategory, RunMode, Severity
 from citeproof.model.metrics import MetricDefinition
 from citeproof.model.rules import Rule
 from citeproof.pipeline.admin import rule_catalogue
+from citeproof.pipeline.countries import CONTINENTS, Country, continent_rows, load_countries  # noqa: F401 (CONTINENTS: read by the tests)
 from citeproof.pipeline.orchestrator import Runtime, run_pipeline
 from citeproof.pipeline.stages.stats import load_metric_definitions
 from citeproof.pipeline.wiring import NullDatasetIndex, ReplayInput, provider_classes, provider_context
 from citeproof.providers.base import ProviderCapabilities
 from citeproof.report.html_report import SEVERITY_LABEL, FindingRow, FindingsFold, build_view
+from citeproof.report.reflist_exports import STYLE_NAMES
 from citeproof.snapshot.bundle import read_bundle as read_snapshot
 from citeproof.web.samples import SAMPLE_LIST, SAMPLE_PLACEHOLDER
 
@@ -181,8 +188,8 @@ SERVER_PAGES: Final = ("index.html", "about")
 
 #: The heading of the held-out test results in EVALUATION.md (section 13.25), as an anchor.
 EVALUATION_ANCHOR: Final = "#fresh-held-out-test-split-benchmark-v2-scored-once"
-#: The held-out results of the pasted reference lists (EVALUATION.md section 13.30, corpus-v3).
-EVALUATION_PASTE_ANCHOR: Final = "#1330-paste-track-corpus-v3-held-out-scoring-scored-once-citeproof-020"
+#: The held-out results of the pasted reference lists (EVALUATION.md section 13.32, corpus-v4).
+EVALUATION_PASTE_ANCHOR: Final = "#1332-paste-track-corpus-v4-held-out-scoring-scored-once-citeproof-022"
 
 #: The package name on PyPI, for the download numbers.
 PYPI_PACKAGE: Final = "citeproof"
@@ -227,6 +234,15 @@ THEME_COLOR: Final = "#15171c"
 
 #: The font of the headings and text, preloaded so it does not swap in late.
 PRELOAD_FONT: Final = "fonts/archivo-latin.woff2"
+#: In a server build the pages use the checker's own font files (``/static/``), so a visitor
+#: who goes from the checker to a guide downloads each font once; the bundle then has no fonts.
+SERVER_FONTS_CSS: Final = "static/css/fonts.css"
+SERVER_PRELOAD_FONT: Final = "static/fonts/archivo-latin.woff2"
+#: The shared stylesheet as the checker's pages load it: the website's pages on the server load
+#: the same address, so moving between them downloads it once.
+SERVER_SHARED_CSS: Final = "static/css/citeproof.css"
+#: Files of the CiteProof server's own static folder that the pages of a server build load.
+SERVER_ASSETS: Final = (SERVER_FONTS_CSS, SERVER_PRELOAD_FONT, SERVER_SHARED_CSS)
 
 #: The site's IndexNow key. It is public by design: it is served as ``<key>.txt`` at the root
 #: and only shows that whoever submits addresses controls the site. The Pages workflow sends
@@ -240,10 +256,6 @@ ICONS: Final = (
     ("assets/icon-512.png", 512),
 )
 WEB_MANIFEST: Final = "manifest.webmanifest"
-
-#: Country codes with their name and continent, for the Usage page.
-COUNTRY_TABLE: Final = Path("data", "countries.csv")
-CONTINENTS: Final = ("Africa", "Antarctica", "Asia", "Europe", "North America", "Oceania", "South America")
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -266,14 +278,17 @@ class Page:
 #: is unique, says plainly what the page holds, and fits in a search result (titles of at most
 #: 60 characters, descriptions of at most 155; a test checks both).
 PAGES: Final[tuple[Page, ...]] = (
-    Page("index.html", "index.html.j2", "Home", HOME_TITLE, HOME_DESCRIPTION),
+    # the home page is the product name of the bar (and, on the server, its "Check references")
+    Page("index.html", "index.html.j2", None, HOME_TITLE, HOME_DESCRIPTION),
     Page(
         "reference-lists.html",
         "reference-lists.md",
-        "Reference lists",
-        "Check a pasted reference list: Harvard, Chicago | CiteProof",
-        "Paste a reference list or upload .txt, .docx or .odt: Harvard and Chicago author-date "
-        "are checked in full, other styles by DOI only in this version.",
+        None,
+        "Check a reference list: Harvard, Chicago, MLA | CiteProof",
+        "Paste a reference list or upload .txt, .docx or .odt: Harvard, Chicago and MLA are "
+        "checked in full, other styles by DOI only in this version.",
+        footer="Reference lists",
+        group="Guides",
     ),
     Page(
         "quick-start.html",
@@ -306,9 +321,9 @@ PAGES: Final[tuple[Page, ...]] = (
         "check-dois.html",
         "check-dois.md",
         None,
-        "Check the DOIs in a BibTeX file | CiteProof",
-        "Find DOIs in a .bib file that do not exist, point to another paper or clash with "
-        "arXiv or PubMed IDs; fixes are suggested where a registry record has them.",
+        "Check DOIs and BibTeX details against registries | CiteProof",
+        "Check that each DOI in a .bib file is well-formed, resolves and matches its paper; "
+        "find wrong years, venues, entry types and superseded preprints.",
         footer="DOIs",
         group="Guides",
     ),
@@ -336,7 +351,7 @@ PAGES: Final[tuple[Page, ...]] = (
         "bibtex-duplicates.html",
         "bibtex-duplicates.md",
         None,
-        "Find duplicate and incomplete BibTeX entries | CiteProof",
+        "Check a BibTeX file: duplicates, fields, syntax | CiteProof",
         "Find duplicate BibTeX entries and keys, missing required fields, unbalanced braces "
         "and inconsistent names or venues, with fixes you approve.",
         footer="Duplicates",
@@ -427,6 +442,18 @@ USAGE_WITHOUT_COUNTING: Final = Page(
     "Usage: GitHub stars and downloads | CiteProof",
     "Public usage figures for CiteProof: GitHub stars and forks, release downloads and PyPI "
     "downloads, with the date of the numbers and how they are measured.",
+    footer="Usage",
+)
+
+#: The Usage page of a server build: whether the server counts is decided when it starts, so the
+#: title and description promise nothing that depends on it.
+USAGE_ON_SERVER: Final = Page(
+    "usage.html",
+    "usage.html.j2",
+    None,
+    "Usage: online use, GitHub and PyPI figures | CiteProof",
+    "Usage numbers of this CiteProof server, where it counts them, and the project's GitHub "
+    "and PyPI figures, each with its date.",
     footer="Usage",
 )
 
@@ -565,7 +592,7 @@ class Repository:
 
     @property
     def evaluation_paste(self) -> str:
-        """The held-out results of the pasted reference lists (EVALUATION.md section 13.29)."""
+        """The held-out results of the pasted reference lists (EVALUATION.md section 13.32)."""
         return f"{self.url}/blob/main/EVALUATION.md{EVALUATION_PASTE_ANCHOR}"
 
     @property
@@ -644,6 +671,9 @@ class Settings:
     #: sources (see :func:`git_page_dates`), written as ``lastmod`` in the sitemap. Empty: no
     #: dates (a build outside a full git checkout never invents one).
     page_dates: tuple[tuple[str, str], ...] = ()
+    #: (page file, ``YYYY-MM-DD``) pairs: the commit date of the commit that added each page's
+    #: own source (see :func:`git_page_first_dates`), written as ``datePublished``.
+    page_first_dates: tuple[tuple[str, str], ...] = ()
 
     @property
     def origin(self) -> str | None:
@@ -769,7 +799,10 @@ def resolve_settings(
         if dom is None:
             raise SiteError("a server build needs a domain (the address the server is reached at)")
         if parse_goatcounter(pick(goatcounter, "GOATCOUNTER_CODE")):
-            raise SiteError("a server build never counts visits: leave GOATCOUNTER_CODE unset")
+            raise SiteError(
+                "a server build carries no counting script (the server counts with --usage-dir): "
+                "leave GOATCOUNTER_CODE unset"
+            )
         if pick(google_verification, "SITE_GOOGLE_VERIFICATION") or pick(
             bing_verification, "SITE_BING_VERIFICATION"
         ):
@@ -793,6 +826,7 @@ def resolve_settings(
         ),
         usage=usage if usage is not None else UsageStats(),
         page_dates=git_page_dates(root),
+        page_first_dates=git_page_first_dates(root),
     )
 
 
@@ -826,7 +860,9 @@ def page_sources(page: Page) -> tuple[str, ...]:
     own = [f"docs/site/{folder}/{page.source}"]
     if folder == "pages":
         own.append("docs/site/templates/page.html.j2")
-    return (*own, *_COMMON_SOURCES, *_EXTRA_SOURCES.get(page.file, ()))
+    # the shared frame (_COMMON_SOURCES: the bar, the footer) is left out: a change to the footer
+    # is no change to what each page says, so it does not move every page's lastmod
+    return (*own, *_EXTRA_SOURCES.get(page.file, ()))
 
 
 def _git_date(root: Path, paths: Sequence[str]) -> str | None:
@@ -854,6 +890,49 @@ def _git_date(root: Path, paths: Sequence[str]) -> str | None:
         return None
     text = done.stdout.strip()
     return text if done.returncode == 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else None
+
+
+def _git_first_date(root: Path, path: str) -> str | None:
+    """Committer date (``YYYY-MM-DD``, UTC) of the first commit that added ``path`` (following
+    renames)."""
+    try:
+        done = subprocess.run(  # noqa: S603 (fixed arguments)
+            [  # noqa: S607 (git from the PATH, like every build tool)
+                "git",
+                "-C",
+                str(root),
+                "log",
+                "--follow",
+                "--diff-filter=A",
+                "--format=%cd",
+                "--date=format-local:%Y-%m-%d",
+                "--",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+            env={**os.environ, "TZ": "UTC"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    days = [d for d in done.stdout.split() if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
+    return min(days) if done.returncode == 0 and days else None
+
+
+def git_page_first_dates(root: Path = REPO) -> tuple[tuple[str, str], ...]:
+    """(page, date) of the commit that added each page's own source (its Markdown file or
+    template): the ``datePublished`` of a guide, the same for every build, never the clock.
+    Nothing outside a full git checkout (as :func:`git_page_dates`)."""
+    if not git_page_dates(root):
+        return ()
+    out: list[tuple[str, str]] = []
+    for page in PAGES:
+        day = _git_first_date(root, page_sources(page)[0])
+        if day is not None:
+            out.append((page.file, day))
+    return tuple(out)
 
 
 def git_page_dates(root: Path = REPO) -> tuple[tuple[str, str], ...]:
@@ -976,6 +1055,32 @@ def rule_sections() -> tuple[RuleSection, ...]:
     )
 
 
+#: The rules the rule reference lists first, as the most relevant before a computer-science
+#: submission, with their titles in RULE_SPECIFICATION.md (a test compares them; the build
+#: fails on a rule that is not built in).
+SUBMISSION_RULES: Final = (
+    ("CP-INT-001", "Likely fabricated"),
+    ("CP-INT-002", "Identifier points to another work"),
+    ("CP-INT-003", "Identifiers conflict"),
+    ("CP-INT-004", "Hybrid reference suspected"),
+    ("CP-COV-001", "Cited reference missing from the bibliography"),
+    ("CP-META-004", "Year differs"),
+    ("CP-META-007", "DOI missing, record has one"),
+    ("CP-STAT-001", "Retracted work cited"),
+    ("CP-STAT-003", "Preprint superseded by a published version"),
+    ("CP-DUP-001", "Confirmed duplicate group"),
+)
+
+
+def submission_rules(sections: Sequence[RuleSection]) -> tuple[tuple[str, str], ...]:
+    """:data:`SUBMISSION_RULES`, after checking that each is a rule of the catalogue."""
+    known = {row.rule.id for section in sections for row in section.rows}
+    missing = [rule_id for rule_id, _ in SUBMISSION_RULES if rule_id not in known]
+    if missing:
+        raise SiteError(f"rules named for a submission are not in the catalogue: {missing}")
+    return SUBMISSION_RULES
+
+
 def _rule_order(row: RuleRow) -> tuple[str, int]:
     prefix, _, number = row.rule.id.rpartition("-")
     return (prefix, int(number) if number.isdigit() else 0)
@@ -1021,29 +1126,6 @@ def provider_rows() -> tuple[ProviderRow, ...]:
 
 
 # ----------------------------------------------------------------------------- usage numbers
-@dataclasses.dataclass(frozen=True, slots=True)
-class Country:
-    code: str
-    name: str
-    continent: str
-
-
-def load_countries(source: Path) -> dict[str, Country]:
-    """The committed ISO 3166 table: code -> name and continent."""
-    lines = [
-        line
-        for line in (source / COUNTRY_TABLE).read_text(encoding="utf-8").splitlines()
-        if line and not line.startswith("#")
-    ]
-    out: dict[str, Country] = {}
-    for row in csv.DictReader(lines):
-        code, name, continent = row["code"], row["name"], row["continent"]
-        if not re.fullmatch(r"[A-Z]{2}", code) or continent not in CONTINENTS or code in out:
-            raise SiteError(f"{COUNTRY_TABLE.as_posix()}: bad row {row!r}")
-        out[code] = Country(code=code, name=name, continent=continent)
-    return out
-
-
 def _count(value: object) -> int | None:
     """A non-negative integer from JSON, or ``None``."""
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
@@ -1293,7 +1375,7 @@ def fetch_usage(
     notes: list[str] = []
     token = environ.get("GOATCOUNTER_API_TOKEN", "").strip()
     if settings.goatcounter and token:
-        known = load_countries(root / SOURCE)
+        known = load_countries()
         part, more = fetch_goatcounter(
             settings.goatcounter, token, since=USAGE_SINCE, until=day.isoformat(), get=get, known=known
         )
@@ -1311,32 +1393,6 @@ def fetch_usage(
     values.update(part)
     notes += more
     return dataclasses.replace(UsageStats(), as_of=day.isoformat(), **values), notes
-
-
-@dataclasses.dataclass(frozen=True, slots=True)
-class ContinentRow:
-    continent: str
-    countries: tuple[tuple[str, int], ...]  # (name, visitors), most first
-
-    @property
-    def total(self) -> int:
-        return sum(n for _, n in self.countries)
-
-
-def continent_rows(counts: Sequence[CountryCount], known: Mapping[str, Country]) -> tuple[ContinentRow, ...]:
-    """Countries grouped by continent: continents by visitors (most first, then by name),
-    countries likewise."""
-    groups: dict[str, list[tuple[str, int]]] = {}
-    for item in counts:
-        country = known.get(item.code)
-        if country is None or item.count <= 0:
-            continue
-        groups.setdefault(country.continent, []).append((country.name, item.count))
-    rows = [
-        ContinentRow(continent=c, countries=tuple(sorted(v, key=lambda x: (-x[1], x[0]))))
-        for c, v in groups.items()
-    ]
-    return tuple(sorted(rows, key=lambda r: (-r.total, r.continent)))
 
 
 def format_count(value: int) -> str:
@@ -1368,7 +1424,7 @@ def format_day(iso: str) -> str:
 
 def usage_context(settings: Settings, source: Path) -> dict[str, Any]:
     """What the Usage page shows; every number is either from a source or ``None``."""
-    known = load_countries(source)
+    known = load_countries()
     usage = settings.usage
     checks = continent_rows(usage.check_countries or (), known) if usage.check_countries is not None else None
     visits = continent_rows(usage.visit_countries or (), known) if usage.visit_countries is not None else None
@@ -1489,7 +1545,14 @@ def render_markdown(text: str) -> RenderedMarkdown:
     body = body.replace(' style="text-align:left"', "")
     # only the tables Markdown made (a bare <table>) get the scrolling wrapper: a table written
     # as HTML in the page brings its own, and must not have its closing tag wrapped twice
-    body = re.sub(r"<table>.*?</table>", r'<div class="table-wrap">\g<0></div>', body, flags=re.S)
+    body = re.sub(
+        r"<table>.*?</table>",
+        r'<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">\g<0></div>',
+        body,
+        flags=re.S,
+    )
+    # a code block may scroll sideways: it can be reached and scrolled with the keyboard
+    body = body.replace("<pre><code", '<pre tabindex="0" role="region" aria-label="Code"><code')
     body = _sections(body)
     return RenderedMarkdown(title=title, body=body, toc=tuple(toc), intro=intro, anchor=anchor_h1)
 
@@ -1753,6 +1816,32 @@ def citation_release(root: Path) -> tuple[str, str] | None:
     return (version.group(1), date.group(1)) if version and date else None
 
 
+_RELEASE_HEADING: Final = re.compile(r"^## (\d+(?:\.\d+)+) \((\d{4}-\d{2}-\d{2})\)\s*$", re.MULTILINE)
+CHANGELOG_FILE: Final = "CHANGELOG.md"
+
+
+def first_release_date(root: Path) -> str | None:
+    """The date of the oldest release heading of CHANGELOG.md (``## 0.1.0 (2026-12-17)``): the
+    program's fixed first publication date, never the date of a build."""
+    path = root / CHANGELOG_FILE
+    if not path.is_file():
+        return None
+    dates = [day for _, day in _RELEASE_HEADING.findall(path.read_text(encoding="utf-8"))]
+    return min(dates) if dates else None
+
+
+#: The university of the labs the program is made at, and the labs (the tagline's links).
+UNIVERSITY: Final = {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Saskatchewan",
+    "url": "https://www.usask.ca",
+}
+LABS: Final = (
+    ("Software Research Lab", "https://srlab.usask.ca/"),
+    ("Interactive Software Engineering Lab", "https://ise.usask.ca/"),
+)
+
+
 def _node_id(settings: Settings, name: str) -> str:
     """The ``@id`` of a node of the site's structured data (``https://<domain>/#name``)."""
     return f"{settings.origin}/#{name}" if settings.origin else f"#{name}"
@@ -1766,6 +1855,7 @@ def author_person(settings: Settings) -> dict[str, Any]:
         "name": AUTHOR_NAME,
         "url": AUTHOR_URL,
         "sameAs": [AUTHOR_GITHUB, AUTHOR_URL],
+        "affiliation": dict(UNIVERSITY),
     }
 
 
@@ -1781,6 +1871,8 @@ def website_reference(settings: Settings) -> dict[str, Any]:
 #: The pages described as articles in their structured data: the guides and the accuracy page.
 ARTICLE_PAGES: Final = frozenset(
     {
+        "quick-start.html",
+        "ci.html",
         "reference-lists.html",
         "fake-references.html",
         "check-dois.html",
@@ -1813,9 +1905,12 @@ def article_graph(settings: Settings, page: Page, headline: str) -> list[dict[st
         "about": {"@id": _node_id(settings, "software"), "name": "CiteProof", "url": f"{settings.origin}/"},
         "isPartOf": {"@id": _node_id(settings, "website")},
     }
+    first = dict(settings.page_first_dates).get(page.file)
     day = dict(settings.page_dates).get(page.file)
+    if first is not None:
+        article["datePublished"] = first
     if day is not None:
-        article["dateModified"] = day
+        article["dateModified"] = max(day, first) if first is not None else day
     return [article, website_reference(settings), author_person(settings)]
 
 
@@ -1837,9 +1932,9 @@ def software_application(settings: Settings, root: Path = REPO) -> dict[str, Any
         "keywords": ", ".join(KEYWORDS),
         "featureList": [
             "Checks BibTeX, LaTeX (.tex, .aux, .bcf, .bbl) and PDF reference lists, and " + LIST_INPUT,
-            "Checks pasted lists in Harvard and Chicago author-date style in full, with or without "
-            "a DOI, and lists in APA, MLA, IEEE, Vancouver, Chicago notes-bibliography, ACM, "
-            "Springer and Elsevier styles by DOI only",
+            "Checks pasted lists in Harvard, Chicago author-date, MLA and Chicago "
+            "notes-bibliography style in full, with or without a DOI, and lists in APA, IEEE, "
+            "Vancouver, ACM, Springer and Elsevier styles by DOI only",
             "Writes a corrected copy of a pasted list checked in full, in its own style, with changes "
             "to review marked",
             "Verifies references against Crossref, DataCite, OpenAlex, DBLP, arXiv, Semantic "
@@ -1851,12 +1946,19 @@ def software_application(settings: Settings, root: Path = REPO) -> dict[str, Any
         ],
         "sameAs": [PYPI_URL],
     }
+    data["sourceOrganization"] = [
+        {"@type": "Organization", "name": name, "url": url, "parentOrganization": dict(UNIVERSITY)}
+        for name, url in LABS
+    ]
+    first = first_release_date(root)
+    if first is not None:
+        data["datePublished"] = first
     version = release_version(citeproof.__version__)
     if version is not None:
         data["softwareVersion"] = version
         cited = citation_release(root)
         if cited is not None and cited[0] == version:
-            data["datePublished"] = cited[1]
+            data["dateModified"] = cited[1]
     if settings.origin:
         data["url"] = f"{settings.origin}/"
         data["image"] = f"{settings.origin}/{SOCIAL_IMAGE}"
@@ -1864,7 +1966,11 @@ def software_application(settings: Settings, root: Path = REPO) -> dict[str, Any
         data["softwareHelp"] = {"@type": "CreativeWork", "url": f"{settings.origin}/quick-start.html"}
     if settings.repository is not None:
         data["downloadUrl"] = settings.repository.releases
-        data["sameAs"] = [settings.repository.url, PYPI_URL]
+        # the container image's page on GitHub (the image is named after the repository)
+        image_page = (
+            f"{settings.repository.url}/pkgs/container/{settings.repository.url.rsplit('/', 1)[1].lower()}"
+        )
+        data["sameAs"] = [settings.repository.url, PYPI_URL, image_page]
         if version is not None:
             data["releaseNotes"] = f"{settings.repository.url}/releases/tag/v{version}"
     return data
@@ -2017,9 +2123,11 @@ class _FaqParser(HTMLParser):
 
 
 def faq_items(body: str) -> tuple[tuple[str, str], ...]:
-    """The questions and answers of the rendered FAQ page."""
+    """The questions and answers of the rendered FAQ page. A live part (:data:`LIVE_PART`) is
+    true only of the page the server answers, and the structured data is never rewritten, so
+    the answers point to what the server counts instead, as the Markdown copies do."""
     parser = _FaqParser()
-    parser.feed(body)
+    parser.feed(LIVE_PART.sub(_live_part_markdown, body))
     parser.close()
     return tuple(parser.items)
 
@@ -2033,6 +2141,14 @@ def faq_page(items: Sequence[tuple[str, str]]) -> dict[str, Any]:
             for q, a in items
         ],
     }
+
+
+def style_check(style: str) -> str:
+    """What a pasted list read in ``style`` (a grammar of ``core.refparse``) gets in this
+    version: "In full", or "By DOI only" for a style of ``DOI_ONLY_STYLES``."""
+    if style not in STYLE_NAMES:
+        raise SiteError(f"no reference-list style {style!r}")
+    return "By DOI only" if style in DOI_ONLY_STYLES else "In full"
 
 
 def _context(settings: Settings) -> dict[str, Any]:
@@ -2050,7 +2166,7 @@ def _context(settings: Settings) -> dict[str, Any]:
         "has_browser": settings.browser_dir is not None,
         "browser_href": "browser/",
         "csp": content_security_policy(settings),
-        "pages": tuple((p.file, p.label) for p in PAGES if p.label is not None),
+        "pages": bar_pages(settings),
         "footer_pages": tuple((p.file, p.footer) for p in PAGES if p.footer is not None),
         "evaluation_url": settings.repository.evaluation if settings.repository else None,
         "evaluation_paste_url": settings.repository.evaluation_paste if settings.repository else None,
@@ -2067,7 +2183,9 @@ def _context(settings: Settings) -> dict[str, Any]:
         "structured_data": None,
         "inline_css": None,
         "theme_color": THEME_COLOR,
-        "preload_font": PRELOAD_FONT,
+        "preload_font": SERVER_PRELOAD_FONT if settings.server else PRELOAD_FONT,
+        "fonts_css": SERVER_FONTS_CSS if settings.server else "assets/fonts.css",
+        "shared_css": SERVER_SHARED_CSS if settings.server else "assets/citeproof.css",
         "web_manifest": WEB_MANIFEST,
         "touch_icon": ICONS[0][0],
         "author_name": AUTHOR_NAME,
@@ -2076,6 +2194,8 @@ def _context(settings: Settings) -> dict[str, Any]:
         "server": settings.server,
         "home_headline": HOME_HEADLINE,
         "home_intro": HOME_INTRO,
+        "full_check_hint": FULL_CHECK_HINT,
+        "style_check": style_check,
     }
 
 
@@ -2100,6 +2220,19 @@ def _page_context(base: Mapping[str, Any], settings: Settings, page: Page) -> di
     return context
 
 
+def bar_pages(settings: Settings) -> tuple[tuple[str, str], ...]:
+    """``(file, label)`` of the bar's items, in :data:`citeproof.branding.SITE_BAR` order: the
+    same labels and order as the checker's bar on the server, which adds its About page."""
+    labels = {p.file: p.label for p in PAGES if p.label is not None}
+    bar = SERVER_BAR if settings.server else SITE_BAR
+    for label, file in bar:
+        if file in labels and labels[file] != label:
+            raise SiteError(f"the bar names {file} {label!r}, its page says {labels[file]!r}")
+    if set(labels) != {file for _, file in SITE_BAR}:
+        raise SiteError("the pages with a bar label are not those of SITE_BAR")
+    return tuple((file, label) for label, file in bar)
+
+
 def nav_item(page: Page) -> str:
     """The file of the bar item marked as current on ``page``: the page itself, or for a page
     of a group (the guides) the page that carries the group's label in the bar."""
@@ -2113,6 +2246,8 @@ def nav_item(page: Page) -> str:
 def page_for(settings: Settings, page: Page) -> Page:
     """The page as this build renders it: without counting, the Usage page's title and
     description promise only the numbers it can show."""
+    if page.file == USAGE_ON_SERVER.file and settings.server:
+        return USAGE_ON_SERVER
     if page.file == USAGE_WITHOUT_COUNTING.file and settings.count_endpoint is None:
         return USAGE_WITHOUT_COUNTING
     return page
@@ -2150,7 +2285,11 @@ def render_pages(settings: Settings, source: Path, root: Path | None = None) -> 
         else:
             if src == "rules.html.j2":
                 sections = rule_sections()
-                context.update(sections=sections, rule_count=sum(len(s.rows) for s in sections))
+                context.update(
+                    sections=sections,
+                    rule_count=sum(len(s.rows) for s in sections),
+                    submission_rules=submission_rules(sections),
+                )
             elif src == "metrics.html.j2":
                 context.update(metrics=metric_definitions())
             elif src == "usage.html.j2":
@@ -2301,6 +2440,9 @@ class _MarkdownWriter(HTMLParser):
         self._lists: list[list[Any]] = []  # [ordered, counter] per open list
         self._list_lines: list[str] = []
         self._item: str | None = None
+        # the indent of the text of the open list item, and that of a code block inside it
+        self._item_indent = ""
+        self._pre_indent: str | None = None
         self._links: list[tuple[int, str]] = []
         self._table: list[list[str]] | None = None
         self._caption: list[str] | None = None
@@ -2363,7 +2505,17 @@ class _MarkdownWriter(HTMLParser):
             self._flush()
             self._heading = int(tag[1])
         elif tag == "pre":
-            self._flush()
+            if self._lists and not in_cell:
+                # a code block inside a list item stays in the item, under its text: the
+                # item's text first (or its bare number), then the fence indented below it
+                if self._item is not None:
+                    text = self._collapse(self.inline)
+                    self.inline = []
+                    self._list_lines.append(self._item + text if text else self._item.rstrip())
+                    self._item = None
+                self._pre_indent = self._item_indent
+            else:
+                self._flush()
             self._pre = []
         elif tag in {"ul", "ol"} and not in_cell:
             if not self._lists:
@@ -2381,6 +2533,7 @@ class _MarkdownWriter(HTMLParser):
                 kind[1] += 1
                 marker = f"{kind[1]}. " if kind[0] else "- "
                 self._item = "  " * (len(self._lists) - 1) + marker
+                self._item_indent = " " * len(self._item)
         elif tag == "table":
             self._emit_item()
             self._flush()
@@ -2431,7 +2584,15 @@ class _MarkdownWriter(HTMLParser):
         if self._pre is not None:
             if tag == "pre":
                 code = "".join(self._pre).strip("\n")
-                self.blocks.append(f"```\n{code}\n```")
+                if self._pre_indent is not None:
+                    indent = self._pre_indent
+                    fence = ["```", *code.split("\n"), "```"]
+                    self._list_lines.extend(indent + line if line else "" for line in fence)
+                    # text after the code block continues the same item
+                    self._item = indent
+                    self._pre_indent = None
+                else:
+                    self.blocks.append(f"```\n{code}\n```")
                 self._pre = None
             return
         in_cell = self._cell is not None
@@ -2516,13 +2677,40 @@ class _MarkdownWriter(HTMLParser):
         return "\n\n".join(self.blocks).strip() + "\n"
 
 
+#: The live parts of a server build's pages: ``<!--citeproof:NAME-->fallback<!--/citeproof:NAME-->``.
+#: The fallback is what is true when the server counts nothing; a counting server replaces it
+#: (``citeproof.web.site_files``). Only these names, and only in the server layout.
+LIVE_PARTS: Final = ("usage-online", "counting-note", "counting-privacy")
+LIVE_PART: Final = re.compile(r"<!--citeproof:([a-z][a-z0-9-]*)-->.*?<!--/citeproof:\1-->", re.S)
+#: What the Markdown copies say in place of a live part: the copy is a file, so it cannot say
+#: what the running server does (its fallback would be false on a server that counts).
+LIVE_PART_MARKDOWN: Final = (
+    "<p>This part of the page is filled in by the server when it answers the page: see "
+    '<a href="privacy.html#counting-on-this-website">what this server counts</a>.</p>'
+)
+#: The same for a live part inside a sentence (the footer note, and the FAQ's privacy answer).
+LIVE_PART_MARKDOWN_INLINE: Final = (
+    'See <a href="privacy.html#counting-on-this-website">what this server counts</a>.'
+)
+#: The live parts that sit inside a sentence rather than forming a block of their own.
+_INLINE_LIVE_PARTS: Final = frozenset({"counting-note"})
+
+
+def _live_part_markdown(match: re.Match[str]) -> str:
+    """The text a Markdown copy holds in place of the live part ``match``."""
+    return LIVE_PART_MARKDOWN_INLINE if match.group(1) in _INLINE_LIVE_PARTS else LIVE_PART_MARKDOWN
+
+
 def page_markdown(text: str, page: str, origin: str | None) -> str:
     """The main content of a rendered page as Markdown, ending with the page's address."""
     _, sep, rest = text.partition('<main id="main" tabindex="-1">')
     if not sep or "</main>" not in rest:
         raise SiteError(f"{page}: no <main> element to copy as Markdown")
     writer = _MarkdownWriter(page, origin)
-    writer.feed(rest.split("</main>", 1)[0])
+    # a live part of a server page (LIVE_PART) is true only of the HTML the server serves, which
+    # it rewrites when it counts; the plain-text copies are never rewritten, so they point to the
+    # page that says what the server counts instead of repeating a fallback that may be false
+    writer.feed(LIVE_PART.sub(_live_part_markdown, rest.split("</main>", 1)[0]))
     writer.close()
     body = writer.markdown()
     if origin is None:
@@ -2552,7 +2740,7 @@ def _llms_head(settings: Settings, providers: Sequence[ProviderRow]) -> list[str
     )
     if version:
         editions += f" Current version: {version}."
-    return ["# CiteProof", "", f"> {SITE_SUMMARY}", "", facts, "", editions]
+    return ["# CiteProof", "", f"> {SITE_SUMMARY}", "", IDENTITY, "", facts, "", editions]
 
 
 def _abs(settings: Settings, path: str) -> str:
@@ -2571,7 +2759,13 @@ def llms_txt(settings: Settings, pages: Mapping[str, bytes], providers: Sequence
         name = "Home page" if page.file == "index.html" else page.title.removesuffix(" | CiteProof")
         return f"- [{name}]({_abs(settings, markdown_copy(page.file))}): {page.description}"
 
-    lines += ["", "## Docs", "", *(entry(p) for p in docs)]
+    about = []
+    if settings.server:
+        about.append(
+            f"- [About CiteProof]({_abs(settings, ABOUT_MARKDOWN)}): who makes it and where, how it "
+            "checks references, what this server keeps, downloads and how to cite it."
+        )
+    lines += ["", "## Docs", "", *about, *(entry(p) for p in docs)]
     run = []
     if settings.server:
         run.append(
@@ -2610,9 +2804,78 @@ def llms_txt(settings: Settings, pages: Mapping[str, bytes], providers: Sequence
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
-def llms_full_txt(settings: Settings, copies: Mapping[str, str], providers: Sequence[ProviderRow]) -> bytes:
-    """``/llms-full.txt``: the summary of llms.txt followed by every page's Markdown copy."""
+#: The Markdown copy of the server's About page (``/about`` is a page of the checker, so the
+#: build writes its copy from the same sources: branding, CITATION.cff's values, the release).
+ABOUT_MARKDOWN: Final = "about.md"
+
+
+def about_markdown(settings: Settings, providers: Sequence[ProviderRow]) -> str:
+    """``/about.md`` of a server build: who makes CiteProof, how it checks references, where
+    the privacy and counting details are, the downloads and how to cite it. Every sentence
+    comes from the sources the About page itself uses; the server's live counts are not in it
+    (the Usage page has them)."""
+    from citeproof.web.about import citation_bibtex, release_links
+
+    head = _llms_head(settings, providers)
+    links = release_links(citeproof.__version__)
+    image = settings.repository.image if settings.repository is not None else None
+    lines = [
+        "# About CiteProof",
+        "",
+        f"> {SITE_SUMMARY}",
+        "",
+        IDENTITY,
+        "",
+        "## How it checks references",
+        "",
+    ]
+    facts, editions = head[6], head[8]  # the same two paragraphs as llms.txt
+    lines += [facts, "", editions]
+    lines += [
+        "",
+        "## Your data on this server",
+        "",
+        "No sign-in: each browser gets a private session whose checks nobody else can open, and the "
+        'server deletes them after a while, or at once with "Delete my checks now". Only a DOI, or a '
+        "title with author surnames and a year, goes to a registry. "
+        f"[Privacy]({_abs(settings, 'privacy.html')}) says what is kept, and "
+        f"[Counting on this website]({_abs(settings, 'privacy.html#counting-on-this-website')}) what this "
+        f"server counts; the numbers are on the [Usage page]({_abs(settings, 'usage.html')}).",
+        "",
+        "## Download",
+        "",
+        f"- [Desktop app and release files]({links.page}): Windows, macOS and Linux.",
+    ]
+    if image is not None:
+        lines.append(
+            f"- Docker image: `{image}:{links.version}`." if links.version else f"- Docker image: `{image}`."
+        )
+    lines += [
+        f"- [Python package on PyPI]({PYPI_URL}): `pipx install {PYPI_PACKAGE}`.",
+        "",
+        "## How to cite",
+        "",
+        "```bibtex",
+        citation_bibtex(citeproof.__version__),
+        "```",
+    ]
+    text = "\n".join(lines) + "\n"
+    if settings.origin is not None:
+        text += f"\nWeb page: {settings.origin}/about\n"
+    return text
+
+
+def llms_full_txt(
+    settings: Settings,
+    copies: Mapping[str, str],
+    providers: Sequence[ProviderRow],
+    about: str | None = None,
+) -> bytes:
+    """``/llms-full.txt``: the summary of llms.txt, the About copy of a server build, then
+    every page's Markdown copy."""
     parts = ["\n".join(_llms_head(settings, providers)) + "\n"]
+    if about is not None:
+        parts.append(about)
     parts += [copies[p.file] for p in PAGES if p.file in copies]
     return "\n---\n\n".join(parts).encode("utf-8")
 
@@ -2626,8 +2889,11 @@ def plain_text_files(settings: Settings, pages: Mapping[str, bytes]) -> dict[str
     }
     providers = provider_rows()
     out = {markdown_copy(f): text.encode("utf-8") for f, text in copies.items()}
+    about = about_markdown(settings, providers) if settings.server else None
+    if about is not None:
+        out[ABOUT_MARKDOWN] = about.encode("utf-8")
     out["llms.txt"] = llms_txt(settings, pages, providers)
-    out["llms-full.txt"] = llms_full_txt(settings, copies, providers)
+    out["llms-full.txt"] = llms_full_txt(settings, copies, providers, about)
     return out
 
 
@@ -2643,7 +2909,8 @@ SERVER_DISALLOW: Final = (
     "/evidence/",
     "/queue/",
     "/workspace/",
-    "/snapshots/",
+    # no trailing slash: the list of snapshots (/snapshots) and each snapshot below it
+    "/snapshots",
 )
 
 
@@ -2740,13 +3007,13 @@ def static_files(settings: Settings, source: Path, root: Path) -> dict[str, byte
     """Stylesheets, fonts (with their licences), icons, social picture, the counting script
     (only when counting is switched on), robots.txt, sitemap.xml, the web manifest,
     humans.txt, the IndexNow key and the host files (CNAME, .nojekyll, .htaccess)."""
-    out: dict[str, bytes] = {
-        "assets/citeproof.css": (root / SHARED_CSS).read_bytes(),
-        "assets/fonts.css": (root / FONTS_CSS).read_bytes(),
-    }
-    for path in sorted((root / FONTS_DIR).iterdir()):
-        if path.is_file() and path.suffix in {".woff2", ".txt", ".md"}:
-            out[f"fonts/{path.name}"] = path.read_bytes()
+    out: dict[str, bytes] = {"assets/citeproof.css": (root / SHARED_CSS).read_bytes()}
+    if not settings.server:
+        # the server's pages load the checker's own fonts (SERVER_ASSETS)
+        out["assets/fonts.css"] = (root / FONTS_CSS).read_bytes()
+        for path in sorted((root / FONTS_DIR).iterdir()):
+            if path.is_file() and path.suffix in {".woff2", ".txt", ".md"}:
+                out[f"fonts/{path.name}"] = path.read_bytes()
     for path in sorted((source / "assets").rglob("*")):
         if path.is_file():
             rel = f"assets/{path.relative_to(source / 'assets').as_posix()}"
@@ -3449,7 +3716,7 @@ def check_bundle(
     may send the visitor to with a refresh.
     """
     if SITE_JSON in files and not server_pages:
-        server_pages = SERVER_PAGES
+        server_pages = (*SERVER_PAGES, *SERVER_ASSETS)
         if own_origin is None:
             origin = json.loads(files[SITE_JSON]).get("origin")
             own_origin = origin if isinstance(origin, str) else None
@@ -3502,7 +3769,7 @@ def build(settings: Settings, out: Path, *, root: Path = REPO) -> dict[str, byte
     problems = check_bundle(
         files,
         own_origin=settings.origin,
-        server_pages=SERVER_PAGES if settings.server else (),
+        server_pages=(*SERVER_PAGES, *SERVER_ASSETS) if settings.server else (),
         redirect_origin=REDIRECT_ORIGIN if settings.layout == LAYOUT_REDIRECT else None,
     )
     if problems:

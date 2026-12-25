@@ -621,3 +621,34 @@ def test_a_single_printed_page_is_never_written(tmp_path: Path) -> None:
         "2019;12(3):146. doi:10.9999/jfd.2019.0145"
     )
     assert _applied(tmp_path, line) == []
+
+
+_PARTS = {
+    "10.9999/vs.2018": Work(
+        "Zeltic selection: usually fast and automatic; seldom slow and volitional; a reply to commentaries",
+        (("Jan", "Quorvan"),),
+        2018,
+        "Journal of Zeltic Cognition",
+        "1",
+        "1",
+        "1-12",
+    ),
+}
+
+
+def test_a_title_printed_up_to_one_of_its_parts_is_no_mismatch(tmp_path: Path) -> None:
+    """``verdict.text_title_part@1``: the list printed the record's title up to an inner ``;``
+    and left the last part out: a missing part, not another work."""
+    line = (
+        "Quorvan, J. (2018). Zeltic selection: Usually fast and automatic; seldom slow and volitional. "
+        "Journal of Zeltic Cognition, 1(1), 1–12. https://doi.org/10.9999/vs.2018"
+    )
+    assert Verdict.METADATA_MISMATCH not in _verdicts(tmp_path, line, _PARTS)
+
+
+def test_a_title_that_differs_inside_a_part_is_still_a_difference(tmp_path: Path) -> None:
+    line = (
+        "Quorvan, J. (2018). Zeltic selection: Usually slow and deliberate; seldom fast and automatic. "
+        "Journal of Zeltic Cognition, 1(1), 1–12. https://doi.org/10.9999/vs.2018"
+    )
+    assert _verdicts(tmp_path, line, _PARTS)[0] is not Verdict.VERIFIED

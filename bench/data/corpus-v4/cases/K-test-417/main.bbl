@@ -1,0 +1,102 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anabal{\'o}n et~al.(2020)Anabal{\'o}n, de~Wit, and Oliva]{anabalon2020xr2u}
+A.~Anabal{\'o}n, B.~de~Wit, and J.~Oliva.
+\newblock Supersymmetric traversable wormholes.
+\newblock \emph{Journal of High Energy Physics}, 2020\penalty0 (9):\penalty0 109, 2020.
+\newblock \doi{10.1007/jhep09(2020)109}.
+
+\bibitem[Bailey and de~Lemos(2018)]{bailey201827h2}
+Christopher Bailey and Rogerio de~Lemos.
+\newblock Evaluating self-adaptive authorisation infrastructures through gamification.
+\newblock In \emph{2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)}, pages 502--513. IEEE, 2018.
+\newblock \doi{10.1109/dsn.2018.00058}.
+
+\bibitem[Ben-Naim et~al.(2016)Ben-Naim, Krapivsky, and Randon-Furling]{bennaim2016dxno}
+E.~Ben-Naim, P.~L. Krapivsky, and J.~Randon-Furling.
+\newblock Maxima of two random walks: universal statistics of lead changes.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 49\penalty0 (20):\penalty0 205003, 2016.
+\newblock \doi{10.1088/1751-8113/49/20/205003}.
+
+\bibitem[Dan et~al.(2019)Dan, Wang, Zhang, Zhou, and Ravikumar]{dan2019ci34}
+C.~Dan, H.~Wang, H.~Zhang, Y.~Zhou, and P.~Ravikumar.
+\newblock Optimal analysis of subset-selection based l\_p low-rank approximation.
+\newblock In \emph{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pages 2537--2548, 2019.
+
+\bibitem[Hillman et~al.(2004)Hillman, Supyani, Kondo, and Suzuki]{hillman20044d5o}
+B.~I. Hillman, S.~Supyani, H.~Kondo, and N.~Suzuki.
+\newblock A reovirus of the fungus cryphonectria parasitica that is infectious as particles and related to the coltivirus genus of animal pathogens.
+\newblock \emph{Journal of Virology}, 78\penalty0 (2):\penalty0 892--898, 2004.
+\newblock \doi{10.1128/jvi.78.2.892-898.2004}.
+
+\bibitem[Hoang et~al.(2019)Hoang, {Khanh Dam}, Kamei, Lo, and Ubayashi]{hoang2019drp6}
+T.~Hoang, H.~{Khanh Dam}, Y.~Kamei, D.~Lo, and N.~Ubayashi.
+\newblock {DeepJIT}: An end-to-end deep learning framework for just-in-time defect prediction.
+\newblock In \emph{2019 IEEE/ACM 16th International Conference on Mining Software Repositories (MSR)}, pages 34--45. IEEE, 2019.
+\newblock \doi{10.1109/msr.2019.00016}.
+
+\bibitem[Krishna et~al.(2005)Krishna, Karlapalem, and Dani]{krishna2005j6sk}
+P.~R. Krishna, K.~Karlapalem, and A.~R. Dani.
+\newblock From contracts to e-contracts: Modeling and enactment.
+\newblock \emph{Information Technology and Management}, 6\penalty0 (4):\penalty0 363--387, 2005.
+\newblock \doi{10.1007/s10799-005-3901-z}.
+
+\bibitem[Palma-Guerrero et~al.(2013)Palma-Guerrero, Hall, Kowbel, Welch, Taylor, Brem, and Glass]{palmaguerrero20134q36}
+J.~Palma-Guerrero, C.~R. Hall, D.~Kowbel, J.~Welch, J.~W. Taylor, R.~B. Brem, and N.~L. Glass.
+\newblock Genome wide association identifies novel loci involved in fungal communication.
+\newblock \emph{PLoS Genetics}, 9\penalty0 (8):\penalty0 e1003669, 2013.
+\newblock \doi{10.1371/journal.pgen.1003669}.
+
+\bibitem[Quintero-P{\'e}rez et~al.(2013)Quintero-P{\'e}rez, Jansen, Wall, van~den Berg, Hoekstra, and Bethlem]{quinteroperez2013k5oe}
+M.~Quintero-P{\'e}rez, P.~Jansen, T.~E. Wall, J.~E. van~den Berg, S.~Hoekstra, and H.~L. Bethlem.
+\newblock Static trapping of polar molecules in a traveling wave decelerator.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (13):\penalty0 133003, 2013.
+\newblock \doi{10.1103/physrevlett.110.133003}.
+
+\bibitem[Rai and Daum{\'e}(2009)]{rai2009pnlv}
+P.~Rai and H.~Daum{\'e}, III.
+\newblock Multi-label prediction via sparse infinite {CCA}.
+\newblock In \emph{Advances in Neural Information Processing Systems 22: 23rd Annual Conference on Neural Information Processing Systems 2009. Proceedings of a meeting held 7-10 December 2009, Vancouver, British Columbia, Canada}, pages 1518--1526, 2009.
+
+\bibitem[Ribeiro et~al.(2013)Ribeiro, Mari, Quintana, Dewey, Evans-Lacko, Vilete, Figueira, Bressan, de~Mello, Prince, Ferri, Coutinho, and Andreoli]{ribeiro2013gnpf}
+W.~S. Ribeiro, J.~d.~J. Mari, M.~I. Quintana, M.~E. Dewey, S.~Evans-Lacko, L.~M.~P. Vilete, I.~Figueira, R.~A. Bressan, M.~F. de~Mello, M.~Prince, C.~P. Ferri, E.~S.~F. Coutinho, and S.~B. Andreoli.
+\newblock The impact of epidemic violence on the prevalence of psychiatric disorders in sao paulo and rio de janeiro, brazil.
+\newblock \emph{PLoS ONE}, 8\penalty0 (5):\penalty0 e63545, 2013.
+\newblock \doi{10.1371/journal.pone.0063545}.
+
+\bibitem[SANCHEZ et~al.(2004)SANCHEZ, DIAZ, ZERPA, NEGRON, CONVIT, and TAPIA]{sanchez20045rn3}
+M.~A. SANCHEZ, N.~L. DIAZ, O.~ZERPA, E.~NEGRON, J.~CONVIT, and F.~J. TAPIA.
+\newblock {ORGAN}-{SPECIFIC} {IMMUNITY} {IN} {CANINE} {VISCERAL} {LEISHMANIASIS}: {ANALYSIS} {OF} {SYMPTOMATIC} {AND} {ASYMPTOMATIC} {DOGS} {NATURALLY} {INFECTED} {WITH} {LEISHMANIA} {CHAGASI}.
+\newblock \emph{The American Journal of Tropical Medicine and Hygiene}, 70\penalty0 (6):\penalty0 618--624, 2004.
+\newblock \doi{10.4269/ajtmh.2004.70.618}.
+
+\bibitem[Taguchi et~al.(2016)Taguchi, Imaeda, Sato, and Tanaka]{taguchi2016riy2}
+K.~Taguchi, T.~Imaeda, M.~Sato, and Y.~Tanaka.
+\newblock Photovoltaic chiral magnetic effect in weyl semimetals.
+\newblock \emph{Physical Review B}, 93\penalty0 (20):\penalty0 201202, 2016.
+\newblock \doi{10.1103/physrevb.93.201202}.
+
+\bibitem[Villalonga et~al.(2016)Villalonga, Pomares, and Banos]{villalonga20165mgi}
+C.~Villalonga, H.~Pomares, and O.~Banos.
+\newblock Analysis of the innovation outputs in mhealth for patient monitoring.
+\newblock In \emph{2016 15th International Conference on Ubiquitous Computing and Communications and 2016 International Symposium on Cyberspace and Security (IUCC-CSS)}, pages 124--131. IEEE, 2016.
+\newblock \doi{10.1109/iucc-css.2016.025}.
+
+\bibitem[White and Sivitanides(2005)]{white2005n7ab}
+G.~White and M.~Sivitanides.
+\newblock Cognitive differences between procedural programming and object oriented programming.
+\newblock \emph{Information Technology and Management}, 6\penalty0 (4):\penalty0 333--350, 2005.
+\newblock \doi{10.1007/s10799-005-3899-2}.
+
+\bibitem[Yang et~al.(2015)Yang, Wang, and Bai]{yang2015evrp}
+M.~Yang, R.-Q. Wang, and Y.-K. Bai.
+\newblock Valley detection using a graphene gradual pn junction with spin{\textendash}orbit coupling: An analytical conductance calculation.
+\newblock \emph{Physics Letters A}, 379\penalty0 (30-31):\penalty0 1732--1736, 2015.
+\newblock \doi{10.1016/j.physleta.2015.04.043}.
+
+\end{thebibliography}

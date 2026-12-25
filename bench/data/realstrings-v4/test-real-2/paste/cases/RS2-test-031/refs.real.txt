@@ -1,0 +1,27 @@
+Arndt, N., Acosta, A. J., Brennen, C. E., and Caughey, T. K.: Experimental Investigation of Rotor-Stator Interaction in a Centrifugal Pump With Several Vaned Diffusers, J. Turbomach., 112, 98–108, 1990.
+Boncinelli, P., Ermini, M., Bartolacci, S., and Arnone, A.: Impeller-Diffuser Interaction in Centrifugal Compressors: Numerical Analysis of Radiver Test Case, J. Propul. Power, 23, 1304–1312, 2007.
+Bourgeois, J. A., Martinuzzi, R. J., Savory, E., Zhang, C., and Roberts, D. A.: Assessment of Turbulence Model Predictions for an Aero-Engine Centrifugal Compressor, ASME J. Turbomach., 136, 107–117, 10.1115/1.4001136, 2014.
+Chen, X., Xu, W., Yang, S., Du, Y., and Dou, H. S.: Effects of vaneless region length on the performance of centrifugal compressor with vaned diffuser, J. Braz. Soc. Mech. Sci., 43, 277, 10.1007/s40430-021-02952-3, 2021.
+Engeda, A.: Comparative rotating stall and surge characteristic of a centrifugal compressor with three different types of diffusers, in: Proc. ASME 1997 Int. Gas Turbine Aeroengine Congr. Exhib., Orlando, FL, USA, 2–5 June 1997, 97-GT-245, 10.1115/97-GT-245, 1997.
+Engeda, A. and Messele, M.: Investigation of Three Types of Diffusers for a Centrifugal Compressor Stage, AIAA Aerospace Sciences Meeting, 10.2514/6.2018-0073, 2018.
+Han, G., Lu, X. G., Zhao, S. F., Yang, G. W., and Zhu, J. Q.: Parametric studies of pipe diffuser on performance of a highly loaded centrifugal compressor, J. Eng. Gas Turbines Power, 136, 122604, 2014.
+Hildebrandt, A. and Genrup, M.: Numerical investigation of the effect of different back sweep angle and exducer width on the impeller outlet flow pattern of a centrifugal compressor with vaneless diffuser, J. Turbomach., 129, 421–433, 10.1115/1.2447873, 2007.
+Justen, F., Ziegler, K. U., and Gallus, H. E.: Experimental investigation of unsteady flow phenomena in a centrifugal compressor vaned diffuser of variable geometry, J. Turbomach., 121, 763–771, 10.1115/1.2836730, 1999.
+Kim, H. W., Park, J. I., Ryu, S. H., Choi, S. W., and Ghal, S. H.: The Performance Evaluation With Diffuser Geometry Variations of the Centrifugal Compressor in a Marine Engine (70MW) Turbocharger, J. Eng. Gas Turbines Power, 131, 012201, 2008.
+Koth, H.: A study on centrifugal impeller and vaned diffuser flow, J. Eng. Gas Turbines Power, 103, 688–697, 10.1115/1.3230791, 1981.
+Li, Q., Sun, Z., Lu, X. G., Zhang, Y., and Han, G.: Investigation of New Design Principles for the Centrifugal Compressor Vaned Diffusers, Int. J. Aerosp. Eng., 2022, 4480676, 2022.
+Li, Y., Zhang, B., Chen, Y., Wang, Z., Yang, H., and Wei, Y.: Temporal Flow Characteristics of Three-Dimensional Centrifugal Impeller Suction System at Vacuum Conditions, J. Appl. Fluid Mech., 16, 2540–2555, 2023b.
+Li, Y., Zhang, J., Liu, Z., Shu, Y., Wang, Z., Yang, H., Zhang, W., and Wei, Y.: Spatiotemporal characteristics of rotating stall in a centrifugal compressor with a volute at low-flow rate conditions, Phys. Fluids, 36, 037152, 2024.
+Liu, J., Fan, W., Huang, S., Wu, Z., Zhou, H., Chai, W., and Zheng, W.: The hydrodynamic characteristics analysis of a centrifugal pump with the impeller angular misalignment fault, Proc. Inst. Mech. Eng. Part A J. Power Energy, 239, 639–652, 10.1177/09576509251322359, 2025.
+Ma, Y., Qian, B., Feng, Z., Wang, X., Shi, G., Liu, Z., and Liu, X.: Flow behaviors in a Kaplan turbine runner with different tip clearances, Adv. Mech. Eng., 13, I–15, 10.1177/16878140211015879, 2021.
+Mukkavilli, P., Raju, G. R., Dasgupta, A., Murty, G. V. R., and Jagadeshwar Chary, K. V.: Flow Studies on a Centrifugal Compressor Stage With Low Solidity Diffuser Vanes, ASME Turbo Expo 2002: Power for Land, Sea, and Air, Amsterdam, Netherlands, 3–6 June 2002, GT2002-30386, 2002.
+Reeves, G. B.: Design and Performance of Selected Pipe-Type Diffusers, ASME International Gas Turbine Conference and Products Show, Philadelphia, USA, 27–31 March 1977, 77-GT-104, 1977.
+Skoch, G. J.: Experimental investigation of centrifugal compressor stabilization techniques, J. Turbomach. 125, 704–713, 10.1115/1.1624846, 2003.
+Skoch, G. J.: Experimental investigation of diffuser hub injection to improve centrifugal compressor stability, J. Turbomach., 127, 107–117, 10.1115/1.1812779, 2005.
+Spakovszky, Z. S.: Backward traveling rotating stall waves in centrifugal compressors, J. Turbomach., 126, 1–12, 10.1115/1.1643382, 2004.
+Wang, J., Wen, S., Wang, W., and Xi, G.: Intelligence design method for three-dimensional vaned diffusers in a centrifugal compressor, P. I. Mech. Eng. A-J. Pow., 232, 674–690, 2018.
+Xu, Y., Liu, J., Li, X., and Tang, C.: An Investigation of Vibrations of a Flexible Rotor System with the Unbalanced Force and Time-Varying Bearing Force, J. Vib. Control, 35, 3495–3509, 2022.
+Xue, X., Wang, T., Shao, Y., Yang, B., and Gu, C.: Experimental and Numerical Analysis of Different Unsteady Modes in a Centrifugal Compressor With Variable Vaned Diffuser, J. Fluids Eng., 141, 101106, 10.1115/1.4043273, 2019.
+Yoshinaga, Y., Kaneki, T., Kobayashi, H., and Hoshino, M.: A Study of Performance Improvement for High Specific Speed Centrifugal Compressors by Using Diffusers With Half Guide Vanes, J. Fluids Eng., 109, 359–366, 1987.
+Zhang, L., He, R. Y., Wang, S. L., and Zhang, Q.: A review of rotating stall in vaneless diffuser of centrifugal compressor, J. Therm. Sci. 29, 323–342, 2020.
+Zhang, Y. J., Lu, X. G., Zhang, Y. F., Han, G. and Zhu, J. Q.: Parametric study of slotted diffuser effects on a highly loaded centrifugal compressor, Proc. IMechE A: J. Power Energy, 233, 702–714, 2019.

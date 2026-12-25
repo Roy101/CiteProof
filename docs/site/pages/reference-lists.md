@@ -1,11 +1,11 @@
 # Check a reference list
 
-Paste a reference list into CiteProof, or give it as a `.txt`, `.docx` or `.odt` file, and its references are checked against the scholarly registries by fixed rules and no AI. A list read as Harvard or Chicago author-date is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. A reference CiteProof cannot read reliably is never accused or changed.
+Paste a reference list into CiteProof, or give it as a `.txt`, `.docx` or `.odt` file, and its references are checked against the scholarly registries by fixed rules and no AI. A list read as Harvard, Chicago author-date, MLA or Chicago notes-bibliography is checked in full, with or without a DOI. A list read as any other style is checked by DOI only in this version. A reference CiteProof cannot read reliably is never accused or changed.
 
 ## Steps
 
 {% if has_browser %}
-{% if server %}1. **Paste the list into the checker on the [home page](./)** of this server, or open the [browser edition]({{ browser_href }}) to check it inside your browser.{% else %}1. **Open the [browser edition]({{ browser_href }})**, or paste the list into the box on the [home page](./), which opens it for you.{% endif %}
+{% if server %}1. **Paste the list into the checker on the [home page](./)** of this server, or open the [browser edition]({{ browser_href }}) to check it inside your browser.{% else %}1. **Open the [browser edition]({{ browser_href }})**, or paste the list into the box on the [home page](./), which opens it for you.{% endif +%}
 {% else %}
 1. **Open the browser edition** on the CiteProof website (it is not part of this build of the website), or start the desktop app or `citeproof serve`.
 {% endif %}
@@ -27,26 +27,28 @@ citeproof check -
 
 The reports are written to `citeproof-out/`: `report.html`, the corrected list `references.corrected.txt` and the list of problems `references.annotated.txt`. A folder scan never picks up a `.txt`, `.docx` or `.odt` file: a list is read only when you name it. One check takes up to 500 references or 200,000 characters.
 
-## Styles it reads
+## Styles and what is checked
+
+**{{ full_check_hint }}**
 
 CiteProof detects the style of the list from its references, and reads each style by its own rules. *Read as* (or `--read-as`) offers APA, MLA, IEEE, Harvard, Vancouver and Chicago author-date. The other styles are detected only.
 
-In versions 0.2.0 and 0.2.1 only two styles passed the held-out test for a full check (see the [accuracy page](accuracy.html)). A list read as any other style is checked by DOI only: each reference with a DOI is looked up by that DOI, no reference is called fabricated, a reference without a DOI is listed but not checked, and no detail is written into the corrected list.
+On the held-out test of this version, five of ten styles passed for a full check: Harvard, Chicago author-date, Chicago notes-bibliography, MLA and APA (see the [accuracy page](accuracy.html)). APA lists are still checked by DOI only, because most Springer lists, which did not pass, are read as APA. A list read as any other style is checked by DOI only: each reference with a DOI is looked up by that DOI, no reference is called fabricated, a reference without a DOI is listed but not checked, and no detail is written into the corrected list. A PubMed ID (PMID) in a reference is recognised, but it is not yet used to look the reference up.
 
-| Style | Form of a reference | *Read as* | Checked in 0.2.0 and 0.2.1 |
+| Style | Form of a reference | *Read as* | Checked in this version |
 | --- | --- | --- | --- |
-| Harvard | `Family, A.B. and Family, C. (2020) 'Title', Journal, 12(3), pp. 45–67.` | Yes | In full |
-| Chicago author-date | `Family, A. B., and C. Family. 2020. "Title." Journal 12 (3): 45–67.` | Yes | In full |
-| Chicago notes-bibliography | The year near the end | Detected only | By DOI only |
-| APA | `Family, A. B., & Family, C. (2020). Title. Journal, 12(3), 45–67.` | Yes | By DOI only |
-| MLA | `Family, First. "Title." Container, vol. 12, no. 3, 2020, pp. 45–67.` | Yes | By DOI only |
-| IEEE | `[1] A. B. Family and C. Family, "Title," Journal, vol. 12, pp. 45–67, 2020.` | Yes | By DOI only |
-| Vancouver | `1. Family AB, Family C. Title. Journal. 2020;12(3):45-67.` | Yes | By DOI only |
-| ACM | `[1] First Family. 2020. Title. In Proceedings…, 45–67.` | Detected only | By DOI only |
-| Springer | `1. Family, A., Family, C.: Title. In: …` | Detected only | By DOI only |
-| Elsevier | Numbered, or author-date like Harvard | Detected only | By DOI only |
+| Harvard | `Family, A.B. and Family, C. (2020) 'Title', Journal, 12(3), pp. 45–67.` | Yes | {{ style_check("harvard") }} |
+| Chicago author-date | `Family, A. B., and C. Family. 2020. "Title." Journal 12 (3): 45–67.` | Yes | {{ style_check("chicago") }} |
+| Chicago notes-bibliography | The year near the end | Detected only | {{ style_check("mla") }} |
+| APA | `Family, A. B., & Family, C. (2020). Title. Journal, 12(3), 45–67.` | Yes | {{ style_check("apa") }} |
+| MLA | `Family, First. "Title." Container, vol. 12, no. 3, 2020, pp. 45–67.` | Yes | {{ style_check("mla") }} |
+| IEEE | `[1] A. B. Family and C. Family, "Title," Journal, vol. 12, pp. 45–67, 2020.` | Yes | {{ style_check("ieee") }} |
+| Vancouver | `1. Family AB, Family C. Title. Journal. 2020;12(3):45-67.` | Yes | {{ style_check("vancouver") }} |
+| ACM | `[1] First Family. 2020. Title. In Proceedings…, 45–67.` | Detected only | {{ style_check("acm") }} |
+| Springer | `1. Family, A., Family, C.: Title. In: …` | Detected only | {{ style_check("lncs") }} |
+| Elsevier | Numbered, or author-date like Harvard | Detected only | {{ style_check("elsevier-num") }} |
 
-Choosing Harvard or Chicago author-date under *Read as* for a list written in another style checks it in full with that style's rules, which were not tested on lists in other styles; leave the style on Detect unless the report shows references read wrongly.
+Choosing Harvard, Chicago author-date or MLA under *Read as* for a list written in another style checks it in full with that style's rules, which were not tested on lists in other styles; leave the style on Detect unless the report shows references read wrongly.
 
 A `.bib` file, LaTeX source or PDF is checked in full in every style.
 
@@ -64,9 +66,9 @@ A list has to be read from punctuation and order, so not every reference can be 
 
 ## The corrected list and Review marks
 
-The corrected list holds the same references in the same order, in the style you wrote them. Only the details that a registry record corrects are written in: the DOI, year, volume, issue, pages or title. Author names and venues are reported, not changed, because every style writes them differently. Nothing is deleted, reordered or merged.
+The corrected list holds the same references in the same order, in the style you wrote them. Only details taken from the registry record of the reference's own DOI are written in: in practice the pages, volume and issue, and rarely the title. The year is never changed: the record must agree with the reference on the year before anything is taken from it. The pages, volume and issue are not changed when the record's title differs from yours or when its pages only touch yours at one page, because the record may then be another item (another part of a series, an erratum, the next article of the issue). Author names and venues are reported, not changed, because every style writes them differently. Nothing found by a search is written in, not even a DOI: it is reported, to compare by hand. Nothing is deleted, reordered or merged.
 
-A change marked Review needs your judgement: a DOI that replaces one belonging to another work, a DOI found by a search, a title, or a year that differs by one. The report shows the registry record behind each change. A difference that is not written in, such as every difference of a partly read reference or of a list checked by DOI only, is shown as *Not changed*: compare by hand. In the web interface (desktop app, Docker or `citeproof serve`) you can leave out any change, one reference at a time.
+A DOI that belongs to another work is never replaced: the reference may cite the right work with a wrong DOI, or mix two works, so the report names the DOI of the work that matches the title and authors and leaves the change to you. The report shows the registry record behind each change. A difference that is not written in, such as every difference of a partly read reference or of a list checked by DOI only, is shown as *Not changed*: compare by hand. In the web interface (desktop app, Docker or `citeproof serve`) you can leave out any change, one reference at a time.
 
 The list stays in your browser or on your computer; only a DOI, or a title with author surnames and a year, is sent to a registry ([privacy](privacy.html)).
 

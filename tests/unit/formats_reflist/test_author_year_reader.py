@@ -187,6 +187,10 @@ def _checks(text: str) -> dict[str, dict[str, Confidence]]:
     [
         "Corbett, EdwardCorbett. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
         "Howell, GHowell. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        # glued names with accented letters, and a second name that starts with a particle
+        "Le Quorvan, SéverineVan Ekk, Mara (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        "Quorvan, ÉlodieDe Witt, Kai (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        "Brenhaus, ÅsrunÖstlund, Kai (2001). Rivers. Journal of Hydrology, 1, 1-2.",
     ],
 )
 def test_glued_names_lower_the_authors(text: str) -> None:
@@ -199,6 +203,9 @@ def test_glued_names_lower_the_authors(text: str) -> None:
         "VanderPlas, J. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
         "MacArthur, R. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
         "IJzendoorn, M. H. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        "VanderMeer, J. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        "DellaSala, D. A. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
+        "FitzGerald, Ó. (2001). Rivers. Journal of Hydrology, 1, 1-2.",
     ],
 )
 def test_names_spelled_with_an_inner_capital_are_not_glued(text: str) -> None:

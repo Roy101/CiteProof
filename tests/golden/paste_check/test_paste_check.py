@@ -99,9 +99,10 @@ def test_corrected_list_keeps_order_and_untouched_text(outcome: RunOutcome) -> N
         assert before.split(" ", 1)[0] == after.split(" ", 1)[0]
     # unchanged, likely not real and unreadable references are the user's text exactly
     # a year that the record of the reference's own DOI does not agree on is only reported
-    for i in (0, 2, 5, 6):
+    for i in (0, 1, 2, 5, 6):
         assert corrected[i] == given[i]
     assert "512\u2013530" in corrected[3]
-    assert corrected[1].endswith("https://doi.org/10.9999/mel.2020.0201")
+    # a printed DOI of another work is reported with the matching work's DOI, never replaced
+    assert corrected[1] == given[1] and "10.9999/mel.2020.0201" not in corrected[1]
     # a DOI found for a reference that prints none is reported, never added
     assert corrected[4] == given[4] and "10.9999/jhe" not in corrected[4]

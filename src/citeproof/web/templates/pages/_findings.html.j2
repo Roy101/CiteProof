@@ -8,7 +8,7 @@ affected entries show the first 12 and keep the rest in a <details> element. -#}
 {% set href = item | web_href(run_id) %}
 {% if href and item.href and item.href.startswith("#dup-") and ", " in item.label -%}
 {#- a duplicate group names its keys: one link per key, the separators outside the links -#}
-{% for part in item.label.split(", ") %}{% if not loop.first %}, {% endif %}<a{% if item.mono %} class="mono"{% endif %} href="{{ href }}">{{ part }}</a>{% endfor %}
+{% for part in item.label.split(", ") %}{% if not loop.first %}<span class="sep">, </span>{% endif %}<a class="key{% if item.mono %} mono{% endif %}" href="{{ href }}">{{ part }}</a>{% endfor %}
 {%- elif href -%}
 <a{% if item.mono %} class="mono"{% endif %} href="{{ href }}">{{ item.label }}</a>
 {%- else -%}
@@ -19,7 +19,7 @@ affected entries show the first 12 and keep the rest in a <details> element. -#}
 
 {#- fold: web.overview.FindingsFold (the rows with something found, and the folded rest). -#}
 {% macro findings_table(table_id, caption, fold, run_id) -%}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="findings" id="{{ table_id }}">
 <caption>{{ caption }}</caption>
 {% if fold.shown %}
@@ -32,7 +32,7 @@ affected entries show the first 12 and keep the rest in a <details> element. -#}
 <tr data-finding="{{ f.code }}">
 <th scope="row">{{ ui.badge(f.tone, f.label, f.code) }}<div class="muted">{{ f.explanation }}</div></th>
 {{ ui.num(f.count) }}
-<td>{% for item in f.items[:12] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}{% if f.items | length > 12 %}
+<td class="affected">{% for item in f.items[:12] %}{% if not loop.first %}<span class="sep">, </span>{% endif %}<span class="item">{{ web_ref(item, run_id) }}</span>{% endfor %}{% if f.items | length > 12 %}
 <details class="more-items"><summary>and {{ f.items | length - 12 }} more</summary>{% for item in f.items[12:] %}{% if not loop.first %}, {% endif %}{{ web_ref(item, run_id) }}{% endfor %}</details>{% endif %}</td>
 </tr>
 {% endfor %}

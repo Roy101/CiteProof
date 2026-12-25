@@ -56,7 +56,7 @@ error, server_offline. Secret values are never part of the context. -#}
 <fieldset class="options" aria-describedby="types-help{% if problems.get('identifier_types') %} identifier_types-problem{% endif %}">
 <legend>Identifiers that may be sent</legend>
 <p class="help" id="types-help">An identifier of an unchecked type stays on this computer; the reference can still be found by a search.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="identifier-types-table">
 <caption class="visually-hidden">Identifier types that may be sent, and the registries that look them up</caption>
 <thead><tr><th scope="col">Send</th><th scope="col">Identifier</th><th scope="col">Looked up at</th></tr></thead>
@@ -88,7 +88,7 @@ error, server_offline. Secret values are never part of the context. -#}
 <section class="section" aria-labelledby="providers-title">
 <h2 id="providers-title">Registries and data sources</h2>
 <p class="help">API keys are write-only: a stored key is never shown or sent back to this page. Keys are sent only to the registry they belong to.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="providers-table">
 <caption class="visually-hidden">Registries, what is sent to each, and their keys</caption>
 <thead>

@@ -51,6 +51,7 @@ text that is shown keeps control characters as codes. -#}
 {% set attention = rl.attention %}
 {% set focus = interactive and 0 < attention < counts.references %}
 <p class="section-intro"><strong>{{ rl.style_line }}</strong> {{ rl.summary }}</p>
+{% if rl.full_check_hint %}<p class="help">{{ rl.full_check_hint }}</p>{% endif %}
 <p class="help">A changed reference keeps your text. Only the corrected details are written in.</p>
 {% if interactive %}
 <div class="reflist-filter" role="group" aria-label="Show references" data-reflist-filters data-default="{{ 'attention' if focus else 'all' }}" hidden>

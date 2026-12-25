@@ -399,7 +399,7 @@ def _evidence(request: Request, evidence_id: str) -> Response:
         run_items = run_nav(request, loaded.run_id, "/references", loaded.counts())
     else:
         crumbs = (
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(f"Evidence {evidence_id[:12]}", _evidence_href(evidence_id, None)),
         )
         run_items = ()

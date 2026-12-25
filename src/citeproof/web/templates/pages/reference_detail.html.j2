@@ -2,14 +2,14 @@
 fields as written, then the details of the decision (collapsed). Context: run
 (views.LoadedRun), row (RecordRow), label (RecordRef), v (VerificationResult or None), reasons
 (short texts explaining the verdict), points_elsewhere, is_printed_copy, decisions (correction id -> views.DecisionView), citations
-(CitationOccurrence), evidence_base (URL prefix of evidence pages or None), self_href. -#}
+(CitationOccurrence), searches ((site, URL) title searches, views.title_searches), evidence_base (URL prefix of evidence pages or None), self_href. -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "_macros/diff.html.j2" as diff %}
 {% import "pages/_forms.html.j2" as forms %}
 
 {% macro comparison_table(m, caption, points_elsewhere) -%}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data comparison">
 <caption>{{ caption }}</caption>
 <thead>
@@ -29,7 +29,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 </table>
 </div>
 {% if m.constraints %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Identity constraints of <span class="mono">{{ m.candidate_id }}</span></caption>
 <thead>
@@ -56,11 +56,22 @@ fields as written, then the details of the decision (collapsed). Context: run
 </ul>
 {% endif %}
 </div>
+{% if searches %}
+<section class="what-to-do" aria-labelledby="what-to-do-title" data-what-to-do>
+<h2 id="what-to-do-title">What to do</h2>
+<p>{% if points_elsewhere %}The identifier of this entry leads to another work. Find the work you meant and correct the identifier, or remove the entry.{% else %}No registry returned a work that matches this reference. Look for it yourself; if it cannot be found, remove or replace this entry.{% endif %}</p>
+<ul>
+{% for site, href in searches %}<li><a href="{{ href }}" rel="noreferrer" target="_blank">Search {{ site }} for the title<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+{% endfor %}
+</ul>
+<p class="help">Opening a search sends the title to that site. This page sends nothing by itself.</p>
+</section>
+{% endif %}
 <dl class="facts">
 <dt>Location</dt><dd class="mono"{% if row.location %} title="{{ row.location }}"{% endif %}>{{ ui.text_or_none(row.location | display_path) }}</dd>
 <dt>Source</dt><dd class="mono" title="{{ row.source }}">{{ row.source | display_path }}</dd>
 <dt>Entry type</dt><dd class="mono">{{ rec.original_entry_type }}</dd>
-<dt>Cited</dt><dd>{{ citations | length | plural("time") }}{% if citations %}: {% for c in citations[:12] %}{% if not loop.first %}, {% endif %}<span class="mono">{{ c.location | location | display_path }}</span>{% endfor %}{% if citations | length > 12 %}, and {{ citations | length - 12 }} more{% endif %}{% endif %}</dd>
+<dt>Cited</dt><dd>{% if not citations_read %}<span class="muted">not counted: this check read no citations (no .tex file or PDF text)</span>{% else %}{{ citations | length | plural("time") }}{% if citations %}: {% for c in citations[:12] %}{% if not loop.first %}, {% endif %}<span class="mono">{{ c.location | location | display_path }}</span>{% endfor %}{% if citations | length > 12 %}, and {{ citations | length - 12 }} more{% endif %}{% endif %}{% endif %}</dd>
 {% if rec.uncertainty.confidence.value != "exact" %}<dt>Extraction confidence</dt><dd>{{ rec.uncertainty.confidence.value }}{% if rec.uncertainty.reasons %} <span class="mono muted">({{ rec.uncertainty.reasons | join(", ") }})</span>{% endif %}</dd>{% endif %}
 {% if row.review_reasons %}<dt>Needs review</dt><dd>{% for r in row.review_reasons %}{% if not loop.first %}; {% endif %}{{ r | review_reason }}{% endfor %}</dd>{% endif %}
 </dl>
@@ -77,7 +88,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 <article class="panel correction" id="corr-{{ c.correction_id[:16] }}" aria-labelledby="corr-{{ c.correction_id[:16] }}-title">
 <h3 id="corr-{{ c.correction_id[:16] }}-title" title="Correction {{ c.correction_id }}">{{ c.diffs | length | plural("field") }} <span class="muted">({{ "automatic fix" if c.mode.value == "autofix" else "suggestion" }})</span> {% if decided %}{{ ui.badge("verified" if decided.state.value == "approved" else "neutral", decided.state.value | humanize) }}{% else %}{{ ui.badge("neutral", "Proposed") }}{% endif %}</h3>
 {% if c.reason %}<p class="muted">{{ c.reason | correction_reason }}</p>{% endif %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Changes of this correction</caption>
 <thead>
@@ -117,19 +128,19 @@ fields as written, then the details of the decision (collapsed). Context: run
 <section class="section" aria-labelledby="ref-issues-title">
 <h2 id="ref-issues-title">Issues</h2>
 {% if row.issues %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Issues of this reference</caption>
 <thead>
-<tr><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Message</th><th scope="col">Baseline</th></tr>
+<tr><th scope="col">Severity</th><th scope="col" class="hide-narrow">Rule</th><th scope="col" class="hide-narrow">Field</th><th scope="col">Message</th><th scope="col">Baseline</th></tr>
 </thead>
 <tbody>
 {% for ir in row.issues %}
 <tr>
-<td>{{ ui.severity(ir.issue.severity) }}{% if ir.suppressed %} <span class="muted">suppressed</span>{% endif %}</td>
-<th scope="row" class="mono nowrap">{{ ir.issue.rule_id }}</th>
-<td>{{ ui.key(ir.issue.field) }}</td>
-<td class="wide">{{ ir.issue.message }}</td>
+<td>{{ ui.severity(ir.issue.severity) }}{% if ir.suppressed %} <span class="muted">suppressed</span>{% endif %}<span class="show-narrow muted"><span class="mono">{{ ir.issue.rule_id }}</span>{% if ir.issue.field %} · {{ ir.issue.field }}{% endif %}</span></td>
+<th scope="row" class="mono nowrap hide-narrow">{{ ir.issue.rule_id }}</th>
+<td class="hide-narrow">{{ ui.key(ir.issue.field) }}</td>
+<td class="wide">{{ ir.issue.message | message_text }}</td>
 <td>{% if ir.issue.baseline_state %}{{ ir.issue.baseline_state | baseline_label }}{% else %}<span class="muted">n/a</span>{% endif %}</td>
 </tr>
 {% endfor %}
@@ -143,7 +154,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 
 <section class="section" aria-labelledby="fields-title">
 <h2 id="fields-title">Fields as written</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Fields of the entry as written in the input</caption>
 <thead>
@@ -163,14 +174,14 @@ fields as written, then the details of the decision (collapsed). Context: run
 </div>
 <details>
 <summary>Entry as written</summary>
-<pre>{{ rec.raw_text }}</pre>
+<pre tabindex="0" role="region" aria-label="Reference as read">{{ rec.raw_text }}</pre>
 </details>
 </section>
 
 {% if v and v.field_differences %}
 <section class="section" aria-labelledby="diffs-title">
 <h2 id="diffs-title">Differences found</h2>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Field differences with their evidence</caption>
 <thead>
@@ -213,7 +224,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 {% if v %}
 <section aria-labelledby="evidence-title">
 <h3 id="evidence-title">Registries and signals</h3>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Registries consulted</caption>
 <thead>
@@ -229,7 +240,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 </table>
 </div>
 {% if v.signals %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Signals</caption>
 <thead>
@@ -244,7 +255,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 </div>
 {% endif %}
 {% if v.retraction.notices %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption>Update notices</caption>
 <thead>
@@ -264,7 +275,7 @@ fields as written, then the details of the decision (collapsed). Context: run
 <h3 id="trace-title">Match trace</h3>
 {% set steps = (v.best_match.trace if v.best_match else ()) + v.trace %}
 {% if steps %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data trace">
 <caption class="visually-hidden">Decision steps in order</caption>
 <thead>

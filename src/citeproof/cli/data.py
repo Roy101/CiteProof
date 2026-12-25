@@ -8,6 +8,12 @@ fetched only when the user runs ``data fetch``:
   user store, so ``check`` can flag retracted works without sending anything anywhere.
 * ``ltwa``: the ISSN List of Title Word Abbreviations (ISO 4). It is downloaded into the user
   cache and checked to be the LTWA table; its SHA-256 is recorded.
+* ``ip-country``: the "IP to Country Lite" database of DB-IP (https://db-ip.com, CC BY 4.0),
+  for a public server that counts its use (``citeproof serve --usage-dir DIR``): ``--dir DIR``
+  stores it there as ``dbip-country-lite.mmdb``. DB-IP publishes it on the first day of each
+  month; the fetch asks for the current month's file and, before it appears, for the
+  previous month's. It is checked to be a country database before it replaces the former
+  file, and a sidecar ``dbip-country-lite.mmdb.json`` records its month and SHA-256.
 
 A repeated fetch sends the ``ETag`` of the stored copy (``If-None-Match``), so an unchanged
 file is not downloaded again. ``--from-file`` uses a file downloaded by other means instead of
@@ -17,6 +23,9 @@ the network (for machines without direct internet access). The only request sent
 
 from __future__ import annotations
 
+import contextlib
+import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -62,11 +71,13 @@ DATA_HELP: Final = """Download the optional local datasets (never done automatic
 \b
   retraction-watch  Retraction Watch database (Crossref), indexed for retraction checks
   ltwa              ISSN List of Title Word Abbreviations (ISO 4)
+  ip-country        DB-IP IP to Country Lite, for a server that counts its use (--usage-dir)
 
 \b
 Examples:
   citeproof data fetch retraction-watch
   citeproof data fetch retraction-watch --from-file ~/Downloads/retraction_watch.csv
+  citeproof data fetch ip-country --dir /srv/citeproof/usage
   citeproof data list
 """
 
@@ -102,7 +113,21 @@ DATASETS: Final[dict[str, Dataset]] = {
         description="ISSN List of Title Word Abbreviations",
         terms="https://www.issn.org/services/online-services/access-to-the-ltwa/",
     ),
+    "ip-country": Dataset(
+        name="ip-country",
+        file_name="dbip-country-lite.mmdb",
+        # {month}: YYYY-MM, the month DB-IP published the file
+        url="https://download.db-ip.com/free/dbip-country-lite-{month}.mmdb.gz",
+        description="DB-IP IP to Country Lite database",
+        terms="https://db-ip.com/db/download/ip-to-country-lite",
+    ),
 }
+#: The licence of the IP-to-country database (attribution to DB-IP is required).
+IP_COUNTRY_LICENCE: Final = (
+    "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution: DB-IP (https://db-ip.com)"
+)
+#: Largest database a fetch unpacks (the file is about 8 MB unpacked).
+MAX_IP_COUNTRY_BYTES: Final = 64 * 1024 * 1024
 
 
 # ----------------------------------------------------------------------------- download port
@@ -115,6 +140,10 @@ class DownloadResult:
     path: Path | None = None
     size: int = 0
     sha256: str | None = None
+
+
+class DownloadNotFound(StorageError):
+    """The server answered ``404 Not Found`` (a file that is not published yet)."""
 
 
 class Downloader(Protocol):
@@ -160,6 +189,8 @@ class HttpxDownloader:
                             continue
                         if resp.status_code == 304:
                             return DownloadResult(status=304, etag=etag)
+                        if resp.status_code == 404:
+                            raise DownloadNotFound(f"download of {url} failed: the server answered HTTP 404")
                         if resp.status_code != 200:
                             raise StorageError(
                                 f"download of {url} failed: the server answered HTTP {resp.status_code}"
@@ -217,6 +248,17 @@ class FetchOutcome:
 
 def _sidecar(path: Path) -> Path:
     return path.with_suffix(".json")
+
+
+def _read_ip_sidecar(path: Path) -> dict[str, Any]:
+    side = _ip_sidecar(path)
+    if not side.is_file() or not path.is_file():
+        return {}
+    try:
+        data = json.loads(side.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _read_sidecar(path: Path) -> dict[str, Any]:
@@ -340,13 +382,142 @@ def _indexed(dataset: Dataset, sha256: str, env: Mapping[str, str] | None) -> bo
     return info is not None and info.sha256 == sha256
 
 
+# ----------------------------------------------------------------------------- ip-country
+def _ip_sidecar(path: Path) -> Path:
+    return path.with_name(path.name + ".json")
+
+
+def ip_country_urls(today: dt.date) -> tuple[str, str]:
+    """The addresses of this month's and last month's database (DB-IP publishes a new file
+    on the first day of each month, some hours into the day)."""
+    first = today.replace(day=1)
+    previous = (first - dt.timedelta(days=1)).replace(day=1)
+    template = DATASETS["ip-country"].url
+    return template.format(month=f"{first:%Y-%m}"), template.format(month=f"{previous:%Y-%m}")
+
+
+def _gunzip_into(source: Path, folder: Path) -> Path:
+    """Unpack ``source`` (gzip, or an unpacked database) into a temporary file of ``folder``,
+    at most :data:`MAX_IP_COUNTRY_BYTES`."""
+    with source.open("rb") as raw:
+        packed = raw.read(2) == b"\x1f\x8b"
+    fd, tmp = tempfile.mkstemp(prefix=".ip-country-", suffix=".tmp", dir=folder)
+    size = 0
+    try:
+        with os.fdopen(fd, "wb") as out, gzip.open(source, "rb") if packed else source.open("rb") as data:
+            while chunk := data.read(_CHUNK):
+                size += len(chunk)
+                if size > MAX_IP_COUNTRY_BYTES:
+                    limit = MAX_IP_COUNTRY_BYTES // (1024 * 1024)
+                    raise StorageError(f"the IP-to-country database is larger than {limit} MB")
+                out.write(chunk)
+            out.flush()
+            os.fsync(out.fileno())
+    except (OSError, EOFError, gzip.BadGzipFile) as exc:
+        Path(tmp).unlink(missing_ok=True)
+        raise StorageError(f"the downloaded file cannot be unpacked ({type(exc).__name__})") from None
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+    return Path(tmp)
+
+
+def fetch_ip_country(
+    folder: Path,
+    *,
+    downloader: Downloader,
+    from_file: Path | None = None,
+    clock: Clock | None = None,
+) -> FetchOutcome:
+    """Download (or take from ``from_file``) the IP-to-country database into ``folder``,
+    check it and replace the former copy in one step."""
+    from citeproof.adapters.ip_country import IpCountryError, inspect_database
+
+    dataset = DATASETS["ip-country"]
+    clk = clock if clock is not None else SystemClock()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / dataset.file_name
+    side = _ip_sidecar(target)
+    meta: dict[str, Any] = {}
+    if side.is_file() and target.is_file():
+        with contextlib.suppress(OSError, ValueError):
+            loaded = json.loads(side.read_text(encoding="utf-8"))
+            meta = loaded if isinstance(loaded, dict) else {}
+    packed: Path
+    remove_packed = False
+    etag: str | None = None
+    if from_file is not None:
+        if not from_file.is_file():
+            raise InputError(f"dataset file {from_file} does not exist")
+        packed, source, action = from_file, from_file.name, "imported"
+    else:
+        action = "downloaded"
+        result: DownloadResult | None = None
+        source = ""
+        for url in ip_country_urls(clk.now().astimezone(dt.UTC).date()):
+            known = meta.get("etag") if meta.get("source") == url else None
+            try:
+                result = downloader.download(url, folder, etag=known if isinstance(known, str) else None)
+            except DownloadNotFound:
+                continue
+            source = url
+            break
+        if result is None:
+            raise StorageError(
+                "DB-IP has published no IP to Country Lite database for this month or the last"
+            )
+        if result.status == 304:
+            sha, size = _sha256_file(target)
+            return FetchOutcome(
+                dataset, "unchanged", target, sha, size, result.etag, f"database of {meta.get('month', '?')}"
+            )
+        assert result.path is not None
+        packed, remove_packed, etag = result.path, True, result.etag
+    try:
+        unpacked = _gunzip_into(packed, folder)
+    finally:
+        if remove_packed:
+            packed.unlink(missing_ok=True)
+    try:
+        info = inspect_database(unpacked)
+    except IpCountryError as exc:
+        unpacked.unlink(missing_ok=True)
+        reason = str(exc).replace(unpacked.name, "it")
+        raise StorageError(f"the file is not a usable IP-to-country database: {reason}") from None
+    sha, size = _sha256_file(unpacked)
+    os.chmod(unpacked, 0o644)
+    os.replace(unpacked, target)
+    tmp = side.with_name(side.name + ".tmp")
+    tmp.write_text(
+        json.dumps(
+            {
+                "dataset": dataset.name,
+                "etag": etag,
+                "fetched_at": clk.now().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "licence": IP_COUNTRY_LICENCE,
+                "month": info.month,
+                "sha256": sha,
+                "size": size,
+                "source": source,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    os.replace(tmp, side)
+    return FetchOutcome(dataset, action, target, sha, size, etag, f"{info.database_type} of {info.month}")
+
+
 # ----------------------------------------------------------------------------- commands
 _downloader_factory: Callable[[], Downloader] = HttpxDownloader
 
 
 @command
 def fetch(
-    name: Annotated[str, typer.Argument(help="retraction-watch or ltwa.", metavar="DATASET")],
+    name: Annotated[str, typer.Argument(help="retraction-watch, ltwa or ip-country.", metavar="DATASET")],
     url: Annotated[
         str | None,
         typer.Option(
@@ -365,13 +536,27 @@ def fetch(
             show_default=False,
         ),
     ] = None,
+    folder: Annotated[
+        Path | None,
+        typer.Option(
+            "--dir",
+            help="ip-country only: store the database in this folder (the server's --usage-dir).",
+            metavar="DIR",
+            show_default=False,
+        ),
+    ] = None,
     *,
     g: GlobalOptions,
 ) -> None:
     """Download a dataset into the user cache and index it (only when you ask)."""
     dataset = DATASETS.get(name.strip().lower().replace("_", "-"))
     if dataset is None:
-        raise UsageError(f"unknown dataset {name!r}: use {' or '.join(sorted(DATASETS))}")
+        names = sorted(DATASETS)
+        raise UsageError(f"unknown dataset {name!r}: use {', '.join(names[:-1])} or {names[-1]}")
+    if folder is not None and dataset.name != "ip-country":
+        raise UsageError("--dir applies to the ip-country dataset only")
+    if dataset.name == "ip-country" and url is not None:
+        raise UsageError("ip-country is always downloaded from DB-IP: use --from-file for a copy of your own")
     if g.no_store or g.dry_run:
         raise UsageError("data fetch stores the dataset in the user cache: drop --dry-run/--no-store")
     if g.offline and from_file is None:
@@ -389,7 +574,11 @@ def fetch(
                 err=True,
             )
         )
-    outcome = fetch_dataset(dataset, downloader=_downloader_factory(), url=url, from_file=local)
+    if dataset.name == "ip-country":
+        target = _absolute(folder) if folder is not None else dataset_dir()
+        outcome = fetch_ip_country(target, downloader=_downloader_factory(), from_file=local)
+    else:
+        outcome = fetch_dataset(dataset, downloader=_downloader_factory(), url=url, from_file=local)
     verb = {"downloaded": "Downloaded", "imported": "Imported", "unchanged": "Already up to date:"}[
         outcome.action
     ]
@@ -398,6 +587,11 @@ def fetch(
         f"{outcome.detail}."
     )
     c.out(c.style(f"Stored at {outcome.path}. Terms of use: {dataset.terms}", "muted"))
+
+
+def _absolute(raw: Path) -> Path:
+    expanded = Path(os.path.expanduser(os.fspath(raw)))
+    return expanded if expanded.is_absolute() else Path.cwd() / expanded
 
 
 def _size(n: int) -> str:
@@ -416,11 +610,20 @@ def list_(*, g: GlobalOptions) -> None:
         ds = DATASETS[key]
         path = folder / ds.file_name
         meta = _read_sidecar(path)
+        if key == "ip-country":
+            meta = _read_ip_sidecar(path)
         if key == "retraction-watch" and RETRACTION_WATCH in installed:
             info = installed[RETRACTION_WATCH]
             state = f"installed, {info.row_count} records, fetched {info.fetched_at:%Y-%m-%d}"
+        elif key == "ip-country" and meta:
+            sha = str(meta.get("sha256", ""))[:12]
+            licence = IP_COUNTRY_LICENCE.split(" (", 1)[0]
+            state = f"installed, database of {meta.get('month', '?')}, sha256 {sha}, licence {licence}"
         elif meta:
             state = f"installed, fetched {str(meta.get('fetched_at', ''))[:10]}"
+        elif key == "ip-country":
+            # used only by a public server's usage counts, from its own folder (--dir)
+            state = "absent (for a server's usage counts only)"
         else:
             state = "not installed"
         rows.append([key, state, ds.description])

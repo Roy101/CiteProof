@@ -227,7 +227,7 @@ def test_count_script_respects_privacy_signals() -> None:
 
 # ----------------------------------------------------------------------------- usage numbers
 def test_country_table(site: ModuleType) -> None:
-    table = site.load_countries(ROOT / "docs" / "site")
+    table = site.load_countries()
     assert len(table) >= 249
     assert {c.continent for c in table.values()} == set(site.CONTINENTS)
     assert table["BD"].continent == "Asia" and table["DE"].continent == "Europe"

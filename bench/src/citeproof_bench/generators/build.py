@@ -102,6 +102,12 @@ BENCHMARK_VERSION_V3: Final = "3.0.0-test"
 SUITE_SEED_V3: Final = 20261219
 #: The reference date of benchmark v3.
 AS_OF_V3: Final = "2026-12-19"
+#: Benchmark v4: the third held-out test release (pool generation 4, built like v2 and v3).
+BENCHMARK_VERSION_V4: Final = "4.0.0-test"
+#: The suite seed of benchmark v4.
+SUITE_SEED_V4: Final = 20261221
+#: The reference date of benchmark v4.
+AS_OF_V4: Final = "2026-12-21"
 
 #: Requested sizes of the synthetic suites (items; the built sizes are in the manifest).
 SIZES: Final[dict[str, int]] = {
@@ -130,16 +136,29 @@ SIZES_V2: Final[dict[str, int]] = {
 CASE_OFFSET_V2: Final = 200
 #: Benchmark v3 case numbers start after this offset (no v3 case id equals a v1 or v2 case id).
 CASE_OFFSET_V3: Final = 300
+#: Benchmark v4 case numbers start after this offset (no v4 case id equals an earlier one).
+CASE_OFFSET_V4: Final = 400
 #: Per benchmark major: corpus folder, suite seed, reference date, version string, case offset.
-CORPUS_BY_MAJOR: Final[dict[int, str]] = {1: "corpus", 2: "corpus-v2", 3: "corpus-v3"}
-SUITE_SEED_BY_MAJOR: Final[dict[int, int]] = {1: SUITE_SEED_V1, 2: SUITE_SEED_V2, 3: SUITE_SEED_V3}
-AS_OF_BY_MAJOR: Final[dict[int, str]] = {1: AS_OF_DEFAULT, 2: AS_OF_V2, 3: AS_OF_V3}
+CORPUS_BY_MAJOR: Final[dict[int, str]] = {1: "corpus", 2: "corpus-v2", 3: "corpus-v3", 4: "corpus-v4"}
+SUITE_SEED_BY_MAJOR: Final[dict[int, int]] = {
+    1: SUITE_SEED_V1,
+    2: SUITE_SEED_V2,
+    3: SUITE_SEED_V3,
+    4: SUITE_SEED_V4,
+}
+AS_OF_BY_MAJOR: Final[dict[int, str]] = {1: AS_OF_DEFAULT, 2: AS_OF_V2, 3: AS_OF_V3, 4: AS_OF_V4}
 VERSION_BY_MAJOR: Final[dict[int, str]] = {
     1: BENCHMARK_VERSION,
     2: BENCHMARK_VERSION_V2,
     3: BENCHMARK_VERSION_V3,
+    4: BENCHMARK_VERSION_V4,
 }
-CASE_OFFSET_BY_MAJOR: Final[dict[int, int]] = {1: 0, 2: CASE_OFFSET_V2, 3: CASE_OFFSET_V3}
+CASE_OFFSET_BY_MAJOR: Final[dict[int, int]] = {
+    1: 0,
+    2: CASE_OFFSET_V2,
+    3: CASE_OFFSET_V3,
+    4: CASE_OFFSET_V4,
+}
 CASE_SIZE: Final = 40
 BBL_STYLES: Final[tuple[str, ...]] = ("IEEEtran", "plainnat")
 #: Styles whose output does not contain the ``doi`` field.
@@ -1325,7 +1344,7 @@ def _freeze_guard(options: PasteBuildOptions) -> None:
 
 def _check_paste_options(options: PasteBuildOptions) -> None:
     if options.benchmark not in CORPUS_BY_MAJOR:
-        raise PasteBuildRefused("--benchmark must be 1, 2 or 3")
+        raise PasteBuildRefused("--benchmark must be 1, 2, 3 or 4")
     if options.benchmark > 1 and options.freeze is None:
         # refused before any file of the held-out corpus is opened
         _freeze_guard(options)

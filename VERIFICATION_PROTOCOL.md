@@ -380,7 +380,15 @@ the reference grammars are known to misread in plain text (a title that may run 
 or stop early, a title that opens with the rest of the author list, an irregular or corporate
 author, numbers or quotations inside the title, a weakly detected style, a glued label). A cap
 never changes a value and never raises a confidence; a cap on the title or the author takes the
-reference out of `readable`, and its reason code withholds `identity_fields_high`.
+reference out of `readable`, and its reason code withholds `identity_fields_high`. Since 0.2.2
+two self-consistency checks apply to every grammar (`formats.reflist.caps_fields`): the title must
+not begin with what the name grammar reads as a name of the list (initials with or without full
+stops, lower-case particles, a one-capital family such as `Ó Brannagh`, a group author before
+the title, a family name read that is an article or link word such as `The`), and must not end
+with a place and a publisher joined by a colon; a part number
+followed by a subtitle, a locator that goes on as prose (`vol. 2 of a series`) or an unread
+sentence of prose after the title of a reference with no container makes the title boundary a
+guess.
 
 | Read tier | Looked up | Verdicts possible | `identity_fields_high` |
 |---|---|---|---|
@@ -413,15 +421,76 @@ Consequences, stated as tests (`tests/integration/paste_safety/`):
 **Safety net (CiteProof 0.2.0).** Three further rules apply to text references only, after the
 envelope, whatever the reader did. The reasons that mean "not read reliably" are listed in
 `core.refparse.reasons.READING_UNRELIABLE_REASONS` (the identity reasons, the field reasons of
-`READING_FIELD_REASONS` and the entry reasons of `READING_ENTRY_REASONS`).
+`READING_FIELD_REASONS` and the entry reasons of `READING_ENTRY_REASONS`). Since 0.2.2 that set
+is every registered reason that is not listed in `READING_NEUTRAL_REASONS` (how a list was split,
+text dropped before reading, notes on a value read, and the codes of other inputs), so a reason
+a reader adds is counted as "not read reliably" until it is classified as neutral
+(`tests/unit/registries/test_reading_classes.py`).
 
 - **`verdict.text_basis@1`.** An accusing verdict or `METADATA_MISMATCH` on a `readable`
   reference needs every field it may rest on (author, editor, title, year, journal, booktitle,
   volume, number, pages, DOI) that was read to be read at confidence HIGH or above with no
   reason of `READING_UNRELIABLE_REASONS`, no entry reason of `READING_ENTRY_REASONS`, and a
-  title of at least two words of two or more letters. Otherwise the verdict becomes
+  title of at least two words of two or more letters. A venue read starting like text of
+  another field (a lone Roman or Arabic numeral and a stop, `I. The Zeltic Journal`; a
+  part label, `Part II.`; `In`; a person's name, `A. Smith,` or `Smith, A.`) shows that the
+  reading crossed a field boundary and fails the test too (since 0.2.2); such a reference is not
+  changed in the corrected list either. Otherwise the verdict becomes
   `UNVERIFIED` with no field differences and the step is traced
-  (`tests/integration/paste_safety/test_safety_net.py`, `tests/unit/report_reflist/test_text_basis.py`).
+  (`tests/integration/paste_safety/test_safety_net.py`, `tests/unit/report_reflist/test_text_basis.py`,
+  `tests/unit/report_reflist/test_irregular_reading.py`).
+- **`verdict.text_cross_check@1`** (0.2.2). An identity difference of a pasted reference
+  (row 8) is charged as `METADATA_MISMATCH` only when at least one of its identity differences is
+  confirmed by something independent of the one comparison that found it. Not confirmed are: a
+  venue that starts like another field, or whose words abbreviate, in order, words of a name the
+  record or the shipped venue lists give the venue (words of the name may be left out: `Proc
+  Biol Sci`; a word of six or more letters may differ by one letter; a one-word acronym); an
+  author list whose printed names are each a form of a record name, in the record's order (a
+  part of a compound family, a particle or suffix run into the name, a given name in the family
+  slot, a one-letter slip, co-authors left out), or a record author list holding an entry that
+  is not a person's name (digits, an e-mail address, a phrase of five or more words such as an
+  affiliation, characters decoded with the wrong character set); a title that differs only in
+  spacing, punctuation, case or short words, or a record title that repeats its own main title.
+  Also not confirmed (0.2.2): printed names that are the record's names in
+  another order, each near a distinct record name (registries often deposit the corresponding
+  author first; the order is reported, and the difference reads "the same family names in
+  another order"); printed names with no near record name that are all short (four letters or
+  fewer: `Wu`, `Yi`, `Pak`, `Choe`), whose romanisations cannot be told from another person;
+  names equal under `verdict.name_romanisation@1` (`shch`/`sch`/`sh`/`sc`, `ee`/`y`/`j`/`i`,
+  `oo`/`u`, `tsch`/`tch`/`ts`/`tz`/`c`, `w`/`v` and a final `off`/`ov`, `yo`/`jo`/`e` after a
+  consonant, the Hepburn and Kunrei pairs `tsu`/`tu`, `chi`/`ti`, `shi`/`si`, `fu`/`hu`,
+  `ji`/`zi`, the Korean `Jeong`/`Jung`/`Chung`, an `h` after a consonant and doubled letters
+  folded, then one letter apart for names of five letters or more; 0.2.2 added the forms after
+  `oo`/`u`); a venue that is the record's venue followed by a bracketed place or edition
+  (`Lancet (London, England)`, `J. Phys. (Paris)`; not a bracket holding digits, one letter or a
+  section word) or an abbreviated venue followed by one capitalised place word (`C. R. Acad. Sci.
+  Paris`; `verdict.venue_qualifier@1`, 0.2.2); a venue in a written form of `verdict.venue_forms@1` (a
+  proceedings name with `Proc.`, `Conference`, an ordinal or a year on one side only; a word
+  of capitals spelling the first letters of a run of the record's words, `JQR Lowland Surface`;
+  capitals joined by `&` spelling the whole name, `Q&L`); a book title of a chapter or
+  proceedings record, whose record often names only the series (`verdict.part_container@1`); a
+  title that differs in a number written as a word (`three` for `3`) or only in a part number
+  (`, part I`: `verdict.text_title_part@2`); a year more than 30 years from the printed one (a
+  registry placeholder or a reprint, `verdict.year_fault@1`); a record author list made only of
+  group names (`verdict.group_record@1`, 0.2.2: every name, joined from its parts, has two or
+  more words and starts with "The", holds "task force" or holds an organisation word such as
+  Consortium, Collaboration, Investigators, Group, Committee or Society), which says nothing
+  about the persons printed. When no identity difference is
+  confirmed, nothing is charged or linked: `UNVERIFIED`. A printed name the record lacks,
+  another year within 30 years and another venue name stay identity differences
+  (`tests/unit/verdict/test_text_cross_check.py`,
+  `tests/integration/paste_safety/test_cross_check.py`).
+- **`verdict.text_title_part@2`** (0.2.2). A pasted title that is the record's title up to an
+  inner part, the rest left out, is no title difference: the part may follow `:`, `;`, `. `, a
+  dash or an opening bracket (`Title. A reply`, `Title – a reply`, `Title (Extended
+  abstract)`), with four words or more before it. A part number is not
+  such a part: a title that differs from the record's only by a part number at its end, on
+  either side, keeps the difference, which is reported and never charged.
+- **`verdict.text_fabrication_basis@1`** (0.2.2). Row 10 (`LIKELY_FABRICATED`) does not apply to
+  a pasted reference when a candidate the registries returned agrees with it on every printed
+  author (in order), the year, the volume and the first page, whatever its title (a translated
+  or retitled work whose DOI was misprinted): the title search finding nothing is then no
+  evidence that the work does not exist. The reference is `UNVERIFIED` and the step is traced.
 - **`verdict.text_search_identity@1`.** When the best candidate of a text reference was found
   by a search, not through the reference's own identifier, and it differs in title, authors,
   year or venue (row 8), the candidate may be another work or another version: it is not
@@ -444,10 +513,44 @@ envelope, whatever the reader did. The reasons that mean "not read reliably" are
   as missing, not as a disagreement. `id.resolves_to_other_work`, the hybrid rules H1 and H2,
   the title and author differences and a venue difference across scripts do not use it.
   Applies to every input (pasted lists and `.bib` alike).
-- **`hybrid.text_second_side@1`.** For a pasted reference, H2 (another work with the same title
-  by other authors) also needs the reference to agree with that work in its venue, its pages
-  or its identifier. A genuine work that is not indexed, whose title another paper shares, is
-  otherwise `UNVERIFIED`.
+- **`hybrid.text_second_side@2`.** For a pasted reference, H2 (another work with the same title
+  by other authors) also needs the reference to agree with that work in its identifier, its
+  pages, or its venue together with a year within `year_tolerance`; a work whose printed year,
+  volume or first page disagrees with that record's is never a second side (0.2.2: a recurring
+  title of a serial, such as a special-issue introduction, a reply or an annual report, in
+  another year or issue). A genuine work that is not indexed, whose title another paper shares,
+  is otherwise `UNVERIFIED`.
+- **`verdict.text_elsewhere_form@1`** (0.2.2). For a pasted reference, row 3 does not use a
+  record of the reference's own identifier as another work when at least half of the printed
+  names (of the shorter list; family names of four letters or fewer are not counted) are forms
+  of the record's names (the forms of `verdict.text_cross_check@1`, romanisations included) and
+  the years agree within `year_tolerance`: the record may hold the original-language title of a
+  work printed with its English title. The reference is `UNVERIFIED` and the step is traced.
+- **`hybrid.one_work@2`** (0.2.2). For a pasted reference, neither H1 nor H2 holds when one
+  record explains the reference: it agrees on title and authors and nothing of its year, venue
+  and pages disagrees (the reference has a wrong identifier: `ID_POINTS_ELSEWHERE` when
+  `id.resolves_to_other_work` holds, `UNVERIFIED` otherwise; a DOI that lands on another paper
+  of the same issue is the common case), or it agrees on the title and on the identifier and
+  differs only in its authors. The latter is one work with an author difference (row 8 decides
+  whether it is charged), never two works mixed. Without an identifier, a record that agrees on
+  title, venue and locators but whose authors are wholly other comparable names is still a
+  hybrid; names that differ only in form are not counted as different (`hybrid.text_names@1`).
+- **`hybrid.text_names@1`** (0.2.2). For a pasted reference, a record's authors make a hybrid
+  side (H1) or a disjoint author list (H2) only when no printed name is a form of one of the
+  record's names (the forms of `verdict.text_cross_check@1`, romanisations included), at least
+  one printed name is longer than four letters, and the record's author list holds only
+  persons' names (not only group names, `verdict.group_record@1`). Otherwise the author group is
+  not compared.
+- **`hybrid.one_work_retitled@1`** (0.2.2). For a pasted reference, neither H1 nor H2 holds when
+  a record agrees with the reference on its identifier, its authors in order, its year, volume
+  and first page, whatever its title: it is the cited work under another title (an
+  original-language title of a translated paper), so a second work with the printed title does
+  not make the reference a hybrid.
+- **`verdict.text_fabrication_script@1`** (0.2.2). A pasted reference whose printed title is
+  mostly in a script other than Latin, or transliterated from one (two or more words with the
+  marks of a transliteration: `zh`, `kh`, `shch`, `yy`, or a final `yj`, `ij`, `oj`, `yi`; 0.2.2),
+  is not called `LIKELY_FABRICATED` when the searches find nothing: the registries often hold such a work only under an English or transliterated title,
+  and the search uses the printed title. The step is traced and the reference is `UNVERIFIED`.
 - **`search.translated_title@1`.** A pasted reference that says its title is translated ("(in
   Chinese)", "[in Russian]", "in Japanese") gives no `search.no_candidate` signal: the
   registries may hold it under its original title.
@@ -505,8 +608,8 @@ matched record is tied to the reference either by the reference's own DOI (read 
 resolving to the record, and title, first author and year agreeing) or by a match on title
 (exact or near), every author family name, the exact year and at least one of venue, volume or
 pages, each read at HIGH confidence with no reliability reason. Title, year, volume, issue and
-pages are never written from a record found by a search; such differences are reported for
-review only.
+pages are never written from a record found by a search, and since 0.2.2 neither is its DOI
+(`reflist.search_doi@1`); such differences are reported, to compare by hand.
 
 **Locator doubt (`reflist.locator_doubt@2`).** A locator change anchored by the
 identifier needs another printed locator that agrees with the record: a pages change only when
@@ -515,6 +618,28 @@ page (a pinpoint page or an article number); a volume or issue change only when 
 pages agree with or overlap the record's. Otherwise every locator difference is reported, with a
 note that the DOI may belong to another item (an erratum, an abstract, a reprint). A supplement
 letter on both ends of a range (`S145–S167` against `145–167`) is therefore only reported.
+Ranges agree only when they share the first page or at least two pages
+(`reflist.pages_overlap@1`, 0.2.2): a range that touches the other at one end page only
+(`120–140` against `100–120`, the next item of the issue or an erratum) does not. While the
+record's title differs from the printed one in more than form, no volume, issue or pages are
+written (`reflist.title_doubt@1`, 0.2.2); a record whose title differs only in a part number
+(Part I against a printed Part II) is another work and anchors nothing
+(`verdict.text_other_part@1`). An abbreviated last page is written the way the reference
+abbreviates it, except when that would drop a digit that changes (`1307–8` corrected to the
+record's `1299–1308` is written `1299–1308`) or the first page has one or two digits
+(`reflist.page_abbreviation@1`). A journal is not suggested as an addition when the reference
+holds a capitalised word after the title that no field was read from (`reflist.venue_unread@1`).
+Volume, issue and pages are written only from a record whose venue agrees with the printed one
+when the reference prints a venue (a record with no container title may be another version of
+the work), and a volume or issue only from a journal article's record, whose volume counts the
+journal's volumes; the work kind of the record is traced (`verdict.record_kind@1`) and a
+proceedings or chapter record's volume, usually a series number, is only reported
+(`reflist.locator_venue@1`, 0.2.2). A printed range strictly inside or strictly around the
+record's range, with neither end page in common, is a pinpoint or a span of the reader's own
+and is only reported (`reflist.pages_inside@1`, 0.2.2). A year after the pages (`pp. 145–176,
+2019,`) is not a second part of a page list (0.2.2). A volume or issue the record would add is
+not suggested when its number is printed in the reference outside every field read
+(`J. Zelt. 121, 68–87`, `reflist.add_printed@1`, 0.2.2).
 
 **Locator doubt (`reflist.locator_doubt@1`).** A volume, issue or pages change is reported, not
 written, when the printed value is part of a joined token (`7&8`, `7/8`, `11/13`, a second page
@@ -1119,19 +1244,23 @@ The rules:
    venues are reported in the problem list but not changed.
 3. **Only confirmed values.** A change is applied only for a `VERIFIED_WITH_CORRECTIONS` reference
    (or the DOI case of rule 5) whose differences come from the best match, and only to a field
-   read at HIGH whose reading carries no reason of `IDENTITY_UNRELIABLE_REASONS`; a value found only by
-   a search, a year that differs by one (preprint, online-first and print years differ
-   legitimately) and a DOI read with LOW confidence are marked **review**. When the match looks
+   read at HIGH whose reading carries no reason of `IDENTITY_UNRELIABLE_REASONS`; a year that
+   differs by one (preprint, online-first and print years differ legitimately) is marked
+   **review**. A value found only by a search, a DOI included (`reflist.search_doi@1`, 0.2.2),
+   and every difference of a reference whose DOI was read with LOW confidence are reported only. When the match looks
    like another version of the work (its venue differs, or its year differs while the pages are
    missing or differ), year, volume, issue and pages are reported only.
 4. **Review is visible and reversible.** Every changed reference is listed with the old and the new
    value and the evidence; a review change is marked as such and carries a checkbox on the run
    page, so the user can leave it out of the copied and the downloaded list.
-5. **A DOI of another work** (`ID_POINTS_ELSEWHERE`) is replaced only when the right work is
-   matched HIGH on title (exact or near), all authors' family names and the exact year, none of
-   venue, volume, issue or pages compares as different, and the replacement DOI was confirmed by
-   a DOI registry (Crossref, DataCite or doi.org). The replacement is always marked review.
-   Otherwise the reference is kept as given and the note says to correct the DOI by hand.
+5. **A DOI of another work is never replaced** (`reflist.doi_elsewhere@2`, 0.2.2). When the
+   record of the printed DOI disagrees with the reference on title or authors
+   (`ID_POINTS_ELSEWHERE`, or a candidate retrieved by that DOI with another title or no shared
+   author name, whatever the verdict), the reference may cite the work its title names with a
+   wrong DOI, or it may mix two works (a hybrid), and the text cannot tell which. The DOI of the
+   work that matches the title and authors is reported with its evidence, and the note says to
+   compare by hand; the reference is kept as given. (0.2.0 wrote a replacement marked review
+   when the match was HIGH; on the held-out corpus-v3 that replaced the DOI of a hybrid.)
 5a. **A partly read reference is never changed** (design decision, 0.2.0). A reference of tier
    `identifier_only` ("partly read": its DOI was read reliably, its title, authors or year were
    not) is looked up by its DOI, but none of its differences is written into the corrected list:

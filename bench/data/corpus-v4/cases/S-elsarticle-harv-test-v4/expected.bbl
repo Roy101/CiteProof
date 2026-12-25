@@ -1,0 +1,97 @@
+\begin{thebibliography}{15}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Inproceedings
+\bibitem[{Ahn et~al.(2025)Ahn, Hyeon, Oh, Hwang and Moon}]{ahn2025rgmy}
+\bibinfo{author}{Ahn, H.}, \bibinfo{author}{Hyeon, J.}, \bibinfo{author}{Oh, Y.}, \bibinfo{author}{Hwang, B.}, \bibinfo{author}{Moon, T.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Prevalence of negative transfer in continual reinforcement learning: Analyses and a simple baseline}, in: \bibinfo{booktitle}{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}.
+%Type = Article
+\bibitem[{Akkouche et~al.(2014)Akkouche, Maidi and Aidene}]{akkouche2014nutw}
+\bibinfo{author}{Akkouche, A.}, \bibinfo{author}{Maidi, A.}, \bibinfo{author}{Aidene, M.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Optimal control of partial differential equations based on the variational iteration method}.
+\newblock \bibinfo{journal}{Computers \& Mathematics with Applications} \bibinfo{volume}{68}, \bibinfo{pages}{622--631}.
+\newblock \DOIprefix\doi{10.1016/j.camwa.2014.07.007}.
+%Type = Article
+\bibitem[{Antonyuk(2019)}]{antonyuk2019lnkz}
+\bibinfo{author}{Antonyuk, S.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Quantifier scope in russian}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{4}.
+\newblock \DOIprefix\doi{10.5334/gjgl.562}.
+%Type = Inproceedings
+\bibitem[{Bailey and de~Lemos(2018)}]{bailey2018vqhr}
+\bibinfo{author}{Bailey, C.}, \bibinfo{author}{de~Lemos, R.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Evaluating self-adaptive authorisation infrastructures through gamification}, in: \bibinfo{booktitle}{2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)}, \bibinfo{publisher}{IEEE}. pp. \bibinfo{pages}{502--513}.
+\newblock \DOIprefix\doi{10.1109/dsn.2018.00058}.
+%Type = Article
+\bibitem[{Bauer et~al.(2013)Bauer, Burlafinger, Gainaru, Lunkenheimer, Hiller, Loidl and B{\"o}hmer}]{bauer2013pyof}
+\bibinfo{author}{Bauer, S.}, \bibinfo{author}{Burlafinger, K.}, \bibinfo{author}{Gainaru, C.}, \bibinfo{author}{Lunkenheimer, P.}, \bibinfo{author}{Hiller, W.}, \bibinfo{author}{Loidl, A.}, \bibinfo{author}{B{\"o}hmer, R.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Debye relaxation and 250 k anomaly in glass forming monohydroxy alcohols}.
+\newblock \bibinfo{journal}{The Journal of Chemical Physics} \bibinfo{volume}{138}, \bibinfo{pages}{094505}.
+\newblock \DOIprefix\doi{10.1063/1.4793469}.
+%Type = Article
+\bibitem[{Birke et~al.(2016)Birke, Podzimek, Chen and Smirni}]{birke2016td7s}
+\bibinfo{author}{Birke, R.}, \bibinfo{author}{Podzimek, A.}, \bibinfo{author}{Chen, L.Y.}, \bibinfo{author}{Smirni, E.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Virtualization in the private cloud: State of the practice}.
+\newblock \bibinfo{journal}{IEEE Transactions on Network and Service Management} \bibinfo{volume}{13}, \bibinfo{pages}{608--621}.
+\newblock \DOIprefix\doi{10.1109/tnsm.2016.2601646}.
+%Type = Article
+\bibitem[{Camphuijsen and Page(2019)}]{camphuijsen2019kebs}
+\bibinfo{author}{Camphuijsen, F.}, \bibinfo{author}{Page, J.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Introduction: New approaches to late medieval court records}.
+\newblock \bibinfo{journal}{Open Library of Humanities} \bibinfo{volume}{5}.
+\newblock \DOIprefix\doi{10.16995/olh.505}.
+%Type = Inproceedings
+\bibitem[{Dan et~al.(2019)Dan, Wang, Zhang, Zhou and Ravikumar}]{dan2019q27w}
+\bibinfo{author}{Dan, C.}, \bibinfo{author}{Wang, H.}, \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Zhou, Y.}, \bibinfo{author}{Ravikumar, P.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Optimal analysis of subset-selection based l\_p low-rank approximation}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver, BC, Canada}, pp. \bibinfo{pages}{2537--2548}.
+%Type = Article
+\bibitem[{Garcia(2026)}]{garcia2026rnt4}
+\bibinfo{author}{Garcia, G.A.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Cultura material escolar e patrim{\^o}nio educativo: di{\'a}logos com francesca pizzigoni}.
+\newblock \bibinfo{journal}{Hist{\'o}ria da Educa{\c{c}}{\~a}o} \bibinfo{volume}{30}.
+\newblock \DOIprefix\doi{10.1590/2236-3459/152574.pt}.
+%Type = Article
+\bibitem[{Harris and Carlson(2019)}]{harris2019xhom}
+\bibinfo{author}{Harris, J.A.}, \bibinfo{author}{Carlson, K.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Correlate not optional: {PP} sprouting and parallelism in {\textquotedblleft}much less{\textquotedblright} ellipsis}.
+\newblock \bibinfo{journal}{Glossa: a journal of general linguistics} \bibinfo{volume}{4}.
+\newblock \DOIprefix\doi{10.5334/gjgl.707}.
+%Type = Article
+\bibitem[{Heidolph(1966)}]{heidolph1966paw6}
+\bibinfo{author}{Heidolph, K.E.}, \bibinfo{year}{1966}.
+\newblock \bibinfo{title}{Context relations among sentences in a generative grammar}.
+\newblock \bibinfo{journal}{Kybernetika} \bibinfo{volume}{2}, \bibinfo{pages}{274--281}.
+%Type = Article
+\bibitem[{Khrennikov et~al.(2016)Khrennikov, Oleschko and {Correa L{\'o}pez}}]{khrennikov2016embx}
+\bibinfo{author}{Khrennikov, A.}, \bibinfo{author}{Oleschko, K.}, \bibinfo{author}{{Correa L{\'o}pez}, M.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Modeling fluid{\textquoteright}s dynamics with master equations in ultrametric spaces representing the treelike structure of capillary networks}.
+\newblock \bibinfo{journal}{Entropy} \bibinfo{volume}{18}, \bibinfo{pages}{249}.
+\newblock \DOIprefix\doi{10.3390/e18070249}.
+%Type = Article
+\bibitem[{Longmore et~al.(2017)Longmore, Collins, Pfeifer, Fox, Mulero-P{\'a}zm{\'a}ny, Bezombes, Goodwin, {De Juan Ovelar}, Knapen and Wich}]{longmore2017kts7}
+\bibinfo{author}{Longmore, S.N.}, \bibinfo{author}{Collins, R.P.}, \bibinfo{author}{Pfeifer, S.}, \bibinfo{author}{Fox, S.E.}, \bibinfo{author}{Mulero-P{\'a}zm{\'a}ny, M.}, \bibinfo{author}{Bezombes, F.}, \bibinfo{author}{Goodwin, A.}, \bibinfo{author}{{De Juan Ovelar}, M.}, \bibinfo{author}{Knapen, J.H.}, \bibinfo{author}{Wich, S.A.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Adapting astronomical source detection software to help detect animals in thermal images obtained by unmanned aerial systems}.
+\newblock \bibinfo{journal}{International Journal of Remote Sensing} \bibinfo{volume}{38}, \bibinfo{pages}{2623--2638}.
+\newblock \DOIprefix\doi{10.1080/01431161.2017.1280639}.
+%Type = Article
+\bibitem[{Wiesinger(2026)}]{wiesinger2026vgs3}
+\bibinfo{author}{Wiesinger, E.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{R{\'e}flexions sur le cr{\'e}ole guyanais de la fin du xixe si{\`e}cle : entre {\guillemotleft} langue standard {\guillemotright} et {\guillemotleft} langue naturelle {\guillemotright}}.
+\newblock \bibinfo{journal}{Archip{\'e}lies} \bibinfo{volume}{21}.
+\newblock \DOIprefix\doi{10.4000/16lrk}.
+%Type = Inproceedings
+\bibitem[{Zhu et~al.(2021)Zhu, Sedler, Grier, Ahad, Davenport, Kaufman, Giovannucci and Pandarinath}]{zhu2021skyq}
+\bibinfo{author}{Zhu, F.}, \bibinfo{author}{Sedler, A.R.}, \bibinfo{author}{Grier, H.A.}, \bibinfo{author}{Ahad, N.}, \bibinfo{author}{Davenport, M.A.}, \bibinfo{author}{Kaufman, M.T.}, \bibinfo{author}{Giovannucci, A.}, \bibinfo{author}{Pandarinath, C.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Deep inference of latent dynamics with spatio-temporal super-resolution using selective backpropagation through time}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pp. \bibinfo{pages}{2331--2345}.
+
+\end{thebibliography}

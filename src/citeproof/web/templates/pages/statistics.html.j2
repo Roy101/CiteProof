@@ -46,7 +46,7 @@ per metric definition, sorted by key), ran, computed, records, publications, val
 <section class="section" aria-labelledby="metrics-title">
 <h2 id="metrics-title">Metrics</h2>
 <p class="muted">{{ computed }} of {{ blocks | length | plural("metric") }} apply to these inputs ({{ values | plural("value") }} in total). A and B are the numerator and the denominator.</p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="metrics-table" data-sortable data-keynav>
 <caption class="visually-hidden">Metric totals for the original entries and the unique publications</caption>
 <thead>
@@ -93,7 +93,7 @@ per metric definition, sorted by key), ran, computed, records, publications, val
 {% if not b.computed %}
 <p class="empty">Not computed for this run: the inputs do not provide what the metric needs.</p>
 {% else %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data">
 <caption class="visually-hidden">Values of {{ d.key }}</caption>
 <thead>
@@ -111,7 +111,7 @@ per metric definition, sorted by key), ran, computed, records, publications, val
 {% if b.buckets %}
 <details{% if b.buckets | length <= 12 %} open{% endif %}>
 <summary>{{ b.buckets | length | plural("bucket") }}</summary>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" data-sortable>
 <caption class="visually-hidden">Distribution of {{ d.key }}</caption>
 <thead><tr><th scope="col">Bucket</th><th scope="col" class="num">Original entries</th><th scope="col" class="num">Unique publications</th></tr></thead>
@@ -127,7 +127,7 @@ per metric definition, sorted by key), ran, computed, records, publications, val
 {% if b.strata %}
 <details>
 <summary>{{ b.strata | length | plural("stratum", "strata") }} by {{ d.stratified_by | map("humanize") | join(" and ") }}</summary>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" data-sortable>
 <caption class="visually-hidden">Values of {{ d.key }} per stratum</caption>
 <thead><tr><th scope="col">Stratum</th><th scope="col" class="num">Original entries</th><th scope="col" class="num">A / B</th><th scope="col" class="num">Unique publications</th><th scope="col" class="num">A / B</th></tr></thead>

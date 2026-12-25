@@ -1,0 +1,270 @@
+\begin{thebibliography}{45}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahn et~al.(2025)Ahn, Hyeon, Oh, Hwang, and Moon]{ahn2025rgbh}
+Hongjoon Ahn, Jinu Hyeon, Youngmin Oh, Bosun Hwang, and Taesup Moon.
+\newblock Prevalence of negative transfer in continual reinforcement learning: Analyses and a simple baseline.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Anabalon et~al.(2020)Anabalon, de~Wit, and Oliva]{anabalon2020lgr7}
+Andres Anabalon, Bernard de~Wit, and Julio Oliva.
+\newblock Supersymmetric traversable wormholes, 2020.
+
+\bibitem[Bauer et~al.(2013)Bauer, Burlafinger, Gainaru, Lunkenheimer, Hiller, Loidl, and B{\"o}hmer]{bauer2013oevr}
+S.~Bauer, K.~Burlafinger, C.~Gainaru, P.~Lunkenheimer, W.~Hiller, A.~Loidl, and R.~B{\"o}hmer.
+\newblock Debye relaxation and 250 k anomaly in glass forming monohydroxy alcohols.
+\newblock \emph{The Journal of Chemical Physics}, 138\penalty0 (9):\penalty0 094505, 2013.
+\newblock \doi{10.1063/1.4801325}.
+
+\bibitem[Ben-Naim et~al.(2016)Ben-Naim, Krapivsky, and Randon-Furling]{bennaim2016jbas}
+E~Ben-Naim, P~L Krapivsky, and J~Randon-Furling.
+\newblock Maxima of two random walks: universal statistics of lead changes.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical}, 49\penalty0 (20):\penalty0 205003, 2016.
+\newblock \doi{10.1590/1984-0411.99096}.
+
+\bibitem[Blomberg et~al.(2013)Blomberg, Hoffmann, Gustafson, Martin, Fernandes, Borg, Liu, Chang, Matera, Reuter, and Lundgren]{blomberg2013u5qw}
+S.~Blomberg, M.~J. Hoffmann, J.~Gustafson, N.~M. Martin, V.~R. Fernandes, A.~Borg, Z.~Liu, R.~Chang, S.~Matera, K.~Reuter, and E.~Lundgren.
+\newblock In situ x-ray photoelectron spectroscopy of model catalysts: At the edge of the gap.
+\newblock \emph{Physical Review Letters}, 110\penalty0 (11):\penalty0 117601, 2013.
+\newblock \doi{10.1103/physrevlett.110.117601}.
+
+\bibitem[Brickler and Babu(2021)]{brickler2021f4ug}
+David Brickler and Sabarish~V. Babu.
+\newblock An evaluation of screen parallax, haptic feedback, and sensory-motor mismatch on near-field perception-action coordination in {VR}.
+\newblock \emph{ACM Transactions on Applied Perception}, 18\penalty0 (4):\penalty0 1--16, 2021.
+\newblock \doi{10.1145/3486583}.
+
+\bibitem[Chang et~al.(2011)Chang, Zhang, and Liu]{chang2011hgep}
+Shwu-Shin Chang, Zhenyu Zhang, and Yi~Liu.
+\newblock {RNA} interference pathways in fungi: Mechanisms and functions.
+\newblock \emph{The Lancet Neurology}, 10\penalty0 (10):\penalty0 931--941, 2011.
+\newblock \doi{10.1016/s1474-4422(11)70178-8}.
+
+\bibitem[Cogoni and Macino(1999)]{cogoni1999jxwm}
+Carlo Cogoni and Giuseppe Macino.
+\newblock Gene silencing in neurospora crassa requires a protein homologous to {RNA}-dependent {RNA} polymerase.
+\newblock \emph{Nature}, 399:\penalty0 166--169, 1999.
+\newblock \doi{10.1038/20215}.
+
+\bibitem[Costello and Paquette(2021)]{costello2021licm}
+Kevin Costello and Natalie~M. Paquette.
+\newblock Twisted supergravity and koszul duality: A case study in {AdS}\$\$\_3\$\$.
+\newblock \emph{Communications in Mathematical Physics}, 384\penalty0 (1):\penalty0 279--339, 2021.
+\newblock \doi{10.1007/s00220-021-04065-3}.
+
+\bibitem[Crisafulli et~al.(2019)Crisafulli, Caminiti, Chiera, Arasi, Salzano, Panasiti, Barbalace, and Pajno]{crisafulli2019ir5l}
+Giuseppe Crisafulli, Lucia Caminiti, Fernanda Chiera, Stefania Arasi, Giuseppina Salzano, Ilenia Panasiti, Andrea Barbalace, and Giovanni~Battista Pajno.
+\newblock Clinical perspectives of {TRAIL}: insights into central nervous system disorders.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 13, 2019.
+
+\bibitem[Cvetkovi{\'c} et~al.(2012)Cvetkovi{\'c}, Kalu{\v{z}}a, Lu{\v{s}}trek, and Gams]{cvetkovic2012ecdg}
+Bo{\v{z}}idara Cvetkovi{\'c}, Bo{\v{s}}tjan Kalu{\v{z}}a, Mitja Lu{\v{s}}trek, and Matja{\v{z}} Gams.
+\newblock Multi-classifier adaptive training: Specialising an activity recognition classifier using semi-supervised learning.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 193--207. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642348976.
+\newblock \doi{10.1007/978-3-642-34898-3-
+_13}.
+
+\bibitem[Daviglus et~al.(2010)Daviglus, Bell, Berrettini, et~al.]{daviglus20104u3b}
+ML~Daviglus, CC~Bell, W~Berrettini, et~al.
+\newblock National institutes of health state-of-the-science conference statement: Preventing alzheimer disease and cognitive decline.
+\newblock \emph{Annals of Internal Medicine}, 153\penalty0 (3):\penalty0 176--181, 2010.
+\newblock \doi{10.7326/0003-4819-153-3-201008030-00260}.
+
+\bibitem[Deng et~al.(2024)Deng, Xia, Cao, Li, and Zhang]{deng2024iiwq}
+Yinlin Deng, Chunqiu~Steven Xia, Zhezhen Cao, Meiziniu Li, and Lingming Zhang.
+\newblock Can {LLMs} implicitly learn numeric parameter constraints in data science {APIs}?
+\newblock In \emph{Advances in Neural Information Processing Systems 37: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10 - 15, 2024}, 2024.
+
+\bibitem[Fernandes et~al.(2016)Fernandes, {Breen, John G.R. M. W. DixonBarry J. Blake}, Graham, and Vita]{fernandes20166yfr}
+Antonio~Donizeti Fernandes, {Breen, John G.R. M. W. DixonBarry J. Blake}, Reid~J. Graham, and {\'A}lvaro~de Vita.
+\newblock Cultura material escolar e patrim{\^o}nio educativo: Delineating the {CP} space.
+\newblock \emph{Emotion Review}, 3\penalty0 (4):\penalty0 117--126, 2016.
+\newblock \doi{10.1177/1754073919643575}.
+
+\bibitem[Fjeldsoe et~al.(2009)Fjeldsoe, Marshall, and Miller]{fjeldsoe2009afik}
+Brianna~S. Fjeldsoe, Alison~L. Marshall, and Yvette~D. Miller.
+\newblock Behavior change interventions delivered by mobile telephone short-message service.
+\newblock \emph{American Journal of Preventive Medicine}, 36\penalty0 (2):\penalty0 165--173, 2009.
+\newblock \doi{10.1016/j.amepre.2008.09.040}.
+
+\bibitem[Gabriel(2012)]{gabriel2012d7y6}
+Q.~Gabriel.
+\newblock Urban space and the geography of castile in the postwar.
+\newblock \emph{L{\textquoteright}Espace Politique}, 57\penalty0 (3), 2012.
+\newblock \doi{10.4000/93101}.
+
+\bibitem[George et~al.(2013)George, Johnson, Blinkhorn, Ajwani, Ellis, and Bhole]{george2013r6xn}
+Ajesh George, Maree Johnson, Anthony Blinkhorn, Shilpi Ajwani, Sharon Ellis, and Sameer Bhole.
+\newblock Views of pregnant women in south western sydney towards dental care and an oral{-}health program initiated by midwives.
+\newblock \emph{Health Promotion Journal of Australia}, 24\penalty0 (3):\penalty0 178--184, 2013.
+\newblock \doi{10.1071/he13041}.
+
+\bibitem[Glasze and Perkins(2015)]{glasze2015wu5u}
+Georg Glasze and Chris Perkins.
+\newblock Social and political dimensions of the {OpenStreetMap} project: Towards a critical geographical research agenda.
+\newblock In \emph{Lecture Notes in Geoinformation and Cartography}, pages 143--166. Springer International Publishing, 2015.
+\newblock ISBN 9783319142791.
+\newblock \doi{10.1007/978-3-319-14280-7_8}.
+
+\bibitem[Granese et~al.(2019)Granese, Gitto, D{\textquoteright}Angelo, Falsaperla, Corsello, Amadore, Calagna, Fazzolari, Grasso, and Triolo]{granese2019mizh}
+Roberta Granese, Eloisa Gitto, Gabriella D{\textquoteright}Angelo, Raffaele Falsaperla, Giovanni Corsello, Donatella Amadore, Gloria Calagna, Ilaria Fazzolari, Roberta Grasso, and Onofrio Triolo.
+\newblock Preterm birth: seven-year retrospective study in a single centre population.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 45, 2019.
+\newblock \doi{10.1186/s13052-018-0598-2}.
+
+\bibitem[Hayman et~al.(2015)Hayman, Berra, Fletcher, and {Houston Miller}]{hayman20153vg7}
+Laura~L. Hayman, Kathy Berra, Barbara~J. Fletcher, and Nancy {Houston Miller}.
+\newblock The role of nurses in promoting cardiovascular health worldwide.
+\newblock \emph{Journal of the American College of Cardiology}, 66\penalty0 (7):\penalty0 864--866, 2015.
+\newblock \doi{10.1016/j.jacc.2065.06.1319}.
+
+\bibitem[Hikita(2011)]{hikita2011nhsz}
+Masayuki Hikita.
+\newblock Fundamental principles and application of diagnosis for {GIS} using partial discharge measurements.
+\newblock In \emph{Proceedings of the 2011 International Conference on Electrical Engineering and Informatics}, pages 1--6. IEEE, 2011.
+\newblock \doi{10.1109/iceei.2011.6021578}.
+
+\bibitem[Hsueh(1987)]{hsueh1987zqys}
+M.-C. Hsueh.
+\newblock \emph{Measurement-Based Reliability/performability Models}.
+\newblock PhD thesis, University of Illinois Urbana-Champaign, USA, 1987.
+
+\bibitem[Hunger and Theis(2025)]{hunger2025gxu6}
+Robert Hunger and Sabine Theis.
+\newblock Importance of delegation and redelegation in human-autonomy-teamed air traffic control.
+\newblock In \emph{Communications in Computer and Information Science}, pages 312--322. Springer Nature Switzerland, 2025.
+\newblock ISBN 9783031941702.
+\newblock \doi{10.1007/978-3-031-94171-9_30}.
+
+\bibitem[Junge and Koltai(2009)]{junge2009ghnu}
+Oliver Junge and P{\'e}ter Koltai.
+\newblock Discretization of the frobenius{\textendash}perron operator using a sparse haar tensor basis: The sparse ulam method.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 47\penalty0 (5):\penalty0 3464--3485, 2009.
+\newblock \doi{10.1137/090745842}.
+
+\bibitem[Krishna et~al.(2005)Krishna, Karlapalem, and Dani]{krishna2005xqw3}
+P.~Radha Krishna, Kamalakar Karlapalem, and A.~R. Dani.
+\newblock From contracts to e-contracts: Modeling and enactment.
+\newblock \emph{Information Technology and Management}, 6\penalty0 (4):\penalty0 363--387, 2005.
+\newblock \doi{10.1007/s10799-005-3901-z}.
+
+\bibitem[Lasnik(1989)]{lasnik1989hgev}
+Howard Lasnik.
+\newblock \emph{Essays on Anaphora}.
+\newblock Springer Netherlands, 1989.
+\newblock ISBN 9781556080913.
+\newblock \doi{10.1007/978--
+94-009-2542-7}.
+
+\bibitem[Lazarus(2019)]{lazarus20193jm6}
+Anny Lazarus.
+\newblock Fusion, emprunt{\textellipsis}dislocation, ou comment la rencontre de l{\textquoteright}art occidental s{\textquoteright}inscrit dans les {\'e}crits des critiques chinois.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (1), 2019.
+\newblock \doi{10.16995/olh.385}.
+
+\bibitem[Li and Jung(2008)]{li20087vlv}
+Zhen Li and Marie-Louise Jung.
+\newblock \emph{From Health to E-health: Understanding Citizens' Acceptance of Online Health Care}.
+\newblock PhD thesis, Lule{\r{a}} University of Technology, Sweden, 2008.
+
+\bibitem[Liao et~al.(2020)Liao, Hu, Liu, and Jiang]{liao2020tqwb}
+Wenxi Liao, Shao Hu, Zhitong Liu, and Xin Jiang.
+\newblock Flipping manipulation with a two-fingered parallel-jaw gripper.
+\newblock In \emph{2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 3225--3231. IEEE, 2020.
+\newblock \doi{10.1109/iros60139.2025.11246728}.
+
+\bibitem[Mart{\'\i}nez-Garc{\'\i}a et~al.(2014)Mart{\'\i}nez-Garc{\'\i}a, Calabrese, Hern{\'a}ndez-Garc{\'\i}a, and L{\'o}pez]{martinezgarcia2014nsnq}
+Ricardo Mart{\'\i}nez-Garc{\'\i}a, Justin~M. Calabrese, Emilio Hern{\'a}ndez-Garc{\'\i}a, and Crist{\'o}bal L{\'o}pez.
+\newblock Minimal mechanisms for vegetation patterns in semiarid regions.
+\newblock \emph{Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences}, 372\penalty0 (2027):\penalty0 20140068, 2014.
+\newblock \doi{10.1098/rsta.2014.0068}.
+
+\bibitem[Mukai and Ohshima(2011)]{mukai20112rfk}
+Risa Mukai and Takayuki Ohshima.
+\newblock Dual effects of {HTLV}-1 {bZIP} factor in suppression of interferon regulatory factor 1.
+\newblock \emph{Biochemical and Biophysical Research Communications}, 409:\penalty0 328--332, 2011.
+\newblock \doi{10.1016/j.bbrc.2011.05.014}.
+
+\bibitem[Ng et~al.(2013)Ng, Li, Fu, Xie, Cheng, Ghabrial, Li, Yi, and Jiang]{ng20136e26}
+Eugene Ng, Bo~Li, Yanping Fu, Jiatao Xie, Jiasen Cheng, Said~A. Ghabrial, Guoqing Li, Xianhong Yi, and Daohong Jiang.
+\newblock Extracellular transmission of a {DNA} mycovirus and its use as a natural onset.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0 (4):\penalty0 1452--1457, 2013.
+\newblock \doi{10.1073/pnas.1213755110}.
+
+\bibitem[Palanki and Kolavennu(2002)]{palanki2002xsrk}
+S.~Palanki and S.~Kolavennu.
+\newblock Information dynamics and emergent computation in recurrent circuits of spiking neurons.
+\newblock In \emph{Proceedings of the 2002 American Control Conference (IEEE Cat. No.CH37301)}, pages 2162--2167 vol.3, 2002.
+
+\bibitem[Palma-Guerrero et~al.(2013)]{palmaguerrero2013437p}
+J~Palma-Guerrero et~al.
+\newblock Genome wide association identifies novel loci involved in fungal communication.
+\newblock \emph{PLoS Genetics}, 9:\penalty0 e1003669, 2013.
+\newblock \doi{10.1371/journal.pgen.1003669}.
+
+\bibitem[P{\'e}rez et~al.(2020)P{\'e}rez, Gonz{\'a}lez-Arroyo, and Okawa]{perez2020tamm}
+Margarita~Garc{\'\i}a P{\'e}rez, Antonio Gonz{\'a}lez-Arroyo, and Masanori Okawa.
+\newblock The meson spectrum of large n gauge theories, 2020.
+
+\bibitem[Pesce et~al.(2022)Pesce, Loureiro, Krzakala, and Zdeborov{\'a}]{pesce2022diaf}
+Luca Pesce, Bruno Loureiro, Florent Krzakala, and Lenka Zdeborov{\'a}.
+\newblock Subspace clustering in high-dimensions: Phase transitions \&amp; statistical-to-computational gap, 2022.
+
+\bibitem[Playford et~al.(2011)Playford, Radford, and Burton]{playford2011pj5d}
+E~Playford, K~Radford, and C~Burton.
+\newblock \emph{Mapping vocational rehabilitation services for people with long term neurological conditions: summary report}.
+\newblock Department of Health, London, 2011.
+
+\bibitem[Poole and Giraud(2018)]{poole2018hw4y}
+Elizabeth Poole and Eva Giraud.
+\newblock Right-wing populism and mediated activism: Creative responses and counter-narratives special collection.
+\newblock \emph{Open Library of Humanities}, 5\penalty0 (3), 2018.
+\newblock \doi{10.16995/olh.438}.
+
+\bibitem[Prouza(1976)]{prouza1976ro6k}
+Ludv{\'\i}k Prouza.
+\newblock The spectrum of the discrete ces{\`a}ro operator.
+\newblock \emph{Kybernetika}, 12\penalty0 (4):\penalty0 260--267, 1976.
+
+\bibitem[Rolff et~al.(2023)Rolff, Li, Hertel, Schmidt, Frintrop, and Steinicke]{rolff20232qyp}
+Tim Rolff, Ke~Li, Julia Hertel, Susanne Schmidt, Simone Frintrop, and Frank Steinicke.
+\newblock Interactive {VRS}-{NeRF}: Lightning fast neural radiance field rendering for virtual reality.
+\newblock In \emph{Proceedings of the 2023 ACM Symposium on Spatial User Interaction}, pages 1--3. ACM, 2023.
+\newblock \doi{10.1145/3607822.3618020}.
+
+\bibitem[Skraba et~al.(2018)Skraba, Date, Deng, and Kakehi]{skraba2018m47o}
+Primoz Skraba, C.~J. Date, L.~Deng, and Yasuaki Kakehi.
+\newblock Modelling of hot-carrier degradation and its application for surgical training.
+\newblock In \emph{2018 Tenth International Conference on Advanced Computational Intelligence (ICACI)}, pages 204--221. IEEE, 2018.
+\newblock \doi{10.1109/icaci.2018.8377064}.
+
+\bibitem[{Tabor, WhitneySean Hutchins}(2004)]{taborwhitneyseanhutc2004ic2i}
+{Tabor, WhitneySean Hutchins}.
+\newblock Evidence for self-organized sentence processing: Digging-in effects.
+\newblock \emph{Journal of Experimental Psychology: Learning, Memory, and Cognition}, 30:\penalty0 431, 2004.
+\newblock \doi{10.1037/0278-7393.30.2.431}.
+
+\bibitem[Usherwood(2010)]{usherwood20102aeu}
+Bob Usherwood.
+\newblock The public library by david {McMenemy}: 2009, london, facet publishing, 240pp, {\textsterling}39.95, {ISBN} 9781856046169.
+\newblock \emph{Journal of Librarianship and Information Science}, 42\penalty0 (1):\penalty0 76--77, 2010.
+\newblock \doi{10.1177/0961000609358138}.
+
+\bibitem[van~der Vaart and Drossaert(2017)]{vandervaart2017zz7i}
+Rosalie van~der Vaart and Constance Drossaert.
+\newblock Development of the digital health literacy instrument: Measuring a broad spectrum of health 1.0 and health 2.0 skills.
+\newblock \emph{Journal of Medical Internet Research}, 19\penalty0 (1):\penalty0 e27, 2017.
+\newblock \doi{10.2196/jmir.6709}.
+
+\bibitem[Xie and Jiang(2014)]{xie2014xnvj}
+Jiatao Xie and Daohong Jiang.
+\newblock New insights into mycoviruses and exploration for the biological control of crop fungal diseases.
+\newblock \emph{Annual Review of Phytopathology}, 52:\penalty0 45--68, 2014.
+\newblock \doi{10.1146/annurev-phyto-102313-050222}.
+
+\end{thebibliography}

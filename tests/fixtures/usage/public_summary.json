@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "counting": true,
+ "available": true,
+ "since": "2027-01-05",
+ "since_text": "5 January 2027",
+ "since_month_text": "January 2027",
+ "through": "2027-01-19",
+ "through_text": "19 January 2027",
+ "read_at": "2027-01-20T00:00:00Z",
+ "read_at_text": "up to the end of 19 January 2027 (UTC)",
+ "days_counted": 15,
+ "home_ready": true,
+ "lower_bound": false,
+ "incomplete_days": 0,
+ "totals":       {"visits": 3120, "page_views": 5870, "checks_started": 912, "checks_finished": 870},
+ "last_30_days": {"visits": 2900, "page_views": 5400, "checks_started": 850, "checks_finished": 812},
+ "countries":  {"visits": 41, "checks": 23},
+ "continents": {"visits": 6,  "checks": 5},
+ "unknown":    {"visits": 12, "checks": 3},
+ "visits_by_continent": [
+  {"continent": "North America", "total": 1900,
+   "countries": [{"code": "CA", "name": "Canada", "count": 1500}, {"code": "US", "name": "United States", "count": 400}]}
+ ],
+ "checks_by_continent": [
+  {"continent": "North America", "total": 520,
+   "countries": [{"code": "CA", "name": "Canada", "count": 410}, {"code": "US", "name": "United States", "count": 110}]},
+  {"continent": "Asia", "total": 190,
+   "countries": [{"code": "BD", "name": "Bangladesh", "count": 120}, {"code": "IN", "name": "India", "count": 70}]},
+  {"continent": "Europe", "total": 110,
+   "countries": [{"code": "DE", "name": "Germany", "count": 60}, {"code": "GB", "name": "United Kingdom", "count": 50}]},
+  {"continent": "Oceania", "total": 30,
+   "countries": [{"code": "AU", "name": "Australia", "count": 30}]},
+  {"continent": "South America", "total": 17,
+   "countries": [{"code": "BR", "name": "Brazil", "count": 17}]}
+ ],
+ "geo_source": "IP to Country Lite by DB-IP, 2026-12"
+}

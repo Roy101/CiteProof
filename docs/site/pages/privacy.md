@@ -97,9 +97,9 @@ Each piece of evidence keeps the query that was sent and the answer that came ba
 | Private session on `127.0.0.1` (this computer only) | 90 days after its last visit, then deleted the same way. |
 | Account (`--users`) | Until the person deletes it, or the server's owner removes it. |
 
-**Delete my checks now.** Everyone can erase their own workspace at once: the link **Delete my checks now** at the foot of every page (and next to **Recent projects**) leads to one confirmation step, and then everything listed above is gone from the server. Checks of theirs that are still waiting are dropped, and a running check is stopped first (within seconds; if it has not stopped yet, nothing is deleted and the page says to try again in a minute). A private session ends with it, and its cookie is never accepted again; an account stays signed in, with an empty workspace. Scripts can do the same with `DELETE /api/v1/workspace`. It never touches the work of anyone else, nor the project folders the server shares. It cannot be undone. The server keeps no backups of workspaces; whoever runs a hosted server must keep its workspace folder out of the machine's backups and snapshots (the `deploy/` runbook asks for this).
+**Delete my checks now.** Everyone can erase their own workspace at once: the link **Delete my checks now** at the foot of every page (and next to **Your checks** on the start page) leads to one confirmation step, and then everything listed above is gone from the server. Checks of theirs that are still waiting are dropped, and a running check is stopped first (within seconds; if it has not stopped yet, nothing is deleted and the page says to try again in a minute). A private session ends with it, and its cookie is never accepted again; an account stays signed in, with an empty workspace. Scripts can do the same with `DELETE /api/v1/workspace`. It never touches the work of anyone else, nor the project folders the server shares. It cannot be undone. The server keeps no backups of workspaces; whoever runs a hosted server must keep its workspace folder out of the machine's backups and snapshots (the `deploy/` runbook asks for this).
 
-**Logs.** The server and the nginx site file of `deploy/` keep no access log: no visitor's address and no request is recorded. On a hosted server behind that nginx site, CiteProof receives the visitor's network address only to limit how many checks one address may have waiting (10 by default, `--checks-per-address`); it keeps a keyed hash of the address in memory while the check waits or runs, never the address itself, and never writes it to a log or to disk. CiteProof logs warnings and its own errors, each as one line with the type of error, the page template and an incident number, never what a visitor sent. nginx logs start-up problems only.
+**Logs.** The server and the nginx site file of `deploy/` keep no access log: no visitor's address and no request is recorded. On a hosted server behind that nginx site, CiteProof receives the visitor's network address only to limit how many checks one address may have waiting (10 by default, `--checks-per-address`) and, on a server started with `--usage-dir`, for the usage totals described under [Counting on this website](#counting-on-this-website); it keeps a keyed hash of the address in memory (while the check waits or runs, and for the usage totals until midnight UTC), never the address itself, and never writes it to a log or to disk. CiteProof logs warnings and its own errors, each as one line with the type of error, the page template and an incident number, never what a visitor sent. nginx logs start-up problems only.
 
 The server's owner can also delete old private workspaces from a scheduled job: `citeproof serve-cleanup --older-than-hours 2` (or `--older-than 90` for days); `--dry-run` lists them first.
 
@@ -109,7 +109,7 @@ Put such a server behind an HTTPS proxy so that the access codes and cookies are
 
 ## The program sends no usage data
 
-CiteProof does not phone home. The command line, the desktop app, the Docker image, the web interface, the REST API and the browser edition's analysis contain no telemetry, no usage statistics, no crash reporting, no update check, no sign-up and no CiteProof or vendor account. The only accounts are the optional local ones that the person who runs a shared server creates there with `citeproof users add`; they stay on that server. The only messages they send are the registry queries described above and the dataset downloads you start.
+CiteProof does not phone home. The command line, the desktop app, the Docker image, the web interface, the REST API and the browser edition's analysis contain no telemetry, no usage statistics, no crash reporting, no update check, no sign-up and no CiteProof or vendor account. The only accounts are the optional local ones that the person who runs a shared server creates there with `citeproof users add`; they stay on that server. The only messages they send are the registry queries described above and the dataset downloads you start. A public server that its operator starts with `citeproof serve --usage-dir` counts the requests it answers itself, as daily totals on its own disk (see [Counting on this website](#counting-on-this-website)); it sends nothing anywhere either.
 
 ## Counting on this website
 
@@ -124,7 +124,9 @@ This website counts anonymous visits, so that its owner can see how much it is u
 
 The pages load nothing else from other sites: no fonts, no other scripts, no trackers and no content delivery networks.
 {% elif server %}
-This website counts nothing: it has no counting script and makes no counting request. Its pages (the guides, this page, the browser edition and their files) set no cookies and load nothing from other sites: no fonts, scripts, trackers or content delivery networks.
+The pages of this website (the guides, this page, the browser edition and their files) have no counting script and make no counting request. They set no cookies and load nothing from other sites: no fonts, scripts, trackers or content delivery networks.
+
+<!--citeproof:counting-privacy--><p>The server logs no visitor's address and no request, and it counts no visits.</p><!--/citeproof:counting-privacy-->
 
 The checker on the [home page](./) and the [About page](about) of this server are the CiteProof server itself. They set only the cookies they need, both readable by this server alone (`HttpOnly`, sent over HTTPS only) and never by a script:
 
@@ -133,7 +135,7 @@ The checker on the [home page](./) and the [About page](about) of this server ar
 | `__Host-citeproof_csrf` | The server's own pages: the checker, the About page and its "page not found" page | Proves that a form you send was made by this server's own page. | Until you close the browser. |
 | `__Host-citeproof_private` | The checker's pages only (not the About page, the website's pages or a "page not found" page) | Keeps your private session, so that only this browser can open your checks. | As long as the server keeps your checks after your last visit; the [About page](about#privacy) says how long. |
 
-Opening the checker creates the session's cookie only; the server stores files for it only when you start a check. The server logs no visitor's address and no request, and it counts no visits.
+Opening the checker creates the session's cookie only; the server stores files for it only when you start a check.
 {% else %}
 This copy of the website counts nothing: it has no counting script, makes no counting request and sets no cookies. Its pages load nothing from other sites: no fonts, scripts, trackers or content delivery networks.
 {% endif %}

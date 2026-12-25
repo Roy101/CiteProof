@@ -216,5 +216,8 @@ def test_a_list_only_project_names_its_inputs_and_hides_latex_options(tmp_path: 
         assert nav is not None
         assert "/citations" not in nav.group(0) and "/style" not in nav.group(0)
         assert "#reference-list" in nav.group(0) and "Corrected list" in nav.group(0)
+        # the count of .bib corrections says nothing about a list, so its tab shows none
+        assert re.search(r'#reference-list">Corrected list</a>', nav.group(0))
+        assert "Download corrected .bib" not in overview
         # the .bib downloads that are empty for a list are not offered
         assert "Corrected .bib" not in overview and "Annotated reference list (.txt)" in overview

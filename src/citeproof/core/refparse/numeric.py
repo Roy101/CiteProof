@@ -685,10 +685,56 @@ _AY_NOTE = (
     r"\((?:\d{1,3}(?:st|nd|rd|th)\.?\s+(?:ed|edn|rev)\b|[Rr]ev(?:ised)?\.?\s+ed\b"
     r"|[Vv]ols?\.\s*[\dIVXLC]|[Pp]ublication\b|[Rr]eport\s+[Nn]o\b|[Aa]r[Xx]iv:\s*\d"
     r"|[^()]{0,120}?\b[A-Z]\.\s*[A-Z][^()]{0,120}?\b[Ee]ds?\.\s*[;)]"
-    r"|pp?\.\s*[IVXLCivxlc\d])"
+    r"|pp?\.\s*[IVXLCivxlc\d]"
+    r"|[^()]{1,40},\s*pp?\.\s*[IVXLCivxlc\d][^()]{0,30}\))"
 )
 _AY_NOTE_BEFORE_RE: Final = re.compile(rf"\s+(?={_AY_NOTE})")
 _AY_NOTE_SEGMENT_RE: Final = re.compile(_AY_NOTE)
+
+
+#: A part number printed as the last sentence of a title (``... Braided Lattices. I. Journal``,
+#: ``... Lattices. Part I. Journal``, ``... Theory. Part 2. Journal``): a Roman numeral, or
+#: ``Part``/``Pt.`` and a Roman or Arabic number, then a full stop (group ``num``: the numeral).
+_PART_NUMERAL_AFTER_RE: Final = re.compile(
+    r"\s+(?:(?P<word>Part|Pt\.)\s+(?P<pnum>[IVXL]{1,6}|\d{1,3})|(?P<num>[IVX]{1,5}))\.(?=\s+\S)"
+)
+#: A valid Roman numeral (one to thirty-nine; I, V and X alone included).
+_ROMAN_RE: Final = re.compile(r"X{0,3}(?:IX|IV|V?I{0,3})")
+#: What follows a part numeral when the numeral is an initial of a name list or of an editor
+#: (``I. Newton, editor``, ``I. J. Smith``, ``V. Smith and ...``): another initial, or a word with
+#: a comma or ``and``/``&`` after it.
+_NAME_AFTER_INITIAL_RE: Final = re.compile(
+    r"[A-Z]\.|[A-Z][\w’'-]*(?:,\s+(?![\d(]|[Vv]ol\b|[Nn]o\b|pp?\.)|\s+(?:and|&)\s|\s+[A-Z]\.)"
+)
+
+
+def _part_numeral_end(text: str, i: int, hi: int) -> int | None:
+    """The full stop after a part number that ends the title, when the sentence that ends with
+    the ``.`` at ``i`` is followed by one (:data:`_PART_NUMERAL_AFTER_RE`); ``None`` otherwise.
+    The number belongs to the title (``title.part_numeral@1``): ``... Braided Lattices. I. The
+    Zeltic Journal 770``. A single I, V or X followed by what reads as a name (``I.
+    Newton, editor``) is an initial, not a part number."""
+    m = _PART_NUMERAL_AFTER_RE.match(text, i + 1, hi)
+    if m is None:
+        return None
+    num = m.group("num")
+    if num is not None and not (_ROMAN_RE.fullmatch(num) and num):
+        return None
+    rest = m.end() + len(text[m.end() : hi]) - len(text[m.end() : hi].lstrip())
+    if rest >= hi:
+        return None
+    if num is not None and _NAME_AFTER_INITIAL_RE.match(text, rest) is not None:
+        return None
+    nxt = _FIRST_DIGIT_RE.search(text, rest, hi)
+    if _COMMA_CAPITAL_RE.search(text, rest, nxt.start() if nxt is not None else hi) is not None:
+        # "Drizzle. II. Zoning and Splitting, J. Zelt., 175": a subtitle may
+        # follow the number before a comma; where the title ends is not settled here
+        return None
+    return m.end() - 1
+
+
+_FIRST_DIGIT_RE: Final = re.compile(r"\d")
+_COMMA_CAPITAL_RE: Final = re.compile(r",\s+[A-Z]")
 
 
 #: The part of a work after its main title, with its own subtitle (``. Part I: Discrete time
@@ -981,6 +1027,13 @@ def _boundaries(
         i = m.start()
         ch = text[i]
         if ch == "." and not _is_sentence_dot(text, i, lo, numeric=numeric):
+            if plain and _numeral_after_word(text, i, lo):
+                # "... Quorvan Engine I. National Board ...", "World War I. Journal":
+                # a Roman numeral after a word may end the title (a candidate only)
+                rest = skip_ws(i + 1)
+                if _WORD_START_RE.match(text, rest) is not None:
+                    found.setdefault(i, _Boundary(i, rest))
+                continue
             if plain and author_year and _initial_after_lower_word(text, i, lo):
                 # "... microbiome data in R. Briefings in Bioinformatics, 22(4)": a capital
                 # letter after a word in lower case may end the title (a candidate only)
@@ -992,6 +1045,17 @@ def _boundaries(
             continue
         if ch == "." and plain and _PART_AFTER_RE.match(text, i + 1) is not None:
             continue  # "Stochastic gradient descent ... type. Part I: Discrete time analysis"
+        if ch == "." and plain:
+            part_end = _part_numeral_end(text, i, hi)
+            if part_end is not None:
+                # "... Braided Lattices. I. The Zeltic Journal": the part number ends the
+                # title; the field starts after its full stop
+                rest = skip_ws(part_end + 1)
+                if _starts_field(
+                    text, rest, comma=mode == "comma" or (plain and author_year), plain=plain, numeric=numeric
+                ):
+                    found[part_end] = _Boundary(part_end, rest)
+                continue
 
         rest = skip_ws(i + 1)
         if ch == "?" and text.startswith(",", i + 1):
@@ -1043,8 +1107,9 @@ def _boundaries(
         # that describes the work ends the title
         for m in _AY_NOTE_BEFORE_RE.finditer(text, lo, hi):
             found.setdefault(m.start(), _Boundary(m.start(), m.end()))
-    if plain and author_year:
-        # a field never ends inside a bracket: "Gelenkstudie (Panel: 2. Welle 1986)"
+    if plain:
+        # a field never ends inside a bracket: "Gelenkstudie (Panel: 2. Welle 1986)",
+        # "Flussrecht im Alltag (2. Aufl.)"
         found = {k: b for k, b in found.items() if not _inside_bracket(text, lo, b.title_end)}
     out = sorted(found.values(), key=lambda b: (b.title_end, b.rest))
     # a later boundary must start after the previous one's rest
@@ -1054,6 +1119,58 @@ def _boundaries(
             continue
         clean.append(b)
     return clean
+
+
+#: A note on the work printed as its own part: a thesis or a report in round brackets (``(PhD
+#: thesis)``), an edition in brackets or alone (``(2nd ed.)``, ``3rd ed.``,
+#: ``Rev. ed.``).
+_EDITION_NOTE_RE: Final = re.compile(
+    r"\(?\s*(?:\d{1,3}(?:st|nd|rd|th)\.?|[Rr]ev(?:ised)?\.?|[Nn]ew|[Ee]nlarged)\s+(?:ed|edn|edition)\.?\s*\)?\.?"
+)
+
+
+def _work_note_segment(text: str, s: int, e: int) -> bool:
+    """Does ``text[s:e]`` open with a note on the work that never belongs to its title (an edition,
+    :data:`_EDITION_NOTE_RE`), or is it a round bracket that names a thesis or a report?"""
+    s, e = _strip_span(text, s, e)
+    if e <= s:
+        return False
+    m = _EDITION_NOTE_RE.match(text, s, e)
+    if m is not None and (
+        m.end() == e or (text[m.end() - 1] in ".)" and text[m.end() : m.end() + 1].isspace())
+    ):
+        return True  # "3rd ed.", "(2nd ed.)", "3rd ed. New York, NY: Guilford"
+    seg = text[s:e]
+    # a square bracket at the end of a reference may also be a translated title (APA); only a
+    # round one is read as a note here
+    return seg[:1] == "(" and seg[-1:] == ")" and _degree_or_report(text, s, e)
+
+
+def _numeral_after_word(text: str, i: int, lo: int) -> bool:
+    """Is the ``.`` at ``i`` after a single ``I``, ``V`` or ``X`` that follows a word of three
+    letters or more which is not a name's initial or a word in capitals (``Engine I.``,
+    ``War I.``, ``Type V.``), or after any single capital that follows a dash or a symbol
+    (``A - Z.``)? ``title.part_numeral@1``."""
+    if i - 2 < lo or not text[i - 1].isupper():
+        return False
+    if text[i - 2].isdigit():
+        # "... hexagonal Ni0.2Mo0.8N. Appl Catal": a capital glued to a digit is no initial
+        return True
+    if not text[i - 2].isspace():
+        return False
+    j = i - 2
+    while j > lo and text[j - 1].isspace():
+        j -= 1
+    k = j
+    while k > lo and (text[k - 1].isalpha() or text[k - 1] in "-’'"):
+        k -= 1
+    word = text[k:j]
+    if j - 1 > lo and text[j - 1] in "-–—&/+" and text[j - 2].isspace():
+        # "Zeltic - Norse, A - Z. Brenhaus.": a capital after a dash or a symbol is no initial
+        return True
+    if text[i - 1] not in "IVX":
+        return False
+    return len(word) >= 3 and word[:1].isalpha() and not word.isupper() and (k == lo or text[k - 1].isspace())
 
 
 def _initial_after_lower_word(text: str, i: int, lo: int) -> bool:
@@ -1144,10 +1261,19 @@ class _TitleResult:
     anchor_kind: str | None
 
 
-def _quoted_title(text: str, pos: int, g: StyleGrammar, *, numeric: bool = False) -> _TitleResult | None:
+#: A word that opens with digits and goes on with letters (``3Z-QV-2207``, ``3D``): after a
+#: closing quotation mark it continues the title, not a locator.
+_DIGIT_WORD_RE: Final = re.compile(r"\d+[A-Za-z][\w-]*\s+[a-z]")
+
+
+def _quoted_title(
+    text: str, pos: int, g: StyleGrammar, *, numeric: bool = False, plain: bool = False
+) -> _TitleResult | None:
     """A title between quotation marks at ``pos``. ``numeric``: a pasted reference read with a
     numbered grammar, where a closing mark followed by `` in `` and a capital ends the title
-    (``“Title” in Advances in ...``: Science; ``numeric.plain_quoted_in@1``)."""
+    (``“Title” in Advances in ...``: Science; ``numeric.plain_quoted_in@1``). ``plain``: a pasted
+    reference, where a word that opens with digits after the closing mark (``“Off-Lattice”
+    3Z-QV-2207 binding ...``) continues the title too (``title.quoted_lead@1``)."""
     opener = text[pos]
     closers = _OPEN_TO_CLOSE.get(opener)
     if closers is None:
@@ -1175,7 +1301,7 @@ def _quoted_title(text: str, pos: int, g: StyleGrammar, *, numeric: bool = False
             if nxt == ":" or (
                 nxt.isspace()
                 and text[i - 1] not in ",.?!"
-                and after[:1].islower()
+                and (after[:1].islower() or (plain and _DIGIT_WORD_RE.match(after) is not None))
                 and not (numeric and _IN_CAPITAL_RE.match(after) is not None)
             ):
                 # '"Hardly there": Orthodox daughters ...' and '“Losers” and “winners”: ...':
@@ -1215,7 +1341,7 @@ def _title(
         return _TitleResult(None, pos, (), None)
     numeric = plain is not None and g.family == "numeric"
     if text[pos] in _OPEN_TO_CLOSE:
-        quoted = _quoted_title(text, pos, g, numeric=numeric)
+        quoted = _quoted_title(text, pos, g, numeric=numeric, plain=plain is not None)
         if quoted is not None:
             return quoted
     author_year = plain is not None and g.family == "author-year"
@@ -1237,6 +1363,8 @@ def _title(
     seg_end = [b.title_end for b in bounds] + [limit]
     anchor: _Anchor | None = None
     date_only_guessed = False
+    imprint_guess = False
+    venue_comma_guess = False
     for k in range(1, m + 1):
         if plain is not None and _PAGE_NOTE_SEGMENT_RE.match(text, seg_start[k], seg_end[k]) is not None:
             # "Title (pp. 1–150). Bielefeld University.": the page note follows the title
@@ -1281,11 +1409,56 @@ def _title(
             # Symposium, ...": a meeting's name that opens with its year or its number, not a
             # volume or a date: the container, right after the title
             kind = ("within", 0, 0)
+        if (
+            kind is not None
+            and kind == ("cue", 0, -1)
+            and plain is not None
+            and k >= 2
+            and text[bounds[k - 2].title_end] in ".?!"
+            and (
+                _closing_part(text, seg_start[k - 1], seg_end[k - 1])
+                or _ONE_WORD_IMPRINT_RE.fullmatch(text, *_strip_span(text, seg_start[k - 1], seg_end[k - 1]))
+                is not None
+            )
+        ):
+            # "Title. Brenhaus Press. Available at: <link>", "Title. Zeltica: A Journal of
+            # General Phonology, 3(1). <link>": the part before the link is an imprint or
+            # a journal with its volume; the title ends before it (``title.closing_before_link@1``)
+            anchor = _Anchor(k - 1, "closing", 0, -1)
+            break
         if kind is not None:
             anchor = _Anchor(k, kind[0], kind[1], kind[2])
             break
     if closing_tail and anchor is None:
         anchor = _Anchor(m, "closing", 0, -1)
+    if plain is not None and anchor is None and m == 0 and not plain.final_stop_optional:
+        venue_tail = _venue_comma_tail(text, seg_start[m], limit)
+        if venue_tail is not None:
+            # "Title, Zeltica: a journal of general phonology.", "Title, Proceedings of the
+            # ... Symposium.": a last part after a comma that names a journal or proceedings
+            # and holds no locator is the container (``title.venue_after_comma@2``); only a
+            # grammar that prints a comma before the container settles that boundary, in any
+            # other the comma may as well be inside a title ("Rivers, Annals of a Wet Decade")
+            bounds = [*bounds, venue_tail]
+            venue_comma_guess = g.style not in _COMMA_BEFORE_CONTAINER_STYLES
+            m = len(bounds)
+            seg_start = [pos] + [b.rest for b in bounds]
+            seg_end = [b.title_end for b in bounds] + [limit]
+            anchor = _Anchor(m, "within", 0, 0)
+    if (
+        plain is not None
+        and anchor is None
+        and m >= 1
+        and text[bounds[m - 1].title_end] == "."
+        and _ONE_WORD_IMPRINT_RE.fullmatch(text, *_strip_span(text, seg_start[m], seg_end[m])) is not None
+        and len(text[seg_start[0] : seg_end[0]].split()) >= 2
+    ):
+        # "Title. Brenhaus.": a last sentence of one capitalised word with no digit is the
+        # publisher, not the end of the title (``title.one_word_imprint@1``); a comma and a
+        # capital before it may set off a series or a place ("Title, Series Name. Teubner."),
+        # and then where the title ends is a guess
+        anchor = _Anchor(m, "closing", 0, -1)
+        imprint_guess = _COMMA_CAPITAL_RE.search(text, seg_start[0], seg_end[m - 1]) is not None
     if plain is not None and anchor is None and m >= 1 and _closing_part(text, seg_start[m], seg_end[m]):
         # "Title. Hogarth, London.": the last part is an imprint, a school, a repository or a
         # journal with its volume; the title is a part before it, one reading when only one
@@ -1313,6 +1486,13 @@ def _title(
         lo_t = hi_t = max(0, min(a - 1, m))
         fallback = True
     choices = list(range(lo_t, hi_t + 1))
+    if plain is not None and len(choices) > 1:
+        note = next((k for k in range(1, m + 1) if _work_note_segment(text, seg_start[k], seg_end[k])), None)
+        if note is not None and note - 1 in choices:
+            # "Title (PhD thesis). University of Girona.", "Title (2nd ed.). Publisher, City.",
+            # "Title. 3rd ed. New York: Guilford.": a note on the work (a thesis, an edition) is
+            # never part of the title, which ends right before it (``title.work_note@1``)
+            choices = [note - 1]
     if numeric:
         semi = next((k for k in range(min(lo_t, m)) if text[bounds[k].title_end] == ";"), None)
         if semi is not None:
@@ -1351,6 +1531,9 @@ def _title(
             if not translated:
                 return _TitleResult(None, pos, (), None)
     if translated:
+        reasons.append("title_boundary_guessed")
+    elif imprint_guess or venue_comma_guess:
+        confidence = Confidence.MEDIUM
         reasons.append("title_boundary_guessed")
     elif date_only_guessed and len(spans) == 1:
         reasons.append("title_boundary_guessed")
@@ -2039,6 +2222,12 @@ _CLOSING_JOURNAL_RE: Final = re.compile(
 )
 
 
+#: A journal name of any words (a colon and words in lower case included: ``Zeltica: a journal
+#: of general phonology``) and then its volume only; read as a journal only when the name holds
+#: a word that names a serial (:data:`_VENUE_EVIDENCE_RE`).
+_CLOSING_NAMED_JOURNAL_RE: Final = re.compile(r"[A-Z][^\d.;()\[\]]{2,120}?,?\s+\d{1,4}(?:\s*\(\d{1,4}\))?:?")
+
+
 def _closing_part(text: str, s: int, e: int) -> bool:
     """Is ``text[s:e]``, the last part of a reference, a part no title ends with: an imprint, a
     school, an archive, a repository or a journal with its volume only (:class:`PlainText`)?"""
@@ -2046,6 +2235,11 @@ def _closing_part(text: str, s: int, e: int) -> bool:
     if e <= s:
         return False
     if _imprint_only(text, s, e):
+        return True
+    if (
+        _CLOSING_NAMED_JOURNAL_RE.fullmatch(text, s, e) is not None
+        and _VENUE_EVIDENCE_RE.search(text, s, e) is not None
+    ):
         return True
     return any(
         rx.fullmatch(text, s, e) is not None
@@ -2076,6 +2270,45 @@ _RUN_ON_RE: Final = re.compile(
 _CAPITALISED_LAST_PART_RE: Final = re.compile(r",\s+[A-Z][\w'’&.-]*(?:\s+[A-Z][\w'’&.-]*){0,3}\s*[.?!]?\s*$")
 
 
+#: Words that name a serial or a meeting's proceedings in a container (``Journal``,
+#: ``Proceedings``, ``Transactions``, ``Letters``, ``Annals``, ...), or two capitalised words joined by
+#: ``&`` (``Astronomy & Astrophysics``, ``Computers & Education``).
+_VENUE_EVIDENCE_RE: Final = re.compile(
+    r"\b(?:[Jj]ournal|Proceedings|Transactions|Letters|Annals|Bulletin|Acta|Quarterly|Magazine"
+    r"|Zeitschrift|Revue|Revista|Rivista|Archives|Advances\s+in|Frontiers\s+in|Progress\s+in)\b"
+    r"|[A-Z][\w'’-]+\s+&\s+[A-Z][\w'’-]+"
+)
+#: The last part of a reference after a comma: a capital, then up to twelve words with no digit,
+#: no further comma and no bracket, and only a full stop after it.
+_COMMA_LAST_PART_RE: Final = re.compile(r",\s+(?P<v>[A-Z][^\d,()\[\]]{2,160}?)\s*\.?\s*$")
+#: One capitalised word (``Brenhaus``, ``Springer-Verlag``, ``Brill``) with no digit.
+_ONE_WORD_IMPRINT_RE: Final = re.compile(r"[A-Z][a-zà-ÿ’'&-]{2,24}")
+
+
+#: Grammars whose references print a comma between the title and the container
+#: (``Title, Journal Name 5, 1-10``).
+_COMMA_BEFORE_CONTAINER_STYLES: Final = frozenset({"elsevier-harv"})
+
+
+def _venue_comma_tail(text: str, s: int, e: int) -> _Boundary | None:
+    """In the last part ``text[s:e]`` of a reference read as plain text: the boundary before a
+    container printed after a comma (``Title, Zeltica: a journal of general phonology.``),
+    when the part after the last comma names a journal or proceedings
+    (:data:`_VENUE_EVIDENCE_RE`), holds at most twelve words and no locator, and the text before
+    it holds three words or more."""
+    m = _COMMA_LAST_PART_RE.search(text, s, e)
+    if m is None:
+        return None
+    venue = m.group("v")
+    if len(venue.split()) > 12 or _VENUE_EVIDENCE_RE.search(venue) is None:
+        return None
+    if _CUE_RE.match(venue) is not None:
+        return None
+    if len(text[s : m.start()].split()) < 3:
+        return None
+    return _Boundary(m.start(), m.start("v"))
+
+
 def _runs_on(text: str, s: int, e: int) -> bool:
     """Does the title ``text[s:e]``, read to the end of an author-year reference, hold a sign
     that it ran on into the next field (:data:`_RUN_ON_RE`, a locator or a year)?"""
@@ -2089,7 +2322,7 @@ def _runs_on(text: str, s: int, e: int) -> bool:
 
 #: A comma or an opening bracket inside the last part of an author-year reference, then a
 #: capital (where an imprint may start).
-_TAIL_START_RE: Final = re.compile(r",\s+(?=[A-Z])|\s+\((?=[A-Z][^()]*\)[.\s]*$)")
+_TAIL_START_RE: Final = re.compile(r",\s+(?=[A-Z])|\s+\(\s?(?=[A-Z][^()]*\)[.\s]*$)")
 
 
 #: The end of a title with two or more capitalised words after a lower-case word.
@@ -2416,7 +2649,8 @@ def _guard_fields(
         tf is not None
         and tf.value
         and title.anchor_kind != "quoted"
-        and _ABBREVIATED_TAIL_RE.search(tf.value) is not None
+        and (_abbreviated_tail(tf.value) if plain else _ABBREVIATED_TAIL_RE.search(tf.value) is not None)
+        and not (plain and _part_numeral_tail(tf.value))
     ):
         # "On stochastic languages. J. Inf. Process" + "Cybern.": the title ends in a short
         # run of capitalised words after a full stop, which may as well be the start of an
@@ -2435,6 +2669,14 @@ def _guard_fields(
             lead = _DESCRIPTOR_LEAD_RE.match(f.value) if plain and title.anchor_kind == "quoted" else None
             settled = lead is not None and _ODD_CONTAINER_RE.search(f.value, lead.end()) is None
             lower((f.name,) if settled else (f.name, "title"), Confidence.LOW, "field_boundary_ambiguous")
+    if plain and tf is not None and tf.value and _EDITION_END_RE.search(tf.value) is not None:
+        # "Quorvan Field Manual, 10th e": the edition after a comma ran into the title
+        lower(("title",), Confidence.MEDIUM, "title_boundary_guessed")
+    for f in fields:
+        if plain and f.name in containers and f.value and _PART_LED_CONTAINER_RE.match(f.value) is not None:
+            # "Drizzle" + "I. One-site Fitting and Testing, J. Zelt": a container that
+            # opens with a part number holds the end of the title (``title.part_numeral@1``)
+            lower((f.name, "title"), Confidence.LOW, "field_boundary_ambiguous")
     has_volume = any(f.name == "volume" for f in fields)
     for f in fields:
         if f.name not in containers or not f.value or f.span is None:
@@ -2662,6 +2904,29 @@ _TRAILING_VOLUME_RE: Final = re.compile(r"(?:[^\W\d_]\s\d{1,3}(?:/\d+)?|^\d+\(\d
 #: The end of an unquoted title: a full stop, then one to three capitalised words, the last
 #: one short (``... languages. J. Inf. Process``, ``... sepsis. BJPsych``).
 _ABBREVIATED_TAIL_RE: Final = re.compile(r"[.?!]\s+(?:[A-Z][\w’'-]{0,9}\.?\s+){0,2}[A-Z][\w’'-]{0,9}$")
+#: An edition at the end of a title, after a comma (``Title, 10th e``, ``Title, 2nd ed.``).
+_EDITION_END_RE: Final = re.compile(r",\s*\d{1,3}(?:st|nd|rd|th)\.?\s+(?:e|ed|edn|edition)\.?$")
+#: A container that opens with a part number (``I. Journal``, ``Part II. Journal``).
+_PART_LED_CONTAINER_RE: Final = re.compile(r"(?:(?:Part|Pt\.)\s+(?:[IVXL]{1,6}|\d{1,3})|[IVX]{1,5})\.\s")
+#: The end of a title that is a part number after a full stop (``... Models. I``, ``... Lattices.
+#: Part II``).
+_PART_TAIL_RE: Final = re.compile(r"[.?!]\s+(?:(?:Part|Pt\.)\s+(?:[IVXL]{1,6}|\d{1,3})|(?P<num>[IVX]{1,5}))$")
+
+
+def _abbreviated_tail(title: str) -> bool:
+    """Does ``title`` end like the start of an abbreviated journal name (:data:`_ABBREVIATED_TAIL_RE`),
+    after a stop that is not that of an abbreviation in lower case (``Stems vs. Endings``)?"""
+    m = _ABBREVIATED_TAIL_RE.search(title)
+    if m is None:
+        return False
+    word = _prev_word(title, m.start(), 0).strip(".-")
+    return not (word[:1].islower() and word in _ABBREVIATIONS)
+
+
+def _part_numeral_tail(title: str) -> bool:
+    """Does ``title`` end with a part number after a full stop (:data:`_PART_TAIL_RE`)?"""
+    m = _PART_TAIL_RE.search(title)
+    return m is not None and (m.group("num") is None or _ROMAN_RE.fullmatch(m.group("num")) is not None)
 
 
 #: Styles that print a comma, not a full stop, after the author list (``A. B. Family, Title,``).

@@ -138,8 +138,9 @@ INPUTS_REQUEST_BODY: Final[dict[str, Any]] = {
                                     "type": "string",
                                     "minLength": 1,
                                     "description": "A reference list in any citation style (APA, MLA, IEEE, "
-                                    "Harvard, Vancouver, Chicago and others). A list read as Harvard "
-                                    "or Chicago author-date is checked in full, with or without a DOI. "
+                                    "Harvard, Vancouver, Chicago and others). A list read as Harvard, "
+                                    "Chicago author-date, MLA or Chicago notes-bibliography is "
+                                    "checked in full, with or without a DOI. "
                                     "A list read as any other style is checked by DOI only in this "
                                     "version. Stored as pasted-references.txt; refused when it is longer "
                                     "than the server's list limits.",

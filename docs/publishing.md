@@ -36,6 +36,6 @@ A paper in the [Journal of Open Source Software](https://joss.theoj.org/) (JOSS)
 3. Make a release and archive it on Zenodo, which gives the version its own DOI.
 4. Submit at <https://joss.theoj.org/papers/new>. The review happens in public on GitHub; answer the reviewers there.
 
-## 5. Visit counting (optional, static copies only)
+## 5. Visit counting
 
-The server's website counts nothing: a server build refuses a GoatCounter code. Its Usage page shows the GitHub and PyPI numbers read when the release image was built, with their date. Visit counting remains available for a static copy of the website on a host of your own (`scripts/build_site.py --goatcounter <code>`; see *Hosting the website*).
+A server build of the website contains no counting script (it refuses a GoatCounter code). It carries live parts instead: the Usage page's "Online use", the footer note and the privacy page's "Counting on this website" sit between `<!--citeproof:NAME-->` markers, around the text that is true when nothing is counted. The server, not the build, decides whether it counts: started with `citeproof serve --usage-dir DIR` (as `deploy/docker-run.sh` does), it keeps daily totals of visits and checks without cookies and without keeping any address, and fills those parts with its own numbers and the matching privacy text; without `--usage-dir` the pages keep the built text (`deploy/README.md`, "Usage counting"). The Usage page also shows the GitHub and PyPI numbers read when the release image was built, with their date. For a static copy of the website on a host of your own, visit counting remains available through GoatCounter (`scripts/build_site.py --goatcounter <code>`; see *Hosting the website*).

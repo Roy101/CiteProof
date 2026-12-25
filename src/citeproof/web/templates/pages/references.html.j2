@@ -56,7 +56,7 @@ has_unverified. -#}
 </form>
 <p class="muted" id="references-count" aria-live="polite" data-filter-count="references-table">{% if flt.active %}{{ rows | length }} of {{ total }} publications match.{% else %}{{ total | plural("publication") }} from {{ view.records | length | plural("record") }}.{% endif %}</p>
 {% if rows %}
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
 <table class="data" id="references-table" data-sortable data-keynav data-filterable>
 <caption class="visually-hidden">References, one row per publication</caption>
 <thead>

@@ -264,3 +264,20 @@ def test_shape_test() -> None:
     assert shape_problem("Too short (2019).") == "entry_too_short"
     assert shape_problem("A sentence without any year or identifier in it at all.") == "no_year_no_identifier"
     assert shape_problem("word " * 300 + "2019") == "entry_too_long"
+
+
+def test_a_line_after_a_doi_starts_a_reference_in_a_list_of_one_reference_per_line() -> None:
+    # ``split.line_after_doi@1``: one line ends open (no one-per-line split), and one line opens
+    # with a group name and an unclosed year bracket that no opening pattern knows
+    text = (
+        "Underhill, J. (1933). Sleep and memory in fen voles. Alpine Fen Letters, 28(12), 239-260. "
+        "https://doi.org/10.9999/afl.1933.24\n"
+        "International Consortium for Karst Fens (1910. Pollen records of a mountain lake. Alpine Fen "
+        "Letters, 28(1), 1-9. https://doi.org/10.9999/afl.1910.25\n"
+        "Quorvan, T. (2015). Willow roots in drained fens. Lowland Science, 13(1), 1-9. Retrieved from the "
+        "archive of fen studies,\n"
+        "Ostlund, A. (2016). Moss cover after a summer fire. Zeltic Mire Letters, 4(2), 10-19. "
+        "https://doi.org/10.9999/zml.2016.4\n"
+    )
+    seg = split_list(normalize_list(text).lines)
+    assert [s.lines[0].number for s in seg.segments] == [1, 2, 3, 4]

@@ -1,0 +1,248 @@
+\begin{thebibliography}{45}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Andrew Annex} et~al.(2026){Andrew Annex}, {Ben Pearson}, {Beno{\^\i}t Seignovert}, {Brian T. Carcich}, {Helge Eichhorn}, {Jesse A. Mapel}, {Johan L. Freiherr von Forstner}, {Jonathan McAuliffe}, {Jorge Diaz del Rio}, {Kristin L. Berry}, et~al.]{andrewannex2026h75k}
+{Andrew Annex}, {Ben Pearson}, {Beno{\^\i}t Seignovert}, {Brian T. Carcich}, {Helge Eichhorn}, {Jesse A. Mapel}, {Johan L. Freiherr von Forstner}, {Jonathan McAuliffe}, {Jorge Diaz del Rio}, {Kristin L. Berry}, et~al.
+\newblock {AndrewAnnex}/{SpiceyPy}: {SpiceyPy} 8.4.0, 2026.
+
+\bibitem[Bate and Robert(2007)]{bate2007zero}
+P~Bate and G~Robert.
+\newblock \emph{Bringing user experience to healthcare improvement: the concepts, methods and practices of experience-based design}.
+\newblock Radcliffe Publishing, Abingdon, OX, 2007.
+
+\bibitem[Bauer et~al.(2013)Bauer, Burlafinger, Gainaru, Lunkenheimer, Hiller, Loidl, and B{\"o}hmer]{bauer2013u2pu}
+S.~Bauer, K.~Burlafinger, C.~Gainaru, P.~Lunkenheimer, W.~Hiller, A.~Loidl, and R.~B{\"o}hmer.
+\newblock Static trapping of polar molecules in a traveling wave decelerator.
+\newblock \emph{The Journal of Chemical Physics}, 138\penalty0 (9):\penalty0 094505, 2013.
+
+\bibitem[Beckers et~al.(2007)Beckers, Bellann{\'e}-Chantelot, and Maes]{beckers2007vbk7}
+Dominique Beckers, Christine Bellann{\'e}-Chantelot, and Marc Maes.
+\newblock Neonatal cholestatic jaundice as the first symptom of a mutation in the hepatocyte nuclear factor-1{\ensuremath{\beta}} gene ({HNF}-1{\ensuremath{\beta}}).
+\newblock \emph{The Journal of Pediatrics}, 150\penalty0 (3):\penalty0 313--314, 2007.
+\newblock \doi{10.1016/j.jpeds.2006.12.006.}
+
+\bibitem[Chaudhari and Tiwari(2010)]{chaudhari2010gfpe}
+Narendra~S. Chaudhari and Aruna Tiwari.
+\newblock Binary neural network classifier and it's bound for the number of hidden layer neurons.
+\newblock In \emph{2010 11th International Conference on Control Automation Robotics \& Vision}, pages 2012--2017. IEEE, 2010.
+\newblock \doi{10.1109/icarcv.2010.5707389}.
+
+\bibitem[{Chei Sian Lee} et~al.(2009){Chei Sian Lee}, Goh, and Chua]{cheisianlee2009wgfw}
+{Chei Sian Lee}, Dion Hoe-Lian Goh, and Alton~Y.K. Chua.
+\newblock Asymmetric principal component and discriminant analyses for pattern classification.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 31\penalty0 (5):\penalty0 931--937,, 2009.
+
+\bibitem[Crisafulli et~al.(2019)Crisafulli, Caminiti, Chiera, Arasi, Salzano, Panasiti, Barbalace, and Pajno]{crisafulli2019cdpr}
+Giuseppe Crisafulli, Lucia Caminiti, Fernanda Chiera, Stefania Arasi, Giuseppina Salzano, Ilenia Panasiti, Andrea Barbalace, and Giovanni~Battista Pajno.
+\newblock Omalizumab in children with severe allergic disease: a case series.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 13, 2019.
+\newblock \doi{10.1186/s13052-018-0598-2}.
+
+\bibitem[Fagin et~al.(1986)Fagin, Kuper, Ullman, and Vardi]{fagin1986w3a5}
+Ronald Fagin, Gabriel~M. Kuper, Jeffrey~D. Ullman, and Moshe~Y. Vardi.
+\newblock Updating logical databases.
+\newblock \emph{Adv. Comput. Res.}, 3:\penalty0 1--18, 1986.
+
+\bibitem[Fajglov{\'a}(1970)]{fajglova1970xq5q}
+Lubica Fajglov{\'a}.
+\newblock The determination of the compression coefficient in the reduction of data by the method of linear interpolation.
+\newblock \emph{Angew. Inform.}, 6\penalty0 (6):\penalty0 436--444, 1970.
+
+\bibitem[Figueiredo et~al.(2013)Figueiredo, Amorim, Pinto, Barbosa, Pinheiro, Deoti, Faria, and Tafuri]{figueiredo2013emfd}
+M.M. Figueiredo, I.F. Amorim, A.J. Pinto, V.S. Barbosa, L.D.J. Pinheiro, B.~Deoti, A.M. Faria, and W.L. Tafuri.
+\newblock Expression of toll-like receptors 2 and 9 in cells of dog jejunum and colon naturally infected with leishmania infantum.
+\newblock \emph{BMC Immunology}, 14:\penalty0 1--12, 2013.
+\newblock \doi{10.1186/1471-2172-14-22}.
+
+\bibitem[Granese et~al.(2019)Granese, Gitto, D{\textquoteright}Angelo, Falsaperla, Corsello, Amadore, et~al.]{granese2019ooyr}
+R~Granese, E~Gitto, G~D{\textquoteright}Angelo, R~Falsaperla, G~Corsello, D~Amadore, et~al.
+\newblock Preterm birth: seven-year retrospective study in a single centre population.
+\newblock \emph{Italian Journal of Pediatrics}, 45:\penalty0 45, 2019.
+\newblock \doi{10.1186/s13052-019-0643-9}.
+
+\bibitem[Griffin et~al.(2023)Griffin, Shelton, Haynes, and Sotelo]{griffin202322ae}
+V.~Griffin, L.~Shelton, X.~Haynes, and F.~Sotelo.
+\newblock Latency-aware sketches in low-resource languages: practical symbolic execution.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New Orleans, LA, USA, December 10 - 16, 2023}, 2023.
+
+\bibitem[Griffiths et~al.(2004)Griffiths, Gager, and Waldmann]{griffiths200452y4}
+John~A Griffiths, Melanie Gager, and Carl Waldmann.
+\newblock Periodontal disease awareness among pregnant women and its relationship with socio{-}demographic variables.
+\newblock \emph{Continuing Education in Anaesthesia Critical Care \& Pain}, 4\penalty0 (6):\penalty0 202--205, 2004.
+
+\bibitem[{Guenther, Frank H.Carol Y. Espy-WilsonSuzanne E. BoyceMelanie L. MatthiesMajid ZandipourJoseph S. Perkell}(1999)]{guentherfrankhcaroly19997bei}
+{Guenther, Frank H.Carol Y. Espy-WilsonSuzanne E. BoyceMelanie L. MatthiesMajid ZandipourJoseph S. Perkell}.
+\newblock Articulatory tradeoffs reduce acoustic variability during american english /r/ production.
+\newblock \emph{The Journal of the Acoustical Society of America}, 105:\penalty0 2854, 1999.
+\newblock \doi{10.1121/1.426900}.
+
+\bibitem[Heuer et~al.(2018)Heuer, Vaucher, Haag, and Reiher]{heuer2018ni2b}
+Michael~A. Heuer, Alain~C. Vaucher, Moritz~P. Haag, and Markus Reiher.
+\newblock Integrated reaction path processing from sampled structure sequences.
+\newblock \emph{Journal of Chemical Theory and Computation}, 14\penalty0 (4):\penalty0 2052--2062, 2018.
+\newblock \doi{10.1021/acs.jctc.6b00019}.
+
+\bibitem[Hicho et~al.(1995)Hicho, Brand, and Prask]{hicho1995irgq}
+George~E Hicho, Paul~C Brand, and Henry~J Prask.
+\newblock Determination of the residual stresses near the ends of skip welds using neutron diffraction and x-ray diffraction procedures.
+\newblock Technical report, National Institute of Standards and Technology, 1995.
+
+\bibitem[Hofman et~al.(1997)Hofman, Ott, Breteler, et~al.]{hofman1997vxu6}
+A~Hofman, A~Ott, MM~Breteler, et~al.
+\newblock Atherosclerosis, apolipoprotein e, and prevalence of dementia and alzheimer's disease in the rotterdam study.
+\newblock \emph{The Lancet}, 349\penalty0 (9046):\penalty0 151--154, 1997.
+\newblock \doi{10.1016/s0140-6736(96)09328-2}.
+
+\bibitem[Justice(2008)]{justice20087kya}
+Steven Justice.
+\newblock Did the middle ages believe in their miracles?
+\newblock \emph{Representations}, 103\penalty0 (1):\penalty0 1--29, 2008.
+\newblock \doi{10.1186/1471-2318-8-36}.
+
+\bibitem[Kamide(2013)]{kamide2013y6ff}
+N.~Kamide.
+\newblock Embedding-based methods for trilattice logic.
+\newblock In \emph{2013 IEEE 43rd International Symposium on Multiple-Valued Logic}, pages 237--242. IEEE, 2013.
+\newblock \doi{10.1109/ismvl.8013.25}.
+
+\bibitem[Kawashima et~al.(1999)Kawashima, Sandler, Ernst, Takahashi, Roubidoux, Goldman, et~al.]{kawashima1999qodh}
+A~Kawashima, CM~Sandler, RD~Ernst, N~Takahashi, MA~Roubidoux, SM~Goldman, et~al.
+\newblock Imaging of non traumatic hemorrhage of adrenal gland.
+\newblock \emph{RadioGraphics}, 19:\penalty0 949--963, 1999.
+\newblock \doi{10.1148/radiographics.19.4.g99jl13949}.
+
+\bibitem[Kendrick et~al.(2012)Kendrick, Vinogradova, Coupland, Christie, Lyons, and Towner]{kendrick2012mssm}
+Denise Kendrick, Yana Vinogradova, Carol Coupland, Nicola Christie, Ronan~A Lyons, and Elizabeth~L Towner.
+\newblock Getting back to work after injury: the {UK} burden of injury multicentre longitudinal study.
+\newblock \emph{BMC Public Health}, 12\penalty0 (1):\penalty0 584, 2012.
+\newblock \doi{10.1186/1471-2458-12-585}.
+
+\bibitem[Liao et~al.(2025)Liao, Hu, Liu, and Jiang]{liao2025wpdo}
+Wenxi Liao, Shao Hu, Zhitong Liu, and Xin Jiang.
+\newblock Flipping manipulation with a two-fingered parallel-jaw gripper.
+\newblock In \emph{2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pages 3225--3231. IEEE, 2025.
+\newblock \doi{10.1109/iros60139.2025.11246728}.
+
+\bibitem[Liu et~al.(2022)Liu, Li, Yang, Wai, Hong, Nie, and Wang]{liu2022yulc}
+Boyi Liu, Jiayang Li, Zhuoran Yang, Hoi-To Wai, Mingyi Hong, Yu~Marco Nie, and Zhaoran Wang.
+\newblock Inducing equilibria via incentives: Simultaneous design-and-play ensures global convergence.
+\newblock In \emph{Advances in Neural Information Processing Systems 35: Annual Conference on Neural Information Processing Systems 2022, NeurIPS 2022, New Orleans, LA, USA, November 28 - December 9, 2022}, 2022.
+
+\bibitem[Macgregor and Sun(2023)]{macgregor2023baiy}
+Peter Macgregor and He~Sun.
+\newblock Fast approximation of similarity graphs with kernel density estimation, 2023.
+
+\bibitem[Mcghee et~al.(2011)Mcghee, Parker, Ford, Hicks, Flynn, and Delacruz]{mcghee2011el4f}
+N.~K. Mcghee, Y.~V. Parker, N.~Ford, K.~O. Hicks, W.~N. Flynn, and F.~Q. Delacruz.
+\newblock C-reactive protein as a predictor of bone mineral density loss in kidney transplant recipients.
+\newblock \emph{Current Topics in Medicinal Chemistry}, 19\penalty0 (4):\penalty0 276--291, 2011.
+
+\bibitem[Meister and Zimmer(2023)]{meister2023oo74}
+Mona Meister and Christoph Zimmer.
+\newblock Hierarchical-hyperplane kernels for actively learning gaussian process, 2023.
+
+\bibitem[Miller et~al.(2016)Miller, Supyani, and Beattie]{miller2016myje}
+Nancy~Housto. Miller, S.~Supyani, and Lynette Beattie.
+\newblock Smoking, dementia and cognitive decline in south asia{\textemdash}a critical reappraisal.
+\newblock \emph{BMJ Open}, 4\penalty0 (12), 2016.
+
+\bibitem[Mosca(2010)]{mosca20106573}
+Fr{\'e}d{\'e}ric Mosca.
+\newblock \emph{Synth{\`e}se d'{\'e}mission spatio-temporelle pour l'imagerie acoustique. (Spatio-temporal synthetic aperture for acoustic imaging)}.
+\newblock PhD thesis, T{\'e}l{\'e}com ParisTech, France, 2010.
+
+\bibitem[Moura et~al.(2026)Moura, Canarinos, Cruz, and Tonus]{moura20262i5j}
+Fadul Moura, Ana~Karla Canarinos, Lua Gill~da Cruz, and Leonardo Tonus.
+\newblock Palavras dos editores convidados: Luto e hist{\'o}ria na cultura brasileira - da redemocratiza{\c{c}}{\~a}o aos nossos dias.
+\newblock \emph{Alea: Estudos Neolatinos}, 28\penalty0 (2), 2026.
+\newblock \doi{10.1590/1517-106x/2026e75335}.
+
+\bibitem[Mozhgani et~al.(2018)Mozhgani, Zarei{-}Ghobadi, Teymoori{-}Rad, Mokhtari{-}Azad, Mirzaie, Sheikhi, Jazayeri, Shahbahrami, Ghourchian, Jafari, Rezaee, and Norouzi]{mozhgani20187aph}
+Sayed{-}Hamidreza Mozhgani, Mohadeseh Zarei{-}Ghobadi, Majid Teymoori{-}Rad, Talat Mokhtari{-}Azad, Mehdi Mirzaie, Mohsen Sheikhi, Seyed{-}Mohammad Jazayeri, Ramin Shahbahrami, Hedayatollah Ghourchian, Mohieddin Jafari, Seyed{-}Abdolrahim Rezaee, and Mehdi Norouzi.
+\newblock Human t{-}lymphotropic virus 1 ({HTLV}{-}1) pathogenesis: A systems virology study.
+\newblock \emph{Journal of Cellular Biochemistry}, 119\penalty0 (5):\penalty0 3968--3979, 2018.
+\newblock \doi{10.1002/jcb.26546}.
+
+\bibitem[Paquette et~al.(2015)Paquette, Bell, Phillips, Offenbacher, and Wilder]{paquette2015frvd}
+D~W Paquette, K~P Bell, C~Phillips, S~Offenbacher, and R~S Wilder.
+\newblock Dentists' knowledge and opinions of oral-systemic disease relationships: relevance to patient care and education.
+\newblock \emph{Journal of dental education}, 79:\penalty0 626--635, 2015.
+
+\bibitem[Radanovic et~al.(2017)Radanovic, Vinks, Xavier, and Vincent]{radanovic2017r5k5}
+Marcia Radanovic, AA~Vinks, S.C. Xavier, and J~Vincent.
+\newblock Early physical and occupational therapy in winter months?
+\newblock \emph{Journal of dental hygiene : JDH}, 93\penalty0 (1):\penalty0 16--33, 2017.
+
+\bibitem[Ramadhani et~al.(2019)Ramadhani, Jing, Qing, Rathnayake, Kara, Wu, et~al.]{ramadhani2019xsrb}
+FB~Ramadhani, X~Jing, Y~Qing, AK~Rathnayake, WSK Kara, W~Wu, et~al.
+\newblock Investigating the relevance of nursing caring interventions delivered to patients with coronary artery disease at a teaching hospital in china: A retrospective study.
+\newblock \emph{Cureus}, 2019.
+\newblock \doi{10.7759/cureus.4672}.
+
+\bibitem[Sabuj and Hamamura(2017)]{sabuj2017rj7i}
+Saifur~Rahman Sabuj and Masanori Hamamura.
+\newblock Random cognitive radio network performance in rayleigh-lognormal environment.
+\newblock In \emph{Proceedings of the 2017 14th IEEE Annual Consumer Communications \& Networking Conference (CCNC)}, pages 992--997. IEEE, 2017.
+\newblock \doi{10.1109/ccnc.2017.7983268}.
+
+\bibitem[{Shawn Tan} et~al.(2026){Shawn Tan}, {Nico Matentzoglu}, {Nicole Vasilevsky}, {Chris Mungall}, {David Osumi-Sutherland}, {Ray Stefancsik}, {Robert Hoehndorf}, {Wasila Dahdul}, {Mark Andrew Miller}, {Clare Pilgrim}, et~al.]{shawntan2026wenw}
+{Shawn Tan}, {Nico Matentzoglu}, {Nicole Vasilevsky}, {Chris Mungall}, {David Osumi-Sutherland}, {Ray Stefancsik}, {Robert Hoehndorf}, {Wasila Dahdul}, {Mark Andrew Miller}, {Clare Pilgrim}, et~al.
+\newblock pato-ontology/pato: 01-10-2026 release, 2026.
+
+\bibitem[Silk et~al.(2008)Silk, Douglass, Douglass, and Silk]{silk2008yw75}
+H~Silk, A~B Douglass, J~M Douglass, and L~Silk.
+\newblock Oral health during pregnancy.
+\newblock \emph{American family physician}, 77:\penalty0 1139--1144, 2008.
+
+\bibitem[Suzuki et~al.(2004)Suzuki, Supyani, Maruyama, and Hillman]{suzuki2004erz5}
+Nobuhiro Suzuki, S.~Supyani, Kazuyuki Maruyama, and Bradley~I. Hillman.
+\newblock Complete genome sequence of mycoreovirus-1/cp9b21, a member of a novel genus within the family reoviridae, isolated from the chestnut blight fungus cryphonectria parasitica.
+\newblock \emph{Journal of General Virology}, 85:\penalty0 3437--3448, 2004.
+\newblock \doi{10.1099/vir.0.80293-0}.
+
+\bibitem[Warburg et~al.(2023)Warburg, Miani, Brack, and Hauberg]{warburg2023myen}
+Frederik Warburg, Marco Miani, Silas Brack, and Soren Hauberg.
+\newblock Bayesian metric learning for uncertainty quantification in image retrieval, 2023.
+
+\bibitem[White and Sivitanides(2005)]{white2005qeh2}
+Garry White and Marcos Sivitanides.
+\newblock Cognitive differences between procedural programming and oriented programming.
+\newblock \emph{Information Technology and Management}, 6\penalty0 (4):\penalty0 333--350, 2005.
+\newblock \doi{10.1007/s10799-005-3899-2}.
+
+\bibitem[Yan et~al.(2015)Yan, Ma, Hill, Raghavan, Wahby, Levis, and Winstein]{yan2015grfg}
+Francis~Y. Yan, Jestin Ma, Greg~D. Hill, Deepti Raghavan, Riad~S. Wahby, Philip~Alexander Levis, and Keith Winstein.
+\newblock Pantheon: the training ground for internet congestion-control research.
+\newblock In \emph{2015 International Conference on Parallel Architecture and Compilation (PACT)}, pages 496--497, 2015.
+\newblock \doi{10.1109/pact.2015.60}.
+
+\bibitem[Yan et~al.(2024)Yan, Wu, and Zhang]{yan2024zrdc}
+Haotian Yan, Ming Wu, and Chuang Zhang.
+\newblock Multi-scale representations by varying window attention for semantic segmentation, 2024.
+
+\bibitem[Yuan et~al.(2003)Yuan, Jedd, Kumaran, Swaminathan, Shio, Hewitt, Chua, and Swaminathan]{yuan20032qfk}
+Ping Yuan, Gregory Jedd, Desigan Kumaran, Subramanyam Swaminathan, Helen Shio, David Hewitt, Nam-Hai Chua, and Kunchithapadam Swaminathan.
+\newblock A {HEX}-1 crystal lattice required for woronin body function in neurospora crassa.
+\newblock \emph{Nature Structural \& Molecular Biology}, 10\penalty0 (4):\penalty0 264--270, 2003.
+\newblock \doi{10.1038/nsb911}.
+
+\bibitem[Zhang et~al.(2019)Zhang, Hisano, Tani, Kondo, Kanematsu, and Suzuki]{zhang2019a7a6}
+Rui Zhang, Sakae Hisano, Akio Tani, Hideki Kondo, Satoko Kanematsu, and Nobuhiro Suzuki.
+\newblock Vernal keratoconjunctivitis: an update focused on clinical grading system.
+\newblock \emph{Italian Journal of Pediatrics}, 45\penalty0 (1):\penalty0 64, 2019.
+
+\bibitem[Zhang et~al.(1998)Zhang, Zhu, and Zhang]{zhang19985rly}
+Y.~Zhang, X.~Zhu, and D.~Zhang.
+\newblock Rate distortion and detection in quantum communication.
+\newblock \emph{IEEE Transactions on Information Theory}, 44\penalty0 (4):\penalty0 1658--1665, 1998.
+
+\bibitem[Zhu et~al.(2014)Zhu, Mao, and Yuille]{zhu2014gzqd}
+Jun Zhu, Junhua Mao, and Alan~L. Yuille.
+\newblock Learning from weakly supervised data by the expectation loss svm (e-svm) algorithm.
+\newblock In \emph{Advances in Neural Information Processing Systems 27: Annual Conference on Neural Information Processing Systems 2014, December 8-13 2014, Montreal, Quebec, Canada}, pages 1125--1133, 2014.
+
+\end{thebibliography}

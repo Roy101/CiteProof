@@ -785,7 +785,7 @@ def _rules_page(
     crumbs: tuple[NavItem, ...] = ()
     if project_id is not None and project_name is not None:
         crumbs = (
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(project_name, _project_href(project_id)),
             NavItem("Rules", f"/rules?project={quote(project_id, safe='')}"),
         )
@@ -1116,7 +1116,7 @@ def _suppressions_page(
         title=f"Suppressions and baseline of {info.name}",
         current="/",
         breadcrumbs=(
-            NavItem("Projects", "/"),
+            NavItem("Checks", "/"),
             NavItem(info.name, _project_href(project_id)),
             NavItem("Suppressions and baseline", f"{_project_href(project_id)}/suppressions"),
         ),

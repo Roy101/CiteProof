@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from citeproof.core.verdict.policy import VERSION_DOI_RULE
-from citeproof.model.enums import Confidence, DiffBasis, ReadTier
+from citeproof.model.enums import Confidence, DiffBasis, DiffOp, ReadTier
 from citeproof.model.fields import Uncertainty
 from citeproof.model.manifest import Report
 from citeproof.model.matching import TraceStep
@@ -148,11 +148,12 @@ def test_an_identifier_only_reference_is_never_changed(report: Report) -> None:
     assert not [c for c in rx.plan_changes(weak, forced) if c.applied]
 
 
-def test_a_doi_of_another_work_is_replaced_only_on_a_full_match(report: Report) -> None:
+def test_a_doi_of_another_work_is_never_replaced_even_on_a_full_match(report: Report) -> None:
+    # the reference may combine two works, so the matching work's DOI is only reported
     record, v = entry(report, 2)
     assert v is not None
     (c,) = [c for c in rx.plan_changes(record, v) if c.field == "doi"]
-    assert c.applied and c.review
+    assert not c.applied and c.after
     for field, level in (("authors", "first_family"), ("venue", "diff"), ("pages", "diff")):
         weaker = _with_level(v, field, level)
         (w,) = [c for c in rx.plan_changes(record, weaker) if c.field == "doi"]
@@ -177,3 +178,26 @@ def test_a_low_confidence_anchor_field_anchors_nothing(report: Report) -> None:
         }
     )
     assert rx._anchor(low, v) is None
+
+
+def _volume_unread(report: Report, after: str) -> tuple[BibRecord, VerificationResult]:
+    record, v = _pages(report)
+    fields = {k: f for k, f in record.fields.items() if k not in ("volume", "number")}
+    diff = v.field_differences[0].model_copy(
+        update={"field": "volume", "op": DiffOp.ADD, "before": None, "after": after}
+    )
+    return record.model_copy(update={"fields": fields}), v.model_copy(update={"field_differences": (diff,)})
+
+
+def test_a_volume_printed_but_not_read_is_not_suggested_as_missing(report: Report) -> None:
+    record, v = _pages(report)
+    printed = record.fields["volume"].value
+    assert printed and printed in (record.entry_text or "")
+    record, v = _volume_unread(report, str(printed))
+    assert rx.plan_changes(record, v) == ()
+
+
+def test_a_volume_not_printed_is_still_suggested_positive_control(report: Report) -> None:
+    record, v = _volume_unread(report, "987")
+    (c,) = rx.plan_changes(record, v)
+    assert c.field == "volume" and c.after == "987"

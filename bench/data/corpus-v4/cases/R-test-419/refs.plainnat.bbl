@@ -1,0 +1,198 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbott et~al.(2012)Abbott, Austerweil, and Griffiths]{abbott2012rf7d}
+Joshua~T. Abbott, Joseph~L. Austerweil, and Thomas~L. Griffiths.
+\newblock Human memory search as a random walk in a semantic network.
+\newblock In \emph{Advances in Neural Information Processing Systems 25: 26th Annual Conference on Neural Information Processing Systems 2012. Proceedings of a meeting held December 3-6, 2012, Lake Tahoe, Nevada, United States}, pages 3050--3058, 2012.
+
+\bibitem[Bilokopytov(2019)]{bilokopytov2019tvzz}
+Eugene Bilokopytov.
+\newblock Which multiplication operators are surjective isometries?, 2019.
+
+\bibitem[Bol{\'o}n-Canedo et~al.(2015)Bol{\'o}n-Canedo, S{\'a}nchez-Maro{\~n}o, and Alonso-Betanzos]{boloncanedo201577v3}
+Ver{\'o}nica Bol{\'o}n-Canedo, Noelia S{\'a}nchez-Maro{\~n}o, and Amparo Alonso-Betanzos.
+\newblock \emph{Feature Selection for High-Dimensional Data}.
+\newblock Springer International Publishing, 2015.
+\newblock ISBN 9783319218571.
+\newblock \doi{10.1007/978-3-319-21858-8}.
+
+\bibitem[Bolton(2005)]{bolton2005gjd6}
+Charles~F. Bolton.
+\newblock Neuromuscular manifestations of critical illness.
+\newblock \emph{Muscle \& Nerve}, 32\penalty0 (2):\penalty0 140--163, 2005.
+\newblock \doi{10.1002/mus.20304}.
+
+\bibitem[Catalanotto et~al.(2004)]{catalanotto20047pdw}
+C~Catalanotto et~al.
+\newblock Redundancy of the two dicer genes in transgene-induced posttranscriptional gene silencing in neurospora crassa.
+\newblock \emph{Molecular and Cellular Biology}, 24:\penalty0 2536--2545, 2004.
+\newblock \doi{10.1128/mcb.24.6.2536-2545.2004}.
+
+\bibitem[Cvetkovi{\'c} et~al.(2012)Cvetkovi{\'c}, Kalu{\v{z}}a, Lu{\v{s}}trek, and Gams]{cvetkovic2012n3dw}
+Bo{\v{z}}idara Cvetkovi{\'c}, Bo{\v{s}}tjan Kalu{\v{z}}a, Mitja Lu{\v{s}}trek, and Matja{\v{z}} Gams.
+\newblock Multi-classifier adaptive training: Specialising an activity recognition classifier using semi-supervised learning.
+\newblock In \emph{Lecture Notes in Computer Science}, pages 193--207. Springer Berlin Heidelberg, 2012.
+\newblock ISBN 9783642348976.
+\newblock \doi{10.1007/978-3-642-34898-3_13}.
+
+\bibitem[Dockall(2014)]{dockall20142zx2}
+John Dockall.
+\newblock \emph{Chipped Stone Technology at {NAN} Ruin, Grant County New Mexico}.
+\newblock PhD thesis, figshare, 2014.
+
+\bibitem[Fabiano et~al.(2012)Fabiano, Constantin, and {Della Sala}]{fabiano2012m62b}
+E.~Fabiano, Lucian~A. Constantin, and F.~{Della Sala}.
+\newblock Testing the broad applicability of the {PBEint} {GGA} functional and its one{-}parameter hybrid form.
+\newblock \emph{International Journal of Quantum Chemistry}, 113\penalty0 (5):\penalty0 673--682, 2012.
+\newblock \doi{10.1002/qua.24042}.
+
+\bibitem[Gao et~al.(2024)Gao, Garsole, Agarwal, and Liu]{gao2024mglp}
+Jerry Gao, Prerna Garsole, Radhika Agarwal, and Shengqiang Liu.
+\newblock {AI} test modeling and analysis for intelligent chatbot mobile app - a case study on wysa.
+\newblock In \emph{2024 IEEE International Conference on Artificial Intelligence Testing (AITest)}, pages 132--141. IEEE, 2024.
+\newblock \doi{10.1109/aitest62860.2024.00024}.
+
+\bibitem[Graham(2015)]{graham201572x3}
+Reid~J. Graham.
+\newblock \emph{Breathing New Life into Old Records: Analysis of the Muhlbach and Stelzer sites on the Northern Plains}.
+\newblock PhD thesis, University of Alberta Library, 2015.
+
+\bibitem[Gregorio et~al.(2012)Gregorio, Tomlinson, and Gerolim]{gregorio2012apu7}
+G~Gregorio, M~Tomlinson, and J~Gerolim.
+\newblock Setting priorities for mental health research in brazil.
+\newblock \emph{Revista Brasileira de Psiquiatria}, 34\penalty0 (4):\penalty0 434--439, 2012.
+\newblock \doi{10.1016/j.rbp.2012.05.006}.
+
+\bibitem[Hartmann(2001)]{hartmann20015j6m}
+Erich Hartmann.
+\newblock Parametric g n blending of curves and surfaces.
+\newblock \emph{The Visual Computer}, 17\penalty0 (1):\penalty0 1--13, 2001.
+\newblock \doi{10.1007/pl00013398}.
+
+\bibitem[Hattori and Okamoto(2016)]{hattori2016u4my}
+Kiminori Hattori and Hiroaki Okamoto.
+\newblock Chiral surface modes in three-dimensional topological insulators.
+\newblock \emph{Journal of the Physical Society of Japan}, 85\penalty0 (5):\penalty0 053707, 2016.
+\newblock \doi{10.7566/jpsj.85.058707}.
+
+\bibitem[{Health Quality Ontario}(2013)]{healthqualityontario2013niqs}
+{Health Quality Ontario}.
+\newblock Specialized nursing practice for chronic disease management in the primary care setting: an evidence-based analysis.
+\newblock \emph{Ontario health technology assessment series}, 13\penalty0 (10):\penalty0 1--66, 2013.
+
+\bibitem[Holden et~al.(2014)Holden, Fair, Kennedy, Vallejo, and Jaramillo]{holden201425l3}
+T.~Holden, D.~Fair, C.~O. Kennedy, R.~Z. Vallejo, and L.~Jaramillo.
+\newblock Probabilistic summaries in heterogeneous networks: fast symbolic execution.
+\newblock \emph{Computer Networks}, 57\penalty0 (9):\penalty0 3163--3169, 2014.
+\newblock \doi{10.1016/j.comnet.2014.09.084}.
+
+\bibitem[{Hughes, Geoffrey} et~al.(2022){Hughes, Geoffrey}, {Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}, and CASILE]{hughesgeoffrey20224efz}
+{Hughes, Geoffrey}, {Samovar, Larry A.Richard E. PorterEdwin R. McDaniel}, and Anne CASILE.
+\newblock Grammatical approaches to language processing: A comprehensive grammar.
+\newblock \emph{Educar em Revista}, 42\penalty0 (7), 2022.
+\newblock \doi{10.1590/1984-0411.82926}.
+
+\bibitem[Kellezi et~al.(2015)Kellezi, Beckett, Earthy, Barnes, Sleney, Clarkson, Regel, Jones, and Kendrick]{kellezi2015xph5}
+Blerina Kellezi, Kate Beckett, Sarah Earthy, Jo~Barnes, Jude Sleney, Julie Clarkson, Stephen Regel, Trevor Jones, and Denise Kendrick.
+\newblock Understanding and meeting information needs following unintentional injury: Comparing the accounts of patients, carers and service providers.
+\newblock \emph{Injury}, 46\penalty0 (4):\penalty0 564--571, 2015.
+\newblock \doi{10.1016/j.injury.2014.01.035}.
+
+\bibitem[Khrennikov et~al.(2016)Khrennikov, Oleschko, and {Correa L{\'o}pez}]{khrennikov2016jtsr}
+Andrei Khrennikov, Klaudia Oleschko, and Mar{\'\i}a {Correa L{\'o}pez}.
+\newblock Modeling fluid{\textquoteright}s dynamics with master equations in ultrametric spaces representing the treelike structure of capillary networks.
+\newblock \emph{Entropy}, \penalty0 (7):\penalty0 249, 2016.
+\newblock \doi{10.3390/e18070249}.
+
+\bibitem[Lee and Nakao(2013)]{lee2013dw7w}
+HyunYong Lee and Akihiro Nakao.
+\newblock User-assisted in-network caching in information-centric networking.
+\newblock \emph{Computer Networks}, 57\penalty0 (16):\penalty0 3142--3153, 2013.
+\newblock \doi{10.1016/j.comnet.2013.07.008}.
+
+\bibitem[Li et~al.(2023)Li, Yuan, Wang, Zhu, Li, Liu, and Zhang]{li2023coyc}
+Wentong Li, Yuqian Yuan, Song Wang, Jianke Zhu, Jianshu Li, Jian Liu, and Lei Zhang.
+\newblock Point2mask: Point-supervised panoptic segmentation via optimal transport, 2023.
+
+\bibitem[Liu et~al.(2025)Liu, Hamid, Xie, Lee, Du, and Finn]{liu2025zxgj}
+Yuejiang Liu, Jubayer~Ibn Hamid, Annie Xie, Yoonho Lee, Max Du, and Chelsea Finn.
+\newblock Bidirectional decoding: Improving action chunking via guided test-time sampling.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025}, 2025.
+
+\bibitem[Malhotra et~al.(2024)Malhotra, Saini, Malhotra, and Popli]{malhotra2024nnqk}
+Vikas Malhotra, Gurpreet~Singh Saini, Sumit Malhotra, and Renu Popli.
+\newblock Design of a robot system for improved stress classification using time{\textendash}frequency domain feature extraction based on electrocardiogram.
+\newblock \emph{Paladyn}, 15\penalty0 (1):\penalty0 20240003, 2024.
+\newblock \doi{10.1515/pjbr-2024-0002}.
+
+\bibitem[Merchant et~al.(2018)Merchant, Sutherland, Liu, Pitiphat, and Dasanayake]{merchant2018tbq7}
+Anwar~T Merchant, Melanie~W Sutherland, Jihong Liu, Waranuch Pitiphat, and Ananda Dasanayake.
+\newblock Regulation of {iNOS} on immune cells and its role in diseases.
+\newblock \emph{International Journal of Epidemiology}, 47\penalty0 (5):\penalty0 1670--1678, 2018.
+
+\bibitem[Michie et~al.(2014)Michie, Atkins, and West]{michie2014nog3}
+S~Michie, L~Atkins, and R~West.
+\newblock \emph{The Behaviour Change Wheel: A Guide to Designing Interventions}.
+\newblock Silverback Publishing, London, 2014.
+
+\bibitem[Palombini and Tiloca(2024)]{palombini2024rmaw}
+F.~Palombini and M.~Tiloca.
+\newblock Key provisioning for group communication using authentication and authorization for constrained environments ({ACE}).
+\newblock Technical report, RFC Editor, 2024.
+
+\bibitem[Provata(2026)]{provata2026m7yh}
+D.~Provata.
+\newblock Politique culturelle et enseignement extrascolaire du {FLE} en gr{\`e}ce pendant l{\textquoteright}entre-deux-guerres.
+\newblock \emph{Documents pour l'histoire du fran{\c{c}}ais langue {\'e}trang{\`e}re ou seconde}, 2026.
+\newblock \doi{10.4000/17b6h}.
+
+\bibitem[Radford et~al.(2018)Radford, Sutton, and Sach]{radford2018hyci}
+K~Radford, CJ~Sutton, and T~Sach.
+\newblock Early, specialist vocational rehabilitation to facilitate return to work after traumatic brain injury: the {FRESH} feasibility {RCT}.
+\newblock \emph{Health Technology Assessment}, 22:\penalty0 1--156, 2018.
+\newblock \doi{10.3310/hta22330}.
+
+\bibitem[Rafajlowicz(1984)]{rafajlowicz1984cnqw}
+Ewaryst Rafajlowicz.
+\newblock Optimization of measurements for state estimation in parabolic distributed systems.
+\newblock \emph{Kybernetika}, 20\penalty0 (5):\penalty0 413--422, 1984.
+
+\bibitem[Robinson and Herbster(2021)]{robinson2021cluw}
+James Robinson and Mark Herbster.
+\newblock Improved regret bounds for tracking experts with memory.
+\newblock In \emph{Advances in Neural Information Processing Systems 34: Annual Conference on Neural Information Processing Systems 2021, NeurIPS 2021, December 6-14, 2021, virtual}, pages 7625--7636, 2021.
+
+\bibitem[Sembok et~al.(2011)Sembok, Bakar, and Ahmad]{sembok2011qq7u}
+Tengku Mohd~T. Sembok, Zainab~Abu Bakar, and Fatimah Ahmad.
+\newblock Experiments in malay information retrieval.
+\newblock In \emph{Proceedings of the 2011 International Conference on Electrical Engineering and Informatics}, pages 1--5. IEEE, 2011.
+\newblock \doi{10.1109/iceei.2011.6021578}.
+
+\bibitem[Snipen and Ussery(2012)]{snipen2012c57s}
+Lars Snipen and David~W Ussery.
+\newblock A pan-tree for 347 e. <i>coli</i> genomes, 2012.
+
+\bibitem[Tsuruoka et~al.()Tsuruoka, Yamaguchi, Kato, Yoshikawa, and Shinogi]{tsuruokanddgzk}
+S.~Tsuruoka, T.~Yamaguchi, K.~Kato, T.~Yoshikawa, and T.~Shinogi.
+\newblock A camera control based on fuzzy behavior recognition of lecturer for distance lecture.
+\newblock In \emph{10th IEEE International Conference on Fuzzy Systems. (Cat. No.01CH37297)}, volume~3, pages 940--943. IEEE.
+\newblock \doi{10.1109/fuzz.2001.1009511}.
+
+\bibitem[W{\"a}tzel et~al.(2027)W{\"a}tzel, Pavlyukh, Sch{\"a}ffer, and Berakdar]{watzel2027mmt5}
+J.~W{\"a}tzel, Y.~Pavlyukh, A.~Sch{\"a}ffer, and J.~Berakdar.
+\newblock Optical vortex driven charge current loop and optomagnetism in fullerenes.
+\newblock \emph{Carbon}, 99:\penalty0 439--443, 2027.
+\newblock \doi{10.1016/j.carbon.2015.12.028}.
+
+\bibitem[Wiese et~al.(2018)Wiese, Husemann, and {Le Doussal}]{wiese2018c5ze}
+Kay~J{\"o}rg Wiese, Christoph Husemann, and Pierre {Le Doussal}.
+\newblock Field theory of disordered elastic interfaces at 3-loop order: The {\ensuremath{\beta}}-function.
+\newblock \emph{Nuclear Physics B}, 932:\penalty0 540--588, 2018.
+\newblock \doi{10.1515/9783110891690}.
+
+\end{thebibliography}

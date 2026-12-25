@@ -118,6 +118,13 @@ from citeproof.core.normalize.identifiers import (
 )
 from citeproof.core.normalize.pages import PAGE_RANGE_MAX, is_implausible, parse_pages
 from citeproof.core.normalize.venues import VenueIndex
+from citeproof.core.verdict.crosscheck import (
+    authors_near_in_order,
+    name_near,
+    names_disjoint,
+    record_names_irregular,
+    short_name,
+)
 from citeproof.model.enums import (
     Confidence,
     IdentifierType,
@@ -157,6 +164,7 @@ __all__ = [
     "ID_OWNERS",
     "READING_REASONS",
     "SIGNAL_CATALOGUE",
+    "TEXT_ELSEWHERE_RULE",
     "TITLE_MARKUP_RULE",
     "EntryIdentifier",
     "IdentifierCheck",
@@ -178,6 +186,7 @@ __all__ = [
     "search_no_candidate_signal",
     "search_reachable_providers",
     "strong_groups",
+    "text_elsewhere_unconfirmed",
     "title_markup_residue",
 ]
 
@@ -819,6 +828,8 @@ def resolves_elsewhere_signals(inp: SignalInputs) -> tuple[Signal, ...]:
         cid = a.result.candidate_id
         if _queried_value(inp.candidates.get(cid)) in confirmed:
             continue
+        if text_elsewhere_unconfirmed(inp, a.result) is not None:
+            continue
         cand = inp.view_of(cid)
         best = title_similarity(entry, cand)
         fields = ["title"]
@@ -847,6 +858,43 @@ def resolves_elsewhere_signals(inp: SignalInputs) -> tuple[Signal, ...]:
             )
         )
     return tuple(out)
+
+
+TEXT_ELSEWHERE_RULE: Final = "verdict.text_elsewhere_form@1"
+
+
+def text_elsewhere_unconfirmed(inp: SignalInputs, m: MatchResult) -> str | None:
+    """``verdict.text_elsewhere_form@1``: why the record of a plain-text reference's own
+    identifier, whose title differs from the printed one, is not shown to be another work, or
+    ``None`` when it is.
+
+    The title alone does not show it: a reference may print an English translation of a title
+    the registry holds in the original language, or the original of a translated one. Row 3
+    needs the authors to be other people too, and for plain text that is the test the hybrid
+    and mismatch checks apply (:func:`~citeproof.core.verdict.crosscheck.name_near`), not an
+    exact family match: when, with the year not far from the printed one, at least half of the
+    printed author names (of the shorter list) are forms of record names, short family names
+    (``Lee``) not counted (a one-letter slip, a
+    part of a compound name, another romanisation), the identifier is not charged with naming
+    another work, and nothing is written either."""
+    if not _text_reference(inp):
+        return None
+    entry = inp.entry
+    cand = inp.view_of(m.candidate_id)
+    gap = year_gap(entry, cand)
+    if gap is not None and gap > inp.matching.year_tolerance and _high(entry.year_confidence):
+        return None
+    mine = [p for p in entry.authors if not p.is_others]
+    people = [p for p in cand.authors if not p.is_others]
+    if not mine or not people:
+        return None
+    # a short family name (``Lee``, ``Li``) is a form of too many others to count
+    near = sum(1 for x in mine if not short_name(x) and any(name_near(x, y) for y in people))
+    # one near name among many is chance (a long list shares a name part with another
+    # paper's list); the cited work under another title keeps most of its names
+    if near * 2 >= min(len(mine), len(people)) and near >= 1:
+        return "most printed author names are forms of record names"
+    return None
 
 
 def title_markup_residue(title: str) -> str | None:
@@ -1050,6 +1098,71 @@ def _authors_side(entry: WorkView, cand: WorkView) -> bool:
     return not entry.authors_truncated and not cand.authors_truncated and len(fa) == len(fb)
 
 
+def _text_reference(inp: SignalInputs) -> bool:
+    return inp.record.source_format is RecordSourceFormat.TEXT_REFERENCE
+
+
+def _text_names_differ(inp: SignalInputs, view: WorkView) -> bool:
+    """``hybrid.text_names@1``: for a reference read from plain text, a record's authors are
+    another work's authors only when no printed name is a form of one of theirs (a part of a
+    compound name, a given name in the family slot, a one-letter slip) and the record's names
+    are names (no affiliation, digits or wrongly decoded characters)."""
+    return record_names_irregular(view.authors) is None and names_disjoint(inp.entry.authors, view.authors)
+
+
+def _one_work_explains(inp: SignalInputs, states: Mapping[str, Mapping[str, str | None]]) -> bool:
+    """``hybrid.one_work@2``: one record explains a plain-text reference, so no second work is
+    needed to explain it:
+
+    * the record agrees with the reference on its title and its authors and nothing of year,
+      venue and pages disagrees: the reference describes that work, whatever its identifier
+      names (a wrong DOI, ``id.resolves_to_other_work``);
+    * the record agrees on the title and on the identifier and nothing of year, venue and pages
+      disagrees: that is one work whose author list was printed or deposited differently, at
+      most an author difference, never two works.
+
+    * the record agrees with the reference on the identifier, on every printed author (in
+      order) and on the year, the volume and the first page, whatever its title
+      (``hybrid.one_work_retitled@1``): the cited work under another title (the original-language
+      title of a translated article, a retitled reprint), so a work sharing only the printed
+      title is no second source of the reference.
+
+    Author lists that differ only in form (another romanisation, short family names) are not
+    counted as different in the first place (``hybrid.text_names@1``)."""
+    if not _text_reference(inp):
+        return False
+    for cid, st in states.items():
+        if st["I"] == "agree" and _same_work_retitled(inp.entry, inp.view_of(cid)):
+            return True
+        if st["T"] != "agree" or st["V"] == "disagree":
+            continue
+        if st["A"] == "agree" or st["I"] == "agree":
+            return True
+    return False
+
+
+_LEADING_ZEROS_RE: Final = re.compile(r"(?<![0-9])0+(?=[0-9])")
+
+
+def _number_key(text: str | None) -> str:
+    return _LEADING_ZEROS_RE.sub("", re.sub(r"[^0-9a-z]", "", (text or "").casefold()))
+
+
+def _same_work_retitled(entry: WorkView, cand: WorkView) -> bool:
+    """``hybrid.one_work_retitled@1``: every printed author is near a record author in the
+    record's order, and the year, the volume and the first page are printed and equal the
+    record's."""
+    if not entry.authors or not cand.authors or not authors_near_in_order(entry.authors, cand.authors):
+        return False
+    if not set(entry.years) & set(cand.years):
+        return False
+    if not entry.volume or not cand.volume or _number_key(entry.volume) != _number_key(cand.volume):
+        return False
+    mine = entry.pages.segments[0].first if entry.pages is not None and entry.pages.segments else None
+    theirs = cand.pages.segments[0].first if cand.pages is not None and cand.pages.segments else None
+    return bool(mine) and bool(theirs) and _number_key(mine) == _number_key(theirs)
+
+
 def _h1(inp: SignalInputs) -> Signal | None:
     usable = {g for g, conf in _group_confidences(inp).items() if conf is not None and _high(conf)}
     lower = inp.matching.lower
@@ -1061,6 +1174,10 @@ def _h1(inp: SignalInputs) -> Signal | None:
         states[cid] = {g: _group_state(a.result, g, inp.entry, view) for g in _GROUP_ORDER}
         if states[cid]["A"] == "agree" and not _authors_side(inp.entry, view):
             states[cid]["A"] = None
+        if states[cid]["A"] == "disagree" and _text_reference(inp) and not _text_names_differ(inp, view):
+            states[cid]["A"] = None
+    if _one_work_explains(inp, states):
+        return None
     for i, ax in enumerate(assessments):
         for ay in assessments[i + 1 :]:
             x, y = ax.result, ay.result
@@ -1108,17 +1225,47 @@ def _h1(inp: SignalInputs) -> Signal | None:
     return None
 
 
-def _second_side(m: MatchResult, entry: WorkView, cand: WorkView) -> bool:
-    """Does the venue, the pages or an identifier of the reference agree with ``cand``?"""
+def _locators_disagree(entry: WorkView, cand: WorkView, cfg: MatchingConfig) -> bool:
+    """The year (beyond the tolerance), the volume or the first page is printed, held by the
+    record and different."""
+    gap = year_gap(entry, cand)
+    if gap is not None and gap > cfg.year_tolerance:
+        return True
+    if entry.volume and cand.volume and _number_key(entry.volume) != _number_key(cand.volume):
+        return True
+    mine = entry.pages.segments[0].first if entry.pages is not None and entry.pages.segments else None
+    theirs = cand.pages.segments[0].first if cand.pages is not None and cand.pages.segments else None
+    return bool(mine) and bool(theirs) and _number_key(mine) != _number_key(theirs)
+
+
+def _text_second_side(inp: SignalInputs, m: MatchResult, entry: WorkView, cand: WorkView) -> bool:
+    """``hybrid.text_second_side@2``: the identifier agrees with ``cand``; or none of the year,
+    the volume and the first page disagrees and either the pages agree or the venue and the
+    year both do."""
     if _identifier_state(entry, cand) == "agree":
         return True
-    return any(c.field in ("venue", "pages") and c.level in AGREE_LEVELS for c in m.comparisons)
+    if _locators_disagree(entry, cand, inp.matching):
+        return False
+    if any(c.field == "pages" and c.level in AGREE_LEVELS for c in m.comparisons):
+        return True
+    gap = year_gap(entry, cand)
+    venue = any(c.field == "venue" and c.level in AGREE_LEVELS for c in m.comparisons)
+    return venue and gap is not None and gap <= inp.matching.year_tolerance
 
 
 def _h2(inp: SignalInputs) -> Signal | None:
     entry = inp.entry
     if not entry.title_keys or not _high(entry.title_confidence):
         return None
+    if _text_reference(inp):
+        states = {
+            a.result.candidate_id: {
+                g: _group_state(a.result, g, entry, inp.view_of(a.result.candidate_id)) for g in _GROUP_ORDER
+            }
+            for a in inp.resolution.assessments
+        }
+        if _one_work_explains(inp, states):
+            return None
     if len(non_stopword_tokens(entry.title_keys[0])) < HYBRID_MIN_TITLE_TOKENS:
         return None
     if (
@@ -1150,12 +1297,16 @@ def _h2(inp: SignalInputs) -> Signal | None:
             # ``hybrid.script@1``: the names are written in different scripts (Latin against
             # Chinese, Japanese, Korean or Cyrillic): not comparable, so not disjoint
             continue
-        if inp.record.source_format is RecordSourceFormat.TEXT_REFERENCE and not _second_side(
-            a.result, entry, cand
-        ):
-            # ``hybrid.text_second_side@1``: a reference read from plain text that shares only
+        if _text_reference(inp) and not _text_names_differ(inp, cand):
+            # ``hybrid.text_names@1``: a printed name is a form of a record name, or the record's
+            # names are not names: the lists are not shown to be disjoint
+            continue
+        if _text_reference(inp) and not _text_second_side(inp, a.result, entry, cand):
+            # ``hybrid.text_second_side@2``: a reference read from plain text that shares only
             # its title with a record by other authors is most often a work no registry holds
-            # (a small journal, a report): another detail must agree with the record too
+            # (a small journal, a report) or another item of the same serial under a recurring
+            # title (an introduction, a reply, an annual report): more than the venue must agree
+            # with the record, and none of its year, volume and pages may disagree
             continue
         return Signal(
             code="hybrid.authors_disjoint_on_exact_title",

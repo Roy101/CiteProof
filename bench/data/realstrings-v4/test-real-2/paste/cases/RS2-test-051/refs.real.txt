@@ -1,0 +1,21 @@
+Beuk, F., A.J. Malter, J. Spanjol, and J. Cocco. 2014. Financial incentives and salesperson time orientation in new product launch: A longitudinal study. Journal of Product Innovation Management 31 (4): 647–663.
+Blozis, S.A., M. McTernan, J. Harring, and Q. Zheng. 2020. Two-part mixed-effects location scale models. Behavior Research Methods 52: 1836–1847.
+Blozis, S.A., R. Villarreal, S. Thota, and N. Imparato. 2019. Using a two-part mixed-effects model for understanding daily, individual-level media behavior. Journal of Marketing Analytics 7 (4): 234–250.
+Brooks, S.P., and G.O. Roberts. 1998. Assessing convergence of Markov Chain Monte Carlo algorithms. Statistics and Computing 8: 319–335.
+Carlin, B.P., and T.A. Louis. 2000. Bayes and empirical Bayes methods for data analysis, 2nd ed. London: Chapman & Hall.
+Croes, E., and J. Bartels. 2021. Young adults’ motivations for following social influencers and their relationship to identification and buying behavior. Computers in Human Behavior 124: 106910.
+Hedeker, D., R.J. Mermelstein, and H. Demirtas. 2008. An application of a mixed-effects location scale model for analysis of Ecological Momentary Assessment (EMA) Data. Biometrics 64 (2): 627–634.
+Hedeker, D., and R. Nordgren. 2013. MIXREGLS: A Program for mixed-effects location scale analysis. Journal of Statistical Software 52 (12): 1–38.
+Jennrich, R.I., and M.D. Schluchter. 1986. Unbalanced repeated measures models with structural covariance matrices. Biometrics 42: 805–820.
+Katakam, B.S., R. Bhukya, R.S. Bellamkonda, and N. Samala. 2021. Longitudinal analysis versus cross-sectional analysis in assessing the factors influencing shoppers’ impulse purchase behavior—Do the store ambience and salesperson interactions really matter? Journal of Retailing and Consumer Services 61: 102586.
+Kumar, V., J.B. Choi, and M. Greene. 2017. Synergistic effects of social media and traditional marketing on brand sales: Capturing the time-varying effects. Journal of the Academy of Marketing Science 45 (2): 268–288.
+Lee, S.-Y., and X.-Y. Song. 2004. Evaluation of the Bayesian and maximum likelihood approaches in analyzing structural equation models with small sample sizes. Multivariate Behavioral Research 39 (4): 653–686.
+Laird, N.M., and J.H. Ware. 1982. Random-effects models for longitudinal data. Biometrics 38 (4): 963–974.
+Li, B., H.F. Lingsma, E.W. Steyerberg, et al. 2011. Logistic random effects regression models: A comparison of statistical packages for binary and ordinal outcomes. BMC Medical Research Methodology 11: 77.
+Lin, X., R.J. Mermelstein, and D.A. Hedeker. 2018. 3-Level Bayesian mixed effects location scale model with an application to ecological momentary assessment data. Statistics in Medicine 37 (13): 2108–2119.
+Olsen, M.K., and J.L. Schafer. 2001. A two-part random effects model for semicontinuous longitudinal data. Journal of the American Statistical Association 96 (454): 730–745.
+Payan, J.M., C. Obadia, J. Reardon, and I. Vida. 2010. Survival and dissolution of exporter relationships with importers: A longitudinal analysis. Industrial Marketing Management 39 (7): 1198–1206.
+Rindfleisch, A., A.J. Malter, S. Ganesan, and C. Moorman. 2008. Cross-sectional versus longitudinal survey research: Concepts, findings, and guidelines. Journal of Marketing Research 45 (3): 261–279.
+Smid, S.C., D. McNeish, M. Miočević, and R. van de Schoot. 2020. Bayesian versus frequentist estimation for structural equation models in small sample contexts: A systematic review. Structural Equation Modeling: A Multidisciplinary Journal 27 (1): 131–161.
+Taipale, S., T. Oinas, and J. Karhinen. 2021. Heterogeneity of traditional and digital media use among older adults: A six-country comparison. Technology in Society 66: 101642.
+Xing, D., Y. Huang, H. Chen, Y. Zhu, G.A. Dagne, and J. Baldwin. 2017. Bayesian inference for two-part mixed-effects model using skew distributions, with application to longitudinal semicontinuous alcohol data. Statistical Methods in Medical Research 26 (4): 1838–1853.

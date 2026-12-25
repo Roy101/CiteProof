@@ -1,0 +1,14 @@
+Burr C, Taddeo M, Floridi L (2020) The ethics of digital well-being: a thematic review. Sci Eng Ethics.
+Atstāja L, Rūtītis D, Deruma S, Aksjoņenko E (2021) Cyber security risks and challenges in remote work under the Covid-19 pandemic. European proceedings of social and behavioural sciences vol 121. https://doi.org/10.15405/epsbs.2021.12.04.2
+Geist M (2015) Law, privacy and surveillance in canada in the post-Snowden era. University of Ottawa Press.
+Orzechowski M, Schochow M, Steger F (2021) Balancing public health and civil liberties in times of pandemic. J Public Health Pol. https://doi.org/10.1057/s41271-020-00261-y
+Mohd Noorulfakhri Yaacob S, Idris M (2023) Managing cybersecurity risks in emerging technologies. Int J Bus Technopreneursh 13(3):253–270.
+Wang B, Liu Y, Qian J, Parker SK (2021) Achieving effective remote working during the COVID-19 pandemic: a work design perspective. Appl Psychol 70(1):16–59. https://doi.org/10.1111/apps.12290
+Bolisani E, Scarso E, Ipsen C, Kirchner K, Hansen JP (2020) Working from home during COVID-19 pandemic: lessons learned and issues. Management & Marketing. Challenges Knowl Soc 15(s1):458–476. https://doi.org/10.2478/mmcks-2020-0027
+Messenger JC, Gschwind L (2016) Three generations of telework: new ICTs and the (R)evolution from home office to virtual office. New Technol Work Employ 31(3):195–208. https://doi.org/10.1111/ntwe.12073
+Allen TD, Golden TD, Shockley KM (2015) How effective is telecommuting? Assessing the status of our scientific findings. Psychol Sci Public Interest 16(2):40–68. https://doi.org/10.1177/1529100615593273
+Haider M, Anwar AI (2022) The prevalence of telework under Covid-19 in canada. Information Technology & People.
+Amorosa K, Yankson B (2023) Human error—A critical contributing factor to the rise in data breaches: a case study of higher education. Holistica 14(1):110–132. https://doi.org/10.2478/hjbpa-2023-0007
+Olanrewaju KK (2025) Business data breaches-impact on brand reputation and employee integrity: a case study of desjardins in canada. Texila Int J Acad Res.
+Cavoukian A (2010) Privacy by design: the definitive workshop. A foreword by Ann Cavoukian, Ph.D. Identity in the Information Society. 3(2):247–251.
+Ball K (2010) Workplace surveillance: an overview. Labor Hist 51(1):87–106.
