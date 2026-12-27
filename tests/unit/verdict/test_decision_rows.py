@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 
 from citeproof.config.models import MatchingConfig, VerdictConfig
-from citeproof.core.matching.comparators import WorkView
+from citeproof.core.matching.comparators import FamilyKeys, WorkView
 from citeproof.core.normalize.titles import TitleSource, normalize_title
 from citeproof.core.verdict.policy import POLICY_RULE, _cannot_link
 from citeproof.model import (
@@ -238,7 +238,7 @@ def _cl_view(title: str, year: int, families: tuple[str, ...], kind: WorkKind) -
         work_kind=kind,
         title_keys=(key,),
         years=(year,),
-        author_families=tuple((f,) for f in families),
+        author_families=tuple(FamilyKeys((f,)) for f in families),
     )
 
 

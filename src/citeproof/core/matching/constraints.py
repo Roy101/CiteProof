@@ -38,6 +38,7 @@ from citeproof.config.models import MatchingConfig
 from citeproof.core.matching.comparators import (
     WorkView,
     compare_pages,
+    families_may_agree,
     family_overlap,
     names_comparable_views,
     title_similarity,
@@ -500,7 +501,10 @@ def resolves_to_other_work(entry: WorkView, cand: WorkView, cfg: MatchingConfig)
     )
     gap = year_gap(entry, cand)
     year_usable = gap is not None and _high(entry.year_confidence)
-    no_overlap = authors_usable and family_overlap(entry.author_families, cand.author_families) == 0
+    no_overlap = (
+        authors_usable
+        and family_overlap(entry.author_families, cand.author_families, families_may_agree) == 0
+    )
     year_far = year_usable and gap is not None and gap > cfg.year_tolerance
     return no_overlap or year_far
 

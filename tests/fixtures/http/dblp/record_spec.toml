@@ -57,6 +57,16 @@ expect = "found"
 note = "Publication search whose hit has an author with the homonym suffix 0009; only the first surname is sent."
 
 [[case]]
+name = "search_found_proceedings"
+kind = "search_found_proceedings"
+call = "search"
+title = "Attention Is All You Need"
+title_confidence = "high"
+author_surnames = ["Vaswani"]
+expect = "found"
+note = "Publication search for a NeurIPS paper without a DOI: the proceedings record conf/nips/VaswaniSPUJGKP17 and the CoRR record of its arXiv preprint, two DBLP keys."
+
+[[case]]
 name = "search_not_found"
 kind = "search_not_found"
 call = "search"

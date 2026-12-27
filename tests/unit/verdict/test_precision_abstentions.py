@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from citeproof.core.matching.comparators import families_compatible
+from citeproof.core.matching.comparators import FamilyKeys, families_compatible
 from citeproof.core.matching.constraints import locators_conflict, title_contained, title_numbers_differ
 from citeproof.core.matching.resolver import AGREEMENT_RULE, VERSION_TIE_RULE, may_stop_search
 from citeproof.core.verdict.policy import (
@@ -166,8 +166,8 @@ def test_title_containment_needs_four_tokens() -> None:
 
 def test_corporate_name_followed_by_garbled_acronym_is_compatible() -> None:
     body = "deutsche gesellschaft fur psychiatrie und psychotherapie"
-    assert families_compatible((body,), (body + " punesdd",))
-    assert not families_compatible(("smith",), ("smithson",))
+    assert families_compatible(FamilyKeys((body,)), FamilyKeys((body + " punesdd",)))
+    assert not families_compatible(FamilyKeys(("smith",)), FamilyKeys(("smithson",)))
 
 
 # -- verdict.identifier_record@1 ---------------------------------------------------------------

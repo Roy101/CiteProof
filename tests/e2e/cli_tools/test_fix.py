@@ -58,7 +58,7 @@ def test_default_prints_the_diff_and_writes_no_file(autofix: tuple[Path, str, by
     assert diff.startswith(b"# citeproof unified diff\n# citeproof: ")
     assert b"\n# command: fix\n" in diff
     assert "6 correction(s) written into 1 corrected copy." in stderr
-    assert "14 suggested correction(s) wait for a decision" in stderr
+    assert "16 suggested correction(s) wait for a decision" in stderr
     assert "add --write" in stderr
 
 

@@ -33,9 +33,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Final
 
-from citeproof.core.matching.comparators import families_compatible
+from citeproof.core.matching.comparators import FamilyKeys, families_compatible, person_family_keys
 from citeproof.core.normalize.identifiers import clean_doi
-from citeproof.core.normalize.names import family_key, name_keys, parse_name_list
+from citeproof.core.normalize.names import family_key, parse_name_list
 from citeproof.core.normalize.pages import parse_pages
 from citeproof.model.correction import FieldDiff
 from citeproof.model.duplicates import ConsolidatedField
@@ -158,10 +158,10 @@ def _source(record: BibRecord) -> str:
     return f"entry:{_display(record)}"
 
 
-def _families(persons: Sequence[Person]) -> list[tuple[str, ...]]:
-    return [
-        tuple(sorted({k.family for k in name_keys(p).all if k.family})) for p in persons if not p.is_others
-    ]
+def _families(persons: Sequence[Person]) -> list[FamilyKeys]:
+    """The family keys of each person, as the matching comparators build them: a given name
+    read in swapped order never makes two persons one author (:func:`families_compatible`)."""
+    return [person_family_keys(p) for p in persons if not p.is_others]
 
 
 def _longer_author_list(canonical: BibRecord, others: Sequence[BibRecord]) -> BibRecord | None:

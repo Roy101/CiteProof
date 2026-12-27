@@ -15,8 +15,12 @@ licence. The files are read in place and never written: the scenario runs as a d
 
 - Built with `.venv/bin/python -m tests.golden.full_check.scenario record`.
 - The registry answers are the unmodified live responses recorded in
-  `tests/golden/extract_pdf_tex/snapshot.cpsnap` (19 exchanges, all status 200), served to
-  the run through a strict `ReplayTransport`; nothing is contacted live.
+  `tests/golden/extract_pdf_tex/snapshot.cpsnap` (18 exchanges, all status 200), served to
+  the run through a strict `ReplayTransport`; nothing is contacted live. The run sends its
+  requests as the version that made that recording (DBLP's request names it:
+  `app=CiteProof_0.1`).
+- Rebuilt on 2026-12-26 after the `extract_pdf_tex` snapshot gained its two DBLP searches
+  (see its `NOTE.md`).
 - The `plain.bst` rendering was produced by the local bibtex (TeX Live 2026, BibTeX 0.99e)
   in the bubblewrap sandbox and recorded with its engine identity and with the `plain.bst`
   file itself (output `style.bst`), so the replay needs neither TeX nor bwrap and gives the

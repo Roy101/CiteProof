@@ -1,0 +1,37 @@
+{
+"result":{
+"query":"Attention* Is All* You* Need* Vaswani*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"12.17"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"0"
+},
+"hits":{
+"@total":"2",
+"@computed":"2",
+"@sent":"2",
+"@first":"0",
+"hit":[{
+"@score":"6",
+"@id":"4748402",
+"info":{"authors":{"author":[{"@pid":"26/9012","text":"Ashish Vaswani"},{"@pid":"80/4668","text":"Noam Shazeer"},{"@pid":"202/2051","text":"Niki Parmar"},{"@pid":"87/4805","text":"Jakob Uszkoreit"},{"@pid":"184/3736","text":"Llion Jones"},{"@pid":"202/2262","text":"Aidan N. Gomez"},{"@pid":"39/1762","text":"Lukasz Kaiser"},{"@pid":"184/3747","text":"Illia Polosukhin"}]},"title":"Attention is All you Need.","venue":"NIPS","pages":"5998-6008","year":"2017","type":"Conference and Workshop Papers","access":"open","key":"conf/nips/VaswaniSPUJGKP17","ee":"https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html","url":"https://dblp.org/rec/conf/nips/VaswaniSPUJGKP17"},
+"url":"URL#4748402"
+},
+{
+"@score":"6",
+"@id":"4805861",
+"info":{"authors":{"author":[{"@pid":"26/9012","text":"Ashish Vaswani"},{"@pid":"80/4668","text":"Noam Shazeer"},{"@pid":"202/2051","text":"Niki Parmar"},{"@pid":"87/4805","text":"Jakob Uszkoreit"},{"@pid":"184/3736","text":"Llion Jones"},{"@pid":"202/2262","text":"Aidan N. Gomez"},{"@pid":"39/1762","text":"Lukasz Kaiser"},{"@pid":"184/3747","text":"Illia Polosukhin"}]},"title":"Attention Is All You Need.","venue":"CoRR","volume":"abs/1706.03762","year":"2017","type":"Informal and Other Publications","access":"open","key":"journals/corr/VaswaniSPUJGKP17","doi":"10.48550/ARXIV.1706.03762","ee":"https://doi.org/10.48550/arXiv.1706.03762","url":"https://dblp.org/rec/journals/corr/VaswaniSPUJGKP17"},
+"url":"URL#4805861"
+}
+]
+}
+}
+}

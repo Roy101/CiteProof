@@ -73,7 +73,7 @@ EXPECTED_VERDICTS: dict[str, str] = {
     "lecun2015nopages": "VERIFIED_WITH_CORRECTIONS",
     "silver2016pages": "VERIFIED_WITH_CORRECTIONS",
     "hochreiter1997nodoi": "VERIFIED_WITH_CORRECTIONS",
-    "vaswani2017short": "UNVERIFIED",
+    "vaswani2017short": "METADATA_MISMATCH",
     "lecun2015science": "METADATA_MISMATCH",
     "deeplearning2015wrongdoi": "ID_POINTS_ELSEWHERE",
     "conflict2015": "IDENTIFIER_CONFLICT",

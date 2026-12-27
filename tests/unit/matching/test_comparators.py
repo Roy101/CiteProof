@@ -10,6 +10,7 @@ from citeproof.config.models import MatchingConfig
 from citeproof.core.matching.comparators import (
     COMPARATOR_IDS,
     FIELD_ORDER,
+    FamilyKeys,
     WorkView,
     compare_all,
     compare_authors,
@@ -22,11 +23,11 @@ from citeproof.core.matching.comparators import (
     family_overlap,
     first_author_similarity,
     identifier_key,
+    person_family_keys,
     record_view,
     unsplit_name_view,
     view_identifiers,
 )
-from citeproof.core.normalize.names import name_keys
 from citeproof.core.normalize.pages import parse_pages
 from citeproof.core.normalize.titles import TitleSource, normalize_title
 from citeproof.core.normalize.venues import normalize_venue
@@ -42,7 +43,7 @@ def tview(title: str, years: tuple[int, ...] = ()) -> WorkView:
 
 def aview(names: str, *, truncated: bool = False) -> WorkView:
     ps = tuple(p for p in persons(names) if not p.is_others)
-    fams = tuple(tuple(sorted({k.family for k in name_keys(p).all if k.family})) for p in ps)
+    fams = tuple(person_family_keys(p) for p in ps)
     return WorkView(
         work_kind=WorkKind.OTHER,
         authors=ps,
@@ -180,8 +181,12 @@ def test_author_missing_and_overlap_is_greedy() -> None:
 def test_first_author_similarity_with_a_first_author_without_family_keys() -> None:
     # A registry record can list a first author whose name yields no family key (for example a
     # given name only); the comparison must not fail on the empty key set.
-    empty_first = WorkView(work_kind=WorkKind.JOURNAL_ARTICLE, author_families=((), ("jonas",)))
-    named = WorkView(work_kind=WorkKind.JOURNAL_ARTICLE, author_families=(("smithe",), ("jonas",)))
+    empty_first = WorkView(
+        work_kind=WorkKind.JOURNAL_ARTICLE, author_families=(FamilyKeys(), FamilyKeys(("jonas",)))
+    )
+    named = WorkView(
+        work_kind=WorkKind.JOURNAL_ARTICLE, author_families=(FamilyKeys(("smithe",)), FamilyKeys(("jonas",)))
+    )
     assert first_author_similarity(named, empty_first) == 0.0
     assert first_author_similarity(empty_first, named) is None
     assert first_author_similarity(empty_first, empty_first) is None
@@ -388,7 +393,7 @@ def test_entry_view_never_parses_unexpanded_raw_authors() -> None:
     # A record that was never normalized: the raw braced list is expanded, not read as a literal.
     raw = read_bib(b"@article{k, author = {Vaswani, Ashish and\n   Shazeer, Noam}, title={T}}\n").records[0]
     view = entry_view(raw, WorkKind.JOURNAL_ARTICLE)
-    assert view.author_families == (("vaswani",), ("shazeer",))
+    assert view.author_families == (FamilyKeys(("vaswani",)), FamilyKeys(("shazeer",)))
     assert not view.has_corporate_author
     undefined = read_bib(b"@article{k, author = jsmith, title={T}}\n").records[0]
     assert entry_view(undefined, WorkKind.JOURNAL_ARTICLE).authors == ()
@@ -417,7 +422,7 @@ def test_a_registry_name_held_whole_in_the_family_part_matches_its_last_word() -
 
 def test_an_unsplit_registry_name_keeps_its_whole_key_first_and_other_names_still_differ() -> None:
     rv = _unsplit_record("Ada Lovelace")
-    assert rv.author_families[0][0] == "adalovelace"
+    assert rv.author_families[0].primary == "adalovelace"
     assert compare_authors(_ev("Babbage, Charles"), rv)[0] == "none"
 
 
@@ -431,7 +436,6 @@ def test_matching_never_uses_the_unsplit_keys() -> None:
 
 def test_an_entry_name_is_never_resplit() -> None:
     ev = _ev("Ada Lovelace")
-    # the entry side keeps the keys of section 8.2 only (primary and swapped)
-    assert ev.author_families == (
-        tuple(sorted({k.family for k in name_keys(ev.authors[0]).all if k.family})),
-    )
+    # the entry side keeps the keys of section 8.2 only: the primary key, and the swapped-order
+    # key apart from it
+    assert ev.author_families == (FamilyKeys(("lovelace",), ("ada",)),)

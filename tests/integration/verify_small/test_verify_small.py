@@ -15,9 +15,10 @@ EXPECTED: dict[str, str] = {
     "devlin2018bert": "VERIFIED_WITH_CORRECTIONS",
     "novak2021quantum": "LIKELY_FABRICATED",
     "shannon1948": "VERIFIED_WITH_CORRECTIONS",
-    # OpenAlex merges the arXiv preprint and the NeurIPS paper; no registry of record confirms
-    # which version (verdict.merged_versions@1)
-    "vaswani2017": "UNVERIFIED",
+    # OpenAlex merges the arXiv preprint and the NeurIPS paper; DBLP's proceedings record
+    # confirms the cited version (resolve.merged_work_version@1). The DBLP search was added to
+    # the snapshot on 2026-12-26, every other answer reused from the 2026-12-12 recording.
+    "vaswani2017": "VERIFIED",
     "wakefield1998": "VERIFIED",
     "watson1953": "VERIFIED",
 }

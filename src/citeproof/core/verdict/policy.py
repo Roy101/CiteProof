@@ -90,6 +90,7 @@ from rapidfuzz.distance import Levenshtein
 from citeproof.config.models import MatchingConfig, VerdictConfig
 from citeproof.core.matching.comparators import (
     UNCERTAIN,
+    FamilyKeys,
     WorkView,
     compare_authors,
     compare_identifier,
@@ -98,6 +99,7 @@ from citeproof.core.matching.comparators import (
     compare_year,
     entry_view,
     families_compatible,
+    families_may_agree,
     family_overlap,
     identifier_key,
     names_comparable_views,
@@ -118,11 +120,13 @@ from citeproof.core.matching.constraints import (
     version_class,
     version_classes_compatible,
 )
+from citeproof.core.matching.queries import AGGREGATOR_PROVIDERS, RECORD_REGISTRIES
 from citeproof.core.matching.resolver import (
     VERSION_RELATION_TYPES,
     CandidateAssessment,
     Resolution,
     candidate_sort_key,
+    is_merged_work,
 )
 from citeproof.core.normalize.identifiers import ARXIV_DOI_PREFIX
 from citeproof.core.normalize.names import fold_name
@@ -239,6 +243,7 @@ __all__ = [
     "identifier_conflict",
     "identity_fields_high",
     "is_hybrid",
+    "merged_versions_unconfirmed",
     "other_version_doi",
     "text_basis_unreliable",
     "text_identity_unconfirmed",
@@ -292,7 +297,6 @@ SHORT_VENUE_PROVIDERS: Final = frozenset({"dblp"})
 #: (OpenAlex's primary location may be a repository, its year the year of a deposit). A value
 #: only an aggregator holds is never proposed, and a difference only an aggregator shows is not
 #: an accusation (``verdict.aggregator_values@1``).
-AGGREGATOR_PROVIDERS: Final = frozenset({"openalex", "semanticscholar"})
 AGGREGATOR_RULE: Final = "verdict.aggregator_values@1"
 #: A TeX display formula in a registry title: the deposit kept the formula next to its plain
 #: rendering, so the title is not a value to adopt.
@@ -360,7 +364,11 @@ def _cannot_link(a: WorkView, b: WorkView, cfg: MatchingConfig) -> str | None:
         and (a.work_kind in STRICT_YEAR_KINDS or b.work_kind in STRICT_YEAR_KINDS)
     ):
         return f"year.tolerance@1 false (distance={gap})"
-    if a.author_families and b.author_families and family_overlap(a.author_families, b.author_families) == 0:
+    if (
+        a.author_families
+        and b.author_families
+        and family_overlap(a.author_families, b.author_families, families_may_agree) == 0
+    ):
         return "no shared author family"
     return None
 
@@ -2081,7 +2089,7 @@ AUTHOR_FORMS_RULE: Final = "verdict.author_forms@1"
 _FAMILY_PARTS: Final = re.compile(r"[\s\-\u2010\u2011]+")
 
 
-def _with_parts(keys: tuple[str, ...], person: Person) -> tuple[str, ...]:
+def _with_parts(keys: FamilyKeys, person: Person) -> FamilyKeys:
     """The family keys of a record's person plus the key of each part of a compound family
     (``Garc\u00eda M\u00e1rquez``: ``garcia``, ``marquez``): Spanish and Portuguese references
     commonly print one part of a compound family name. A family with a name particle
@@ -2093,7 +2101,7 @@ def _with_parts(keys: tuple[str, ...], person: Person) -> tuple[str, ...]:
     parts = [fold_name(x) for x in words]
     if len(parts) < 2 or person.literal is not None:
         return keys
-    return tuple(dict.fromkeys((*keys, *(p for p in parts if len(p) >= 3))))
+    return keys.with_family(*(p for p in parts if len(p) >= 3))
 
 
 def _authors_not_different(entry: WorkView, view: WorkView) -> bool:
@@ -2231,19 +2239,84 @@ def _venue_read_reliably(record: BibRecord, fv: FieldValue) -> bool:
 
 
 MERGED_VERSIONS_RULE: Final = "verdict.merged_versions@1"
-#: OpenAlex flag: the work held a preprint DOI and a published version (provider mapping).
-MERGED_VERSIONS_FLAG: Final = "openalex.preprint_doi_moved"
+MERGED_PREPRINT_RULE: Final = "verdict.merged_versions_preprint@1"
 
 
 def _merged_versions_only(members: Sequence[Candidate]) -> str | None:
-    """``verdict.merged_versions@1``: every record of the matched work is an aggregator's, and
-    one of them merged a preprint with its published version (``openalex.preprint_doi_moved``).
-    Which version such a record describes is not known, so it is not certified as the cited
-    work; a registry of record (Crossref, DataCite, DBLP, arXiv) in the work confirms it."""
-    if not members or any(not _is_aggregator(c) for c in members):
+    """``verdict.merged_versions@1``: no record of the matched work is a registry of record's
+    (:data:`~citeproof.core.matching.queries.RECORD_REGISTRIES`: Crossref, DataCite, DBLP,
+    arXiv, PubMed), and one of them is an aggregator's that merged a preprint with its
+    published version (``openalex.preprint_doi_moved``). Which version such a record describes
+    is not known, so it is not certified as the cited work; a registry of record in the work
+    confirms it."""
+    if not members or any(c.provider_record.provider in RECORD_REGISTRIES for c in members):
         return None
-    merged = sorted(c.candidate_id for c in members if MERGED_VERSIONS_FLAG in c.provider_record.flags)
+    merged = sorted(c.candidate_id for c in members if is_merged_work(c))
     return None if not merged else f"{','.join(merged)}: a preprint and its published version merged"
+
+
+def _merged_work_preprint(
+    entry: WorkView, best: CandidateAssessment, resolution: Resolution, candidates: Mapping[str, Candidate]
+) -> str | None:
+    """``verdict.merged_versions_preprint@1``: the best candidate is a preprint-class record,
+    the entry does not cite a preprint (its version class is not ``preprint``) and states a
+    detail of a published version (a volume, pages, or a venue the preprint record does not
+    name), and an aggregator's merged work (``openalex.preprint_doi_moved``) that is a MATCH
+    holds the same work (same or version-related cluster), with no registry of record's
+    published record of it among the matches. The merged work says the cited work also has a
+    published version, and the entry describes that one: a preprint record, which carries no
+    published venue or pages to compare, never certifies it. An entry with nothing but authors,
+    title and year names no version, and the preprint record stays its match."""
+    if version_class(best.work_kind) != "preprint" or version_class(entry.work_kind) == "preprint":
+        return None
+    venue = next((c.level for c in best.result.comparisons if c.field == "venue"), None)
+    if not (entry.volume or entry.pages or (entry.venue is not None and venue != "same")):
+        return None
+    cluster = best.result.work_cluster_id
+    near = [
+        a
+        for a in resolution.assessments
+        if a.result.decision is MatchDecision.MATCH
+        and a.result.candidate_id in candidates
+        and resolution.version_related(cluster, a.result.work_cluster_id)
+    ]
+    merged = sorted(a.result.candidate_id for a in near if is_merged_work(candidates[a.result.candidate_id]))
+    if not merged:
+        return None
+    if any(
+        version_class(a.work_kind) == "published"
+        and candidates[a.result.candidate_id].provider_record.provider in RECORD_REGISTRIES
+        for a in near
+    ):
+        return None
+    return (
+        f"{best.result.candidate_id}: a preprint of the work {','.join(merged)} merged with its "
+        "published version; the entry does not cite the preprint"
+    )
+
+
+def merged_versions_unconfirmed(
+    entry: WorkView, best: CandidateAssessment, resolution: Resolution, candidates: Mapping[str, Candidate]
+) -> tuple[str, str] | None:
+    """``(rule, detail)`` when the best candidate, a search candidate, is not certified because
+    an aggregator merged a preprint and its published version and no registry of record says
+    which one is cited, else ``None``:
+
+    * ``verdict.merged_versions@1``: the adopted records hold no registry of record's record
+      (:func:`_merged_versions_only`);
+    * ``verdict.merged_versions_preprint@1``: the best is the preprint's record, and the entry
+      does not cite a preprint (:func:`_merged_work_preprint`).
+
+    Row 8 of the verdict table and the search phase (VERIFICATION_PROTOCOL.md section 9.4) use
+    this one predicate: the search does not stop on a match the verdict would refuse to link,
+    so the registries of record after the aggregator in the search order are still asked."""
+    if best.id_candidate:
+        return None
+    merged = _merged_versions_only(adopted_set(best, resolution, candidates))
+    if merged is not None:
+        return MERGED_VERSIONS_RULE, merged
+    preprint = _merged_work_preprint(entry, best, resolution, candidates)
+    return None if preprint is None else (MERGED_PREPRINT_RULE, preprint)
 
 
 def _below_title_floor(entry: WorkView, cand: Candidate, cfg: MatchingConfig) -> str | None:
@@ -2741,13 +2814,13 @@ def decide(
             # presented as verified (``verdict.text_version_doi@1``)
             linkable = False
             trace.append(_step("verdict.row8", TEXT_VERSION_DOI_RULE, "no_link", version_doi))
-    if linkable and best is not None and not best.id_candidate:
-        merged = _merged_versions_only(adopted_set(best, resolution, candidates))
-        if merged is not None:
+    if linkable and best is not None:
+        merged_rule = merged_versions_unconfirmed(entry, best, resolution, candidates)
+        if merged_rule is not None:
             # an aggregator work that merged a preprint and its published version, with no
             # registry of record to say which version it is: no certified link
             linkable = False
-            trace.append(_step("verdict.row8", MERGED_VERSIONS_RULE, "no_link", merged))
+            trace.append(_step("verdict.row8", merged_rule[0], "no_link", merged_rule[1]))
     if linkable and best is not None and (best.result.decision is MatchDecision.MATCH or by_id):
         members = adopted_set(best, resolution, candidates)
         found = field_differences(record, entry, members, matching, inp.venue_index)

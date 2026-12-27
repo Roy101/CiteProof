@@ -30,8 +30,8 @@ the `.bib` entries and the printed references, verifies all nine records and run
   `CITEPROOF_LIVE=1 .venv/bin/python -m tests.golden.extract_pdf_tex.scenario record`.
 - as_of 2026-12-11, default configuration, no contact email and no API keys, generic
   User-Agent.
-- Snapshot id `8b5b799afea1cbd1962a1d6cc86975712eef41b90dc0e5e2dc0043645e4e10af`.
-- 19 HTTP exchanges, all status 200: Crossref 9, OpenAlex 7, doi.org/ra 2, DataCite 1.
+- Snapshot id `72e7c40532a5...` (see the history below; first recording `8b5b799afea1...`).
+- 18 HTTP exchanges, all status 200: Crossref 9, OpenAlex 6, DBLP 2, doi.org/ra 1.
 - The bodies are the registries' responses, unmodified. A test checks that the recorded URLs
   carry no credential parameters.
 
@@ -48,3 +48,17 @@ those stages exist, switch the scenario to the plain `check` command and regener
 2. Regenerate `expected/result.json` with
    `CITEPROOF_UPDATE_GOLDEN=1 .venv/bin/pytest tests/golden/extract_pdf_tex`.
 3. Review the diff before committing.
+
+## Re-recording history
+
+- First recording: 19 exchanges (snapshot `8b5b799afea1...`).
+- Rebuilt on 2026-12-26 from an online run answered from the first recording, as the version
+  that made it; only the two requests that recording lacked were sent live (DBLP, no contact
+  email, no API keys). Both are DBLP searches for "Attention Is All You Need": a match that only
+  the merged OpenAlex work W2626778328 holds no longer stops the search
+  (VERIFICATION_PROTOCOL.md section 9.4), and DBLP's proceedings record confirms the cited
+  NeurIPS paper, so `vaswani2017attention` and the PDF's reference to it move from `UNVERIFIED`
+  to `VERIFIED`. Three exchanges of the first recording (doi.org/ra, DataCite and the OpenAlex
+  DOI lookup of `10.48550/arxiv.1706.03762`) are no longer in the bundle: the run has not made
+  them since the OpenAlex mapping keeps that arXiv DOI as a `location` relation
+  (`openalex.mixed_versions@1`). Every remaining body is unchanged.

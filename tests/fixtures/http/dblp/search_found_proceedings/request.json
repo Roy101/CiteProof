@@ -1,0 +1,53 @@
+{
+  "body_file": null,
+  "body_sha256": null,
+  "credentials": [],
+  "headers": [
+    [
+      "accept",
+      "application/json"
+    ]
+  ],
+  "method": "GET",
+  "params": [
+    [
+      "q",
+      "Attention Is All You Need Vaswani"
+    ],
+    [
+      "format",
+      "json"
+    ],
+    [
+      "h",
+      "10"
+    ],
+    [
+      "c",
+      "0"
+    ],
+    [
+      "app",
+      "CiteProof_0.1"
+    ]
+  ],
+  "provider": "dblp",
+  "queries": [
+    {
+      "author_surnames": [
+        "Vaswani"
+      ],
+      "identifier": null,
+      "mode": "search",
+      "provider": "dblp",
+      "title": "Attention Is All You Need",
+      "title_confidence": "high",
+      "title_reasons": [],
+      "year": null
+    }
+  ],
+  "request_fingerprint": "ff72dcc06f1754ae851c5723341306bd02493c847d99f5d3f92c1002b1b320a8",
+  "sanitized_url": "https://dblp.org/search/publ/api?app=CiteProof_0.1&c=0&format=json&h=10&q=Attention+Is+All+You+Need+Vaswani",
+  "timeout_s": 20.0,
+  "url": "https://dblp.org/search/publ/api"
+}

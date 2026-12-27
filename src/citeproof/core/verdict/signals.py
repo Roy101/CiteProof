@@ -99,7 +99,7 @@ from citeproof.config.models import MatchingConfig
 from citeproof.core.matching.comparators import (
     WorkView,
     compare_venue,
-    families_compatible,
+    families_may_agree,
     family_overlap,
     identifier_key,
     names_comparable_views,
@@ -838,7 +838,7 @@ def resolves_elsewhere_signals(inp: SignalInputs) -> tuple[Signal, ...]:
             entry.author_families
             and cand.author_families
             and _high(entry.authors_confidence)
-            and family_overlap(entry.author_families, cand.author_families) == 0
+            and family_overlap(entry.author_families, cand.author_families, families_may_agree) == 0
         ):
             fields.append("author")
             confs.append(entry.authors_confidence)
@@ -1286,10 +1286,10 @@ def _h2(inp: SignalInputs) -> Signal | None:
             continue
         if not _high(cand.authors_confidence):
             continue
-        if any(families_compatible(fa, fb) for fa in entry.author_families for fb in cand.author_families):
+        if any(families_may_agree(fa, fb) for fa in entry.author_families for fb in cand.author_families):
             continue
         swapped = swapped_name_view(entry, inp.candidates[a.result.candidate_id].provider_record)
-        if any(families_compatible(fa, fb) for fa in entry.author_families for fb in swapped.author_families):
+        if any(families_may_agree(fa, fb) for fa in entry.author_families for fb in swapped.author_families):
             # ``authors.swapped_name@1``: the registry stores the same names with given and
             # family exchanged or run together
             continue

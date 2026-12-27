@@ -76,9 +76,9 @@ def test_replay_summary_and_project_state(replayed: tuple[Path, Completed]) -> N
     project, done = replayed
     assert "check, 5 references (9 records across the input files), as of 2026-12-11, replayed" in done.stdout
     # verdicts are counted per publication: four PDF references align with four of the five entries
-    # vaswani2017attention: OpenAlex merges the arXiv preprint and the NeurIPS paper and no
-    # registry of record confirms the version (verdict.merged_versions@1)
-    assert "References  4 verified, 1 unverified\n" in done.stdout
+    # vaswani2017attention: OpenAlex merges the arXiv preprint and the NeurIPS paper, and DBLP's
+    # proceedings record confirms the cited version (resolve.merged_work_version@1)
+    assert "References  5 verified\n" in done.stdout
     assert "Never cited (1): hochreiter1997long" in done.stdout
     assert "Passed: no new finding at or above 'error'." in done.stdout
     conn = sqlite3.connect(project_store_path(project))

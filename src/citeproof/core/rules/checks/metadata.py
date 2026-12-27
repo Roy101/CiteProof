@@ -66,6 +66,7 @@ from typing import Final, Literal
 
 from pydantic import Field
 
+from citeproof.core.matching.queries import AGGREGATOR_PROVIDERS
 from citeproof.core.normalize.names import GERMAN_TRANSLITERATION, fold_name
 from citeproof.core.normalize.pages import Pages, pages_equal, parse_pages
 from citeproof.core.normalize.text import fold_dashes, fold_quotes
@@ -548,10 +549,6 @@ def _field_differs(subject: CheckInput, params: FieldDiffersParams) -> CheckOutc
     else:
         same = publishers_equal(text, source, record)
     return _differs(same, record)
-
-
-#: Providers that aggregate other sources' metadata (their values are not a registry's own).
-AGGREGATOR_PROVIDERS: Final = frozenset({"openalex", "semanticscholar"})
 
 
 def _aggregator_only(subject: CheckInput, best: ProviderFacts) -> bool:

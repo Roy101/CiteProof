@@ -164,11 +164,15 @@ def test_unverified_is_never_called_not_found(count: int) -> None:
 
 
 def test_unverified_reference_found_by_registries_is_not_called_not_found() -> None:
-    """In the full_check golden a merged-versions reference is UNVERIFIED although two registries
-    found it; the rendered report must not describe it as not found."""
-    from tests.golden.full_check.scenario import run_replay
+    """With DBLP disabled, the merged-versions reference of the full_check golden ("Attention Is
+    All You Need", which DBLP confirms otherwise) is UNVERIFIED although two registries found it;
+    the rendered report must not describe it as not found."""
+    from tests.golden.full_check.scenario import config, run_replay
 
-    outcome = run_replay()
+    cfg = config()
+    providers = dict(cfg.providers)
+    providers["dblp"] = providers["dblp"].model_copy(update={"enabled": False})
+    outcome = run_replay(cfg=cfg.model_copy(update={"providers": providers}))
     found_unverified = [
         v
         for v in outcome.result.verifications

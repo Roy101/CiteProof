@@ -19,12 +19,14 @@ import sqlite3
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest import mock
 
 from citeproof.adapters.clock import FakeClock
 from citeproof.adapters.storage.project_store import ProjectStore
 from citeproof.config.models import CiteProofConfig, ReportConfig, RunOptions
 from citeproof.model.base import canonical_dumps, stable_jsonable
 from citeproof.model.enums import RunMode
+from citeproof.pipeline import wiring
 from citeproof.pipeline.orchestrator import RunOutcome, Runtime, run_pipeline
 from citeproof.pipeline.wiring import ReplayInput
 from citeproof.snapshot.bundle import SnapshotBundle, read_bundle, write_bundle
@@ -112,7 +114,9 @@ def output_digest() -> bytes:
 def record() -> Path:
     """Rebuild ``snapshot.cpsnap``: a ``check`` run whose registry answers come from the
     ``extract_pdf_tex`` snapshot (the recorded live responses, unmodified) and whose style is
-    rendered by the local bibtex in the sandbox; the run's own snapshot is then written."""
+    rendered by the local bibtex in the sandbox; the run's own snapshot is then written. The run
+    sends its requests as the version that made the source recording did (DBLP's request names
+    the version), so that every request finds its recorded answer."""
     source = source_scenario.load_bundle()
     clock = FakeClock(START)
     options = RunOptions(command="check", mode=RunMode.ONLINE, as_of=AS_OF, dry_run=True)
@@ -122,7 +126,8 @@ def record() -> Path:
         project_root=str(PROJECT),
         network=ReplayTransport(source, strict=True),
     )
-    outcome = run_pipeline(PATHS, config=config(), options=options, runtime=runtime)
+    with mock.patch.object(wiring, "__version__", source.manifest.tool_version):
+        outcome = run_pipeline(PATHS, config=config(), options=options, runtime=runtime)
     if not outcome.result.renders or outcome.manifest.style is None:
         raise SystemExit("the style was not rendered: bibtex and the sandbox are needed to record")
     bundle = SnapshotBundle.from_builder(outcome.wiring.builder, outcome.snapshot)

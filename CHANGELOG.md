@@ -2,6 +2,68 @@
 
 All notable changes to CiteProof. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.2.3 (2026-12-26)
+
+### Precision fix: author lists
+
+- An author list whose given names are right but whose family names are wrong is no longer
+  accepted as a match. Earlier versions treated two names written without a comma
+  (`Ashish Smith` and `Ashish Vaswani`, `A. Smith` and `A. Vaswani`, `Wei Wang` and
+  `Wei Zhang`, and the same names written family-first, `Smith Ashish` or `Smith A`) as
+  agreeing whenever their given names were equal, because the alternate family-first reading
+  of a two-word name (kept so that `Zhang Wei` matches `Wei Zhang`) was compared with the other
+  name's given name. A reference with the right title and venue could then be reported
+  VERIFIED even with the first author, or most authors, wrong. This was a precision bug in
+  every earlier version. The family-first reading now agrees with the other name only when its
+  other word fits that name's given name as well (VERIFICATION_PROTOCOL.md section 8.2 step 6).
+  Such references are now reported as not confirmed or as a metadata mismatch. Names written
+  in another order (`Zhang Wei`, `Zhang W.`, `Wei Zhang`, `Zhang, Wei`), with initials
+  (`A. Vaswani`, `Vaswani A`) or as `Family, Given` still agree.
+- A reference whose family names are only romanized differently from the record's on every
+  author (`Wei Chang` for `Wei Zhang`, `Jae Lee` for `Jae Yi`), or written family-first with a
+  two-word given name and no comma (`Zhang Wei Ming`), is no longer certified through the given
+  names, and it is not called a suspected hybrid either: names that may be one person are never
+  counted as evidence of another work's authors (section 8.2 step 8). Such references are now
+  UNVERIFIED or UNRESOLVED; earlier versions reported many of them VERIFIED.
+- Duplicate detection uses the same comparison: two entries of one title whose authors share
+  only their given names are no longer grouped as duplicates, and one no longer lends the
+  other its author list.
+- The author comparison shown in the trace now lists each author's family name. It showed the
+  alphabetically first of each author's keys, which for a registry name written "Given Family"
+  was often the given name (the comparison itself used every key). The comparator is now
+  `authors.family_sequence@2`.
+
+### Conference papers without a DOI
+
+- A paper without a DOI (common for NeurIPS, ICML, ICLR, AAAI, IJCAI and ACL Anthology papers)
+  whose only match was an OpenAlex work that merges the arXiv preprint with the published paper
+  was left UNVERIFIED, because the search stopped before asking DBLP. The search now goes on
+  to the registries of record after OpenAlex in the work kind's order (for a conference paper,
+  DBLP) while that is so, and DBLP's record of the published paper confirms it: such
+  references are now VERIFIED, or VERIFIED_WITH_CORRECTIONS when details such as the pages are
+  missing, or METADATA_MISMATCH when the reference states something the record contradicts.
+  Example: "Attention Is All You Need" (NeurIPS 2017), cited without a DOI.
+- DBLP's proceedings record is treated as the published half of the merged OpenAlex work
+  (`resolve.merged_work_version@1`), not as a second, competing work, so most of these
+  references are no longer reported AMBIGUOUS when DBLP's record does not name the arXiv id. A
+  few still are, when DBLP and OpenAlex list different authors.
+- The confirmation is strict. DBLP's record must be a match for the reference under the usual
+  rules, and it must agree with the merged work on the exact title, every author's family
+  name, the venue and the year (at most one year apart). It must be a journal or proceedings
+  article of a registry of record (Crossref, DataCite, DBLP, arXiv, PubMed): a sibling paper
+  with a similar title ("Faster ..." for "Fast ..."), a data set or software deposit, a book, a
+  journal extension or a paper at another conference never confirms it, and a record that
+  agrees with the reference less well than the merged work on title, year or venue (a student
+  abstract or workshop paper with the same title) never replaces it as the match. A preprint record (DBLP's CoRR record, arXiv's DataCite record) never
+  confirms a citation that states the published paper's volume, pages or venue
+  (`verdict.merged_versions_preprint@1`). Semantic Scholar and plugin search providers are not
+  asked to confirm, and when DBLP cannot be reached the reference stays UNVERIFIED, never
+  LIKELY_FABRICATED.
+- Such a reference sends one more search to each registry of record left in its plan (for a
+  conference paper, one DBLP search), and no other request. Replaying a 0.2.2 benchmark
+  deposit with `--strict` therefore needs 0.2.2: 0.2.3 asks for requests the deposit does not
+  hold.
+
 ## 0.2.2 (2026-12-25)
 
 ### Reference lists

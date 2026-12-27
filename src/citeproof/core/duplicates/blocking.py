@@ -27,6 +27,7 @@ from collections.abc import Sequence
 from typing import Final
 
 from citeproof.core.duplicates.linkage import DupRecord, marker_of
+from citeproof.core.normalize.names import name_keys
 
 __all__ = ["DEFAULT_WINDOW", "blocking_keys", "candidate_pairs"]
 
@@ -55,15 +56,24 @@ def blocking_keys(record: DupRecord) -> tuple[str, ...]:
     marker = marker_of(record.title)
     if marker is not None:
         keys.update(_title_keys(marker.rest))
-    families = record.view.author_families
-    if families and families[0] and record.view.years:
-        first = families[0][0]
+    first = _first_author_key(record)
+    if first is not None and record.view.years:
         for year in record.view.years:
             keys.add(f"a1y:{first}:{year}")
             keys.add(f"a1y:{first}:{year + 1}")
     if record.key:
         keys.add(f"key:{record.key.casefold()}")
     return tuple(sorted(keys))
+
+
+def _first_author_key(record: DupRecord) -> str | None:
+    """The first author's blocking key: the alphabetically first of its name keys (section 8.2),
+    the swapped-order key included, so that ``Zhang Wei`` and ``Wei Zhang`` block together.
+    Blocking only proposes pairs; whether two names agree is decided by the linkage rules."""
+    if not record.view.authors:
+        return None
+    keys = [k.family for k in name_keys(record.view.authors[0]).all if k.family]
+    return min(keys) if keys else None
 
 
 def candidate_pairs(

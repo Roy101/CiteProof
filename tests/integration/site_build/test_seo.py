@@ -165,12 +165,12 @@ def test_software_application_structured_data(domain_bundle: dict[str, bytes]) -
     assert data["isAccessibleForFree"] is True
     assert data["url"] == f"https://{DOMAIN}/"
     assert data["downloadUrl"] == "https://github.com/example-owner/citeproof/releases/latest"
-    assert data["softwareVersion"] == "0.2.2"
+    assert data["softwareVersion"] == "0.2.3"
     # the first release (the oldest CHANGELOG heading), never the build date; the last release
     # date from CITATION.cff, for the same version
     assert data["datePublished"] == "2026-12-17"
-    assert data["dateModified"] == "2026-12-25"
-    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.2"
+    assert data["dateModified"] == "2026-12-26"
+    assert data["releaseNotes"] == "https://github.com/example-owner/citeproof/releases/tag/v0.2.3"
     assert data["softwareHelp"] == {"@type": "CreativeWork", "url": f"https://{DOMAIN}/quick-start.html"}
     assert data["sameAs"] == [
         "https://github.com/example-owner/citeproof",
@@ -551,8 +551,8 @@ def test_citation_cff(site: ModuleType) -> None:
     assert cff["cff-version"] == "1.2.0"
     assert cff["title"] == "CiteProof"
     assert cff["type"] == "software"
-    assert str(cff["version"]) == "0.2.2"
-    assert str(cff["date-released"]) == "2026-12-25"
+    assert str(cff["version"]) == "0.2.3"
+    assert str(cff["date-released"]) == "2026-12-26"
     assert cff["license"] == "MIT"
     assert cff["repository-code"] == "https://github.com/Roy101/CiteProof"
     assert cff["url"] == "https://citeproof.usask.ca"
@@ -562,7 +562,7 @@ def test_citation_cff(site: ModuleType) -> None:
     assert "email" not in author and "orcid" not in author
     assert cff["abstract"] == site.SITE_SUMMARY
     assert tuple(cff["keywords"]) == site.KEYWORDS
-    assert site.citation_release(ROOT) == ("0.2.2", "2026-12-25")
+    assert site.citation_release(ROOT) == ("0.2.3", "2026-12-26")
 
 
 def test_readme_uses_the_same_description_and_no_keyword_line(site: ModuleType) -> None:

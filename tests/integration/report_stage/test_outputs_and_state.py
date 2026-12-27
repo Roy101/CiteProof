@@ -10,6 +10,7 @@ import os
 import sqlite3
 from collections.abc import Iterator
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -24,6 +25,7 @@ from citeproof.adapters.storage.sqlite import (
 from citeproof.config.models import RunOptions
 from citeproof.errors import StorageError, UsageError
 from citeproof.model.enums import RunMode
+from citeproof.pipeline import wiring
 from citeproof.pipeline.orchestrator import Runtime, run_pipeline
 from citeproof.pipeline.stages.report import write_outputs
 from citeproof.report.json_report import parse_json_report
@@ -137,7 +139,9 @@ def test_write_outputs_does_not_follow_a_symlinked_target(tmp_path: Path) -> Non
 
 # --------------------------------------------------------------------------- user store
 def _online(root: Path, conn: sqlite3.Connection, *, dry_run: bool, no_store: bool) -> None:
-    """An online ``check`` whose registry answers come from the recorded snapshot."""
+    """An online ``check`` whose registry answers come from the recorded snapshot, its requests
+    sent as the version that made the recording did (DBLP's request names the version)."""
+    source = source_scenario.load_bundle()
     clock = FakeClock(full_check.START)
     options = RunOptions(
         command="check", mode=RunMode.ONLINE, as_of=full_check.AS_OF, dry_run=dry_run, no_store=no_store
@@ -147,9 +151,10 @@ def _online(root: Path, conn: sqlite3.Connection, *, dry_run: bool, no_store: bo
         sleeper=clock,
         project_root=str(root),
         user_conn=conn,
-        network=ReplayTransport(source_scenario.load_bundle(), strict=True),
+        network=ReplayTransport(source, strict=True),
     )
-    run_pipeline(full_check.PATHS, config=full_check.config(), options=options, runtime=runtime)
+    with mock.patch.object(wiring, "__version__", source.manifest.tool_version):
+        run_pipeline(full_check.PATHS, config=full_check.config(), options=options, runtime=runtime)
 
 
 def test_no_store_skips_user_store_writes(project: Path, tmp_path: Path) -> None:

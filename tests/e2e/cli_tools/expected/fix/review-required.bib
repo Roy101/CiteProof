@@ -2,7 +2,7 @@
   Each entry below needs a decision by a person. The comment before an entry lists
   why (reason codes), the findings reported for it and the corrections waiting for
   approval. Entries are copied as written; nothing in them has been changed.
-  run result: 8794d88b714bf2ff79113d44753cadb2e1932ccd722a1d464379ed9e8d291ff9
+  run result: 7788d04dc0da34172e2283d9e25d30aff170585760962970906e06ca5228958c
   entries: 30}
 
 @comment{review wakefield1998
@@ -105,8 +105,19 @@
 
 @comment{review vaswani2017short
   source: refs.bib, line 130
-  reasons: verdict:UNVERIFIED
-  finding CP-INT-006 (info): 'vaswani2017short' could not be confirmed in the reachable registries (not evidence of fabrication).}
+  reasons: correction:pending; verdict:METADATA_MISMATCH
+  finding CP-META-001 (warning): 'vaswani2017short' was identified, but identity-relevant metadata differs from the registry record.
+  finding CP-META-003 (warning): Author 'Uszkoreit' of 'vaswani2017short' does not agree with dblp.
+  finding CP-META-003 (warning): Author 'Polosukhin' of 'vaswani2017short' does not agree with dblp.
+  finding CP-META-003 (warning): Author 'Jones' of 'vaswani2017short' does not agree with dblp.
+  finding CP-META-003 (warning): Author 'Kaiser' of 'vaswani2017short' does not agree with dblp.
+  finding CP-META-003 (warning): Author 'Gomez' of 'vaswani2017short' does not agree with dblp.
+  finding CP-META-013 (info): pages of 'vaswani2017short' are '(unknown)'; dblp has '5998-6008'.
+  finding CP-META-014 (info): 'vaswani2017short' lists 3 author(s); dblp lists 8.
+  pending correction e815fe2bd32c (suggest)
+  add pages = (5998--6008)
+  pending correction ea4f0832dce9 (suggest)
+  change author: (Vaswani, Ashish and Shazeer, Noam and Parmar, Niki) -> (Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia)}
 @inproceedings{vaswani2017short,
   author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki},
   title     = {Attention is All you Need},

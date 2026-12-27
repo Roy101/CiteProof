@@ -13,7 +13,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from citeproof.core.matching.comparators import WorkView, compare_all, entry_view
+from citeproof.core.matching.comparators import WorkView, compare_all, entry_view, person_family_keys
 from citeproof.core.matching.queries import (
     PlanSettings,
     RaAnswer,
@@ -25,7 +25,6 @@ from citeproof.core.matching.queries import (
 )
 from citeproof.core.matching.resolver import Resolution, resolve
 from citeproof.core.normalize.identifiers import arxiv_doi
-from citeproof.core.normalize.names import name_keys
 from citeproof.core.normalize.pages import parse_pages
 from citeproof.core.normalize.titles import TitleSource, normalize_title
 from citeproof.core.normalize.venues import normalize_venue
@@ -73,7 +72,7 @@ def views(draw: st.DrawFn) -> WorkView:
         work_kind=draw(st.sampled_from(KINDS)),
         title_keys=(normalize_title(title, TitleSource.PLAIN).key,) if title else (),
         authors=ps,
-        author_families=tuple(tuple(sorted({k.family for k in name_keys(p).all})) for p in ps),
+        author_families=tuple(person_family_keys(p) for p in ps),
         authors_truncated=draw(st.booleans()),
         years=tuple(sorted(set(draw(st.lists(years, max_size=2))))),
         venue=normalize_venue(venue, TitleSource.PLAIN) if venue else None,

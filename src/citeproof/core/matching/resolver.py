@@ -10,9 +10,11 @@ Steps, all pure and deterministic (candidate order never matters):
    (``arxiv:``/``dblp:``/``doi:``/``pmid:``); a candidate without any such identifier is
    ``cand:<candidate_id>``.
 3. **Version relations** (:func:`clusters_version_related`), pairwise and not transitive:
-   registry relation evidence between identifiers of the two clusters, or the deterministic
+   registry relation evidence between identifiers of the two clusters, the deterministic
    preprint predicate (exactly one side a preprint, title ``exact``/``near``, authors
-   ``all_family``, the preprint's earliest year not later than the published latest year).
+   ``all_family``, the preprint's earliest year not later than the published latest year), or
+   ``resolve.merged_work_version@1`` (:func:`merged_work_predicate`: an aggregator work that
+   merged a preprint with its published version, and a registry's published record of it).
 4. **Candidate decisions** (``resolve.decision@1``, section 11.2), id candidates first, so the
    entry's identifier states feed ``identifier.conflict@1`` of search candidates:
 
@@ -43,6 +45,7 @@ from citeproof.core.matching.comparators import (
     compare_all,
     compare_authors,
     compare_title,
+    compare_venue,
     entry_view,
     identifier_key,
     record_view,
@@ -57,6 +60,7 @@ from citeproof.core.matching.constraints import (
     resolves_to_other_work,
     version_class,
 )
+from citeproof.core.matching.queries import AGGREGATOR_PROVIDERS, RECORD_REGISTRIES
 from citeproof.core.matching.scoring import (
     SUM_RULE,
     VERSION_SPECIFIC_SUPPORT,
@@ -79,6 +83,8 @@ __all__ = [
     "CLUSTER_RULE",
     "DECISION_RULE",
     "EARLY_STOP_RULE",
+    "MERGED_WORK_FLAG",
+    "MERGED_WORK_RULE",
     "VERSION_RELATION_TYPES",
     "VERSION_TIE_RULE",
     "CandidateAssessment",
@@ -88,7 +94,9 @@ __all__ = [
     "cluster_ids",
     "clusters_version_related",
     "is_id_candidate",
+    "is_merged_work",
     "may_stop_search",
+    "merged_work_predicate",
     "preprint_predicate",
     "resolve",
     "resolve_record",
@@ -104,6 +112,16 @@ VERSION_RULE: Final = "resolve.version_relation@1"
 EARLY_STOP_RULE: Final = "plan.early_stop@1"
 AGREEMENT_RULE: Final = "id.agreement@1"
 VERSION_TIE_RULE: Final = "resolve.version_tie@3"
+MERGED_WORK_RULE: Final = "resolve.merged_work_version@1"
+#: OpenAlex flag (provider mapping): the work held a preprint DOI and a published version, so
+#: its record merges both and keeps neither one's identifier as its own.
+MERGED_WORK_FLAG: Final = "openalex.preprint_doi_moved"
+#: ``resolve.merged_work_version@1``: the largest year gap between a merged aggregator work and
+#: a registry's published record of it (the preprint year may lead the proceedings year).
+_MERGED_WORK_YEAR_GAP: Final = 1
+#: ``resolve.merged_work_version@1``: the kinds of a registry record that can be the merged
+#: work's published half.
+_MERGED_WORK_PUBLISHED_KINDS: Final = frozenset({WorkKind.PROCEEDINGS_ARTICLE, WorkKind.JOURNAL_ARTICLE})
 
 #: Registry relation types (``Relation.type``, verbatim) that make two works versions of each
 #: other (section 1.3). Crossref ``is-preprint-of`` counts only when the subject is a preprint.
@@ -140,9 +158,6 @@ def candidate_sort_key(m: MatchResult) -> tuple[int, str]:
 
 # -- clusters --------------------------------------------------------------------------------
 
-#: Providers that aggregate other sources' records (their identifiers may join versions).
-_AGGREGATORS: Final = frozenset({"openalex", "semanticscholar"})
-
 
 def _record_keys(record: ProviderRecord) -> tuple[str, ...]:
     return record_view(record).cluster_keys
@@ -162,13 +177,13 @@ def _suspect_aggregator_keys(cands: Sequence[Candidate]) -> dict[str, frozenset[
     views = {c.candidate_id: record_view(c.provider_record) for c in cands}
     holders: dict[str, list[WorkView]] = {}
     for c in cands:
-        if c.provider_record.provider in _AGGREGATORS:
+        if c.provider_record.provider in AGGREGATOR_PROVIDERS:
             continue
         for k in views[c.candidate_id].cluster_keys:
             holders.setdefault(k, []).append(views[c.candidate_id])
     out: dict[str, frozenset[str]] = {}
     for c in cands:
-        if c.provider_record.provider not in _AGGREGATORS:
+        if c.provider_record.provider not in AGGREGATOR_PROVIDERS:
             continue
         mine = views[c.candidate_id]
         suspect = frozenset(
@@ -287,6 +302,56 @@ def preprint_predicate(a: WorkView, b: WorkView, cfg: MatchingConfig) -> bool:
     return min(pre.years) <= max(pub.years)
 
 
+def merged_work_predicate(
+    merged: Candidate,
+    merged_view: WorkView,
+    other: Candidate,
+    other_view: WorkView,
+    cfg: MatchingConfig,
+    index: VenueIndex | None = None,
+) -> bool:
+    """``resolve.merged_work_version@1`` (section 1.3 (3)): ``merged`` is an aggregator record
+    flagged ``openalex.preprint_doi_moved`` (one work holding a preprint and its published
+    version, with neither one's identifier as its own), and ``other`` is a registry of record's
+    (:data:`~citeproof.core.matching.queries.RECORD_REGISTRIES`) journal or proceedings article
+    with an ``exact`` title, every author's family name in order (``all_family``), years at
+    most one apart and a venue that does not differ (``venue.equivalence@1`` not ``diff``).
+    ``other`` is then the published half of the merged work, not a competing work.
+
+    ``near`` titles are not enough: they hold for sibling papers by the same authors
+    (``Fast ...`` and ``Faster ...``, ``Part I`` and ``Part II``). A dataset, software deposit,
+    book or report with the same title is another work, and so is a journal extension or a
+    paper at another conference (a differing venue).
+
+    The merged record has no cluster key, and a registry's proceedings record often names no
+    arXiv id, so neither registry relations nor the preprint predicate (the merged record's
+    kind is unknown, not ``preprint``) can relate the two. A preprint-class record (a DBLP
+    CoRR or an arXiv record) never qualifies: it is related to the merged work only through
+    the preprint predicate, and a preprint never certifies a published citation."""
+    if not is_merged_work(merged):
+        return False
+    if other.provider_record.provider not in RECORD_REGISTRIES:
+        return False
+    if other_view.work_kind not in _MERGED_WORK_PUBLISHED_KINDS:
+        return False
+    level, *_ = compare_title(merged_view, other_view, cfg)
+    if level != "exact":
+        return False
+    if compare_authors(merged_view, other_view)[0] != "all_family":
+        return False
+    gap = year_gap(merged_view, other_view)
+    if gap is None or gap > _MERGED_WORK_YEAR_GAP:
+        return False
+    return compare_venue(merged_view, other_view, index)[0] != "diff"
+
+
+def is_merged_work(candidate: Candidate) -> bool:
+    """An aggregator record flagged ``openalex.preprint_doi_moved``: one work holding a
+    preprint and its published version (``resolve.merged_work_version@1``)."""
+    rec = candidate.provider_record
+    return rec.provider in AGGREGATOR_PROVIDERS and MERGED_WORK_FLAG in rec.flags
+
+
 @dataclass(frozen=True, slots=True)
 class _Member:
     candidate: Candidate
@@ -297,17 +362,28 @@ class _Member:
 
 
 def clusters_version_related(
-    members_a: Sequence[_Member], members_b: Sequence[_Member], cfg: MatchingConfig
+    members_a: Sequence[_Member],
+    members_b: Sequence[_Member],
+    cfg: MatchingConfig,
+    index: VenueIndex | None = None,
 ) -> bool:
     """Section 1.3: relation evidence links an identifier of one cluster to the other, or the
-    preprint predicate holds for some pair of members."""
+    preprint predicate or the merged-work predicate (``resolve.merged_work_version@1``) holds
+    for some pair of members."""
     keys_a = {k for m in members_a for k in m.keys}
     keys_b = {k for m in members_b for k in m.keys}
     if any(k in keys_b for m in members_a for k in m.relation_keys):
         return True
     if any(k in keys_a for m in members_b for k in m.relation_keys):
         return True
-    return any(preprint_predicate(x.view, y.view, cfg) for x in members_a for y in members_b)
+    if any(preprint_predicate(x.view, y.view, cfg) for x in members_a for y in members_b):
+        return True
+    return any(
+        merged_work_predicate(x.candidate, x.view, y.candidate, y.view, cfg, index)
+        or merged_work_predicate(y.candidate, y.view, x.candidate, x.view, cfg, index)
+        for x in members_a
+        for y in members_b
+    )
 
 
 # -- assessment ------------------------------------------------------------------------------
@@ -522,7 +598,7 @@ def _aggregator_doi_version(
     registry: dict[str, list[CandidateAssessment]] = {}
     for a in assessments:
         rec = candidates[a.result.candidate_id].provider_record
-        if rec.provider not in _AGGREGATORS and rec.identifiers.doi:
+        if rec.provider not in AGGREGATOR_PROVIDERS and rec.identifiers.doi:
             registry.setdefault(rec.identifiers.doi.casefold(), []).append(a)
     out: list[CandidateAssessment] = []
     steps: list[TraceStep] = []
@@ -532,7 +608,7 @@ def _aggregator_doi_version(
         if (
             a.id_candidate
             or a.result.decision is not MatchDecision.MATCH
-            or rec.provider not in _AGGREGATORS
+            or rec.provider not in AGGREGATOR_PROVIDERS
             or doi is None
             or arxiv_from_doi(doi) is not None
         ):
@@ -720,7 +796,7 @@ def resolve(
     # every pair of clusters, evaluated once (pairwise, never transitive)
     cluster_names = sorted(by_cluster)
     related_cache: dict[tuple[str, str], bool] = {
-        (ca, cb): clusters_version_related(by_cluster[ca], by_cluster[cb], cfg)
+        (ca, cb): clusters_version_related(by_cluster[ca], by_cluster[cb], cfg, venue_index)
         for i, ca in enumerate(cluster_names)
         for cb in cluster_names[i + 1 :]
     }
@@ -784,7 +860,8 @@ def resolve(
     assessments = sorted([*id_assessments, *search_assessments], key=lambda a: candidate_sort_key(a.result))
     assessments, capped = _aggregator_doi_version(assessments, unique)
 
-    best, rule, steps = _select(entry, assessments, related)
+    merged_ids = frozenset(cid for cid, c in unique.items() if is_merged_work(c))
+    best, rule, steps = _select(entry, assessments, related, merged_ids)
     steps = [*overruled, *capped, *steps]
     ambiguous = False
     competitors: list[MatchResult] = []
@@ -863,6 +940,7 @@ def _select(
     entry: WorkView,
     assessments: Sequence[CandidateAssessment],
     related: Callable[[str, str], bool],
+    merged_ids: frozenset[str] = frozenset(),
 ) -> tuple[CandidateAssessment | None, str, list[TraceStep]]:
     def pick(items: Iterable[CandidateAssessment]) -> CandidateAssessment | None:
         return min(items, key=lambda a: candidate_sort_key(a.result), default=None)
@@ -897,7 +975,11 @@ def _select(
             if related(c0, a.result.work_cluster_id) and version_class(a.work_kind) == entry_class
         ]
         chosen = pick(same_class)
-        if chosen is not None and chosen.result.candidate_id != b0.result.candidate_id:
+        if (
+            chosen is not None
+            and chosen.result.candidate_id != b0.result.candidate_id
+            and (b0.result.candidate_id not in merged_ids or _agrees_as_well(chosen, b0))
+        ):
             return chosen, "version_adjusted", step("version_adjusted", chosen)
         return b0, "best_match", step("best_match", b0)
     possibles = [a for a in assessments if a.result.decision is MatchDecision.POSSIBLE]
@@ -917,6 +999,24 @@ def _select(
     if non_match is not None:
         return non_match, "best_non_match", step("best_non_match", non_match)
     return None, "none", step("none", None)
+
+
+#: Fields on which a registry record must agree with the entry at least as well as a merged
+#: aggregator work to replace it as the best match (:func:`_agrees_as_well`).
+_MERGED_WORK_FIELDS: Final = ("title", "year", "venue")
+
+
+def _agrees_as_well(chosen: CandidateAssessment, merged: CandidateAssessment) -> bool:
+    """``resolve.merged_work_version@1``: a related registry record replaces the merged
+    aggregator work as the best match only when it compares with the entry at least as well on
+    title, year and venue (comparison weights). A record of a student abstract, a workshop
+    paper or a demo with the merged work's title and authors is otherwise another work, and the
+    merged work stays the best (and uncertified, ``verdict.merged_versions@1``)."""
+
+    def weight(a: CandidateAssessment, name: str) -> int:
+        return next((c.weight for c in a.result.comparisons if c.field == name), 0)
+
+    return all(weight(chosen, f) >= weight(merged, f) for f in _MERGED_WORK_FIELDS)
 
 
 def version_tie(

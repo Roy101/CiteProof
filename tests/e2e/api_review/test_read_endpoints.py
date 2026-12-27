@@ -238,9 +238,10 @@ def test_stats(world: ReviewWorld) -> None:
     first = client.get(url, params={"limit": 10}).json()
     assert_page(first, MetricValue)
     every = all_pages(client, url, limit=25)
-    # 80 rows: the arXiv DOI of the merged OpenAlex work is a location (openalex.mixed_versions@1),
-    # so DataCite is no longer asked to confirm it and has no provider-outcome row
-    assert every == [exported(m) for m in report.result.metrics] and len(every) == 80
+    # 81 rows: the arXiv DOI of the merged OpenAlex work is a location (openalex.mixed_versions@1),
+    # so DataCite is no longer asked to confirm it and has no provider-outcome row; DBLP, asked to
+    # confirm the merged work's published version (section 9.4), has one
+    assert every == [exported(m) for m in report.result.metrics] and len(every) == 81
     ratio = all_pages(client, url, {"metric": "verified_ratio"})
     assert ratio and {m["key"] for m in ratio} == {"verified_ratio"}
     unique = all_pages(client, url, {"population": "unique_publications"})

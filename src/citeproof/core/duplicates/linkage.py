@@ -84,7 +84,13 @@ from rapidfuzz import fuzz
 
 from citeproof.config.models import DuplicatesConfig, MatchingConfig
 from citeproof.core.duplicates.relations import RecordEvidence, RegistryRelation, registry_relation
-from citeproof.core.matching.comparators import WorkView, compare_all, entry_view, year_gap
+from citeproof.core.matching.comparators import (
+    WorkView,
+    compare_all,
+    entry_view,
+    families_compatible,
+    year_gap,
+)
 from citeproof.core.matching.constraints import version_class, version_classes_compatible
 from citeproof.core.normalize.identifiers import arxiv_from_doi
 from citeproof.core.normalize.pages import Pages, roman_value
@@ -508,7 +514,7 @@ def _given_names_conflict(a: DupRecord, b: DupRecord) -> bool:
     fa, fb = a.view.author_families, b.view.author_families
     n = min(len(pa), len(pb), len(fa), len(fb))
     for i in range(n):
-        if not any(k in fb[i] for k in fa[i]):
+        if not families_compatible(fa[i], fb[i]):
             continue
         ia, ib = _initial(pa[i].given), _initial(pb[i].given)
         if ia is not None and ib is not None and ia != ib:

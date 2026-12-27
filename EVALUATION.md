@@ -4327,3 +4327,76 @@ applied as written. The unreadable share on clean text is above the 5% aim in ev
 (5.1% to 10.9%); an unreadable reference is listed as not checked, never accused and never
 changed. The development figures behind this state are in §13.31; none of them is a
 generalisation claim.
+
+### 13.33 CiteProof 0.2.3 on the earlier sets (development evidence, not a held-out result)
+
+**What changed.** 0.2.3 changes the author comparison (`authors.family_sequence@2`: an equal
+given name no longer makes two family names agree) and confirms an OpenAlex work that merges an
+arXiv preprint with its published version through a registry of record's record of the published
+paper, usually DBLP's proceedings record (`resolve.merged_work_version@1`; the search continues to
+that registry, VERIFICATION_PROTOCOL.md sections 1.3 (3) and 9.4). Every figure of sections 13.25
+to 13.32 describes the version named there; the published headline figures (the frozen 0.1.0
+scoring and the 0.2.2 held-out tests) do not change.
+
+**How.** Every set below was replayed offline by 0.2.2 (`fee8aba`) and by 0.2.3 with the same
+harness and scorer (`bench/` is identical in both), `--strict`, every grammar read in full, with the
+commands of sections 13.26 and 13.31. 0.2.3 sends requests that the 0.2.2 deposits do not hold
+(DBLP, DataCite and doi.org lookups of the continued search), so the deposits were re-recorded as
+overlays on 2026-12-26 that add only those answers; every earlier answer is byte-identical. A strict
+replay of an original 0.2.2 deposit therefore needs 0.2.2. All partitions replayed, none failed. The
+0.2.2 replays reproduce the published figures of sections 13.26, 13.31 and 13.32 exactly.
+
+**`.bib`, `.bbl` and PDF input** (0.2.2 -> 0.2.3; unit: one reference on one track):
+
+| Statement | corpus-v1 dev | corpus-v1 validation | corpus-v1 test + X | corpus-v2 test | corpus-v3 `.bib` | corpus-v4 `.bib` |
+|---|---|---|---|---|---|---|
+| `VERIFIED` precision | 592/623 -> 623/654 | 462/498 -> 482/516 | 961/1068 -> 1019/1127 | 1087/1224 -> 1189/1331 | 457/479 -> 485/509 | 424/456 -> 444/476 |
+| `METADATA_MISMATCH` precision | 193/194 -> 198/199 | 88/91 | 276/290 -> 282/296 | 319/336 -> 324/341 | 105/109 -> 107/111 | 115/118 -> 117/120 |
+| unsafe verdicts | 3/2845 | 2/1780 -> 0/1780 | 30/4411 | 280/5352 | 7/1138 | 17/1132 |
+| changed verdict rows | 58 (dev and validation) | | 69 | 112 | 32 | 23 |
+
+Every new `VERIFIED` and `METADATA_MISMATCH` link is decidable and names the gold work. No
+accusation, `LIKELY_FABRICATED`, false-accusation, fabricated-recall, harmful-correction,
+wrong-work, duplicate, style or consistency figure changed, and the corrected `.bib` files are
+identical. The new `VERIFIED` rows include 9 rows of 5 correctable references whose planted
+difference CiteProof does not report (initials, "and others", a venue form, title punctuation),
+the pattern of section 13.25; on the corpus-v3 `.bib` track this lowers the point value of
+`VERIFIED` precision from 0.954 to 0.953. The two rows that are no longer unsafe are one reference
+without a registry record (`.bbl` and PDF), which 0.2.2 verified against another work because the
+entry's author, as read, agreed with the record's author only through a given name.
+
+**Pasted lists** (corpus-v1 dev/validation, corpus-v2, corpus-v3 and corpus-v4 paste tracks): every
+target of sections 13.31 and 13.32, every gate file, the summary and the paste-diagnose counts are
+identical between the two versions, and so are the corrections and suggestions. 0.2.3 changes 239,
+291, 435 and 303 verdict rows: 230, 276, 424 and 302 rows of real conference papers without a DOI
+move from `UNVERIFIED` to `VERIFIED` through DBLP's record, all linked to the gold work (strict
+identity precision on corpus-v3 0.9497 -> 0.9517, on corpus-v4 0.9432 -> 0.9450); 9, 15 and 11 rows
+move to `AMBIGUOUS` (accepted by the gold), because DBLP's and OpenAlex's author lists for these
+papers differ; one hybrid on corpus-v4 moves from `AMBIGUOUS` to `UNVERIFIED`. No reference becomes
+`LIKELY_FABRICATED` or is newly accused.
+
+**Real lists** (test-real, test-real-2, real-dev-2): no verdict, best match, correction or issue
+changes.
+
+**Found and fixed while measuring.** A development state of 0.2.3 verified one correctable corpus-v4
+reference (3 rows: Harvard, Harvard from Word, MLA 9) through its arXiv preprint record: the
+reference cites the NeurIPS paper with a wrong last page, was read without its venue, and the
+preprint record, which has no pages, outweighed the merged OpenAlex work. 0.2.3 does not certify a
+preprint record for a reference that states a published version's volume, pages or venue while a
+merged OpenAlex work holds the same paper (`verdict.merged_versions_preprint@1`); the reference is
+`UNVERIFIED`, as in 0.2.2. The same review made the merged-work confirmation stricter (exact title,
+venue not different, a journal or proceedings article of a registry of record); this costs recall
+on 8 corpus-v2 `.bib`/`.bbl`/PDF rows and 30 corpus-v2 paste rows of two COLT papers, whose DBLP
+venue (`COLT`) is not known to equal OpenAlex's ("Conference on Learning Theory"). They stay
+`UNVERIFIED`, as in 0.2.2.
+
+**The author comparison.** On these sets the new comparison changes one verdict (the unsafe
+reference above, 2 rows); otherwise it changes only the names shown in traces (the family name of
+each author instead of the alphabetically first key). Its precision effect is on author lists that
+share only given names with the record, which the corpora hardly contain; it is pinned by unit
+tests.
+
+**Caveat.** None of these sets is held out for 0.2.3: corpus-v2 and corpus-v3 are spent, corpus-v1
+test was seen before, and corpus-v4 was mined while developing 0.2.3. Gold is registry-derived. The
+shipped configuration, which checks capped styles by DOI only, was not scored. A held-out claim for
+0.2.3 needs a fresh sealed set rich in conference papers without a DOI.

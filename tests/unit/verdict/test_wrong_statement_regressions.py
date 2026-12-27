@@ -4,11 +4,14 @@ and an article number with a leading zero. Each case is minimised from a real re
 
 from __future__ import annotations
 
-from citeproof.core.matching.comparators import UNCERTAIN, WorkView, compare_authors
+import pytest
+
+from citeproof.core.matching.comparators import UNCERTAIN, FamilyKeys, WorkView, compare_authors
 from citeproof.core.normalize.names import authors_comparable, corporate_only, parse_name_list
 from citeproof.model import Outcome, Verdict, VerificationResult, WorkKind
 from citeproof.model.person import Person
-from tests.unit.verdict.builders import Run, doi_id, entry, provider_record
+from citeproof.model.provider import Relation
+from tests.unit.verdict.builders import Run, arxiv_id, doi_id, entry, provider_record
 
 LIGO_DOI = "10.1103/PhysRevLett.116.061102"
 
@@ -82,9 +85,11 @@ def test_corporate_against_persons_is_not_comparable() -> None:
     assert authors_comparable(group, group) and authors_comparable(people, people)
     # a list of people that also names the group is still not a list of the group alone
     assert not authors_comparable(group, (*people, *group))
-    a = WorkView(work_kind=WorkKind.JOURNAL_ARTICLE, authors=group, author_families=(("x",),))
+    a = WorkView(work_kind=WorkKind.JOURNAL_ARTICLE, authors=group, author_families=(FamilyKeys(("x",)),))
     b = WorkView(
-        work_kind=WorkKind.JOURNAL_ARTICLE, authors=people, author_families=(("abbott",), ("abbott",))
+        work_kind=WorkKind.JOURNAL_ARTICLE,
+        authors=people,
+        author_families=(FamilyKeys(("abbott",)), FamilyKeys(("abbott",))),
     )
     assert compare_authors(a, b)[0] == UNCERTAIN
 
@@ -310,9 +315,11 @@ def test_two_sources_agreeing_on_another_order_still_correct_a_book() -> None:
 # -- verdict.merged_versions@1 ---------------------------------------------------------------------
 
 
-def _choi(*, with_dblp: bool) -> VerificationResult:
-    """choi2024vly5 (dev): an ICML 2024 paper whose only match was an OpenAlex work holding the
-    arXiv preprint's DOI and typed as a conference paper (a merged work)."""
+def _choi(*, dblp_arxiv: str | None = None, with_dblp: bool = True) -> VerificationResult:
+    """choi2024vly5 (dev): an ICML 2024 paper whose only match was an OpenAlex work merged from
+    the arXiv preprint and the conference paper. The adapter keeps the preprint's id only as a
+    ``location`` relation, so the work has no identifier of its own; DBLP's proceedings record
+    names the arXiv id only when its ``ee`` points to arXiv (``dblp_arxiv``)."""
     title = "Embodied CoT Distillation From LLM To Edge Robots"
     rec = entry(
         {
@@ -329,10 +336,11 @@ def _choi(*, with_dblp: bool) -> VerificationResult:
         title=title,
         authors="Wonje Choi; Woo Kyung Kim; Honguk Woo",
         year=2024,
-        kind=WorkKind.PROCEEDINGS_ARTICLE,
-        arxiv="2406.03057",
+        kind=WorkKind.OTHER,
         flags=("openalex.preprint_doi_moved",),
     )
+    location = Relation(type="location", target=arxiv_id("2406.03057"), evidence=oa.evidence)
+    oa = oa.model_copy(update={"relations": (location,)})
     run = Run(rec, WorkKind.PROCEEDINGS_ARTICLE)
     run.search("crossref", Outcome.NOT_FOUND)
     run.search("openalex", Outcome.FOUND, oa)
@@ -345,7 +353,7 @@ def _choi(*, with_dblp: bool) -> VerificationResult:
             year=2024,
             kind=WorkKind.PROCEEDINGS_ARTICLE,
             dblp="conf/icml/ChoiKW24",
-            arxiv="2406.03057",
+            arxiv=dblp_arxiv,
             container="ICML",
         )
         run.search("dblp", Outcome.FOUND, dblp)
@@ -359,7 +367,11 @@ def test_a_merged_aggregator_work_alone_is_not_certified() -> None:
     assert "verdict.merged_versions@1" in {t.rule for t in res.trace}
 
 
-def test_a_registry_record_of_the_same_version_confirms_the_merged_work() -> None:
-    res = _choi(with_dblp=True)
+@pytest.mark.parametrize("dblp_arxiv", [None, "2406.03057"], ids=["dblp_without_arxiv", "dblp_with_arxiv"])
+def test_a_registry_record_of_the_same_version_confirms_the_merged_work(dblp_arxiv: str | None) -> None:
+    """Without the arXiv id the DBLP record shares no identifier with the merged work; it is
+    its published half (``resolve.merged_work_version@1``), not a competitor (AMBIGUOUS)."""
+    res = _choi(dblp_arxiv=dblp_arxiv)
     assert res.verdict in (Verdict.VERIFIED, Verdict.VERIFIED_WITH_CORRECTIONS)
+    assert res.best_match is not None and res.best_match.candidate_id == "dblp:conf/icml/ChoiKW24"
     assert "verdict.merged_versions@1" not in {t.rule for t in res.trace}

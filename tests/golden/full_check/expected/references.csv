@@ -1,14 +1,14 @@
 # citeproof references.csv layout 1
-# citeproof: 0.2.2
+# citeproof: 0.2.3
 # command: check
-# result_hash: b71530c10ee768aec90456ab3e4708bdb662c5a6a7dd4f0c2593ee4720be3172
+# result_hash: bf964d829ed18fda4c761f0e181f53d417af0389890a918c4543151ad6074d02
 # config_hash: dfd3ce859295d75ff3f16e3eefe292ccc6f737c231705f22b70b11749b7b9195
 # rules_hash: d199e9cac60d8ad00b98c7379a0857d97bf94fa7a3bdf311f4c29d054fd7f50e
 # suppressions_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
 # baseline_sha256: 38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed
 # approvals_sha256: 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
 # style: bst:plain sha256=19f2cf88686b86aaa8e65d5f0313a92499815761e04b42e84ea2c3dc3685ada9
-# snapshot_id: b42d9a04fad6442bc3a6aca8b24e659c22b17cb9448daec01b163d8e6b7bc214
+# snapshot_id: e751f9929f46a09006601a1d5fec79b16e2fed40077921e6b140101e1314f7ec
 # as_of_date: 2026-12-11
 # python: 3.12.15
 # unicodedata: 15.0.0
@@ -21,9 +21,9 @@ record_id,path,ordinal,line,source_format,key,label,entry_type,title,first_autho
 54df0cf9e40d80a0:0,paper.pdf,0,,pdf_reference,,[1],inproceedings,Deep residual learning for image recognition,He,4,2016,,,VERIFIED_WITH_CORRECTIONS,proceedings_article,doi:10.1109/cvpr.2016.90,match,42312,1,crossref,,retraction_watch,none_found,0,0,1,,,correction:pending
 54df0cf9e40d80a0:1,paper.pdf,1,,pdf_reference,,[2],article,Deep learning,LeCun,3,2015,,,VERIFIED_WITH_CORRECTIONS,journal_article,doi:10.1038/nature14539,match,42312,1,crossref,,retraction_watch,none_found,0,0,1,,,correction:pending
 54df0cf9e40d80a0:2,paper.pdf,2,,pdf_reference,,[3],article,A mathematical theory of communication,Shannon,1,1948,,,VERIFIED_WITH_CORRECTIONS,journal_article,doi:10.1002/j.1538-7305.1948.tb01338.x,match,42312,1,crossref,,retraction_watch,none_found,0,0,1,,,correction:pending
-54df0cf9e40d80a0:3,paper.pdf,3,,pdf_reference,,[4],incollection,Attention is all you need,Vaswani,8,2017,,,UNVERIFIED,book_chapter,,,,0,crossref; openalex,,,not_checked,0,0,1,,,verdict:UNVERIFIED
+54df0cf9e40d80a0:3,paper.pdf,3,,pdf_reference,,[4],incollection,Attention is all you need,Vaswani,8,2017,,,VERIFIED,book_chapter,dblp:conf/nips/VaswaniSPUJGKP17,match,42312,0,crossref; dblp; openalex,,,not_checked,0,0,0,,,
 ef9f0911013bf11c:0,refs.bib,0,3,bibtex_entry,shannon1948mathematical,,article,A Mathematical Theory of Communication,Shannon,1,1948,10.1002/j.1538-7305.1948.tb01338.x,,VERIFIED,journal_article,doi:10.1002/j.1538-7305.1948.tb01338.x,match,62170,0,crossref; doi_ra; openalex,,retraction_watch,none_found,0,0,1,,,
 ef9f0911013bf11c:1,refs.bib,1,14,bibtex_entry,he2016deep,,inproceedings,Deep Residual Learning for Image Recognition,He,4,2016,10.1109/cvpr.2016.90,,VERIFIED,proceedings_article,doi:10.1109/cvpr.2016.90,match,62170,0,crossref; doi_ra; openalex,,retraction_watch,none_found,0,0,1,,,
 ef9f0911013bf11c:2,refs.bib,2,23,bibtex_entry,lecun2015deep,,article,Deep Learning,LeCun,3,2015,10.1038/nature14539,,VERIFIED,journal_article,doi:10.1038/nature14539,match,62170,0,crossref; doi_ra; openalex,,retraction_watch,none_found,0,0,1,,,
 ef9f0911013bf11c:3,refs.bib,3,34,bibtex_entry,hochreiter1997long,,article,Long Short-Term Memory,Hochreiter,2,1997,10.1162/neco.1997.9.8.1735,,VERIFIED,journal_article,doi:10.1162/neco.1997.9.8.1735,match,62170,0,crossref; doi_ra; openalex,,retraction_watch,none_found,0,1,1,,,
-ef9f0911013bf11c:4,refs.bib,4,45,bibtex_entry,vaswani2017attention,,inproceedings,Attention is All you Need,Vaswani,8,2017,,,UNVERIFIED,proceedings_article,,,,0,crossref; openalex,,,not_checked,0,0,1,,,verdict:UNVERIFIED
+ef9f0911013bf11c:4,refs.bib,4,45,bibtex_entry,vaswani2017attention,,inproceedings,Attention is All you Need,Vaswani,8,2017,,,VERIFIED,proceedings_article,dblp:conf/nips/VaswaniSPUJGKP17,match,42312,0,crossref; dblp; openalex,,,not_checked,0,0,0,,,

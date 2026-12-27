@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from citeproof.config.models import MatchingConfig
-from citeproof.core.matching.comparators import WorkView, compare_all
+from citeproof.core.matching.comparators import WorkView, compare_all, person_family_keys
 from citeproof.core.matching.constraints import (
     AUTHORS_OVERLAP,
     CONSTRAINT_ORDER,
@@ -26,7 +26,6 @@ from citeproof.core.matching.constraints import (
     version_classes_compatible,
 )
 from citeproof.core.matching.scoring import positive_fields, sbmv, total_weight, weight_of
-from citeproof.core.normalize.names import name_keys
 from citeproof.core.normalize.pages import parse_pages
 from citeproof.core.normalize.titles import TitleSource, normalize_title
 from citeproof.core.normalize.venues import normalize_venue
@@ -60,7 +59,7 @@ def v(
         title_search=title,
         title_confidence=title_conf,
         authors=ps,
-        author_families=tuple(tuple(sorted({k.family for k in name_keys(p).all})) for p in ps),
+        author_families=tuple(person_family_keys(p) for p in ps),
         authors_truncated=bool(authors and "others" in authors),
         authors_confidence=author_conf,
         years=years,

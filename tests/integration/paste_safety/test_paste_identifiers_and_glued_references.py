@@ -482,15 +482,18 @@ def test_the_same_authors_in_another_order_stay_a_difference(tmp_path: Path) -> 
 def test_a_family_with_particles_is_not_split_into_parts() -> None:
     """``De Los Reyes`` has particles, not two names: its parts are no keys of their own (a
     printed ``De Los`` stays a family difference); ``García Márquez`` is split."""
+    from citeproof.core.matching.comparators import FamilyKeys
     from citeproof.core.verdict.policy import _with_parts
     from citeproof.model.person import Person
 
-    keys = ("delosreyes",)
+    keys = FamilyKeys(("delosreyes",))
     assert (
         _with_parts(keys, Person(raw="De Los Reyes, Andres", family="De Los Reyes", given="Andres")) == keys
     )
-    split = _with_parts(("garciamarquez",), Person(raw="x", family="García Márquez", given="Juan"))
-    assert "garcia" in split and "marquez" in split
+    split = _with_parts(
+        FamilyKeys(("garciamarquez",)), Person(raw="x", family="García Márquez", given="Juan")
+    )
+    assert "garcia" in split.family and "marquez" in split.family
 
 
 def test_another_family_name_is_still_a_difference_positive_control(tmp_path: Path) -> None:

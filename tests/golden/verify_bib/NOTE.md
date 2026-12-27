@@ -11,8 +11,8 @@ for each key.
   PMC enabled, as in 1.0).
 - No contact email and no API keys were configured. The User-Agent was the generic
   `CiteProof/<version> (+https://github.com/citeproof/citeproof)`.
-- Snapshot id `c4e46e57299b723c6a484c85070f9fe933da51207d0eb67fd0e0a5ab55654df9` (86 of the 88
-  recorded exchanges; see the history below).
+- Snapshot id `8a251e39c9b00a0c13a53782e443926492e8dd7bb85899ab0701392265976a90` (87 exchanges:
+  86 of the 88 first recorded and one DBLP search recorded on 2026-12-26; see the history below).
 - 88 HTTP exchanges recorded:
 
   | Provider | Exchanges |
@@ -82,3 +82,18 @@ Two entries exercise specific rows:
   and no registry of record (Crossref, DataCite, DBLP) answered with the same work. The entry is
   now reported as not confirmed instead of as a mismatch, and no author or pages correction is
   proposed from the OpenAlex record. `lecun2015science` still covers row 8.
+- One DBLP exchange added (snapshot `8a251e39...`), recorded live on 2026-12-26 without contact
+  email or API keys; every other request was answered from the previous recording and no other
+  body changed. The OpenAlex work W2626778328 merges the arXiv preprint of "Attention Is All You
+  Need" with the NeurIPS paper, and a match only such a work holds no longer stops the search
+  (VERIFICATION_PROTOCOL.md section 9.4), so `vaswani2017short` now asks DBLP. DBLP returns the
+  proceedings record `conf/nips/VaswaniSPUJGKP17`, the published half of the merged work
+  (`resolve.merged_work_version@1`), and it moves from `UNVERIFIED` to `METADATA_MISMATCH`: the
+  entry lists three of the eight authors without `and others`, which a registry of record now
+  confirms (author and pages corrections are proposed from DBLP's record). `hybrid2017attention`
+  (three other people under the same title) stays `UNVERIFIED`: DBLP finds nothing for its first
+  author.
+- No re-recording. `authors.family_sequence@1` became `@2` (a given name read in swapped order
+  no longer agrees with the other side's given name, VERIFICATION_PROTOCOL.md section 8.2 step
+  6) and the trace shows each author's primary family key (`lecun; bengio; hinton` instead of
+  `lecun; bengio; geoffrey`). No verdict changed.

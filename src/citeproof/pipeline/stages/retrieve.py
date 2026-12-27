@@ -17,7 +17,10 @@ exhausted at the same point on every run:
 3. **Search phase** when no identifier produced a validated identifier match
    (:func:`~citeproof.core.matching.resolver.search_phase_needed`), one provider at a time in
    the work kind's order, stopping early only under section 9.4
-   (:func:`~citeproof.core.matching.resolver.may_stop_search`).
+   (:func:`~citeproof.core.matching.resolver.may_stop_search`). A match whose work only an
+   aggregator holds, merged from a preprint and its published version
+   (:func:`~citeproof.core.verdict.policy.merged_versions_unconfirmed`), does not stop it: the
+   remaining registries of record are asked, the other providers skipped.
 4. At most one **relation lookup** (section 9.3) for a DOI the adopted record carries that only
    OpenAlex or DBLP reported: doi.org/ra (an answer the run already has is reused), then the
    agency's registry and OpenAlex, each through ``Provider.lookup_related`` so the candidates
@@ -44,6 +47,7 @@ from citeproof.config.models import MatchingConfig
 from citeproof.core.matching.comparators import WorkView, entry_view, identifier_key
 from citeproof.core.matching.constraints import IdentifierState
 from citeproof.core.matching.queries import (
+    RECORD_REGISTRIES,
     Phase,
     PlannedRequest,
     RaAnswer,
@@ -63,6 +67,7 @@ from citeproof.core.matching.resolver import (
     search_phase_needed,
 )
 from citeproof.core.normalize.venues import VenueIndex
+from citeproof.core.verdict.policy import merged_versions_unconfirmed
 from citeproof.core.verdict.retraction import subject_keys
 from citeproof.core.verdict.signals import RaReading
 from citeproof.model.document import Document
@@ -323,16 +328,37 @@ class _Entry:
                     self.states[identifier_key(ident.type, ident.value)] = IdentifierState.ABSENT
 
     def search_phase(self, resolution: Resolution) -> Resolution:
+        """Section 9.2, one search at a time, stopping early under section 9.4.
+
+        A match that may stop the search but whose work only an aggregator holds, merged
+        from a preprint and its published version (``verdict.merged_versions@1``,
+        ``verdict.merged_versions_preprint@1``), does not stop it: the verdict would not
+        certify that match, so the remaining registries of record in the plan
+        (:data:`~citeproof.core.matching.queries.RECORD_REGISTRIES`) are still asked whether
+        they hold the cited version. Other providers (aggregators, plugins) are skipped while
+        that holds, since their records cannot confirm the version. Once a provider adds
+        candidates and the stop conditions no longer hold, the search goes on as an ordinary
+        search, every remaining provider included."""
         if not search_phase_needed(resolution):
             return resolution
+        confirming = False
         for pr in plan_search(self.view, self.run.providers.settings):
+            if confirming and pr.provider not in RECORD_REGISTRIES:
+                continue
             before = len(self.candidates)
             lk = self.add(self.run.call(pr))
             if lk is None or len(self.candidates) == before:
                 continue
             resolution = self.resolution()
+            confirming = False
             if may_stop_search(resolution):
-                break
+                best = resolution.best
+                if (
+                    best is None
+                    or merged_versions_unconfirmed(self.view, best, resolution, self.candidates) is None
+                ):
+                    break
+                confirming = True
         return resolution
 
     def relation_phase(self, resolution: Resolution) -> Resolution:

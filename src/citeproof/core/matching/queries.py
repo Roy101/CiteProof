@@ -70,9 +70,11 @@ from citeproof.model.provider import OutboundQuery, PrivacyPolicy
 
 __all__ = [
     "AGENCY_REGISTRY",
+    "AGGREGATOR_PROVIDERS",
     "DOI_RA",
     "IDENTIFIER_ROUTES",
     "OPENALEX",
+    "RECORD_REGISTRIES",
     "SEARCH_FIELDS",
     "SEARCH_MAX_SURNAMES",
     "SEARCH_ORDER",
@@ -107,6 +109,14 @@ ARXIV: Final = "arxiv"
 PUBMED: Final = "pubmed"
 EUROPEPMC: Final = "europepmc"
 SEMANTICSCHOLAR: Final = "semanticscholar"
+
+#: Providers that aggregate other sources' records: a record may merge several versions of a
+#: work, its identifiers may join versions, and its values are not a registry's own.
+AGGREGATOR_PROVIDERS: Final = frozenset({OPENALEX, SEMANTICSCHOLAR})
+#: Registries of record: a record is the registry's own record of one version of a work, so it
+#: can say which version an aggregator's merged work is (``resolve.merged_work_version@1``,
+#: ``verdict.merged_versions@1``). Any other provider, a plugin's included, never can.
+RECORD_REGISTRIES: Final = frozenset({CROSSREF, DATACITE, DBLP, ARXIV, PUBMED})
 
 #: Registration agency (doi.org/ra ``RA`` value, casefolded) -> its 1.0 registry.
 AGENCY_REGISTRY: Final[Mapping[str, str]] = {"crossref": CROSSREF, "datacite": DATACITE}

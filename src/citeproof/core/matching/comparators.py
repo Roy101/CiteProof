@@ -16,12 +16,15 @@ Comparators and their agreement levels:
   ``exact`` when two keys are equal; ``near`` / ``similar`` at the inclusive thresholds
   ``title_near`` / ``title_similar``; else ``diff``. ``token_set_ratio`` and Jaro-Winkler are
   never used for titles (docs/research/11 section 1.3).
-* ``authors.family_sequence@1``: over the family keys (section 8.2). Two families are
-  compatible when any primary or alternate family key of one equals one of the other's.
-  ``all_family``: the lists are compatible family by family over their full length (equal
-  lengths), or over the shorter length when either list is truncated; ``first_family``: the
-  first families are compatible; ``some_overlap``: the greedy overlap count (section 8.2 step 7,
-  on families) is at least 1; ``none`` otherwise.
+* ``authors.family_sequence@2``: over the family keys (section 8.2, :class:`FamilyKeys`). Two
+  families are compatible when a family key of one (primary or alternate) equals a family key
+  of the other, or when the swapped-order key of one equals a family key of the other and the
+  initials of the name's other word fit the other person's given initials (section 8.2 step
+  6); two swapped-order keys never make a match (they are the two given names). ``all_family``: the
+  lists are compatible family by family over their full length (equal lengths), or over the
+  shorter length when either list is truncated; ``first_family``: the first families are
+  compatible; ``some_overlap``: the greedy overlap count (section 8.2 step 7, on families) is at
+  least 1; ``none`` otherwise.
 * ``year.distance@1``: ``exact`` / ``pm1`` / ``diff`` on ``min |x - y|`` over both year sets
   (section 8.6).
 * ``venue.equivalence@1``: ``same`` when the venues are equivalent (section 8.3), else ``diff``.
@@ -36,8 +39,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
+from dataclasses import field as dc_field
 from typing import Final
 
 from rapidfuzz import fuzz
@@ -45,7 +49,14 @@ from rapidfuzz import fuzz
 from citeproof.config.models import MatchingConfig
 from citeproof.core.normalize.dates import entry_issued
 from citeproof.core.normalize.identifiers import arxiv_from_doi, extract_identifiers
-from citeproof.core.normalize.names import authors_comparable, fold_name, name_keys, parse_name_list
+from citeproof.core.normalize.names import (
+    KeyKind,
+    authors_comparable,
+    fold_name,
+    initials,
+    name_keys,
+    parse_name_list,
+)
 from citeproof.core.normalize.pages import Pages, pages_equal, parse_pages
 from citeproof.core.normalize.records import expand_raw
 from citeproof.core.normalize.titles import TitleSource, and_key, normalize_title
@@ -77,6 +88,7 @@ __all__ = [
     "UNCERTAIN",
     "VENUE_COMPARATOR",
     "YEAR_COMPARATOR",
+    "FamilyKeys",
     "Level",
     "WorkView",
     "compare_all",
@@ -88,11 +100,13 @@ __all__ = [
     "compare_year",
     "entry_view",
     "families_compatible",
+    "families_may_agree",
     "family_overlap",
     "first_author_similarity",
     "identifier_key",
     "level_of_title",
     "names_comparable_views",
+    "person_family_keys",
     "record_view",
     "swapped_name_fits",
     "swapped_name_view",
@@ -106,7 +120,7 @@ __all__ = [
 
 IDENTIFIER_COMPARATOR: Final = "identifier.same@1"
 TITLE_COMPARATOR: Final = "title.indel_ratio@1"
-AUTHORS_COMPARATOR: Final = "authors.family_sequence@1"
+AUTHORS_COMPARATOR: Final = "authors.family_sequence@2"
 YEAR_COMPARATOR: Final = "year.distance@1"
 VENUE_COMPARATOR: Final = "venue.equivalence@1"
 PAGES_COMPARATOR: Final = "pages.first_last@1"
@@ -149,6 +163,57 @@ _DOI_RE: Final = re.compile(PATTERNS[IdentifierType.DOI])
 
 
 @dataclass(frozen=True, slots=True)
+class FamilyKeys:
+    """The family keys of one person (section 8.2 steps 3-6), in two kinds.
+
+    * ``family``: the keys of the family name as written, the primary key first (the key
+      shown in traces), then its alternates in section 8.2 order (German transliteration,
+      without particles) and the comparison-only keys (``authors.unsplit_name@1``,
+      ``authors.corporate_split@1``, ``authors.swapped_name@1``, the parts of a compound
+      family).
+    * ``swapped``: the swapped-order key of an unsplit two-token name written without a comma
+      (section 8.2 step 5 (c)): the *given* name read as a family name, so that ``Zhang Wei``
+      and ``Wei Zhang`` agree. A key that is also a ``family`` key is not repeated here.
+
+    A swapped key agrees only with the other person's ``family`` keys, and only when the other
+    word of the name agrees too (:func:`families_compatible`, section 8.2 step 6): the initials
+    of the word read as given name in the swapped order (``swapped_initials``) and the other
+    person's ``given_initials`` are one a prefix of the other. Two swapped keys never agree:
+    they are two given names, and ``Ashish Smith`` is not ``Ashish Vaswani``; nor does
+    ``Smith Ashish`` (given ``Smith``, family ``Ashish``) agree with ``Ashish Vaswani``.
+
+    ``loose`` holds keys that may name the family under a reading the agreement rule does not
+    accept: the swapped keys and the first word of a name of three or more words written
+    without a comma (``Zhang Wei Ming``). They are used only by :func:`families_may_agree`,
+    to keep two author lists from being called disjoint."""
+
+    family: tuple[str, ...] = ()
+    swapped: tuple[str, ...] = ()
+    given_initials: str = dc_field(default="", compare=False, repr=False)
+    swapped_initials: str = dc_field(default="", compare=False, repr=False)
+    loose: tuple[str, ...] = dc_field(default=(), compare=False, repr=False)
+
+    def __bool__(self) -> bool:
+        return bool(self.family)
+
+    @property
+    def primary(self) -> str | None:
+        """The primary family key (the first ``family`` key), ``None`` for a person without
+        one."""
+        return self.family[0] if self.family else None
+
+    def with_family(self, *keys: str) -> FamilyKeys:
+        """These keys plus further ``family`` keys (appended, empty and repeated keys skipped);
+        a key that was only a swapped key becomes a family key."""
+        added = tuple(k for k in dict.fromkeys(keys) if k and k not in self.family)
+        if not added:
+            return self
+        return replace(
+            self, family=(*self.family, *added), swapped=tuple(k for k in self.swapped if k not in added)
+        )
+
+
+@dataclass(frozen=True, slots=True)
 class WorkView:
     """The normalized comparison view of one side (entry or provider record).
 
@@ -156,7 +221,7 @@ class WorkView:
       a record its title, title + subtitle and alternate titles), de-duplicated in order.
     * ``title_search``: the search form of the title (section 8.1), entries only.
     * ``authors``: persons without ``others`` markers; ``author_families`` holds, per person,
-      the sorted family keys (primary and alternates).
+      its :class:`FamilyKeys`.
     * ``years``: the year set (sorted, unique); for an entry its year.
     * ``doi_readings``: per distinct DOI identifier, its readings (base reading first).
     * ``id_keys``: ``doi:<doi>`` / ``arxiv:<id>`` keys of every DOI reading and the arXiv id
@@ -173,7 +238,7 @@ class WorkView:
     title_reasons: tuple[str, ...] = ()
     title_stamps: tuple[str, ...] = ()
     authors: tuple[Person, ...] = ()
-    author_families: tuple[tuple[str, ...], ...] = ()
+    author_families: tuple[FamilyKeys, ...] = ()
     authors_truncated: bool = False
     authors_confidence: Confidence = Confidence.EXACT
     years: tuple[int, ...] = ()
@@ -276,8 +341,17 @@ CORPORATE_WORDS: Final = frozenset(
 )  # fmt: skip
 
 
-def _families(person: Person, *, record: bool = False) -> tuple[str, ...]:
-    keys = tuple(sorted({k.family for k in name_keys(person).all if k.family}))
+def person_family_keys(person: Person, *, record: bool = False) -> FamilyKeys:
+    """The :class:`FamilyKeys` of one person (section 8.2 steps 3-5): the keys of
+    :func:`~citeproof.core.normalize.names.name_keys`, the swapped-order key kept apart, plus
+    the comparison-only keys. ``record`` is set for a provider record's person
+    (``authors.unsplit_name@1``). Duplicate consolidation uses the same keys."""
+    keys = [k for k in name_keys(person).all if k.family]
+    family = tuple(dict.fromkeys(k.family for k in keys if k.kind is not KeyKind.SWAPPED))
+    swapped = tuple(dict.fromkeys(k.family for k in keys if k.kind is KeyKind.SWAPPED))
+    swapped = tuple(k for k in swapped if k not in family)
+    swapped_ini = next((k.initials for k in keys if k.kind is KeyKind.SWAPPED), "") if swapped else ""
+    out = FamilyKeys(family, swapped, initials(person), swapped_ini, (*swapped, *_leading_word(person)))
     if (
         record
         and person.literal is None
@@ -288,10 +362,8 @@ def _families(person: Person, *, record: bool = False) -> tuple[str, ...]:
     ):
         # ``authors.unsplit_name@1`` (:func:`unsplit_name_view`): a registry record whose family
         # name holds the whole name and no given name (DataCite ``familyName: "Ada Lovelace"``)
-        # also has the key of its last word. Appended: the first key is unchanged.
-        last = fold_name(person.family.split()[-1])
-        if last and last not in keys:
-            keys = (*keys, last)
+        # also has the key of its last word. Appended: the primary key is unchanged.
+        out = out.with_family(fold_name(person.family.split()[-1]))
     if (
         person.literal is None
         and person.given
@@ -299,19 +371,32 @@ def _families(person: Person, *, record: bool = False) -> tuple[str, ...]:
         and not person.von
         and fold_name(person.family) in CORPORATE_WORDS
     ):
-        whole = fold_name(f"{person.given} {person.family}")
-        if whole and whole not in keys:
-            # appended: the person's first key (used for blocking and display) is unchanged
-            keys = (*keys, whole)
-    return keys
+        # appended: the primary key (used for display) is unchanged
+        out = out.with_family(fold_name(f"{person.given} {person.family}"))
+    return out
+
+
+def _leading_word(person: Person) -> tuple[str, ...]:
+    """The key of the first word of a name of three or more words written without a comma
+    (``Zhang Wei Ming``, read as given ``Zhang Wei`` and family ``Ming``): the family of a
+    family-first name whose given name has two words. A loose key only (:class:`FamilyKeys`)."""
+    if person.literal is not None or person.von or person.suffix or not person.given or not person.family:
+        return ()
+    if "," in person.raw:
+        return ()
+    words = [*person.given.split(), *person.family.split()]
+    if len(words) < 3:
+        return ()
+    key = fold_name(words[0])
+    return (key,) if len(key) >= 2 else ()
 
 
 def _authors(
     persons: Sequence[Person], *, record: bool = False
-) -> tuple[tuple[Person, ...], tuple[tuple[str, ...], ...], bool]:
+) -> tuple[tuple[Person, ...], tuple[FamilyKeys, ...], bool]:
     kept = tuple(p for p in persons if not p.is_others)
     truncated = len(kept) != len(persons)
-    return kept, tuple(_families(p, record=record) for p in kept), truncated
+    return kept, tuple(person_family_keys(p, record=record) for p in kept), truncated
 
 
 def text_script(text: str | None) -> str | None:
@@ -422,8 +507,8 @@ def swapped_name_view(entry: WorkView, record: ProviderRecord) -> WorkView:
         if i >= len(fams) or not swapped_name_fits(ep, rp):
             continue
         key = fold_name(ep.family or "")
-        if key and key not in fams[i]:
-            fams[i] = (*fams[i], key)
+        if key and key not in fams[i].family:
+            fams[i] = fams[i].with_family(key)
             changed = True
     return replace(view, author_families=tuple(fams)) if changed else view
 
@@ -689,29 +774,67 @@ def level_of_title(score: float, exact: bool, cfg: MatchingConfig) -> Level:
 CORPORATE_KEY_MIN: Final = 20
 
 
-def families_compatible(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
-    """Two persons' family key sets share a key (section 8.2 step 6, family part). A corporate
-    name (a key of at least :data:`CORPORATE_KEY_MIN` characters) is also compatible with a
-    longer key it begins: "Deutsche Gesellschaft fur Psychiatrie und Psychotherapie" and the
-    same body followed by a garbled acronym are one author."""
-    if any(k in b for k in a):
+def families_compatible(a: FamilyKeys, b: FamilyKeys) -> bool:
+    """Two persons' family keys agree (section 8.2 step 6, family part): a family key of one
+    equals a family key of the other, or the swapped-order key of one (``Zhang Wei`` read
+    family-first) equals a family key of the other. Two swapped-order keys never agree: they
+    are the persons' given names, and an equal given name says nothing about the family
+    (``Ashish Smith`` is not ``Ashish Vaswani``). A corporate name (a family key of at least
+    :data:`CORPORATE_KEY_MIN` characters) is also compatible with a longer key it begins:
+    "Deutsche Gesellschaft fur Psychiatrie und Psychotherapie" and the same body followed by a
+    garbled acronym are one author."""
+    if any(k in b.family for k in a.family):
+        return True
+    if any(k in b.family for k in a.swapped) and _swap_fits(a, b):
+        return True
+    if any(k in a.family for k in b.swapped) and _swap_fits(b, a):
         return True
     return any(
         len(short) >= CORPORATE_KEY_MIN and long.startswith(short)
-        for x in a
-        for y in b
+        for x in a.family
+        for y in b.family
         for short, long in ((x, y) if len(x) <= len(y) else (y, x),)
     )
 
 
-def family_overlap(a: Sequence[tuple[str, ...]], b: Sequence[tuple[str, ...]]) -> int:
+def _swap_fits(swapped: FamilyKeys, other: FamilyKeys) -> bool:
+    """The swapped reading of ``swapped`` holds against ``other`` only when the other word
+    agrees too: the initials of the word that reading takes as given name and ``other``'s
+    given initials are both known and one is a prefix of the other (section 8.2 step 6)."""
+    x, y = swapped.swapped_initials, other.given_initials
+    if not x or not y:
+        return False
+    return x.startswith(y) or y.startswith(x)
+
+
+def families_may_agree(a: FamilyKeys, b: FamilyKeys) -> bool:
+    """Whether two persons may be one author under some reading of their names: they are
+    compatible (:func:`families_compatible`), or any of their family, swapped-order and loose
+    keys are equal (an equal given name, ``Zhang Wei Ming`` against ``Wei-Ming Zhang``).
+
+    Never used for agreement. It is used where author lists must be *disjoint* to count as
+    evidence against a reference (the hybrid test H2, ``id.resolves_to_other_work``, the
+    identifier-conflict test): a pair that may be one author is no such evidence, so a
+    reference whose names are romanized or ordered differently abstains instead."""
+    if families_compatible(a, b):
+        return True
+    keys = {*a.family, *a.swapped, *a.loose}
+    return any(k in keys for k in (*b.family, *b.swapped, *b.loose))
+
+
+def family_overlap(
+    a: Sequence[FamilyKeys],
+    b: Sequence[FamilyKeys],
+    agree: Callable[[FamilyKeys, FamilyKeys], bool] = families_compatible,
+) -> int:
     """Greedy overlap count over families (section 8.2 step 7): walk ``a`` in order, pair each
-    family with the first not yet used compatible family of ``b``."""
+    family with the first not yet used family of ``b`` that ``agree`` accepts
+    (:func:`families_compatible`; :func:`families_may_agree` for a disjointness test)."""
     used = [False] * len(b)
     count = 0
     for fa in a:
         for j, fb in enumerate(b):
-            if not used[j] and families_compatible(fa, fb):
+            if not used[j] and agree(fa, fb):
                 used[j] = True
                 count += 1
                 break
@@ -719,17 +842,22 @@ def family_overlap(a: Sequence[tuple[str, ...]], b: Sequence[tuple[str, ...]]) -
 
 
 def first_author_similarity(a: WorkView, b: WorkView) -> float | None:
-    """SBMV ``first_author`` value: ``fuzz.ratio`` of the first family keys / 100, maximized
-    over alternate keys; ``None`` when ``a`` has no first author, 0.0 when only ``b`` lacks one."""
+    """SBMV ``first_author`` value: 1.0 when the first authors' families are compatible
+    (:func:`families_compatible`), else ``fuzz.ratio`` of their family keys / 100, maximized
+    over the family keys (a swapped-order key, a given name, is never compared by similarity);
+    ``None`` when ``a`` has no first author, 0.0 when only ``b`` lacks one."""
     if not a.author_families:
         return None
     if not b.author_families:
         return 0.0
-    if not a.author_families[0]:
+    fa, fb = a.author_families[0], b.author_families[0]
+    if not fa:
         return None
-    if not b.author_families[0]:
+    if not fb:
         return 0.0
-    return max((1.0 if x == y else _ratio(x, y)) for x in a.author_families[0] for y in b.author_families[0])
+    if families_compatible(fa, fb):
+        return 1.0
+    return max(_ratio(x, y) for x in fa.family for y in fb.family)
 
 
 def year_gap(a: WorkView, b: WorkView) -> int | None:
@@ -784,13 +912,19 @@ def compare_title(
 
 
 def _families_text(view: WorkView) -> str | None:
+    """The trace form of an author list: each person's primary family key."""
     if not view.author_families:
         return None
-    return "; ".join(fams[0] if fams else "" for fams in view.author_families)
+    return "; ".join(fams.primary or "" for fams in view.author_families)
 
 
 def compare_authors(a: WorkView, b: WorkView) -> tuple[Level, str | None, str | None]:
-    """``authors.family_sequence@1``: ``(level, left families, right families)``."""
+    """``authors.family_sequence@2``: ``(level, left families, right families)``.
+
+    ``@2`` (was ``@1``): an equal given name no longer makes two families compatible
+    (:func:`families_compatible`): two equal swapped-order keys never agree, and a swapped-order
+    key agrees with a family key only when the initials of the name's other word fit. The trace
+    shows each person's primary family key."""
     left, right = _families_text(a), _families_text(b)
     fa, fb = a.author_families, b.author_families
     if not fa or not fb:

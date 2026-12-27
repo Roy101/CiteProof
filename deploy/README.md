@@ -80,7 +80,7 @@ change `--checks-per-address` in the systemd unit); 30 is the largest value.
 - The deploy files of the release on the VM:
 
 ```bash
-git clone --depth 1 --branch v0.2.2 https://github.com/Roy101/CiteProof.git ~/citeproof
+git clone --depth 1 --branch v0.2.3 https://github.com/Roy101/CiteProof.git ~/citeproof
 cd ~/citeproof
 ```
 
@@ -137,7 +137,7 @@ sudo sh deploy/docker-run.sh
 ```
 
 The script makes `/srv/citeproof` (owned by user id 10001, the user inside the image, readable
-by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.2`, starts the
+by nobody else), pulls `ghcr.io/roy101/citeproof:0.2.3`, starts the
 container on `127.0.0.1:8000` with 3 GB of memory, 2 processors and rotated logs, writes the
 cleanup job and waits until the server answers. It restarts with the machine.
 `SESSION_HOURS=6`, `MEMORY=6g` or `CPUS=4` before `sh` change those settings.
@@ -146,7 +146,7 @@ cleanup job and waits until the server answers. It restarts with the machine.
 the first `docker pull` on the VM fails with `denied` until you change it once: on GitHub,
 open your profile > Packages > citeproof > Package settings > Change visibility > Public. Then
 check from any machine without logging in: `docker logout ghcr.io; docker pull
-ghcr.io/roy101/citeproof:0.2.2`.
+ghcr.io/roy101/citeproof:0.2.3`.
 
 The style engines (bibtex, pandoc) then run with resource limits only. For the bubblewrap
 sandbox add `SANDBOX=1` (it loosens Docker's own confinement so that bubblewrap can start; see
@@ -184,8 +184,8 @@ itself, and its only argument is the host name, never a version:
 
 ```bash
 cd ~/citeproof
-git fetch --depth 1 origin tag v0.2.2
-git -c advice.detachedHead=false checkout v0.2.2
+git fetch --depth 1 origin tag v0.2.3
+git -c advice.detachedHead=false checkout v0.2.3
 sudo sh deploy/docker-run.sh
 ```
 
@@ -208,7 +208,7 @@ sudo cp deploy/nginx/citeproof.conf /etc/nginx/sites-available/citeproof
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-In 0.2.2 only a comment of the file changed, so installing it again is not needed. The change
+The file did not change in 0.2.3, and in 0.2.2 only a comment of it changed, so installing it again is not needed. The change
 of 0.2.1 only adds file types to `gzip_types` (the website's files are then sent compressed);
 it is optional, and the website works without it. If you use a university certificate and
 changed `ssl_certificate` and `ssl_certificate_key` in your copy of `nginx/citeproof.conf`,
@@ -221,9 +221,9 @@ own image and passes only the options that release knows.
 
 ```bash
 cd ~/citeproof
-git fetch --depth 1 origin tag v0.2.1
-git -c advice.detachedHead=false checkout v0.2.1
-sudo sh deploy/docker-run.sh            # roll back to 0.2.1
+git fetch --depth 1 origin tag v0.2.2
+git -c advice.detachedHead=false checkout v0.2.2
+sudo sh deploy/docker-run.sh            # roll back to 0.2.2
 docker restart citeproof                # or just restart the running one
 ```
 
@@ -237,7 +237,7 @@ release, and restart:
 
 ```bash
 cd ~/citeproof                      # the checkout of the new tag
-sudo /opt/citeproof/bin/pip install "citeproof[api,server]==0.2.2"
+sudo /opt/citeproof/bin/pip install "citeproof[api,server]==0.2.3"
 sudo cp deploy/systemd/citeproof.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl restart citeproof
 ```
