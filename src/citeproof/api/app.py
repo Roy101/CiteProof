@@ -447,7 +447,7 @@ def problem_status(exc: CiteProofError) -> int:
         return 404
     if exc.code == "queue_full":
         return 429
-    if exc.code == "workspace_busy":
+    if exc.code in ("workspace_busy", "stale_selection"):
         return 409
     if exc.code == "server_busy":
         return 503

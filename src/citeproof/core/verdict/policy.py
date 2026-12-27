@@ -141,6 +141,7 @@ from citeproof.core.normalize.titles import (
     title_key,
 )
 from citeproof.core.normalize.venues import (
+    PLATFORM_VENUE_FLAG,
     SERIES_CONTAINER_FLAG,
     VenueIndex,
     is_entry_series,
@@ -223,6 +224,7 @@ __all__ = [
     "ENVELOPE_RULE",
     "LOCATORS_RULE",
     "NUMBERS_RULE",
+    "PLATFORM_VENUE_FLAG",
     "POLICY_RULE",
     "RECORD_KIND_RULE",
     "RENDERED_RULE",
@@ -301,9 +303,6 @@ AGGREGATOR_RULE: Final = "verdict.aggregator_values@1"
 #: A TeX display formula in a registry title: the deposit kept the formula next to its plain
 #: rendering, so the title is not a value to adopt.
 TITLE_MATH_MARK: Final = "$$"
-#: Flag of an OpenAlex record whose container title is an e-book platform's name ("Springer
-#: eBooks"): a catalogue, never the venue (the provider sets it, ``openalex.repository_location@1``).
-PLATFORM_VENUE_FLAG: Final = "openalex.platform_venue"
 _RETRACTION_VERDICTS: Final = frozenset(
     {Verdict.VERIFIED, Verdict.VERIFIED_WITH_CORRECTIONS, Verdict.METADATA_MISMATCH}
 )

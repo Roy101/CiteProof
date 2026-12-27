@@ -87,6 +87,7 @@ def _bodies(as_of: str) -> dict[tuple[str, str], Body]:
         ("PATCH", f"{API}/corrections/{{correction_id}}"): lambda _i: {
             "json": {"state": "approved", "note": ""}
         },
+        ("POST", f"{API}/runs/{{run_id}}/corrections/accept-safe"): lambda _i: {"json": {"digest": "0" * 64}},
         ("POST", f"{API}/projects/{{project_id}}/suppressions"): lambda _i: {
             "json": {"rule_id": "CP-COV-002", "key": "x", "justification": "x"}
         },
@@ -101,6 +102,9 @@ def _bodies(as_of: str) -> dict[tuple[str, str], Body]:
         },
         ("POST", "/runs/{run_id}/corrections/decisions"): lambda i: {
             "data": {"state": "approved", "correction": i["correction_id"]}
+        },
+        ("POST", "/runs/{run_id}/corrections/accept-safe"): lambda _i: {
+            "data": {"digest": "0" * 64, "next": "/"}
         },
         ("POST", "/projects/{project_id}/suppressions"): lambda _i: {
             "data": {"rule_id": "CP-COV-002", "key": "x", "justification": "x"}

@@ -45,6 +45,7 @@ RUN_PAGES: dict[str, str] = {
     "issues-empty-filter": "/issues?q=no-such-finding-anywhere",
     "duplicates": "/duplicates",
     "corrections": "/corrections",
+    "accept-safe": "/corrections/accept-safe",
     "citations": "/citations",
     "style": "/style",
     "statistics": "/stats",

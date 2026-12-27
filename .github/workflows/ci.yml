@@ -44,11 +44,11 @@ jobs:
       - name: Install the locked environment
         run: uv sync --locked --extra dev --extra api --extra pandoc --extra server
       - name: ruff check
-        run: uv run --no-sync ruff check src tests scripts hatch_build.py
+        run: uv run --no-sync ruff check src tests scripts hatch_build.py packaging/github-action
       - name: ruff format --check
-        run: uv run --no-sync ruff format --check src tests scripts hatch_build.py
+        run: uv run --no-sync ruff format --check src tests scripts hatch_build.py packaging/github-action
       - name: mypy (strict)
-        run: uv run --no-sync mypy src
+        run: uv run --no-sync mypy src packaging/github-action/citeproof_action.py
 
   test:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})

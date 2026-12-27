@@ -1204,7 +1204,11 @@ For the adopted value of a field, `agreeing_lineages` lists the source lineages 
 - the verdict is `VERIFIED_WITH_CORRECTIONS`
 - the rule's correction policy allows `autofix`
 - identity fields have basis `identifier_lookup` (`Correction` validator)
-- the value is confirmed by at least `requires_agreement` distinct lineages, with no conflict (section 14.2)
+- the value is confirmed by at least `requires_agreement` distinct lineages, with no conflict (section 14.2). Page values are compared in their canonical form (`parse_pages`, then the BibTeX form), so `{725--737}` from Crossref and `725-737` from OpenAlex agree.
+- a `pages` value is one strictly ascending page range `a--b` written in full; an article number or a single page (`e1000403`, `40`, `1--1`), an abbreviated range (`1425--37`), a range that would replace an article number or a single page in the entry (`7192646` -> `1--13`), a range from page 1 where the entry's value did not start there (Crossref gives some article-numbered journals the page span of the article's PDF), and a change that only drops or adds a page's letter prefix or suffix (`S57-67` -> `57--67`: a supplement page whose `S` one registry leaves out) are `downgraded:pages_form` and need a person's approval
+- a `volume` or `number` value is a plain designation: a number without a leading zero, optionally with one letter (`12A`), `S<n>`, a roman numeral or an ascending range (`1-2`); a registry's own notation (`Volume 13`, `2_suppl`, `0`, `05`) and a change that only rewrites the notation of the entry's value (`suppl 2` -> `S2`) are `downgraded:value_form`
+- a value from a record of an article published ahead of its issue (Crossref volume `PP`, whose issue `99` and pages `1-1` are placeholders) is `downgraded:early_access`
+- a value of the publication (venue, volume, number, pages, doi) from a record of another known kind of publication than the entry type cites (a journal article for an `@inproceedings`, a proceedings paper for an `@article`) is `downgraded:record_kind`; a record of unknown kind or a preprint is left to the other gates
 - the diff is not a REMOVE
 
 ### 14.4 Values that are never adopted
@@ -1306,6 +1310,78 @@ LF line ends, exactly one final line end); the browser edition writes the same b
 `result_hash` identifies the exact input bytes and names, so the same list saved as
 `refs.txt`, or with CRLF line ends, gives a different `result_hash` while the verdicts and the
 corrected list are the same.
+
+### 14.7 Safe fixes and added fields (`corrections.fill@1`)
+
+"Accept all safe fixes" (web corrections page, `citeproof fix --accept-safe`,
+`POST /runs/{rid}/corrections/accept-safe`) approves in one action every correction marked
+`safe`. The planner marks a correction `safe` only when nothing about the entry or the value
+calls for a person's judgement; when in doubt a correction is not safe and stays in the review
+queue. Two kinds of correction can be safe:
+
+- **a fix** (`kind: fix`): an `autofix` correction (section 14.3, whose form gates every value
+  has passed) of an entry that passes the record gates below, that changes values only and
+  takes every value from registry evidence (no removal, no rule or duplicate-consolidation
+  value, identity fields only from the identifier lookup). An addition is safe only as a fill:
+  a field added from an aggregator alone (OpenAlex, Semantic Scholar) is never safe. An
+  `autofix` correction that is not safe gets `; safe:<gate>` in its `reason`, naming why
+  (a record gate, `source` for an addition that is not a fill, `value_source`);
+- **an added field** (`kind: fill`): one diff that adds a field the entry lacks, from the
+  registry record of the confirmed match, passing every fill gate below. Fills keep the mode
+  their rule gives them (mostly `suggest`): a value is written only with the user's consent.
+
+A single ADD from a registry of record (`crossref`, `datacite`, `dblp`, `arxiv`, `pubmed`) on an
+entry that passes the record gates is a fill whether or not it passes the other gates; one that
+fails a gate keeps its mode and gets `; fill:<gate>` in its `reason`, naming the first failing
+gate. On an entry that fails a record gate the same diff is a plain correction (`kind: fix`), so
+a reference that is not verified never shows a value "added from" a registry.
+
+| Gate | A fill is safe only when |
+|---|---|
+| `verdict` (record) | the verdict is `VERIFIED` or `VERIFIED_WITH_CORRECTIONS` |
+| `retraction` (record) | no retraction, withdrawal or expression of concern is reported |
+| `source_format` (record) | the record is a `.bib` or biblatex entry (a reference list or PDF reference has no entry to fill) |
+| `extraction` (record) | the entry was read with high or exact confidence |
+| `review` (record) | the entry is not a non-canonical member of a duplicate group and no key rename is pending |
+| `absent` | the diff is an ADD and the entry has no value, even an empty one, under any name of the field (`journal`/`journaltitle`/`booktitle`, `number`/`issue`, `pages`/`eid`/`articleno`/`numpages`, `volume`, `doi`) |
+| `inherited` | the entry has no `crossref`/`xdata` parent, or (for `pages` and `doi`) no parent in the chain has the field |
+| `entry_type` | the type prints the field: `@article` journal, volume, number, pages, doi; `@inproceedings`/`@conference`/`@incollection`/`@inbook` booktitle, pages, doi; every other type doi only |
+| `source` | the value's record is a registry of record in the cluster, never an aggregator; no venue from DBLP (its short names); never `publisher` (Crossref member names and DataCite's `arXiv` are not the imprint a reference prints) |
+| `version` | the record has the entry's version class (preprint or published) and no record of the cluster is of the other class: a preprint's value never fills a published citation, and the reverse |
+| `agreement` | every other retrieved record of the work that has the field agrees, aggregators included (normalized as in section 14.2) |
+| `basis` | a `doi` comes from the record retrieved by the entry's own identifier (so a DOI found by search is never safe); other fields from that record, or from a search match confirmed by two independent lineages |
+| `form` | for a published entry, the record is the kind of publication its type cites (`@article`: a journal article; `@inproceedings`, `@conference`, `@incollection`, `@inbook`: a proceedings paper or a chapter), so a conference paper takes no venue, pages or DOI from its journal version; pages: one range as in section 14.3 (written in full, strictly ascending, not from page 1, not from an early-access record); venue: no series-container or e-book platform flag, not a book series named as a booktitle (`Lecture Notes in ...`, `Communications in Computer and Information Science`, ...), not the container of a whole book; volume/number: a plain designation (section 14.3) from a journal-article record that is not early access; doi: the record's own DOI, from its registration agency, not a dataset, software or other versioned kind, and no `10.48550`/posted-content DOI for a published entry |
+| `writable` | writing the value keeps the user's brace protection (section 14.5) |
+| `unique` | no other correction proposes a different value for the same field |
+
+**Field names.** A fill writes `journal`, `booktitle`, `volume`, `number`, `pages` or `doi`,
+escaped like every written value (section 14.5). In a file whose entries name the journal only
+`journaltitle` (biblatex), a journal fill is written as `journaltitle`; `issue` and `eid` are
+never written. No non-standard field is added.
+
+**Marked for review.** Every written fill is listed in the diff header (`# added fields (from
+the registry record; check them):`, one line per field with its registry and evidence id), in
+`review-required.bib` (reason `fill:added`, with the value and its source) and on the web
+corrections page ("Added from Crossref", with a Revert button). A fill waiting for a decision
+has the reason `fill:pending`.
+
+**Limits.** The record gates accept a retraction status `not_checked` (the retraction sources
+were not reached, or are off in an offline or replayed run without their answers): the
+reference list and the report show that status, and a fill's value does not depend on it. The
+`agreement` gate compares the records that were retrieved: when the other registries were
+unavailable or rate-limited, a cluster may hold the source record alone, and the gate then has
+nothing to compare. The form gates exist for that case.
+
+**The safe set** of a run is every safe correction not rejected under the decisions stored now.
+Its digest is the SHA-256 of the canonical JSON `{"v": 1, "ids": [sorted ids]}`; the accepting
+request carries the digest of the set it showed, and a different current digest (a safe
+correction was rejected or its decision withdrawn in between, or the run is no longer the
+project's latest; approving one keeps the digest) is refused with `409` and approves nothing.
+The set is computed and its digest compared inside the write transaction that stores the
+approvals, so a decision stored by another request cannot be overwritten. Accepting the same set again approves nothing new. Each approval is stored as
+its own USER evidence record (`"via": "accept_safe"` and the set's digest). Exports with
+`?decisions=current` (`bib-corrected`, `diff`, `bib-review`) apply the decisions stored now, so a
+download includes accepted fixes without a new run. The headers of such an export keep the run's command and `snapshot_id`; its `result_hash` and `approvals_sha256` describe the result under those decisions (a replay of the run reproduces the run's own `result_hash`).
 
 ---
 

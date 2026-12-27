@@ -7,6 +7,11 @@ proposed change itself, so an approval survives unrelated edits of the .bib file
 applied fix, a typo fix elsewhere, an inserted entry). Approvals whose identity no longer
 occurs are reported as orphaned (CP-ENG-003, stage-finding code ``engine.approval_orphaned``;
 RULE_SPECIFICATION.md sections 4.1 and 15).
+
+Kinds and safe corrections (VERIFICATION_PROTOCOL.md section 14.7): a ``fill`` adds one field
+the entry lacks, with the value of the registry record of the confirmed match; every other
+correction is a ``fix``. ``safe`` marks the corrections that "Accept all safe fixes" approves in
+one action. Neither changes ``correction_id``.
 """
 
 from __future__ import annotations
@@ -16,13 +21,14 @@ from typing import Any, Final
 from pydantic import Field, model_validator
 
 from citeproof.model.base import CPModel, SortedStrs, canonical_dumps, sha256_hex
-from citeproof.model.enums import ApprovalState, CorrectionMode, DiffBasis, DiffOp
+from citeproof.model.enums import ApprovalState, CorrectionKind, CorrectionMode, DiffBasis, DiffOp
 from citeproof.model.evidence import EvidenceRef
 
 __all__ = [
     "IDENTIFIER_FIELDS",
     "IDENTITY_FIELDS",
     "PROVIDER_LINEAGE",
+    "REGISTRIES_OF_RECORD",
     "Correction",
     "FieldDiff",
     "lineage_of",
@@ -54,6 +60,11 @@ PROVIDER_LINEAGE: Final[dict[str, str]] = {
     "pubmed": "nlm",
     "europepmc": "nlm",
 }
+
+
+#: Providers whose records are the registry of record of a work (the deposit itself, not an
+#: aggregation of other deposits). Only their values are added to an entry as a fill.
+REGISTRIES_OF_RECORD: Final[frozenset[str]] = frozenset({"crossref", "datacite", "dblp", "arxiv", "pubmed"})
 
 
 def lineage_of(provider: str) -> str:
@@ -127,6 +138,12 @@ class Correction(CPModel):
     ``correction_id`` = :meth:`compute_id` over the diffs' identities; it is the primary key
     of the approvals table. ``state`` comes from the approvals store and is covered by the
     run manifest's ``state.approvals_sha256``.
+
+    ``kind`` is ``fill`` when the correction adds one field the entry lacks from a registry of
+    record (:data:`REGISTRIES_OF_RECORD`); the provider of its evidence is the registry the
+    value was "added from". ``safe`` is set by the planner (``corrections.fill@1`` and the
+    autofix gates); a safe correction never removes a value, never rests on a consolidation, a
+    user value or a rule, and is either an ``autofix`` correction or a fill.
     """
 
     correction_id: str = Field(pattern=r"^[0-9a-f]{64}$")
@@ -136,6 +153,8 @@ class Correction(CPModel):
     mode: CorrectionMode
     state: ApprovalState = ApprovalState.PROPOSED
     reason: str = ""
+    kind: CorrectionKind = CorrectionKind.FIX
+    safe: bool = False
 
     @staticmethod
     def compute_id(diffs: tuple[FieldDiff, ...]) -> str:
@@ -160,4 +179,34 @@ class Correction(CPModel):
                     raise ValueError("consolidation and user diffs always need explicit approval")
                 if d.op is DiffOp.REMOVE:
                     raise ValueError("removals are never autofixed")
+        if self.kind is CorrectionKind.FILL:
+            if len(self.diffs) != 1:
+                raise ValueError("a fill adds exactly one field")
+            (d,) = self.diffs
+            if d.op is not DiffOp.ADD:
+                raise ValueError("a fill only adds a field the entry lacks")
+            if d.basis not in (DiffBasis.IDENTIFIER_LOOKUP, DiffBasis.SEARCH_MATCH) or not d.evidence:
+                raise ValueError("a fill takes its value from registry evidence")
+            if d.evidence[0].provider not in REGISTRIES_OF_RECORD:
+                raise ValueError("a fill takes its value from a registry of record, never an aggregator")
+        if self.safe:
+            if self.mode is not CorrectionMode.AUTOFIX and self.kind is not CorrectionKind.FILL:
+                raise ValueError("a safe correction is an autofix correction or a fill")
+            for d in self.diffs:
+                if d.op is DiffOp.REMOVE:
+                    raise ValueError("a safe correction never removes a value")
+                if d.basis in (DiffBasis.CONSOLIDATION, DiffBasis.USER, DiffBasis.RULE):
+                    raise ValueError("a safe correction takes its values from registry evidence")
+                if d.field in IDENTITY_FIELDS and d.basis is not DiffBasis.IDENTIFIER_LOOKUP:
+                    raise ValueError(
+                        f"a safe correction of identity field {d.field!r} needs a lookup of an identifier "
+                        "already in the entry"
+                    )
         return self
+
+    @property
+    def added_from(self) -> str | None:
+        """The registry a fill's value was added from (``None`` for a fix)."""
+        if self.kind is not CorrectionKind.FILL:
+            return None
+        return self.diffs[0].evidence[0].provider

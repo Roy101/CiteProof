@@ -1,5 +1,5 @@
 CiteProof reference list check
-Run result 859fcca2963118381b2f1b7983c2a0037f81b71bed70680ebd12ed46243612e5, as of 2026-12-12.
+Run result 7df42ed51fe8540fb74a7d86018a74819993515e6adb0c3832db0e465f3a66ab, as of 2026-12-12.
 Results come from registry records; a reference marked 'Review' was changed and should be looked at.
 
 List: refs.txt

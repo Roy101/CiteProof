@@ -11,6 +11,7 @@ __all__ = [
     "BaselineState",
     "CitationVia",
     "Confidence",
+    "CorrectionKind",
     "CorrectionMode",
     "DiffBasis",
     "DiffOp",
@@ -434,6 +435,13 @@ class CorrectionMode(StrEnum):
     NONE = "none"  # report only
     SUGGEST = "suggest"  # proposed fix, requires approval
     AUTOFIX = "autofix"  # may be applied without approval when agreement threshold is met
+
+
+class CorrectionKind(StrEnum):
+    """What a correction does to an entry (VERIFICATION_PROTOCOL.md section 14.7)."""
+
+    FIX = "fix"  # changes, adds or removes values of the entry (every correction before 0.2.4)
+    FILL = "fill"  # adds one field the entry lacks, from the registry record of the confirmed match
 
 
 class ApprovalState(StrEnum):

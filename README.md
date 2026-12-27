@@ -13,7 +13,7 @@ Container image: `ghcr.io/roy101/citeproof`
 CiteProof reads your bibliography (`.bib`), your LaTeX source (`.tex`, `.aux`, `.bcf`, `.bbl`),
 the PDF of your paper, or a reference list you paste or give as `.txt`, `.docx` or `.odt`
 (APA, MLA, IEEE, Harvard, Vancouver, Chicago and others; Harvard, Chicago and MLA are checked
-in full, other styles by DOI only in 0.2.3), and checks each reference against Crossref,
+in full, other styles by DOI only in 0.2.4), and checks each reference against Crossref,
 DataCite, OpenAlex, DBLP, arXiv, Semantic Scholar, PubMed, Europe PMC, doi.org and Retraction
 Watch. It tells you:
 
@@ -139,7 +139,7 @@ one up. The web interface, the desktop app and the browser edition have a **Past
 tab with a *Paste your reference list* box for the same lists (by default up to 500 references or 200,000
 characters).
 
-In version 0.2.3 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard, Chicago
+In version 0.2.4 a pasted list (or a `.txt`, `.docx` or `.odt` list) read as Harvard, Chicago
 author-date, MLA or Chicago notes-bibliography is checked in full, with or without a DOI: each
 reference is read into its authors, title, year, venue and DOI and looked up like a `.bib` entry.
 A list read as any other style (APA, IEEE, Vancouver, ACM, Springer, Elsevier and others) is
@@ -205,6 +205,7 @@ step. See the privacy page of the documentation for details.
 | Check without contacting any registry (cached answers only) | `citeproof check refs.bib --offline` |
 | Choose report formats | `citeproof check refs.bib --format html,csv,sarif` |
 | Fail a CI job on errors | `citeproof check refs.bib main.tex --format sarif --fail-on error` |
+| Check on every push with GitHub Actions | `uses: Roy101/CiteProof@v0.2.4` with `files: refs.bib main.tex` ([details](https://citeproof.usask.ca/ci.html)) |
 | Review proposed corrections | `citeproof fix refs.bib` (shows the diff; `--write` saves a corrected copy) |
 | Find duplicate entries | `citeproof dedupe refs.bib` |
 | Render your style and compare | `citeproof render refs.bib --style plain` |

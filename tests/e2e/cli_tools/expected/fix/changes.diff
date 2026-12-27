@@ -1,27 +1,30 @@
 --- a/refs.bib
 +++ b/refs.bib
-@@ -104,7 +104,9 @@
+@@ -104,7 +104,10 @@
    title   = {Deep learning},
    journal = {Nature},
    year    = {2015},
 -  doi     = {10.1038/nature14539}
 +  doi     = {10.1038/nature14539},
 +  number  = {7553},
-+  volume  = {521}
++  volume  = {521},
++  pages   = {436--444}
  }
  
  @article{silver2016pages,
-@@ -114,7 +116,8 @@
+@@ -113,8 +116,9 @@
+   journal = {Nature},
    year    = {2016},
    volume  = {529},
-   pages   = {484--490},
+-  pages   = {484--490},
 -  doi     = {10.1038/nature16961}
++  pages   = {484--489},
 +  doi     = {10.1038/nature16961},
 +  number  = {7587}
  }
  
  @article{hochreiter1997nodoi,
-@@ -263,7 +266,8 @@
+@@ -263,7 +267,8 @@
    year    = {1949},
    volume  = {27},
    pages   = {379--423},
@@ -31,12 +34,13 @@
  }
  
  @article{fabricated2020doi,
-@@ -319,7 +323,9 @@
+@@ -319,7 +324,10 @@
    title   = {Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children},
    journal = {Lancet},
    year    = {1998},
 -  doi     = {10.1016/S0140-6736(97)11096-0}
 +  doi     = {10.1016/S0140-6736(97)11096-0},
++  pages   = {637--641},
 +  number  = {9103},
 +  volume  = {351}
  }

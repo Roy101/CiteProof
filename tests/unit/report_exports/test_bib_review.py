@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from citeproof.formats.bibtex.reader import read_bib
-from citeproof.model.enums import ApprovalState, CorrectionMode
+from citeproof.model.enums import ApprovalState, CorrectionKind, CorrectionMode
 from citeproof.report.bib_exports import bib_review
 from tests.integration.style_compare.helpers import pipeline
 from tests.unit.report_exports.conftest import Project
@@ -73,7 +73,8 @@ def test_findings_and_pending_corrections_are_listed(verify_fix: Project) -> Non
     assert pending
     for c in pending:
         body = blocks[keys[c.record_id] or ""]
-        assert f"pending correction {c.correction_id[:12]} (suggest)" in body
+        what = "added field" if c.kind is CorrectionKind.FILL else "correction"
+        assert f"pending {what} {c.correction_id[:12]} (suggest)" in body
         for d in c.diffs:
             assert f" {d.field}" in body
     with_issue = [i for i in result.issues if i.record_id is not None and not i.suppressions]

@@ -5,11 +5,18 @@ corrected copies:
 
 * every correction a person approved (stored in the project, for example through the web UI);
 * with ``--approve-autofix``, also the ``autofix`` corrections: values read from a lookup of an
-  identifier the entry already has, on which no registry disagrees.
+  identifier the entry already has, on which no registry disagrees;
+* with ``--accept-safe``, every safe fix: the autofix corrections of verified entries that need
+  no review for another reason, and the missing fields added from the registry record of the
+  confirmed match (VERIFICATION_PROTOCOL.md section 14.7). Added fields are listed in the diff
+  header and in ``review-required.bib`` so that they are checked. It does not imply
+  ``--approve-autofix``: an autofix correction that is not safe (on a retracted publication or a
+  duplicate entry, for example) is written only with that flag as well.
 
-Suggestions that wait for a decision are never written; they are listed in
-``review-required.bib``. LaTeX files given as inputs get the key migration of confirmed
-duplicates (probable ones too with ``duplicates.merge_probable``) in the diff.
+Other suggestions that wait for a decision are never written; they are listed in
+``review-required.bib``. A correction rejected in the project is never written. LaTeX files
+given as inputs get the key migration of confirmed duplicates (probable ones too with
+``duplicates.merge_probable``) in the diff.
 
 By default the command only prints the unified diff (stdout, ready for ``git apply``); notes go
 to stderr. ``--write`` (or ``--out DIR``) writes ``<name>.corrected.bib`` per bibliography,
@@ -33,7 +40,7 @@ import typer
 from citeproof.adapters.fs.inputs import read_input
 from citeproof.cli.common import GlobalOptions, PreparedRun, command, prepare_run, run_and_report
 from citeproof.errors import InputError, UsageError
-from citeproof.model.enums import ApprovalState, CorrectionMode, InputFormat
+from citeproof.model.enums import ApprovalState, CorrectionKind, CorrectionMode, InputFormat
 from citeproof.pipeline.service_impl import RunResult, report_files
 from citeproof.pipeline.stages import report as report_stage
 from citeproof.pipeline.stages.corrections import apply_corrections
@@ -62,12 +69,17 @@ Your input files are never changed.
 Examples:
   citeproof fix refs.bib
   citeproof fix refs.bib --approve-autofix
+  citeproof fix refs.bib --accept-safe --write
   citeproof fix refs.bib paper.tex --write
   citeproof fix refs.bib --approve-autofix --out fixed/
   citeproof fix refs.bib > changes.diff && git apply changes.diff
 
-Corrections that need a decision are listed in review-required.bib; approve them in the web
-UI ('citeproof serve') and run 'citeproof fix' again.
+--accept-safe writes every safe fix: corrections from the record of the entry's own identifier
+and missing fields added from the registry record of a verified entry. Added fields are listed
+in the diff header and in review-required.bib: check them. Other autofix corrections need
+--approve-autofix as well. Corrections that need a decision
+are listed in review-required.bib; approve them in the web UI ('citeproof serve') and run
+'citeproof fix' again.
 """
 
 #: Formats this command writes itself (they need the input bytes and --approve-autofix).
@@ -172,6 +184,16 @@ def fix(
             "that no registry contradicts).",
         ),
     ] = False,
+    accept_safe: Annotated[
+        bool,
+        typer.Option(
+            "--accept-safe",
+            help="Write every safe fix: autofix corrections of verified entries that need no other review "
+            "and missing fields added from the registry record of the confirmed match. Added fields are "
+            "listed in the diff header and review-required.bib. Other autofix corrections still need "
+            "--approve-autofix.",
+        ),
+    ] = False,
     write: Annotated[
         bool,
         typer.Option(
@@ -206,25 +228,38 @@ def fix(
     sources = input_sources(result, prepared)
     merge_probable = prepared.config.duplicates.merge_probable
     corrected = bib_exports.corrected_bibs(
-        report, sources, apply_corrections, approve_autofix=approve_autofix
+        report, sources, apply_corrections, approve_autofix=approve_autofix, accept_safe=accept_safe
     )
     changes = report_stage.file_changes(
-        report, sources, approve_autofix=approve_autofix, merge_probable=merge_probable
+        report,
+        sources,
+        approve_autofix=approve_autofix,
+        accept_safe=accept_safe,
+        merge_probable=merge_probable,
     )
-    diff = diff_report(changes, report.manifest)
+    applied = sorted({cid for bib in corrected for cid in bib.applied})
+    diff = diff_report(changes, report.manifest, notes=report_stage.fill_lines(report, applied))
 
     corrections = report.result.corrections
-    applied = sorted({cid for bib in corrected for cid in bib.applied})
     skipped = sorted({(cid, why) for bib in corrected for cid, why in bib.skipped})
+    written = set(applied)
     pending = [
-        c for c in corrections if c.state is ApprovalState.PROPOSED and c.mode is CorrectionMode.SUGGEST
+        c
+        for c in corrections
+        if c.state is ApprovalState.PROPOSED
+        and c.mode is CorrectionMode.SUGGEST
+        and c.correction_id not in written
     ]
+    safe = [c for c in corrections if c.safe and c.state is ApprovalState.PROPOSED]
     autofix_waiting = [
         c
         for c in corrections
-        if c.mode is CorrectionMode.AUTOFIX and c.state is ApprovalState.PROPOSED and not approve_autofix
+        if c.mode is CorrectionMode.AUTOFIX
+        and c.state is ApprovalState.PROPOSED
+        and not approve_autofix
+        and c.correction_id not in written
     ]
-    review = report.result.review_required
+    review = bib_exports.review_rows(report, applied)
 
     if changes and not to_disk:
         emit_bytes(diff)
@@ -241,10 +276,31 @@ def fix(
         console.note(f"No .bib correction to write; citation keys migrated in {n_tex} LaTeX file(s).")
     else:
         console.note("Nothing to change: no approved correction applies to these files.")
+    if accept_safe and safe:
+        done = [c for c in safe if c.correction_id in written]
+        fills = sum(1 for c in done if c.kind is CorrectionKind.FILL)
+        console.note(
+            f"{len(done)} safe fix(es) written: {len(done) - fills} correction(s), {fills} field(s) added "
+            "from registries (listed in the diff header and review-required.bib; check them)."
+        )
+    elif left := [c for c in safe if c.correction_id not in written]:
+        console.note(f"{len(left)} safe fix(es) available: add --accept-safe to write them.")
     if autofix_waiting:
         console.note(
-            f"{len(autofix_waiting)} autofix correction(s) are not included: add --approve-autofix to "
-            "write them."
+            f"{len(autofix_waiting)} autofix correction(s) are not included"
+            + (" (they are not safe fixes)" if accept_safe else "")
+            + ": add --approve-autofix to write them."
+        )
+    unsafe_written = [
+        c
+        for c in corrections
+        if c.mode is CorrectionMode.AUTOFIX and not c.safe and c.correction_id in written
+    ]
+    if accept_safe and unsafe_written:
+        console.note(
+            f"{len(unsafe_written)} of the corrections written are autofix corrections that are not "
+            "safe fixes (written by --approve-autofix; their entries are listed in review-required.bib): "
+            "check them."
         )
     if pending:
         console.note(
@@ -267,7 +323,7 @@ def fix(
         return
     outputs = extra_report_outputs(result, prepared, _OWN_FORMATS | {"bib"})
     outputs.update({bib.name: bib.data for bib in corrected})
-    outputs["review-required.bib"] = bib_exports.bib_review(report)
+    outputs["review-required.bib"] = bib_exports.bib_review(report, applied=applied)
     outputs[report_stage.DIFF_FILE] = diff
     names = write_files(outputs, result.output_dir)
     console.note(f"Written: {written_line(names, result.output_dir, prepared.cwd)}")

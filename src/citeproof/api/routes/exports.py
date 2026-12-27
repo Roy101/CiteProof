@@ -25,6 +25,11 @@ Notes:
 * Approved corrections are written into the corrected copies; corrections that qualify for
   automatic application are applied as well, exactly as in a run's own report files. The input
   files are never changed.
+* ``?decisions=current`` (``bib-corrected``, ``diff`` and ``bib-review`` only) uses the decisions
+  stored in the project now instead of the ones the run recorded, so that a correction approved
+  after the run (one by one, or with "Accept all safe fixes") is in the download without a new
+  run. The diff header then names the stored decisions (``approvals_sha256``). Without it the
+  files are those of the run (``decisions=run``, the default).
 """
 
 from __future__ import annotations
@@ -52,7 +57,7 @@ from citeproof.pipeline.context import RunContext
 from citeproof.pipeline.service_impl import LocalServices, NotFoundError
 from citeproof.pipeline.stages import report as report_stage
 from citeproof.pipeline.wiring import load_relevance_table
-from citeproof.report.bib_exports import bibliography_inputs, corrected_name
+from citeproof.report.bib_exports import bibliography_inputs, corrected_name, with_decisions
 from citeproof.report.reflist_exports import CSV_FILE, JSON_FILE, reference_lists
 from citeproof.report.reflist_exports import list_file_names as reflist_file_names
 
@@ -76,6 +81,9 @@ MAIN_FILE: Final[Mapping[str, str]] = {
     "reflist": "references.corrected.txt",
 }
 _SOURCE_FORMATS: Final = frozenset({"bib-corrected", "diff"})
+#: Formats that can be produced with the decisions stored now (``?decisions=current``).
+_DECISION_FORMATS: Final = frozenset({"bib-corrected", "diff", "bib-review"})
+_DECISIONS: Final = ("run", "current")
 _EVIDENCE_FILE: Final = "evidence.json"
 _MEDIA: Final[Mapping[str, str]] = {
     ".json": "application/json",
@@ -175,11 +183,15 @@ def _sources(services: LocalServices, project_id: str, run_id: str, report: Repo
 
 
 def _render(
-    services: LocalServices, settings: ApiSettings, run_id: str, fmt: str
+    services: LocalServices, settings: ApiSettings, run_id: str, fmt: str, *, current: bool = False
 ) -> tuple[dict[str, bytes], tuple[str, ...]]:
-    """``(file name -> bytes, omitted file names)`` of one format."""
+    """``(file name -> bytes, omitted file names)`` of one format; ``current`` uses the
+    decisions stored in the project now."""
     project_id = project_of_run(services, run_id)
     report = services.runs.report(run_id)
+    if current:
+        stored = {cid: state for cid, (state, _) in services.approvals.decisions(project_id).items()}
+        report = with_decisions(report, stored)
     config = project_config(services, settings, project_id)
     sources = _sources(services, project_id, run_id, report) if fmt in _SOURCE_FORMATS else {}
     evidence: tuple[Evidence, ...] = ()
@@ -268,12 +280,26 @@ def get_export(
     settings: Annotated[ApiSettings, Depends(get_settings)],
     file: Annotated[str | None, Query(max_length=300, description="One file of the format.")] = None,
     archive: bool = False,
+    decisions: Annotated[
+        str,
+        Query(
+            max_length=20,
+            description="'run' (the decisions the run recorded) or 'current' (the decisions stored now).",
+        ),
+    ] = "run",
 ) -> Response:
     """One export format of a run, as a file or a ZIP archive."""
     fmt = _format(export_format)
     if file is not None and archive:
         raise UsageError("give either file or archive=true, not both")
-    outputs, omitted = _render(services, settings, run_id, fmt)
+    which = decisions.strip().lower()
+    if which not in _DECISIONS:
+        raise UsageError(f"decisions must be 'run' or 'current', not {decisions!r}")
+    if which == "current" and fmt not in _DECISION_FORMATS:
+        raise UsageError(
+            f"decisions=current applies to {', '.join(sorted(_DECISION_FORMATS))} only, not to {fmt}"
+        )
+    outputs, omitted = _render(services, settings, run_id, fmt, current=which == "current")
     if file is not None:
         name = file.strip()
         if name in omitted:

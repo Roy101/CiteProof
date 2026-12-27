@@ -140,6 +140,7 @@ __all__ = [
     "JSON_FILE",
     "PLAIN_LABEL",
     "PLAIN_TONE",
+    "REGISTRY_NAMES",
     "STYLE_NAMES",
     "Change",
     "ListItem",
@@ -242,7 +243,7 @@ _UNREADABLE_REASONS: Final[tuple[tuple[str, str], ...]] = (
 _UNREADABLE_DEFAULT: Final = "its authors, title and year could not be told apart"
 
 #: Registry names as people know them.
-_REGISTRY_NAMES: Final[Mapping[str, str]] = {
+REGISTRY_NAMES: Final[Mapping[str, str]] = {
     "crossref": "Crossref",
     "datacite": "DataCite",
     "openalex": "OpenAlex",
@@ -1649,7 +1650,7 @@ def _with_changes(record: BibRecord, changes: Sequence[Change]) -> BibRecord:
 # --------------------------------------------------------------------------------- items
 def _registry(candidate_id: str) -> str:
     provider = candidate_id.split(":", 1)[0]
-    return _REGISTRY_NAMES.get(provider, provider)
+    return REGISTRY_NAMES.get(provider, provider)
 
 
 def _matched_doi(v: VerificationResult) -> str | None:
@@ -1671,7 +1672,7 @@ def _unreadable_reason(record: BibRecord) -> str:
 def _searched(v: VerificationResult) -> str:
     names = sorted(
         {
-            _REGISTRY_NAMES.get(c.provider, c.provider)
+            REGISTRY_NAMES.get(c.provider, c.provider)
             for c in v.coverage
             if c.requests and c.provider != "doi_ra"
         }
@@ -2169,7 +2170,7 @@ def _bib_notes(rl: ReferenceList) -> dict[str, list[str]]:
                 f"not read reliably: {_unreadable_reason(item.record)}; the fields are the text as read"
             )
         for c in item.applied:
-            sources = sorted({_REGISTRY_NAMES.get(r.provider, r.provider) for r in c.refs})
+            sources = sorted({REGISTRY_NAMES.get(r.provider, r.provider) for r in c.refs})
             origin = f" (value from {', '.join(sources)})" if sources else ""
             lines.append(("review " if c.review else "changed ") + c.describe() + origin)
         notes[item.record.record_id] = lines

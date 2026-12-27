@@ -16,12 +16,14 @@ from citeproof.model.duplicates import DuplicateGroup, KeyRename
 from citeproof.model.enums import (
     ApprovalState,
     Confidence,
+    CorrectionKind,
     CorrectionMode,
     DiffBasis,
     DiffOp,
     RecordSourceFormat,
     RetractionStatus,
     Verdict,
+    WorkKind,
 )
 from citeproof.model.fields import Uncertainty
 from citeproof.model.issue import Issue
@@ -34,6 +36,7 @@ from tests.unit.corrections.helpers import (
     by_key,
     evidence,
     issue,
+    looked_up,
     packaged_rules,
     plan,
     provider_record,
@@ -91,17 +94,20 @@ def volume_case() -> tuple[tuple[BibRecord, ...], BibRecord, VerificationResult,
     records = _records()
     r = by_key(records)["lecun2015"]
     d = registry_diff(r, "volume", "521")
-    v = verification(r, Verdict.VERIFIED_WITH_CORRECTIONS, [d])
+    v = verification(r, Verdict.VERIFIED_WITH_CORRECTIONS, [d], work_kind=WorkKind.JOURNAL_ARTICLE)
     i = issue("CP-META-006", r, expected="521")
     return records, r, v, i
 
 
 def test_autofix_when_every_gate_holds() -> None:
     records, r, v, i = volume_case()
-    out = plan(records, [i], verifications=[v], adopted={r.record_id: [provider_record(volume="521")]})
+    adopted = {r.record_id: [provider_record(volume="521", work_kind=WorkKind.JOURNAL_ARTICLE)]}
+    out = plan(records, [i], verifications=[v], adopted=adopted, retrievals=looked_up(adopted))
     (c,) = out.corrections
     assert c.mode is CorrectionMode.AUTOFIX
     assert c.reason == "rule:CP-META-006"
+    # the missing volume, from the record of the entry's own DOI: a safe fill
+    assert c.kind is CorrectionKind.FILL and c.safe and c.added_from == "crossref"
     (d,) = c.diffs
     assert (d.field, d.op, d.before, d.after) == ("volume", DiffOp.ADD, None, "{521}")
     assert d.rule_id == "CP-META-006" and d.basis is DiffBasis.IDENTIFIER_LOOKUP
@@ -147,10 +153,15 @@ def test_autofix_downgraded_with_the_failing_gate(
     )
     (c,) = out.corrections
     assert c.mode is CorrectionMode.SUGGEST
-    assert c.reason == f"downgraded:{gate}"
-    expected = (
-        ("correction:pending",) if verdict is None else ("correction:pending", f"verdict:{verdict.value}")
-    )
+    # the fill gates rule the added volume out too (first failing gate as a note); on an entry
+    # that is not verified it is not even labelled a fill
+    head, _, note = c.reason.partition("; ")
+    assert head == f"downgraded:{gate}" and note.startswith("fill:")
+    assert not c.safe
+    record_level = note in ("fill:verdict", "fill:retraction")
+    assert c.kind is (CorrectionKind.FIX if record_level else CorrectionKind.FILL)
+    pending = "correction:pending" if record_level else "fill:pending"
+    expected = (pending,) if verdict is None else (pending, f"verdict:{verdict.value}")
     assert [x.reasons for x in out.review_required] == [expected]
 
 

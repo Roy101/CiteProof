@@ -5,7 +5,8 @@ The planning itself is :func:`citeproof.core.corrections.planner.plan_correction
 assembles its inputs from the run:
 
 * the provider records of each verified entry's adopted work cluster (the candidates that share
-  the best match's ``work_cluster_id``), for the conflict check of autofix;
+  the best match's ``work_cluster_id``), for the conflict check of autofix and the fill gates,
+  and how each of them was retrieved (:func:`cluster_retrievals`);
 * the ``.bib`` key-reference fields (``crossref``, ``xdata``, ...) that name a migrated key
   (:func:`citeproof.core.duplicates.migration.internal_references`), each tied to the rule of
   its duplicate class (CP-DUP-001 confirmed, CP-DUP-002 probable);
@@ -40,7 +41,7 @@ from citeproof.formats.bibtex.writer import (
 )
 from citeproof.model.correction import Correction
 from citeproof.model.duplicates import DuplicateGroup, KeyMigrationMap, KeyRename, normalize_key
-from citeproof.model.enums import DuplicateClass
+from citeproof.model.enums import DuplicateClass, RetrievalMode
 from citeproof.model.issue import Issue
 from citeproof.model.matching import Candidate
 from citeproof.model.provider import ProviderRecord
@@ -57,6 +58,7 @@ __all__ = [
     "CorrectionsOut",
     "adopted_records",
     "apply_corrections",
+    "cluster_retrievals",
     "key_references",
     "run",
 ]
@@ -104,6 +106,24 @@ def adopted_records(
     }
 
 
+def cluster_retrievals(
+    verifications: Iterable[VerificationResult], candidates: Iterable[Candidate]
+) -> dict[str, dict[str, RetrievalMode]]:
+    """Per verified record, how each provider record of its best match's work cluster was
+    retrieved, keyed by the record's evidence id. A record retrieved both by an identifier
+    lookup and otherwise counts as an identifier lookup."""
+    clusters = {v.record_id: v.best_match.work_cluster_id for v in verifications if v.best_match is not None}
+    out: dict[str, dict[str, RetrievalMode]] = {}
+    for c in sorted(candidates, key=lambda c: c.candidate_id):
+        if clusters.get(c.record_id) != c.work_cluster_id:
+            continue
+        seen = out.setdefault(c.record_id, {})
+        eid = c.provider_record.evidence.evidence_id
+        if seen.get(eid) is not RetrievalMode.IDENTIFIER_LOOKUP:
+            seen[eid] = c.retrieval
+    return {rid: dict(sorted(m.items())) for rid, m in sorted(out.items())}
+
+
 def key_references(
     records: Sequence[BibRecord], migration_map: KeyMigrationMap | None
 ) -> tuple[KeyReference, ...]:
@@ -137,6 +157,7 @@ def run(ctx: RunContext, inp: CorrectionsIn) -> CorrectionsOut:
         key_references=key_references(inp.records, inp.migration_map),
         key_renames=inp.key_renames,
         ascii_artifacts=inp.ascii_artifacts,
+        retrievals=cluster_retrievals(inp.verifications, inp.candidates),
     )
     return CorrectionsOut(
         corrections=plan.corrections,
@@ -166,10 +187,11 @@ def apply_corrections(
     artifact_id: str,
     path: str | None = None,
     approve_autofix: bool = False,
+    accept_safe: bool = False,
 ) -> AppliedCorrections:
-    """Write the accepted corrections (approved ones and, with ``approve_autofix``, autofix
-    ones) whose target records belong to the artifact ``artifact_id`` (the ``.bib`` file
-    ``data``) into ``data``, one diff at a time.
+    """Write the accepted corrections (approved ones; with ``approve_autofix``, autofix ones;
+    with ``accept_safe``, safe ones) whose target records belong to the artifact
+    ``artifact_id`` (the ``.bib`` file ``data``) into ``data``, one diff at a time.
 
     The file is read again after every applied diff, so later diffs see the current spans
     (several fields added to one entry stay well formed) and a later diff whose ``before`` no
@@ -179,7 +201,7 @@ def apply_corrections(
     applied: list[str] = []
     skipped: list[tuple[str, str]] = []
     prefix = artifact_id[:16] + ":"
-    for c in select_applicable(corrections, approve_autofix=approve_autofix):
+    for c in select_applicable(corrections, approve_autofix=approve_autofix, accept_safe=accept_safe):
         inside = [d.effective_target.startswith(prefix) for d in c.diffs]
         if not any(inside):
             continue  # a correction for another file

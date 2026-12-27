@@ -1,7 +1,8 @@
 {#- Review queue of a run's corrections. Context: run (views.LoadedRun), view (ReportView), queue
 and shown (views_review.QueueItem, all and filtered), state, mode, modes, q, state_filters,
 filtered, counts (state -> number), exports ((href, label)), error, selected (correction ids),
-self_href, bulk_action, evidence_page. -#}
+self_href, bulk_action, evidence_page, kind, kind_filters, kinds, panel (views_review.SafePanel or
+none: the safe fixes of the run). -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
 {% import "_macros/diff.html.j2" as diff %}
@@ -42,6 +43,18 @@ self_href, bulk_action, evidence_page. -#}
 {% if view.reference_lists %}
 <p class="notice tone-info">This run checked a reference list. Its corrected list, ready to copy, with every change and its Review mark, is on the overview: <a href="{{ run.run_id | run_url }}#reflist-output-1">Corrected list</a>.</p>
 {% endif %}
+{% if panel and panel.count %}
+<section class="panel safe-fixes" aria-labelledby="safe-title">
+<h2 id="safe-title">{{ panel.count | plural("safe fix", "safe fixes") }}</h2>
+<p>{% if panel.fixes %}{{ panel.fixes | plural("correction") }} from the record of the entry's own identifier{% endif %}{% if panel.fixes and panel.fills %}, {% endif %}{% if panel.fills %}{{ panel.fills | plural("missing field") }} to add from registries (marked for review){% endif %}.</p>
+{% if panel.latest %}
+<p class="primary-action"><a class="button primary" href="{{ panel.href }}" aria-describedby="safe-help">Accept all safe fixes</a></p>
+{% else %}
+<p class="notice tone-info">A newer run of this project exists: accept the safe fixes on the latest run.</p>
+{% endif %}
+<p class="help" id="safe-help">A safe fix is a value no retrieved record of the same work disagrees with, for a verified reference. You confirm the list on the next page. Added fields are labelled and can be reverted one by one.</p>
+</section>
+{% endif %}
 {% if exports %}
 <nav class="section" aria-label="Downloads">
 <ul class="link-list">
@@ -49,7 +62,7 @@ self_href, bulk_action, evidence_page. -#}
 <li><a href="{{ href }}">{{ label }}</a></li>
 {% endfor %}
 </ul>
-<p class="help">The corrected copy contains the approved corrections and the automatic fixes of the .bib entries; your original file is not changed.</p>
+<p class="help">The corrected copy contains the approved corrections and the automatic fixes of the .bib entries, as decided now; your original file is not changed.</p>
 </nav>
 {% endif %}
 {{ forms.error_box(error, none, "Nothing was changed:") }}
@@ -67,9 +80,19 @@ self_href, bulk_action, evidence_page. -#}
 {% endfor %}
 </select>
 </div>
+{% if kinds | length > 1 %}
+<div class="field">
+<label for="cor-kind">Kind</label>
+<select id="cor-kind" name="kind">
+{% for value, label in kind_filters if not value or value in kinds %}
+<option value="{{ value }}"{% if kind == value %} selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+{% endif %}
 {% if modes | length > 1 %}
 <div class="field">
-<label for="cor-mode">Kind</label>
+<label for="cor-mode">Mode</label>
 <select id="cor-mode" name="mode">
 <option value="">Any</option>
 {% for m in modes %}
@@ -112,8 +135,9 @@ self_href, bulk_action, evidence_page. -#}
 <label for="sel-{{ short }}" class="visually-hidden">Select the correction of {{ item.row.ref.label }}</label>
 <h3 id="corr-{{ short }}-title" title="Correction {{ c.correction_id }}">{{ review.ref(item.row.ref, run.run_id) }}{% if sources.get(c.record_id) %} <span class="source-tag">{{ sources[c.record_id] | display_path }}</span>{% endif %}
  {{ ui.badge("neutral", mode_label.get(c.mode.value, c.mode.value)) }}
-{{ ui.badge(state_tone.get(item.state.value, "neutral"), state_label.get(item.state.value, item.state.value)) }}</h3>
+{{ ui.badge(state_tone.get(item.state.value, "neutral"), state_label.get(item.state.value, item.state.value)) }}{% if c.safe %} {{ ui.badge("neutral", "Safe fix") }}{% endif %}</h3>
 </div>
+{% if c.kind.value == "fill" %}<p class="added-field">{{ ui.badge("warning", ("Added from " if item.state.value == "approved" else "From ") ~ (c.added_from | registry_name)) }} <span class="muted">The entry had no {{ c.diffs[0].field }}; this value is the registry's: check it.</span></p>{% endif %}
 {% if c.reason %}<p class="muted correction-reason">{{ c.reason | correction_reason }}</p>{% endif %}
 {% if item.note %}<p class="muted">Note: {{ item.note }}</p>{% endif %}
 {{ diff_table(c, run, evidence_page) }}
@@ -126,10 +150,15 @@ self_href, bulk_action, evidence_page. -#}
 <input id="note-{{ short }}" name="note" type="text" maxlength="2000" placeholder="Note (optional)">
 </div>
 <div class="actions">
+{% if c.kind.value == "fill" and item.state.value == "approved" %}
+<button type="submit" name="state" value="rejected">Revert</button>
+{% else %}
 <button type="submit" name="state" value="approved">Approve</button>
 <button type="submit" name="state" value="rejected">Reject</button>
+{% endif %}
 {% if item.decided %}<button type="submit" name="state" value="proposed">Withdraw decision</button>{% endif %}
 </div>
+{% if c.kind.value == "fill" and item.state.value == "approved" %}<p class="help">Revert leaves the field out of the corrected .bib (the fill is stored as rejected); Withdraw decision puts it back among the fixes waiting for a decision.</p>{% endif %}
 </form>
 </article>
 {% else %}

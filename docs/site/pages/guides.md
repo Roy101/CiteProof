@@ -33,4 +33,4 @@ CiteProof checks a paper's references in one run, but the findings are easiest t
 | Installing the desktop app, Docker image or Python package | [Quick start](quick-start.html) |
 | Short answers to common questions | [Frequently asked questions](faq.html) |
 | What is sent to the registries | [Privacy](privacy.html) |
-| Checks in continuous integration | [Use in CI](ci.html) |
+| Checks in continuous integration: the GitHub Action, Overleaf projects | [Use in CI](ci.html) |

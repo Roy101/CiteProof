@@ -358,7 +358,7 @@ def test_a_check_started_while_another_runs_is_queued_without_waiting(tmp_path: 
         blocker = world.services.worker._executor.submit(gate.wait, 60)  # an earlier, long check
         try:
             began = time.monotonic()
-            response = start_check(world.client, [("refs.bib", BIB_BYTES)], offline="1")
+            response = start_check(world.client, [("refs.bib", BIB_BYTES)], follow_queue=False, offline="1")
             assert time.monotonic() - began < 20
             assert response.status_code == 303
             location = response.headers["location"]
@@ -479,3 +479,20 @@ def test_entries_that_cannot_be_read_are_shown_on_the_overview(tmp_path: Path) -
         diagnostics, _ = page(world.client, f"/runs/{rid}/diagnostics")
         assert 'data-input-problem="bib.block_failed"' in diagnostics
         assert "refs.bib" in diagnostics
+
+
+def test_the_form_helper_follows_the_queue_page_of_a_slow_start(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # On a loaded machine the form answers with the queue page before the run is recorded; the
+    # test helper follows it to the progress page instead of failing.
+    from citeproof.web import views
+
+    monkeypatch.setattr(views, "START_WAIT_S", 0.0)
+    with web_world(tmp_path) as world:
+        first = start_check(world.client, [("refs.bib", BIB_BYTES)], follow_queue=False, offline="1")
+        assert first.status_code == 303
+        followed = start_check(world.client, [("refs.bib", BIB_BYTES)], offline="1")
+        rid = run_id_of(followed)
+        world.services.worker.wait(rid, timeout_s=600)
+        assert world.services.runs.status(rid).status == "finished"

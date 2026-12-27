@@ -27,9 +27,21 @@ citeproof check refs.bib
 citeproof fix refs.bib
 # also apply the automatic fixes, and write refs.corrected.bib, review-required.bib and changes.diff
 citeproof fix refs.bib --approve-autofix --write
+# apply every safe fix, including missing fields added from the registry record
+citeproof fix refs.bib --accept-safe --write
 ```
 
 `citeproof fix` never changes `refs.bib` itself. Corrections that need a decision go to `review-required.bib`; approve them in the web interface (`citeproof serve`) and run `citeproof fix` again. The browser edition offers the corrected `.bib` as a download.
+
+## Accept all safe fixes
+
+A **safe fix** is a correction of a verified entry that no retrieved record of the same work disagrees with: a value from the record of the entry's own DOI or arXiv id, or a field the entry lacks (pages, volume, number, journal or booktitle, DOI) added from the registry of record (Crossref, DataCite, DBLP, arXiv or PubMed). Entries that are unverified, mismatched, possibly fabricated, retracted or duplicated never get one, a value you wrote is never replaced by an added field, a preprint's details never fill a published citation (or the reverse), and a conference paper takes nothing from its journal version. A value in a registry's own notation (`Volume 13`, `2_suppl`, an issue `0`, the page span of an article's PDF such as `1--13` for an article number, a supplement page range without its `S`) is never a safe fix. Anything less certain stays in the review queue.
+
+- **Web interface**: the corrections page of a check shows the number of safe fixes and an **Accept all safe fixes** button; the next page lists them by kind and field, and one confirmation approves exactly that list. The run overview links to it.
+- **Command line**: `citeproof fix refs.bib --accept-safe --write` writes the safe fixes. It does not include the other automatic fixes (for example on a duplicated or retracted entry); add `--approve-autofix` for those, and check them.
+- **API**: `GET /api/v1/runs/{run_id}/corrections/safe` returns the set and its digest; `POST /api/v1/runs/{run_id}/corrections/accept-safe` with `{"digest": ...}` approves it, and answers 409 if the set changed in between (a safe fix was rejected, or a newer check finished).
+
+Added fields are marked for review: the corrections page labels each one "Added from Crossref" (or the registry it came from) with a **Revert** button, `changes.diff` lists them in its header and `review-required.bib` lists their entries with the value and its source. Check them before you submit. The corrected `.bib` download of the web interface includes decisions taken after the check, without a new run.
 
 ## What CiteProof reports
 

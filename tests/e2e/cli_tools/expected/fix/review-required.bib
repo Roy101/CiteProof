@@ -2,7 +2,7 @@
   Each entry below needs a decision by a person. The comment before an entry lists
   why (reason codes), the findings reported for it and the corrections waiting for
   approval. Entries are copied as written; nothing in them has been changed.
-  run result: 7788d04dc0da34172e2283d9e25d30aff170585760962970906e06ca5228958c
+  run result: 6a2424c8035c0cf8850e38c8a247e2d5513a109ab7b7a64779f0a5baa8e6fcdf
   entries: 30}
 
 @comment{review wakefield1998
@@ -23,13 +23,13 @@
 
 @comment{review vaswani2017arxiv
   source: refs.bib, line 44
-  reasons: correction:pending
+  reasons: fill:pending
   finding CP-DUP-005 (info): Preprint 'vaswani2017arxiv' and its published version vaswani2017short are both in the bibliography.
   finding CP-DUP-009 (warning): 'vaswani2017arxiv' shares an identifier with conflict2015 but their titles and authors differ; one identifier is probably wrong.
   finding CP-META-007 (info): 'vaswani2017arxiv' has no DOI; the matched record has '10.48550/arxiv.1706.03762'.
   finding CP-STAT-003 (info): Preprint 'vaswani2017arxiv' has a published version (entry 'vaswani2017short').
-  pending correction 26f9474c1a6c (suggest)
-  add doi = (10.48550/arxiv.1706.03762)}
+  pending added field 26f9474c1a6c (suggest)
+  add doi = (10.48550/arxiv.1706.03762) (from datacite, evidence de3174377595)}
 @misc{vaswani2017arxiv,
   author        = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
   title         = {Attention Is All You Need},
@@ -40,10 +40,10 @@
 
 @comment{review kingma2014adam
   source: refs.bib, line 94
-  reasons: correction:pending
+  reasons: fill:pending
   finding CP-META-007 (info): 'kingma2014adam' has no DOI; the matched record has '10.48550/arxiv.1412.6980'.
-  pending correction f36597cf527d (suggest)
-  add doi = (10.48550/arxiv.1412.6980)}
+  pending added field f36597cf527d (suggest)
+  add doi = (10.48550/arxiv.1412.6980) (from datacite, evidence aed46c2ae315)}
 @misc{kingma2014adam,
   author        = {Kingma, Diederik P. and Ba, Jimmy},
   title         = {Adam: A Method for Stochastic Optimization},
@@ -54,13 +54,11 @@
 
 @comment{review lecun2015nopages
   source: refs.bib, line 102
-  reasons: correction:pending; duplicate:confirmed
+  reasons: duplicate:confirmed
   finding CP-DUP-008 (warning): 'lecun2015nopages' looks like deeplearning2015wrongdoi but their identifiers conflict.
   finding CP-META-006 (info): volume of 'lecun2015nopages' is '(unknown)'; crossref has '521'.
   finding CP-META-012 (info): number of 'lecun2015nopages' is '(unknown)'; crossref has issue '7553'.
-  finding CP-META-013 (info): pages of 'lecun2015nopages' are '(unknown)'; crossref has '436-444'.
-  pending correction f5d2c44ac052 (suggest)
-  add pages = (436--444)}
+  finding CP-META-013 (info): pages of 'lecun2015nopages' are '(unknown)'; crossref has '436-444'.}
 @article{lecun2015nopages,
   author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
   title   = {Deep learning},
@@ -71,12 +69,10 @@
 
 @comment{review silver2016pages
   source: refs.bib, line 110
-  reasons: correction:pending; duplicate:confirmed
+  reasons: duplicate:confirmed
   finding CP-DUP-009 (warning): 'silver2016pages' shares an identifier with deeplearning2015wrongdoi but their titles and authors differ; one identifier is probably wrong.
   finding CP-META-012 (info): number of 'silver2016pages' is '(unknown)'; crossref has issue '7587'.
-  finding CP-META-013 (info): pages of 'silver2016pages' are '(484--490)'; crossref has '484-489'.
-  pending correction ca6e0d9de136 (suggest)
-  change pages: (484--490) -> (484--489)}
+  finding CP-META-013 (info): pages of 'silver2016pages' are '(484--490)'; crossref has '484-489'.}
 @article{silver2016pages,
   author  = {Silver, David and Huang, Aja and Maddison, Chris J. and others},
   title   = {Mastering the game of {Go} with deep neural networks and tree search},
@@ -297,12 +293,12 @@
 
 @comment{review he2016arxivform
   source: refs.bib, line 235
-  reasons: correction:pending
+  reasons: fill:pending
   finding CP-DUP-005 (info): Preprint 'he2016arxivform' and its published version he2016resnet are both in the bibliography.
   finding CP-META-007 (info): 'he2016arxivform' has no DOI; the matched record has '10.48550/arxiv.1512.03385'.
   finding CP-STAT-003 (info): Preprint 'he2016arxivform' has a published version (entry 'he2016resnet').
-  pending correction 224f11981a7f (suggest)
-  add doi = (10.48550/arxiv.1512.03385)}
+  pending added field 224f11981a7f (suggest)
+  add doi = (10.48550/arxiv.1512.03385) (from datacite, evidence 0abaa73d7b32)}
 @article{he2016arxivform,
   author  = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
   title   = {Deep Residual Learning for Image Recognition},
@@ -312,10 +308,10 @@
 
 @comment{review goodfellow2014gan
   source: refs.bib, line 242
-  reasons: correction:pending
+  reasons: fill:pending
   finding CP-META-013 (info): pages of 'goodfellow2014gan' are '(unknown)'; dblp has '2672-2680'.
-  pending correction 6b9c01eeeb2e (suggest)
-  add pages = (2672--2680)}
+  pending added field 6b9c01eeeb2e (suggest)
+  add pages = (2672--2680) (from dblp, evidence 9f87acbe2ca1)}
 @inproceedings{goodfellow2014gan,
   author    = {Goodfellow, Ian and Pouget-Abadie, Jean and Mirza, Mehdi and Xu, Bing and Warde-Farley, David and Ozair, Sherjil and Courville, Aaron and Bengio, Yoshua},
   title     = {Generative Adversarial Nets},
@@ -413,8 +409,6 @@
   finding CP-META-013 (info): pages of 'wakefield1998noauthors' are '(unknown)'; crossref has '637-641'.
   finding CP-STAT-001 (error): 'wakefield1998noauthors' has been retracted.
   finding CP-SYN-004 (error): (at)article 'wakefield1998noauthors' lacks required field 'author'.
-  pending correction 83f641b12a9b (suggest)
-  add pages = (637--641)
   pending correction b21f68af3813 (suggest)
   add author = (Wakefield, AJ and Murch, SH and Anthony, A and Linnell, J and Casson, DM and Malik, M and Berelowitz, M and Dhillon, AP and Thomson, MA and Harvey, P and Valentine, A and Davies, SE and Walker-Smith, JA)}
 @article{wakefield1998noauthors,

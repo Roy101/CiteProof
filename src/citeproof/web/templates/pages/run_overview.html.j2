@@ -1,6 +1,7 @@
 {#- Run overview. Context: run (views.LoadedRun), view (ReportView), overview (web.overview.Overview:
 the numbers board, its sentence and the primary action), key_fold and other_fold (the findings
-tables), manifest, exports ((href, label) pairs). Counts are publications throughout, like the
+tables), manifest, exports ((href, label) pairs), safe ((count, href) of the safe fixes waiting for a
+decision, or none). Counts are publications throughout, like the
 References page and the report. -#}
 {% extends "pages/_layout.html.j2" %}
 {% import "_macros/ui.html.j2" as ui %}
@@ -9,7 +10,7 @@ References page and the report. -#}
 {#- The corrected .bib, the main deliverable, also beside the summary (a plain button: the page
 keeps one primary action), with a link to all downloads at the foot of the page. -#}
 {% macro summary_download() -%}
-{% for href, label in exports if href.endswith("/bib-corrected") %}
+{% for href, label in exports if "/exports/bib-corrected" in href %}
 <p class="summary-download"><a class="button" href="{{ href }}" data-download="bib-corrected-summary">Download corrected .bib</a> <a href="#downloads-title">All downloads</a></p>
 {% endfor %}
 {%- endmacro %}
@@ -139,11 +140,12 @@ every screen; on a wide screen the board is placed in the left column. -#}
 <section class="section" aria-labelledby="downloads-title">
 <h2 id="downloads-title">Downloads</h2>
 {#- The corrected .bib is what most people come for: a button; the rest stay links. The page keeps one primary action (the summary's), so this button is not a second one. -#}
-{% for href, label in exports if href.endswith("/bib-corrected") %}
+{% for href, label in exports if "/exports/bib-corrected" in href %}
 <p class="download-main"><a class="button" href="{{ href }}" data-download="bib-corrected">Download corrected .bib</a> <span class="muted">Your .bib with the automatic fixes and approved corrections written in; every other entry stays byte for byte as it was.</span></p>
 {% endfor %}
+{% if safe %}<p class="safe-link"><a href="{{ safe[1] }}">{{ safe[0] | plural("safe fix", "safe fixes") }} ready: review and accept</a></p>{% endif %}
 <ul class="link-list">
-{% for href, label in exports if not href.endswith("/bib-corrected") %}
+{% for href, label in exports if "/exports/bib-corrected" not in href %}
 <li><a href="{{ href }}">{{ label }}</a></li>
 {% endfor %}
 </ul>

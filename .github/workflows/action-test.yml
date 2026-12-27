@@ -1,0 +1,276 @@
+# Tests of the GitHub Action (action.yml at the repository root) on Linux, macOS and Windows.
+#
+# The action runs from this checkout (uses: ./) with a wheel built from it, and every check
+# replays a committed snapshot: no registry is contacted. A strict replay fails (exit status 5)
+# if the snapshot lacks an answer, so the passing and failing cases cannot quietly go online.
+# The unreachable-registry case replays without --strict, where every lookup the snapshot did
+# not record is answered "unavailable", as during an outage.
+name: Action
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: action-test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NO_COLOR: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  wheel:
+    name: Build the wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - name: Build the wheel
+        shell: bash
+        run: uv build --wheel --out-dir dist
+      - name: Keep the wheel
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: action-test-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 1
+
+  action:
+    name: Action (${{ matrix.os }})
+    needs: wheel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the wheel
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: action-test-wheel
+          path: ${{ runner.temp }}/wheel
+      - name: Locate the wheel
+        id: wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          cd "$RUNNER_TEMP/wheel"
+          wheels=(citeproof-*-py3-none-any.whl)
+          test "${#wheels[@]}" -eq 1
+          echo "path=$RUNNER_TEMP/wheel/${wheels[0]}" >> "$GITHUB_OUTPUT"
+
+      # 1. A bibliography whose references all verify passes, and every output is set.
+      - name: "Case 1: a clean bibliography passes"
+        id: clean
+        uses: ./
+        with:
+          files: tests/golden/extract_pdf_tex/project/refs.bib
+          replay: tests/golden/full_check/snapshot.cpsnap
+          as-of: "2026-12-11"
+          out: action-out/clean
+          artifact-name: action-test-${{ matrix.os }}
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 1: check the outputs"
+        shell: bash
+        env:
+          EXIT_CODE: ${{ steps.clean.outputs.exit-code }}
+          RESULT: ${{ steps.clean.outputs.result }}
+          REFERENCES: ${{ steps.clean.outputs.references }}
+          VERIFIED: ${{ steps.clean.outputs.verified }}
+          ERRORS: ${{ steps.clean.outputs.errors }}
+          UNCHECKED: ${{ steps.clean.outputs.unchecked }}
+          SARIF_FILE: ${{ steps.clean.outputs.sarif-file }}
+          HTML_FILE: ${{ steps.clean.outputs.html-file }}
+          RESULT_HASH: ${{ steps.clean.outputs.result-hash }}
+        run: |
+          set -euo pipefail
+          test "$EXIT_CODE" = 0
+          test "$RESULT" = passed
+          test "$REFERENCES" = 5
+          test "$VERIFIED" = 5
+          test "$ERRORS" = 0
+          test "$UNCHECKED" = 0
+          test -f "$SARIF_FILE"
+          test -f "$HTML_FILE"
+          [[ "$RESULT_HASH" =~ ^[0-9a-f]{64}$ ]]
+
+      # 2. A fabricated and a retracted reference fail the step with exit status 1. The file is
+      #    in a folder with a non-ASCII name and is named by a glob pattern, and the findings are
+      #    shown as annotations (the default without SARIF): the log, the annotation paths and the
+      #    job summary are written in UTF-8 on every system.
+      - name: "Case 2: prepare a folder with a non-ASCII name"
+        shell: bash
+        run: |
+          mkdir -p "action-out/références"
+          cp tests/fixtures/e2e/verify_small/refs.bib "action-out/références/refs.bib"
+      - name: "Case 2: a bibliography with a fabricated reference fails"
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          files: action-out/r*rences/*.bib
+          replay: tests/fixtures/e2e/verify_small/snapshot.cpsnap
+          as-of: "2026-12-12"
+          out: action-out/bad
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 2: check the outputs"
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.bad.outcome }}
+          EXIT_CODE: ${{ steps.bad.outputs.exit-code }}
+          RESULT: ${{ steps.bad.outputs.result }}
+          ERRORS: ${{ steps.bad.outputs.errors }}
+          NEEDS_ATTENTION: ${{ steps.bad.outputs.needs-attention }}
+          UNCHECKED: ${{ steps.bad.outputs.unchecked }}
+        run: |
+          set -euo pipefail
+          test "$OUTCOME" = failure
+          test "$EXIT_CODE" = 1
+          test "$RESULT" = failed
+          test "$ERRORS" = 3
+          test "$NEEDS_ATTENTION" = 1
+          test "$UNCHECKED" = 0
+
+      # 3. Unreachable registries: reported, and a failure only with fail-on-unchecked.
+      - name: "Case 3a: unchecked references fail with fail-on-unchecked"
+        id: outage
+        continue-on-error: true
+        uses: ./
+        with:
+          files: tests/fixtures/github-action/partial.bib
+          replay: tests/fixtures/e2e/verify_small/snapshot.cpsnap
+          strict: "false"
+          as-of: "2026-12-12"
+          out: action-out/outage
+          annotations: "false"
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 3b: unchecked references do not fail without it"
+        id: outage-allowed
+        uses: ./
+        with:
+          files: tests/fixtures/github-action/partial.bib
+          replay: tests/fixtures/e2e/verify_small/snapshot.cpsnap
+          strict: "false"
+          fail-on-unchecked: "false"
+          as-of: "2026-12-12"
+          out: action-out/outage-allowed
+          annotations: "false"
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 3: check the outputs"
+        shell: bash
+        env:
+          OUTCOME_A: ${{ steps.outage.outcome }}
+          EXIT_A: ${{ steps.outage.outputs.exit-code }}
+          UNCHECKED_A: ${{ steps.outage.outputs.unchecked }}
+          EXIT_B: ${{ steps.outage-allowed.outputs.exit-code }}
+          UNCHECKED_B: ${{ steps.outage-allowed.outputs.unchecked }}
+        run: |
+          set -euo pipefail
+          test "$OUTCOME_A" = failure
+          test "$EXIT_A" = 1
+          test "$UNCHECKED_A" = 2
+          test "$EXIT_B" = 0
+          test "$UNCHECKED_B" = 2
+
+      # 4. A path with spaces and parentheses, in double quotes, on every system.
+      - name: "Case 4: prepare a path with spaces"
+        shell: bash
+        run: |
+          mkdir -p "action-out/with space"
+          cp tests/golden/extract_pdf_tex/project/refs.bib "action-out/with space/refs (copy).bib"
+      - name: "Case 4: a quoted path with spaces"
+        id: spaces
+        uses: ./
+        with:
+          files: '"action-out/with space/refs (copy).bib"'
+          replay: tests/golden/full_check/snapshot.cpsnap
+          as-of: "2026-12-11"
+          out: action-out/spaces
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 4: check the outputs"
+        shell: bash
+        env:
+          EXIT_CODE: ${{ steps.spaces.outputs.exit-code }}
+          VERIFIED: ${{ steps.spaces.outputs.verified }}
+        run: |
+          set -euo pipefail
+          test "$EXIT_CODE" = 0
+          test "$VERIFIED" = 5
+
+      # 4b. A Windows path with backslashes, as people write it there.
+      - name: "Case 4b: a path with backslashes on Windows"
+        id: backslashes
+        if: runner.os == 'Windows'
+        uses: ./
+        with:
+          files: tests\golden\extract_pdf_tex\project\refs.bib
+          replay: tests\golden\full_check\snapshot.cpsnap
+          as-of: "2026-12-11"
+          out: action-out\backslashes
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 4b: check the outputs"
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          EXIT_CODE: ${{ steps.backslashes.outputs.exit-code }}
+          VERIFIED: ${{ steps.backslashes.outputs.verified }}
+        run: |
+          set -euo pipefail
+          test "$EXIT_CODE" = 0
+          test "$VERIFIED" = 5
+
+      # 5. An invalid input stops the action before anything runs.
+      - name: "Case 5: an invalid input is an error"
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          files: tests/golden/extract_pdf_tex/project/refs.bib
+          replay: tests/golden/full_check/snapshot.cpsnap
+          fail-on: sometimes
+          artifact-name: ""
+          wheel: ${{ steps.wheel.outputs.path }}
+      - name: "Case 5: check the outcome"
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.invalid.outcome }}
+          EXIT_CODE: ${{ steps.invalid.outputs.exit-code }}
+        run: |
+          set -euo pipefail
+          test "$OUTCOME" = failure
+          test -z "$EXIT_CODE"
+
+      - name: The checkout is unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf action-out
+          git status --porcelain
+          test -z "$(git status --porcelain)"

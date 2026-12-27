@@ -39,6 +39,7 @@ __all__ = [
     "EQUIVALENCE",
     "EVENT_TOKENS",
     "ORDINAL_WORDS",
+    "PLATFORM_VENUE_FLAG",
     "PREPRINT_VENUE_RE",
     "SERIES_CONTAINER_FLAG",
     "SOURCE_FORMATS",
@@ -545,6 +546,9 @@ def _is_event(v: NormalizedVenue) -> bool:
 #: Provider-record flag (set by the Crossref mapping): the record's ``container-title`` listed a
 #: book series and the volume title, and the volume title was kept as the container.
 SERIES_CONTAINER_FLAG: Final = "crossref.series_container"
+#: Provider-record flag (set by the OpenAlex mapping): the record's container title is an e-book
+#: platform's name ("Springer eBooks"), a catalogue and never the venue.
+PLATFORM_VENUE_FLAG: Final = "openalex.platform_venue"
 
 
 def is_entry_series(series: str | None, container: str, source: TitleSource = TitleSource.LATEX) -> bool:

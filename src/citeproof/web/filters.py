@@ -31,6 +31,7 @@ from markupsafe import Markup, escape
 from citeproof.report.html_report import FILTERS as REPORT_FILTERS
 from citeproof.report.html_report import VERDICT_LABEL, VERDICT_MEANING, RecordRef
 from citeproof.report.html_report import display_path as report_display_path
+from citeproof.report.reflist_exports import REGISTRY_NAMES
 from citeproof.report.textsafe import CONTROL_PATTERN, escape_controls, has_controls
 
 __all__ = [
@@ -45,6 +46,7 @@ __all__ = [
     "message_text",
     "plural",
     "record_url",
+    "registry_name",
     "review_reason",
     "run_url",
     "safe_output",
@@ -147,6 +149,38 @@ _GATE_TEXT: Final[Mapping[str, str]] = {
     "inherited": "the value is inherited from a cross-referenced entry",
     "agreement": "not enough independent registries agree on the value",
     "conflict": "the registries disagree on the value",
+    "conflict_unknown": "no retrieved record of the work could confirm the value",
+    "protection": "writing the value would drop the protection of capital letters",
+    "pages_form": "the pages value is not a full page range, it would replace an article number or a "
+    "single page, it starts at page 1 where the entry's did not (often the page count of a PDF), "
+    "or it only drops or adds a letter of the entry's pages (S57-67)",
+    "value_form": "the value is not a plain volume or issue number, or only its notation changes",
+    "early_access": "the record is an article published ahead of its issue, whose volume, issue and "
+    "pages are placeholders",
+    "record_kind": "the record is another kind of publication than the entry (a journal article for "
+    "a conference paper, or the reverse)",
+}
+
+#: Why an added field is not a safe fix (``fill:<gate>``, VERIFICATION_PROTOCOL.md 14.7).
+_FILL_GATE_TEXT: Final[Mapping[str, str]] = {
+    "verdict": "the reference is not verified",
+    "retraction": "the publication has a retraction or similar notice",
+    "source_format": "it is not a .bib entry",
+    "extraction": "the entry was not read with high confidence",
+    "review": "the entry needs review for another reason (a duplicate or a key rename)",
+    "absent": "the entry already has the field under another name",
+    "inherited": "the entry inherits fields from a cross-referenced entry",
+    "entry_type": "this entry type does not print the field",
+    "source": "the value is not a fill from the registry of record (an aggregator's value, a publisher "
+    "or a dblp venue name)",
+    "version": "the record is another version or kind of publication (preprint or published, journal "
+    "or conference)",
+    "agreement": "another retrieved record of the work has a different value",
+    "basis": "the record was not found by looking up the entry's own identifier",
+    "form": "the value does not have the expected form (a page range, a journal issue, the record's own DOI)",
+    "writable": "writing the value would drop the protection of capital letters",
+    "unique": "another correction proposes a different value for the field",
+    "value_source": "the value comes from a duplicate entry or a rule, not from a registry",
 }
 
 #: Reasons an entry needs review by hand (``kind:value``).
@@ -155,6 +189,8 @@ _REVIEW_TEXT: Final[Mapping[str, str]] = {
     "correction:in_list": "a change in the corrected list to look at",
     "correction:by_hand": "a difference not written into the corrected list: compare by hand",
     "correction:shared_parent": "a change would affect every entry sharing the cross-referenced parent",
+    "fill:pending": "a missing field added from a registry waits for a decision",
+    "fill:added": "a field added from a registry: check it",
     "key:rename": "a key rename is proposed",
 }
 
@@ -164,6 +200,15 @@ def correction_reason(reason: str | None) -> str:
     ``Proposed by rule CP-META-007.``)."""
     if not reason:
         return ""
+    head, *notes = reason.split("; ")
+    text = _reason_head(head)
+    fill = next((n.partition(":")[2] for n in notes if n.startswith(("fill:", "safe:"))), None)
+    if fill is not None:
+        text += f" Not a safe fix: {_FILL_GATE_TEXT.get(fill, fill.replace('_', ' '))}."
+    return text
+
+
+def _reason_head(reason: str) -> str:
     kind, _, value = reason.partition(":")
     if kind == "rule":
         return f"Proposed by rule {value}."
@@ -176,6 +221,13 @@ def correction_reason(reason: str | None) -> str:
         gate = value.split(":", 1)[0]
         return f"A suggestion, not an automatic fix: {_GATE_TEXT.get(gate, gate.replace('_', ' '))}."
     return reason
+
+
+def registry_name(provider: str | None) -> str:
+    """A provider id as people know it (``crossref`` -> ``Crossref``)."""
+    if not provider:
+        return ""
+    return REGISTRY_NAMES.get(provider, provider)
 
 
 def review_reason(reason: str) -> str:
@@ -331,6 +383,7 @@ WEB_FILTERS: Final[Mapping[str, Callable[..., Any]]] = {
     "verdict_meaning": lambda v: VERDICT_MEANING.get(v, ""),
     "verdict_meaning_code": lambda code: next((m for v, m in VERDICT_MEANING.items() if v.value == code), ""),
     "correction_reason": correction_reason,
+    "registry_name": registry_name,
     "review_reason": review_reason,
     "user_text": user_text,
     "message_text": message_text,

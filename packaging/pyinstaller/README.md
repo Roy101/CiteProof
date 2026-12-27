@@ -69,6 +69,11 @@ workflow builds all four targets, smoke-tests each unpacked archive, writes `SHA
 creates a draft GitHub release with the archives and `SHA256SUMS` attached. Review the draft
 and publish it. "Run workflow" on the Actions page builds and tests without releasing.
 
+The GitHub Action of the tag (`uses: Roy101/CiteProof@v<version>`) installs that version from
+PyPI, so it works only once PyPI serves the release. Approve the `pypi` deployment first, wait
+for the "Action with the published release" jobs to pass, and only then publish the GitHub
+release and announce the new `uses:` line.
+
 ## Signing
 
 The programs are not code-signed or notarised. On first start Windows SmartScreen and macOS

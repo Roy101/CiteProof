@@ -65,9 +65,11 @@ from citeproof.adapters.storage.sqlite import (
     default_user_store_path,
     open_database,
     project_store_path,
+    write_transaction,
 )
 from citeproof.config.loader import ConfigLayer, LoadedConfig, load_config, parse_set_override
 from citeproof.config.models import CiteProofConfig, InputConfig, RulesConfig, RunOptions
+from citeproof.core.corrections.safe import SafeSet, safe_set
 from citeproof.core.diagnostics import render as render_diagnostic
 from citeproof.core.rules.baseline import dump_baseline
 from citeproof.core.rules.checks import builtin_registry
@@ -127,6 +129,7 @@ __all__ = [
     "VISITOR_COUNTRY",
     "VISITOR_VIA_API",
     "WINDOWS_RESERVED_NAMES",
+    "AcceptedSafe",
     "ClosingWorkspace",
     "HostedLimits",
     "LocalApprovalService",
@@ -145,7 +148,10 @@ __all__ = [
     "RunStatus",
     "RunStoppedError",
     "RunWorker",
+    "SafeSet",
+    "SafeSetView",
     "ServerBusyError",
+    "StaleSelectionError",
     "TexBibliography",
     "WorkspaceBusyError",
     "apply_rule_config",
@@ -222,6 +228,36 @@ class ServerBusyError(UsageError):
     server, or its storage is nearly full. Nothing was written."""
 
     code = "server_busy"
+
+
+class StaleSelectionError(UsageError):
+    """A decision on a set of corrections that is no longer the set shown: decisions were taken
+    in between, or the run is no longer the latest finished run of its project. Nothing was
+    stored."""
+
+    code = "stale_selection"
+
+
+@dataclass(frozen=True, slots=True)
+class SafeSetView:
+    """The safe set of a run (:func:`citeproof.core.corrections.safe.safe_set`) under the
+    decisions stored in its project; ``latest`` says whether the run is the latest finished run
+    of the project (only that run's corrections can be decided on)."""
+
+    run_id: str
+    project_id: str
+    latest: bool
+    safe: SafeSet
+
+
+@dataclass(frozen=True, slots=True)
+class AcceptedSafe:
+    """The outcome of accepting a safe set: the ids approved now and those already approved."""
+
+    run_id: str
+    digest: str
+    approved: tuple[str, ...]
+    already_approved: tuple[str, ...]
 
 
 class RunStoppedError(CiteProofError):
@@ -2203,6 +2239,65 @@ class LocalApprovalService:
                 {"correction_id": correction_id, "decision": wanted.value, "note": note or ""}
             )
             store.set_approval(correction, wanted, note=note or None, evidence_id=evidence_id)
+
+    def safe_set(self, run_id: str) -> SafeSetView:
+        """The safe set of the finished run ``run_id`` under the project's stored decisions."""
+        project_id = self.runs.status(run_id).project_id
+        report = self.runs.report(run_id)
+        stored = {cid: state for cid, (state, _) in self.decisions(project_id).items()}
+        latest = self.runs.latest_run(project_id) == run_id
+        return SafeSetView(run_id, project_id, latest, safe_set(report.result.corrections, stored))
+
+    def accept_safe(self, run_id: str, digest: str, note: str = "") -> AcceptedSafe:
+        """Approve every pending correction of the safe set of ``run_id`` whose digest is
+        ``digest`` (one USER evidence record per decision, as :meth:`decide`).
+
+        Raises :class:`StaleSelectionError` when the digest is not the current one or the run
+        is not the latest finished run of its project; nothing is stored then. Accepting the
+        same set again approves nothing new (idempotent).
+
+        The set is computed and its digest compared inside the write transaction that stores
+        the approvals (``BEGIN IMMEDIATE``), so a decision stored by another request in between
+        (a rejection in another tab) either comes first and makes the digest stale, or comes
+        after and is kept."""
+        project_id = self.runs.status(run_id).project_id
+        report = self.runs.report(run_id)
+        root = self.registry.root(project_id)
+        approved: list[str] = []
+        with _project_store(root, self.env.clock) as store, write_transaction(store.conn):
+            latest = store.latest_finished_run(None)
+            if latest is None or format_run_id(project_id, latest.run_id) != run_id:
+                raise StaleSelectionError(
+                    f"run {run_id} is not the latest finished run of its project: accept the safe "
+                    "fixes of the latest run"
+                )
+            stored = {a.correction_id: a.state for a in store.approvals()}
+            safe = safe_set(report.result.corrections, stored)
+            if digest.strip().lower() != safe.digest:
+                raise StaleSelectionError(
+                    "the safe fixes changed since they were shown (a decision was taken or a new run "
+                    "finished): review the list again"
+                )
+            for correction in safe.pending:
+                evidence_id = self._user_evidence(
+                    {
+                        "correction_id": correction.correction_id,
+                        "decision": ApprovalState.APPROVED.value,
+                        "note": note or "",
+                        "via": "accept_safe",
+                        "safe_set": safe.digest,
+                    }
+                )
+                store.set_approval(
+                    correction, ApprovalState.APPROVED, note=note or None, evidence_id=evidence_id
+                )
+                approved.append(correction.correction_id)
+        return AcceptedSafe(
+            run_id=run_id,
+            digest=safe.digest,
+            approved=tuple(approved),
+            already_approved=tuple(c.correction_id for c in safe.approved),
+        )
 
 
 class LocalSuppressionService:

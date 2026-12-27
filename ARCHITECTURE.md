@@ -950,7 +950,9 @@ The base path is `/api/v1`. It is served by `citeproof serve`; its packages (Fas
 | GET | `/runs/{rid}/render` | `RenderResult` and `StyleComparison[]` |
 | GET | `/runs/{rid}/stats` | `MetricValue[]` |
 | GET | `/metrics` | metric definitions |
-| GET | `/runs/{rid}/corrections` | proposals |
+| GET | `/runs/{rid}/corrections` | proposals (`?state=`, `?mode=`, `?kind=fix\|fill`, `?safe=`, `?key=`) |
+| GET | `/runs/{rid}/corrections/safe` | the safe set (VERIFICATION_PROTOCOL.md 14.7): ids, digest, counts per kind and field |
+| POST | `/runs/{rid}/corrections/accept-safe` | `{digest, note}` → approves the set named by the digest (409 when it changed); one USER evidence record per approval |
 | PATCH | `/corrections/{cid}` | `{state: approved \| rejected, note}` → recorded as USER evidence |
 | GET, POST | `/projects/{pid}/suppressions` | list or create (justification required) |
 | DELETE | `/projects/{pid}/suppressions/{sid}` | remove |
@@ -966,7 +968,7 @@ The base path is `/api/v1`. It is served by `citeproof serve`; its packages (Fas
 | GET | `/snapshots/{sid}` | `SnapshotManifest` |
 | GET | `/snapshots/{sid}/export` | `.cpsnap` |
 | POST | `/snapshots/import` | import a bundle |
-| GET | `/runs/{rid}/exports/{format}` | `json`, `csv`, `sarif`, `html`, `bib-corrected`, `bib-extracted`, `bib-review`, `diff`, `migration-map`, `suggestions`, `duplicates`, `reflist` (`?file=` one of `references.corrected.txt`, `references.annotated.txt`, `reference-list.json`, `reference-list.csv`, `references.bib`) |
+| GET | `/runs/{rid}/exports/{format}` | `json`, `csv`, `sarif`, `html`, `bib-corrected`, `bib-extracted`, `bib-review`, `diff`, `migration-map`, `suggestions`, `duplicates`, `reflist` (`?file=` one of `references.corrected.txt`, `references.annotated.txt`, `reference-list.json`, `reference-list.csv`, `references.bib`); `?decisions=current` applies the decisions stored now to `bib-corrected`, `bib-review` and `diff` |
 
 ---
 
@@ -990,7 +992,7 @@ The UI is server-rendered with Jinja2. Each page is a GET route that works witho
 | Citations | `/runs/{rid}/citations` | cited-vs-listed matrix, missing and uncited lists with page numbers |
 | Style | `/runs/{rid}/style` | engine and version or "unavailable: reason"; expected vs extracted token diff per reference |
 | Statistics | `/runs/{rid}/stats` | metric table: value, numerator / denominator, population, applicability, excluded-unknown; definition shown inline |
-| Corrections | `/runs/{rid}/corrections` | review queue; bulk approve requires explicit selection; export corrected or review-required `.bib` and diff |
+| Corrections | `/runs/{rid}/corrections` | review queue; bulk approve requires explicit selection; "Accept all safe fixes" (`/runs/{rid}/corrections/accept-safe`: a confirmation page counting the set, then a CSRF-checked POST carrying its digest); added fields labelled with their registry, each revertible; export corrected or review-required `.bib` and diff |
 | Rules | `/rules` | rule catalogue with category, default and effective severity, version, deprecation; per-project overrides form; YAML validation form |
 | Suppressions and baseline | `/projects/{pid}/suppressions` | suppressions with justification, status, author, expiry; baseline selection |
 | Snapshots | `/snapshots` | list, export, import |
@@ -1066,7 +1068,7 @@ The executable is `citeproof`, built with typer. `citeproof --version` (and `cit
 | `check INPUTS…` | Full pipeline: verify, duplicates, consistency, style, rules, corrections, stats, reports | `--fail-on SEVERITY`, `--fail-on-unchecked`, `--baseline FILE`, `--write-baseline FILE`, `--self-check`, `--style S` |
 | `verify INPUTS…` | Identity resolution and verdicts only | `--providers crossref,openalex` (enabled providers only) |
 | `extract PDF\|BBL…` | Extracted BibTeX with uncertainty annotations | `--min-confidence` |
-| `fix BIB [TEX…]` | Write corrected and review-required `.bib` plus a unified diff, from approved or autofix diffs | `--approve-autofix`, `--dry-run` (default prints the diff) |
+| `fix BIB [TEX…]` | Write corrected and review-required `.bib` plus a unified diff, from approved or autofix diffs | `--approve-autofix`, `--accept-safe` (also writes the safe fixes, VERIFICATION_PROTOCOL.md 14.7; independent of `--approve-autofix`), `--dry-run` (default prints the diff) |
 | `dedupe BIB…` | Duplicate groups, canonical entries, migration map | `--merge probable`, `--ids-alias` |
 | `migrate-keys --map MAP TEX…` | Byte-preserving `\cite` key rewrite | `--write` (default dry-run diff) |
 | `stats INPUTS…` | Metric values (both populations); also part of `check` | `--metric KEY` |

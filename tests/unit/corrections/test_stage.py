@@ -4,9 +4,15 @@ from __future__ import annotations
 
 from citeproof.config.models import CiteProofConfig, RunOptions
 from citeproof.core.rules.checks import builtin_registry
-from citeproof.model.enums import CorrectionMode, DiffOp, Verdict
+from citeproof.model.enums import CorrectionMode, DiffOp, RetrievalMode, Verdict
 from citeproof.pipeline.context import RunContext
-from citeproof.pipeline.stages.corrections import CorrectionsIn, adopted_records, key_references, run
+from citeproof.pipeline.stages.corrections import (
+    CorrectionsIn,
+    adopted_records,
+    cluster_retrievals,
+    key_references,
+    run,
+)
 from citeproof.pipeline.wiring import load_relevance_table
 from citeproof.plugins import PluginSet
 from tests.support.factories import make_bib_record, make_candidate, make_provider_record
@@ -103,7 +109,8 @@ def test_run_plans_attaches_fixes_and_reports_orphans() -> None:
     reasons = sorted(c.reason.split(":")[0] for c in out.corrections)
     assert reasons == ["downgraded", "key_migration"]
     by_reason = {c.reason.split(":")[0]: c for c in out.corrections}
-    assert by_reason["downgraded"].reason == "downgraded:conflict_unknown"
+    # the volume is added from no retrieved record of the cluster: not a safe fill
+    assert by_reason["downgraded"].reason == "downgraded:conflict_unknown; fill:source"
     assert by_reason["key_migration"].diffs[0].op is DiffOp.CHANGE
     assert all(c.mode is CorrectionMode.SUGGEST for c in out.corrections)
     assert out.issues[0].fix == by_reason["downgraded"]
@@ -135,6 +142,27 @@ def test_run_with_adopted_cluster_allows_autofix() -> None:
     )
     (c,) = out.corrections
     assert c.mode is CorrectionMode.AUTOFIX
+
+
+def test_cluster_retrievals_prefer_the_identifier_lookup() -> None:
+    record = make_bib_record()
+    pr = make_provider_record()
+    by_search = make_candidate(record, pr).model_copy(update={"retrieval": RetrievalMode.SEARCH})
+    by_lookup = make_candidate(record, pr).model_copy(
+        update={"retrieval": RetrievalMode.IDENTIFIER_LOOKUP, "candidate_id": "zz:1"}
+    )
+    other = make_candidate(record, make_provider_record(doi="10.1000/o", provider_record_id="10.1000/o"))
+    base = verification(record, Verdict.VERIFIED)
+    v = base.model_copy(
+        update={
+            "best_match": base.best_match.model_copy(update={"work_cluster_id": by_search.work_cluster_id})
+        }  # type: ignore[union-attr]
+    )
+    eid = pr.evidence.evidence_id
+    for order in ([by_search, by_lookup, other], [by_lookup, by_search, other]):
+        got = cluster_retrievals([v], order)
+        assert got[record.record_id][eid] is RetrievalMode.IDENTIFIER_LOOKUP
+    assert cluster_retrievals([], [by_search]) == {}
 
 
 def test_contract_defaults_still_work() -> None:

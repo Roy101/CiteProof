@@ -6,7 +6,7 @@
 #   useradd --system --home-dir /srv/citeproof --shell /usr/sbin/nologin citeproof
 #   install -d -m 700 -o citeproof -g citeproof /srv/citeproof /srv/citeproof/workspace /srv/citeproof/usage
 #   python3 -m venv /opt/citeproof
-#   /opt/citeproof/bin/pip install "citeproof[api,server]==0.2.3"
+#   /opt/citeproof/bin/pip install "citeproof[api,server]==0.2.4"
 #   sudo -u citeproof /opt/citeproof/bin/citeproof data fetch ip-country --dir /srv/citeproof/usage
 #   cp deploy/cron/citeproof-ip-country /etc/cron.d/   # the monthly country database
 #   install -d -m 700 /etc/citeproof

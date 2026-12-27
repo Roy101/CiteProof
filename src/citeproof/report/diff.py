@@ -15,19 +15,26 @@ the patched files to ``\\r\\n`` when ``core.autocrlf`` is set
 :func:`diff_report` prefixes the per-file diffs with a header comment (``#`` lines) that
 identifies the run: result hash, config hash, rules hash, state hashes, style hash, snapshot
 id, ``as_of_date`` and software versions. ``patch`` and ``git apply`` skip such leading text.
+When the diff adds fields an entry lacked (fills, :func:`added_fields`), the header lists each
+one with the registry it was taken from, so that the added values are checked.
 """
 
 from __future__ import annotations
 
 import difflib
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import Final
 
+from citeproof.model.correction import Correction
+from citeproof.model.enums import CorrectionKind
 from citeproof.model.manifest import RunManifest
 from citeproof.report.csv_report import manifest_header
 
-__all__ = ["FileChange", "diff_report", "file_label", "unified_diff"]
+__all__ = ["ADDED_FIELDS_TITLE", "FileChange", "added_fields", "diff_report", "file_label", "unified_diff"]
+
+#: First header line of the list of added fields.
+ADDED_FIELDS_TITLE: Final = "added fields (from the registry record; check them):"
 
 _NO_NEWLINE: Final = b"\\ No newline at end of file\n"
 _QUOTE_ESCAPES: Final = {'"': '\\"', "\\": "\\\\", "\t": "\\t", "\n": "\\n", "\r": "\\r"}
@@ -111,10 +118,38 @@ def _header(manifest: RunManifest) -> bytes:
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
+def added_fields(corrections: Iterable[Correction], applied: Iterable[str]) -> tuple[str, ...]:
+    """Header lines for the fills among the ``applied`` correction ids: the title, then
+    ``key.field = value  (from <registry>, evidence <id12>)`` per fill, sorted by key and field.
+    Empty when no fill is written."""
+    wanted = set(applied)
+    rows: list[tuple[str, str, str]] = []
+    for c in corrections:
+        if c.kind is not CorrectionKind.FILL or c.correction_id not in wanted:
+            continue
+        d = c.diffs[0]
+        ref = d.evidence[0]
+        name = d.key or d.record_id
+        line = f"  {name}.{d.field} = {d.after}  (from {ref.provider}, evidence {ref.evidence_id[:12]})"
+        rows.append((name, d.field, _one_line(line)))
+    if not rows:
+        return ()
+    return (ADDED_FIELDS_TITLE, *(line for _, _, line in sorted(rows)))
+
+
+def _one_line(text: str) -> str:
+    return " ".join(text.replace("\r", " ").split("\n")).replace("\t", " ")
+
+
 def diff_report(
-    changes: Iterable[FileChange], manifest: RunManifest | None = None, *, context_lines: int = 3
+    changes: Iterable[FileChange],
+    manifest: RunManifest | None = None,
+    *,
+    context_lines: int = 3,
+    notes: Sequence[str] = (),
 ) -> bytes:
     """The diffs of several files in path order, after the run header when a manifest is given.
+    ``notes`` are further header lines (the added fields of :func:`added_fields`).
 
     Unchanged files contribute nothing. Two changes for the same path are an error.
     """
@@ -123,4 +158,7 @@ def diff_report(
     if len(set(seen)) != len(seen):
         raise ValueError("each path may appear only once in a diff")
     body = b"".join(unified_diff(c.before, c.after, c.path, context_lines=context_lines) for c in items)
-    return (_header(manifest) if manifest is not None else b"") + body
+    head = _header(manifest) if manifest is not None else b""
+    if notes:
+        head += "".join(f"# {_one_line(n)}\n" for n in notes).encode("utf-8")
+    return head + body

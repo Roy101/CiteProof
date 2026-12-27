@@ -387,8 +387,8 @@ PAGES: Final[tuple[Page, ...]] = (
         "ci.md",
         None,
         "BibTeX reference checks in CI with SARIF | CiteProof",
-        "Run the BibTeX checker in continuous integration: SARIF results in GitHub code "
-        "scanning, failing builds on new errors, and a baseline of accepted findings.",
+        "Run the BibTeX checker in CI with the CiteProof GitHub Action: SARIF results in "
+        "code scanning, failing builds on new errors, and Overleaf projects.",
         footer="Use in CI",
     ),
     Page(

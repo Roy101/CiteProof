@@ -21,6 +21,7 @@ from citeproof.model.enums import (
     DiffBasis,
     DiffOp,
     MatchDecision,
+    RetrievalMode,
     Severity,
     SuppressionKind,
     Verdict,
@@ -180,6 +181,7 @@ def plan(
     key_references: Sequence[KeyReference] = (),
     key_renames: Sequence[KeyRename] = (),
     ascii_artifacts: Mapping[str, bool] | None = None,
+    retrievals: Mapping[str, Mapping[str, RetrievalMode]] | None = None,
 ) -> CorrectionPlan:
     return plan_corrections(
         records=records,
@@ -192,7 +194,15 @@ def plan(
         key_references=key_references,
         key_renames=key_renames,
         ascii_artifacts=ascii_artifacts,
+        retrievals=retrievals,
     )
+
+
+def looked_up(
+    adopted: Mapping[str, Sequence[ProviderRecord]], mode: RetrievalMode = RetrievalMode.IDENTIFIER_LOOKUP
+) -> dict[str, dict[str, RetrievalMode]]:
+    """``retrievals`` for ``adopted``: every record retrieved by ``mode``."""
+    return {rid: {r.evidence.evidence_id: mode for r in recs} for rid, recs in adopted.items()}
 
 
 __all__ = [
@@ -202,6 +212,7 @@ __all__ = [
     "by_key",
     "evidence",
     "issue",
+    "looked_up",
     "match",
     "packaged_rules",
     "plan",

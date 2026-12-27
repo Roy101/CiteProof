@@ -203,8 +203,8 @@ PASTED_PROJECT_NAME: Final = "pasted-references"
 
 #: Fixed messages shown after a redirect (``?notice=<code>``); nothing else is ever echoed.
 NOTICES: Final[Mapping[str, tuple[str, str]]] = {
-    "approved": ("verified", "Correction approved. The next run writes it into the corrected copy."),
-    "rejected": ("neutral", "Correction rejected. It will not be applied."),
+    "approved": ("verified", "Correction approved. The corrected .bib download includes it."),
+    "rejected": ("neutral", "Correction rejected. It is not written into the corrected .bib."),
     "proposed": ("neutral", "Decision withdrawn. The correction is proposed again."),
     "added": ("verified", "Files added. Run the check again to include them."),
 }
@@ -1580,7 +1580,7 @@ def _overview(request: Request, run_id: str) -> Response:
         check = report.manifest.command == "check"
         list_only = bool(loaded.counts().get(LIST_ONLY))
         exports = tuple(
-            (base + fmt, label)
+            (base + fmt + ("?decisions=current" if fmt in _BIB_ONLY_EXPORTS else ""), label)
             for fmt, label, needs_check in _EXPORTS
             if (check or not needs_check) and not (list_only and fmt in _BIB_ONLY_EXPORTS)
         )
@@ -1595,11 +1595,17 @@ def _overview(request: Request, run_id: str) -> Response:
                     (f"{reflist_base}?file={quote(bib, safe='')}", _REFLIST_AS_BIB),
                 )
             exports = (*exports, (reflist_base + "?archive=true", _REFLIST_ZIP))
+    safe = None
+    if report.manifest.command == "check" and any(c.safe for c in report.result.corrections):
+        view_safe = services_of(request).approvals.safe_set(run_id)
+        if view_safe.latest and view_safe.safe.count:
+            safe = (view_safe.safe.count, f"{run_url(run_id)}/corrections/accept-safe")
     return render_page(
         request,
         "pages/run_overview.html.j2",
         {
             "run": loaded,
+            "safe": safe,
             "view": view,
             "overview": build_overview(view, run_url(run_id)),
             "key_fold": fold_findings(view.key_findings, view.stages),

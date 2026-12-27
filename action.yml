@@ -1,0 +1,278 @@
+# CiteProof as a GitHub Action: checks the references of a paper on every push or pull request.
+#
+#   - uses: actions/checkout@<full commit hash> # vX
+#     with:
+#       persist-credentials: false
+#   - uses: Roy101/CiteProof@v0.2.4
+#     with:
+#       files: paper/refs.bib paper/main.tex
+#
+# The action installs the CiteProof release named by `version` from PyPI into its own virtual
+# environment (the default is the release of this tag, with hash-pinned dependencies), runs
+# `citeproof check`, writes a job summary, shows the findings as annotations or uploads them to
+# code scanning, keeps the reports as a workflow artifact, and fails the step with the exit
+# status of the check. docs/site/pages/ci.md documents every input.
+#
+# Every input reaches the scripts through environment variables, never through the script
+# text. The actions used here are pinned to full commit hashes.
+#
+# Permissions: `contents: read`. With `sarif: true` also `security-events: write`, and in a
+# private repository `actions: read`.
+#
+# Runners: GitHub-hosted ubuntu, macos and windows runners, or self-hosted ones with bash. Jobs
+# that run in a `container:` are not supported (setup-python cannot install into them).
+name: CiteProof reference check
+description: >-
+  Check the references of a paper (BibTeX, LaTeX or PDF) against scholarly registries and fail
+  on fabricated, wrong or retracted citations.
+author: Palash Roy
+branding:
+  icon: book-open
+  color: gray-dark
+
+inputs:
+  files:
+    description: >-
+      Files or folders to check, relative to the repository root: .bib, .tex, .aux, .bcf, .bbl or
+      .pdf. Separate them with spaces or new lines; put a path with spaces in double quotes. Glob
+      patterns such as paper/**/*.bib are expanded; a pattern that matches nothing is an error.
+    required: true
+  fail-on:
+    description: >-
+      Fail on findings of this severity or higher: error, warning, info or off.
+    required: false
+    default: error
+  fail-on-unchecked:
+    description: >-
+      Also fail when a reference could not be checked because a registry was unreachable, slow or
+      rate-limited (true or false). With false, such references are reported but do not fail.
+    required: false
+    default: "true"
+  baseline:
+    description: >-
+      Baseline file of accepted findings, relative to project-root (where citeproof baseline
+      create writes it). The default file is used once it exists; any other file must exist.
+      none disables the baseline.
+    required: false
+    default: .citeproof/baseline.json
+  config:
+    description: >-
+      Project configuration file, relative to the repository root (default citeproof.toml in
+      project-root, when present).
+    required: false
+    default: ""
+  project-root:
+    description: Project folder, relative to the repository root. Keep "." to upload SARIF.
+    required: false
+    default: "."
+  formats:
+    description: >-
+      Report formats in addition to json and sarif, which are always written; comma- or
+      space-separated (see citeproof check --help).
+    required: false
+    default: html
+  out:
+    description: Folder for the reports, relative to the repository root.
+    required: false
+    default: citeproof-out
+  sarif:
+    description: >-
+      Upload report.sarif to GitHub code scanning (true or false). Needs the permission
+      security-events write; private repositories also need GitHub Code Security.
+    required: false
+    default: "false"
+  sarif-category:
+    description: >-
+      Code scanning category of the upload (letters, digits and - _ . /). Give each job of a
+      matrix, and each use of the action in one job, its own category, or each upload replaces
+      the alerts of the last.
+    required: false
+    default: citeproof
+  annotations:
+    description: >-
+      Show findings as annotations: auto (when sarif is false), true or false. GitHub shows at most
+      ten annotations of each level per step; the job summary and the report list all findings.
+    required: false
+    default: auto
+  summary:
+    description: Write a job summary (true or false).
+    required: false
+    default: "true"
+  artifact-name:
+    description: >-
+      Name of the workflow artifact that keeps the reports; empty for none. Give each job of a
+      matrix its own name.
+    required: false
+    default: citeproof-report
+  replay:
+    description: >-
+      Answer every lookup from this snapshot (.cpsnap) instead of the registries; nothing is
+      contacted.
+    required: false
+    default: ""
+  strict:
+    description: With replay, fail (exit status 5) when the snapshot lacks an answer (true or false).
+    required: false
+    default: "true"
+  as-of:
+    description: Reference date of the run, YYYY-MM-DD (default today, UTC).
+    required: false
+    default: ""
+  contact-email:
+    description: >-
+      Contact email sent to the registries that offer faster service with one; a repository
+      variable is a good place for it.
+    required: false
+    default: ""
+  extra-args:
+    description: Further arguments of citeproof check, one per line, passed as they are.
+    required: false
+    default: ""
+  version:
+    description: >-
+      CiteProof release to install from PyPI. The default, the release of this action, installs
+      hash-pinned dependencies; another release resolves its dependencies with pip.
+    required: false
+    default: "0.2.4"
+  python-version:
+    description: Python used for CiteProof (3.12 or newer).
+    required: false
+    default: "3.12"
+  wheel:
+    description: Install this CiteProof wheel instead of a release from PyPI (for testing CiteProof).
+    required: false
+    default: ""
+
+outputs:
+  exit-code:
+    description: Exit status of citeproof check (0 passed, 1 failed, 2 to 70 could not run).
+    value: ${{ steps.check.outputs.exit-code }}
+  result:
+    description: passed, failed or error.
+    value: ${{ steps.check.outputs.result }}
+  references:
+    description: References checked (duplicate entries counted once).
+    value: ${{ steps.check.outputs.references }}
+  verified:
+    description: References verified as written.
+    value: ${{ steps.check.outputs.verified }}
+  verified-with-corrections:
+    description: References verified, with corrections proposed.
+    value: ${{ steps.check.outputs.verified-with-corrections }}
+  needs-attention:
+    description: >-
+      References that are likely fabricated, unverified, mismatched, ambiguous, suspected hybrids
+      or whose identifier points elsewhere.
+    value: ${{ steps.check.outputs.needs-attention }}
+  unchecked:
+    description: References that could not be checked against the registries.
+    value: ${{ steps.check.outputs.unchecked }}
+  errors:
+    description: Unsuppressed findings of severity error (new or changed ones when a baseline is used).
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: Unsuppressed findings of severity warning.
+    value: ${{ steps.check.outputs.warnings }}
+  notes:
+    description: Unsuppressed findings of severity info.
+    value: ${{ steps.check.outputs.notes }}
+  result-hash:
+    description: Result hash of the run; a replay of its snapshot gives the same hash.
+    value: ${{ steps.check.outputs.result-hash }}
+  snapshot-file:
+    description: >-
+      Snapshot of the registry answers of an online run (run.cpsnap in report-dir); replaying it
+      with --strict reproduces the run. Empty for a replay.
+    value: ${{ steps.check.outputs.snapshot-file }}
+  report-dir:
+    description: Folder with the reports.
+    value: ${{ steps.check.outputs.report-dir }}
+  sarif-file:
+    description: Path of report.sarif.
+    value: ${{ steps.check.outputs.sarif-file }}
+  json-file:
+    description: Path of report.json.
+    value: ${{ steps.check.outputs.json-file }}
+  html-file:
+    description: Path of report.html (when the html format is written).
+    value: ${{ steps.check.outputs.html-file }}
+  citeproof-version:
+    description: CiteProof version that ran.
+    value: ${{ steps.install.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      id: python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+        # leave the job's own Python and PATH as they are
+        update-environment: false
+
+    - name: Install CiteProof
+      id: install
+      shell: bash
+      env:
+        CPA_PYTHON: ${{ steps.python.outputs.python-path }}
+        CPA_VERSION: ${{ inputs.version }}
+        CPA_WHEEL: ${{ inputs.wheel }}
+      run: '"$CPA_PYTHON" -I "$GITHUB_ACTION_PATH/packaging/github-action/citeproof_action.py" install'
+
+    - name: Check the references
+      id: check
+      shell: bash
+      env:
+        CPA_PYTHON: ${{ steps.python.outputs.python-path }}
+        CPA_CITEPROOF: ${{ steps.install.outputs.citeproof }}
+        CPA_FILES: ${{ inputs.files }}
+        CPA_FAIL_ON: ${{ inputs.fail-on }}
+        CPA_FAIL_ON_UNCHECKED: ${{ inputs.fail-on-unchecked }}
+        CPA_BASELINE: ${{ inputs.baseline }}
+        CPA_CONFIG: ${{ inputs.config }}
+        CPA_PROJECT_ROOT: ${{ inputs.project-root }}
+        CPA_FORMATS: ${{ inputs.formats }}
+        CPA_OUT: ${{ inputs.out }}
+        CPA_SARIF: ${{ inputs.sarif }}
+        CPA_SARIF_CATEGORY: ${{ inputs.sarif-category }}
+        CPA_ANNOTATIONS: ${{ inputs.annotations }}
+        CPA_SUMMARY: ${{ inputs.summary }}
+        CPA_ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        CPA_REPLAY: ${{ inputs.replay }}
+        CPA_STRICT: ${{ inputs.strict }}
+        CPA_AS_OF: ${{ inputs.as-of }}
+        CPA_CONTACT_EMAIL: ${{ inputs.contact-email }}
+        CPA_EXTRA_ARGS: ${{ inputs.extra-args }}
+      run: '"$CPA_PYTHON" -I "$GITHUB_ACTION_PATH/packaging/github-action/citeproof_action.py" check'
+
+    # The uploads never hide the result of the check: a failed upload is reported by the last
+    # step, which runs whatever happened to them and exits with the status of the check.
+    - name: Upload to code scanning
+      id: sarif
+      if: ${{ steps.check.outputs.upload-sarif == 'true' }}
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: ${{ steps.check.outputs.sarif-file }}
+        category: ${{ inputs.sarif-category }}
+
+    - name: Keep the reports
+      id: artifact
+      if: ${{ !cancelled() && inputs.artifact-name != '' && steps.check.outputs.report-dir != '' }}
+      continue-on-error: true
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.check.outputs.report-dir }}
+        if-no-files-found: warn
+
+    - name: Apply the result
+      if: ${{ !cancelled() && steps.check.outcome == 'success' }}
+      shell: bash
+      env:
+        CPA_PYTHON: ${{ steps.python.outputs.python-path }}
+        CPA_EXIT_CODE: ${{ steps.check.outputs.exit-code }}
+        CPA_SARIF_OUTCOME: ${{ steps.sarif.outcome }}
+        CPA_ARTIFACT_OUTCOME: ${{ steps.artifact.outcome }}
+      run: '"$CPA_PYTHON" -I "$GITHUB_ACTION_PATH/packaging/github-action/citeproof_action.py" finish'

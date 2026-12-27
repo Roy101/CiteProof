@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import io
 import re
+import time
 import zipfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -56,16 +57,34 @@ def csrf_of(client: TestClient, path: str = "/") -> str:
 def start_check(
     client: TestClient,
     files: list[tuple[str, bytes]],
+    *,
+    follow_queue: bool = True,
     **fields: str,
 ) -> Response:
-    """Submit the New check form (without following the redirect)."""
+    """Submit the New check form (without following the redirect to the progress page).
+
+    The form waits a moment for the run to be recorded and otherwise answers with the queue
+    page of the check (on a busy machine); with ``follow_queue`` that page is followed until it
+    redirects to the run's progress page, and that redirect is returned."""
     data = {"csrf_token": csrf_of(client), **fields}
-    return client.post(
+    response = client.post(
         "/checks",
         data=data,
         files=[("files", (name, content, "application/octet-stream")) for name, content in files],
         follow_redirects=False,
     )
+    if not follow_queue:
+        return response
+    deadline = time.monotonic() + 600
+    while response.status_code == 303 and response.headers["location"].startswith("/queue/"):
+        location = response.headers["location"]
+        answer = client.get(location, follow_redirects=False)
+        if answer.status_code == 303:
+            response = answer
+            continue
+        assert answer.status_code == 200 and time.monotonic() < deadline, (location, answer.status_code)
+        time.sleep(0.1)
+    return response
 
 
 def run_id_of(response: Response) -> str:

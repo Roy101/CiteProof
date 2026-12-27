@@ -149,7 +149,9 @@ def test_writer_receives_the_run_and_consent(verify_fix: Project) -> None:
         artifact_id: str,
         path: str | None = None,
         approve_autofix: bool = False,
+        accept_safe: bool = False,
     ) -> AppliedCorrections:
+        assert not accept_safe
         calls.append((artifact_id, path, approve_autofix, len(tuple(corrections))))
         return AppliedCorrections(data=data, applied=(), skipped=())
 

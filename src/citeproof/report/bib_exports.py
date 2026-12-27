@@ -17,7 +17,11 @@
 * ``bib-review`` (:func:`bib_review`): every entry listed in ``AnalysisResult.review_required``
   with its reasons, its findings and its pending corrections as an ``@comment`` block, followed
   by the entry as written in its ``.bib`` file (or, for an extracted record, the extracted
-  entry).
+  entry). An entry to which the corrected copy adds a field (a fill) is listed too (reason
+  ``fill:added``), with each added field, its value, the registry and the evidence id.
+* :func:`with_decisions`: the report with the decisions stored in the project now instead of
+  the ones the run recorded (``?decisions=current`` of the export route), so that a download
+  reflects decisions taken after the run without a new run.
 * ``migration-map`` (:func:`migration_map_json`, :func:`migration_map_csv`): the flattened
   :class:`~citeproof.model.duplicates.KeyMigrationMap`; the JSON is the model itself and
   validates back into it.
@@ -35,17 +39,27 @@ from dataclasses import dataclass
 from typing import Final, Protocol
 
 from citeproof.core.consistency.alignment import ExtractedBibEntry, FieldAnnotation, extracted_bib_entries
+from citeproof.core.corrections.planner import CORRECTION_REASONS, correction_review_reasons
 from citeproof.core.corrections.protect import protect_names
+from citeproof.core.hashing import canonical_sha256
 from citeproof.core.normalize.latex import VERBATIM_FIELDS, encode_non_ascii
 from citeproof.model.base import sha256_hex
 from citeproof.model.correction import Correction
 from citeproof.model.document import Document, InputArtifact
 from citeproof.model.duplicates import KeyMigrationMap
-from citeproof.model.enums import ApprovalState, Confidence, CorrectionMode, DiffOp, InputFormat
+from citeproof.model.enums import (
+    ApprovalState,
+    Confidence,
+    CorrectionKind,
+    CorrectionMode,
+    DiffOp,
+    InputFormat,
+)
 from citeproof.model.issue import Issue
 from citeproof.model.location import SourceLocation
 from citeproof.model.manifest import Report
 from citeproof.model.record import BibRecord, record_sort_key
+from citeproof.model.suggestion import ReviewRequired
 from citeproof.report.csv_report import formula_guard
 from citeproof.report.textsafe import escape_controls
 
@@ -71,6 +85,8 @@ __all__ = [
     "migration_map_csv",
     "migration_map_json",
     "reference_list_bib",
+    "review_rows",
+    "with_decisions",
 ]
 
 #: Export kinds produced by this module (names as in the REST API and ``report.formats``).
@@ -253,6 +269,7 @@ class CorrectionWriter(Protocol):
         artifact_id: str,
         path: str | None = None,
         approve_autofix: bool = False,
+        accept_safe: bool = False,
     ) -> AppliedLike: ...
 
 
@@ -297,6 +314,7 @@ def corrected_bibs(
     writer: CorrectionWriter,
     *,
     approve_autofix: bool = True,
+    accept_safe: bool = False,
 ) -> tuple[CorrectedBib, ...]:
     """The corrected bytes of every ``.bib`` input.
 
@@ -317,6 +335,7 @@ def corrected_bibs(
             artifact_id=artifact.artifact_id,
             path=artifact.path,
             approve_autofix=approve_autofix,
+            accept_safe=accept_safe,
         )
         out.append(
             CorrectedBib(
@@ -475,7 +494,18 @@ def _issue_line(issue: Issue) -> str:
     return f"finding {issue.rule_id} ({issue.severity.value}): {issue.message}"
 
 
+def _source(correction: Correction) -> str:
+    ref = correction.diffs[0].evidence[0]
+    return f"from {ref.provider}, evidence {ref.evidence_id[:12]}"
+
+
 def _correction_lines(correction: Correction) -> list[str]:
+    if correction.kind is CorrectionKind.FILL:
+        d = correction.diffs[0]
+        return [
+            f"pending added field {correction.correction_id[:12]} ({correction.mode.value})",
+            f"  add {d.field} = {d.after} ({_source(correction)})",
+        ]
     head = f"pending correction {correction.correction_id[:12]} ({correction.mode.value})"
     lines = [head]
     for d in correction.diffs:
@@ -493,14 +523,54 @@ def _verbatim_entry(record: BibRecord) -> str:
     return text if text.endswith("\n") else text + "\n"
 
 
-def bib_review(report: Report) -> bytes:
+def _added_lines(correction: Correction) -> list[str]:
+    d = correction.diffs[0]
+    return [f"added field {d.field} = {d.after} ({_source(correction)}): check it"]
+
+
+def review_rows(report: Report, written: Iterable[str]) -> tuple[ReviewRequired, ...]:
+    """The review rows of the run with the reasons that come from corrections recomputed as
+    if the corrections ``written`` were approved (:func:`correction_review_reasons`): a fill
+    the corrected copy writes is ``fill:added``, never ``fill:pending``. Sorted by record."""
+    done = set(written)
+    result = report.result
+    records = {r.record_id: r for r in result.records}
+    current = [
+        c.model_copy(update={"state": ApprovalState.APPROVED})
+        if c.correction_id in done and c.state is ApprovalState.PROPOSED
+        else c
+        for c in result.corrections
+    ]
+    reasons: dict[str, set[str]] = {
+        r.record_id: {x for x in r.reasons if x not in CORRECTION_REASONS} for r in result.review_required
+    }
+    for record_id, reason in correction_review_reasons(current):
+        if record_id in records:
+            reasons.setdefault(record_id, set()).add(reason)
+    return tuple(
+        ReviewRequired(record_id=rid, key=records[rid].key, reasons=tuple(sorted(found)))
+        for rid, found in sorted(reasons.items(), key=lambda kv: record_sort_key(kv[0]))
+        if found and rid in records
+    )
+
+
+def bib_review(report: Report, *, applied: Iterable[str] | None = None) -> bytes:
     """The ``bib-review`` export (UTF-8): every review-required entry with its reasons,
-    findings and pending corrections, in record order.
+    findings, pending corrections and added fields, in record order.
+
+    ``applied`` are the ids of the corrections the corrected copies write; without it, the
+    approved ones. A fill among them lists its entry with ``fill:added`` and the value,
+    registry and evidence id of each added field.
 
     ``.bib`` entries are copied exactly as written (``@string`` macros they use are named in
     the comment, as their definitions stay in the source file); extracted records are written
     as in ``bib-extracted``."""
     result = report.result
+    written = (
+        set(applied)
+        if applied is not None
+        else {c.correction_id for c in result.corrections if c.state is ApprovalState.APPROVED}
+    )
     records = {r.record_id: r for r in result.records}
     extracted = {e.record_id: e for e in extracted_entries(report)}
     issues: dict[str, list[Issue]] = {}
@@ -509,12 +579,17 @@ def bib_review(report: Report) -> bytes:
         if issue.record_id is not None and not suppressed:
             issues.setdefault(issue.record_id, []).append(issue)
     pending: dict[str, list[Correction]] = {}
+    added: dict[str, list[Correction]] = {}
     for c in result.corrections:
+        if c.correction_id in written:
+            if c.kind is CorrectionKind.FILL:
+                added.setdefault(c.record_id, []).append(c)
+            continue
         if c.state is ApprovalState.PROPOSED and c.mode is CorrectionMode.SUGGEST:
             targets = {c.record_id} | {d.effective_target for d in c.diffs}
             for target in sorted(targets):
                 pending.setdefault(target, []).append(c)
-    rows = sorted(result.review_required, key=lambda r: record_sort_key(r.record_id))
+    rows = review_rows(report, written)
     keys = _KeyRegistry()
     parts = [
         comment_block(
@@ -539,6 +614,8 @@ def bib_review(report: Report) -> bytes:
         )
         for c in sorted(pending.get(row.record_id, ()), key=lambda c: c.correction_id):
             lines.extend(_correction_lines(c))
+        for c in sorted(added.get(row.record_id, ()), key=lambda c: (c.diffs[0].field, c.correction_id)):
+            lines.extend(_added_lines(c))
         entry = extracted.get(row.record_id)
         if entry is not None:
             parts.append("\n" + _extracted_block(entry, record, keys, header="review", extra_lines=lines))
@@ -552,6 +629,27 @@ def bib_review(report: Report) -> bytes:
         title = f"review {row.key or record.record_id}"
         parts.append("\n" + comment_block(title, head) + _verbatim_entry(record))
     return "".join(parts).encode("utf-8", "surrogateescape")
+
+
+def with_decisions(report: Report, decisions: Mapping[str, ApprovalState]) -> Report:
+    """``report`` with the states of its corrections taken from ``decisions`` (every decision
+    stored in the project now; a correction without one is ``proposed``), the review rows
+    recomputed accordingly, and a manifest whose ``state.approvals_sha256`` and ``result_hash``
+    describe that content. Nothing else changes."""
+    result = report.result
+    corrections = tuple(
+        c
+        if decisions.get(c.correction_id, ApprovalState.PROPOSED) is c.state
+        else c.model_copy(update={"state": decisions.get(c.correction_id, ApprovalState.PROPOSED)})
+        for c in result.corrections
+    )
+    staged = report.model_copy(update={"result": result.model_copy(update={"corrections": corrections})})
+    new_result = staged.result.model_copy(update={"review_required": review_rows(staged, ())})
+    state = report.manifest.state.model_copy(
+        update={"approvals_sha256": canonical_sha256(sorted([cid, s.value] for cid, s in decisions.items()))}
+    )
+    manifest = report.manifest.model_copy(update={"state": state, "result_hash": new_result.content_hash()})
+    return Report(manifest=manifest, result=new_result, rules=report.rules)
 
 
 # --------------------------------------------------------------------------- migration map

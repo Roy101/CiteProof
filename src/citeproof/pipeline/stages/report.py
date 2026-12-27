@@ -51,6 +51,7 @@ from citeproof.adapters import data as packaged
 from citeproof.adapters.fs.outputs import OutputDir, check_relative_path
 from citeproof.adapters.templates import load_stylesheet, template_environment
 from citeproof.config.models import CiteProofConfig
+from citeproof.core.corrections.planner import select_applicable
 from citeproof.errors import InternalError, UsageError
 from citeproof.formats.latex.keymigrate import KeyMap, build_key_map, migrate_tex
 from citeproof.model.base import sha256_hex
@@ -62,7 +63,7 @@ from citeproof.pipeline.stages.corrections import apply_corrections
 from citeproof.pipeline.stages.stats import load_metric_definitions
 from citeproof.report import bib_exports, reflist_exports
 from citeproof.report.csv_report import csv_reports
-from citeproof.report.diff import FileChange, diff_report
+from citeproof.report.diff import FileChange, added_fields, diff_report
 from citeproof.report.html_report import render_html
 from citeproof.report.json_report import duplicates_json, evidence_json, json_report
 from citeproof.report.sarif import to_sarif
@@ -78,6 +79,7 @@ __all__ = [
     "ReportOut",
     "expand_formats",
     "file_changes",
+    "fill_lines",
     "migrated_keys",
     "output_directory",
     "run",
@@ -138,9 +140,9 @@ class ReportIn:
     """``sources`` maps ``artifact_id`` to the bytes the run analysed (needed for the corrected
     ``.bib`` copies and the diff); ``evidence`` are the run's evidence records (``evidence.json``).
     ``approve_autofix`` writes autofix corrections into the corrected copies besides approved
-    ones; ``merge_probable`` lets the diff migrate the citation keys of probable duplicates
-    besides confirmed ones; ``validate_sarif`` checks the SARIF log against the official schema
-    before returning.
+    ones, ``accept_safe`` the safe ones (``citeproof fix --accept-safe``); ``merge_probable``
+    lets the diff migrate the citation keys of probable duplicates besides confirmed ones;
+    ``validate_sarif`` checks the SARIF log against the official schema before returning.
     """
 
     report: Report
@@ -148,6 +150,7 @@ class ReportIn:
     sources: Mapping[str, bytes] = field(default_factory=dict)
     evidence: tuple[Evidence, ...] = ()
     approve_autofix: bool = True
+    accept_safe: bool = False
     merge_probable: bool = False
     validate_sarif: bool = True
 
@@ -200,12 +203,14 @@ def _checked_sources(report: Report, sources: Mapping[str, bytes]) -> dict[str, 
 
 
 def _corrected(
-    report: Report, sources: Mapping[str, bytes], approve_autofix: bool
+    report: Report, sources: Mapping[str, bytes], approve_autofix: bool, accept_safe: bool = False
 ) -> tuple[bib_exports.CorrectedBib, ...]:
     missing = [a.path for a in bib_exports.bibliography_inputs(report) if a.artifact_id not in sources]
     if missing:
         raise InternalError(f"the report stage needs the bytes of {', '.join(sorted(missing))}")
-    return bib_exports.corrected_bibs(report, sources, apply_corrections, approve_autofix=approve_autofix)
+    return bib_exports.corrected_bibs(
+        report, sources, apply_corrections, approve_autofix=approve_autofix, accept_safe=accept_safe
+    )
 
 
 def migrated_keys(report: Report, *, merge_probable: bool = False) -> KeyMap | None:
@@ -228,19 +233,21 @@ def file_changes(
     sources: Mapping[str, bytes],
     *,
     approve_autofix: bool = True,
+    accept_safe: bool = False,
     merge_probable: bool = False,
 ) -> tuple[FileChange, ...]:
     """The changes the run proposes, as ``FileChange`` entries sorted by path.
 
-    * every ``.bib`` input with at least one accepted correction (approved, and autofix when
-      ``approve_autofix``), changed by the byte-preserving span writer;
+    * every ``.bib`` input with at least one accepted correction (approved; autofix when
+      ``approve_autofix``; safe ones when ``accept_safe``), changed by the byte-preserving span
+      writer;
     * every LaTeX input whose citation keys the run's key migration map renames (confirmed
       duplicates; probable ones too with ``merge_probable``), rewritten by the parser-based key
       migration. Both are proposals: the inputs themselves are never changed.
     """
     checked = _checked_sources(report, sources)
     changes: dict[str, FileChange] = {}
-    for bib in _corrected(report, checked, approve_autofix):
+    for bib in _corrected(report, checked, approve_autofix, accept_safe):
         if bib.changed:
             changes[bib.path] = FileChange(bib.path, checked[bib.artifact_id], bib.data)
     key_map = migrated_keys(report, merge_probable=merge_probable)
@@ -252,6 +259,21 @@ def file_changes(
             if migration.changed:
                 changes[artifact.path] = FileChange(artifact.path, migration.original, migration.migrated)
     return tuple(changes[p] for p in sorted(changes))
+
+
+def _accepted(report: Report, inp: ReportIn) -> tuple[str, ...]:
+    """The ids of the corrections the corrected copies write under ``inp``'s consent
+    (:func:`~citeproof.core.corrections.planner.select_applicable`): the review list names the
+    fields they add without needing the input bytes."""
+    chosen = select_applicable(
+        report.result.corrections, approve_autofix=inp.approve_autofix, accept_safe=inp.accept_safe
+    )
+    return tuple(c.correction_id for c in chosen)
+
+
+def fill_lines(report: Report, applied: Iterable[str]) -> tuple[str, ...]:
+    """The diff header lines naming every field a written fill adds (:func:`added_fields`)."""
+    return added_fields(report.result.corrections, applied)
 
 
 def _format_outputs(fmt: str, inp: ReportIn, sources: Mapping[str, bytes]) -> dict[str, bytes]:
@@ -277,14 +299,24 @@ def _format_outputs(fmt: str, inp: ReportIn, sources: Mapping[str, bytes]) -> di
         )
         return {"report.html": html}
     if fmt == "bib-corrected":
-        return {bib.name: bib.data for bib in _corrected(report, sources, inp.approve_autofix)}
-    if fmt in ("bib-extracted", "bib-review", "migration-map"):
+        return {
+            bib.name: bib.data for bib in _corrected(report, sources, inp.approve_autofix, inp.accept_safe)
+        }
+    if fmt == "bib-review":
+        return {"review-required.bib": bib_exports.bib_review(report, applied=_accepted(report, inp))}
+    if fmt in ("bib-extracted", "migration-map"):
         return bib_exports.export_files(report, (fmt,))
     if fmt == "diff":
         changes = file_changes(
-            report, sources, approve_autofix=inp.approve_autofix, merge_probable=inp.merge_probable
+            report,
+            sources,
+            approve_autofix=inp.approve_autofix,
+            accept_safe=inp.accept_safe,
+            merge_probable=inp.merge_probable,
         )
-        return {DIFF_FILE: diff_report(changes, report.manifest)}
+        corrected = _corrected(report, sources, inp.approve_autofix, inp.accept_safe)
+        applied = sorted({cid for bib in corrected for cid in bib.applied})
+        return {DIFF_FILE: diff_report(changes, report.manifest, notes=fill_lines(report, applied))}
     if fmt == "suggestions":
         return {
             "suggestions.json": suggestions_json(report),

@@ -1,0 +1,78 @@
+{#- Confirmation of "Accept all safe fixes". Context: run (views.LoadedRun), panel
+(views_review.SafePanel), items ((Correction, RecordRef or none) of the pending safe fixes),
+error, action (the form's target), back (the corrections page). The form carries the digest of
+the set shown, so that exactly this set is approved. -#}
+{% extends "pages/_layout.html.j2" %}
+{% import "_macros/ui.html.j2" as ui %}
+{% import "pages/_forms.html.j2" as forms %}
+{% import "pages/_review.html.j2" as review %}
+{% set kind_label = {"fix": "Correction", "fill": "Added field"} %}
+
+{% block page %}
+<div class="page-title">
+<h1 id="accept-title">Accept all safe fixes</h1>
+<p class="muted">Run {{ run.number }} of {{ run.project_name }}. A safe fix is a value no retrieved record of the same work disagrees with, for a verified reference: a correction from the record of the entry's own identifier, or a field the entry lacked, added from the registry of record.</p>
+</div>
+{{ forms.error_box(error, none, "Nothing was approved:") }}
+{% if not panel.latest %}
+<p class="notice tone-info">A newer run of this project exists. Accept the safe fixes on the latest run: <a href="{{ back }}">Corrections</a>.</p>
+{% elif not panel.count %}
+{{ ui.empty("No safe fix waits for a decision in this run.") }}
+<p><a href="{{ back }}">Back to the corrections</a></p>
+{% else %}
+<section class="section" aria-labelledby="counts-title">
+<h2 id="counts-title">{{ panel.count | plural("safe fix", "safe fixes") }} to accept</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Safe fixes per kind and field">
+<table class="data">
+<caption class="visually-hidden">Safe fixes per kind and field</caption>
+<thead>
+<tr><th scope="col">Kind</th><th scope="col">Field</th><th scope="col" class="num">Count</th></tr>
+</thead>
+<tbody>
+{% for kind, field, n in panel.safe.rows %}
+<tr><th scope="row">{{ kind_label.get(kind, kind) }}</th><td class="mono">{{ field }}</td><td class="num">{{ n }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if panel.fills %}<p class="help">Added fields are written into the corrected .bib and listed in the diff header and in the entries to review, with the registry each value comes from: check them. Each one can be reverted on the corrections page.</p>{% endif %}
+<details class="section"{% if items | length <= 50 %} open{% endif %}>
+<summary>Every entry and value ({{ items | length }})</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="The safe fixes to accept">
+<table class="data">
+<caption class="visually-hidden">The safe fixes to accept</caption>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">Kind</th><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th></tr>
+</thead>
+<tbody>
+{% for c, ref in items %}
+{% for d in c.diffs %}
+<tr>
+<th scope="row">{{ review.ref(ref, run.run_id) }}</th>
+<td>{{ kind_label.get(c.kind.value, c.kind.value) }}</td>
+<td class="mono">{{ d.field }}</td>
+<td class="mono">{% if d.before is not none %}{{ d.before | field_text }} &rarr; {% endif %}{{ d.after | field_text }}</td>
+<td>{{ d.evidence[0].provider | registry_name if d.evidence else "" }}</td>
+</tr>
+{% endfor %}
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<form class="check-form" method="post" action="{{ action }}" aria-labelledby="accept-title">
+{{ forms.csrf(csrf_token, csrf_field) }}
+<input type="hidden" name="digest" value="{{ panel.safe.digest }}">
+<input type="hidden" name="next" value="{{ back }}">
+<div class="field">
+<label for="accept-note">Note <span class="muted">(optional, kept with each decision)</span></label>
+<input id="accept-note" name="note" type="text" maxlength="2000">
+</div>
+<div class="actions">
+<button type="submit" class="primary">Accept {{ panel.count | plural("safe fix", "safe fixes") }}</button>
+<a href="{{ back }}">Cancel</a>
+</div>
+</form>
+{% endif %}
+{% endblock %}

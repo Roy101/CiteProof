@@ -12,8 +12,12 @@
   consolidated fields, the key migration map, related publications and key renames.
 * ``/runs/{rid}/corrections``: the review queue. Each correction can be approved or rejected
   on its own (``POST /corrections/{cid}/decision``); several at once only after selecting
-  them explicitly (``POST /runs/{rid}/corrections/decisions``). Downloads of the corrected
-  ``.bib``, the entries to review and the diff are linked when the run is a ``check``.
+  them explicitly (``POST /runs/{rid}/corrections/decisions``), or every safe fix at once
+  ("Accept all safe fixes": ``GET /runs/{rid}/corrections/accept-safe`` shows the set and
+  ``POST`` there approves exactly that set, named by its digest). Fields added from a registry
+  are labelled with the registry and can be reverted one by one. Downloads of the corrected
+  ``.bib``, the entries to review and the diff are linked when the run is a ``check``; they
+  reflect the decisions stored now (``?decisions=current``).
 
 All data comes from the application services (``services.runs``, ``services.approvals``) and
 :mod:`citeproof.pipeline.evidence_access`; decisions persist through the approval service, so
@@ -40,6 +44,7 @@ from citeproof.errors import UsageError
 from citeproof.model.enums import (
     ApprovalState,
     BaselineState,
+    CorrectionKind,
     Outcome,
     RecordSourceFormat,
     RuleCategory,
@@ -47,6 +52,7 @@ from citeproof.model.enums import (
 )
 from citeproof.model.evidence import EvidenceRef
 from citeproof.pipeline.evidence_access import evidence_detail
+from citeproof.pipeline.service_impl import SafeSet
 from citeproof.report.html_report import IssueRow, ReportView, ReviewRow
 from citeproof.web.filters import run_url, web_href
 from citeproof.web.views import (
@@ -64,6 +70,7 @@ from citeproof.web.views import (
 
 __all__ = [
     "BODY_PREVIEW_BYTES",
+    "SAFE_NOTICE",
     "IssueFilter",
     "finished_run",
     "local_target",
@@ -487,6 +494,52 @@ _STATE_FILTERS: Final[tuple[tuple[str, str], ...]] = (
     ("approved", "Approved"),
     ("rejected", "Rejected"),
 )
+#: The "Kind" filter: corrections of values, fields added from a registry, safe fixes.
+_KIND_FILTERS: Final[tuple[tuple[str, str], ...]] = (
+    ("", "Any"),
+    ("fix", "Correction"),
+    ("fill", "Added field"),
+    ("safe", "Safe fix"),
+)
+#: Notice after "Accept all safe fixes" (``?safe=<n>``; ``?safe=0``: nothing new was accepted).
+SAFE_NOTICE: Final = "{n} accepted. The corrected .bib download includes them."
+SAFE_NOTICE_NONE: Final = "Nothing new to accept: the safe fixes were already approved."
+
+
+def _export_href(base: str, fmt: str) -> str:
+    """The download link of an export: the .bib exports reflect the decisions stored now."""
+    return f"{base}{fmt}?decisions=current"
+
+
+@dataclass(frozen=True)
+class SafePanel:
+    """What the corrections page and the confirmation page show about the safe set."""
+
+    run_id: str
+    safe: SafeSet
+    latest: bool
+
+    @property
+    def count(self) -> int:
+        return self.safe.count
+
+    @property
+    def fixes(self) -> int:
+        return self.safe.by_kind[CorrectionKind.FIX.value]
+
+    @property
+    def fills(self) -> int:
+        return self.safe.by_kind[CorrectionKind.FILL.value]
+
+    @property
+    def href(self) -> str:
+        return f"{run_url(self.run_id)}/corrections/accept-safe"
+
+
+def safe_panel(request: Request, run_id: str) -> SafePanel:
+    """The safe set of a finished run under the decisions stored in its project."""
+    view = services_of(request).approvals.safe_set(run_id)
+    return SafePanel(run_id=run_id, safe=view.safe, latest=view.latest)
 
 
 @dataclass(frozen=True)
@@ -515,6 +568,10 @@ def _queue(
     return tuple(items)
 
 
+#: The pending reasons of a correction that waits for a decision.
+_PENDING: Final = frozenset({"correction:pending", "fill:pending"})
+
+
 def _list_review_rows(view: ReportView, editable_ids: set[str]) -> tuple[ReviewRow, ...]:
     """The review rows of the corrections page. A reference of a pasted or .txt list has no
     decision to take: its "proposed correction" is either written into the corrected list (a
@@ -531,7 +588,7 @@ def _list_review_rows(view: ReportView, editable_ids: set[str]) -> tuple[ReviewR
             pending = "correction:in_list" if row.record_id in applied else "correction:by_hand"
             row = ReviewRow(
                 row.ref,
-                tuple(pending if r == "correction:pending" else r for r in row.reasons),
+                tuple(dict.fromkeys(pending if r in _PENDING else r for r in row.reasons)),
                 row.record_id,
             )
         out.append(row)
@@ -563,12 +620,15 @@ def _corrections_page(
     mode = p.get("mode", "").strip().lower()
     modes = tuple(sorted({i.row.correction.mode.value for i in queue}))
     mode = mode if mode in modes else ""
+    kind = p.get("kind", "").strip().lower()
+    kind = kind if kind in {k for k, _ in _KIND_FILTERS} else ""
     q = p.get("q", "").strip()[:200]
     shown = tuple(
         i
         for i in queue
         if (not state or i.state.value == state)
         and (not mode or i.row.correction.mode.value == mode)
+        and (not kind or (kind == "safe" and i.row.correction.safe) or i.row.correction.kind.value == kind)
         and (
             not q
             or q.casefold()
@@ -583,7 +643,8 @@ def _corrections_page(
         and has_page(request, "/api/v1/runs/{}/exports/{}")
     ):
         base = f"/api/v1/runs/{quote(run_id, safe='')}/exports/"
-        exports = tuple((base + fmt, label) for fmt, label in CORRECTION_EXPORTS)
+        exports = tuple((_export_href(base, fmt), label) for fmt, label in CORRECTION_EXPORTS)
+    panel = safe_panel(request, run_id) if queue and loaded.report.manifest.command == "check" else None
     self_href = f"{run_url(run_id)}/corrections"
     query = request.url.query
     counts = {s.value: sum(1 for i in queue if i.state is s) for s in ApprovalState}
@@ -606,7 +667,12 @@ def _corrections_page(
             "modes": modes,
             "q": q,
             "state_filters": _STATE_FILTERS,
-            "filtered": bool(state or mode or q),
+            "kind": kind,
+            "kind_filters": _KIND_FILTERS,
+            "kinds": frozenset(i.row.correction.kind.value for i in queue)
+            | ({"safe"} if any(i.row.correction.safe for i in queue) else set()),
+            "panel": panel,
+            "filtered": bool(state or mode or kind or q),
             "counts": counts,
             "exports": exports,
             "error": error,
@@ -634,7 +700,7 @@ async def corrections_page(request: Request, run_id: str) -> Response:
 
 #: Notices after a decision on several corrections: ``state -> (tone, text with {n})``.
 _BULK_NOTICE: Final[Mapping[str, tuple[str, str]]] = {
-    "approved": ("verified", "{n} approved. The next run writes them into the corrected copy."),
+    "approved": ("verified", "{n} approved. The corrected .bib download includes them."),
     "rejected": ("neutral", "{n} rejected. They will not be applied."),
     "proposed": ("neutral", "Decisions withdrawn for {n}. They are proposed again."),
 }
@@ -645,6 +711,12 @@ _NOTHING_SELECTED: Final = (
 
 
 def _bulk_notice(request: Request) -> tuple[tuple[str, str], ...]:
+    accepted = request.query_params.get("safe", "")
+    if accepted.isdigit() and 0 <= int(accepted) < 100000:
+        n = int(accepted)
+        if n == 0:
+            return (("info", SAFE_NOTICE_NONE),)
+        return (("verified", SAFE_NOTICE.format(n=f"{n} safe fix" + ("" if n == 1 else "es"))),)
     state = request.query_params.get("bulk", "")
     count = request.query_params.get("count", "")
     if state not in _BULK_NOTICE or not count.isdigit() or not 0 < int(count) < 100000:
@@ -690,3 +762,75 @@ async def bulk_decision(request: Request, run_id: str) -> Response:
     count = await run_in_threadpool(_bulk_decide, request, run_id, wanted, state, note)
     sep = "&" if "?" in back else "?"
     return see_other(f"{back}{sep}{urlencode({'bulk': state, 'count': count})}")
+
+
+# ----------------------------------------------------------------------------- accept all safe fixes
+def _accept_safe_page(
+    request: Request, run_id: str, *, error: str | None = None, status_code: int = 200
+) -> Response:
+    loaded = finished_run(request, run_id)
+    if isinstance(loaded, Response):
+        return loaded
+    panel = safe_panel(request, run_id)
+    records = {r.record.record_id: r for r in loaded.view.records}
+    back = f"{run_url(run_id)}/corrections"
+    self_href = f"{back}/accept-safe"
+    return render_page(
+        request,
+        "pages/accept_safe.html.j2",
+        {
+            "run": loaded,
+            "panel": panel,
+            "items": tuple(
+                (c, records[c.record_id].ref if c.record_id in records else None) for c in panel.safe.pending
+            ),
+            "error": error,
+            "action": self_href,
+            "back": back,
+        },
+        title=f"Accept all safe fixes of run {loaded.number}",
+        current="/",
+        run_items=run_nav(request, run_id, "/corrections", loaded.counts()),
+        breadcrumbs=loaded.breadcrumbs(
+            NavItem("Corrections", back), NavItem("Accept all safe fixes", self_href)
+        ),
+        status_code=status_code,
+    )
+
+
+@router.get("/runs/{run_id}/corrections/accept-safe", response_class=HTMLResponse)
+async def accept_safe_page(request: Request, run_id: str) -> Response:
+    """The confirmation page of "Accept all safe fixes": the set, counted per kind and field."""
+    return await run_in_threadpool(_accept_safe_page, request, run_id)
+
+
+_STALE_SET: Final = (
+    "The safe fixes changed since this page was shown (a decision was taken or a newer run "
+    "finished). Check the list below and accept it again."
+)
+
+
+@router.post("/runs/{run_id}/corrections/accept-safe")
+async def accept_safe(request: Request, run_id: str) -> Response:
+    """Approve exactly the safe set shown on the confirmation page (named by its digest)."""
+    form = await read_form(request)
+    try:
+        require_csrf(request, form)
+        digest = text_field(form, "digest", 64).lower()
+        note = text_field(form, "note", 2000)
+        back = local_target(text_field(form, "next", 2000), f"{run_url(run_id)}/corrections")
+    finally:
+        await form.close()
+    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise UsageError("the form does not name a set of safe fixes: reload the page")
+    services = services_of(request)
+    try:
+        done = await run_in_threadpool(services.approvals.accept_safe, run_id, digest, note)
+    except UsageError as exc:
+        if exc.code != "stale_selection":
+            raise
+        return await run_in_threadpool(
+            partial(_accept_safe_page, request, run_id, error=_STALE_SET, status_code=409)
+        )
+    sep = "&" if "?" in back else "?"
+    return see_other(f"{back}{sep}{urlencode({'safe': len(done.approved)})}")

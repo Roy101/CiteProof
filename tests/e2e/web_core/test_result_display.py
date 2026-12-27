@@ -117,19 +117,22 @@ def test_corrected_bib_is_the_one_download_button(finished: tuple[ApiWorld, str]
     text, _ = page(world.client, f"/runs/{rid}")
     downloads = text.split('id="downloads-title"', 1)[1].split("</section>", 1)[0]
     buttons = re.findall(r'<a class="button[^"]*" href="([^"]+)"', downloads)
-    assert buttons == [f"{API}/runs/{rid}/exports/bib-corrected"]
+    assert buttons == [f"{API}/runs/{rid}/exports/bib-corrected?decisions=current"]
     assert "Download corrected .bib" in downloads
     # the page keeps its one primary action, the summary's
     assert 'class="button primary"' not in downloads
     # the same download beside the summary, above the tables, as a plain button
     summary = text.split('id="summary-title"', 1)[1].split("</section>", 1)[0]
     assert re.findall(r'<a class="button" href="([^"]+)" data-download="bib-corrected-summary"', summary) == [
-        f"{API}/runs/{rid}/exports/bib-corrected"
+        f"{API}/runs/{rid}/exports/bib-corrected?decisions=current"
     ]
     assert text.index('data-download="bib-corrected-summary"') < text.index('id="verdicts-title"')
     assert len(re.findall(r'class="button primary', text.split("<main", 1)[1].split("</main>", 1)[0])) <= 1
-    for fmt in ("html", "json", "sarif", "csv", "bib-review", "diff"):
+    for fmt in ("html", "json", "sarif", "csv"):
         assert f'<li><a href="{API}/runs/{rid}/exports/{fmt}">' in downloads
+    # the .bib downloads reflect the decisions stored now, not only those of the run
+    for fmt in ("bib-review", "diff"):
+        assert f'<li><a href="{API}/runs/{rid}/exports/{fmt}?decisions=current">' in downloads
 
 
 def test_pages_show_clean_messages_and_exports_keep_them(finished: tuple[ApiWorld, str]) -> None:

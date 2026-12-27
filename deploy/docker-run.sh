@@ -3,7 +3,7 @@
 # machine (deploy/README.md).
 #
 #   sudo sh deploy/docker-run.sh                       # citeproof.usask.ca, image of this release
-#   sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.3 sh deploy/docker-run.sh   # a given tag
+#   sudo CITEPROOF_IMAGE=ghcr.io/roy101/citeproof:0.2.4 sh deploy/docker-run.sh   # a given tag
 #
 # To roll back to an earlier release, check out that release's tag and run its own copy of this
 # script (deploy/README.md, "Updating").
@@ -32,7 +32,7 @@
 # by root only (deploy/citeproof.env.example); they are never on the command line.
 #
 # Environment (optional):
-#   CITEPROOF_IMAGE   image to run (default: ghcr.io/roy101/citeproof:0.2.3)
+#   CITEPROOF_IMAGE   image to run (default: ghcr.io/roy101/citeproof:0.2.4)
 #   DATA_DIR          folder for the data (default /srv/citeproof); keep it out of backups
 #                     (its usage/ folder holds no personal data and may be backed up)
 #   SESSION_HOURS     hours a private workspace lasts after its last visit (default 2)
@@ -54,7 +54,7 @@ case "$name" in
         exit 2
         ;;
 esac
-image="${CITEPROOF_IMAGE:-ghcr.io/roy101/citeproof:0.2.3}"
+image="${CITEPROOF_IMAGE:-ghcr.io/roy101/citeproof:0.2.4}"
 data="${DATA_DIR:-/srv/citeproof}"
 hours="${SESSION_HOURS:-2}"
 per_address="${CHECKS_PER_ADDRESS:-10}"

@@ -4400,3 +4400,65 @@ tests.
 test was seen before, and corpus-v4 was mined while developing 0.2.3. Gold is registry-derived. The
 shipped configuration, which checks capped styles by DOI only, was not scored. A held-out claim for
 0.2.3 needs a fresh sealed set rich in conference papers without a DOI.
+
+### 13.34 CiteProof 0.2.4: safe fixes and added fields (development evidence, not a held-out result)
+
+**What was measured.** 0.2.4 marks a correction as a safe fix, and adds a missing field from the
+confirmed match, only under the rules of VERIFICATION_PROTOCOL.md section 14.7. The question is
+whether `citeproof fix refs.bib --accept-safe --write`, which writes the safe fixes (and the
+approved corrections) without a person looking at each one, ever writes a wrong value or touches
+an entry that is not verified.
+
+**How.** The `.bib` tracks of corpus-v1 dev and validation, corpus-v1 test, corpus-v2, corpus-v3
+and corpus-v4 (175 partitions, 7,162 references) were replayed offline with `--strict` against the
+deposits of section 13.33, every grammar read in full: one analysis, then `fix --accept-safe
+--write`, then a lenient replay of the corrected file under the same name with a fresh store. Every
+written value was compared with the gold field of the reference (381 values) or, for references
+without reference-level gold, with the pool record of the work (25 values), and separately judged
+for its form (a page span from page 1 over an article number, a registry's notation such as
+`Volume 13` or `2_suppl`, placeholders, a page letter dropped). No registry was contacted and
+nothing was recorded.
+
+**Results.**
+
+| Measure | dev (v1 dev+validation, v1 test, v2) | confirmation (v3, v4 `.bib`) |
+|---|---:|---:|
+| safe items written | 229 | 177 |
+| of which added fields (fills) | 194 | 148 |
+| of which fixes of a present value | 35 | 29 |
+| written values wrong against gold or pool | 0 | 0 |
+| written values in a wrong form | 0 | 0 |
+| written on an entry that is not `VERIFIED_WITH_CORRECTIONS` | 0 | 0 |
+
+The fills are `number` (297), `volume` (17), `pages` (12), all from the Crossref record of the
+entry's own DOI, and `doi` (16), the DataCite DOI `10.48550/arxiv.<id>` of an `@misc` arXiv
+entry's own eprint. The fixes are page ranges (43), issues (11) and volumes (10). No fill replaced
+or duplicated a field the entry had (or an alias of it), no other field and no other byte of the
+file changed. On the re-check, 350 of the 385 written references move from
+`VERIFIED_WITH_CORRECTIONS` to `VERIFIED`, 31 keep `VERIFIED_WITH_CORRECTIONS` (a difference that
+needs a person remains), and no written entry gains an error or warning. The other 4 are entries
+given an arXiv DOI (equal to gold): the deposits hold no answer for the lookup of the added
+DOI, so the re-check of those references is `NOT_CHECKED`; their verdict could not be measured
+offline. One written value was judged by hand: `274-U163` -> `274--277` (a last page that is not a
+page), which matches gold. On the pasted-list tracks (paste-v1.6, v2.3, v3.1 and v4) no correction
+is a safe fix: Accept all safe fixes writes nothing into a pasted list.
+
+**Found and fixed while measuring.** A development state of 0.2.4 marked 429 items safe on the same
+sets, and the gold scored all of them correct. A review of the written forms found 13 values that
+are wrong as citations although the registry holds them: the PDF page span `1--13` written over
+or instead of a Hindawi article number (5), Dove Press's `Volume 13` (3), `2_suppl` (2), an issue
+`0`, an issue `05` for `8`, and a supplement range `S57-67` without its `S`. The gold of these
+references comes from the same Crossref deposit, so it could not catch them. 0.2.4 refuses these
+forms (`pages_form`, `value_form`, `early_access`, `record_kind`) and they need a person's
+approval. 10 further items that the gold scores correct (for example `Suppl3` -> `S3`, `6-1` ->
+`1--6`, a volume `s8-I`) also left the safe set under the same rules and need approval. Precision
+was preferred to the count.
+
+**Caveat.** None of these sets is held out for 0.2.4: they were used while developing it, and the
+safe-fix rules were tightened after looking at their results. Most gold is derived from Crossref,
+the registry most values come from, so agreement confirms the linked work and that the value is
+carried over unchanged, not the registry's own accuracy; the form review above is what covers
+registry notation. The 16 arXiv DOI fills are on entries whose retraction status is
+`not_checked`; the record gates accept that status (VERIFICATION_PROTOCOL.md section 14.7,
+Limits). Whether every safe fix is right on other bibliographies is not established by this
+measurement.

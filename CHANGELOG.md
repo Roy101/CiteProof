@@ -2,6 +2,127 @@
 
 All notable changes to CiteProof. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.2.4 (2026-12-27)
+
+### Accept all safe fixes
+
+- "Accept all safe fixes" approves in one action every correction that is safe: on the
+  corrections page of the web interface (also linked from the run overview), with
+  `citeproof fix refs.bib --accept-safe --write`, and through the API
+  (`GET /api/v1/runs/{run_id}/corrections/safe` returns the set and its digest,
+  `POST /api/v1/runs/{run_id}/corrections/accept-safe` with that digest approves it). The web
+  interface first shows the list by kind and field, and one confirmation approves exactly that
+  list. If a safe fix was rejected or its decision withdrawn in between, or a newer check
+  finished, the set has changed and the request is refused (409) without approving anything;
+  accepting the same set again approves nothing new. The set is read and checked in the same
+  database transaction that stores the approvals, so a decision taken at the same moment in
+  another tab is never overwritten. Each approval is stored as its own decision in the project.
+- A correction is safe only when nothing about the entry or the value calls for a person's
+  judgement: the entry is a `.bib` or biblatex entry read with high confidence, its verdict is
+  VERIFIED or VERIFIED_WITH_CORRECTIONS, no retraction, withdrawal or expression of concern is
+  reported, it is not a non-canonical duplicate and no key rename is pending, and no retrieved
+  record of the same work disagrees with the value. The value must also be in a form a citation
+  prints: a page range written in full that does not replace an article number or a single page
+  and does not start at page 1 unless the entry's did (Crossref gives some article-numbered
+  journals the page span of the article's PDF, `1-13`), nor only drops or adds a page's letter
+  (`S57-67` -> `57--67`); a volume or issue that is a plain number
+  (never `Volume 13`, `2_suppl`, `0` or a leading zero) and changes more than the notation; no
+  value of an article published ahead of its issue (volume `PP`, issue `99`, pages `1-1`); and a
+  record of the kind of publication the entry cites (a conference paper takes no venue, pages or
+  DOI from its journal version, and the reverse). A field added from an aggregator alone is
+  never safe. Entries that are unverified, mismatched,
+  ambiguous, suspected hybrids or likely fabricated never have a safe fix, and neither do
+  reference lists and PDF references. When in doubt a correction is not safe and stays in the
+  review queue. The rules are in VERIFICATION_PROTOCOL.md section 14.7.
+- Missing fields are added from the confirmed match: `journal` (or `journaltitle` in a biblatex
+  file that uses it), `booktitle`, `volume`, `number`, `pages` and `doi`, as the entry type
+  prints them. A value comes only from a registry of record (Crossref, DataCite, DBLP, arXiv,
+  PubMed), never from an aggregator alone, never across a preprint and its published version,
+  never when another retrieved record of the work disagrees, never a journal, booktitle, volume
+  or number on an entry that inherits from a `crossref`/`xdata` parent (pages and DOI only when
+  no entry of the chain has them), and never over a value the entry already has, even an empty
+  one or an article number in `eid`, `articleno` or `numpages`. A book series given as the only
+  container of a chapter (`Lecture Notes in Computer Science`) is never added as its booktitle. A DOI is added only from the record found through the
+  entry's own identifier, never from a search. Venues from DBLP (its short names) and
+  `publisher` are never added: registry publisher names are often not the imprint a reference
+  prints. No non-standard field is written.
+- Added fields are marked for review: the corrections page labels each one "Added from
+  Crossref" (or its registry) with a Revert button, `changes.diff` lists them in its header
+  with their registry and evidence, and `review-required.bib` lists their entries with the value
+  and its source. A field waiting for a decision is labelled "From Crossref" until it is
+  approved. A missing field that fails a rule stays a suggestion and its reason names the rule
+  (`fill:<rule>`); an automatic fix that is not safe says why (`safe:<rule>`).
+- `citeproof fix --accept-safe` writes the approved corrections and the safe fixes only. The
+  other automatic fixes (for example of a retracted or duplicated entry) need
+  `--approve-autofix` as well; with both flags the command says how many of the corrections it
+  wrote are not safe fixes.
+- `?decisions=current` on the `bib-corrected`, `bib-review` and `diff` exports applies the
+  decisions stored now, so the corrected `.bib` download of the web interface includes fixes
+  accepted after the check without a new run. Without it the exports are those of the run,
+  byte for byte. The headers of such an export keep the run's command and snapshot; their
+  `result_hash` and `approvals_sha256` describe the result under the current decisions.
+- Reports and `corrections.json` give each correction a `kind` (`fix` or `fill`) and `safe`.
+  Correction ids are unchanged, so stored approvals keep matching, with one exception: a venue
+  added as a safe fill leaves the verdict correction it would have joined, so that correction
+  gets a new id and a stored approval of the old combined correction is reported as orphaned
+  (`CP-ENG-003`). Result hashes differ from those of 0.2.3 for the same input.
+- The browser edition has no Accept all safe fixes button yet.
+- Measured offline on the `.bib` tracks of corpora v1 to v4 (175 bibliographies, 7,162
+  references; used during development, so not a held-out result): 406 safe items written (342
+  added fields, 64 fixes), all on verified entries, none wrong against the gold or in a
+  registry's own notation (EVALUATION.md section 13.34). Pasted lists get no safe fixes.
+
+### Page ranges
+
+- A page range from Crossref (`725--737`) and the same range from another registry (`725-737`)
+  are now compared in their canonical form. They counted as disagreeing, so a correct page
+  range was never written automatically; it now is, with `--approve-autofix`.
+- An article number or a single page (`e1000403`, `40`) is no longer written automatically
+  into `pages`; it needs a person's approval.
+- Automatic fixes (`--approve-autofix`, and the corrected `.bib` of the web interface and the
+  API) no longer write a page range over an article number or a single page, a range from
+  page 1 where the entry's did not start there, a range that only drops or adds a page's letter
+  prefix (`S57-67`), a range written abbreviated (`1425--37`), a
+  volume or issue in a registry's own notation, the placeholders of an article published ahead
+  of its issue, or a value from a record of another kind of publication than the entry. These
+  are suggestions that a person approves.
+
+### GitHub Action
+
+- `uses: Roy101/CiteProof@v0.2.4` checks a paper's references in a GitHub workflow with one
+  step: `files` names the `.bib`, `.tex` or PDF files. The action installs the CiteProof release
+  of its own tag from PyPI into a separate virtual environment, with hash-pinned dependencies,
+  and runs `citeproof check`. It writes a job summary (verdict counts, findings, what the exit
+  status means), shows findings as annotations or uploads SARIF to code scanning
+  (`sarif: true`), keeps the reports and the run's snapshot as a workflow artifact, sets
+  outputs (`exit-code`, `result`, counts of verdicts and findings, report paths, result hash)
+  and fails the step with the exit status of the check. It runs on GitHub-hosted Linux, macOS
+  and Windows runners and on self-hosted runners with bash (not in `container:` jobs).
+  Unreachable registries fail the run by default (`fail-on-unchecked: true`) and are counted in
+  the `unchecked` output, as `--fail-on-unchecked` counts them: a reference that could not be
+  read is a finding of its own, not an unchecked reference.
+- `sarif-category` is written into the uploaded SARIF file, where code scanning reads it, so
+  each job of a matrix keeps its own alerts. A failed SARIF or artifact upload never hides the
+  result: the reports are still kept, the job summary shows the check, and the last step reports
+  the failed upload and fails the job.
+- Inputs reach the action's scripts only through environment variables, the actions it uses are
+  pinned to full commit hashes, and the output of the check runs with workflow commands switched
+  off, so text from a `.bib` file cannot be read as a workflow command. The files are passed
+  after `--`, so a file named like an option is checked as a file; a name with `[`, `*` or `?`
+  that exists as written is that file; an empty name (`""`) is an error rather than the whole
+  repository; `as-of` must be a real date; and `out` cannot be the repository root.
+- A new workflow, `action-test.yml`, runs the action from the repository on Linux, macOS and
+  Windows on every push and pull request, offline: a clean bibliography passes, a fabricated and
+  a retracted reference fail (named by a glob pattern in a folder with a non-ASCII name, with
+  annotations), unreachable registries fail only with `fail-on-unchecked`, a quoted path with
+  spaces and a Windows path with backslashes work, and an invalid input stops the action.
+
+### Documentation
+
+- "Use in CI" starts with the GitHub Action (inputs, outputs, code scanning, registry outages)
+  and keeps the plain workflow steps. A new section explains how to check an Overleaf project
+  through Overleaf's GitHub synchronisation and how to bring corrections back into Overleaf.
+
 ## 0.2.3 (2026-12-26)
 
 ### Precision fix: author lists

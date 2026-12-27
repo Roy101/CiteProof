@@ -5,8 +5,16 @@ from __future__ import annotations
 
 import pytest
 
+from citeproof.core.corrections.planner import FILL_GATES
 from citeproof.report.html_report import field_text, field_texts
-from citeproof.web.filters import correction_reason, percent, review_reason, rule_summary, user_text
+from citeproof.web.filters import (
+    correction_reason,
+    percent,
+    registry_name,
+    review_reason,
+    rule_summary,
+    user_text,
+)
 
 
 @pytest.mark.parametrize(
@@ -30,6 +38,31 @@ def test_correction_reasons_are_sentences_without_codes() -> None:
         text = correction_reason(reason)
         assert text and text[0].isupper() and text.endswith((".", ")")), text
         assert "VERIFIED_WITH" not in text and "identifier_lookup" not in text and "3a085f02" not in text
+
+
+@pytest.mark.parametrize("gate", FILL_GATES)
+def test_every_fill_gate_has_a_sentence(gate: str) -> None:
+    text = correction_reason(f"rule:CP-META-013; fill:{gate}")
+    assert text.startswith("Proposed by rule CP-META-013. Not a safe fix: ")
+    assert text.endswith(".") and f"fill:{gate}" not in text and "_" not in text
+
+
+@pytest.mark.parametrize("gate", ["pages_form", "conflict_unknown", "protection"])
+def test_new_autofix_gates_have_sentences(gate: str) -> None:
+    text = correction_reason(f"downgraded:{gate}")
+    assert text.startswith("A suggestion, not an automatic fix: ") and f"downgraded:{gate}" not in text
+
+
+def test_registry_names() -> None:
+    assert registry_name("crossref") == "Crossref"
+    assert registry_name("datacite") == "DataCite"
+    assert registry_name("unknown-registry") == "unknown-registry"
+    assert registry_name(None) == ""
+
+
+def test_fill_review_reasons() -> None:
+    assert "registry" in review_reason("fill:pending") and "fill:" not in review_reason("fill:pending")
+    assert "check it" in review_reason("fill:added")
 
 
 def test_review_reason() -> None:

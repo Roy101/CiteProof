@@ -162,6 +162,7 @@ include = [
   "/deploy",
   "/site/browser",
   "/.github/workflows",
+  "/action.yml",
   "/.gitattributes",
   "/Dockerfile",
   "/ARCHITECTURE.md",

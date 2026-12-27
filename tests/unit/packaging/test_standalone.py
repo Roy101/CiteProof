@@ -650,8 +650,12 @@ def test_release_workflow_pins_actions_and_keeps_expressions_out_of_scripts() ->
     uses = re.findall(r"uses:\s*(\S+)(.*)", text)
     assert uses
     for ref, comment in uses:
+        if ref == "./":  # the action of the tag itself (action.yml)
+            continue
         assert re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", ref), ref
         assert re.search(r"#\s*v\d+(\.\d+)*", comment), ref
+    local = [name for name, job in _workflow()["jobs"].items() for s in job["steps"] if s.get("uses") == "./"]
+    assert local == ["action"]
     for job in _workflow()["jobs"].values():
         for step in job["steps"]:
             assert "${{" not in str(step.get("run", "")), step["name"]
