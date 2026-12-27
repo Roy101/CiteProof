@@ -230,6 +230,16 @@ def test_globs_expand_sorted_without_repeats(helper: ModuleType, tmp_path: Path)
         helper.expand_files(["nothing/*.bib"], tmp_path)
 
 
+def test_glob_matches_use_forward_slashes_and_equal_paths_are_one_file(
+    helper: ModuleType, tmp_path: Path
+) -> None:
+    for name in ("paper/a.bib", "paper/sub/c.bib"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("", encoding="utf-8")
+    got = helper.expand_files(["./paper/a.bib", "paper/**/*.bib", "paper/sub/../a.bib"], tmp_path)
+    assert got == ["./paper/a.bib", "paper/sub/c.bib"]
+
+
 def _env(**values: str) -> dict[str, str]:
     return {"CPA_" + k.upper(): v for k, v in values.items()}
 

@@ -172,17 +172,29 @@ def expand_files(patterns: Iterable[str], workspace: Path) -> list[str]:
     """Each pattern as itself, or the files and folders a glob pattern matches (``**`` crosses
     folders), relative to ``workspace``; sorted, without repeats. A glob that matches nothing is
     an error: a check that silently checks nothing must never pass. A name with glob characters
-    that exists as it is written (``[draft] refs.bib``) is that file, not a pattern."""
+    that exists as it is written (``[draft] refs.bib``) is that file, not a pattern.
+
+    Matches are written with ``/`` on every platform, and two names count as the same file when
+    they normalize to the same path (``paper/a.bib``, ``./paper/a.bib`` and, on Windows,
+    ``paper\\A.bib``): the first spelling is kept."""
     out: list[str] = []
     for pattern in patterns:
         if _GLOB_CHARS & set(pattern) and not (workspace / pattern).exists():
-            matches = sorted(glob.glob(pattern, root_dir=workspace, recursive=True))
+            found = glob.glob(pattern, root_dir=workspace, recursive=True)
+            matches = sorted(Path(m).as_posix() for m in found)
             if not matches:
                 raise ActionInputError(f"input files: {pattern!r} matches no file")
             out.extend(matches)
         else:
             out.append(pattern)
-    return list(dict.fromkeys(out))
+    seen: set[str] = set()
+    unique: list[str] = []
+    for name in out:
+        key = os.path.normcase(os.path.normpath(name))
+        if key not in seen:
+            seen.add(key)
+            unique.append(name)
+    return unique
 
 
 def lines(value: str) -> list[str]:
